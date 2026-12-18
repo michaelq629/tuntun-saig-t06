@@ -3,13 +3,18 @@
 import jpeg from 'jpeg-js';
 import { PNG } from 'pngjs';
 
+const MAX_PIXELS = 40e6; // a 20 MB upload limit still allows huge decoded images; cap memory
+
 /** Decode a JPEG or PNG buffer to RGBA. Throws a Chinese message for anything else. */
 export function decode(buf) {
   if (buf[0] === 0xff && buf[1] === 0xd8) {
-    const img = jpeg.decode(buf, { useTArray: true, formatAsRGBA: true, maxResolutionInMP: 80, maxMemoryUsageInMB: 768 });
+    const img = jpeg.decode(buf, { useTArray: true, formatAsRGBA: true, maxResolutionInMP: MAX_PIXELS / 1e6, maxMemoryUsageInMB: 768 });
     return { w: img.width, h: img.height, rgba: img.data };
   }
-  if (buf.slice(1, 4).toString() === 'PNG') { const p = PNG.sync.read(buf); return { w: p.width, h: p.height, rgba: p.data }; }
+  if (buf.length > 24 && buf.slice(1, 4).toString() === 'PNG') {
+    if (buf.readUInt32BE(16) * buf.readUInt32BE(20) > MAX_PIXELS) throw new Error('图片尺寸太大（上限 4000 万像素）');
+    const p = PNG.sync.read(buf); return { w: p.width, h: p.height, rgba: p.data };
+  }
   throw new Error('只支持 JPG / PNG 图片');
 }
 
@@ -49,7 +54,10 @@ export function squareBox([x, y, w, h], margin = 0.08) {
 }
 
 /** Draw a rectangle outline (in place) — used to mark the matched person on exported / alert images. */
-export function drawBox(img, [x, y, w, h], color = [255, 200, 0], thick = 3) {
+export function drawBox(img, box, color = [255, 200, 0], thick = 3) {
+  // clamp to the image so a bad box can never loop over more than the image's own pixels
+  const x = Math.max(0, Math.min(img.w - 1, Math.round(box[0]))), y = Math.max(0, Math.min(img.h - 1, Math.round(box[1])));
+  const w = Math.max(1, Math.min(img.w - 1 - x, Math.round(box[2]))), h = Math.max(1, Math.min(img.h - 1 - y, Math.round(box[3])));
   const set = (px, py) => { if (px < 0 || py < 0 || px >= img.w || py >= img.h) return; const i = (py * img.w + px) * 4; img.rgba[i] = color[0]; img.rgba[i + 1] = color[1]; img.rgba[i + 2] = color[2]; };
   for (let t = 0; t < thick; t++) {
     for (let px = x; px <= x + w; px++) { set(px, y + t); set(px, y + h - t); }

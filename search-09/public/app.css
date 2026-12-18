@@ -131,6 +131,7 @@ table.cams td, table.cams th { border-bottom: 1px solid var(--line); padding: 6p
 .lb-side dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
 .lb-side dt { color: var(--muted); } .lb-side dd { margin: 0; font-weight: 600; }
 .lb-rank { font-weight: 700; font-size: 16px; }
+.lb-side p:empty { display: none; }
 .lb-nav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
 .lb-side .btn { justify-content: center; }
 
@@ -177,6 +178,10 @@ body.judging .top { padding-right: 460px; }
   main { padding: var(--s3) var(--s4) var(--s6); }
   .searchbox input { font-size: 16px; padding: 12px; }
   .searchbox .btn { padding: 0 16px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; margin: var(--s2) calc(-1 * var(--s4)) var(--s3); padding: 2px var(--s4); scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+  .lb { padding: var(--s2); }
   .filters { padding: var(--s3); }
   .grid { grid-template-columns: 1fr; }
   .card { padding: var(--s4); }

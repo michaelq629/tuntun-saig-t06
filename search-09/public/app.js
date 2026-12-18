@@ -31,6 +31,7 @@ async function loadMeta() {
   renderCams();
   const dates = S.meta.dates;
   $('#fDate').hidden = dates.length < 2;
+  $('#fSourceWrap').hidden = !S.meta.counts.uploads;
   $('#fDate').innerHTML = `<option value="">全部日期</option>${dates.map((d) => `<option>${d}</option>`).join('')}`;
   $('#upCam').innerHTML = S.meta.cameras.map((c) => `<option value="${c.id}">${c.id} ${esc(c.name)}</option>`).join('');
   $('#builtinInfo').textContent = `${S.meta.counts.builtin} 张模拟抓拍（AI 生成，非真实监控），${S.meta.cameras.filter((c) => c.builtin).length} 个摄像头，${S.meta.dates[0]} 全天；内置图库已预先建好索引。`;
@@ -46,8 +47,8 @@ $('#fCams').addEventListener('click', (e) => {
   if (!b.dataset.cam) S.cams.clear(); else if (S.cams.has(b.dataset.cam)) S.cams.delete(b.dataset.cam); else S.cams.add(b.dataset.cam);
   renderCams(); if (S.last) run();
 });
-['#fFrom', '#fTo', '#fDate'].forEach((s) => $(s).addEventListener('change', () => { if (S.last) run(); }));
-function clearFilters(rerun = true) { $('#fFrom').value = ''; $('#fTo').value = ''; $('#fDate').value = ''; S.cams.clear(); renderCams(); if (rerun && S.last) run(); }
+['#fFrom', '#fTo', '#fDate', '#fSource'].forEach((s) => $(s).addEventListener('change', () => { if (S.last) run(); }));
+function clearFilters(rerun = true) { $('#fFrom').value = ''; $('#fTo').value = ''; $('#fDate').value = ''; $('#fSource').value = ''; S.cams.clear(); renderCams(); if (rerun && S.last) run(); }
 $('#btnClear').addEventListener('click', () => clearFilters());
 
 // ---------- search ----------
@@ -56,7 +57,7 @@ async function run(extra = {}) {
   const q = $('#q').value.trim();
   if (!q) { $('#q').focus(); toast('请先输入一句描述'); return null; }
   $('#results').classList.add('loading');
-  const body = { q, from: $('#fFrom').value || null, to: $('#fTo').value || null, date: $('#fDate').value || null, cameras: [...S.cams], ...extra };
+  const body = { q, from: $('#fFrom').value || null, to: $('#fTo').value || null, date: $('#fDate').value || null, source: $('#fSource').value || null, cameras: [...S.cams], ...extra };
   const t0 = performance.now();
   try {
     const r = await api('/api/search', { method: 'POST', body: JSON.stringify(body) });
@@ -103,8 +104,8 @@ function updateSel() { $('#selCount').textContent = S.sel.size; $('#btnExportSel
 
 // ---------- export ----------
 function exportUrl(list) {
-  const boxes = Object.fromEntries(list.filter((x) => x.box).map((x) => [x.id, x.box]));
-  return `/api/export?ids=${list.map((x) => x.id).join(',')}&q=${encodeURIComponent($('#q').value.trim())}&boxes=${encodeURIComponent(JSON.stringify(boxes))}`;
+  const hits = Object.fromEntries(list.map((x) => [x.id, { b: x.box, s: x.score }]));
+  return `/api/export?ids=${list.map((x) => x.id).join(',')}&q=${encodeURIComponent($('#q').value.trim())}&hits=${encodeURIComponent(JSON.stringify(hits))}`;
 }
 function download(url) { const a = document.createElement('a'); a.href = url; a.download = ''; document.body.appendChild(a); a.click(); a.remove(); }
 function exportAll() {

@@ -78,7 +78,13 @@ export function parseQuery(sentence, cameras = []) {
   if (!camera) {
     const names = cameras.flatMap((c) => [c.name, ...(CAMERA_ALIASES[c.id] || [])].filter(Boolean).map((n) => [n, c.id])).sort((a, b) => b[0].length - a[0].length);
     const hit = names.find(([n]) => s.includes(n));
-    if (hit) { camera = hit[1]; s = s.replace(new RegExp(`(在|于)?${hit[0]}(门口|出口|口|附近|旁边|处)?`), ' '); }
+    if (hit) {
+      camera = hit[1];
+      const i = s.indexOf(hit[0]);
+      const before = /[在于]$/.test(s.slice(0, i)) ? 1 : 0;
+      const after = /^(门口|出口|口|附近|旁边|处)?/.exec(s.slice(i + hit[0].length))[0].length;
+      s = `${s.slice(0, i - before)} ${s.slice(i + hit[0].length + after)}`;
+    }
   }
   if (camera) understood.push(`摄像头 ${camera}`);
 

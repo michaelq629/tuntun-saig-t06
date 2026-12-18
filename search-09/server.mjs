@@ -16,9 +16,10 @@ const PORT = Number(process.env.PORT || 5743);
 const BOARD_URL = process.env.BOARD_URL ?? 'http://localhost:5744';
 const VERSION = (() => { try { return fs.readFileSync(path.join(ROOT, 'VERSION'), 'utf8').trim().slice(0, 7); } catch { return String(Date.now()).slice(-7); } })();
 
-const lib = new Library({ builtinDir: path.join(ROOT, 'library'), dataDir: process.env.DATA_DIR || path.join(ROOT, 'data') }).init();
+const LIBRARY = process.env.LIBRARY_DIR || path.join(ROOT, 'library');
+const lib = new Library({ builtinDir: LIBRARY, dataDir: process.env.DATA_DIR || path.join(ROOT, 'data') }).init();
 const queries = JSON.parse(fs.readFileSync(path.join(ROOT, 'eval/queries.json'), 'utf8')).queries;
-const truth = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, 'library/manifest.json'), 'utf8')).images.map((im) => [im.id, im]));
+const truth = new Map(JSON.parse(fs.readFileSync(path.join(LIBRARY, 'manifest.json'), 'utf8')).images.map((im) => [im.id, im]));
 const results = () => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'eval/results.json'), 'utf8')); } catch { return null; } };
 const models = await load();
 await lib.search('预热', {});
@@ -54,6 +55,7 @@ async function search(body) {
   const useParsed = body.useParsed !== false;
   const f = {
     from: body.from || (useParsed ? p.from : null), to: body.to || (useParsed ? p.to : null), date: body.date || null,
+    source: ['builtin', 'upload'].includes(body.source) ? body.source : null,
     cameras: body.cameras?.length ? body.cameras : useParsed && p.camera ? [p.camera] : [],
   };
   const ranked = await lib.search(p.text, f);
@@ -111,6 +113,9 @@ const routes = {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const p = decodeURIComponent(url.pathname);
+  // Changes only from this page: a cross-site form or script (CSRF) cannot upload, delete or post alerts.
+  const origin = req.headers.origin;
+  if (req.method !== 'GET' && origin && origin.replace(/^https?:\/\//, '') !== req.headers.host) return send(res, 403, { error: '仅允许本页面操作' });
   try {
     const route = routes[`${req.method} ${p}`];
     if (route) return send(res, 200, await route(req, url));
@@ -120,13 +125,17 @@ const server = http.createServer(async (req, res) => {
       const ids = (url.searchParams.get('ids') || '').split(',').filter(Boolean).slice(0, 100);
       const items = ids.map((id) => lib.get(id)).filter(Boolean);
       if (!items.length) return send(res, 400, { error: '没有可导出的图片' });
-      const boxes = JSON.parse(url.searchParams.get('boxes') || '{}');
-      const zip = exportZip(items.map((e) => ({ ...pub(e), path: lib.imagePath(e), box: boxes[e.id] || null })), url.searchParams.get('q') || '');
+      // per image: matched person box and score from the search result, validated (they only decorate the export)
+      let hits = {};
+      try { hits = JSON.parse(url.searchParams.get('hits') || '{}'); } catch { /* export without boxes */ }
+      const box = (b) => (Array.isArray(b) && b.length === 4 && b.every(Number.isFinite) ? b : null);
+      const score = (v) => (Number.isFinite(v) ? v : '');
+      const zip = exportZip(items.map((e) => ({ ...pub(e), path: lib.imagePath(e), box: box(hits[e.id]?.b), score: score(hits[e.id]?.s) })), url.searchParams.get('q') || '');
       const name = `抓拍查询结果-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}.zip`;
       return send(res, 200, zip, 'application/zip', { 'content-disposition': `attachment; filename="search-results.zip"; filename*=UTF-8''${encodeURIComponent(name)}` });
     }
     if (req.method !== 'GET') return send(res, 404, { error: '接口不存在' });
-    if (p.startsWith('/library/images/')) return file(res, inside(path.join(ROOT, 'library'), p.slice(9)) || '', 'public, max-age=86400');
+    if (p.startsWith('/library/images/')) return file(res, inside(LIBRARY, p.slice(9)) || '', 'public, max-age=86400');
     if (p.startsWith('/uploads/images/')) return file(res, inside(lib.dataDir, p.slice(9)) || '', 'public, max-age=86400');
     if (p === '/README.md') return file(res, path.join(ROOT, 'README.md'));
     if (p.startsWith('/shots/')) return file(res, inside(path.join(ROOT, 'shots'), p.slice(7)) || '');
@@ -136,4 +145,5 @@ const server = http.createServer(async (req, res) => {
     send(res, err.code || 500, { error: String(err.message || err) });
   }
 });
-server.listen(PORT, () => console.log(`#09 一句话查抓拍图片 http://localhost:${PORT}  (${lib.images.length} 张图片, 模型加载 ${models.loadMs} ms)`));
+// Loopback only by default: the public demo reaches it through the local tunnel; set HOST=0.0.0.0 to share on a LAN.
+server.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`#09 一句话查抓拍图片 http://localhost:${PORT}  (${lib.images.length} 张图片, 模型加载 ${models.loadMs} ms)`));

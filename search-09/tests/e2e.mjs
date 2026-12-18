@@ -5,11 +5,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
-const URL = process.argv[2] || 'http://localhost:5753';
+const BASE = process.argv[2] || 'http://localhost:5753';
+const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CH = process.env.CHROME_PATH || `${os.homedir()}/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell`;
-const SHOTS = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'shots');
+const SHOTS = path.join(HERE, '..', 'shots');
 const fails = [];
 const check = (ok, what) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`); if (!ok) fails.push(what); };
 const zipNames = (f) => JSON.parse(execFileSync('python3', ['-I', '-c', 'import sys,zipfile,json; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; print(json.dumps(z.namelist()))', f]).toString());
@@ -18,10 +20,12 @@ const b = await chromium.launch({ executablePath: CH, headless: true });
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
 const p = await ctx.newPage();
 const errs = [];
+// run an action that triggers a search and wait until its results are rendered
+const searched = async (action) => { await Promise.all([p.waitForResponse((r) => r.url().endsWith('/api/search')), action()]); await p.waitForFunction(() => !document.querySelector('#results').classList.contains('loading')); };
 p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
 
 // first visit: the tutorial starts by itself and runs the order's example
-await p.goto(URL);
+await p.goto(BASE);
 await p.waitForSelector('#tour:not([hidden])', { timeout: 30000 });
 check(await p.isVisible('.tour-hl'), 'tutorial highlights an element on first visit');
 for (let i = 0; i < 5; i++) await p.click('#tourNext');
@@ -30,8 +34,7 @@ await p.click('#btnTour'); await p.waitForSelector('#tour:not([hidden])'); await
 check(await p.isHidden('#tour'), '演示教程 replays, 跳过 closes');
 
 // search with an example chip
-await p.click('#examples .chip >> nth=0');
-await p.waitForSelector('#results .res');
+await searched(() => p.click('#examples .chip >> nth=0'));
 const n = await p.locator('#results .res').count();
 check(n > 0, `example chip runs a search (${n} results)`);
 check((await p.inputValue('#fFrom')) === '15:00', 'time phrase "下午3点后" fills the 时间段 filter');
@@ -46,14 +49,14 @@ await p.mouse.move(5, 5);
 check(await p.isHidden('#tip'), 'tooltip closes on mouseleave');
 
 // camera filter + clear
-await p.click('#fCams .cam[data-cam="C02"]'); await p.waitForTimeout(600); await p.waitForSelector('#results:not(.loading)');
+await searched(() => p.click('#fCams .cam[data-cam="C02"]'));
 const cams = await p.locator('#results .cam-n').allTextContents();
 check(cams.length > 0 && cams.every((c) => c.startsWith('C02')), `camera chip C02 filters (${cams.length})`);
-await p.click('#btnClear'); await p.waitForTimeout(600);
+await searched(() => p.click('#btnClear'));
 check((await p.inputValue('#fFrom')) === '' && (await p.locator('#fCams .cam.on').textContent()) === '全部', '清除筛选 resets filters');
 
 // typed search with time range + camera in the sentence
-await p.fill('#q', '上午在地铁站口穿橙色外套、蓝色牛仔裤的人'); await p.click('#btnSearch'); await p.waitForTimeout(800);
+await p.fill('#q', '上午在地铁站口穿橙色外套、蓝色牛仔裤的人'); await searched(() => p.click('#btnSearch'));
 check((await p.inputValue('#fTo')) === '12:00' && (await p.locator('#fCams .cam.on').textContent()).startsWith('C01'), 'sentence "上午…地铁站口" sets time and camera');
 
 // lightbox
@@ -84,7 +87,7 @@ p.once('dialog', (d) => d.accept('测试路口'));
 await p.click('#btnNewCam'); await p.waitForTimeout(500);
 const camOpt = await p.inputValue('#upCam');
 check(/^C\d\d$/.test(camOpt) && camOpt !== 'C01', `新建摄像头 creates ${camOpt}`);
-const lib = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'library', 'images');
+const lib = path.join(HERE, '..', 'library', 'images');
 await p.setInputFiles('#upFiles', [path.join(lib, 'C02-059.jpg'), path.join(lib, 'C03-022.jpg')]);
 await p.fill('#upTime', '2026-12-19T09:30:00');
 await p.click('#btnUpload');
@@ -94,8 +97,8 @@ check(log.every((l) => l.startsWith('✓')), `upload + index: ${log.join(' | ')}
 check(await p.locator('#upList .tcell').count() >= 2, 'uploaded images listed');
 await p.click('#upList [data-up] >> nth=0'); check(await p.isVisible('#lightbox'), 'uploaded thumbnail opens lightbox'); await p.keyboard.press('Escape');
 await p.click('#tabSearch');
-await p.fill('#q', '推婴儿车的人'); await p.click(`#fCams .cam[data-cam="${camOpt}"]`); await p.click('#btnSearch'); await p.waitForTimeout(800);
-await p.click(`#fCams .cam[data-cam="${camOpt}"]`); await p.waitForTimeout(800);
+await p.fill('#q', '推婴儿车的人'); await searched(() => p.click('#btnSearch'));
+await searched(() => p.click(`#fCams .cam[data-cam="${camOpt}"]`));
 const upTop = await p.locator('#results .cam-n >> nth=0').textContent();
 check(upTop.includes('上传') && upTop.startsWith(camOpt), `uploaded image is found by camera filter (${upTop})`);
 await p.click('#tabLibrary');
@@ -135,7 +138,7 @@ fs.mkdirSync(SHOTS, { recursive: true });
 for (const [vw, vh, tag] of [[1512, 982, 'mbp14'], [1440, 900, 'mac'], [390, 844, 'phone']]) {
   const q = await ctx.newPage();
   await q.setViewportSize({ width: vw, height: vh });
-  await q.goto(`${URL}/?notour`); await q.waitForSelector('#examples .chip');
+  await q.goto(`${BASE}/?notour`); await q.waitForSelector('#examples .chip');
   await q.screenshot({ path: `${SHOTS}/_${tag}-home.png` });
   await q.click('#examples .chip >> nth=0'); await q.waitForSelector('#results .res img'); await q.waitForTimeout(1200);
   await q.screenshot({ path: `${SHOTS}/_${tag}-results.png` });
@@ -145,7 +148,7 @@ for (const [vw, vh, tag] of [[1512, 982, 'mbp14'], [1440, 900, 'mac'], [390, 844
   await q.screenshot({ path: `${SHOTS}/_${tag}-judge.png` });
   const overflow = await q.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   check(overflow <= 0, `${tag}: no horizontal scroll (${overflow})`);
-  const g2 = await ctx.newPage(); await g2.setViewportSize({ width: vw, height: vh }); await g2.goto(`${URL}/guide`); await g2.waitForSelector('#perQuery tr:nth-child(2)');
+  const g2 = await ctx.newPage(); await g2.setViewportSize({ width: vw, height: vh }); await g2.goto(`${BASE}/guide`); await g2.waitForSelector('#perQuery tr:nth-child(2)');
   await g2.screenshot({ path: `${SHOTS}/_${tag}-guide.png`, fullPage: true }); await g2.close();
   await q.close();
 }

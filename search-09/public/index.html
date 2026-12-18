@@ -43,6 +43,10 @@
         <input type="time" id="fFrom" aria-label="开始时间"> <span class="dash">–</span> <input type="time" id="fTo" aria-label="结束时间">
         <select id="fDate" aria-label="日期" hidden></select>
       </div>
+      <div class="f" id="fSourceWrap" hidden>
+        <span class="flabel">图库</span>
+        <select id="fSource" aria-label="图库"><option value="">全部图片</option><option value="upload">只看上传的图片</option><option value="builtin">只看内置图库</option></select>
+      </div>
       <div class="f">
         <span class="flabel">摄像头</span>
         <div class="camchips" id="fCams"></div>
