@@ -2,57 +2,69 @@ TAP version 13
 # Subtest: Chinese superlatives are blocked, even if the owner said them
 ok 1 - Chinese superlatives are blocked, even if the owner said them
   ---
-  duration_ms: 6.945593
+  duration_ms: 22.053895
   type: 'test'
   ...
 # Subtest: Time words 最近/最后 are not boasts
 ok 2 - Time words 最近/最后 are not boasts
   ---
-  duration_ms: 0.798394
+  duration_ms: 1.969948
   type: 'test'
   ...
 # Subtest: English superlatives are blocked
 ok 3 - English superlatives are blocked
   ---
-  duration_ms: 0.644369
+  duration_ms: 1.534423
   type: 'test'
   ...
 # Subtest: Plain descriptions pass
 ok 4 - Plain descriptions pass
   ---
-  duration_ms: 1.709458
+  duration_ms: 5.112521
   type: 'test'
   ...
 # Subtest: Claims the owner never made are blocked; the same claim is allowed when the owner said it
 ok 5 - Claims the owner never made are blocked; the same claim is allowed when the owner said it
   ---
-  duration_ms: 2.316118
+  duration_ms: 7.021031
   type: 'test'
   ...
 # Subtest: Invented prices and numbers are blocked; spoken Chinese numbers count
 ok 6 - Invented prices and numbers are blocked; spoken Chinese numbers count
   ---
-  duration_ms: 1.243988
+  duration_ms: 60.105674
+  type: 'test'
+  ...
+# Subtest: An invented owner name is caught in both languages (shop 164ae89b regression)
+ok 7 - An invented owner name is caught in both languages (shop 164ae89b regression)
+  ---
+  duration_ms: 28.856431
+  type: 'test'
+  ...
+# Subtest: Names the owner did say pass; Title-Case product names are not mistaken for names
+ok 8 - Names the owner did say pass; Title-Case product names are not mistaken for names
+  ---
+  duration_ms: 12.536601
   type: 'test'
   ...
 # Subtest: sanitize() removes every violation so the shop passes
-ok 7 - sanitize() removes every violation so the shop passes
+ok 9 - sanitize() removes every violation so the shop passes
   ---
-  duration_ms: 1.707455
+  duration_ms: 15.772833
   type: 'test'
   ...
 # Subtest: All 5 committed sample shops pass the checker against their owners' own sentences
-ok 8 - All 5 committed sample shops pass the checker against their owners' own sentences
+ok 10 - All 5 committed sample shops pass the checker against their owners' own sentences
   ---
-  duration_ms: 10.488622
+  duration_ms: 167.440996
   type: 'test'
   ...
-1..8
-# tests 8
+1..10
+# tests 10
 # suites 0
-# pass 8
+# pass 10
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 185.526044
+# duration_ms 1130.347289

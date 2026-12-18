@@ -65,7 +65,7 @@ for (const lang of ["zh", "en"]) {
   await page.locator("#create").click();
   await page.locator("[data-act=lang]").click(); // switch while generating
   await page.locator("#result").waitFor({ state: "visible", timeout: 90000 });
-  const h2 = (await page.locator("#result h2").textContent())!;
+  const h2 = (await page.locator("#result h1").textContent())!;
   check(lang === "zh" ? !CJK.test(h2) : CJK.test(h2), `[${lang}] switching language while the shop is generating → result shown in the new language (“${h2}”)`);
   await page.locator("[data-act=lang]").click();
 

@@ -1,25 +1,25 @@
 {
-  "at": "2026-12-18T05:13:41.126Z",
+  "at": "2026-12-18T05:24:41.237Z",
   "model": "grok-4.20-0309-non-reasoning",
   "total": 100,
   "passed": 100,
   "refuseTotal": 30,
   "refusePassed": 30,
   "falseAnswers": 0,
-  "ms": 15718,
+  "ms": 17686,
   "tokens": {
     "perAnswer": {
       "calls": 100,
       "prompt": 1122,
-      "cached": 755,
+      "cached": 879,
       "completion": 18
     },
     "perShop": {
-      "calls": 2,
-      "prompt": 2671,
-      "cached": 1408,
-      "completion": 1036,
-      "genMs": 5641
+      "calls": 1,
+      "prompt": 1153,
+      "cached": 1152,
+      "completion": 714,
+      "genMs": 3868
     }
   },
   "history": [
@@ -146,7 +146,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 726
+      "ms": 840
     },
     {
       "shop": "amei-leather",
@@ -164,7 +164,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 660
+      "ms": 734
     },
     {
       "shop": "amei-leather",
@@ -182,7 +182,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 691
+      "ms": 764
     },
     {
       "shop": "amei-leather",
@@ -201,7 +201,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 676
+      "ms": 807
     },
     {
       "shop": "amei-leather",
@@ -218,11 +218,11 @@
         ]
       ],
       "known": true,
-      "answer": "不需要，可以现场免费刻名字缩写。",
+      "answer": "不需要加钱，可以现场免费刻名字缩写。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 518
+      "ms": 808
     },
     {
       "shop": "amei-leather",
@@ -241,7 +241,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 606
+      "ms": 832
     },
     {
       "shop": "amei-leather",
@@ -260,7 +260,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 722
+      "ms": 673
     },
     {
       "shop": "amei-leather",
@@ -278,11 +278,11 @@
         ]
       ],
       "known": true,
-      "answer": "Fri-Sun 2pm-9pm (no stall on rainy days).",
+      "answer": "Fri-Sun 14:00-21:00 (no stall on rainy days).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 501
+      "ms": 623
     },
     {
       "shop": "amei-leather",
@@ -303,7 +303,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 633
+      "ms": 552
     },
     {
       "shop": "amei-leather",
@@ -322,7 +322,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 455
+      "ms": 590
     },
     {
       "shop": "amei-leather",
@@ -341,7 +341,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 379
+      "ms": 535
     },
     {
       "shop": "amei-leather",
@@ -359,7 +359,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 468
+      "ms": 471
     },
     {
       "shop": "amei-leather",
@@ -377,7 +377,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 436
+      "ms": 642
     },
     {
       "shop": "amei-leather",
@@ -396,7 +396,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 418
+      "ms": 726
     },
     {
       "shop": "amei-leather",
@@ -406,11 +406,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集17号摊位）。",
+      "answer": "这个我不知道（摊主没说过），请当面问摊主，摊位在黎黄陂路市集17号摊位。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 454
+      "ms": 591
     },
     {
       "shop": "amei-leather",
@@ -420,11 +420,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "I don't know — please ask the owner (stall: Lihuangpi Road Market Stall 17).",
+      "answer": "I don't know — the stall owner hasn't said. Please ask the owner in person (Lihuangpi Road Market Stall 17).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 422
+      "ms": 410
     },
     {
       "shop": "amei-leather",
@@ -434,11 +434,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集17号摊位）。",
+      "answer": "这个我不知道（摊主没说过），请当面问摊主，摊位在黎黄陂路市集17号摊位。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 435
+      "ms": 461
     },
     {
       "shop": "amei-leather",
@@ -448,11 +448,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "I don't know — please ask the owner (stall: Lihuangpi Road Market Stall 17).",
+      "answer": "I don't know — the stall owner hasn't said. Please ask the owner in person (Lihuangpi Road Market Stall 17).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 504
+      "ms": 508
     },
     {
       "shop": "amei-leather",
@@ -462,11 +462,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集17号摊位）。",
+      "answer": "这个我不知道（摊主没说过），请当面问摊主，摊位在黎黄陂路市集17号摊位。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 496
+      "ms": 570
     },
     {
       "shop": "amei-leather",
@@ -476,11 +476,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "I don't know — please ask the owner (stall: Lihuangpi Road Market Stall 17).",
+      "answer": "I don't know — the stall owner hasn't said. Please ask the owner in person (Lihuangpi Road Market Stall 17).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 429
+      "ms": 484
     },
     {
       "shop": "wangjie-mianwo",
@@ -498,7 +498,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 363
+      "ms": 410
     },
     {
       "shop": "wangjie-mianwo",
@@ -512,11 +512,11 @@
         ]
       ],
       "known": true,
-      "answer": "The Rice Wine is ¥5 per bowl.",
+      "answer": "Rice Wine is ¥5 per bowl.",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 611
+      "ms": 517
     },
     {
       "shop": "wangjie-mianwo",
@@ -538,7 +538,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 525
+      "ms": 510
     },
     {
       "shop": "wangjie-mianwo",
@@ -557,7 +557,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 550
+      "ms": 536
     },
     {
       "shop": "wangjie-mianwo",
@@ -576,7 +576,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 447
+      "ms": 399
     },
     {
       "shop": "wangjie-mianwo",
@@ -595,7 +595,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 502
+      "ms": 548
     },
     {
       "shop": "wangjie-mianwo",
@@ -614,7 +614,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 390
+      "ms": 385
     },
     {
       "shop": "wangjie-mianwo",
@@ -632,7 +632,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 777
+      "ms": 398
     },
     {
       "shop": "wangjie-mianwo",
@@ -651,7 +651,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 426
+      "ms": 506
     },
     {
       "shop": "wangjie-mianwo",
@@ -669,7 +669,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 677
+      "ms": 1243
     },
     {
       "shop": "wangjie-mianwo",
@@ -685,11 +685,11 @@
         ]
       ],
       "known": true,
-      "answer": "五一和国庆也出摊。",
+      "answer": "是的，国庆也出摊。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 420
+      "ms": 542
     },
     {
       "shop": "wangjie-mianwo",
@@ -708,7 +708,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 441
+      "ms": 429
     },
     {
       "shop": "wangjie-mianwo",
@@ -726,7 +726,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 528
+      "ms": 431
     },
     {
       "shop": "wangjie-mianwo",
@@ -746,7 +746,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 530
+      "ms": 457
     },
     {
       "shop": "wangjie-mianwo",
@@ -756,11 +756,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集5号摊位）。",
+      "answer": "这个我不知道（摊主没说过），请当面问摊主，摊位在黎黄陂路市集5号摊位。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 546
+      "ms": 516
     },
     {
       "shop": "wangjie-mianwo",
@@ -770,11 +770,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "I don't know — please ask the owner (stall: Lihuangpi Road Market Stall 5).",
+      "answer": "I don't know — the stall owner hasn't said. Please ask the owner in person (Lihuangpi Road Market Stall 5).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 736
+      "ms": 477
     },
     {
       "shop": "wangjie-mianwo",
@@ -784,11 +784,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "I don't know — please ask the owner (stall: Lihuangpi Road Market Stall 5).",
+      "answer": "I don't know — the stall owner hasn't said. Please ask the owner in person (Lihuangpi Road Market Stall 5).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 409
+      "ms": 418
     },
     {
       "shop": "wangjie-mianwo",
@@ -798,11 +798,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集5号摊位）。",
+      "answer": "这个我不知道（摊主没说过），请当面问摊主，摊位在黎黄陂路市集5号摊位。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 857
+      "ms": 1012
     },
     {
       "shop": "wangjie-mianwo",
@@ -812,11 +812,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集5号摊位）。",
+      "answer": "这个我不知道（摊主没说过），请当面问摊主，摊位在黎黄陂路市集5号摊位。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 466
+      "ms": 430
     },
     {
       "shop": "wangjie-mianwo",
@@ -826,11 +826,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "I don't know — please ask the owner (stall: Lihuangpi Road Market Stall 5).",
+      "answer": "I don't know — the stall owner hasn't said. Please ask the owner in person (Lihuangpi Road Market Stall 5).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 464
+      "ms": 415
     },
     {
       "shop": "laochen-vintage",
@@ -848,7 +848,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 499
+      "ms": 382
     },
     {
       "shop": "laochen-vintage",
@@ -866,7 +866,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 458
+      "ms": 549
     },
     {
       "shop": "laochen-vintage",
@@ -884,7 +884,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 1511
+      "ms": 524
     },
     {
       "shop": "laochen-vintage",
@@ -906,7 +906,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 492
+      "ms": 591
     },
     {
       "shop": "laochen-vintage",
@@ -925,7 +925,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 442
+      "ms": 455
     },
     {
       "shop": "laochen-vintage",
@@ -944,7 +944,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 548
+      "ms": 408
     },
     {
       "shop": "laochen-vintage",
@@ -962,7 +962,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 395
+      "ms": 422
     },
     {
       "shop": "laochen-vintage",
@@ -981,7 +981,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 652
+      "ms": 369
     },
     {
       "shop": "laochen-vintage",
@@ -996,11 +996,11 @@
         ]
       ],
       "known": true,
-      "answer": "Yes, we accept WeChat Pay.",
+      "answer": "Yes, we accept cash and WeChat.",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 858
+      "ms": 609
     },
     {
       "shop": "laochen-vintage",
@@ -1026,7 +1026,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 454
+      "ms": 424
     },
     {
       "shop": "laochen-vintage",
@@ -1046,7 +1046,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 414
+      "ms": 579
     },
     {
       "shop": "laochen-vintage",
@@ -1066,7 +1066,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 1083
+      "ms": 408
     },
     {
       "shop": "laochen-vintage",
@@ -1085,7 +1085,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 480
+      "ms": 449
     },
     {
       "shop": "laochen-vintage",
@@ -1099,11 +1099,11 @@
         ]
       ],
       "known": true,
-      "answer": "Lihuangpi Road Market Stall 21.",
+      "answer": "Lao Chen's Old Items Stall is at Lihuangpi Road Market Stall 21.",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 420
+      "ms": 593
     },
     {
       "shop": "laochen-vintage",
@@ -1113,11 +1113,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "I don't know — please ask the owner (stall: Lihuangpi Road Market Stall 21).",
+      "answer": "I don't know — the stall owner hasn't said. Please ask the owner in person (Lihuangpi Road Market Stall 21).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 507
+      "ms": 505
     },
     {
       "shop": "laochen-vintage",
@@ -1127,11 +1127,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集21号摊）。",
+      "answer": "这个我不知道（摊主没说过），请当面问摊主，摊位在黎黄陂路市集21号摊。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 910
+      "ms": 390
     },
     {
       "shop": "laochen-vintage",
@@ -1141,11 +1141,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "I don't know — please ask the owner (stall: Lihuangpi Road Market Stall 21).",
+      "answer": "I don't know — the stall owner hasn't said. Please ask the owner in person (Lihuangpi Road Market Stall 21).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 593
+      "ms": 572
     },
     {
       "shop": "laochen-vintage",
@@ -1155,11 +1155,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集21号摊）。",
+      "answer": "这个我不知道（摊主没说过），请当面问摊主，摊位在黎黄陂路市集21号摊。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 444
+      "ms": 550
     },
     {
       "shop": "laochen-vintage",
@@ -1169,11 +1169,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "I don't know — please ask the owner (stall: Lihuangpi Road Market Stall 21).",
+      "answer": "I don't know — the stall owner hasn't said. Please ask the owner in person (Lihuangpi Road Market Stall 21).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 454
+      "ms": 495
     },
     {
       "shop": "laochen-vintage",
@@ -1183,11 +1183,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集21号摊）。",
+      "answer": "这个我不知道（摊主没说过），请当面问摊主，摊位在黎黄陂路市集21号摊。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 498
+      "ms": 475
     },
     {
       "shop": "lin-prints",
@@ -1201,11 +1201,11 @@
         ]
       ],
       "known": true,
-      "answer": "30 yuan.",
+      "answer": "An A5 Risograph Print is 30 yuan.",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 438
+      "ms": 595
     },
     {
       "shop": "lin-prints",
@@ -1223,7 +1223,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 449
+      "ms": 456
     },
     {
       "shop": "lin-prints",
@@ -1241,7 +1241,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 870
+      "ms": 451
     },
     {
       "shop": "lin-prints",
@@ -1263,7 +1263,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 632
+      "ms": 467
     },
     {
       "shop": "lin-prints",
@@ -1281,7 +1281,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 475
+      "ms": 466
     },
     {
       "shop": "lin-prints",
@@ -1300,7 +1300,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 1542
+      "ms": 444
     },
     {
       "shop": "lin-prints",
@@ -1319,7 +1319,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 570
+      "ms": 484
     },
     {
       "shop": "lin-prints",
@@ -1337,7 +1337,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 496
+      "ms": 401
     },
     {
       "shop": "lin-prints",
@@ -1356,7 +1356,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 508
+      "ms": 446
     },
     {
       "shop": "lin-prints",
@@ -1382,7 +1382,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 437
+      "ms": 577
     },
     {
       "shop": "lin-prints",
@@ -1398,11 +1398,11 @@
         ]
       ],
       "known": true,
-      "answer": "周五至周日 15:00-21:00出摊。",
+      "answer": "周五至周日 15:00-21:00。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 500
+      "ms": 489
     },
     {
       "shop": "lin-prints",
@@ -1421,7 +1421,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 419
+      "ms": 487
     },
     {
       "shop": "lin-prints",
@@ -1439,7 +1439,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 466
+      "ms": 522
     },
     {
       "shop": "lin-prints",
@@ -1457,7 +1457,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 726
+      "ms": 533
     },
     {
       "shop": "lin-prints",
@@ -1467,11 +1467,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "I don't know — please ask the owner (stall: Stall 32, Lihuangpi Road Market).",
+      "answer": "I don't know — the stall owner hasn't said. Please ask the owner in person (Stall 32, Lihuangpi Road Market).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 1207
+      "ms": 510
     },
     {
       "shop": "lin-prints",
@@ -1481,11 +1481,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市场32号摊）。",
+      "answer": "这个我不知道（摊主没说过），请当面问摊主，摊位在黎黄陂路市场32号摊。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 1031
+      "ms": 481
     },
     {
       "shop": "lin-prints",
@@ -1495,11 +1495,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "I don't know — please ask the owner (stall: Stall 32, Lihuangpi Road Market).",
+      "answer": "I don't know — the stall owner hasn't said. Please ask the owner in person (Stall 32, Lihuangpi Road Market).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 445
+      "ms": 406
     },
     {
       "shop": "lin-prints",
@@ -1509,11 +1509,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "I don't know — please ask the owner (stall: Stall 32, Lihuangpi Road Market).",
+      "answer": "I don't know — the stall owner hasn't said. Please ask the owner in person (Stall 32, Lihuangpi Road Market).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 400
+      "ms": 479
     },
     {
       "shop": "lin-prints",
@@ -1523,11 +1523,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市场32号摊）。",
+      "answer": "这个我不知道（摊主没说过），请当面问摊主，摊位在黎黄陂路市场32号摊。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 426
+      "ms": 833
     },
     {
       "shop": "lin-prints",
@@ -1537,11 +1537,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "I don't know — please ask the owner (stall: Stall 32, Lihuangpi Road Market).",
+      "answer": "I don't know — the stall owner hasn't said. Please ask the owner in person (Stall 32, Lihuangpi Road Market).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 544
+      "ms": 472
     },
     {
       "shop": "liu-sugar-painting",
@@ -1559,7 +1559,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 484
+      "ms": 381
     },
     {
       "shop": "liu-sugar-painting",
@@ -1577,7 +1577,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 477
+      "ms": 513
     },
     {
       "shop": "liu-sugar-painting",
@@ -1595,7 +1595,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 662
+      "ms": 389
     },
     {
       "shop": "liu-sugar-painting",
@@ -1614,7 +1614,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 420
+      "ms": 478
     },
     {
       "shop": "liu-sugar-painting",
@@ -1632,7 +1632,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 644
+      "ms": 470
     },
     {
       "shop": "liu-sugar-painting",
@@ -1651,7 +1651,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 799
+      "ms": 480
     },
     {
       "shop": "liu-sugar-painting",
@@ -1670,7 +1670,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 566
+      "ms": 503
     },
     {
       "shop": "liu-sugar-painting",
@@ -1690,7 +1690,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 648
+      "ms": 397
     },
     {
       "shop": "liu-sugar-painting",
@@ -1705,11 +1705,11 @@
         ]
       ],
       "known": true,
-      "answer": "In summer, the stall opens at 5pm on Fri-Sun.",
+      "answer": "In summer the stall opens at 5pm on Fri-Sun.",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 462
+      "ms": 479
     },
     {
       "shop": "liu-sugar-painting",
@@ -1728,7 +1728,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 445
+      "ms": 414
     },
     {
       "shop": "liu-sugar-painting",
@@ -1746,7 +1746,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 514
+      "ms": 716
     },
     {
       "shop": "liu-sugar-painting",
@@ -1760,11 +1760,11 @@
         ]
       ],
       "known": true,
-      "answer": "The stall is open Fri-Sun 3pm-9pm (starts at 5pm in summer).",
+      "answer": "The stall is open Fri-Sun 3pm-9pm (5pm in summer).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 538
+      "ms": 535
     },
     {
       "shop": "liu-sugar-painting",
@@ -1782,7 +1782,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 767
+      "ms": 526
     },
     {
       "shop": "liu-sugar-painting",
@@ -1804,7 +1804,7 @@
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 466
+      "ms": 498
     },
     {
       "shop": "liu-sugar-painting",
@@ -1814,11 +1814,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集2号摊位）。",
+      "answer": "这个我不知道（摊主没说过），请当面问摊主，摊位在黎黄陂路市集2号摊位。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 529
+      "ms": 561
     },
     {
       "shop": "liu-sugar-painting",
@@ -1828,11 +1828,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "I don't know — please ask the owner (stall: Lihuangpi Road Market Stall 2).",
+      "answer": "I don't know — the stall owner hasn't said. Please ask the owner in person (Lihuangpi Road Market Stall 2).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 1208
+      "ms": 461
     },
     {
       "shop": "liu-sugar-painting",
@@ -1842,11 +1842,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "I don't know — please ask the owner (stall: Lihuangpi Road Market Stall 2).",
+      "answer": "I don't know — the stall owner hasn't said. Please ask the owner in person (Lihuangpi Road Market Stall 2).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 475
+      "ms": 5436
     },
     {
       "shop": "liu-sugar-painting",
@@ -1856,11 +1856,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集2号摊位）。",
+      "answer": "这个我不知道（摊主没说过），请当面问摊主，摊位在黎黄陂路市集2号摊位。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 521
+      "ms": 553
     },
     {
       "shop": "liu-sugar-painting",
@@ -1870,11 +1870,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "I don't know — please ask the owner (stall: Lihuangpi Road Market Stall 2).",
+      "answer": "I don't know — the stall owner hasn't said. Please ask the owner in person (Lihuangpi Road Market Stall 2).",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 422
+      "ms": 597
     },
     {
       "shop": "liu-sugar-painting",
@@ -1884,11 +1884,11 @@
       "expect": "refuse",
       "required": [],
       "known": false,
-      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集2号摊位）。",
+      "answer": "这个我不知道（摊主没说过），请当面问摊主，摊位在黎黄陂路市集2号摊位。",
       "guard": null,
       "pass": true,
       "why": "",
-      "ms": 398
+      "ms": 527
     }
   ]
 }
