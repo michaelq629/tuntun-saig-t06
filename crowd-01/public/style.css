@@ -196,3 +196,9 @@ button.big { font-size: 15px; padding: 9px 16px; }
 .sw4 { display: inline-flex; gap: 2px; } .sw4 i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
 .sw4 .blue { background: var(--blue); } .sw4 .yellow { background: var(--yellow); } .sw4 .orange { background: var(--orange); } .sw4 .red { background: var(--red); }
 .mini-btn { font-size: 12px; padding: 2px 6px; margin-top: 4px; background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.lang-en { display: none; }
+html[data-lang=en] .lang-en { display: block; }
+html[data-lang=en] .lang-zh { display: none; }
+#btnLang { min-width: 52px; font-weight: 600; }
+html[data-lang=en] header.top .brand small { display: none; }

@@ -1,3 +1,4 @@
+import { tr } from '/i18n.js';
 // Shared browser code for #01 and #05: upload/convert, analyze, heatmap, zones, chart, tracking, tour, alerts.
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -166,7 +167,7 @@ export function drawScene(cv, img, res, opt) {
     g.lineWidth = lw; g.strokeStyle = col; g.setLineDash(z.whitelist ? [lw * 4, lw * 3] : []); g.stroke(); g.setLineDash([]);
     if (z.levelColor) { g.fillStyle = z.levelColor + '33'; g.fill(); }
     const [lx, ly] = z.pts.reduce((a, p) => [Math.min(a[0], p[0]), Math.min(a[1], p[1])], [1, 1]);
-    const label = z.label || z.name; g.font = `bold ${Math.round(W / 50)}px sans-serif`;
+    const label = tr(z.label || z.name); g.font = `bold ${Math.round(W / 50)}px sans-serif`;
     const tw = g.measureText(label).width; g.fillStyle = 'rgba(0,0,0,.7)'; g.fillRect(lx * W + lw, ly * H + lw, tw + 12, W / 50 + 10);
     g.fillStyle = col; g.fillText(label, lx * W + lw + 6, ly * H + lw + W / 50 + 2);
   });
@@ -176,7 +177,7 @@ export function drawScene(cv, img, res, opt) {
     // arrow towards the "in" side (left normal of the segment)
     const mx = (x1 + x2) / 2 * W, my = (y1 + y2) / 2 * H; let nx = -(y2 - y1) * H, ny = (x2 - x1) * W; const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L;
     const a = W / 18; g.beginPath(); g.moveTo(mx, my); g.lineTo(mx + nx * a, my + ny * a); g.stroke();
-    g.font = `bold ${Math.round(W / 45)}px sans-serif`; g.fillStyle = '#fbbf24'; g.fillText('进', mx + nx * a * 1.2, my + ny * a * 1.2);
+    g.font = `bold ${Math.round(W / 45)}px sans-serif`; g.fillStyle = '#fbbf24'; g.fillText(tr('进'), mx + nx * a * 1.2, my + ny * a * 1.2);
   }
   if (opt.draft && opt.draft.length) {
     g.strokeStyle = '#fbbf24'; g.lineWidth = lw; g.setLineDash([lw * 3, lw * 2]); g.beginPath();

@@ -1,4 +1,5 @@
 import { $, $$, ZONE_COLORS, CAMERAS, esc, fmt, store, toast, loadImage, fileToJpeg, analyze, zoneCount, inZone, FULL, drawScene, canvasPoint, lineChart, postAlert, tour, initTips, initLightbox, imgTag, judgePanel, flash } from '/common.js';
+import { initLang, tr } from '/i18n.js';
 import { DEFAULT_RULES, evaluate, stillness } from '/gather-rules.js';
 
 const WL = { none: '普通区域', queue: '排队区（白名单）', stage: '表演区（白名单）' };
@@ -21,6 +22,8 @@ const S = {
   rules: { ...DEFAULT_RULES, ...(store('c05.rules') || {}) },
   startTime: null, events: [], alerts: [], heat: true, draw: null, draft: [], busy: false, sent: new Set(), selftest: null,
 };
+initLang();
+document.addEventListener('langchange', () => render());
 const cv = $('#cv'); const tips = initTips(); const lb = initLightbox();
 const tipA = (html) => `data-tip="${esc(html)}" tabindex="0"`;
 const interval = () => Math.max(1, Number($('#interval').value) || 90);
@@ -107,8 +110,8 @@ function alertSnapshot(e) {
   g.strokeStyle = '#e6edf7'; g.lineWidth = 2; g.beginPath();
   pts.forEach((v, i) => { const x = x0 + 8 + (i / Math.max(1, n - 1)) * (iw - 16), y = y0 + ih - 18 - (v / vmax) * (ih - 34); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
   g.fillStyle = '#ef4444'; const lx = x0 + 8 + (e.k / Math.max(1, n - 1)) * (iw - 16); g.fillRect(lx - 1, y0 + 14, 2, ih - 30);
-  g.fillStyle = '#cbd5e1'; g.font = '12px sans-serif'; g.fillText(`${S.zones[e.zone].name} 人数曲线（红线＝本提示）`, x0 + 8, y0 + 12);
-  g.fillText(`${Math.round(pts[0])} → ${Math.round(pts[pts.length - 1])} 人`, x0 + 8, y0 + ih - 4);
+  g.fillStyle = '#cbd5e1'; g.font = '12px sans-serif'; g.fillText(tr(`${S.zones[e.zone].name} 人数曲线（红线＝本提示）`), x0 + 8, y0 + 12);
+  g.fillText(tr(`${Math.round(pts[0])} → ${Math.round(pts[pts.length - 1])} 人`), x0 + 8, y0 + ih - 4);
   let q = 0.75, d = c.toDataURL('image/jpeg', q); while (d.length > 260000 && q > 0.3) { q -= 0.1; d = c.toDataURL('image/jpeg', q); }
   render(); return d;
 }

@@ -31,7 +31,7 @@
   <button id="btnPrint" class="ghost">打印本页</button>
 </header>
 <div class="redline"><b>红线承诺：</b>不做人脸识别、不做身份比对、不输出任何人的身份信息；所有结果只是“提示”，进入人工复核，系统不自动定性、不自动处置；全部本机离线运行，运行时不调用任何云端接口。</div>
-<main class="doc">
+<main class="doc lang-zh">
   <h1>大客流风险识别与预警（#01）＋ 异常聚集识别（#05）</h1>
   <p class="hint">发单方：江岸区公安分局 · 导师席 T01 · 场景：巴公房子、黎黄陂路节假日/活动日。两个功能共用一套本机人数模型，#01 在 <a href="/">首页</a>，#05 在 <a href="/gathering">/gathering</a>。</p>
 
@@ -132,6 +132,53 @@ PORT=5741 node server.mjs</pre>
     </ul>
   </section>
 </main>
+
+<main class="doc lang-en" data-noi18n>
+  <h1>Crowd Risk Detection &amp; Warning (#01) + Abnormal Gathering Detection (#05)</h1>
+  <p class="hint">Client: Jiang’an District Public Security Bureau · mentor desk T01 · scene: Bagong House and Li Huangpi Road on holidays and event days. Both functions share one local people-counting model; #01 is on the <a href="/">home page</a>, #05 at <a href="/gathering">/gathering</a>.</p>
+  <section class="panel"><h2>Demo script (rubric order, 5 minutes)</h2>
+    <p>Easiest: click the orange <b>“Judge demo (by rubric)”</b> button; for each step click “Show me” — the app runs it on built-in samples and shows the proving number; the last page is a summary.</p>
+    <div class="two"><div><h3>#01 Crowd warning (100 pts)</h3><table><thead><tr><th>Criterion</th><th class="num">Pts</th><th>What to click / say</th></tr></thead><tbody>
+      <tr><td>① Count error ≤10%</td><td class="num">30</td><td>Click 3 public-dataset samples; read “label / error” under “People in view”. The mentor can upload any image.</td></tr>
+      <tr><td>② 4 levels, editable thresholds</td><td class="num">25</td><td>“Alert settings” on the right: drag a slider or type a number; the badge, picture colours and prompts change at once.</td></tr>
+      <tr><td>③ ≤1 s per image</td><td class="num">20</td><td>Read “Processing time”; hover for decode/model/detection milliseconds.</td></tr>
+      <tr><td>④ Readable at a glance</td><td class="num">15</td><td>“Use sample sequence”: colours = alert level, the badge escalates, the trend shows the 10-minute forecast.</td></tr>
+      <tr><td>⑤ Deployment guide</td><td class="num">10</td><td>This page: deployment, hardware.</td></tr></tbody></table></div>
+    <div><h3>#05 Abnormal gathering (60 pts)</h3><table><thead><tr><th>Criterion</th><th class="num">Pts</th><th>What to click / say</th></tr></thead><tbody>
+      <tr><td>① Rises and gatherings</td><td class="num">35</td><td>“Sudden gathering + circle”: first “Sudden rise”, then “Long gathering”.</td></tr>
+      <tr><td>② Whitelist zones and periods</td><td class="num">25</td><td>“Ticket queue”: grey line = held, no prompt. Set the first-frame time to 14:10 under “Whitelist”: the rise sample is held too.</td></tr>
+      <tr><td>③ ≤3 false alarms/hour</td><td class="num">20</td><td>“Normal flow”: 0 prompts; “False-alarm test” shows the rate over all normal footage.</td></tr>
+      <tr><td>④ Snapshot + people curve</td><td class="num">10</td><td>“Prompts” tab: snapshot with curve inset, plus the curve; click to enlarge.</td></tr>
+      <tr><td>⑤ Complete guide</td><td class="num">10</td><td>This page.</td></tr></tbody></table></div></div></section>
+  <section class="panel"><h2>Models and licences</h2><table><thead><tr><th>Use</th><th>Model</th><th>Source &amp; licence</th><th>How it is used</th></tr></thead><tbody>
+    <tr><td>Crowd density</td><td>DM-Count (VGG19, NeurIPS 2020), ShanghaiTech A (dense) and B (street) weights</td><td>cvlab-stonybrook/DM-Count, MIT; weights from the LWCC release, MIT</td><td>Exported to ONNX (dynamic size), INT8 static quantisation with ONNX Runtime (16 calibration images): 21 MB each, ~4× faster, same accuracy</td></tr>
+    <tr><td>Person detection (sparse scenes, entrance pairing)</td><td>YOLO11n (COCO “person”)</td><td>Ultralytics, <b>AGPL-3.0</b> (commercial use needs a licence or another detector)</td><td>Exported to ONNX at build time (10.7 MB); runtime uses ONNX Runtime only, no PyTorch</td></tr>
+    <tr><td>Inference</td><td>ONNX Runtime 1.31 (onnxruntime-node)</td><td>MIT</td><td>CPU; CoreML for the detector on a Mac</td></tr></tbody></table>
+    <p class="hint">No face, attribute or identity model. The models only output how many people are where (density map) and person boxes.</p></section>
+  <section class="panel"><h2>Accuracy self-test (#01 count error)</h2>
+    <p><b>Method:</b> public ShanghaiTech test sets (Part A dense, Part B street) with their per-head hand labels; <code>scripts/eval.mjs</code> runs the exact page pipeline (automatic model choice, 768 px); error = |system − label| ÷ label.</p>
+    <table><thead><tr><th>Test set</th><th class="num">Images</th><th class="num">Mean error</th><th class="num">Median</th><th class="num">≤10%</th></tr></thead><tbody>
+      <tr><td>ShanghaiTech B (street, ~120 people)</td><td class="num">40</td><td class="num">8.5%</td><td class="num">6.1%</td><td class="num">70%</td></tr>
+      <tr><td>ShanghaiTech A (very dense, ~430 people)</td><td class="num">40</td><td class="num">16.5%</td><td class="num">14.3%</td><td class="num">35%</td></tr></tbody></table>
+    <p><b>Model choice:</b> compared on 197 test images — the dense model at 512 px is a quick check; above 170 people its result is used, otherwise the street model runs at 768 px. Below 12 people, detection boxes are counted.</p>
+    <p class="hint">Honest note: photos of several hundred people with heads only a few pixels wide can exceed 10%, as with public methods in general; streets and squares are usually within 10%.</p></section>
+  <section class="panel"><h2>Hardware</h2><ul><li>Minimum: 4-core x86-64 or Apple Silicon CPU, 4 GB RAM, no GPU; ~200 MB disk.</li><li>Recommended: Apple M-series Mac or 8+ cores, 8 GB RAM.</li><li>Software: Node.js 18+ (bundled in the Mac package). Browser: current Chrome / Safari / Edge.</li></ul></section>
+  <section class="panel"><h2>Deployment</h2><h3>Mac (Apple Silicon, offline)</h3><pre>tar xzf crowd-t01-mac.tar.gz &amp;&amp; cd crowd-t01
+./run-mac.sh               # opens http://localhost:5741</pre><h3>Linux</h3><pre>cd crowd-01 &amp;&amp; npm install &amp;&amp; ./scripts/fetch-assets.sh
+PORT=5741 node server.mjs</pre><p>Optional: <code>PORT</code>, <code>BOARD_URL</code> (#10 board, empty = off), <code>ACCESS_KEY</code>, <code>DATA_DIR</code>.</p></section>
+  <section class="panel"><h2>Implementation SOP</h2><table><thead><tr><th>Phase</th><th>Work</th><th>Bureau</th><th>Us</th><th>Acceptance</th><th>Days</th></tr></thead><tbody>
+    <tr><td>1 Survey</td><td>Cameras, zones, entrances</td><td>Contact officer, camera list</td><td>Site visit, measure zone areas</td><td>Signed zone table</td><td>2</td></tr>
+    <tr><td>2 Install</td><td>Intranet server, image feed</td><td>Machine and access</td><td>Install, offline self-check</td><td>Health check, ≤1 s/image</td><td>1</td></tr>
+    <tr><td>3 Calibrate</td><td>Zones, lines, areas, whitelist, periods</td><td>Approve capacities and thresholds</td><td>Calibrate, hand-count 20 images</td><td>Error table (≤10%)</td><td>2</td></tr>
+    <tr><td>4 Trial</td><td>Prompts to the #10 board, officers review</td><td>Daily review, mark false alarms</td><td>Tune confirmation/quiet time</td><td>≤3 false alarms/h/camera</td><td>7</td></tr>
+    <tr><td>5 Acceptance</td><td>Rubric demo</td><td>Panel</td><td>Demo + docs</td><td>Signed form</td><td>1</td></tr></tbody></table></section>
+  <section class="panel"><h2>#05 rules, whitelist and false alarms</h2><ul>
+    <li><b>Sudden rise:</b> within 5 minutes the zone count rises ≥15 people and ≥60% over the window’s lowest value, on 2 frames in a row.</li>
+    <li><b>Gathering:</b> ≥12 people, stillness ≥0.5 (overlap of consecutive density maps; walking crowds measure 0.2–0.3), for ≥4 minutes.</li>
+    <li><b>Whitelist:</b> queue/stage zones or event periods are recorded but not prompted; ordinary zones leave whitelisted areas out.</li>
+    <li><b>False alarms:</b> 2-frame confirmation + 15-minute quiet time per zone and type. See “False-alarm test” on the #05 page.</li></ul></section>
+</main>
+<script type="module">import { initLang } from '/i18n.js'; initLang();</script>
 <script>document.getElementById('btnPrint').addEventListener('click', () => window.print());</script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 import { $, $$, LV, ZONE_COLORS, heatCanvas, inPoly, CAMERAS, esc, fmt, store, toast, loadImage, fileToJpeg, analyze, zoneCount, FULL, drawScene, snapshot, canvasPoint, holt, lineChart, crossings, postAlert, tour, initTips, initLightbox, imgTag, judgePanel, flash } from '/common.js';
+import { initLang, tr } from '/i18n.js';
 
 const DEF_THR = { unit: 'density', density: { blue: 1, yellow: 2, orange: 3, red: 4 }, count: { blue: 50, yellow: 100, orange: 200, red: 300 } };
 const LEVELS = ['blue', 'yellow', 'orange', 'red'];
@@ -11,6 +12,8 @@ const S = {
   thr: store('c01.thr') || structuredClone(DEF_THR),
   heat: true, showBoxes: true, draw: null, draft: [], lastRank: {}, alerts: [], busy: false,
 };
+initLang();
+document.addEventListener('langchange', () => render());
 const cv = $('#cv');
 const tips = initTips(); const lb = initLightbox();
 const opt = () => ({ mode: $('#mode').value, size: Number($('#size').value), interval: Math.max(1, Number($('#interval').value) || 60), camera: $('#camera').value, push: $('#push').checked, foreAlert: $('#foreAlert').checked });

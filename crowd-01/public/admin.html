@@ -34,6 +34,8 @@
 </main>
 <script type="module">
 import { $, esc, fmt, initTips, initLightbox, imgTag } from '/common.js';
+import { initLang } from '/i18n.js';
+initLang();
 initTips(); initLightbox();
 const LVZ = { red: '红', orange: '橙', yellow: '黄', blue: '蓝', info: '预测' };
 let all = [];
