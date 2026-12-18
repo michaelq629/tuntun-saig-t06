@@ -123,7 +123,7 @@ export function sopStep(l: LineInfo, ctx: { owner: string; human: string; succes
       return { work: includes(l, ctx.diy), who: `${us}部署；贵方IT提供服务器和内网权限`, deliverable: "部署在贵方服务器上的服务和部署文档", accept: "断开外网后照常工作，数据不出公司" };
     case "tests":
     case "ncTests":
-      return { work: `${includes(l, ctx.diy)}。验证方法：${ctx.successCheck}${ctx.testSize ? `测试样本最近约${ctx.testSize}个（算法见上文）` : ""}`, who: `${us}测试；贵方${ctx.owner}给结果打分`, deliverable: "测试记录和问题清单", accept: "达到需求说明里约定的通过标准" };
+      return { work: `${includes(l, ctx.diy)}。验证方法：${ctx.successCheck.replace(/[。；]?$/, "。")}${ctx.testSize ? `测试样本取最近约${ctx.testSize}个（算法见上文）。` : ""}`, who: `${us}测试；贵方${ctx.owner}给结果打分`, deliverable: "测试记录和问题清单", accept: "达到需求说明里约定的通过标准" };
     case "pilot":
     case "ncTraining":
       return { work: `${includes(l)}。${ctx.pilot ? `试运行范围：${ctx.pilot}` : ""}`, who: `双方；贵方${ctx.owner}组织员工参加`, deliverable: "培训记录、使用手册、运维说明", accept: "贵方书面确认可以正式使用" };

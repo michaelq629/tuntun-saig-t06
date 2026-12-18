@@ -43,7 +43,15 @@ await page.screenshot({ path: resolve(out, `4-ready-${tag}.png`) });
 const href = await page.getAttribute("#result a.ghost", "href");
 const report = await browser.newPage({ viewport: { width: 1000, height: 1400 } });
 await report.goto(base + href);
-await report.screenshot({ path: resolve(out, `5-report-${tag}.png`), fullPage: true });
+// 5：第1个智能体（开发明细“包括什么”和每月费用算式）；6：实施SOP
+await report.locator(".agent").first().screenshot({ path: resolve(out, `5-agent-price-${tag}.png`) });
+const box = await report.evaluate(() => {
+  const hs = [...document.querySelectorAll("h2")];
+  const a = hs.find((h) => h.textContent!.includes("实施SOP"))!.getBoundingClientRect();
+  const b = hs.find((h) => h.textContent!.includes("价格是怎么算出来的"))!.getBoundingClientRect();
+  return { y: a.top + window.scrollY - 8, h: b.top - a.top };
+});
+await report.screenshot({ path: resolve(out, `6-sop-${tag}.png`), fullPage: true, clip: { x: 0, y: box.y, width: 1000, height: Math.min(box.h, 3000) } });
 
 const [download] = await Promise.all([page.waitForEvent("download"), page.click("#result a.primary")]);
 const pdfPath = resolve(out, `download-${tag}.pdf`);

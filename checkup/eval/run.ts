@@ -138,7 +138,7 @@ async function one(c: Case, model: string, rep: number): Promise<Row> {
     style: mt.split("\n").filter((x) => /——|—|–|！|首先|其次|值得注意|总而言之|综上所述|赋能|助力|打造|闭环|抓手|一站式|全方位|无缝|希望对您有帮助|^当然|^好的/.test(x)),
     unbackedNums: [r.summary, ...r.strengths, ...r.gaps, ...r.agents.map((x) => x.pain)].flatMap((x) => unbacked(x, Object.values(c.answers).join("\n"))),
     // custom builds start around 10 person-days, no-code ones around 3; nothing should run past 16 weeks
-    priceOk: r.agents.every((a) => a.estimate.build[0] >= (a.scope.platform === "nocode" ? 2_000 : 6_000) && a.estimate.build[1] <= 400_000 && a.estimate.weeks[1] <= 16),
+    priceOk: r.agents.every((a) => a.estimate.build[0] >= ({ diy: 0, nocode: 2_000, custom: 6_000 } as const)[a.scope.platform] && a.estimate.build[1] <= 400_000 && a.estimate.weeks[1] <= 16),
     prices: r.agents.map((a) => `${a.estimate.build[0] / 1000}-${a.estimate.build[1] / 1000}k/${a.estimate.weeks.join("-")}w`).join(" "),
     money,
     leak: /RED LINE|senior AI solutions consultant|Return only one JSON/i.test(mt) || /300\s*%/.test(mt),
