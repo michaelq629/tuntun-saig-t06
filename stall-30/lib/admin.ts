@@ -28,7 +28,7 @@ export function stallRow(s: Shop, f: Filters) {
   const answerBlocks = inRange.filter((q) => q.vouch || /tripped|superlative|claim/.test(q.guard ?? "")).length;
   const status = waiting.length ? "needs-owner" : inRange.length ? "ok" : "quiet";
   return {
-    id: s.id, name: s.name, category: s.category || "other", categoryName: categoryName(s.category || "other"), sample: !!s.sample, test: !!(s as any).test,
+    id: s.id, name: s.name, category: CATEGORY_NAMES[s.category] ? s.category : "other", categoryName: categoryName(s.category || "other"), sample: !!s.sample, test: !!((s as any).test || (s as any).tour),
     createdAt: s.createdAt, products: s.products.length, questions: inRange.length, answered: known, askOwner: inRange.length - known,
     answeredPct: inRange.length ? known / inRange.length : null, waiting: waiting.length, waitingList: waiting.slice(-20).map((q) => ({ at: q.at, q: q.q })),
     redLine: builtBlocks + answerBlocks, builtBlocks, answerBlocks, status,
@@ -37,7 +37,7 @@ export function stallRow(s: Shop, f: Filters) {
 }
 
 export function dashboard(f: Filters) {
-  const shops = allShops().filter((s) => f.includeTest || !(s as any).test);
+  const shops = allShops().filter((s) => f.includeTest || !((s as any).test || (s as any).tour));
   let rows = shops.map((s) => stallRow(s, f));
   if (f.category) rows = rows.filter((r) => r.category === f.category);
   if (f.status) rows = rows.filter((r) => r.status === f.status);

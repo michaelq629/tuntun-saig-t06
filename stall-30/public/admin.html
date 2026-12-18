@@ -41,7 +41,7 @@ function loginText() {
   $("loginTitle").textContent = L("市集管理后台", "Organiser dashboard");
   $("loginWhy").textContent = L("给市集方（数命SPU社区）看全部摊位：有多少摊位在线、游客问了多少、多少问题在等摊主回答，并能导出 Excel。", "For the market organiser: every stall at a glance — how many are live, how many visitor questions, how many wait for the owner — with an Excel export.");
   $("pinLabel").textContent = L("市集方 PIN", "Organiser PIN");
-  $("pinHint").textContent = L("演示版 PIN 是 2026（正式使用时由市集方在服务器上设置）。", "Demo PIN: 2026 (in real use the organiser sets it on the server).");
+  $("pinHint").textContent = pageData().demoPin ? L("演示版 PIN 是 2026（正式使用时由市集方在服务器上设置）。", "Demo PIN: 2026 (in real use the organiser sets it on the server).") : L("PIN 由市集方设置。", "The organiser sets the PIN.");
   $("enter").textContent = L("进入后台", "Open dashboard");
   $("logout").textContent = L("退出", "Sign out");
 }
@@ -74,7 +74,7 @@ function render() {
     <form class="card filters" id="filters">
       <label>${L("开始日期", "From")}<input type="date" id="fFrom" value="${f.from}"></label>
       <label>${L("结束日期", "To")}<input type="date" id="fTo" value="${f.to}"></label>
-      <label>${L("类别", "Category")}<select id="fCat"><option value="">${L("全部", "All")}</option>${data.categories.map((c) => `<option value="${c.id}"${f.category === c.id ? " selected" : ""}>${L(c.name[0], c.name[1])}</option>`).join("")}</select></label>
+      <label>${L("类别", "Category")}<select id="fCat"><option value="">${L("全部", "All")}</option>${data.categories.map((c) => `<option value="${escHtml(c.id)}"${f.category === c.id ? " selected" : ""}>${L(c.name[0], c.name[1])}</option>`).join("")}</select></label>
       <label>${L("状态", "Status")}<select id="fStatus"><option value="">${L("全部", "All")}</option>${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${f.status === k ? " selected" : ""}>${L(v[0], v[1])}</option>`).join("")}</select></label>
       <label style="display:flex;gap:6px;align-items:center;min-height:40px"><input type="checkbox" id="fTest"${f.includeTest ? " checked" : ""}> ${L("包括测试摊位", "Include test stalls")}</label>
       <button type="submit" class="primary" id="apply">${L("应用筛选", "Apply filters")}</button>
@@ -94,7 +94,7 @@ function render() {
       <tr><td><a href="/s/${r.id}" data-act="stall-page">${escHtml(I18N.pick(r.name))}</a>${r.sample ? ` <span class="pill">${L("示例", "sample")}</span>` : ""}${r.test ? ` <span class="pill">${L("测试", "test")}</span>` : ""}</td>
         <td>${L(r.categoryName[0], r.categoryName[1])}</td><td><span class="pill ${r.status === "needs-owner" ? "bad" : r.status === "ok" ? "ok" : ""}">${L(...STATUS[r.status])}</span></td>
         <td>${r.products}</td><td>${r.questions}</td><td>${pct(r.answeredPct)}</td><td>${r.waiting}</td><td>${r.redLine}</td>
-        <td><button type="button" data-drill="${r.id}">${open.has(r.id) ? L("收起", "Hide") : L("看问题", "Questions")}</button></td></tr>
+        <td><button type="button" data-drill="${escHtml(r.id)}">${open.has(r.id) ? L("收起", "Hide") : L("看问题", "Questions")}</button></td></tr>
       ${open.has(r.id) ? `<tr class="drill"><td colspan="9"><b class="small">${L("等摊主回答的问题", "Questions waiting for the owner")}</b>${r.waitingList.length ? `<ul class="small">${r.waitingList.map((q) => `<li>${escHtml(q.q)} <span class="tiny">${q.at.slice(0, 16).replace("T", " ")}</span></li>`).join("")}</ul>` : `<p class="small">${L("没有等待回答的问题。", "No questions waiting.")}</p>`}
         <p class="tiny">${L(`开店时删掉的夸大或编造内容 ${r.builtBlocks} 处；拒绝替摊主确认夸大说法的回答 ${r.answerBlocks} 个。摊主的私人链接不在这里显示。`, `Hype or invented content removed at build time: ${r.builtBlocks}; answers that refused to confirm a boast: ${r.answerBlocks}. Owners' private links are never shown here.`)}</p></td></tr>` : ""}`).join("") : `<tr><td colspan="9" class="small">${L("没有符合筛选的摊位。", "No stalls match the filters.")}</td></tr>`}
     </table></div>

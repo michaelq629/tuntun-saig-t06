@@ -12,8 +12,17 @@ import { transcribe, SttError, STT_MAX_BYTES } from "./lib/stt.ts";
 import { dashboard, exportXlsx, type Filters } from "./lib/admin.ts";
 import { readOptions } from "./lib/generate.ts";
 
-// The market organiser's PIN for /admin. Set ADMIN_PIN in the environment; the demo default is 2026.
+// The market organiser's PIN for /admin. Set ADMIN_PIN in the environment. Without it the server runs in demo
+// mode with PIN 2026, and only then does the PIN screen show that hint (so judges can get in unaided).
+const DEMO_PIN = !process.env.ADMIN_PIN;
 const ADMIN_PIN = process.env.ADMIN_PIN ?? "2026";
+// Automated checks mark their traffic as test traffic with a secret kept outside the repo; a visitor can't.
+const TEST_KEY = (() => { try { return readFileSync(process.env.STALL_TEST_KEY_FILE ?? join(ROOT, "..", "..", "data", "stall-test-key"), "utf8").trim(); } catch { return ""; } })();
+const isTestTraffic = (req: IncomingMessage) => {
+  const h = req.headers["x-stall-test"];
+  if (!TEST_KEY || typeof h !== "string" || h.length !== TEST_KEY.length) return false;
+  return timingSafeEqual(Buffer.from(h), Buffer.from(TEST_KEY));
+};
 const pinFails = new Map<string, number[]>();
 function pinOk(req: IncomingMessage, pin: unknown): "ok" | "bad" | "locked" {
   const ip = clientIp(req), now = Date.now();
@@ -27,7 +36,7 @@ function pinOk(req: IncomingMessage, pin: unknown): "ok" | "bad" | "locked" {
 }
 const readFilters = (b: any): Filters => ({
   from: /^\d{4}-\d{2}-\d{2}$/.test(b.from ?? "") ? b.from : undefined, to: /^\d{4}-\d{2}-\d{2}$/.test(b.to ?? "") ? b.to : undefined,
-  category: typeof b.category === "string" && b.category ? b.category.slice(0, 20) : undefined,
+  category: ["handmade", "snack", "vintage", "print", "artisan", "other"].includes(b.category) ? b.category : undefined,
   status: ["needs-owner", "ok", "quiet"].includes(b.status) ? b.status : undefined, includeTest: b.includeTest === true,
 });
 
@@ -112,7 +121,7 @@ const server = createServer(async (req, res) => {
   try {
     if (req.method === "GET") {
       if (p === "/") return send(res, 200, page("index.html", { samples: samples().map((s) => ({ id: s.id, name: s.name, tagline: s.tagline, emoji: s.emoji, liveMs: s.liveMs, genMs: s.genMs, products: s.products.length })) }), TYPES[".html"]);
-      if (p === "/admin") return send(res, 200, page("admin.html"), TYPES[".html"]);
+      if (p === "/admin") return send(res, 200, page("admin.html", { demoPin: DEMO_PIN }), TYPES[".html"]);
       if (p === "/new") return send(res, 200, page("new.html", { base: BASE }), TYPES[".html"]);
       if (p === "/sop") {
         const f = join(ROOT, "eval", "results.json");
@@ -167,8 +176,9 @@ const server = createServer(async (req, res) => {
         const g = await generateShop(sentences);
         if (!g.products.length) return err(res, 422, "没听到具体商品，请在第二句说出卖什么、多少钱。", "No products heard — please say what you sell and the prices in sentence 2.");
         const id = randomBytes(4).toString("hex");
-        const test = b.test === true || req.headers["x-stall-test"] === "1";
-        const shop: Shop = { ...g, id, extraFacts: [], createdAt: new Date().toISOString(), liveMs: null, ownerKey: randomBytes(8).toString("hex"), options: readOptions(b.options), ...(test ? { test: true } : {}) };
+        const test = isTestTraffic(req);
+        // A shop built during the guided tour is marked "tour" (shown with the test stalls, never deleted).
+        const shop: Shop = { ...g, id, extraFacts: [], createdAt: new Date().toISOString(), liveMs: null, ownerKey: randomBytes(8).toString("hex"), options: readOptions(b.options), ...(test ? { test: true } : {}), ...(b.tour === true ? { tour: true } : {}) };
         saveShop(shop);
         console.log(`shop ${id} live, model ${shop.model}, ${shop.genMs} ms`);
         return json(res, 200, { id, url: shopUrl(id), path: `/s/${id}`, ownerKey: shop.ownerKey, name: shop.name, genMs: shop.genMs, check: shop.check, options: shop.options });
@@ -238,7 +248,7 @@ const server = createServer(async (req, res) => {
         const q = String(b.q ?? "").trim().slice(0, 500);
         if (!q) return err(res, 400, "请先输入问题。", "Please type a question first.");
         const r = await answer(s, q, b.lang === "en" ? "en" : ("zh" as Lang));
-        logQuestion(s.id, { q, ...r, ...(req.headers["x-stall-test"] === "1" ? { test: true } : {}) });
+        logQuestion(s.id, { q, ...r, ...(isTestTraffic(req) ? { test: true } : {}) });
         return json(res, 200, r);
       }
       m = p.match(/^\/api\/shops\/([a-z0-9-]+)\/facts$/);

@@ -12,7 +12,7 @@ cd app && npm install && (cd stall-30 && npm install)
 PUBLIC_BASE_URL=http://localhost:5730 node --import tsx stall-30/server.ts   # http://localhost:5730
 ```
 - Needs Node 22, the xAI token in `../data/xai-token` (read at runtime, never committed), `ffmpeg`, and a local whisper.cpp server on `127.0.0.1:8910` for voice input.
-- Environment: `PORT` (5730), `PUBLIC_BASE_URL` (used in QR codes), `ADMIN_PIN` (2026), `XAI_TOKEN_FILE`, `WHISPER_URL`, `FFMPEG`.
+- Environment: `PORT` (5730), `PUBLIC_BASE_URL` (used in QR codes), `ADMIN_PIN` (unset = demo mode with PIN 2026, shown on the PIN screen), `STALL_TEST_KEY_FILE`, `XAI_TOKEN_FILE`, `WHISPER_URL`, `FFMPEG`.
 
 ## Structure
 | Path | What it is |
@@ -40,4 +40,4 @@ BASE=http://localhost:5730 node --import tsx stall-30/scripts/buttons.ts   # eve
 BASE=http://localhost:5730 node --import tsx stall-30/scripts/messy.ts     # double taps, offline, refresh, bad input
 BASE=http://localhost:5730 node --import tsx stall-30/scripts/monkey.ts    # 300 random taps per language
 ```
-Automated checks send `x-stall-test: 1`, so their shops and questions are flagged as test traffic and left out of the organiser's numbers.
+Automated checks send an `x-stall-test` header carrying a secret kept outside the repo (`../data/stall-test-key`), so their shops and questions are flagged as test traffic and left out of the organiser's numbers. A visitor cannot set that flag. Shops built during the guided tour are marked "tour" and are grouped with the test stalls (the dashboard's "include test stalls" box shows them).

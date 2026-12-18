@@ -213,7 +213,7 @@ $("form").addEventListener("submit", async (ev) => {
   const btn = $("create"); btn.disabled = true; btn.dataset.i = "creating"; btn.textContent = t("creating");
   const mark = progress(true);
   try {
-    const r = await fetch("/api/shops", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sentences, options: opts, test: TOUR.get() > 0 }) });
+    const r = await fetch("/api/shops", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sentences, options: opts, tour: TOUR.get() > 0 }) });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw Object.assign(new Error("server"), { server: data.error });
     mark(4);

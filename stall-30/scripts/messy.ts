@@ -145,7 +145,7 @@ for (const lang of ["zh", "en"]) {
 
 // 8. API edge cases (no browser).
 const j = async (path: string, init?: RequestInit) => { const r = await fetch(BASE + path, init); return { status: r.status, body: await r.json().catch(() => null) }; };
-const post = (path: string, body: string) => j(path, { method: "POST", headers: { "content-type": "application/json", "x-stall-test": "1" }, body });
+const post = (path: string, body: string) => j(path, { method: "POST", headers: { "content-type": "application/json", "x-stall-test": TEST_KEY }, body });
 let r = await post("/api/shops", JSON.stringify({ sentences: ["a".repeat(30000), "b", "c"] }));
 check(r.status === 413 && !!r.body?.error?.zh && !!r.body?.error?.en, "API: oversized body → 413 with a zh+en message", JSON.stringify(r));
 r = await post("/api/shops", "{not json");
@@ -165,7 +165,7 @@ check(r.status === 404 && !!r.body?.error?.en, "API: asking a shop that doesn't 
 r = await post("/api/shops/amei-leather/ask", JSON.stringify({ q: "   " }));
 check(r.status === 400, "API: empty question → 400");
 // Speech-to-text API (real Whisper on our own server).
-const raw = (path: string, body: Buffer, type = "audio/webm") => fetch(BASE + path, { method: "POST", headers: { "content-type": type, "x-stall-test": "1" }, body }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) }));
+const raw = (path: string, body: Buffer, type = "audio/webm") => fetch(BASE + path, { method: "POST", headers: { "content-type": type, "x-stall-test": TEST_KEY }, body }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) }));
 r = await raw("/api/stt?lang=zh", Buffer.alloc(3 * 1024 * 1024, 1));
 check(r.status === 413 && !!r.body?.error?.zh && !!r.body?.error?.en, "STT: recording over 2 MB → 413 with a zh+en message", JSON.stringify(r).slice(0, 200));
 r = await raw("/api/stt?lang=zh", Buffer.alloc(5000, 7));

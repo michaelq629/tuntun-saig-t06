@@ -21,7 +21,8 @@ export type Shop = ShopText & {
   check: { passed: boolean; attempts: number; removed: Issue[]; firstDraft?: Issue[]; ownerBoasts?: string[] };
   ownerKey?: string; sample?: boolean;
   options?: ShopOptions; // what the owner chose before building (can be changed and rebuilt)
-  test?: boolean; // built by an automated test or the guided tour: hidden from the organiser's numbers by default
+  test?: boolean; // built by an automated check (secret header): hidden from the organiser's numbers by default
+  tour?: boolean; // built during the guided tour on the sample: grouped with the test stalls by default
 };
 
 const SYSTEM = `You turn a market-stall owner's three sentences into a small bilingual shop page for tourists at the Lihuangpi Road (黎黄陂路) market in Hankou, Wuhan.
@@ -56,7 +57,7 @@ const bi = (v: any): Bi => {
 function normalize(d: any): Omit<Shop, "id" | "sentences" | "extraFacts" | "createdAt" | "genMs" | "liveMs" | "model" | "check"> {
   return {
     name: bi(d.name), tagline: bi(d.tagline), owner: bi(d.owner), about: bi(d.about),
-    category: String(d.category ?? "other"), emoji: String(d.emoji ?? "🛍️").slice(0, 8),
+    category: ["handmade", "snack", "vintage", "print", "artisan", "other"].includes(d.category) ? d.category : "other", emoji: String(d.emoji ?? "🛍️").slice(0, 8),
     location: bi(d.location), hours: bi(d.hours), payment: bi(d.payment), contact: bi(d.contact),
     products: (Array.isArray(d.products) ? d.products : []).slice(0, 12).map((p: any) => ({
       name: bi(p.name), price: p.price == null || p.price === "" || Number.isNaN(Number(p.price)) ? null : Number(p.price),
