@@ -1,0 +1,96 @@
+{
+ "title": {
+  "zh": "小汽车从街口驶入步行街",
+  "en": "A car drives into the walking street"
+ },
+ "camera": "C01",
+ "interval": 0.5,
+ "sequence": true,
+ "source": {
+  "zh": "xAI Grok Imagine 生成的 8 秒视频，每秒取 2 帧（scripts/gen-sequences.mjs），非真实监控。",
+  "en": "8-second video generated with xAI Grok Imagine, 2 frames per second (scripts/gen-sequences.mjs); not real surveillance."
+ },
+ "zones": [
+  {
+   "type": "noentry",
+   "points": [
+    [
+     0.2,
+     0.58
+    ],
+    [
+     0.8,
+     0.58
+    ],
+    [
+     0.98,
+     1
+    ],
+    [
+     0.02,
+     1
+    ]
+   ]
+  }
+ ],
+ "label": {
+  "by": "hand, from frame sheets",
+  "events": [
+   {
+    "from": 9,
+    "to": 15,
+    "zone": 0
+   }
+  ]
+ },
+ "items": [
+  {
+   "file": "f00.jpg"
+  },
+  {
+   "file": "f01.jpg"
+  },
+  {
+   "file": "f02.jpg"
+  },
+  {
+   "file": "f03.jpg"
+  },
+  {
+   "file": "f04.jpg"
+  },
+  {
+   "file": "f05.jpg"
+  },
+  {
+   "file": "f06.jpg"
+  },
+  {
+   "file": "f07.jpg"
+  },
+  {
+   "file": "f08.jpg"
+  },
+  {
+   "file": "f09.jpg"
+  },
+  {
+   "file": "f10.jpg"
+  },
+  {
+   "file": "f11.jpg"
+  },
+  {
+   "file": "f12.jpg"
+  },
+  {
+   "file": "f13.jpg"
+  },
+  {
+   "file": "f14.jpg"
+  },
+  {
+   "file": "f15.jpg"
+  }
+ ]
+}

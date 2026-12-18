@@ -50,8 +50,9 @@ export function loadImage(src) {
   return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error(L('图片无法读取', 'Cannot read the picture'))); im.src = src; });
 }
 
-// Any browser-readable image → JPEG with the longest side ≤ maxSide, so slow links upload ~150 KB, not 5 MB.
-export async function fileToJpeg(file, maxSide = 1280) {
+// Any browser-readable image → JPEG with the longest side ≤ 960 px (the model sees 640), so slow links upload
+// ~100 KB instead of 5 MB and the server decodes it quickly.
+export async function fileToJpeg(file, maxSide = 960) {
   const url = URL.createObjectURL(file);
   try {
     const im = await loadImage(url);
@@ -70,6 +71,7 @@ export function analyze(input, onStage = () => {}) {
   const q = new URLSearchParams();
   if (input.sample) q.set('sample', input.sample);
   if (input.set) q.set('set', input.set);
+  if (input.nocache) q.set('nocache', '1');
   const get = !!(input.sample || input.set);
   return new Promise((resolve, reject) => {
     const x = new XMLHttpRequest(); const t = performance.now();

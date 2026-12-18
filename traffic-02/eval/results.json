@@ -1,0 +1,271 @@
+{
+ "date": "2026-12-18T09:14:30.572Z",
+ "model": "YOLOX-m 640 (Apache-2.0)",
+ "conf": 0.3,
+ "matchIoU": 0.5,
+ "minArea": 1024,
+ "dataset": {
+  "name": "COCO val2017",
+  "licence": "annotations CC BY 4.0; images Flickr, licence per image",
+  "positives": 150,
+  "negatives": 150
+ },
+ "headline": {
+  "accuracy": 0.998280309544282,
+  "zh": "三类识别准确率＝检出的目标中类别判对的比例（交并比 ≥0.5 算检出）",
+  "en": "3-class accuracy = share of found objects given the right class (found = IoU ≥0.5)"
+ },
+ "classes": {
+  "per": {
+   "motor": {
+    "gt": 297,
+    "correct": 254,
+    "wrongClass": 0,
+    "wrongClassDet": 0,
+    "missed": 43,
+    "false": 40,
+    "recall": 0.8552188552188552,
+    "precision": 0.8639455782312925,
+    "classAcc": 1,
+    "f1": 0.8595600676818951
+   },
+   "nonmotor": {
+    "gt": 117,
+    "correct": 94,
+    "wrongClass": 1,
+    "wrongClassDet": 1,
+    "missed": 22,
+    "false": 14,
+    "recall": 0.8034188034188035,
+    "precision": 0.8623853211009175,
+    "classAcc": 0.9894736842105263,
+    "f1": 0.8318584070796462
+   },
+   "person": {
+    "gt": 926,
+    "correct": 813,
+    "wrongClass": 1,
+    "wrongClassDet": 1,
+    "missed": 112,
+    "false": 123,
+    "recall": 0.8779697624190065,
+    "precision": 0.8676627534685165,
+    "classAcc": 0.9987714987714987,
+    "f1": 0.8727858293075684
+   }
+  },
+  "all": {
+   "gt": 1340,
+   "correct": 1161,
+   "wrongClass": 2,
+   "wrongClassDet": 2,
+   "missed": 177,
+   "false": 177,
+   "recall": 0.8664179104477612,
+   "precision": 0.8664179104477612,
+   "classAcc": 0.998280309544282,
+   "f1": 0.8664179104477612
+  }
+ },
+ "zoneStills": {
+  "zone": [
+   [
+    0.2,
+    0.4
+   ],
+   [
+    0.8,
+    0.4
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "gtIn": 298,
+  "found": 263,
+  "recall": 0.8825503355704698,
+  "negImages": 150,
+  "falseOnNegatives": 1,
+  "posImages": 150,
+  "falseOnPositives": 28,
+  "framesPerHour": 1800,
+  "falsePerHour": 12
+ },
+ "sequences": {
+  "list": [
+   {
+    "name": "q01_car_enter",
+    "events": 1,
+    "found": 1,
+    "falseAlarms": 0,
+    "duplicates": 0,
+    "seconds": 8,
+    "prompts": [
+     9
+    ]
+   },
+   {
+    "name": "q02_scooter_fast",
+    "events": 2,
+    "found": 0,
+    "falseAlarms": 0,
+    "duplicates": 0,
+    "seconds": 8,
+    "prompts": []
+   },
+   {
+    "name": "q03_ebike_fast",
+    "events": 1,
+    "found": 1,
+    "falseAlarms": 0,
+    "duplicates": 0,
+    "seconds": 8,
+    "prompts": [
+     11
+    ]
+   },
+   {
+    "name": "q04_bike_slow",
+    "events": 0,
+    "found": 0,
+    "falseAlarms": 0,
+    "duplicates": 0,
+    "seconds": 8,
+    "prompts": []
+   },
+   {
+    "name": "q05_van_enter",
+    "events": 1,
+    "found": 1,
+    "falseAlarms": 0,
+    "duplicates": 0,
+    "seconds": 8,
+    "prompts": [
+     4
+    ]
+   },
+   {
+    "name": "q06_walkers",
+    "events": 0,
+    "found": 0,
+    "falseAlarms": 0,
+    "duplicates": 0,
+    "seconds": 8,
+    "prompts": []
+   },
+   {
+    "name": "q07_road_cars",
+    "events": 0,
+    "found": 0,
+    "falseAlarms": 0,
+    "duplicates": 0,
+    "seconds": 8,
+    "prompts": []
+   },
+   {
+    "name": "q08_moto_enter",
+    "events": 1,
+    "found": 1,
+    "falseAlarms": 0,
+    "duplicates": 0,
+    "seconds": 8,
+    "prompts": [
+     2
+    ]
+   },
+   {
+    "name": "q09_crowd",
+    "events": 0,
+    "found": 0,
+    "falseAlarms": 0,
+    "duplicates": 0,
+    "seconds": 8,
+    "prompts": []
+   },
+   {
+    "name": "q10_taxi_stop",
+    "events": 1,
+    "found": 1,
+    "falseAlarms": 0,
+    "duplicates": 0,
+    "seconds": 8,
+    "prompts": [
+     3
+    ]
+   }
+  ],
+  "events": 7,
+  "found": 5,
+  "falseAlarms": 0,
+  "duplicates": 0,
+  "seconds": 80,
+  "recall": 0.7142857142857143,
+  "falsePerHour": 0
+ },
+ "timing": {
+  "images": 30,
+  "p50": 1112,
+  "p95": 1453,
+  "max": 1482,
+  "over1s": 18,
+  "threads": 6,
+  "cpu": "12th Gen Intel(R) Core(TM) i9-12900HK",
+  "loadAtStart": 22.8,
+  "cores": 20
+ },
+ "sweep": [
+  {
+   "conf": 0.2,
+   "recall": 0.8850746268656716,
+   "precision": 0.8352112676056338,
+   "classAcc": 0.9983164983164983,
+   "zoneRecall": 0.8993288590604027,
+   "falseOnNegatives": 3
+  },
+  {
+   "conf": 0.25,
+   "recall": 0.8791044776119403,
+   "precision": 0.8548621190130624,
+   "classAcc": 0.9974597798475868,
+   "zoneRecall": 0.8993288590604027,
+   "falseOnNegatives": 2
+  },
+  {
+   "conf": 0.3,
+   "recall": 0.8664179104477612,
+   "precision": 0.8664179104477612,
+   "classAcc": 0.998280309544282,
+   "zoneRecall": 0.8825503355704698,
+   "falseOnNegatives": 1
+  },
+  {
+   "conf": 0.35,
+   "recall": 0.8574626865671642,
+   "precision": 0.8797856049004594,
+   "classAcc": 0.9991304347826087,
+   "zoneRecall": 0.8758389261744967,
+   "falseOnNegatives": 1
+  },
+  {
+   "conf": 0.4,
+   "recall": 0.8395522388059702,
+   "precision": 0.8957006369426752,
+   "classAcc": 0.9991119005328597,
+   "zoneRecall": 0.8523489932885906,
+   "falseOnNegatives": 1
+  },
+  {
+   "conf": 0.5,
+   "recall": 0.8059701492537313,
+   "precision": 0.9168081494057725,
+   "classAcc": 0.9990749306197965,
+   "zoneRecall": 0.8087248322147651,
+   "falseOnNegatives": 0
+  }
+ ]
+}

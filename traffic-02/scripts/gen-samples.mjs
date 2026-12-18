@@ -37,7 +37,7 @@ for (const [k, p] of Object.entries(SCENES)) {
     if (!b64) { console.log('fail', k, JSON.stringify(j).slice(0, 300)); continue; }
     const tmp = `${out}.raw`;
     fs.writeFileSync(tmp, Buffer.from(b64, 'base64'));
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmp, '-vf', "scale='min(1280,iw)':-2", '-q:v', '4', out]);
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmp, '-vf', "scale='min(960,iw)':-2", '-q:v', '4', out]);
     fs.unlinkSync(tmp);
     console.log('ok', k, fs.statSync(out).size);
   } catch (e) { console.log('err', k, String(e).slice(0, 200)); }

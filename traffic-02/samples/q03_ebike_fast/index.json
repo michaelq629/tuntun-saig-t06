@@ -1,0 +1,96 @@
+{
+ "title": {
+  "zh": "外卖电动车高速穿过人群",
+  "en": "Delivery e-bike speeds through the crowd"
+ },
+ "camera": "C04",
+ "interval": 0.5,
+ "sequence": true,
+ "source": {
+  "zh": "xAI Grok Imagine 生成的 8 秒视频，每秒取 2 帧（scripts/gen-sequences.mjs），非真实监控。",
+  "en": "8-second video generated with xAI Grok Imagine, 2 frames per second (scripts/gen-sequences.mjs); not real surveillance."
+ },
+ "zones": [
+  {
+   "type": "noentry",
+   "points": [
+    [
+     0.1,
+     0.6
+    ],
+    [
+     0.9,
+     0.6
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ]
+  }
+ ],
+ "label": {
+  "by": "hand, from frame sheets",
+  "events": [
+   {
+    "from": 9,
+    "to": 15,
+    "zone": 0
+   }
+  ]
+ },
+ "items": [
+  {
+   "file": "f00.jpg"
+  },
+  {
+   "file": "f01.jpg"
+  },
+  {
+   "file": "f02.jpg"
+  },
+  {
+   "file": "f03.jpg"
+  },
+  {
+   "file": "f04.jpg"
+  },
+  {
+   "file": "f05.jpg"
+  },
+  {
+   "file": "f06.jpg"
+  },
+  {
+   "file": "f07.jpg"
+  },
+  {
+   "file": "f08.jpg"
+  },
+  {
+   "file": "f09.jpg"
+  },
+  {
+   "file": "f10.jpg"
+  },
+  {
+   "file": "f11.jpg"
+  },
+  {
+   "file": "f12.jpg"
+  },
+  {
+   "file": "f13.jpg"
+  },
+  {
+   "file": "f14.jpg"
+  },
+  {
+   "file": "f15.jpg"
+  }
+ ]
+}

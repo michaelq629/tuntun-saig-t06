@@ -7,6 +7,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import jpeg from 'jpeg-js';
+import { iou } from '../public/rules.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const MODEL = process.env.MODEL_FILE || path.join(here, '..', 'models', 'yolox_m.onnx');
@@ -47,12 +48,6 @@ function letterbox(img, S) {
     }
   }
   return { tensor: out, r };
-}
-
-export function iou(a, b) {
-  const x1 = Math.max(a[0], b[0]), y1 = Math.max(a[1], b[1]), x2 = Math.min(a[0] + a[2], b[0] + b[2]), y2 = Math.min(a[1] + a[3], b[1] + b[3]);
-  const i = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
-  return i / (a[2] * a[3] + b[2] * b[3] - i + 1e-9);
 }
 
 // Decode the raw YOLOX head ([1, 8400, 85]: grid offsets, log sizes, objectness, 80 class scores) into boxes in

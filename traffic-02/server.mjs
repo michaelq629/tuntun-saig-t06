@@ -39,7 +39,7 @@ function readBody(req, limit) {
 // .js/.css for hours (Cloudflare) can never mix a new page with old code.
 const stamp = (text) => text
   .replace(/(\b(?:src|href)=")(\/[\w./-]+\.(?:js|css))"/g, `$1$2?v=${VERSION}"`)
-  .replace(/(\bfrom\s*|\bimport\(\s*)'(\/[\w./-]+\.js)'/g, `$1'$2?v=${VERSION}'`);
+  .replace(/(\bfrom\s*|\bimport\(\s*)'((?:\/|\.\/)[\w./-]+\.js)'/g, `$1'$2?v=${VERSION}'`);
 function serveStatic(res, rel) {
   const base = rel.startsWith('samples/') ? here : path.join(here, 'public');
   const p = path.normalize(path.join(base, rel));
@@ -96,6 +96,7 @@ const server = http.createServer(async (req, res) => {
   const p = url.pathname;
   try {
     if (p === '/api/boot') return send(res, 200, { version: VERSION, sets: sampleSets(), zones: readJson(ZONES, {}), cfg: CFG });
+    if (p === '/api/results') return send(res, 200, readJson(path.join(here, 'eval', 'results.json'), { error: 'no self-test yet: run npm run eval' }));
     if (p === '/api/health') return send(res, 200, { ok: !modelError, modelError: modelError?.message, version: VERSION, cfg: CFG, offline: true });
     if (p === '/api/analyze') {
       if (modelError) throw fail(503, `本机模型没有加载成功：${modelError.message}（看启动窗口里的修复命令）`);
@@ -150,7 +151,8 @@ load().then(() => console.log('模型已加载 / model loaded')).catch((e) => {
 // Warm the sample cache in the background (users first) so the first demo click answers at once.
 (async () => {
   try { await load(); } catch { return; }
-  for (const set of Object.keys(sampleSets())) {
+  const sets = sampleSets();
+  for (const set of Object.keys(sets).sort((a, b) => !!sets[a].sequence - !!sets[b].sequence)) {
     for (const f of fs.readdirSync(path.join(SAMPLES, set)).filter((x) => x.endsWith('.jpg')).sort()) {
       while (pending() > 0) await new Promise((r) => setTimeout(r, 300));
       try { await analyzeSample(`${set}/${f}`); } catch { /* skip */ }

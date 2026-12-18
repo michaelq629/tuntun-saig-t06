@@ -23,6 +23,12 @@ export function inPoly([x, y], poly) {
 // Where an object touches the ground: bottom-centre of its box, as a fraction of the picture.
 export const footPoint = (d, w, h) => [(d.box[0] + d.box[2] / 2) / w, (d.box[1] + d.box[3]) / h];
 
+export function iou(a, b) {
+  const x1 = Math.max(a[0], b[0]), y1 = Math.max(a[1], b[1]), x2 = Math.min(a[0] + a[2], b[0] + b[2]), y2 = Math.min(a[1] + a[3], b[1] + b[3]);
+  const i = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
+  return i / (a[2] * a[3] + b[2] * b[3] - i + 1e-9);
+}
+
 export const isVehicle = (d) => d.cls === 'motor' || d.cls === 'nonmotor';
 
 // Counts for one picture. Riders (a person on a bicycle/e-bike) belong to their vehicle, not to the pedestrians.

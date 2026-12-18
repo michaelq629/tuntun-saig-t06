@@ -15,7 +15,7 @@
     <a href="/admin" data-en="Prompts">提示记录</a>
     <a href="/guide" data-en="Guide">说明</a>
   </nav>
-  <div class="actions"><button id="btnLang" class="pill" title="Switch language / 切换语言">EN</button></div>
+  <div class="actions"><button id="btnJudge" class="pill judge" data-en="Judge demo">评审演示</button><button id="btnLang" class="pill" title="Switch language / 切换语言">EN</button></div>
 </header>
 <p class="redline" data-en="Every result is only a prompt for human review — the system never decides or acts. No face recognition, no identity matching, no plate reading. Runs offline on this machine.">所有结果只是“提示”，进入人工复核，系统不自动定性、不自动处置。不做人脸识别、不做身份比对、不识别车牌。全部在本机离线运行。</p>
 
@@ -53,6 +53,11 @@
           <button id="btnSave" class="tb save" data-en="Save">保存</button>
         </div>
       </div>
+      <div class="player" id="player" hidden>
+        <button id="btnPlay" class="pill" aria-label="play">▶</button>
+        <input type="range" id="scrub" min="0" max="15" value="0" aria-label="frame">
+        <span id="frameNo" class="hint"></span>
+      </div>
       <div class="under">
         <span class="legend"><i class="c-motor"></i><span data-en="Motor vehicle">机动车</span><i class="c-nonmotor"></i><span data-en="Non-motor">非机动车</span><i class="c-person"></i><span data-en="Pedestrian">行人</span><i class="z-walk"></i><span data-en="Walking zone">步行区</span><i class="z-noentry"></i><span data-en="No-entry zone">禁行区</span></span>
         <span class="zonestate" id="zoneState"></span>
@@ -70,6 +75,14 @@
     </aside>
   </div>
 </main>
+<div class="sheetwrap" id="judge" hidden>
+  <div class="jsheet" role="dialog" aria-label="judge demo">
+    <div class="jtop"><h2 data-en="Judge demo">评审演示</h2><button id="judgeClose" class="pill" data-en="Close">关闭</button></div>
+    <p class="sub" data-en="The five acceptance lines of order #02. “Show this step” runs it on this screen and shows the measured proof.">按 #02 验收标准逐条演示。点“演示这一步”，在本页面上实际运行并给出实测结果。</p>
+    <ol id="judgeSteps" class="jsteps"></ol>
+    <p class="fine" data-en="Red lines: no face recognition, no identity matching, no plate reading; every output is a prompt for human review; runs offline.">红线：不做人脸识别、不做身份比对、不识别车牌；所有输出只是提示，进入人工复核；本机离线运行。</p>
+  </div>
+</div>
 <script type="module" src="/app.js"></script>
 </body>
 </html>
