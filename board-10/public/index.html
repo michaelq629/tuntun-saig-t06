@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>统一预警看板 · Unified Alert Board</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c4a6e'/%3E%3Cpath d='M16 6l10 18H6z' fill='%23fbbf24'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1 data-i18n="title">统一预警看板</h1>
+    <div class="sub" data-i18n="subtitle">江岸区 · 巴公房子 / 黎黄陂路街区 · #01–#09 提示汇总</div>
+  </div>
+  <span class="redline" data-i18n="redline">AI 只做“提示”，不识别人脸、不定性，结论由值班员人工复核</span>
+  <span class="live" id="live" title=""><i></i><span data-i18n="live">实时</span></span>
+  <div class="spacer"></div>
+  <button class="btn menu-btn" id="menuBtn" data-i18n="menu">菜单</button>
+  <div class="actions" id="actions">
+    <span class="officer btn ghost" id="officerBtn" role="button" tabindex="0"><span data-i18n="officer">值班员</span>：<b id="officerName">—</b></span>
+    <button class="btn primary" id="demoBtn" data-i18n="demo">＋ 模拟一条新提示</button>
+    <a class="btn" id="reportBtn" href="/report.html" data-i18n="report">值班日报</a>
+    <button class="btn" id="auditBtn" data-i18n="audit">处置台账</button>
+    <a class="btn" id="guideBtn" href="/guide.html" data-i18n="guide">说明</a>
+    <button class="btn" id="tourBtn" data-i18n="tour">演示教程</button>
+    <button class="btn" id="langBtn">EN</button>
+  </div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<main class="grid">
+  <section class="panel show" id="mapPanel">
+    <h2><span data-i18n="mapTitle">街区点位图</span><span class="hint" data-i18n="mapHint">示意图（非比例）· 点圆点选提示 · 点方块只看该摄像头</span></h2>
+    <div class="mapwrap" id="mapwrap"></div>
+    <div class="film" id="film" aria-label="screenshots"></div>
+  </section>
+  <section class="panel" id="listPanel">
+    <h2><span data-i18n="listTitle">提示列表</span> <span class="muted small" id="listCount"></span><span class="hint" data-i18n="listHint">最新在上</span></h2>
+    <div class="filters" id="filters"></div>
+    <div class="list" id="list"></div>
+  </section>
+  <section class="panel" id="detailPanel">
+    <h2><span data-i18n="detailTitle">截图与复核</span><span class="hint" id="detailHint"></span></h2>
+    <div class="detail" id="detail"></div>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="mapPanel" class="on" data-i18n="tabMap">地图</button>
+  <button data-tab="listPanel"><span data-i18n="tabList">列表</span><span class="badge" id="tabBadge"></span></button>
+  <button data-tab="detailPanel" data-i18n="tabDetail">详情</button>
+  <button data-tab="report" data-i18n="tabReport">日报</button>
+</nav>
+
+<!-- login -->
+<dialog id="loginDlg">
+  <div class="dh"><h3 data-i18n="loginTitle">选择值班员身份</h3></div>
+  <div class="db">
+    <p class="muted small" style="margin:0" data-i18n="loginHint">演示环境无需密码。你的名字会写进每一条复核和处置记录，便于追溯。</p>
+    <div class="officers" id="officerChoices"></div>
+    <label class="small"><span data-i18n="loginOther">或输入姓名</span><br><input id="officerInput" maxlength="30" style="width:100%" placeholder="例如：刘警官"></label>
+    <div class="err" id="loginErr"></div>
+  </div>
+  <div class="df"><button class="btn" id="logoutBtn" data-i18n="logout">退出值班</button><button class="btn primary" id="loginOk" data-i18n="loginOk">开始值班</button></div>
+</dialog>
+
+<!-- review -->
+<dialog id="reviewDlg">
+  <div class="dh"><h3 id="reviewTitle">确认</h3></div>
+  <div class="db">
+    <div class="small muted" id="reviewWhat"></div>
+    <div class="chips" id="reviewQuick"></div>
+    <label class="small"><span id="reviewNoteLbl">处置说明</span><textarea id="reviewNote" maxlength="300"></textarea></label>
+    <div class="small muted" id="reviewMeta"></div>
+    <div class="err" id="reviewErr"></div>
+  </div>
+  <div class="df"><button class="btn" id="reviewCancel" data-i18n="cancel">取消</button><button class="btn primary" id="reviewOk" data-i18n="submit">提交记录</button></div>
+</dialog>
+
+<!-- audit ledger -->
+<dialog id="auditDlg" class="wide">
+  <div class="dh"><h3 data-i18n="auditTitle">处置台账（只追加、不可改）</h3><div class="spacer"></div><button class="btn" id="verifyBtn" data-i18n="verify">校验记录链</button><button class="btn" id="auditClose" data-i18n="close">关闭</button></div>
+  <div class="db">
+    <div class="small muted" data-i18n="auditHint">每条记录带上一条的指纹（SHA-256），任何一条被改动或删除，校验都会失败。</div>
+    <div id="verifyOut" class="small"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="auditOfficer"></select><select id="auditAction"></select></div>
+    <div style="overflow:auto"><table class="t" id="auditTable"></table></div>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts"></div>
+<script src="/i18n.js"></script>
+<script src="/map.js"></script>
+<script src="/tour.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

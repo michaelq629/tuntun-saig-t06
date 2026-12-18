@@ -1,0 +1,10 @@
+{
+  "name": "board-10-unified-alert-board",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "#10 统一预警看板与人工复核闭环 — zero runtime dependencies",
+  "scripts": { "start": "node server.mjs", "test": "node tests/api.test.mjs && node tests/ui.test.mjs" },
+  "engines": { "node": ">=18" },
+  "devDependencies": { "playwright-core": "^1.57.0" }
+}

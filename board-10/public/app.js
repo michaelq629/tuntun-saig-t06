@@ -1,0 +1,298 @@
+// #10 统一预警看板 — map / list / snapshots linked; human review with append-only audit trail; live push.
+const $ = (s, r = document) => r.querySelector(s);
+const S = { meta: null, alerts: new Map(), sel: null, f: { status: 'all', type: '', level: '', cam: '', range: 'day' }, officer: '', tab: 'mapPanel' };
+try { S.officer = localStorage.getItem('b10-officer') || ''; } catch {}
+const isPhone = () => matchMedia('(max-width: 900px)').matches;
+const fmtT = (iso, withDate) => new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false, ...(withDate ? { month: '2-digit', day: '2-digit' } : {}), hour: '2-digit', minute: '2-digit', second: withDate ? undefined : '2-digit' }).format(new Date(iso));
+const fmtFull = (iso) => new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date(iso));
+const typeName = (src) => { const ty = S.meta.types[src]; return ty ? (LANG === 'zh' ? ty.zh : ty.en) : src; };
+const lvName = (l) => (LANG === 'zh' ? S.meta.levels[l]?.zh : S.meta.levels[l]?.en) || l;
+const stName = (s) => (LANG === 'zh' ? S.meta.status[s]?.zh : S.meta.status[s]?.en) || s;
+const camName = (id) => { const c = S.meta.cameras.find((x) => x.id === id); return c ? `${id} ${LANG === 'zh' ? c.zh : c.en}` : id; };
+const titleOf = (a) => (LANG === 'en' && a.titleEn) || a.title;
+function dutyStart() { const [y, m, d] = S.meta.today.split('-').map(Number); return Date.UTC(y, m - 1, d) - 8 * 3600e3 + 8.5 * 3600e3; }
+function curDutyDay() { const t = new Date(Date.now() + 8 * 3600e3 - 8.5 * 3600e3); return t.toISOString().slice(0, 10); }
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { ...opts, headers: { 'content-type': 'application/json', 'x-officer': encodeURIComponent(S.officer), ...(opts.headers || {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((j.errors || [r.statusText]).join('；'));
+  return j;
+}
+
+// ---------- data ----------
+async function load() {
+  S.meta = await api('/api/meta');
+  const { alerts } = await api('/api/alerts');
+  S.alerts = new Map(alerts.map((a) => [a.id, a]));
+}
+function inRange(a) {
+  if (S.f.range === '48h') return true;
+  return Date.parse(a.time) >= dutyStart() || ['open', 'confirmed'].includes(a.status);
+}
+function filtered() {
+  return [...S.alerts.values()].filter((a) => inRange(a)
+    && (S.f.status === 'all' || a.status === S.f.status)
+    && (!S.f.type || a.source === S.f.type) && (!S.f.level || a.level === S.f.level) && (!S.f.cam || a.camera === S.f.cam))
+    .sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
+}
+
+// ---------- render ----------
+function renderAll() { renderKpis(); renderFilters(); renderList(); renderMap(); renderFilm(); renderDetail(); renderBadges(); }
+function renderKpis() {
+  const today = [...S.alerts.values()].filter((a) => Date.parse(a.time) >= dutyStart());
+  const c = (s) => today.filter((a) => a.status === s).length;
+  const resp = today.map((a) => { const e = a.history.find((h) => h.action !== 'received' && h.officer !== '系统'); return e ? (Date.parse(e.at) - Date.parse(a.receivedAt)) / 60000 : null; }).filter((x) => x !== null);
+  const avg = resp.length ? (resp.reduce((s, x) => s + x, 0) / resp.length).toFixed(1) : '—';
+  const k = [['all', 'k_total', today.length, ''], ['open', 'k_open', c('open'), 'open'], ['confirmed', 'k_conf', c('confirmed'), 'conf'], ['handled', 'k_done', c('handled'), 'done'], ['false_alarm', 'k_fa', c('false_alarm'), 'fa'], [null, 'k_resp', avg, '']];
+  $('#kpis').innerHTML = k.map(([st, key, v, cls]) => `<button class="kpi ${cls} ${st && S.f.status === st && st !== 'all' ? 'active' : ''}" ${st ? `data-st="${st}"` : 'data-report="1"'} id="kpi-${key}"><div class="v">${v}</div><div class="k">${t(key)}</div><div class="e">${t(key + '_e')}</div></button>`).join('');
+  $('#kpis').querySelectorAll('.kpi').forEach((b) => b.onclick = () => { if (b.dataset.report) { location.href = '/report.html'; return; } S.f.status = b.dataset.st; S.f.range = 'day'; renderAll(); if (isPhone()) setTab('listPanel'); });
+}
+function renderFilters() {
+  const st = ['all', 'open', 'confirmed', 'handled', 'false_alarm'];
+  const opt = (v, label, cur) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(label)}</option>`;
+  $('#filters').innerHTML = `<div class="chips">${st.map((s) => `<button class="chip ${S.f.status === s ? 'on' : ''}" data-st="${s}">${s === 'all' ? t('f_all') : stName(s)}</button>`).join('')}</div>
+    <select id="fType" aria-label="type">${opt('', t('f_type'), S.f.type)}${Object.keys(S.meta.types).map((k) => opt(k, `#${k} ${typeName(k)}`, S.f.type)).join('')}</select>
+    <select id="fLevel" aria-label="level">${opt('', t('f_level'), S.f.level)}${Object.keys(S.meta.levels).map((k) => opt(k, lvName(k), S.f.level)).join('')}</select>
+    <select id="fCam" aria-label="camera">${opt('', t('f_cam'), S.f.cam)}${[...new Set([...S.meta.cameras.map((c) => c.id), ...[...S.alerts.values()].map((a) => a.camera)])].map((id) => opt(id, camName(id), S.f.cam)).join('')}</select>
+    <select id="fRange" aria-label="range">${opt('day', t('f_day'), S.f.range)}${opt('48h', t('f_48'), S.f.range)}</select>
+    ${S.f.cam ? `<button class="chip on" id="clearCam">${t('clearCam')}</button>` : ''}`;
+  $('#filters').querySelectorAll('.chip[data-st]').forEach((b) => b.onclick = () => { S.f.status = b.dataset.st; renderAll(); });
+  $('#fType').onchange = (e) => { S.f.type = e.target.value; renderAll(); };
+  $('#fLevel').onchange = (e) => { S.f.level = e.target.value; renderAll(); };
+  $('#fCam').onchange = (e) => { S.f.cam = e.target.value; renderAll(); };
+  $('#fRange').onchange = (e) => { S.f.range = e.target.value; renderAll(); };
+  const cc = $('#clearCam'); if (cc) cc.onclick = () => { S.f.cam = ''; renderAll(); };
+}
+const snapUrl = (a) => a.snapshot || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"%3E%3Crect width="16" height="9" fill="%23111"/%3E%3C/svg%3E';
+function renderList() {
+  const list = filtered();
+  $('#listCount').textContent = `(${list.length})`;
+  $('#list').innerHTML = list.length ? list.map((a) => `<button class="item ${a.id === S.sel ? 'sel' : ''}" data-id="${esc(a.id)}" id="item-${esc(a.id)}">
+      <span class="bar lv-${esc(a.level)}"></span><img loading="lazy" src="${esc(snapUrl(a))}" alt="">
+      <span><span class="t">${esc(titleOf(a))}</span><span class="m"><span class="st st-${a.status}">${stName(a.status)}</span><span class="tag">#${esc(a.source)} ${esc(typeName(a.source))}</span><span>${esc(a.camera)}</span><span>${fmtT(a.time, Date.parse(a.time) < dutyStart())}</span>${a.sim ? `<span class="tag">${t('sim')}</span>` : ''}</span></span></button>`).join('')
+    : `<div class="empty">${t('noAlerts')}</div>`;
+  $('#list').querySelectorAll('.item').forEach((b) => b.onclick = () => select(b.dataset.id, 'list'));
+}
+function renderMap() {
+  drawMap($('#mapwrap'), { cameras: S.meta.cameras, alerts: filtered(), selectedId: S.sel, camFilter: S.f.cam,
+    onAlert: (id) => select(id, 'map'), onCam: (id) => { S.f.cam = S.f.cam === id ? '' : id; renderAll(); } });
+}
+function renderFilm() {
+  const list = filtered().filter((a) => a.snapshot).slice(0, 80);
+  $('#film').innerHTML = list.map((a) => `<button class="th ${a.id === S.sel ? 'sel' : ''} ${a.status === 'open' ? 'open' : ''}" data-id="${esc(a.id)}" title="${esc(titleOf(a))}"><img loading="lazy" src="${esc(a.snapshot)}" alt=""><span class="lv lv-${esc(a.level)}"></span><span class="cap">${fmtT(a.time).slice(0, 5)} ${esc(a.camera)}</span></button>`).join('');
+  $('#film').querySelectorAll('.th').forEach((b) => b.onclick = () => select(b.dataset.id, 'film'));
+}
+function renderBadges() { const n = [...S.alerts.values()].filter((a) => a.status === 'open').length; $('#tabBadge').textContent = n || ''; }
+
+const ACT = ['confirm', 'false_alarm', 'handled'];
+function renderDetail() {
+  const a = S.alerts.get(S.sel);
+  if (!a) { $('#detail').innerHTML = `<div class="empty">${t('pick')}</div>`; $('#detailHint').textContent = ''; return; }
+  $('#detailHint').textContent = a.id;
+  const related = [...S.alerts.values()].filter((x) => x.camera === a.camera && x.id !== a.id && x.snapshot).sort((x, y) => Date.parse(y.time) - Date.parse(x.time)).slice(0, 8);
+  const hist = [...a.history].reverse();
+  $('#detail').innerHTML = `
+    <div class="snap" id="bigSnap"><img src="${esc(snapUrl(a))}" alt="snapshot"><span class="lvbadge lvt lv-${esc(a.level)}">${esc(lvName(a.level))}</span><span class="aigc">${a.sim || a.demo ? t('aigc') : t('uploaded')}</span></div>
+    <p class="dtitle">${esc(titleOf(a))}</p>
+    <dl class="kv">
+      <dt>${t('d_status')}</dt><dd><span class="st st-${a.status}" id="detailStatus">${stName(a.status)}</span></dd>
+      <dt>${t('d_src')}</dt><dd>#${esc(a.source)} ${esc(typeName(a.source))} · ${esc(a.type)}</dd>
+      <dt>${t('d_cam')}</dt><dd>${esc(camName(a.camera))}</dd>
+      <dt>${t('d_level')}</dt><dd>${esc(lvName(a.level))}</dd>
+      <dt>${t('d_time')}</dt><dd>${fmtFull(a.time)}</dd>
+      <dt>${t('d_recv')}</dt><dd>${fmtFull(a.receivedAt)}</dd>
+      <dt>${t('d_conf')}</dt><dd>${a.confidence == null ? '—' : Math.round(a.confidence * 100) + '%'}</dd>
+      <dt>${t('d_count')}</dt><dd>${a.count == null ? '—' : esc(a.count)}</dd>
+    </dl>
+    <div class="note-ai">${t('aiNote')}</div>
+    <div class="review" id="reviewBtns">${ACT.map((x) => `<button class="rb ${x}" data-act="${x}" id="btn-${x}" ${S.meta.status && a.status === ({ confirm: 'confirmed', false_alarm: 'false_alarm', handled: 'handled' })[x] ? 'disabled' : ''}>${t('a_' + x)}</button>`).join('')}<button class="rb note" data-act="note" id="btn-note">${t('a_note')}</button></div>
+    <h3 class="sec">${t('history')}</h3>
+    <ol class="timeline" id="timeline">${hist.map((e) => `<li class="a-${esc(e.action)}"><div class="h"><span>${fmtFull(e.at)}</span><span class="who">${esc(e.officer)}</span><span>${esc(t('a_' + e.action) || e.action)}</span>${e.to && e.action !== 'received' ? `<span class="st st-${esc(e.to)}">${esc(stName(e.from))} → ${esc(stName(e.to))}</span>` : ''}${e.sim ? `<span class="tag">${t('sim')}</span>` : ''}</div>${e.note ? `<div>${esc(e.note)}</div>` : ''}<div class="hash">#${e.seq} · ${esc(e.hash.slice(0, 16))}</div></li>`).join('')}</ol>
+    ${related.length ? `<h3 class="sec">${t('related')}</h3><div class="related">${related.map((x) => `<button data-id="${esc(x.id)}" title="${esc(titleOf(x))}"><img src="${esc(x.snapshot)}" alt=""></button>`).join('')}</div>` : ''}`;
+  $('#reviewBtns').querySelectorAll('.rb').forEach((b) => b.onclick = () => openReview(b.dataset.act));
+  $('#detail').querySelectorAll('.related button').forEach((b) => b.onclick = () => select(b.dataset.id, 'related'));
+}
+
+function select(id, from) {
+  if (!S.alerts.has(id)) return;
+  S.sel = id;
+  const a = S.alerts.get(id);
+  if (!filtered().some((x) => x.id === id)) { S.f = { ...S.f, status: 'all', type: '', level: '', cam: '', range: inRange(a) ? S.f.range : '48h' }; }
+  renderList(); renderMap(); renderFilm(); renderDetail(); renderFilters();
+  // Bring the linked item into view in each panel.
+  const li = document.getElementById(`item-${id}`); if (li && from !== 'list') li.scrollIntoView({ block: 'nearest' });
+  const th = $(`#film .th[data-id="${CSS.escape(id)}"]`); if (th && from !== 'film') th.scrollIntoView({ inline: 'center', block: 'nearest' });
+  $('#detail').scrollTop = 0;
+  if (isPhone() && from !== 'tour') setTab('detailPanel');
+  if (from === 'list' || from === 'map' || from === 'film') Tour.advanceIf(0);
+  try { history.replaceState(null, '', `#${id}`); } catch {}
+}
+
+// ---------- review ----------
+let pending = null;
+function openReview(action) {
+  if (!S.officer) { toast(t('needOfficer')); openLogin(); return; }
+  const a = S.alerts.get(S.sel); if (!a) return;
+  pending = action;
+  $('#reviewTitle').textContent = t('r_' + action);
+  $('#reviewWhat').textContent = `${a.id} · ${titleOf(a)}` + (a.status !== 'open' && action !== 'note' ? ` — ${t('r_change', { s: stName(a.status) })}` : '');
+  $('#reviewNoteLbl').textContent = action === 'confirm' && a.status === 'open' ? t('r_noteOpt') : t('r_noteLbl');
+  $('#reviewNote').value = '';
+  $('#reviewQuick').innerHTML = t('q_' + action).map((q) => `<button class="chip" type="button">${esc(q)}</button>`).join('');
+  $('#reviewQuick').querySelectorAll('.chip').forEach((b) => b.onclick = () => { $('#reviewNote').value = b.textContent; });
+  $('#reviewMeta').textContent = t('r_meta', { o: S.officer });
+  $('#reviewErr').textContent = '';
+  $('#reviewDlg').showModal();
+  if (Tour.active()) Tour.end();
+}
+async function submitReview() {
+  const a = S.alerts.get(S.sel);
+  try {
+    const r = await api(`/api/alerts/${encodeURIComponent(a.id)}/review`, { method: 'POST', body: JSON.stringify({ action: pending, note: $('#reviewNote').value }) });
+    S.alerts.set(r.alert.id, r.alert);
+    $('#reviewDlg').close();
+    renderAll();
+  } catch (e) { $('#reviewErr').textContent = e.message; }
+}
+
+// ---------- officer ----------
+function openLogin() {
+  $('#officerChoices').innerHTML = S.meta.officers.map((o) => `<button class="chip ${o === S.officer ? 'on' : ''}" type="button">${esc(o)}</button>`).join('');
+  $('#officerChoices').querySelectorAll('.chip').forEach((b) => b.onclick = () => { $('#officerChoices').querySelectorAll('.chip').forEach((x) => x.classList.remove('on')); b.classList.add('on'); $('#officerInput').value = b.textContent; });
+  $('#officerInput').value = S.officer; $('#loginErr').textContent = '';
+  $('#logoutBtn').classList.toggle('hidden', !S.officer);
+  $('#loginDlg').showModal();
+}
+async function login() {
+  const name = $('#officerInput').value.trim();
+  if (!name) { $('#loginErr').textContent = t('loginErr'); return; }
+  await api('/api/session', { method: 'POST', body: JSON.stringify({ officer: name, action: 'login' }) });
+  S.officer = name; try { localStorage.setItem('b10-officer', name); } catch {}
+  $('#officerName').textContent = name; $('#loginDlg').close();
+  maybeTour();
+}
+async function logout() {
+  if (S.officer) await api('/api/session', { method: 'POST', body: JSON.stringify({ officer: S.officer, action: 'logout' }) });
+  S.officer = ''; try { localStorage.removeItem('b10-officer'); } catch {}
+  $('#officerName').textContent = '—'; $('#loginDlg').close(); toast(t('logoutDone'));
+}
+
+// ---------- audit ledger ----------
+let auditEvents = [];
+async function openAudit() {
+  const r = await api('/api/audit?limit=1000'); auditEvents = r.events;
+  const officers = [...new Set(auditEvents.map((e) => e.officer))];
+  $('#auditOfficer').innerHTML = `<option value="">${t('allOfficers')}</option>` + officers.map((o) => `<option>${esc(o)}</option>`).join('');
+  $('#auditAction').innerHTML = `<option value="">${t('allActions')}</option>` + ['received', 'confirm', 'false_alarm', 'handled', 'note', 'login', 'logout'].map((a) => `<option value="${a}">${esc(t('a_' + a) === 'a_' + a ? a : t('a_' + a))}</option>`).join('');
+  $('#verifyOut').textContent = '';
+  renderAudit(); $('#auditDlg').showModal();
+}
+function renderAudit() {
+  const o = $('#auditOfficer').value, ac = $('#auditAction').value;
+  const rows = auditEvents.filter((e) => (!o || e.officer === o) && (!ac || e.action === ac)).slice(0, 400);
+  $('#auditTable').innerHTML = `<thead><tr><th>${t('th_seq')}</th><th>${t('th_time')}</th><th>${t('th_officer')}</th><th>${t('th_alert')}</th><th>${t('th_action')}</th><th>${t('th_change')}</th><th>${t('th_note')}</th><th>${t('th_hash')}</th></tr></thead><tbody>` +
+    rows.map((e) => `<tr><td>${e.seq}</td><td>${fmtFull(e.at)}</td><td>${esc(e.officer)}</td><td>${e.alertId ? `<a href="#${esc(e.alertId)}" data-id="${esc(e.alertId)}">${esc(e.alertId)}</a>` : '—'}</td><td>${esc(t('a_' + e.action) === 'a_' + e.action ? e.action : t('a_' + e.action))}</td><td>${e.to && e.action !== 'received' ? `${esc(stName(e.from))} → ${esc(stName(e.to))}` : '—'}</td><td>${esc(e.note)}</td><td class="mono">${esc(e.hash.slice(0, 12))}</td></tr>`).join('') + '</tbody>';
+  $('#auditTable').querySelectorAll('a[data-id]').forEach((l) => l.onclick = (ev) => { ev.preventDefault(); $('#auditDlg').close(); select(l.dataset.id, 'audit'); });
+}
+async function verify() {
+  const r = await api('/api/audit/verify');
+  $('#verifyOut').innerHTML = r.ok ? `<span class="verify-ok">${esc(t('verifyOk', { n: r.count, h: r.lastHash.slice(0, 16) }))}</span>` : `<span class="verify-bad">${esc(t('verifyBad', { n: r.brokenAt }))}</span>`;
+}
+
+// ---------- live ----------
+function connectLive() {
+  let es;
+  const open = () => {
+    es = new EventSource('/api/stream');
+    es.addEventListener('hello', () => $('#live').classList.add('on'));
+    es.addEventListener('alert', (ev) => { const a = JSON.parse(ev.data); const isNew = !S.alerts.has(a.id); S.alerts.set(a.id, a); renderAll(); if (isNew) onNewAlert(a); });
+    es.addEventListener('review', (ev) => { const { alert, event } = JSON.parse(ev.data); S.alerts.set(alert.id, alert); renderAll(); if (event.officer !== S.officer) toast(t('toastReview', { o: event.officer, id: alert.id, s: stName(alert.status) })); });
+    es.onerror = () => { $('#live').classList.remove('on'); };
+  };
+  open();
+  // Safety net for networks that buffer SSE: refresh every 20 s.
+  setInterval(async () => { try { const { alerts } = await api('/api/alerts'); let added = []; for (const a of alerts) { if (!S.alerts.has(a.id)) added.push(a); S.alerts.set(a.id, a); } renderAll(); added.forEach(onNewAlert); } catch {} }, 20000);
+}
+function onNewAlert(a) {
+  const el = document.getElementById(`item-${a.id}`); if (el) el.classList.add('flash');
+  toast(`${t('newAlert')} · ${lvName(a.level)} · ${titleOf(a)}`, () => select(a.id, 'toast'), a.level);
+  if (a.level === 'red' || a.level === 'orange') beep();
+}
+function beep() { try { const c = new AudioContext(); const o = c.createOscillator(); const g = c.createGain(); o.frequency.value = 880; g.gain.value = 0.05; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.18); } catch {} }
+function toast(msg, onclick, level) {
+  const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg;
+  if (level) d.style.borderLeftColor = LV_COLOR[level];
+  d.onclick = () => { onclick && onclick(); d.remove(); };
+  $('#toasts').prepend(d); setTimeout(() => d.remove(), 7000);
+}
+
+// ---------- demo alert (goes through the same POST /api/alerts as the real sub-systems) ----------
+const DEMO = {
+  '01': ['yellow', 'C04', '黎黄陂路·鄱阳街口人数 260 人，密度达黄级', 260], '02': ['orange', 'C02', '电动车驶入步行区', null], '03': ['red', 'C03', '疑似有人倒地超过 10 秒', null],
+  '04': ['orange', 'C06', '疑似激烈肢体冲突（附前后各 5 张）', null], '05': ['yellow', 'C05', '人数 3 分钟内突增至 38 人', 38], '06': ['red', 'C09', '疑似长刀类物品露出（置信度 0.81）', null],
+  '07': ['info', 'C07', '轨迹溯源：黄衣儿童在本点位出现', null], '08': ['blue', 'C03', '携带超大件不明包裹', null], '09': ['info', 'C04', '一句话查图命中：穿红外套、背黑色双肩包', null],
+};
+async function demoAlert() {
+  const src = Object.keys(DEMO)[Math.floor(Math.random() * 9)];
+  const [level, camera, title, count] = DEMO[src];
+  const cam = S.meta.cameras.find((c) => c.id === camera);
+  const blob = await (await fetch(`/snaps/${src}-${Math.random() < 0.5 ? 'a' : 'b'}.jpg`)).blob();
+  const snapshot = await new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(blob); });
+  const body = { source: src, type: title.split(/[（(：:]/)[0].slice(0, 16), level, camera, time: new Date().toISOString(), location: { x: +(cam.x + (Math.random() - 0.5) * 0.05).toFixed(3), y: +(cam.y + (Math.random() - 0.5) * 0.05).toFixed(3) }, title, snapshot, confidence: +(0.7 + Math.random() * 0.25).toFixed(2), count, demo: true };
+  const r = await api('/api/alerts', { method: 'POST', body: JSON.stringify(body) });
+  toast(t('demoSent', { src }));
+  S.f.status = 'all'; S.f.range = 'day';
+  setTimeout(() => { if (S.alerts.has(r.id)) select(r.id, 'demo'); }, 400);
+  return r.id;
+}
+
+// ---------- tabs (phone) ----------
+function setTab(id) {
+  if (id === 'report') { location.href = '/report.html'; return; }
+  S.tab = id;
+  document.querySelectorAll('main.grid > .panel').forEach((p) => p.classList.toggle('show', p.id === id));
+  document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === id));
+  if (id === 'mapPanel') renderMap();
+}
+
+// ---------- tour ----------
+function tourSteps() {
+  const firstOpen = () => filtered().find((a) => a.status === 'open') || filtered()[0];
+  return [
+    { el: () => { const a = firstOpen(); return a ? document.getElementById(`item-${a.id}`) : $('#list'); }, before: () => { S.f = { status: 'all', type: '', level: '', cam: '', range: 'day' }; renderAll(); if (isPhone()) setTab('listPanel'); } },
+    { el: () => $('#mapwrap'), before: () => { if (!S.sel) { const a = firstOpen(); if (a) select(a.id, 'tour'); } if (isPhone()) setTab('mapPanel'); } },
+    { el: () => (isPhone() ? $('#bigSnap') : $('#film')), before: () => { if (isPhone()) setTab('detailPanel'); } },
+    { el: () => $('#reviewBtns'), before: () => { if (isPhone()) setTab('detailPanel'); } },
+    { el: () => $('#timeline'), before: () => { if (isPhone()) setTab('detailPanel'); } },
+    { el: () => (isPhone() ? $('#menuBtn') : $('#demoBtn')), before: () => { if (isPhone()) { setTab('mapPanel'); } } },
+  ];
+}
+function maybeTour() { let done = false; try { done = localStorage.getItem('b10-tour-done') === '1'; } catch {} if (!done && !new URLSearchParams(location.search).has('notour')) Tour.start(tourSteps()); }
+
+// ---------- boot ----------
+async function boot() {
+  applyI18n(); $('#langBtn').textContent = LANG === 'zh' ? 'EN' : '中文';
+  await load();
+  $('#officerName').textContent = S.officer || '—';
+  const hashId = decodeURIComponent(location.hash.slice(1));
+  renderAll();
+  if (hashId && S.alerts.has(hashId)) select(hashId, 'hash'); else if (!isPhone()) { const a = filtered().find((x) => x.status === 'open'); if (a) { S.sel = a.id; renderAll(); } }
+  connectLive();
+  $('#demoBtn').onclick = () => demoAlert().catch((e) => toast(e.message));
+  $('#auditBtn').onclick = () => openAudit();
+  $('#auditClose').onclick = () => $('#auditDlg').close();
+  $('#verifyBtn').onclick = () => verify();
+  $('#auditOfficer').onchange = renderAudit; $('#auditAction').onchange = renderAudit;
+  $('#tourBtn').onclick = () => { $('#actions').classList.remove('open'); S.sel = null; renderAll(); Tour.start(tourSteps()); };
+  $('#langBtn').onclick = () => { setLang(LANG === 'zh' ? 'en' : 'zh'); applyI18n(); $('#langBtn').textContent = LANG === 'zh' ? 'EN' : '中文'; renderAll(); if (Tour.active()) Tour.show(); };
+  $('#officerBtn').onclick = openLogin; $('#officerBtn').onkeydown = (e) => { if (e.key === 'Enter') openLogin(); };
+  $('#loginOk').onclick = () => login().catch((e) => { $('#loginErr').textContent = e.message; });
+  $('#logoutBtn').onclick = () => logout().catch((e) => toast(e.message));
+  $('#reviewOk').onclick = submitReview; $('#reviewCancel').onclick = () => $('#reviewDlg').close();
+  $('#menuBtn').onclick = () => $('#actions').classList.toggle('open');
+  $('#tabs').querySelectorAll('button').forEach((b) => b.onclick = () => setTab(b.dataset.tab));
+  if (isPhone()) setTab('listPanel');
+  if (!S.officer) openLogin(); else maybeTour();
+}
+boot();
