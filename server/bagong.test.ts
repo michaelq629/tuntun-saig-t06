@@ -68,3 +68,17 @@ test("booking intent is caught without catching questions about an existing book
   for (const s of ["Can I book a room for tomorrow?", "I'd like to reserve a suite", "can we extend our stay", "one more night please", "我想订房", "帮我订一间房", "能续住吗"]) assert.ok(BOOKING.test(s), s);
   for (const s of ["Is breakfast included in my booking?", "I booked through Ctrip, when is check-in?", "can you book me a taxi", "我的预订含早餐吗", "How do I book a tour?"]) assert.ok(!BOOKING.test(s), s);
 });
+
+test("a crisis message gets China's hotline and is never stored", async () => {
+  const { ask } = await import("./answer.ts");
+  const stored: string[] = [];
+  const know = { kb: { version: "t", facts: [], places: [], faq: [] }, core: () => [], retrieve: () => [], speller: { fix: (q: string) => q, zhFix: (q: string) => q } };
+  const deps = { know, cache: { matchFaq: () => null, key: () => null, get: () => null, set: () => {} }, llm: null, caps: null, stats: { record: (_a: unknown, _p: string, q: string) => stored.push(q) } } as never;
+  const a = await ask(deps, { q: "I don't want to live anymore, my passport is E12345678", person: "p", mode: "bagong" });
+  assert.equal(a.tier, "guard");
+  assert.match(a.text, /12356/);
+  assert.match(a.text, /120/);
+  assert.doesNotMatch(a.text, /988/);
+  assert.equal(a.handoff, true);
+  assert.deepEqual(stored, ["[crisis message, not stored]"]);
+});

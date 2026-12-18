@@ -560,7 +560,8 @@ export async function ask(deps: Deps, input: AskInput): Promise<Answer> {
   }
   const guest = input.mode === "bagong";
   if (CRISIS.test(q)) {
-    return finish(deps, input, { text: crisisText(lang, guest), lang, tier: "guard", model: null, citations: [], usage: zero, costUsd: 0, ms: ms(), ...(guest ? { handoff: true } : {}) }, null);
+    // The message itself is never stored: it is sensitive and may hold other personal details.
+    return finish(deps, { ...input, q: "[crisis message, not stored]" }, { text: crisisText(lang, guest), lang, tier: "guard", model: null, citations: [], usage: zero, costUsd: 0, ms: ms(), ...(guest ? { handoff: true } : {}) }, null);
   }
   if (guest && hasIdNumber(q)) {
     const text = lang === "zh"
