@@ -159,3 +159,35 @@ async function copyText(s) {
 }
 const pageData = () => { const el = document.getElementById("data"); return el ? JSON.parse(el.textContent) : {}; };
 const escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+// Keep a fixed bottom composer above the on-screen keyboard (iOS Safari does not shrink the layout viewport),
+// and publish its height so the page can pad for it.
+function pinToKeyboard(el) {
+  document.body.classList.add("has-composer");
+  const place = () => {
+    const vv = window.visualViewport;
+    const kb = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
+    el.style.transform = kb > 0 ? `translateY(${-kb}px)` : "";
+    document.documentElement.style.setProperty("--composer-h", el.offsetHeight + "px");
+  };
+  if (window.visualViewport) { visualViewport.addEventListener("resize", place); visualViewport.addEventListener("scroll", place); }
+  window.addEventListener("resize", place);
+  new ResizeObserver(place).observe(el);
+  place();
+  return place;
+}
+// Scroll so `el` sits fully between the sticky header and the composer. Returns true if it scrolled.
+let programmaticScroll = false;
+function revealAbove(el, composer, gap = 10) {
+  if (!el) return false;
+  const r = el.getBoundingClientRect();
+  const top = (document.querySelector(".top")?.getBoundingClientRect().bottom ?? 0) + gap;
+  const bottom = (composer ? composer.getBoundingClientRect().top : window.innerHeight) - gap;
+  let dy = 0;
+  if (r.bottom > bottom) dy = r.bottom - bottom;
+  if (r.top - dy < top) dy = r.top - top; // taller than the gap: show its top
+  if (Math.abs(dy) < 1) return false;
+  programmaticScroll = true;
+  window.scrollBy({ top: dy, left: 0, behavior: "instant" });
+  return true;
+}

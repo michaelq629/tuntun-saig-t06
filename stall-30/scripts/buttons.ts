@@ -40,7 +40,9 @@ async function inventory(page: Page, screen: string, rootSel?: string) {
 async function click(page: Page, l: Locator, screen: string) {
   const k: string = await l.evaluate((el) => (window as unknown as KeyWin).__key(el));
   (clicked.get(screen) ?? clicked.set(screen, new Set()).get(screen)!).add(k);
-  await l.click();
+  const isNav = await l.evaluate((el) => el.tagName === "A" && !!el.getAttribute("href") && !el.hasAttribute("download"));
+  if (isNav) await Promise.all([page.waitForNavigation({ waitUntil: "load" }), l.click()]);
+  else await l.click();
   return k;
 }
 
@@ -61,6 +63,22 @@ async function langToggle(page: Page, lang: string, screen: string, probe: strin
   await page.locator("[data-act=lang]").click();
   const back = await page.locator(probe).first().textContent();
   check(back === before, `[${lang}] ${screen}: language button switches back`, `${back}`);
+}
+// Michael's chat rule: after each exchange the newest bubble sits fully between the header and the
+// pinned composer, and the input is on screen — with no scrolling by the user.
+async function chatInView(page: Page, lang: string, what: string, typed = false) {
+  await page.waitForTimeout(150);
+  const v = await page.evaluate(() => {
+    const last = document.querySelector("#log")!.lastElementChild!.getBoundingClientRect();
+    const comp = document.getElementById("composer")!.getBoundingClientRect();
+    const head = document.querySelector(".top")!.getBoundingClientRect();
+    const q = document.getElementById("q")!.getBoundingClientRect();
+    return { last: last.top >= head.bottom - 1 && last.bottom <= comp.top + 1, input: q.top >= 0 && q.bottom <= innerHeight, focus: document.activeElement?.id === "q", vh: innerHeight, vw: innerWidth };
+  });
+  check(v.last && v.input && (!typed || v.focus), `[${lang}] ${what}: newest bubble and input both visible at ${v.vw}×${v.vh} without scrolling${typed ? ", focus stays in the input" : ""}`, JSON.stringify(v));
+}
+async function inViewport(page: Page, sel: string) {
+  return page.locator(sel).evaluate((el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; });
 }
 const inLang = (text: string, lang: string) => (lang === "zh" ? CJK.test(text) : !/[\u3400-\u9fff]{4,}/.test(text));
 
@@ -121,12 +139,13 @@ async function run(ctx: BrowserContext, lang: string) {
   check(cleared.every((v) => v === "") && (await page.locator("#clock").textContent()) === "00:00", `[${lang}] new: “clear” empties sentences and resets the timer`);
   await click(page, page.locator("#create"), "new");
   const err = (await page.locator("#err").textContent()) ?? "";
-  check(await page.locator("#err").isVisible() && inLang(err, lang), `[${lang}] new: “create” with empty sentences shows the error in ${lang}`, err);
+  check(await page.locator("#err").isVisible() && inLang(err, lang) && (await inViewport(page, "#err")) && (await inViewport(page, "#create")), `[${lang}] new: “create” with empty sentences shows the error in ${lang}, on screen next to the button`, err);
   await page.locator("#example").click();
   await page.locator("#create").click();
   await page.locator("#result").waitFor({ state: "visible", timeout: 90000 });
   const live = (await page.locator("#liveTime").textContent())!;
   check(/^\d\d:\d\d$/.test(live) && (await page.locator("#result .pill.ok").first().isVisible()), `[${lang}] new: “create” → shop live in ${live} (≤10 min), hype check passed`);
+  check((await inViewport(page, "#result h2")) && (await inViewport(page, "#liveTime")), `[${lang}] new: result title and measured time on screen without scrolling`);
   await inventory(page, "new-result", "#result");
   // Language switch with the result on screen: the result re-renders in the other language.
   const h2a = await page.locator("#result h2").textContent();
@@ -228,6 +247,7 @@ async function run(ctx: BrowserContext, lang: string) {
       await page.waitForFunction((b) => document.querySelectorAll(".bubble.bot[data-known]").length > b, before, { timeout: 30000 });
       const a = (await page.locator(".bubble.bot[data-known]").last().textContent())!;
       check(a.length > 0 && inLang(a, lang), `[${lang}] ${id}: chip “${q}” → “${a.slice(0, 50)}”`);
+      await chatInView(page, lang, `${id} chip ${i + 1}`);
     }
     // Send button: typed question, then empty.
     const before = await page.locator(".bubble.bot[data-known]").count();
@@ -236,6 +256,7 @@ async function run(ctx: BrowserContext, lang: string) {
     await page.waitForFunction((b) => document.querySelectorAll(".bubble.bot[data-known]").length > b, before, { timeout: 30000 });
     const a2 = (await page.locator(".bubble.bot[data-known]").last().textContent())!;
     check(inLang(a2, lang), `[${lang}] ${id}: “send” → “${a2.slice(0, 50)}”`);
+    await chatInView(page, lang, `${id} typed question`, true);
     await page.locator("#send").click();
     const emptyMsg = await page.locator(".bubble.bot").last().textContent();
     check(/请先输入|type a question/i.test(emptyMsg ?? ""), `[${lang}] ${id}: “send” with nothing typed asks for a question`);
@@ -291,7 +312,7 @@ async function run(ctx: BrowserContext, lang: string) {
 const browser = await launch();
 for (const lang of ["zh", "en"]) {
   seen.clear(); clicked.clear();
-  const ctx = await browser.newContext({ ...devices["iPhone 13"], locale: lang === "zh" ? "zh-CN" : "en-US", acceptDownloads: true });
+  const ctx = await browser.newContext({ ...devices["iPhone 13"], viewport: { width: 390, height: 844 }, locale: lang === "zh" ? "zh-CN" : "en-US", acceptDownloads: true });
   await ctx.addInitScript(`window.__key = ${KEY};`);
   await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
   await run(ctx, lang);

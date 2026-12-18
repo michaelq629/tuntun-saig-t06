@@ -40,18 +40,19 @@
       <button type="button" id="example" data-i="fillExample"></button>
       <button type="button" id="clear" class="ghost" data-i="clear"></button>
     </div>
-    <div class="err hidden" id="err" role="alert"></div>
-    <button type="submit" class="primary big" id="create" data-i="create"></button>
+    <div class="composer" id="composer">
+      <div class="err hidden" id="err" role="alert"></div>
+      <div class="hidden" id="progress" aria-live="polite">
+        <ol class="progress">
+          <li data-step="1" data-i="pg1"></li>
+          <li data-step="2" data-i="pg2"></li>
+          <li data-step="3" data-i="pg3"></li>
+          <li data-step="4" data-i="pg4"></li>
+        </ol>
+      </div>
+      <button type="submit" class="primary big" id="create" data-i="create"></button>
+    </div>
   </form>
-
-  <div class="card hidden" id="progress" aria-live="polite">
-    <ol class="progress">
-      <li data-step="1" data-i="pg1"></li>
-      <li data-step="2" data-i="pg2"></li>
-      <li data-step="3" data-i="pg3"></li>
-      <li data-step="4" data-i="pg4"></li>
-    </ol>
-  </div>
 
   <section class="card hidden stack" id="result" aria-live="polite"></section>
 </main>
@@ -106,6 +107,7 @@ $("example").addEventListener("click", () => {
 $("clear").addEventListener("click", () => {
   ids.forEach((i) => ($(i).value = "")); store.set("draft", null); resetTimer(); hideErr();
   $("result").classList.add("hidden"); $("progress").classList.add("hidden"); $("form").classList.remove("hidden");
+  document.body.classList.add("has-composer");
 });
 
 // Voice: the browser's own speech recognition (Chrome/Safari). If missing, point to the keyboard mic key.
@@ -170,7 +172,11 @@ $("form").addEventListener("submit", async (ev) => {
     store.set("draft", null); store.set("startedAt", null);
     progress(false);
     $("form").classList.add("hidden");
+    document.body.classList.remove("has-composer");
     renderResult();
+    // The result starts at the top of the screen: title, measured time and QR without scrolling.
+    programmaticScroll = true;
+    window.scrollTo({ top: 0, behavior: "instant" });
   } catch (e) {
     progress(false);
     if (e.server) { lastServerErr = e.server; showErr(I18N.pick(e.server), "server"); }
@@ -210,6 +216,7 @@ function renderResult() {
 }
 
 I18N.init();
+pinToKeyboard($("composer"));
 restore();
 document.addEventListener("langchange", () => { renderResult(); const e = $("err"); if (e.dataset.key === "server" && lastServerErr) e.textContent = I18N.pick(lastServerErr); else if (e.dataset.key) e.textContent = t(e.dataset.key); });
 </script>
