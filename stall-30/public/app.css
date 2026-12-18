@@ -133,3 +133,5 @@ body.has-composer main { padding-bottom: calc(var(--composer-h, 76px) + 24px); }
 .shophead .em { font-size: 40px; width: 60px; height: 60px; border-radius: 14px; background: #f1e4d3; display: grid; place-items: center; flex: none; }
 .shophead h1 { font-size: 24px; margin: 0; }
 .shophead p { margin: 2px 0 0; }
+.card table th:first-child, .card table td:first-child { min-width: 5.5em; }
+.shophead + h2 { margin-top: 16px; }

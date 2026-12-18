@@ -30,8 +30,8 @@ function render() {
     <div class="big pass" id="score">${R.passed}/${R.total}</div>
     <p>${L(`通过率 ${pct}%：${shops.length} 家示例店，每家 ${R.total / shops.length} 题（中英混合），其中 ${R.refuseTotal} 题必须回答“不知道，请问摊主”。必须拒答的题答对 ${R.refusePassed}/${R.refuseTotal}；该拒答却编了答案的 ${R.falseAnswers} 题。`,
       `${pct}% passed: ${shops.length} sample shops × ${R.total / shops.length} questions (Chinese and English), of which ${R.refuseTotal} must get “I don't know — please ask the owner”. Must-refuse correct: ${R.refusePassed}/${R.refuseTotal}; answered when it should have refused: ${R.falseAnswers}.`)}</p>
-    <p class="tiny">${L(`怎么判：能答的题，回答里必须有指定事实（如价格“38”），用提问的语言回答，且没有拒答；必须拒答的题，助手必须说“请问摊主”。运行时间 ${new Date(R.at).toLocaleString("zh-CN")}，脚本 stall-30/eval/run.ts，题目 stall-30/eval/questions.json。`,
-      `How it's scored: an answerable question passes if the reply contains the required facts (e.g. the price “38”), is in the question's language, and is not a refusal; a must-refuse question passes only if the assistant says “ask the owner”. Run ${new Date(R.at).toLocaleString("en-GB")}, script stall-30/eval/run.ts, questions stall-30/eval/questions.json.`)}</p>
+    <p class="tiny">${L(`怎么判：能答的题，回答里必须有指定事实（如价格“38”），用提问的语言回答，且没有拒答；必须拒答的题，回答必须是“请问摊主”。运行时间 ${new Date(R.at).toLocaleString("zh-CN")}，脚本 stall-30/eval/run.ts，题目 stall-30/eval/questions.json。`,
+      `How it's scored: an answerable question passes if the reply contains the required facts (e.g. the price “38”), is in the question's language, and is not a refusal; a must-refuse question passes only if the reply says “please ask the owner”. Run ${new Date(R.at).toLocaleString("en-GB")}, script stall-30/eval/run.ts, questions stall-30/eval/questions.json.`)}</p>
   </div>
   <h2>${L("历史（实话实说）", "History (honest record)")}</h2>
   <div class="card scroll"><table>

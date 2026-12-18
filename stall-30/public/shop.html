@@ -10,7 +10,7 @@
 <body>
 <!--DATA-->
 <header class="top"><div class="wrap">
-  <span class="brand"><span class="dot" id="hdrEmoji">店</span><span id="hdrName"></span></span>
+  <span class="brand"><span class="dot" id="hdrEmoji" aria-hidden="true">店</span></span>
   <button id="share" data-i="share"></button>
   <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
 </div></header>
@@ -86,7 +86,6 @@ function render() {
   const p = (bi) => escHtml(I18N.pick(bi));
   $("emoji").textContent = S.emoji || "🛍️";
   $("hdrEmoji").textContent = S.emoji || "店";
-  $("hdrName").textContent = I18N.pick(S.name);
   $("name").textContent = I18N.pick(S.name);
   $("tagline").textContent = I18N.pick(S.tagline);
   $("about").textContent = I18N.pick(S.about);
@@ -109,12 +108,8 @@ function render() {
   $("notesWrap").classList.toggle("hidden", !notes.length);
   $("notes").innerHTML = notes.map((n) => `<li>${p(n)}</li>`).join("");
   const first = S.products[0];
-  const sug = [
-    first ? (I18N.lang === "zh" ? `${first.name.zh}多少钱？` : `How much is the ${first.name.en.toLowerCase()}?`) : t("sugPrice"),
-    t("sugHours"), t("sugPay"),
-  ];
+  const sug = [t("sugPrice"), t("sugHours"), t("sugPay")];
   $("chips").innerHTML = sug.map((s) => `<button type="button" data-ask="${escHtml(s)}">${escHtml(s)}</button>`).join("");
-  $("q").placeholder = first ? (I18N.lang === "zh" ? `问点什么，比如：${first.name.zh}多少钱？` : `Ask something, e.g. How much is the ${first.name.en.toLowerCase()}?`) : t("askPh");
   $("liveLine").textContent = S.liveMs ? `${t("liveFooter")} ${fmtMs(S.liveMs)}.` : "";
   $("qrUrl").textContent = D.url;
 }
@@ -178,6 +173,7 @@ $("qrDialog").addEventListener("click", (e) => { if (e.target === $("qrDialog"))
 // New questions are appended and answered ones removed; a form someone is typing in is never re-rendered.
 async function loadOwner() {
   if (!D.owner) return;
+  if (!$("owner").dataset.moved) { document.querySelector("main").prepend($("owner")); $("owner").dataset.moved = "1"; }
   $("owner").classList.remove("hidden");
   let qs;
   try {
