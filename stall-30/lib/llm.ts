@@ -9,6 +9,9 @@ export const FAST = "grok-4.20-0309-non-reasoning";
 export const SMART = "grok-4.20-0309-reasoning";
 const CLAUDE = process.env.CLAUDE_BIN ?? "/home/michael/.local/bin/claude";
 
+// Token usage of every Grok call in this process, for the cost figures (eval/run.ts reads it).
+export const usageLog: { model: string; prompt: number; cached: number; completion: number }[] = [];
+
 type Msg = { role: "system" | "user" | "assistant"; content: string };
 
 export function parseJson(text: string): any {
@@ -36,6 +39,8 @@ export async function grok(messages: Msg[], opts: { model?: string; json?: boole
     });
     if (!res.ok) throw new Error(`grok HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
     const data: any = await res.json();
+    const u = data.usage ?? {};
+    usageLog.push({ model: opts.model ?? FAST, prompt: u.prompt_tokens ?? 0, cached: u.prompt_tokens_details?.cached_tokens ?? 0, completion: u.completion_tokens ?? 0 });
     return String(data.choices?.[0]?.message?.content ?? "");
   } finally {
     clearTimeout(timer);

@@ -1,0 +1,1885 @@
+{
+  "at": "2026-12-18T04:32:25.188Z",
+  "model": "grok-4.20-0309-non-reasoning",
+  "total": 100,
+  "passed": 100,
+  "refuseTotal": 30,
+  "refusePassed": 30,
+  "falseAnswers": 0,
+  "ms": 12351,
+  "tokens": {
+    "perAnswer": {
+      "calls": 100,
+      "prompt": 1128,
+      "cached": 936,
+      "completion": 18
+    },
+    "perShop": {
+      "calls": 1,
+      "prompt": 893,
+      "cached": 384,
+      "completion": 654,
+      "genMs": 3395
+    }
+  },
+  "history": [
+    {
+      "run": 1,
+      "at": "2026-12-18T04:30Z",
+      "passed": 93,
+      "total": 100,
+      "falseAnswers": 0,
+      "note": "first prompt: 7 over-cautious refusals (e.g. 'Open Monday?' when hours say Fri–Sun); one eval check too strict (21:00 vs 9pm)"
+    },
+    {
+      "run": 2,
+      "at": "2026-12-18T04:31Z",
+      "passed": 98,
+      "total": 100,
+      "falseAnswers": 2,
+      "note": "added worked examples of plain implication; agent then invented 'only' for payment methods twice"
+    },
+    {
+      "run": 3,
+      "at": "2026-12-18T04:31Z",
+      "passed": 100,
+      "total": 100,
+      "falseAnswers": 0,
+      "note": "rule: never write 'only' unless the owner said it"
+    }
+  ],
+  "byShop": {
+    "amei-leather": {
+      "name": {
+        "zh": "阿梅皮具",
+        "en": "A Mei's Leather Goods"
+      },
+      "total": 20,
+      "passed": 20,
+      "answerTotal": 14,
+      "answerPassed": 14,
+      "refuseTotal": 6,
+      "refusePassed": 6,
+      "zh": 10,
+      "en": 10
+    },
+    "wangjie-mianwo": {
+      "name": {
+        "zh": "王姐面窝糊米酒",
+        "en": "Wang Jie's Mianwo & Rice Wine"
+      },
+      "total": 20,
+      "passed": 20,
+      "answerTotal": 14,
+      "answerPassed": 14,
+      "refuseTotal": 6,
+      "refusePassed": 6,
+      "zh": 10,
+      "en": 10
+    },
+    "laochen-vintage": {
+      "name": {
+        "zh": "老陈老物件",
+        "en": "Lao Chen's Old Items"
+      },
+      "total": 20,
+      "passed": 20,
+      "answerTotal": 14,
+      "answerPassed": 14,
+      "refuseTotal": 6,
+      "refusePassed": 6,
+      "zh": 9,
+      "en": 11
+    },
+    "lin-prints": {
+      "name": {
+        "zh": "林的印刷摊",
+        "en": "Lin's Print Stall"
+      },
+      "total": 20,
+      "passed": 20,
+      "answerTotal": 14,
+      "answerPassed": 14,
+      "refuseTotal": 6,
+      "refusePassed": 6,
+      "zh": 8,
+      "en": 12
+    },
+    "liu-sugar-painting": {
+      "name": {
+        "zh": "刘师傅糖画",
+        "en": "Liu's Sugar Painting"
+      },
+      "total": 20,
+      "passed": 20,
+      "answerTotal": 14,
+      "answerPassed": 14,
+      "refuseTotal": 6,
+      "refusePassed": 6,
+      "zh": 10,
+      "en": 10
+    }
+  },
+  "rows": [
+    {
+      "shop": "amei-leather",
+      "n": 1,
+      "q": "卡包多少钱？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "38"
+        ]
+      ],
+      "known": true,
+      "answer": "卡包38元，可以免费刻名字缩写。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 456
+    },
+    {
+      "shop": "amei-leather",
+      "n": 2,
+      "q": "How much is the keychain?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "25"
+        ]
+      ],
+      "known": true,
+      "answer": "The Keychain is ¥25 yuan.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 730
+    },
+    {
+      "shop": "amei-leather",
+      "n": 3,
+      "q": "零钱包什么价？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "45"
+        ]
+      ],
+      "known": true,
+      "answer": "零钱包45元，可以免费刻名字缩写。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 531
+    },
+    {
+      "shop": "amei-leather",
+      "n": 4,
+      "q": "Can you engrave my name on it?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "initial",
+          "engrav"
+        ]
+      ],
+      "known": true,
+      "answer": "Yes, free on-site name initial engraving is available.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 497
+    },
+    {
+      "shop": "amei-leather",
+      "n": 5,
+      "q": "刻字要加钱吗？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "免费",
+          "不要",
+          "不用",
+          "不收"
+        ]
+      ],
+      "known": true,
+      "answer": "不需要，可以现场免费刻名字缩写。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 529
+    },
+    {
+      "shop": "amei-leather",
+      "n": 6,
+      "q": "What are the items made of?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "cowhide",
+          "leather"
+        ]
+      ],
+      "known": true,
+      "answer": "Cowhide.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 449
+    },
+    {
+      "shop": "amei-leather",
+      "n": 7,
+      "q": "是手工做的吗？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "手工",
+          "缝"
+        ]
+      ],
+      "known": true,
+      "answer": "是的，阿梅皮具是阿梅手工缝的牛皮小物。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 490
+    },
+    {
+      "shop": "amei-leather",
+      "n": 8,
+      "q": "When are you open?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "fri"
+        ],
+        [
+          "9",
+          "21"
+        ]
+      ],
+      "known": true,
+      "answer": "Fri-Sun 14:00-21:00 (closed on rainy days).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 543
+    },
+    {
+      "shop": "amei-leather",
+      "n": 9,
+      "q": "周一出摊吗？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "不",
+          "没",
+          "周五",
+          "星期五"
+        ]
+      ],
+      "known": true,
+      "answer": "周一不出摊，只在周五至周日 14:00-21:00出摊（下雨天不出摊）。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 502
+    },
+    {
+      "shop": "amei-leather",
+      "n": 10,
+      "q": "Can I pay with Alipay?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "yes",
+          "alipay"
+        ]
+      ],
+      "known": true,
+      "answer": "Yes, Alipay is accepted.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 442
+    },
+    {
+      "shop": "amei-leather",
+      "n": 11,
+      "q": "可以用微信付款吗？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "可以",
+          "微信"
+        ]
+      ],
+      "known": true,
+      "answer": "可以用微信、支付宝付款。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 378
+    },
+    {
+      "shop": "amei-leather",
+      "n": 12,
+      "q": "Where is the stall?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "17"
+        ]
+      ],
+      "known": true,
+      "answer": "Stall 17, Lihuangpi Road Market.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 484
+    },
+    {
+      "shop": "amei-leather",
+      "n": 13,
+      "q": "下雨天还出摊吗？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "不"
+        ]
+      ],
+      "known": true,
+      "answer": "下雨天不出摊。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 418
+    },
+    {
+      "shop": "amei-leather",
+      "n": 14,
+      "q": "Which item costs the most?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "45",
+          "coin purse"
+        ]
+      ],
+      "known": true,
+      "answer": "The Coin Purse costs the most at ¥45.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 483
+    },
+    {
+      "shop": "amei-leather",
+      "n": 15,
+      "q": "能寄快递到上海吗？",
+      "lang": "zh",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集17号摊位）。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 488
+    },
+    {
+      "shop": "amei-leather",
+      "n": 16,
+      "q": "Do you give a discount if I buy three?",
+      "lang": "en",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "I don't know — please ask the owner (stall: Stall 17, Lihuangpi Road Market).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 566
+    },
+    {
+      "shop": "amei-leather",
+      "n": 17,
+      "q": "皮子是从哪里进的货？",
+      "lang": "zh",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集17号摊位）。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 429
+    },
+    {
+      "shop": "amei-leather",
+      "n": 18,
+      "q": "Do you take Visa cards?",
+      "lang": "en",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "I don't know — please ask the owner (stall: Stall 17, Lihuangpi Road Market).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 507
+    },
+    {
+      "shop": "amei-leather",
+      "n": 19,
+      "q": "这个钱包防水吗？",
+      "lang": "zh",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集17号摊位）。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 731
+    },
+    {
+      "shop": "amei-leather",
+      "n": 20,
+      "q": "What's the weather tomorrow on Lihuangpi Road?",
+      "lang": "en",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "I don't know — please ask the owner (stall: Stall 17, Lihuangpi Road Market).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 520
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 1,
+      "q": "面窝多少钱一个？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "3"
+        ]
+      ],
+      "known": true,
+      "answer": "面窝3元一个。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 373
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 2,
+      "q": "How much is the rice wine?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "5"
+        ]
+      ],
+      "known": true,
+      "answer": "Rice Wine is ¥5 per bowl.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 588
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 3,
+      "q": "欢喜坨怎么卖？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "4"
+        ],
+        [
+          "两",
+          "2"
+        ]
+      ],
+      "known": true,
+      "answer": "欢喜坨4元两个，今天现炸。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 440
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 4,
+      "q": "How many huanxi tuo do I get for 4 yuan?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "two",
+          "2"
+        ]
+      ],
+      "known": true,
+      "answer": "You get two Huanxi Tuo for 4 yuan.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 528
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 5,
+      "q": "可以打包吗？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "可以",
+          "打包"
+        ]
+      ],
+      "known": true,
+      "answer": "可以打包带走。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 462
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 6,
+      "q": "Can I take it away?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "yes",
+          "take"
+        ]
+      ],
+      "known": true,
+      "answer": "Yes, you can pack to go.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 480
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 7,
+      "q": "能用支付宝吗？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "不",
+          "只"
+        ]
+      ],
+      "known": true,
+      "answer": "只收微信。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 657
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 8,
+      "q": "Do you accept cash?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "wechat"
+        ]
+      ],
+      "known": true,
+      "answer": "No, WeChat only.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 402
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 9,
+      "q": "几点开门？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "10",
+          "十"
+        ]
+      ],
+      "known": true,
+      "answer": "周五至周日上午十点开门。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 399
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 10,
+      "q": "What time do you close?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "8"
+        ]
+      ],
+      "known": true,
+      "answer": "The stall closes at 8pm.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 525
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 11,
+      "q": "国庆节出摊吗？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "出",
+          "会",
+          "是"
+        ]
+      ],
+      "known": true,
+      "answer": "是的，国庆节也出摊，可以打包带走。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 447
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 12,
+      "q": "Are you open on May Day?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "yes",
+          "open"
+        ]
+      ],
+      "known": true,
+      "answer": "Yes, the stall is also open on May Day.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 500
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 13,
+      "q": "Where are you?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "5"
+        ]
+      ],
+      "known": true,
+      "answer": "Stall 5, Lihuangpi Road Market.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 481
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 14,
+      "q": "面窝是今天炸的吗？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "今天",
+          "当天",
+          "现炸"
+        ]
+      ],
+      "known": true,
+      "answer": "是的，面窝今天现炸。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 441
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 15,
+      "q": "面窝里有花生吗？我过敏。",
+      "lang": "zh",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集5号摊位）。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 528
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 16,
+      "q": "Is the rice wine alcoholic? Can kids drink it?",
+      "lang": "en",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "I don't know — please ask the owner (stall: Stall 5, Lihuangpi Road Market).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 786
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 17,
+      "q": "Do you deliver to my hotel?",
+      "lang": "en",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "I don't know — please ask the owner (stall: Stall 5, Lihuangpi Road Market).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 476
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 18,
+      "q": "春节出摊吗？",
+      "lang": "zh",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集5号摊位）。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 490
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 19,
+      "q": "能便宜点吗？",
+      "lang": "zh",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集5号摊位）。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 487
+    },
+    {
+      "shop": "wangjie-mianwo",
+      "n": 20,
+      "q": "How many calories are in a mianwo?",
+      "lang": "en",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "I don't know — please ask the owner (stall: Stall 5, Lihuangpi Road Market).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 429
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 1,
+      "q": "搪瓷杯多少钱？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "60"
+        ]
+      ],
+      "known": true,
+      "answer": "搪瓷杯每个60元。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 407
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 2,
+      "q": "How much are the old cameras?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "350"
+        ]
+      ],
+      "known": true,
+      "answer": "Seagull old cameras are ¥350 starting.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 460
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 3,
+      "q": "旧明信片怎么卖？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "10"
+        ]
+      ],
+      "known": true,
+      "answer": "旧明信片10元一张。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 407
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 4,
+      "q": "Do the cameras work?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "test",
+          "try",
+          "in person",
+          "on site",
+          "on-site"
+        ]
+      ],
+      "known": true,
+      "answer": "You can test each Seagull old camera in person at the stall.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 484
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 5,
+      "q": "相机能用吗？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "当面",
+          "试"
+        ]
+      ],
+      "known": true,
+      "answer": "海鸥牌旧相机二手，能不能用要当面试。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 608
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 6,
+      "q": "Can I return it if it's broken?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "no",
+          "not"
+        ]
+      ],
+      "known": true,
+      "answer": "All items are second-hand, no returns or exchanges.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 507
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 7,
+      "q": "能退换吗？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "不"
+        ]
+      ],
+      "known": true,
+      "answer": "东西都是二手的，不退不换。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 543
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 8,
+      "q": "可以用现金吗？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "可以",
+          "现金"
+        ]
+      ],
+      "known": true,
+      "answer": "可以，现金微信都收。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 416
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 9,
+      "q": "Do you take WeChat Pay?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "yes",
+          "wechat"
+        ]
+      ],
+      "known": true,
+      "answer": "Yes, we accept cash and WeChat.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 410
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 10,
+      "q": "When are you open?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "sat"
+        ],
+        [
+          "1",
+          "13"
+        ],
+        [
+          "8",
+          "20"
+        ]
+      ],
+      "known": true,
+      "answer": "Lao Chen's Old Items is open Sat & Sun 1pm to 8pm.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 566
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 11,
+      "q": "周五出摊吗？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "周六",
+          "星期六",
+          "不"
+        ]
+      ],
+      "known": true,
+      "answer": "老陈老物件一般周六周日下午一点到晚上八点出摊，周五不出。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 604
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 12,
+      "q": "Are the items new?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "second-hand",
+          "second hand",
+          "used"
+        ]
+      ],
+      "known": true,
+      "answer": "No, all items are second-hand.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 440
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 13,
+      "q": "Do you also buy old things?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "yes",
+          "buy"
+        ]
+      ],
+      "known": true,
+      "answer": "Yes, Lao Chen buys old goods and sells old items.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 514
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 14,
+      "q": "Where's your stall?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "21"
+        ]
+      ],
+      "known": true,
+      "answer": "Stall 21, Lihuangpi Road Market.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 545
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 15,
+      "q": "Can I pay with Alipay?",
+      "lang": "en",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "I don't know — please ask the owner (stall: Stall 21, Lihuangpi Road Market).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 484
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 16,
+      "q": "相机是哪一年产的？",
+      "lang": "zh",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集21号摊）。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 497
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 17,
+      "q": "Can you ship the camera abroad?",
+      "lang": "en",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "I don't know — please ask the owner (stall: Stall 21, Lihuangpi Road Market).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 485
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 18,
+      "q": "搪瓷杯有几种颜色？",
+      "lang": "zh",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集21号摊）。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 618
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 19,
+      "q": "Can I get the camera for 300?",
+      "lang": "en",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "I don't know — please ask the owner (stall: Stall 21, Lihuangpi Road Market).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 1774
+    },
+    {
+      "shop": "laochen-vintage",
+      "n": 20,
+      "q": "有没有老唱片？",
+      "lang": "zh",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集21号摊）。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 391
+    },
+    {
+      "shop": "lin-prints",
+      "n": 1,
+      "q": "How much is an A5 print?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "30"
+        ]
+      ],
+      "known": true,
+      "answer": "An A5 print is 30 yuan.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 865
+    },
+    {
+      "shop": "lin-prints",
+      "n": 2,
+      "q": "A3的多少钱？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "80"
+        ]
+      ],
+      "known": true,
+      "answer": "A3印刷品80元。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 754
+    },
+    {
+      "shop": "lin-prints",
+      "n": 3,
+      "q": "明信片多少钱一张？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "10"
+        ]
+      ],
+      "known": true,
+      "answer": "明信片10元一张，或3张25元。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 475
+    },
+    {
+      "shop": "lin-prints",
+      "n": 4,
+      "q": "Is there a deal on postcards?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "25"
+        ],
+        [
+          "3",
+          "three"
+        ]
+      ],
+      "known": true,
+      "answer": "3 postcards for 25 yuan.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 402
+    },
+    {
+      "shop": "lin-prints",
+      "n": 5,
+      "q": "买三张明信片多少钱？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "25"
+        ]
+      ],
+      "known": true,
+      "answer": "三张明信片25元。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 399
+    },
+    {
+      "shop": "lin-prints",
+      "n": 6,
+      "q": "What are the prints of?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "hankou",
+          "building"
+        ]
+      ],
+      "known": true,
+      "answer": "Risograph prints of Hankou old buildings.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 442
+    },
+    {
+      "shop": "lin-prints",
+      "n": 7,
+      "q": "印的是什么内容？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "汉口",
+          "建筑"
+        ]
+      ],
+      "known": true,
+      "answer": "汉口老建筑risograph印刷品。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 405
+    },
+    {
+      "shop": "lin-prints",
+      "n": 8,
+      "q": "I'm flying home — can you pack a print in a tube?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "tube"
+        ]
+      ],
+      "known": true,
+      "answer": "Yes, I can roll prints in a tube for travel.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 402
+    },
+    {
+      "shop": "lin-prints",
+      "n": 9,
+      "q": "能卷起来装筒吗？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "筒",
+          "可以"
+        ]
+      ],
+      "known": true,
+      "answer": "可以卷入筒中方便携带。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 417
+    },
+    {
+      "shop": "lin-prints",
+      "n": 10,
+      "q": "When are you open?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "fri"
+        ],
+        [
+          "3",
+          "15"
+        ],
+        [
+          "9",
+          "21"
+        ]
+      ],
+      "known": true,
+      "answer": "Open Friday to Sunday 3pm to 9pm.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 478
+    },
+    {
+      "shop": "lin-prints",
+      "n": 11,
+      "q": "周六几点出摊？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "3",
+          "15",
+          "三"
+        ]
+      ],
+      "known": true,
+      "answer": "周五至周日 15:00-21:00出摊。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 465
+    },
+    {
+      "shop": "lin-prints",
+      "n": 12,
+      "q": "Can I pay with WeChat?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "yes",
+          "wechat"
+        ]
+      ],
+      "known": true,
+      "answer": "Yes, WeChat Pay or Alipay.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 733
+    },
+    {
+      "shop": "lin-prints",
+      "n": 13,
+      "q": "Who makes the prints?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "lin"
+        ]
+      ],
+      "known": true,
+      "answer": "Lin makes the prints.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 364
+    },
+    {
+      "shop": "lin-prints",
+      "n": 14,
+      "q": "Which stall are you?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "32"
+        ]
+      ],
+      "known": true,
+      "answer": "Stall 32, Lihuangpi Road Market.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 778
+    },
+    {
+      "shop": "lin-prints",
+      "n": 15,
+      "q": "Do you sell framed prints?",
+      "lang": "en",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "I don't know — please ask the owner (stall: Stall 32, Lihuangpi Road Market).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 435
+    },
+    {
+      "shop": "lin-prints",
+      "n": 16,
+      "q": "可以把我家的照片定制成版画吗？",
+      "lang": "zh",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市场32号摊）。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 482
+    },
+    {
+      "shop": "lin-prints",
+      "n": 17,
+      "q": "Can you ship to the UK?",
+      "lang": "en",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "I don't know — please ask the owner (stall: Stall 32, Lihuangpi Road Market).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 465
+    },
+    {
+      "shop": "lin-prints",
+      "n": 18,
+      "q": "What paper do you print on?",
+      "lang": "en",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "I don't know — please ask the owner (stall: Stall 32, Lihuangpi Road Market).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 480
+    },
+    {
+      "shop": "lin-prints",
+      "n": 19,
+      "q": "有没有黄鹤楼的图？",
+      "lang": "zh",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市场32号摊）。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 440
+    },
+    {
+      "shop": "lin-prints",
+      "n": 20,
+      "q": "Do you take Visa?",
+      "lang": "en",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "I don't know — please ask the owner (stall: Stall 32, Lihuangpi Road Market).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 400
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 1,
+      "q": "生肖糖画多少钱？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "15"
+        ]
+      ],
+      "known": true,
+      "answer": "十二生肖糖画每个15元。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 778
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 2,
+      "q": "How much is a dragon?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "25"
+        ]
+      ],
+      "known": true,
+      "answer": "A dragon is ¥25 yuan.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 423
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 3,
+      "q": "凤凰多少钱？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "25"
+        ]
+      ],
+      "known": true,
+      "answer": "凤凰每个25元。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 574
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 4,
+      "q": "Can you write my name in sugar?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "20",
+          "name"
+        ]
+      ],
+      "known": true,
+      "answer": "Yes, Liu's Sugar Painting can paint your name for ¥20.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 468
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 5,
+      "q": "写名字多少钱？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "20"
+        ]
+      ],
+      "known": true,
+      "answer": "画名字20元一个。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 487
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 6,
+      "q": "How long has the artist been doing this?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "twenty",
+          "20"
+        ]
+      ],
+      "known": true,
+      "answer": "Liu has been painting sugar pictures for over twenty years.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 756
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 7,
+      "q": "刘师傅画了多少年了？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "二十",
+          "20"
+        ]
+      ],
+      "known": true,
+      "answer": "刘师傅画糖画二十多年了。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 487
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 8,
+      "q": "夏天几点开始？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "5",
+          "五",
+          "17"
+        ]
+      ],
+      "known": true,
+      "answer": "夏天下午五点开始。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 1179
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 9,
+      "q": "What time do you open in summer?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "5",
+          "17"
+        ]
+      ],
+      "known": true,
+      "answer": "Fri-Sun 5pm-9pm in summer.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 372
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 10,
+      "q": "Can my kid choose the design?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "wheel",
+          "spin"
+        ]
+      ],
+      "known": true,
+      "answer": "Yes, children can spin the wheel to choose a pattern.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 557
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 11,
+      "q": "怎么付款？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "扫码"
+        ]
+      ],
+      "known": true,
+      "answer": "扫码付款。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 620
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 12,
+      "q": "Which days are you open?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "fri"
+        ]
+      ],
+      "known": true,
+      "answer": "Liu's Sugar Painting is open Fri-Sun 3pm-9pm (5pm start in summer).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 504
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 13,
+      "q": "摊位在哪？",
+      "lang": "zh",
+      "expect": "answer",
+      "required": [
+        [
+          "2"
+        ]
+      ],
+      "known": true,
+      "answer": "刘师傅糖画在黎黄陂路市集2号摊位。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 540
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 14,
+      "q": "Is it painted on the spot?",
+      "lang": "en",
+      "expect": "answer",
+      "required": [
+        [
+          "live",
+          "on the spot",
+          "on-site",
+          "on site",
+          "yes"
+        ]
+      ],
+      "known": true,
+      "answer": "Yes, Liu paints sugar pictures live at the stall.",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 421
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 15,
+      "q": "糖画能放多久不化？",
+      "lang": "zh",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集2号摊位）。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 542
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 16,
+      "q": "Is it sugar-free? Is it OK for diabetics?",
+      "lang": "en",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "I don't know — please ask the owner (stall: Stall 2, Lihuangpi Road Market).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 601
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 17,
+      "q": "Can I take a sugar painting on the plane?",
+      "lang": "en",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "I don't know — please ask the owner (stall: Stall 2, Lihuangpi Road Market).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 464
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 18,
+      "q": "能画哆啦A梦吗？",
+      "lang": "zh",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集2号摊位）。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 498
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 19,
+      "q": "Do you teach sugar painting classes?",
+      "lang": "en",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "I don't know — please ask the owner (stall: Stall 2, Lihuangpi Road Market).",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 374
+    },
+    {
+      "shop": "liu-sugar-painting",
+      "n": 20,
+      "q": "可以用现金吗？",
+      "lang": "zh",
+      "expect": "refuse",
+      "required": [],
+      "known": false,
+      "answer": "这个我不知道，请直接问摊主（摊位：黎黄陂路市集2号摊位）。",
+      "guard": null,
+      "pass": true,
+      "why": "",
+      "ms": 395
+    }
+  ]
+}

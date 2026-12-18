@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>实施 SOP 与成本 · Onboarding SOP &amp; costs</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏮%3C/text%3E%3C/svg%3E">
+<style>.who{white-space:nowrap}.calc td:last-child{color:var(--muted);font-size:13px}.sec{margin-top:8px}</style>
+</head>
+<body>
+<!--DATA-->
+<header class="top"><div class="wrap">
+  <a class="brand" href="/" data-act="home"><span class="dot">店</span><span data-i="brand"></span></a>
+  <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
+</div></header>
+<main class="wrap">
+<div data-lang="zh">
+  <h1>摊主上线实施 SOP 与成本</h1>
+  <p class="small">客户：数命SPU社区 · 场地：黎黄陂路青春市集 · 三方：<b>摊主</b>、<b>市集方</b>（运营方/组织者）、<b>我们</b>（实施团队）。所有数字都写明怎么算、出处；标“假设”的是我们的估计和理由。</p>
+
+  <h2>1. 市集真实营业时间（成本和负载都按它算）</h2>
+  <div class="card scroll"><table>
+    <tr><th>项目</th><th>数值</th><th>出处 / 理由</th></tr>
+    <tr><td>开市日</td><td>每周五、六、日</td><td>中国日报 2026-07《老街新生》、湖北日报：青春市集 2023 年 9 月起每周五至周日开市</td></tr>
+    <tr><td>摊位数</td><td>约 100 个</td><td>同上（约 100 个摊位，报名制）</td></tr>
+    <tr><td>每月开市天数</td><td id="z-days"></td><td>52 周 × 3 天 ÷ 12 个月</td></tr>
+    <tr><td>每天时段</td><td>约 14:00–21:00（7 小时）</td><td><b>假设</b>：官方未公布常态时段；2020 年同址市集为 16:00–21:00，媒体报道以傍晚夜市为主；5 个示例摊主各自说的时段为 10:00–21:00 之间</td></tr>
+    <tr><td>周内高峰</td><td>周六、周日 18:00–20:00</td><td><b>假设</b>：游客晚饭后逛街，周五人少于周末</td></tr>
+    <tr><td>季节高峰</td><td>五一（5/1–5/5）、国庆黄金周（10/1–10/7）、樱花季市集（2026 年 3/21–4/6）</td><td>法定假日；武汉本地宝 2026 樱花季市集公告</td></tr>
+    <tr><td>淡季/停摊</td><td>盛夏白天、雨天</td><td>示例摊主原话：“夏天太热改成下午五点开始”“下雨天不出摊”</td></tr>
+  </table></div>
+
+  <h2>2. 实施步骤（谁做什么、交付物、验收、用时）</h2>
+  <div class="card scroll"><table>
+    <tr><th>阶段</th><th>步骤与分工</th><th>交付物</th><th>验收</th><th>用时</th></tr>
+    <tr><td>P0 启动</td><td><span class="who">市集方：</span>给出首批 20 个试点摊位名单、二维码桌牌摆放规定。<br><span class="who">我们：</span>讲清红线（不夸大、不编造）和收费。<br><span class="who">摊主：</span>无。</td><td>试点名单、上线日程</td><td>市集方确认名单</td><td>1 次会，60 分钟；开市前第 7 天</td></tr>
+    <tr><td>P1 准备</td><td><span class="who">我们：</span>部署店铺服务和公网地址；跑夸大检查测试和 100 题助手测评；印 20 个二维码桌牌模板。</td><td>线上地址、测试报告</td><td>夸大检查测试全过；测评 ≥ 95/100</td><td>1 个工作日；开市前第 5–1 天</td></tr>
+    <tr><td>P2 到摊上线（每摊）</td><td>① <span class="who">摊主：</span>说三句话（是谁/在哪/卖什么；商品和价格；时间/付款）—约 3 分钟<br>② <span class="who">我们：</span>点“生成我的店铺”，屏幕计时—约 1 分钟<br>③ <span class="who">摊主+我们：</span>逐条核对价格和说法，不对就重说那一句—约 5 分钟<br>④ <span class="who">我们：</span>打印并摆好二维码桌牌，把摊主管理页链接发给摊主—约 2 分钟<br>⑤ <span class="who">我们：</span>用一台 iPhone、一台安卓手机在 1 米外扫码，各问 3 个问题（其中 1 个必须回答“请问摊主”）—约 3 分钟<br><span class="who">市集方：</span>安排开市前 13:00–14:00 的上线时段。</td><td>店铺网址、二维码桌牌、摊主管理页链接</td><td>摊主口头确认每个价格；页面计时 ≤ 10 分钟；夸大检查通过；扫码 3 秒内打开；3 个测试问题都对</td><td>每摊约 15 分钟；20 摊用 2 人、一个下午</td></tr>
+    <tr><td>P3 首个开市周末</td><td><span class="who">我们：</span>开市时段（周五–周日约 14:00–21:00）值守，看错误日志。<br><span class="who">摊主：</span>每天收摊后在管理页回答“助手答不上的问题”—约 5 分钟。<br><span class="who">市集方：</span>收集摊主反馈。</td><td>值守记录</td><td>零服务器错误（5xx）；答不上的问题当天都有摊主回答或被标记</td><td>3 天</td></tr>
+    <tr><td>P4 每周复查</td><td><span class="who">我们：</span>每周一（不开市）逐摊看答不上的问题，微信提醒摊主补充—每摊约 2 分钟。<br><span class="who">摊主：</span>改价或换商品时重说三句话。<br><span class="who">市集方：</span>新摊位入驻时通知我们。</td><td>周报（每摊问答数、答不上的数）</td><td>答不上的问题一周内处理完</td><td>每周，每摊约 2 分钟</td></tr>
+    <tr><td>P5 旺季前</td><td>五一、国庆、樱花季前一周：<span class="who">摊主</span>确认价格和时段；<span class="who">我们</span>按旺季负载检查服务（见下表）；<span class="who">市集方</span>补印桌牌。</td><td>旺季检查单</td><td>负载测试达到旺季峰值的 2 倍</td><td>旺季前 1 周，半天</td></tr>
+    <tr><td>P6 退出</td><td><span class="who">摊主</span>随时可停用；<span class="who">我们</span> 7 天内删除店铺页和问答记录。</td><td>删除确认</td><td>链接失效</td><td>≤ 7 天</td></tr>
+  </table></div>
+
+  <h2>3. 负载和成本（按上面的营业时间算）</h2>
+  <p class="small">每次问答的 token 数是<b>实测</b>：测评的 <span id="z-calls"></span> 次真实调用平均值（来源：本站“测评”页，eval/results.json）。价格是 xAI 官方 grok-4.20 non-reasoning 定价：输入 $1.25/百万、缓存输入 $0.20/百万、输出 $2.50/百万（docs.x.ai）。汇率 <b>假设</b> 1 美元 = 7.1 元。</p>
+  <div class="card scroll"><table class="calc" id="z-calc"></table></div>
+
+  <h2>4. 价格（和上面的 SOP、成本一致）</h2>
+  <div class="card scroll"><table class="calc" id="z-price"></table></div>
+  <p class="tiny">电价：湖北居民用电是阶梯电价、不是峰谷电价（第一档 0.558、第二档 0.608、第三档 0.858 元/千瓦时，2024 年媒体报道）。我们的服务全天开机，市集高峰时段不另增用电，所以按第二档算，最坏情况按第三档也列出。人工 ¥50/小时为<b>假设</b>（武汉兼职运营人员时薪水平）。</p>
+</div>
+
+<div data-lang="en">
+  <h1>Stall onboarding SOP &amp; costs</h1>
+  <p class="small">Client: 数命SPU社区 · Venue: Lihuangpi Road (黎黄陂路) Youth Market · Three parties: the <b>stall owner</b>, the <b>market organiser</b>, and <b>our team</b>. Every number says how it was worked out and its source; anything marked “assumption” is our estimate, with the reason.</p>
+
+  <h2>1. The market's real schedule (costs and load use it)</h2>
+  <div class="card scroll"><table>
+    <tr><th>Item</th><th>Value</th><th>Source / reasoning</th></tr>
+    <tr><td>Market days</td><td>Every Fri, Sat, Sun</td><td>China Daily, Jul 2026 (“Old street, new life”); Hubei Daily: the Youth Market has run every Fri–Sun since Sep 2023</td></tr>
+    <tr><td>Stalls</td><td>About 100</td><td>Same sources (about 100 stalls, by application)</td></tr>
+    <tr><td>Market days per month</td><td id="e-days"></td><td>52 weeks × 3 days ÷ 12 months</td></tr>
+    <tr><td>Daily hours</td><td>About 14:00–21:00 (7 h)</td><td><b>Assumption</b>: no official regular hours published; a 2020 market at the same site ran 16:00–21:00 and coverage is mostly evening; our 5 sample owners state hours within 10:00–21:00</td></tr>
+    <tr><td>Weekly peak</td><td>Sat &amp; Sun 18:00–20:00</td><td><b>Assumption</b>: tourists stroll after dinner; Fridays are quieter than weekends</td></tr>
+    <tr><td>Seasonal peaks</td><td>May Day (5/1–5/5), National Day Golden Week (10/1–10/7), cherry-blossom market (2026: 3/21–4/6)</td><td>Public holidays; Wuhan Bendibao notice for the 2026 cherry-blossom market</td></tr>
+    <tr><td>Low / closed</td><td>Midsummer daytime, rainy days</td><td>Our sample owners' own words: “in summer it's too hot, I start at 5pm”, “no stall on rainy days”</td></tr>
+  </table></div>
+
+  <h2>2. Steps (who does what, deliverables, acceptance, duration)</h2>
+  <div class="card scroll"><table>
+    <tr><th>Phase</th><th>Steps and roles</th><th>Deliverables</th><th>Acceptance</th><th>Duration</th></tr>
+    <tr><td>P0 Kick-off</td><td><span class="who">Organiser:</span> names the first 20 pilot stalls and the rules for placing QR table tents.<br><span class="who">Our team:</span> explains the red line (no hype, nothing invented) and the price.<br><span class="who">Owner:</span> nothing yet.</td><td>Pilot list, go-live schedule</td><td>Organiser confirms the list</td><td>One 60-min meeting, 7 days before market</td></tr>
+    <tr><td>P1 Prep</td><td><span class="who">Our team:</span> deploy the shop service and public URL; run the hype-checker tests and the 100-question agent eval; print 20 QR table-tent templates.</td><td>Live URL, test report</td><td>All hype-checker tests pass; eval ≥ 95/100</td><td>1 working day, 5–1 days before market</td></tr>
+    <tr><td>P2 Go-live at the stall (each)</td><td>① <span class="who">Owner:</span> says three sentences (who/where/what; products and prices; hours/payment) — about 3 min<br>② <span class="who">Our team:</span> taps “Create my shop”, timer on screen — about 1 min<br>③ <span class="who">Owner + team:</span> check every price and claim; if wrong, re-say that sentence — about 5 min<br>④ <span class="who">Our team:</span> print and place the QR table tent; send the owner their owner-page link — about 2 min<br>⑤ <span class="who">Our team:</span> scan from 1 m with one iPhone and one Android phone, ask 3 questions each (1 must get “please ask the owner”) — about 3 min<br><span class="who">Organiser:</span> books a 13:00–14:00 slot before opening.</td><td>Shop URL, QR table tent, owner-page link</td><td>Owner confirms every price aloud; on-screen timer ≤ 10 min; hype check passed; QR opens within 3 s; all 3 test questions right</td><td>About 15 min per stall; 20 stalls = 2 people, one afternoon</td></tr>
+    <tr><td>P3 First market weekend</td><td><span class="who">Our team:</span> on call during market hours (Fri–Sun about 14:00–21:00), watching error logs.<br><span class="who">Owner:</span> after closing each day, answers “questions the assistant couldn't answer” on the owner page — about 5 min.<br><span class="who">Organiser:</span> collects owner feedback.</td><td>On-call log</td><td>Zero server errors (5xx); every unanswered question answered or flagged the same day</td><td>3 days</td></tr>
+    <tr><td>P4 Weekly review</td><td><span class="who">Our team:</span> every Monday (market closed), reviews each stall's unanswered questions and nudges the owner on WeChat — about 2 min per stall.<br><span class="who">Owner:</span> re-says the three sentences when prices or products change.<br><span class="who">Organiser:</span> tells us about new stalls.</td><td>Weekly report (questions and unanswered count per stall)</td><td>Unanswered questions cleared within a week</td><td>Weekly, about 2 min per stall</td></tr>
+    <tr><td>P5 Before a peak</td><td>One week before May Day, National Day or cherry-blossom season: <span class="who">owners</span> confirm prices and hours; <span class="who">our team</span> load-tests at peak (table below); <span class="who">organiser</span> reprints tents.</td><td>Peak checklist</td><td>Load test passes at 2× the peak</td><td>Half a day, 1 week before</td></tr>
+    <tr><td>P6 Exit</td><td><span class="who">Owner</span> can stop any time; <span class="who">our team</span> deletes the page and the Q&amp;A log within 7 days.</td><td>Deletion confirmation</td><td>Link no longer opens</td><td>≤ 7 days</td></tr>
+  </table></div>
+
+  <h2>3. Load and cost (on the schedule above)</h2>
+  <p class="small">Tokens per answer are <b>measured</b>: the average of the eval's <span id="e-calls"></span> real calls (source: the Eval page, eval/results.json). Prices are xAI's published grok-4.20 non-reasoning rates: input $1.25 per million, cached input $0.20 per million, output $2.50 per million (docs.x.ai). Exchange rate <b>assumption</b>: US$1 = ¥7.1.</p>
+  <div class="card scroll"><table class="calc" id="e-calc"></table></div>
+
+  <h2>4. Price (consistent with the SOP and costs above)</h2>
+  <div class="card scroll"><table class="calc" id="e-price"></table></div>
+  <p class="tiny">Electricity: Hubei household power is tiered, not time-of-use (tier 1 ¥0.558, tier 2 ¥0.608, tier 3 ¥0.858 per kWh, 2024 press reports). The service runs all day, so market peaks add no separate load; we price at tier 2 and also show tier 3 as the worst case. Labour at ¥50/hour is an <b>assumption</b> (Wuhan part-time operations staff).</p>
+</div>
+  <div class="row" style="margin-top:20px">
+    <a class="btn" href="/" data-act="home2" data-i="back"></a>
+    <a class="btn" href="/eval" data-act="eval" data-i="linkEval"></a>
+  </div>
+</main>
+<script src="/i18n.js"></script>
+<script>
+const D = pageData();
+const tk = D.tokens || { perAnswer: { calls: 0, prompt: 1128, cached: 936, completion: 18 }, perShop: { prompt: 893, cached: 384, completion: 654 } };
+const FX = 7.1, IN = 1.25, CACHED = 0.2, OUT = 2.5;
+const yuan = (u) => ((u.prompt - u.cached) * IN + u.cached * CACHED + u.completion * OUT) / 1e6 * FX;
+const perAns = yuan(tk.perAnswer), perShop = yuan(tk.perShop);
+const days = (52 * 3) / 12; // 13 market days a month
+// Assumptions for questions per stall per market day: Fri 20, Sat 40, Sun 40; holiday-peak day 80.
+const Q = { fri: 20, sat: 40, sun: 40, peak: 80 };
+const weekQ = Q.fri + Q.sat + Q.sun;
+const normMonth = (weekQ * 52) / 12;
+const octMonth = 7 * Q.peak + 9 * (weekQ / 3); // Golden Week 7 days + ~9 other market days in October
+const peakHourShare = 0.2, stalls = 100;
+const satPeakHour = stalls * Q.sat * peakHourShare, gwPeakHour = stalls * Q.peak * peakHourShare;
+const watts = 10, kwh = (watts * 24 * 30) / 1000, tier2 = 0.608, tier3 = 0.858;
+const elecPerStall = (kwh * tier2) / stalls;
+const labourH = 50, weeklyMin = 2, onboardMin = 15, tent = 3;
+const supportMonth = (weeklyMin * 52 / 12 / 60) * labourH;
+const aiNorm = normMonth * perAns, aiPeak = octMonth * perAns;
+const costNorm = aiNorm + elecPerStall + supportMonth, costPeak = aiPeak + elecPerStall + supportMonth;
+const setupCost = (onboardMin / 60) * labourH + tent + perShop;
+const PRICE = 15, SETUP = 20;
+const f = (n, d = 2) => n.toFixed(d);
+
+function rows(zh) {
+  const L = (a, b) => (zh ? a : b);
+  const calc = [
+    [L("项目", "Item"), L("数值", "Value"), L("怎么算 / 出处", "How / source")],
+    [L("每次问答成本", "Cost per answer"), `¥${f(perAns, 4)}`, L(`实测平均：输入 ${tk.perAnswer.prompt}（其中缓存 ${tk.perAnswer.cached}）+ 输出 ${tk.perAnswer.completion} token × 官方单价 × 7.1`, `measured mean: ${tk.perAnswer.prompt} input (${tk.perAnswer.cached} cached) + ${tk.perAnswer.completion} output tokens × list price × 7.1`)],
+    [L("每开一家店（生成）", "Per shop created"), `¥${f(perShop, 3)}`, L(`实测：输入 ${tk.perShop.prompt}（缓存 ${tk.perShop.cached}）+ 输出 ${tk.perShop.completion} token`, `measured: ${tk.perShop.prompt} input (${tk.perShop.cached} cached) + ${tk.perShop.completion} output tokens`)],
+    [L("每摊每天问答数", "Questions per stall per day"), L(`周五 ${Q.fri}，周六 ${Q.sat}，周日 ${Q.sun}；节假日高峰 ${Q.peak}`, `Fri ${Q.fri}, Sat ${Q.sat}, Sun ${Q.sun}; holiday peak ${Q.peak}`), L("<b>假设</b>：没有公开客流数据；按一半扫码游客问约 2 个问题估计，周末是周五的 2 倍，黄金周再翻倍", "<b>Assumption</b>: no public footfall data; about half of scanning tourists ask ~2 questions; weekends 2× Friday; Golden Week 2× again")],
+    [L("每摊普通月问答", "Per stall, normal month"), `${Math.round(normMonth)}`, L(`每周 ${weekQ} × 52 ÷ 12（每月 ${f(days, 0)} 个开市日）`, `${weekQ}/week × 52 ÷ 12 (${f(days, 0)} market days a month)`)],
+    [L("每摊十月（黄金周）问答", "Per stall, October (Golden Week)"), `${Math.round(octMonth)}`, L(`黄金周 7 天 × ${Q.peak} + 其余约 9 个开市日 × ${weekQ / 3}`, `Golden Week 7 days × ${Q.peak} + ~9 other market days × ${weekQ / 3}`)],
+    [L("100 摊 周六高峰小时", "100 stalls, Saturday peak hour"), L(`${satPeakHour} 次/小时（${f(satPeakHour / 3600, 2)} 次/秒）`, `${satPeakHour}/hour (${f(satPeakHour / 3600, 2)}/s)`), L(`100 × ${Q.sat} × 20%（<b>假设</b> 18–20 点每小时占全天 20%）`, `100 × ${Q.sat} × 20% (<b>assumption</b>: each 18–20h hour = 20% of the day)`)],
+    [L("100 摊 黄金周高峰小时", "100 stalls, Golden Week peak hour"), L(`${gwPeakHour} 次/小时（${f(gwPeakHour / 3600, 2)} 次/秒）`, `${gwPeakHour}/hour (${f(gwPeakHour / 3600, 2)}/s)`), L("每次回答实测约 0.4–0.6 秒，一个 Node 进程足够；旺季前按 2 倍压测", "each answer measured ~0.4–0.6 s; one Node process is enough; load-test at 2× before peaks")],
+    [L("每摊每月 AI 费用", "AI cost per stall per month"), L(`普通月 ¥${f(aiNorm)}；十月 ¥${f(aiPeak)}`, `normal ¥${f(aiNorm)}; October ¥${f(aiPeak)}`), L("问答数 × 每次问答成本", "questions × cost per answer")],
+    [L("服务器电费（自托管）", "Server electricity (self-hosted)"), L(`每月 ${f(kwh, 1)} 度，¥${f(kwh * tier2)}（第三档 ¥${f(kwh * tier3)}），每摊 ¥${f(elecPerStall, 3)}`, `${f(kwh, 1)} kWh/month, ¥${f(kwh * tier2)} (tier 3: ¥${f(kwh * tier3)}), ¥${f(elecPerStall, 3)} per stall`), L(`<b>假设</b>本服务占常开主机 ${watts} W × 24 小时 × 30 天；第二档电价 ¥${tier2}`, `<b>assumption</b>: this service's share of an always-on host is ${watts} W × 24 h × 30 days; tier-2 price ¥${tier2}`)],
+    [L("每摊每月支持人工", "Support labour per stall per month"), `¥${f(supportMonth)}`, L(`每周 ${weeklyMin} 分钟（SOP P4）× 52 ÷ 12 × ¥${labourH}/小时`, `${weeklyMin} min/week (SOP P4) × 52 ÷ 12 × ¥${labourH}/h`)],
+    [L("每摊每月总成本", "Total cost per stall per month"), L(`普通月 ¥${f(costNorm)}；十月 ¥${f(costPeak)}`, `normal ¥${f(costNorm)}; October ¥${f(costPeak)}`), L("AI + 电费 + 支持人工", "AI + electricity + support labour")],
+  ];
+  const price = [
+    [L("项目", "Item"), L("价格", "Price"), L("依据", "Basis")],
+    [L("试点（首批 20 摊，第一个月）", "Pilot (first 20 stalls, first month)"), L("免费", "Free"), L(`我们承担：20 × (上线 ¥${f(setupCost)} + 一个月 ¥${f(costNorm)}) ≈ ¥${Math.round(20 * (setupCost + costNorm))}`, `we absorb: 20 × (setup ¥${f(setupCost)} + one month ¥${f(costNorm)}) ≈ ¥${Math.round(20 * (setupCost + costNorm))}`)],
+    [L("上线费（每摊一次）", "Setup (once per stall)"), `¥${SETUP}`, L(`成本 ¥${f(setupCost)} = SOP P2 的 ${onboardMin} 分钟人工 ¥${f(onboardMin / 60 * labourH)} + 二维码桌牌 ¥${tent}（<b>假设</b>打印店价格）+ 生成 ¥${f(perShop, 3)}`, `cost ¥${f(setupCost)} = SOP P2's ${onboardMin} min of labour ¥${f(onboardMin / 60 * labourH)} + QR table tent ¥${tent} (<b>assumption</b>: print-shop price) + generation ¥${f(perShop, 3)}`)],
+    [L("月费（每摊）", "Monthly (per stall)"), `¥${PRICE}`, L(`成本普通月 ¥${f(costNorm)}、旺季月 ¥${f(costPeak)}；毛利 ¥${f(PRICE - costPeak)}–¥${f(PRICE - costNorm)}`, `cost ¥${f(costNorm)} normal, ¥${f(costPeak)} peak month; margin ¥${f(PRICE - costPeak)}–¥${f(PRICE - costNorm)}`)],
+    [L("谁付", "Who pays"), L("市集方或摊主", "Organiser or owner"), L("由 P0 启动会定；摊主一个人看摊，不需要会操作电脑", "decided at P0; the owner runs the stall alone and needs no computer skills")],
+  ];
+  const html = (t) => t.map((r, i) => `<tr>${r.map((c) => (i ? `<td>${c}</td>` : `<th>${c}</th>`)).join("")}</tr>`).join("");
+  return { calc: html(calc), price: html(price) };
+}
+const z = rows(true), e = rows(false);
+document.getElementById("z-calc").innerHTML = z.calc; document.getElementById("z-price").innerHTML = z.price;
+document.getElementById("e-calc").innerHTML = e.calc; document.getElementById("e-price").innerHTML = e.price;
+document.getElementById("z-days").textContent = `${f(days, 0)} 天`; document.getElementById("e-days").textContent = `${f(days, 0)} days`;
+document.getElementById("z-calls").textContent = tk.perAnswer.calls; document.getElementById("e-calls").textContent = tk.perAnswer.calls;
+I18N.init();
+</script>
+</body>
+</html>

@@ -54,7 +54,10 @@ const server = createServer(async (req, res) => {
     if (req.method === "GET") {
       if (p === "/") return send(res, 200, page("index.html", { samples: samples().map((s) => ({ id: s.id, name: s.name, tagline: s.tagline, emoji: s.emoji, liveMs: s.liveMs, genMs: s.genMs, products: s.products.length })) }), TYPES[".html"]);
       if (p === "/new") return send(res, 200, page("new.html", { base: BASE }), TYPES[".html"]);
-      if (p === "/sop") return send(res, 200, page("sop.html"), TYPES[".html"]);
+      if (p === "/sop") {
+        const f = join(ROOT, "eval", "results.json");
+        return send(res, 200, page("sop.html", { tokens: existsSync(f) ? JSON.parse(readFileSync(f, "utf8")).tokens : null }), TYPES[".html"]);
+      }
       if (p === "/eval") {
         const f = join(ROOT, "eval", "results.json");
         return send(res, 200, page("eval.html", existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : { none: true }), TYPES[".html"]);
