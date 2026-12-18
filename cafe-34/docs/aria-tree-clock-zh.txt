@@ -1,0 +1,69 @@
+- link "跳到主要内容":
+  - /url: "#main"
+- link "跳到指令输入框":
+  - /url: "#cmd"
+- banner:
+  - paragraph: SPU 远程咖啡馆（示例）
+  - heading "排班与打卡" [level=1]
+  - paragraph: 远程操作咖啡馆机器人的团队工作台
+  - paragraph: 示例数据：20 位员工都是虚构人物。
+  - group "显示与语言":
+    - text: 显示与语言
+    - button "English"
+    - button "大字模式"
+    - checkbox "朗读回复"
+    - text: 朗读回复
+  - text: 我是
+  - combobox "我是":
+    - option "林晓雨" [selected]
+    - option "陈思远"
+    - option "王乐宁"
+    - option "张一帆"
+    - option "刘雨桐"
+    - option "赵明哲"
+    - option "孙可馨"
+    - option "周子墨"
+    - option "吴安琪"
+    - option "郑浩然"
+    - option "冯思琪"
+    - option "何俊杰"
+    - option "许嘉怡"
+    - option "马天宇"
+    - option "高诗涵"
+    - option "罗文博"
+    - option "梁欣然"
+    - option "宋子豪"
+    - option "唐雅静"
+    - option "韩一鸣"
+- region "语音和文字指令":
+  - heading "语音和文字指令" [level=2]
+  - button "语音指令"
+  - text: 输入指令
+  - textbox "输入指令"
+  - button "执行"
+  - paragraph: 可以说或输入：查看我的排班、下一班、上班打卡、下班打卡、培训、工资、全部排班、放大字体、英文、帮助。
+  - status: 林晓雨：已记录 8 小时 2 分，应发 ¥241.00。本周已排 12 小时。
+  - alert
+- navigation "功能":
+  - text: 功能
+  - tablist "功能":
+    - tab "我的排班"
+    - tab "打卡" [selected]
+    - tab "培训"
+    - tab "全部排班"
+    - tab "工时与工资"
+- main:
+  - tabpanel "打卡":
+    - heading "上班打卡和下班打卡" [level=2]
+    - paragraph: 当前状态：未上班。
+    - paragraph: 你现在在班上：09:00 到 13:00，迎宾机器人。
+    - button "上班打卡"
+    - button "下班打卡"
+    - heading "今天的打卡记录" [level=3]
+    - list:
+      - listitem:
+        - strong: 上班
+        - text: ：11:09 至 11:09，0 分钟
+      - listitem:
+        - strong: 上班
+        - text: ：11:09 至 11:09，0 分钟

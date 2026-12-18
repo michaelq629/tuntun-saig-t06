@@ -1,0 +1,66 @@
+
+mon
+  barista   09:00-13:00 Lin Xiaoyu | 13:00-17:00 Liang Xinran | 17:00-19:00 Zheng Haoran
+  delivery  09:00-13:00 Zhou Zimo | 13:00-17:00 Chen Siyuan | 17:00-19:00 Sun Kexin
+  greeter   09:00-13:00 Tang Yajing | 13:00-17:00 Song Zihao | 17:00-19:00 Zhang Yifan
+
+tue
+  barista   09:00-12:30 Zhao Mingzhe | 12:30-15:00 Song Zihao | 15:00-19:00 Zheng Haoran
+  delivery  09:00-11:30 Feng Siqi | 11:30-15:00 Luo Wenbo | 15:00-19:00 Sun Kexin
+  greeter   09:00-13:00 Zhou Zimo | 13:00-14:00 Xu Jiayi | 14:00-18:00 Wang Lening
+
+wed
+  barista   09:00-13:00 Liu Yutong | 13:00-17:00 He Junjie | 17:00-19:00 Liang Xinran
+  delivery  09:00-11:30 Feng Siqi | 11:30-15:00 Luo Wenbo | 15:00-19:00 Zheng Haoran
+  greeter   09:00-13:00 Lin Xiaoyu | 13:00-17:00 Chen Siyuan | 17:00-19:00 Zhang Yifan
+
+thu
+  barista   09:00-12:30 Zhao Mingzhe | 13:00-17:00 He Junjie | 17:00-19:00 Zheng Haoran
+  delivery  09:00-11:30 Feng Siqi | 11:30-15:30 Song Zihao | 15:30-19:00 Sun Kexin
+  greeter   09:00-13:00 Zhou Zimo | 13:00-14:00 Xu Jiayi | 14:00-18:00 Wang Lening
+
+fri
+  barista   09:00-13:00 Ma Tianyu | 13:00-17:00 He Junjie | 17:00-19:00 Liang Xinran
+  delivery  09:00-13:00 Tang Yajing | 13:00-15:00 Luo Wenbo | 15:00-17:00 Song Zihao | 17:00-19:00 Zheng Haoran
+  greeter   09:00-13:00 Lin Xiaoyu | 13:00-17:00 Chen Siyuan | 17:00-19:00 Zhang Yifan
+
+sat
+  barista   09:00-13:00 Liu Yutong | 13:00-17:00 He Junjie | 17:00-19:00 Wang Lening
+  delivery  09:00-13:00 Ma Tianyu | 13:00-17:00 Song Zihao
+  greeter   09:00-11:30 Feng Siqi | 11:30-14:00 Chen Siyuan | 14:00-18:00 Wu Anqi
+
+sun
+  barista   09:00-13:00 Liu Yutong | 13:00-17:00 He Junjie | 17:00-19:00 Liang Xinran
+  delivery  09:00-13:00 Ma Tianyu | 13:00-15:00 Tang Yajing | 15:00-19:00 Sun Kexin
+  greeter   09:00-13:00 Zhou Zimo | 13:00-17:00 Wu Anqi | 17:00-19:00 Wang Lening
+
+shifts: 63, gaps: 5 [
+  'tue greeter 18:00-19:00',
+  'thu barista 12:30-13:00',
+  'thu greeter 18:00-19:00',
+  'sat delivery 17:00-19:00',
+  'sat greeter 18:00-19:00'
+]
+violations: []
+
+planned hours:
+  s01 Lin Xiaoyu    12.0 h / cap 20 h  3 shifts  ¥360.00
+  s02 Chen Siyuan   14.5 h / cap 24 h  4 shifts  ¥406.00
+  s03 Wang Lening   12.0 h / cap 16 h  4 shifts  ¥384.00
+  s04 Zhang Yifan    6.0 h / cap 12 h  3 shifts  ¥156.00
+  s05 Liu Yutong    12.0 h / cap 20 h  3 shifts  ¥360.00
+  s06 Zhao Mingzhe   7.0 h / cap 24 h  2 shifts  ¥192.50
+  s07 Sun Kexin     13.5 h / cap 18 h  4 shifts  ¥391.50
+  s08 Zhou Zimo     16.0 h / cap 24 h  4 shifts  ¥496.00
+  s09 Wu Anqi        8.0 h / cap 10 h  2 shifts  ¥208.00
+  s10 Zheng Haoran  14.0 h / cap 20 h  5 shifts  ¥462.00
+  s11 Feng Siqi     10.0 h / cap 16 h  4 shifts  ¥280.00
+  s12 He Junjie     20.0 h / cap 24 h  5 shifts  ¥600.00
+  s13 Xu Jiayi       2.0 h / cap 12 h  2 shifts  ¥54.00
+  s14 Ma Tianyu     12.0 h / cap 20 h  3 shifts  ¥420.00
+  s15 Gao Shihan     0.0 h / cap 8 h  0 shifts  ¥0.00
+  s16 Luo Wenbo      9.0 h / cap 20 h  3 shifts  ¥261.00
+  s17 Liang Xinran  10.0 h / cap 16 h  4 shifts  ¥280.00
+  s18 Song Zihao    16.5 h / cap 24 h  5 shifts  ¥495.00
+  s19 Tang Yajing   10.0 h / cap 14 h  3 shifts  ¥310.00
+  s20 Han Yiming     0.0 h / cap 12 h  0 shifts  ¥0.00

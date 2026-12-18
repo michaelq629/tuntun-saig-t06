@@ -1,0 +1,44 @@
+PASS page language is zh-CN
+PASS my shifts table lists Lin Xiaoyu's shifts
+PASS my shifts says every shift is inside available hours
+PASS axe WCAG 2.2 AA + best practice: zh shifts tab
+PASS axe WCAG 2.2 AA + best practice: zh clock tab
+PASS axe WCAG 2.2 AA + best practice: zh training tab
+PASS axe WCAG 2.2 AA + best practice: zh schedule tab
+PASS axe WCAG 2.2 AA + best practice: zh pay tab
+PASS first Tab lands on the skip link
+PASS Tab reaches the tab list (10 presses)
+PASS ArrowRight moves to the Time clock tab and shows its panel
+PASS Tab moves into the panel, onto Clock in
+PASS Enter on Clock in: live region says  已上班打卡，时间 11:09。
+PASS focus stays on the button after the page updates
+PASS pressing Clock in again is refused politely in the alert region:  你已经上班打卡了。
+PASS Space on Clock out: live region says  已下班打卡，时间 11:09。本次工作 0 分钟。
+PASS voice 查看我的排班 opens My shifts and moves focus to its heading  听到：“查看我的排班”。 你现在在班上：09:00 到 13:00，迎宾机器人。 本周共 3 个班，12 小时，预计工资 ¥360.00。
+PASS voice 上班打卡 clocks in  听到：“上班打卡”。 已上班打卡，时间 11:09。
+PASS voice 下班打卡 clocks out  听到：“下班打卡”。 已下班打卡，时间 11:09。本次工作 0 分钟。
+PASS a question (明天几点上班) answers the next shift and does not clock in  听到：“明天几点上班”。 你现在在班上：09:00 到 13:00，迎宾机器人。
+PASS unknown speech gets a helpful message  听到：“唱首歌”。 没有找到指令“唱首歌”。可以说：查看我的排班、上班打卡、下班打卡、培训、工资、帮助。
+PASS typed fallback 工资 opens Hours and pay  林晓雨：已记录 8 小时 2 分，应发 ¥241.00。本周已排 12 小时。
+PASS team schedule shows the automatic check  ✓ 自动检查：63 个班次，0 个超出员工的可用时间，0 个违反培训或工时规则。
+PASS mic button reacts in headless Chromium  aria-pressed=true alert=""
+PASS accessibility tree has named tabs, buttons, the labelled staff picker and a status region
+PASS every control has a visible name or label
+PASS Large text toggle: root font 16px -> 22px, button reports pressed
+PASS training check-in: Start turns into Finish and check in  Started training: Remote safety and emergency stop.
+PASS no sideways scrolling at 320 px with large text: shifts  overflow 0px
+PASS axe WCAG 2.2 AA + best practice: en large 320px shifts tab
+PASS no sideways scrolling at 320 px with large text: clock  overflow 0px
+PASS axe WCAG 2.2 AA + best practice: en large 320px clock tab
+PASS no sideways scrolling at 320 px with large text: training  overflow 0px
+PASS axe WCAG 2.2 AA + best practice: en large 320px training tab
+PASS no sideways scrolling at 320 px with large text: schedule  overflow 0px
+PASS axe WCAG 2.2 AA + best practice: en large 320px schedule tab
+PASS no sideways scrolling at 320 px with large text: pay  overflow 0px
+PASS axe WCAG 2.2 AA + best practice: en large 320px pay tab
+PASS finishing the module marks it Done  Finished and checked in: Remote safety and emergency stop, 0 min.
+PASS English voice command works  Heard: “show my shifts”. No more shifts this week. This week: 0 shifts, 0 min, expected pay ¥0.00.
+PASS 200% zoom + large text, team schedule: no sideways scrolling  overflow 0px
+PASS no page errors or console errors
+
+all checks passed

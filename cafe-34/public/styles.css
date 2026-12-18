@@ -1,0 +1,158 @@
+/* Order #34: plain CSS. Everything is in rem/em so browser zoom and the large-text toggle scale the whole page. */
+:root {
+  --bg: #f6f1e9;
+  --surface: #ffffff;
+  --surface-2: #efe7da;
+  --ink: #1f1a14;
+  --muted: #554a3f;
+  --line: #cbbda9;
+  --accent: #8a3b12;
+  --accent-ink: #ffffff;
+  --ok: #1d6436;
+  --ok-bg: #e5f2e8;
+  --err: #9e1c17;
+  --err-bg: #fbe9e7;
+  --warn-bg: #fdf0d5;
+  --focus: #0b57d0;
+  --radius: 0.75rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15120e;
+    --surface: #211c16;
+    --surface-2: #2c251d;
+    --ink: #f4ede3;
+    --muted: #cdbfae;
+    --line: #5c5044;
+    --accent: #f2a56d;
+    --accent-ink: #1a1009;
+    --ok: #8fd6a6;
+    --ok-bg: #18301f;
+    --err: #ffaba3;
+    --err-bg: #3a1714;
+    --warn-bg: #3a2c10;
+    --focus: #8ab4ff;
+    color-scheme: dark;
+  }
+}
+
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+html.large { font-size: 137.5%; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+body > * { max-width: 72rem; margin-inline: auto; padding-inline: 1rem; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 1rem; top: -10rem; background: var(--accent); color: var(--accent-ink); padding: 0.75rem 1rem; border-radius: var(--radius); z-index: 10; font-weight: 700; }
+.skip:focus { top: 0.5rem; }
+
+:focus-visible { outline: 0.2rem solid var(--focus); outline-offset: 0.2rem; box-shadow: 0 0 0 0.45rem color-mix(in srgb, var(--focus) 18%, transparent); }
+
+a { color: var(--accent); text-underline-offset: 0.2em; }
+button, select, input { font: inherit; color: inherit; }
+button, select, input[type="text"] {
+  min-height: 2.75rem;
+  border-radius: 0.6rem;
+  border: 0.125rem solid var(--line);
+  background: var(--surface);
+  padding: 0.4rem 0.9rem;
+}
+button { cursor: pointer; font-weight: 600; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button[aria-pressed="true"]::before { content: "✓ "; }
+.check { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; }
+.check input { width: 1.4rem; height: 1.4rem; accent-color: var(--accent); }
+
+/* header */
+.top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-end; justify-content: space-between; padding-block: 1.25rem 1rem; }
+.brand { flex: 1 1 20rem; }
+.cafe { margin: 0; color: var(--accent); font-weight: 700; letter-spacing: 0.04em; }
+h1 { margin: 0.1rem 0 0.2rem; font-size: 2rem; line-height: 1.2; }
+.sub { margin: 0; color: var(--muted); }
+.sample { margin: 0.4rem 0 0; display: inline-block; font-size: 0.9375rem; background: var(--warn-bg); padding: 0.15rem 0.6rem; border-radius: 0.4rem; }
+.tools { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.me { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; flex-basis: 100%; }
+.me label { font-weight: 700; }
+.me select { width: min(100%, 18rem); min-width: 0; }
+
+/* voice */
+.voice { background: var(--surface); border: 0.125rem solid var(--line); border-radius: var(--radius); padding-block: 1rem; }
+.voice h2 { margin: 0 0 0.6rem; font-size: 1.2rem; }
+.voice-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; }
+.mic { max-width: 100%; display: inline-flex; align-items: center; gap: 0.5rem; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); padding-inline: 1.2rem; min-height: 3.25rem; font-size: 1.1rem; }
+.mic svg { width: 1.5em; height: 1.5em; }
+.mic[aria-pressed="true"]::before { content: none; }
+.mic[aria-pressed="true"] { outline: 0.25rem dashed var(--accent); outline-offset: 0.2rem; }
+.cmd { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; flex: 1 1 20rem; min-width: 0; max-width: 100%; }
+.cmd label { font-weight: 700; flex-basis: 100%; }
+.cmd input { flex: 1 1 8rem; min-width: 0; width: 100%; }
+.hint { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+.msg p { margin: 0.5rem 0 0; }
+#status:not(:empty) { background: var(--ok-bg); color: var(--ok); padding: 0.5rem 0.75rem; border-radius: 0.5rem; font-weight: 600; }
+#alert:not(:empty) { background: var(--err-bg); color: var(--err); padding: 0.5rem 0.75rem; border-radius: 0.5rem; font-weight: 600; }
+
+/* tabs */
+.tabs-wrap { margin-top: 1.25rem; }
+[role="tablist"] { display: flex; flex-wrap: wrap; gap: 0.4rem; border-bottom: 0.2rem solid var(--line); padding-bottom: 0.5rem; }
+[role="tab"] { background: var(--surface-2); border-color: transparent; }
+[role="tab"][aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 0.15em; }
+
+main { padding-block: 1rem 3rem; }
+main:focus { outline: none; }
+[role="tabpanel"] h2 { font-size: 1.5rem; margin: 0.5rem 0 0.75rem; }
+[role="tabpanel"] h2:focus { outline: none; }
+[role="tabpanel"] h2:focus-visible { outline: 0.2rem solid var(--focus); }
+h3 { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; }
+.card { background: var(--surface); border: 0.125rem solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block: 0.75rem; }
+.big { font-size: 1.25rem; font-weight: 700; }
+.ok { color: var(--ok); }
+.muted { color: var(--muted); }
+.badge { display: inline-block; padding: 0.05rem 0.55rem; border-radius: 999px; border: 0.1rem solid currentColor; font-size: 0.9em; font-weight: 600; white-space: nowrap; }
+.badge.done { color: var(--ok); }
+.badge.todo { color: var(--muted); }
+.badge.now { color: var(--accent); }
+.row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.clock-btns button { min-height: 4rem; min-width: 11rem; font-size: 1.3rem; }
+ul.plain { list-style: none; padding: 0; margin: 0; }
+ul.plain li { padding: 0.35rem 0; border-bottom: 0.0625rem solid var(--line); }
+.modules { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.modules .card { margin: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.modules h3 { margin: 0; }
+.modules .card button { align-self: flex-start; margin-top: auto; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+caption { text-align: left; font-weight: 700; padding: 0.5rem 0; caption-side: top; }
+th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 0.0625rem solid var(--line); vertical-align: top; }
+thead th { background: var(--surface-2); }
+tfoot td, tfoot th { font-weight: 700; background: var(--surface-2); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.today th, tr.today td { background: var(--warn-bg); }
+tr.me-row th, tr.me-row td { background: var(--warn-bg); }
+.slot { display: block; }
+.slot + .slot { margin-top: 0.2rem; }
+.gap { color: var(--err); font-weight: 600; }
+
+/* Narrow screens or large text: tables become stacked cards. Roles are set in the markup so the table stays a table for screen readers. */
+@media (max-width: 52em) {
+  table.rtable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.rtable, table.rtable tbody, table.rtable tfoot, table.rtable tr, table.rtable th, table.rtable td { display: block; width: 100%; }
+  table.rtable tr { border-bottom: 0.15rem solid var(--line); padding-block: 0.4rem; }
+  table.rtable td, table.rtable tbody th, table.rtable tfoot th { border: 0; padding-block: 0.2rem; }
+  table.rtable td[data-label]::before { content: attr(data-label) "："; font-weight: 700; color: var(--muted); margin-inline-end: 0.3rem; }
+  html[lang="en"] table.rtable td[data-label]::before { content: attr(data-label) ": "; }
+  td.num { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { [role="tab"][aria-selected="true"], button[aria-pressed="true"] { border: 0.2rem solid Highlight; } }

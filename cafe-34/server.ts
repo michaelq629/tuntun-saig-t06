@@ -1,0 +1,148 @@
+// Order #34 server: plain node:http, static page plus a small JSON API. Port 5734.
+// Run from app/: node --import tsx cafe-34/server.ts
+import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
+import { buildSchedule, validateSchedule, plannedHours, weekDates, DAYS, type Cafe, type Staff, type Shift, type Gap, type Day } from "./src/scheduler.ts";
+import { paySheet, clockIn, clockOut, startTraining, finishTraining, yuan, hoursText, type Entry } from "./src/pay.ts";
+
+const ROOT = new URL(".", import.meta.url).pathname;
+const PORT = Number(process.env.PORT ?? 5734);
+const STATE_FILE = process.env.CAFE_STATE ?? `${ROOT}.state/state.json`;
+const cafe: Cafe = JSON.parse(readFileSync(`${ROOT}data/cafe.json`, "utf8"));
+const baseStaff: Staff[] = JSON.parse(readFileSync(`${ROOT}data/staff.json`, "utf8")).staff;
+
+interface State { monday: string; entries: Entry[]; trained: Record<string, string[]>; shifts: Shift[]; gaps: Gap[]; builtAt: string }
+
+// ---- dates in the café's time zone ----
+function shanghaiDate(d: Date) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: cafe.timezone, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+}
+function today(now = new Date()) {
+  const date = shanghaiDate(now);
+  const dow = (new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7; // 0 = Monday
+  const monday = new Date(Date.parse(`${date}T00:00:00Z`) - dow * 86_400_000).toISOString().slice(0, 10);
+  return { date, day: DAYS[dow] as Day, monday };
+}
+
+// ---- state ----
+const staffNow = (st: State): Staff[] => baseStaff.map((s) => ({ ...s, training: [...new Set([...s.training, ...(st.trained[s.id] ?? [])])] }));
+
+function seed(): State {
+  const { monday } = today();
+  const st: State = { monday, entries: [], trained: {}, shifts: [], gaps: [], builtAt: new Date().toISOString() };
+  Object.assign(st, buildSchedule(staffNow(st), cafe, monday));
+  // Sample time records for shifts that already ended this week (small, made-up early/late minutes).
+  const inOff = [-3, 0, 2, -1, 4, 1];
+  const outOff = [2, 0, -1, 5, 0, 3];
+  const now = Date.now();
+  st.shifts.forEach((sh, i) => {
+    const start = Date.parse(`${sh.date}T${sh.start}:00+08:00`) + inOff[i % 6] * 60_000;
+    const end = Date.parse(`${sh.date}T${sh.end}:00+08:00`) + outOff[i % 6] * 60_000;
+    if (end < now && sh.day !== today().day) st.entries.push({ id: `seed${i}`, staffId: sh.staffId, kind: "shift", start: new Date(start).toISOString(), end: new Date(end).toISOString() });
+  });
+  // One finished online training session (Gao Shihan, safety module) from Monday.
+  st.entries.push({ id: "seedT1", staffId: "s15", kind: "training", moduleId: "safety", start: `${monday}T14:00:00+08:00`, end: `${monday}T14:32:00+08:00` });
+  return st;
+}
+
+function load(): State {
+  if (existsSync(STATE_FILE)) return JSON.parse(readFileSync(STATE_FILE, "utf8"));
+  const st = seed();
+  save(st);
+  return st;
+}
+function save(st: State) {
+  mkdirSync(STATE_FILE.replace(/\/[^/]+$/, ""), { recursive: true });
+  writeFileSync(STATE_FILE, JSON.stringify(st, null, 1));
+}
+let state = load();
+
+function bootstrap() {
+  const staff = staffNow(state);
+  const pay = paySheet(staff, state.entries);
+  const plan = plannedHours(staff, state.shifts);
+  return {
+    cafe,
+    staff,
+    today: today(),
+    week: { monday: state.monday, dates: weekDates(state.monday) },
+    schedule: { shifts: state.shifts, gaps: state.gaps, violations: validateSchedule(staff, cafe, state.shifts), plan, builtAt: state.builtAt },
+    pay,
+    entries: state.entries,
+  };
+}
+
+// ---- HTTP ----
+const TYPES: Record<string, string> = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8", json: "application/json", svg: "image/svg+xml", png: "image/png" };
+const PUBLIC = new Set(readdirSync(`${ROOT}public`));
+
+function send(res: ServerResponse, code: number, body: unknown, type = "application/json; charset=utf-8") {
+  res.writeHead(code, { "content-type": type, "cache-control": "no-store" });
+  res.end(typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body));
+}
+async function readJson(req: IncomingMessage): Promise<Record<string, string>> {
+  let raw = "";
+  for await (const chunk of req) {
+    raw += chunk;
+    if (raw.length > 10_000) throw new Error("body too large");
+  }
+  return raw ? JSON.parse(raw) : {};
+}
+
+const server = createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url ?? "/", "http://x");
+    const path = url.pathname;
+    if (req.method === "GET" && path === "/api/bootstrap") return send(res, 200, bootstrap());
+
+    if (req.method === "GET" && path === "/api/paysheet.csv") {
+      const b = bootstrap();
+      const lines = [["id", "name_zh", "name_en", "rate_yuan_per_hour", "scheduled_hours", "shift_hours", "training_hours", "total_hours", "pay_yuan", "open_entries"].join(",")];
+      for (const r of b.pay.rows) {
+        const s = b.staff.find((x) => x.id === r.staffId)!;
+        const p = b.schedule.plan.find((x) => x.staffId === r.staffId)!;
+        lines.push([s.id, s.name.zh, s.name.en, yuan(r.hourlyRateFen), hoursText(p.minutes), hoursText(r.shiftMinutes), hoursText(r.trainingMinutes), hoursText(r.totalMinutes), yuan(r.payFen), r.openEntries].join(","));
+      }
+      lines.push(["total", "", "", "", "", "", "", hoursText(b.pay.totals.totalMinutes), yuan(b.pay.totals.payFen), b.pay.totals.openEntries].join(","));
+      res.writeHead(200, { "content-type": "text/csv; charset=utf-8", "content-disposition": "attachment; filename=paysheet.csv" });
+      return res.end("﻿" + lines.join("\n") + "\n");
+    }
+
+    if (req.method === "POST" && path.startsWith("/api/")) {
+      const body = await readJson(req);
+      const staff = staffNow(state);
+      const who = staff.find((s) => s.id === body.staffId);
+      const now = new Date();
+      let result: { ok: boolean; code?: string; entry?: Entry } = { ok: true };
+
+      if (path === "/api/clock") {
+        if (!who) return send(res, 400, { ok: false, code: "unknown_staff" });
+        result = body.action === "out" ? clockOut(state.entries, who.id, now) : clockIn(state.entries, who.id, now);
+      } else if (path === "/api/training") {
+        if (!who) return send(res, 400, { ok: false, code: "unknown_staff" });
+        if (!cafe.modules.some((m) => m.id === body.moduleId)) return send(res, 400, { ok: false, code: "unknown_module" });
+        result = body.action === "finish" ? finishTraining(state.entries, who.id, body.moduleId, now) : startTraining(state.entries, who.id, body.moduleId, now);
+        if (result.ok && body.action === "finish") state.trained[who.id] = [...new Set([...(state.trained[who.id] ?? []), body.moduleId])];
+      } else if (path === "/api/schedule/rebuild") {
+        Object.assign(state, buildSchedule(staff, cafe, state.monday), { builtAt: now.toISOString() });
+      } else if (path === "/api/reset") {
+        state = seed();
+      } else return send(res, 404, { ok: false, code: "not_found" });
+
+      save(state);
+      return send(res, result.ok ? 200 : 409, { ...result, data: bootstrap() });
+    }
+
+    if (req.method === "GET") {
+      const name = path === "/" ? "index.html" : path.slice(1);
+      if (!PUBLIC.has(name)) return send(res, 404, "Not found", "text/plain; charset=utf-8");
+      return send(res, 200, readFileSync(`${ROOT}public/${name}`), TYPES[name.split(".").pop()!] ?? "application/octet-stream");
+    }
+    send(res, 405, { ok: false, code: "method" });
+  } catch (err) {
+    console.error(err);
+    send(res, 500, { ok: false, code: "server_error" });
+  }
+});
+
+server.listen(PORT, () => console.log(`Order #34 café scheduler on http://localhost:${PORT}  (state: ${STATE_FILE})`));
