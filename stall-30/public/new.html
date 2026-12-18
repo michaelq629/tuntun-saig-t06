@@ -16,6 +16,7 @@
 <main class="wrap">
   <h1 data-i="newTitle"></h1>
   <p class="small" data-i="newIntro"></p>
+  <section class="card stack hidden" id="lastShop" aria-live="polite"></section>
   <div class="timer" id="timer" title="">
     <span class="clock" id="clock">00:00</span>
     <span class="tiny"><span data-i="timerLabel"></span> · <span id="tstate" data-i="timerIdle"></span><br><span data-i="timerHow"></span></span>
@@ -191,6 +192,8 @@ $("form").addEventListener("submit", async (ev) => {
     $("clock").textContent = clock(liveMs); $("timer").classList.add("done"); setState("timerDone");
     fetch(`/api/shops/${data.id}/live`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ k: data.ownerKey, liveMs }) }).catch(() => {});
     result = { ...data, liveMs };
+    // Remember the last shop built on this phone, so the owner link survives Back, refresh and closing the tab.
+    try { localStorage.setItem("lastShop", JSON.stringify({ id: data.id, path: data.path, ownerKey: data.ownerKey, name: data.name })); } catch {}
     store.set("draft", null); store.set("startedAt", null);
     progress(false);
     $("form").classList.add("hidden");
@@ -218,7 +221,7 @@ function renderResult() {
     <h1 style="margin-bottom:0">🎉 ${t("readyTitle")}</h1>
     <p class="small" style="margin-top:4px"><b>${t("measured")} <span id="liveTime">${clock(r.liveMs)}</span></b>
       <span class="pill ${r.liveMs <= 600000 ? "ok" : "bad"}">${r.liveMs <= 600000 ? t("within10") : t("over10")}</span><br>
-      <span class="tiny">${t("measuredExplain")} ${(r.genMs / 1000).toFixed(1)} ${t("sec")}.</span></p>
+      <span class="tiny">${t("measuredExplain")} ${(r.genMs / 1000).toFixed(1)} ${t("sec")}${I18N.lang === "zh" ? "。" : "."}</span></p>
 
     <div class="card stack">
       <h2 style="margin:0">${t("step1")}</h2>
@@ -251,10 +254,23 @@ function renderResult() {
     <button type="button" class="ghost" id="another">${t("another")}</button>`;
   el.classList.remove("hidden");
   $("copy").onclick = () => copyText(r.url);
-  $("another").onclick = () => { result = null; $("clear").click(); window.scrollTo(0, 0); };
+  $("another").onclick = () => { result = null; $("clear").click(); renderLast(); window.scrollTo(0, 0); };
 }
 
+function renderLast() {
+  let last = null;
+  try { last = JSON.parse(localStorage.getItem("lastShop") || "null"); } catch {}
+  const el = $("lastShop");
+  if (!last?.id || result) { el.classList.add("hidden"); return; }
+  el.innerHTML = `<h2 style="margin:0">${t("lastTitle")}：${escHtml(I18N.pick(last.name) || last.id)}</h2>
+    <p class="tiny">${t("lastWhy")}</p>
+    <div class="row"><a class="btn primary" href="${last.path}" data-act="last-view">${t("lastView")}</a>
+    <a class="btn" href="${last.path}?owner=${encodeURIComponent(last.ownerKey)}" data-act="last-owner">${t("lastOwner")}</a></div>`;
+  el.classList.remove("hidden");
+}
 I18N.init();
+renderLast();
+document.addEventListener("langchange", renderLast);
 pinToKeyboard($("composer"));
 restore();
 document.addEventListener("langchange", () => { renderResult(); const e = $("err"); if (e.dataset.key === "server" && lastServerErr) e.textContent = I18N.pick(lastServerErr); else if (e.dataset.key) e.textContent = t(e.dataset.key); });

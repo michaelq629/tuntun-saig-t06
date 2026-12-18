@@ -17,7 +17,6 @@ const DICT = {
   productsCount: ["件商品", "products"],
   linkSop: ["实施步骤和价格（给市集方）", "Rollout plan & pricing (for market organisers)"],
   linkEval: ["问答准确率测试", "Answer accuracy test"],
-  footerNote: ["为数命SPU社区制作 · SAIG 订单 #30", "Made for 数命SPU社区 · SAIG order #30"],
   // new
   newTitle: ["说三句话，开你的店", "Say 3 sentences to open your shop"],
   newIntro: ["回答下面三个问题，每个说一句。点 🎤 说话，或者直接打字。", "Answer the three questions below, one sentence each. Tap 🎤 to speak, or type."],
@@ -51,6 +50,10 @@ const DICT = {
   pg4: ["发布店铺页，做二维码", "Publishing the page and making the QR code"],
   needThree: ["三个问题都要回答（每个至少两个字）。", "Please answer all three questions (at least two characters each)."],
   netErr: ["网络断了，没发出去。你写的内容都还在，连上网后再点“生成我的店”。", "No connection — nothing was sent. What you wrote is still here; tap “Build my shop” again when you're back online."],
+  lastTitle: ["你刚做好的店", "Your shop"],
+  lastWhy: ["这是你在这台手机上最近做好的店。摊主页面的链接只在这里和做好时显示，请收藏。", "The shop you last built on this phone. The owner-page link only appears here and on the ready screen — bookmark it."],
+  lastView: ["查看店铺", "View shop"],
+  lastOwner: ["打开我的摊主页面", "Open my owner page"],
   readyTitle: ["你的店做好了", "Your shop is ready"],
   measured: ["开店用时", "Time to build"],
   within10: ["在 10 分钟目标内 ✓", "within the 10-minute goal ✓"],
@@ -76,6 +79,8 @@ const DICT = {
   // shop
   share: ["分享这家店", "Share this stall"],
   shareWhy: ["让别人用手机扫这个二维码，就能打开这家店的页面；也可以复制链接发给朋友。", "Have someone scan this QR code with their phone to open this stall's page, or copy the link and send it to a friend."],
+  ownerSays: ["摊主自述", "Owner says"],
+  ownerSaysNote: ["以下是摊主自己的说法，我们没有核实。", "In the owner's own words; we have not checked these."],
   ownerStated: ["以上信息都是摊主自己说的。", "All of this is what the stall owner said."],
   loc: ["摊位", "Stall"],
   hours: ["出摊时间", "Open"],
@@ -125,6 +130,8 @@ const I18N = {
   lang: "zh",
   t(k) { const v = DICT[k]; return v ? v[this.lang === "zh" ? 0 : 1] : k; },
   pick(bi) { if (!bi) return ""; return (this.lang === "zh" ? bi.zh || bi.en : bi.en || bi.zh) || ""; },
+  // Text in this language only: a Chinese page never shows an English sentence in its place (and vice versa).
+  only(bi) { return (bi && (this.lang === "zh" ? bi.zh : bi.en)) || ""; },
   init() {
     let l = new URLSearchParams(location.search).get("lang");
     if (!l) { try { l = localStorage.getItem("lang"); } catch {} }

@@ -26,6 +26,7 @@
   <section class="card" style="margin-top:14px">
     <ul class="info" id="info"></ul>
     <p class="small" id="about" style="margin:8px 0 0"></p>
+    <div id="claimsWrap" class="hidden" style="margin-top:8px"><b class="small" data-i="ownerSays"></b><ul class="small" id="claims" style="margin:4px 0;padding-left:20px"></ul><p class="tiny" data-i="ownerSaysNote" style="margin:0"></p></div>
     <p class="tiny" data-i="ownerStated" style="margin-bottom:0"></p>
   </section>
 
@@ -87,8 +88,11 @@ function render() {
   $("emoji").textContent = S.emoji || "🛍️";
   $("hdrEmoji").textContent = S.emoji || "店";
   $("name").textContent = I18N.pick(S.name);
-  $("tagline").textContent = I18N.pick(S.tagline);
-  $("about").textContent = I18N.pick(S.about);
+  $("tagline").textContent = I18N.only(S.tagline);
+  $("about").textContent = I18N.only(S.about);
+  const claims = (S.claims || []).map((c) => I18N.only(c)).filter(Boolean);
+  $("claimsWrap").classList.toggle("hidden", !claims.length);
+  $("claims").innerHTML = claims.map((c) => `<li>${escHtml(c)}</li>`).join("");
   document.title = `${I18N.pick(S.name)}`;
   const rows = [["📍", "loc", S.location], ["🕑", "hours", S.hours], ["💳", "pay", S.payment], ["☎️", "contact", S.contact]]
     .filter(([, , v]) => I18N.pick(v));
@@ -101,12 +105,12 @@ function render() {
         ${x.price != null
           ? `<span class="price">¥${x.price}${I18N.pick(x.unit) && !/^(元|yuan|rmb|¥)$/i.test(I18N.pick(x.unit)) ? `<span class="small"> / ${p(x.unit)}</span>` : ""}</span><span class="tiny">${t("priceBy")}</span>`
           : `<span class="price none">${t("priceAsk")}</span>`}
-        ${I18N.pick(x.desc) ? `<span class="small">${p(x.desc)}</span>` : ""}
+        ${I18N.only(x.desc) ? `<span class="small">${escHtml(I18N.only(x.desc))}</span>` : ""}
       </div>
     </article>`).join("");
-  const notes = (S.notes || []).filter((n) => I18N.pick(n));
+  const notes = (S.notes || []).filter((n) => I18N.only(n));
   $("notesWrap").classList.toggle("hidden", !notes.length);
-  $("notes").innerHTML = notes.map((n) => `<li>${p(n)}</li>`).join("");
+  $("notes").innerHTML = notes.map((n) => `<li>${escHtml(I18N.only(n))}</li>`).join("");
   const first = S.products[0];
   const sug = [t("sugPrice"), t("sugHours"), t("sugPay")];
   $("chips").innerHTML = sug.map((s) => `<button type="button" data-ask="${escHtml(s)}">${escHtml(s)}</button>`).join("");

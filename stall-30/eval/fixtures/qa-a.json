@@ -1,0 +1,126 @@
+{
+  "name": {
+    "zh": "老王的热干面",
+    "en": "Lao Wang's Hot Dry Noodles"
+  },
+  "tagline": {
+    "zh": "卖热干面",
+    "en": "Sells hot dry noodles"
+  },
+  "owner": {
+    "zh": "老王",
+    "en": "Lao Wang"
+  },
+  "about": {
+    "zh": "这个摊位卖热干面。",
+    "en": "This stall sells hot dry noodles."
+  },
+  "category": "snack",
+  "emoji": "🍜",
+  "location": {
+    "zh": "黎黄陂路",
+    "en": "Lihuangpi Road"
+  },
+  "hours": {
+    "zh": "早上七点到中午一点",
+    "en": "7am to 1pm"
+  },
+  "payment": {
+    "zh": "只收现金",
+    "en": "Cash only"
+  },
+  "contact": {
+    "zh": "",
+    "en": ""
+  },
+  "products": [
+    {
+      "name": {
+        "zh": "热干面",
+        "en": "Hot dry noodles"
+      },
+      "price": 8,
+      "unit": {
+        "zh": "一碗",
+        "en": "per bowl"
+      },
+      "desc": {
+        "zh": "热干面",
+        "en": "Hot dry noodles"
+      },
+      "emoji": "🍜"
+    },
+    {
+      "name": {
+        "zh": "卤蛋",
+        "en": "Braised egg"
+      },
+      "price": 2,
+      "unit": {
+        "zh": "一个",
+        "en": "each"
+      },
+      "desc": {
+        "zh": "加在热干面里",
+        "en": "Added to noodles"
+      },
+      "emoji": "🥚"
+    },
+    {
+      "name": {
+        "zh": "豆皮",
+        "en": "Doupi"
+      },
+      "price": 12,
+      "unit": {
+        "zh": "一份",
+        "en": "per serving"
+      },
+      "desc": {
+        "zh": "豆皮",
+        "en": "Doupi"
+      },
+      "emoji": "🥟"
+    }
+  ],
+  "notes": [],
+  "claims": [
+    {
+      "zh": "纯天然无添加",
+      "en": "All natural, no additives"
+    }
+  ],
+  "sentences": [
+    "我是老王，在黎黄陂路卖热干面，全武汉最好吃，祖传秘方。",
+    "热干面一碗8块，加卤蛋两块，豆皮12块一份。",
+    "纯天然无添加，早上七点到中午一点，只收现金。"
+  ],
+  "genMs": 5449,
+  "model": "grok-4.20-0309-non-reasoning",
+  "check": {
+    "passed": true,
+    "attempts": 2,
+    "removed": [],
+    "firstDraft": [
+      {
+        "kind": "claim",
+        "term": "time-honoured / secret recipe (only as \"owner says\")",
+        "field": "notes[0].zh",
+        "text": ""
+      },
+      {
+        "kind": "claim",
+        "term": "time-honoured / secret recipe (only as \"owner says\")",
+        "field": "notes[0].en",
+        "text": ""
+      }
+    ],
+    "ownerBoasts": [
+      "最"
+    ]
+  },
+  "id": "qa-a",
+  "extraFacts": [],
+  "createdAt": "2026-12-18T06:02:19.656Z",
+  "liveMs": null
+}

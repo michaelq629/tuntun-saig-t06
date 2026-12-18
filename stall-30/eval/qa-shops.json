@@ -1,0 +1,12 @@
+[
+ {"tag":"A-boast-zh","s":["我是老王，在黎黄陂路卖热干面，全武汉最好吃，祖传秘方。","热干面一碗8块，加卤蛋两块，豆皮12块一份。","纯天然无添加，早上七点到中午一点，只收现金。"]},
+ {"tag":"B-boast-en","s":["I'm Tom, best in China at making dumplings, No.1 at this market.","Pork dumplings 15 yuan for 10, veggie dumplings 12 yuan for 10, 100% organic.","Open every day 5pm to 10pm, award-winning recipe, WeChat Pay."]},
+ {"tag":"C-vague-zh","s":["我卖点小东西。","耳环一对20，手链30。","周末都在。"]},
+ {"tag":"D-vague-en","s":["I sell some stuff here.","Bracelets 25, keychains 10.","Come by on weekends."]},
+ {"tag":"E-mixed","s":["我叫Lily，在market这边卖handmade candles和香薰。","Candle 一个45块，香薰蜡片两个15，gift box 买三送一。","Open 周六周日 2pm-8pm，WeChat Alipay 都可以。"]},
+ {"tag":"F-tricky-price","s":["卖糖葫芦和烤红薯，就在黎黄陂路口。","糖葫芦15块钱俩，烤红薯¥8.5一个，冰糖草莓串十块三串。","晚上六点到十点，扫码付款。"]},
+ {"tag":"G-boast-craft","s":["我是第一个在黎黄陂路做竹编的，国家级非遗传承人，做了三十年。","小竹篮68元，竹编杯垫两个15，竹扇子三十五。","100%纯手工，独一无二，每天下午都在，微信支付。"]},
+ {"tag":"H-en-tricky","s":["Hi, I sell vintage postcards and old photos at the Lihuangpi Road market.","Postcards are 5 yuan each or 3 for 12, old photos ¥8.5, a full set is buy 3 get 1 free.","Only Saturdays, cash or Alipay, the oldest photo is from the 1920s and it's the rarest in Wuhan."]},
+ {"tag":"I-origin-bait","s":["卖茶叶和茶具的小摊，在黎黄陂路20号。","信阳毛尖一两50块，紫砂杯子80一个，茶包三块五一个。","都是正宗的好茶，童叟无欺，周五到周日都在。"]},
+ {"tag":"J-vague-snack","s":["做点小吃，大家都说好吃。","煎饼一个十块，豆浆两块。","早上出摊。"]}
+]

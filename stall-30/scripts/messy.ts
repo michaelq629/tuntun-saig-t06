@@ -36,8 +36,11 @@ for (const lang of ["zh", "en"]) {
   page.off("request", onReq);
   check(posts === 1, `[${lang}] double/triple tap on “create” makes exactly one shop`, `POSTs=${posts}`);
 
+  // Regression (QA): Back or refresh after building used to lose the only owner link.
+  await page.reload();
+  check(await page.locator("#lastShop a[data-act=last-owner]").isVisible(), `[${lang}] refresh after building → “your shop” card with the owner link`);
+
   // 2. Refresh mid-flow keeps the sentences and the running timer.
-  await page.locator("#another").click();
   await page.locator("#s1").fill(lang === "zh" ? "我叫小李，在黎黄陂路市集8号摊卖手绘明信片。" : "I'm Li, stall 8, I sell hand-drawn postcards.");
   await page.locator("#s2").fill(lang === "zh" ? "明信片每张12元。" : "Postcards are 12 yuan each.");
   await page.waitForTimeout(1200);

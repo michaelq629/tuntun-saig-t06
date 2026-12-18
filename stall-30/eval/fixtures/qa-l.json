@@ -1,0 +1,132 @@
+{
+  "name": {
+    "zh": "黎黄陂路奶茶摊",
+    "en": "Lihuangpi Road Bubble Tea Stall"
+  },
+  "tagline": {
+    "zh": "制作奶茶和果茶",
+    "en": "Makes milk tea and fruit tea"
+  },
+  "owner": {
+    "zh": "",
+    "en": ""
+  },
+  "about": {
+    "zh": "这个摊位制作奶茶和果茶。",
+    "en": "This stall makes milk tea and fruit tea."
+  },
+  "category": "snack",
+  "emoji": "🧋",
+  "location": {
+    "zh": "黎黄陂路",
+    "en": "Lihuangpi Road"
+  },
+  "hours": {
+    "zh": "每天11:00-21:00",
+    "en": "11am to 9pm daily"
+  },
+  "payment": {
+    "zh": "仅限支付宝",
+    "en": "Alipay only"
+  },
+  "contact": {
+    "zh": "",
+    "en": ""
+  },
+  "products": [
+    {
+      "name": {
+        "zh": "奶茶",
+        "en": "Milk tea"
+      },
+      "price": 12,
+      "unit": {
+        "zh": "",
+        "en": ""
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🧋"
+    },
+    {
+      "name": {
+        "zh": "果茶",
+        "en": "Fruit tea"
+      },
+      "price": 15,
+      "unit": {
+        "zh": "",
+        "en": ""
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🍓"
+    },
+    {
+      "name": {
+        "zh": "大杯加价",
+        "en": "Large cup add-on"
+      },
+      "price": 3,
+      "unit": {
+        "zh": "",
+        "en": ""
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "📏"
+    }
+  ],
+  "notes": [],
+  "claims": [],
+  "sentences": [
+    "We make the freshest, tastiest and cheapest bubble tea on the street, famous across Wuhan.",
+    "Milk tea 12, fruit tea 15, large cup add 3.",
+    "Open 11am to 9pm daily, Alipay only, tourists' favourite stall."
+  ],
+  "genMs": 5282,
+  "model": "grok-4.20-0309-non-reasoning",
+  "check": {
+    "passed": true,
+    "attempts": 2,
+    "removed": [
+      {
+        "kind": "superlative",
+        "term": "favorite",
+        "field": "notes[0].en",
+        "text": "Tourists' favorite stall"
+      }
+    ],
+    "firstDraft": [
+      {
+        "kind": "superlative",
+        "term": "最",
+        "field": "notes[0].zh",
+        "text": ""
+      },
+      {
+        "kind": "superlative",
+        "term": "favourite",
+        "field": "notes[0].en",
+        "text": ""
+      }
+    ],
+    "ownerBoasts": [
+      "freshest",
+      "tastiest",
+      "famous",
+      "favourite",
+      "cheapest"
+    ]
+  },
+  "id": "qa-l",
+  "extraFacts": [],
+  "createdAt": "2026-12-18T06:02:19.516Z",
+  "liveMs": null
+}

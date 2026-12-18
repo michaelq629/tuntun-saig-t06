@@ -1,0 +1,111 @@
+{
+  "name": {
+    "zh": "黎黄陂路小玩具摊",
+    "en": "Lihuangpi Road Small Toys Stall"
+  },
+  "tagline": {
+    "zh": "卖小玩具和气球",
+    "en": "Sells small toys and balloons"
+  },
+  "owner": {
+    "zh": "",
+    "en": ""
+  },
+  "about": {
+    "zh": "这个摊位卖小玩具和气球。",
+    "en": "This stall sells small toys and balloons."
+  },
+  "category": "other",
+  "emoji": "🎈",
+  "location": {
+    "zh": "黎黄陂路",
+    "en": "Lihuangpi Road"
+  },
+  "hours": {
+    "zh": "下午三点到七点",
+    "en": "3pm to 7pm"
+  },
+  "payment": {
+    "zh": "只收微信",
+    "en": "WeChat only"
+  },
+  "contact": {
+    "zh": "",
+    "en": ""
+  },
+  "products": [
+    {
+      "name": {
+        "zh": "气球",
+        "en": "Balloons"
+      },
+      "price": 1.5,
+      "unit": {
+        "zh": "一个",
+        "en": "each"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🎈"
+    },
+    {
+      "name": {
+        "zh": "风车",
+        "en": "Pinwheels"
+      },
+      "price": 3,
+      "unit": {
+        "zh": "两个",
+        "en": "for 2"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🌬️"
+    },
+    {
+      "name": {
+        "zh": "泡泡水",
+        "en": "Bubble solution"
+      },
+      "price": 20,
+      "unit": {
+        "zh": "三瓶",
+        "en": "for 3"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🫧"
+    }
+  ],
+  "notes": [
+    {
+      "zh": "卖小玩具",
+      "en": "Sells small toys"
+    }
+  ],
+  "claims": [],
+  "sentences": [
+    "卖小玩具和气球的。",
+    "气球一块五一个，风车三块钱两个，泡泡水二十块三瓶。",
+    "下午三点到七点，只收微信。"
+  ],
+  "genMs": 3437,
+  "model": "grok-4.20-0309-non-reasoning",
+  "check": {
+    "passed": true,
+    "attempts": 1,
+    "removed": [],
+    "firstDraft": [],
+    "ownerBoasts": []
+  },
+  "id": "qa-n",
+  "extraFacts": [],
+  "createdAt": "2026-12-18T06:02:17.672Z",
+  "liveMs": null
+}

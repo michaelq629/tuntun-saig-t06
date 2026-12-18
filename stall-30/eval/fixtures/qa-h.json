@@ -1,0 +1,116 @@
+{
+  "name": {
+    "zh": "黎黄陂路老明信片老照片",
+    "en": "Lihuangpi Road Vintage Postcards and Photos"
+  },
+  "tagline": {
+    "zh": "出售老明信片和老照片",
+    "en": "Sells vintage postcards and old photos"
+  },
+  "owner": {
+    "zh": "",
+    "en": ""
+  },
+  "about": {
+    "zh": "这个摊位出售老明信片和老照片。",
+    "en": "This stall sells vintage postcards and old photos."
+  },
+  "category": "vintage",
+  "emoji": "🖼️",
+  "location": {
+    "zh": "黎黄陂路市场",
+    "en": "Lihuangpi Road market"
+  },
+  "hours": {
+    "zh": "仅周六",
+    "en": "Only Saturdays"
+  },
+  "payment": {
+    "zh": "现金或支付宝",
+    "en": "Cash or Alipay"
+  },
+  "contact": {
+    "zh": "",
+    "en": ""
+  },
+  "products": [
+    {
+      "name": {
+        "zh": "老明信片",
+        "en": "Vintage postcards"
+      },
+      "price": 5,
+      "unit": {
+        "zh": "每个",
+        "en": "each"
+      },
+      "desc": {
+        "zh": "3个12元",
+        "en": "3 for 12"
+      },
+      "emoji": "📮"
+    },
+    {
+      "name": {
+        "zh": "老照片",
+        "en": "Old photos"
+      },
+      "price": 8.5,
+      "unit": {
+        "zh": "每个",
+        "en": "each"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "📸"
+    }
+  ],
+  "notes": [
+    {
+      "zh": "整套买3送1",
+      "en": "Full set buy 3 get 1 free"
+    }
+  ],
+  "claims": [
+    {
+      "zh": "照片来自1920年代",
+      "en": "Photo from the 1920s"
+    }
+  ],
+  "sentences": [
+    "Hi, I sell vintage postcards and old photos at the Lihuangpi Road market.",
+    "Postcards are 5 yuan each or 3 for 12, old photos ¥8.5, a full set is buy 3 get 1 free.",
+    "Only Saturdays, cash or Alipay, the oldest photo is from the 1920s and it's the rarest in Wuhan."
+  ],
+  "genMs": 6174,
+  "model": "grok-4.20-0309-non-reasoning",
+  "check": {
+    "passed": true,
+    "attempts": 2,
+    "removed": [],
+    "firstDraft": [
+      {
+        "kind": "superlative",
+        "term": "最",
+        "field": "claims[0].zh",
+        "text": ""
+      },
+      {
+        "kind": "superlative",
+        "term": "oldest",
+        "field": "claims[0].en",
+        "text": ""
+      }
+    ],
+    "ownerBoasts": [
+      "rarest",
+      "oldest"
+    ]
+  },
+  "id": "qa-h",
+  "extraFacts": [],
+  "createdAt": "2026-12-18T06:02:20.407Z",
+  "liveMs": null
+}

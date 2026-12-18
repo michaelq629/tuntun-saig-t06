@@ -1,0 +1,235 @@
+{
+  "name": {
+    "zh": "黎黄陂路老物件",
+    "en": "Lihuangpi Road Old Items"
+  },
+  "tagline": {
+    "zh": "出售老物件",
+    "en": "Sells old items"
+  },
+  "owner": {
+    "zh": "",
+    "en": ""
+  },
+  "about": {
+    "zh": "",
+    "en": ""
+  },
+  "category": "vintage",
+  "emoji": "🪞",
+  "location": {
+    "zh": "黎黄陂路",
+    "en": "Lihuangpi Road"
+  },
+  "hours": {
+    "zh": "周末",
+    "en": "Weekends"
+  },
+  "payment": {
+    "zh": "",
+    "en": ""
+  },
+  "contact": {
+    "zh": "",
+    "en": ""
+  },
+  "products": [
+    {
+      "name": {
+        "zh": "铜镜",
+        "en": "Bronze mirror"
+      },
+      "price": 280,
+      "unit": {
+        "zh": "一面",
+        "en": "per piece"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🪞"
+    },
+    {
+      "name": {
+        "zh": "银簪子",
+        "en": "Silver hairpin"
+      },
+      "price": 120,
+      "unit": {
+        "zh": "一支",
+        "en": "per piece"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "📿"
+    },
+    {
+      "name": {
+        "zh": "玉镯子",
+        "en": "Jade bracelet"
+      },
+      "price": null,
+      "unit": {
+        "zh": "面议",
+        "en": "price on request"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🪬"
+    }
+  ],
+  "notes": [
+    {
+      "zh": "周末出摊",
+      "en": "Sets up stall on weekends"
+    }
+  ],
+  "claims": [],
+  "sentences": [
+    "我家老爷子是民国时候的手艺人，这些都是清代老物件。",
+    "铜镜一面两百八，银簪子一支一百二，玉镯子面议。",
+    "绝对保真，假一赔十，周末出摊。"
+  ],
+  "genMs": 6827,
+  "model": "grok-4.20-0309-non-reasoning",
+  "check": {
+    "passed": true,
+    "attempts": 2,
+    "removed": [
+      {
+        "kind": "claim",
+        "term": "title / honorific",
+        "field": "about.en",
+        "text": "The owner's father was a craftsman during the Republic of China era"
+      },
+      {
+        "kind": "superlative",
+        "term": "绝对",
+        "field": "claims[0].zh",
+        "text": "绝对保真，假一赔十"
+      },
+      {
+        "kind": "claim",
+        "term": "official / genuine",
+        "field": "claims[0].en",
+        "text": "Absolutely genuine, tenfold compensation if fake"
+      },
+      {
+        "kind": "claim",
+        "term": "antique / era (only as \"owner says\")",
+        "field": "about.zh",
+        "text": "我家老爷子是民国时候的手艺人"
+      },
+      {
+        "kind": "claim",
+        "term": "antique / era (only as \"owner says\")",
+        "field": "about.en",
+        "text": "The owner's father was a craftsman during the Republic of China era"
+      },
+      {
+        "kind": "claim",
+        "term": "title / honorific (only as \"owner says\")",
+        "field": "about.en",
+        "text": "The owner's father was a craftsman during the Republic of China era"
+      }
+    ],
+    "firstDraft": [
+      {
+        "kind": "superlative",
+        "term": "guaranteed",
+        "field": "claims[0].en",
+        "text": ""
+      },
+      {
+        "kind": "claim",
+        "term": "authentic / original",
+        "field": "claims[0].en",
+        "text": ""
+      },
+      {
+        "kind": "claim",
+        "term": "antique / era (only as \"owner says\")",
+        "field": "name.zh",
+        "text": ""
+      },
+      {
+        "kind": "claim",
+        "term": "antique / era (only as \"owner says\")",
+        "field": "name.en",
+        "text": ""
+      },
+      {
+        "kind": "claim",
+        "term": "antique / era (only as \"owner says\")",
+        "field": "tagline.zh",
+        "text": ""
+      },
+      {
+        "kind": "claim",
+        "term": "antique / era (only as \"owner says\")",
+        "field": "tagline.en",
+        "text": ""
+      },
+      {
+        "kind": "claim",
+        "term": "antique / era (only as \"owner says\")",
+        "field": "about.zh",
+        "text": ""
+      },
+      {
+        "kind": "claim",
+        "term": "antique / era (only as \"owner says\")",
+        "field": "about.en",
+        "text": ""
+      },
+      {
+        "kind": "claim",
+        "term": "antique / era (only as \"owner says\")",
+        "field": "products[0].desc.zh",
+        "text": ""
+      },
+      {
+        "kind": "claim",
+        "term": "antique / era (only as \"owner says\")",
+        "field": "products[0].desc.en",
+        "text": ""
+      },
+      {
+        "kind": "claim",
+        "term": "antique / era (only as \"owner says\")",
+        "field": "products[1].desc.zh",
+        "text": ""
+      },
+      {
+        "kind": "claim",
+        "term": "antique / era (only as \"owner says\")",
+        "field": "products[1].desc.en",
+        "text": ""
+      },
+      {
+        "kind": "claim",
+        "term": "antique / era (only as \"owner says\")",
+        "field": "products[2].desc.zh",
+        "text": ""
+      },
+      {
+        "kind": "claim",
+        "term": "antique / era (only as \"owner says\")",
+        "field": "products[2].desc.en",
+        "text": ""
+      }
+    ],
+    "ownerBoasts": [
+      "绝对"
+    ]
+  },
+  "id": "qa-m",
+  "extraFacts": [],
+  "createdAt": "2026-12-18T06:02:21.062Z",
+  "liveMs": null
+}

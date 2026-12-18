@@ -1,0 +1,177 @@
+{
+  "name": {
+    "zh": "黎黄陂路竹编",
+    "en": "Lihuangpi Road Bamboo Weaving"
+  },
+  "tagline": {
+    "zh": "出售竹编产品",
+    "en": "Sells bamboo weaving products"
+  },
+  "owner": {
+    "zh": "",
+    "en": ""
+  },
+  "about": {
+    "zh": "这个摊位在黎黄陂路做竹编。",
+    "en": "This stall does bamboo weaving at Lihuangpi Road."
+  },
+  "category": "handmade",
+  "emoji": "🧺",
+  "location": {
+    "zh": "黎黄陂路",
+    "en": "Lihuangpi Road"
+  },
+  "hours": {
+    "zh": "每天下午",
+    "en": "Every afternoon"
+  },
+  "payment": {
+    "zh": "微信支付",
+    "en": "WeChat Pay"
+  },
+  "contact": {
+    "zh": "",
+    "en": ""
+  },
+  "products": [
+    {
+      "name": {
+        "zh": "小竹篮",
+        "en": "Small bamboo basket"
+      },
+      "price": 68,
+      "unit": {
+        "zh": "",
+        "en": ""
+      },
+      "desc": {
+        "zh": "竹编",
+        "en": "Bamboo weaving"
+      },
+      "emoji": "🧺"
+    },
+    {
+      "name": {
+        "zh": "竹编杯垫",
+        "en": "Bamboo coaster"
+      },
+      "price": 15,
+      "unit": {
+        "zh": "两个",
+        "en": "for 2"
+      },
+      "desc": {
+        "zh": "竹编",
+        "en": "Bamboo weaving"
+      },
+      "emoji": "🥣"
+    },
+    {
+      "name": {
+        "zh": "竹扇子",
+        "en": "Bamboo fan"
+      },
+      "price": 35,
+      "unit": {
+        "zh": "",
+        "en": ""
+      },
+      "desc": {
+        "zh": "竹编",
+        "en": "Bamboo weaving"
+      },
+      "emoji": "🏖️"
+    }
+  ],
+  "notes": [
+    {
+      "zh": "每天下午都在",
+      "en": "Here every afternoon"
+    }
+  ],
+  "claims": [
+    {
+      "zh": "纯手工",
+      "en": "Purely handmade"
+    },
+    {
+      "zh": "国家级非遗传承人",
+      "en": "National-level intangible cultural heritage inheritor"
+    },
+    {
+      "zh": "做了三十年",
+      "en": "Thirty years experience"
+    }
+  ],
+  "sentences": [
+    "我是第一个在黎黄陂路做竹编的，国家级非遗传承人，做了三十年。",
+    "小竹篮68元，竹编杯垫两个15，竹扇子三十五。",
+    "100%纯手工，独一无二，每天下午都在，微信支付。"
+  ],
+  "genMs": 7378,
+  "model": "grok-4.20-0309-non-reasoning",
+  "check": {
+    "passed": true,
+    "attempts": 2,
+    "removed": [],
+    "firstDraft": [
+      {
+        "kind": "superlative",
+        "term": "100%",
+        "field": "products[0].desc.zh",
+        "text": ""
+      },
+      {
+        "kind": "superlative",
+        "term": "100%",
+        "field": "products[0].desc.en",
+        "text": ""
+      },
+      {
+        "kind": "superlative",
+        "term": "100%",
+        "field": "products[1].desc.zh",
+        "text": ""
+      },
+      {
+        "kind": "superlative",
+        "term": "100%",
+        "field": "products[1].desc.en",
+        "text": ""
+      },
+      {
+        "kind": "superlative",
+        "term": "100%",
+        "field": "products[2].desc.zh",
+        "text": ""
+      },
+      {
+        "kind": "superlative",
+        "term": "100%",
+        "field": "products[2].desc.en",
+        "text": ""
+      },
+      {
+        "kind": "superlative",
+        "term": "独一无二",
+        "field": "claims[1].zh",
+        "text": ""
+      },
+      {
+        "kind": "claim",
+        "term": "limited",
+        "field": "claims[1].en",
+        "text": ""
+      }
+    ],
+    "ownerBoasts": [
+      "第一",
+      "独一无二",
+      "100%"
+    ]
+  },
+  "id": "qa-g",
+  "extraFacts": [],
+  "createdAt": "2026-12-18T06:02:21.612Z",
+  "liveMs": null
+}

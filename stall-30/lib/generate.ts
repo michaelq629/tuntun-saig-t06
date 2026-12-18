@@ -5,7 +5,7 @@ import { checkShop, superlatives, type Issue, type ShopText, type Bi } from "./c
 export type Product = { name: Bi; price: number | null; unit: Bi; desc: Bi; emoji: string };
 export type Shop = ShopText & {
   id: string; emoji: string; category: string; owner: Bi; location: Bi; hours: Bi; payment: Bi; contact: Bi;
-  products: Product[]; notes: Bi[];
+  products: Product[]; notes: Bi[]; claims: Bi[];
   sentences: string[]; // the owner's three sentences, verbatim
   extraFacts: { q: string; a: string; at: string }[]; // answers the owner added later
   createdAt: string; genMs: number; liveMs: number | null; model: string;
@@ -21,12 +21,16 @@ STRICT RULES (breaking any rule makes the page illegal to publish):
 - Every field has "zh" (Simplified Chinese) and "en" (plain English); translate faithfully, no additions. Use "" when the owner said nothing about it.
 - Descriptions are short and plain: zh ≤ 30 characters, en ≤ 18 words, and contain only the owner's facts.
 - Do not add numbers the owner did not say (no years, sizes, counts, times).
+- UNVERIFIABLE CLAIMS the owner made (natural, organic, no additives, secret/family recipe, heritage titles such as 非遗传承人, awards, how old something is or which dynasty it is from, authenticity, guarantees such as 保真/假一赔十, certifications, health effects, "one of a kind") go ONLY into "claims", each as one short neutral phrase without any superlative (e.g. {"zh":"纯天然无添加","en":"All natural, no additives"}). They must NOT appear in name, tagline, about, products or notes. Boasts with superlatives (最好吃, 第一个, No.1, freshest, rarest, 网红爆款, 最火) are dropped completely, not even in claims.
+- "zh" fields are fully Simplified Chinese: translate English words (handmade candles -> 手工蜡烛, gift box -> 礼盒, WeChat -> 微信); keep only people's names and model codes like A5 in Latin letters. "en" fields are fully English.
+- Prices said as "X块钱Y个" / "X for Y" mean price X with unit "Y个" / "for Y" (e.g. 三块钱两个 -> price 3, unit {"zh":"两个","en":"for 2"}); 五毛 = 0.5; 两百八 = 280; 一百二 = 120; 二十五一斤 = 25 per 斤.
 - Write tagline/about/notes in the third person, never "I". If the owner gave a name, use it; if not, say "摊主" / "the owner" or "这个摊位" / "this stall". Never use he/she/his/her or 他/她: gender is unknown.
 Return ONE JSON object:
 {"name":{"zh":"","en":""},"tagline":{"zh":"","en":""},"owner":{"zh":"","en":""},"category":"handmade|snack|vintage|print|artisan|other","emoji":"one emoji for the stall",
  "location":{"zh":"","en":""},"hours":{"zh":"","en":""},"payment":{"zh":"","en":""},"contact":{"zh":"","en":""},"about":{"zh":"","en":""},
  "products":[{"name":{"zh":"","en":""},"price":null,"unit":{"zh":"","en":""},"desc":{"zh":"","en":""},"emoji":"one emoji"}],
- "notes":[{"zh":"","en":""}]}
+ "notes":[{"zh":"","en":""}],
+ "claims":[{"zh":"","en":""}]}
 "name" = the stall's name. If the owner gave a stall name, use it. Otherwise build a plain name ONLY from facts the owner gave: the owner's name if they said it + what they sell (pattern {"zh":"<名字>的<卖什么>摊","en":"<Name>'s <What> Stall"}); with no name, where + what (e.g. {"zh":"黎黄陂路手工竹编","en":"Lihuangpi Road Handmade Bamboo Weaving"}). Each language goes in its own field: "zh" holds only Chinese, "en" only English. "owner" = the owner's name or how they call themselves, exactly as said (e.g. "老陈" / "Lao Chen"); if they gave no name, "owner" is {"zh":"","en":""} and no text may mention a person's name. NEVER invent or guess a name, nickname, title (e.g. 师傅/Master) or brand. Romanise Chinese names with pinyin. "tagline" = one plain sentence saying what the stall sells. "about" = 1-2 plain sentences from the owner's words. "notes" = other facts the owner said (custom orders, lettering, how long it takes, etc.). Product "desc" = one short factual line built ONLY from what the owner said that applies to that product; if the owner said something true of everything they sell (e.g. "手工竹编", "自己缝的牛皮"), put it in every product's desc (e.g. if the owner said everything is hand-woven bamboo, "手工竹编" / "Handmade bamboo weaving"; a count like "两个15元" -> "两个一份" / "Sold as a pair"); "" if nothing applies.`;
 
 // "zh" holds Chinese only: a model that writes "中文名 / English name" into zh gets the English part cut off.
@@ -47,7 +51,9 @@ function normalize(d: any): Omit<Shop, "id" | "sentences" | "extraFacts" | "crea
       name: bi(p.name), price: p.price == null || p.price === "" || Number.isNaN(Number(p.price)) ? null : Number(p.price),
       unit: bi(p.unit), desc: bi(p.desc), emoji: String(p.emoji ?? "").slice(0, 8),
     })).filter((p: Product) => p.name.zh || p.name.en),
-    notes: (Array.isArray(d.notes) ? d.notes : []).map(bi).filter((n: Bi) => n.zh || n.en),
+    // A note or claim that exists in only one language is dropped: a Chinese page never falls back to English.
+    notes: (Array.isArray(d.notes) ? d.notes : []).map(bi).filter((n: Bi) => n.zh && n.en),
+    claims: (Array.isArray(d.claims) ? d.claims : []).map(bi).filter((n: Bi) => n.zh && n.en).slice(0, 4),
   };
 }
 
@@ -70,7 +76,8 @@ export function sanitize(shop: any, issues: Issue[]) {
     else o[last] = "";
   }
   shop.products = shop.products.filter((p: Product) => p.name.zh || p.name.en);
-  shop.notes = shop.notes.filter((n: Bi) => n.zh || n.en);
+  shop.notes = (shop.notes ?? []).filter((n: Bi) => n.zh && n.en);
+  shop.claims = (shop.claims ?? []).filter((n: Bi) => n.zh && n.en);
 }
 
 export async function generateShop(sentences: string[]): Promise<Omit<Shop, "id" | "createdAt" | "liveMs" | "extraFacts">> {

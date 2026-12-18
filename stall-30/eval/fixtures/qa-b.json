@@ -1,0 +1,119 @@
+{
+  "name": {
+    "zh": "Tom的饺子摊",
+    "en": "Tom's Dumpling Stall"
+  },
+  "tagline": {
+    "zh": "卖饺子",
+    "en": "Sells dumplings"
+  },
+  "owner": {
+    "zh": "Tom",
+    "en": "Tom"
+  },
+  "about": {
+    "zh": "这个摊位卖饺子。",
+    "en": "This stall sells dumplings."
+  },
+  "category": "snack",
+  "emoji": "🥟",
+  "location": {
+    "zh": "黎黄陂路市场",
+    "en": "Lihuangpi Road Market"
+  },
+  "hours": {
+    "zh": "每天17:00-22:00",
+    "en": "Every day 5pm-10pm"
+  },
+  "payment": {
+    "zh": "微信支付",
+    "en": "WeChat Pay"
+  },
+  "contact": {
+    "zh": "",
+    "en": ""
+  },
+  "products": [
+    {
+      "name": {
+        "zh": "猪肉饺子",
+        "en": "Pork dumplings"
+      },
+      "price": 15,
+      "unit": {
+        "zh": "十个",
+        "en": "for 10"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🥟"
+    },
+    {
+      "name": {
+        "zh": "素饺子",
+        "en": "Veggie dumplings"
+      },
+      "price": 12,
+      "unit": {
+        "zh": "十个",
+        "en": "for 10"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🥟"
+    }
+  ],
+  "notes": [],
+  "claims": [
+    {
+      "zh": "有机",
+      "en": "Organic"
+    }
+  ],
+  "sentences": [
+    "I'm Tom, best in China at making dumplings, No.1 at this market.",
+    "Pork dumplings 15 yuan for 10, veggie dumplings 12 yuan for 10, 100% organic.",
+    "Open every day 5pm to 10pm, award-winning recipe, WeChat Pay."
+  ],
+  "genMs": 5819,
+  "model": "grok-4.20-0309-non-reasoning",
+  "check": {
+    "passed": true,
+    "attempts": 2,
+    "removed": [],
+    "firstDraft": [
+      {
+        "kind": "superlative",
+        "term": "百分百",
+        "field": "claims[0].zh",
+        "text": ""
+      },
+      {
+        "kind": "superlative",
+        "term": "100%",
+        "field": "claims[0].en",
+        "text": ""
+      },
+      {
+        "kind": "superlative",
+        "term": "award-winning",
+        "field": "claims[1].en",
+        "text": ""
+      }
+    ],
+    "ownerBoasts": [
+      "best",
+      "no.1",
+      "100%",
+      "award-winning"
+    ]
+  },
+  "id": "qa-b",
+  "extraFacts": [],
+  "createdAt": "2026-12-18T06:02:20.050Z",
+  "liveMs": null
+}

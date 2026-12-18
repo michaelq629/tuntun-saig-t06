@@ -135,3 +135,5 @@ body.has-composer main { padding-bottom: calc(var(--composer-h, 76px) + 24px); }
 .shophead p { margin: 2px 0 0; }
 .card table th:first-child, .card table td:first-child { min-width: 5.5em; }
 .shophead + h2 { margin-top: 16px; }
+.foot { padding-bottom: 28px; }
+.foot a { display: flex; align-items: center; min-height: 44px; padding: 4px 0; } /* tap targets that never overlap */

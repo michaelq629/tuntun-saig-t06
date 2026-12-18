@@ -40,9 +40,12 @@ async function inventory(page: Page, screen: string, rootSel?: string) {
 async function click(page: Page, l: Locator, screen: string) {
   const k: string = await l.evaluate((el) => (window as unknown as KeyWin).__key(el));
   (clicked.get(screen) ?? clicked.set(screen, new Set()).get(screen)!).add(k);
-  const isNav = await l.evaluate((el) => el.tagName === "A" && !!el.getAttribute("href") && !el.hasAttribute("download"));
-  if (isNav) await Promise.all([page.waitForNavigation({ waitUntil: "load" }), l.click()]);
-  else await l.click();
+  const href = await l.evaluate((el) => (el.tagName === "A" && !el.hasAttribute("download") && el.getAttribute("target") !== "_blank" ? (el as HTMLAnchorElement).href : ""));
+  if (href) {
+    const path = new URL(href).pathname;
+    await Promise.all([page.waitForURL((u) => u.pathname === path, { waitUntil: "domcontentloaded", timeout: 20000 }), l.click()]);
+    await page.waitForLoadState("load").catch(() => {});
+  } else await l.click();
   return k;
 }
 
@@ -221,6 +224,17 @@ async function run(ctx: BrowserContext, lang: string) {
   check(/停车|car park|parking/i.test(reply2 ?? ""), `[${lang}] owner: assistant now answers it from the owner's answer (“${reply2}”)`);
   await page.goto(`${BASE}${ownerShop}?lang=${lang}&owner=wrong`);
   check(!(await page.locator("#owner").isVisible()), `[${lang}] owner: a wrong owner key shows no owner panel`);
+
+  // “Your shop” card on /new: the last shop built on this phone, with its owner link (survives Back/refresh).
+  await go("/new");
+  await page.locator("#lastShop").waitFor({ state: "visible", timeout: 5000 }).catch(() => {});
+  check(await page.locator("#lastShop").isVisible(), `[${lang}] new: “your shop” card shown after building`);
+  await inventory(page, "new-last", "#lastShop");
+  await click(page, page.locator("a[data-act=last-view]"), "new-last");
+  check(page.url().includes("/s/") && !!(await page.locator("#name").textContent()), `[${lang}] new: “your shop” → view shop`);
+  await go("/new");
+  await click(page, page.locator("a[data-act=last-owner]"), "new-last");
+  check(await page.locator("#owner").isVisible(), `[${lang}] new: “your shop” → owner page with the owner panel`);
 
   // “Open another” on a fresh result.
   await go("/new");

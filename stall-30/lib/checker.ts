@@ -8,29 +8,34 @@
 import { pinyin } from "pinyin-pro";
 import { readFileSync } from "node:fs";
 
-export type Issue = { kind: "superlative" | "claim" | "price" | "number" | "name"; term: string; field: string; text: string };
+export type Issue = { kind: "superlative" | "claim" | "price" | "number" | "name" | "lang"; term: string; field: string; text: string };
 export type Bi = { zh: string; en: string };
 
 // Chinese superlatives. "最近/最后" (recently/last) are time words, not boasts, and are removed before matching 最.
-const SUPER_ZH = ["最", "第一", "首家", "首创", "唯一", "独家", "顶级", "顶尖", "极品", "极致", "无敌", "全网", "冠军", "史上", "绝对", "万能", "天花板", "一绝", "完美", "百分百", "王牌", "必买", "必吃", "超级好", "无与伦比", "独一无二", "数一数二", "首屈一指"];
-const SUPER_EN = /\b(best|finest|greatest|top[- ]rated|top[- ]quality|top[- ]notch|world[- ]class|ultimate|perfect(?:ly)?|unbeatable|unrivall?ed|unmatched|unparalleled|number[- ]one|no\.? ?1|the only|first[- ]ever|most|legendary|must[- ](?:try|buy|have|eat|see)|guaranteed|award[- ]winning|premium|exclusive|incredible|amazing|superb|finest)\b|#1|100\s*%/gi;
+const SUPER_ZH = ["最", "第一", "首家", "首创", "唯一", "独家", "顶级", "顶尖", "极品", "极致", "无敌", "全网", "冠军", "史上", "绝对", "万能", "天花板", "一绝", "完美", "百分百", "王牌", "必买", "必吃", "超级好", "无与伦比", "独一无二", "数一数二", "首屈一指", "网红", "爆款", "人气王", "人气", "最火", "火爆", "超火", "热销", "畅销", "独一份", "出名", "闻名", "著名", "知名", "童叟无欺", "专门来买", "大家都说", "好多游客", "很多游客", "排长队"];
+const SUPER_EN = /\b(best|finest|greatest|top[- ]rated|top[- ]quality|top[- ]notch|world[- ]class|ultimate|perfect(?:ly)?|unbeatable|unrivall?ed|unmatched|unparalleled|number[- ]one|no\.? ?1|the only|first[- ]ever|most|legendary|must[- ](?:try|buy|have|eat|see)|guaranteed|award[- ]winning|premium|exclusive|incredible|amazing|superb|finest|favou?rites?|famous|popular|renowned|iconic|viral|trendy|best[- ]?sell\w*|unique|tastiest|freshest|rarest|many tourists|everyone loves|crowds of|queues? of)\b|#1|100\s*%/gi;
+// English "-est" superlatives (freshest, rarest, cheapest...) except ordinary words that end in "est".
+const EST_OK = new Set("interest honest forest west test rest nest guest chest request contest suggest protest invest harvest modest earnest digest arrest manifest attest detest crest quest vest zest pest jest lest priest conquest least everest southwest northwest midwest".split(" "));
+// Plain comparisons about price and time are facts, not boasts: allowed in answers ("the cheapest is ¥10").
+const FACTUAL = /最便宜|最贵|最早|最晚|最多|最少|\b(cheapest|most expensive|costs? the most|costs? the least|earliest|latest|at most|at least)\b/gi;
 
 // Claim families: [name, Chinese terms, English pattern]. A family may appear in output only if the owner's
 // sentences match it (in either language).
 const CLAIMS: [string, string[], RegExp][] = [
   ["certification", ["认证", "证书", "资质", "检测报告", "质检", "ISO"], /\b(certif\w*|iso\s?\d+|lab[- ]tested|inspected)\b/i],
   ["intangible heritage", ["非遗", "非物质文化遗产", "传承人"], /\b(intangible|heritage|inheritor|ich)\b/i],
-  ["organic / green food", ["有机", "绿色食品", "无公害"], /\b(organic|pesticide[- ]free)\b/i],
+  ["organic / natural", ["有机", "绿色食品", "无公害", "天然"], /\b(organic|pesticide[- ]free|natural)\b/i],
+  ["guarantee", ["保真", "假一赔", "包退", "保证", "放心"], /\b(guarantee\w*|money[- ]back|real antiques?)\b/i],
   ["no additives", ["无添加", "零添加", "防腐剂", "添加剂"], /\b(additive|preservative)s?\b|\bno additives\b/i],
   ["award", ["获奖", "金奖", "奖项", "大奖", "荣获", "得奖"], /\b(award\w*|prize\w*|medal\w*)\b/i],
   ["patent", ["专利"], /\bpatent\w*\b/i],
-  ["time-honoured", ["老字号", "百年", "祖传", "世代", "家传"], /\b(time[- ]honou?red|century[- ]old|generations?|ancestral|family recipe|heirloom)\b/i],
+  ["time-honoured / secret recipe", ["老字号", "百年", "祖传", "世代", "家传", "秘方"], /\b(time[- ]honou?red|century[- ]old|generations?|ancestral|family recipe|secret recipe|heirloom)\b/i],
   ["official / genuine", ["官方", "授权", "正品", "正版"], /\b(official\w*|licensed|authori[sz]ed|genuine)\b/i],
   ["imported", ["进口"], /\bimported\b/i],
   ["handmade", ["手工", "手作", "手绘", "手写", "手编", "手打", "亲手", "手做", "手刻", "手捏"], /\b(hand[- ]?made|hand[- ]?crafted|hand[- ]painted|hand[- ]drawn|hand[- ]written|hand[- ]woven|hand[- ]carved|hand[- ]pulled|by hand)\b/i],
   ["authentic / original", ["正宗", "地道", "原汁原味", "原产"], /\b(authentic\w*|original recipe)\b/i],
   ["health benefit", ["养生", "保健", "治疗", "疗效", "降血压", "降血糖", "美容", "健康", "排毒"], /\b(health\w*|cure\w*|therapeutic|detox\w*|medicinal)\b/i],
-  ["antique / era", ["古董", "民国", "清代", "清朝", "年代", "老物件"], /\b(antique|vintage|era|century|decade|\d{2,4}s)\b/i],
+  ["antique / era", ["古董", "民国", "清代", "清朝", "明代", "年代", "文物"], /\b(antiques?|era|century|decade|dynasty|\d{2,4}s)\b/i],
   ["full-grain leather", ["头层", "真皮"], /\b(full[- ]grain|top[- ]grain|genuine leather)\b/i],
   ["leather", ["皮"], /\b(leather|cowhide)\b/i],
   ["silver", ["银"], /\bsilver\b/i],
@@ -43,35 +48,51 @@ const CLAIMS: [string, string[], RegExp][] = [
   ["title / honorific", ["师傅", "大师", "匠人", "传人", "名家"], /\b(master|craftsman|craftswoman|artisan|maestro)\b/i],
   ["gender (he/she)", ["他", "她"], /\b(he|she|his|her|hers|him|himself|herself)\b/i],
 ];
+// Claims a visitor cannot check at the stall. Even when the owner said them they never go on the page as fact:
+// at most once, in the "owner says" list (shop.claims). The shop assistant never confirms them.
+export const UNVERIFIABLE = new Set(["certification", "intangible heritage", "organic / natural", "guarantee", "no additives", "award", "patent", "time-honoured / secret recipe", "official / genuine", "imported", "authentic / original", "health benefit", "antique / era", "limited", "title / honorific"]);
 // Claim words in Chinese that are part of harmless words and must not count (e.g. 皮 in 调皮; 金 in 金额).
 const CLAIM_ZH_IGNORE = ["金额", "现金", "调皮", "皮肤", "资金", "黄金周", "年代感", "银行", "收银", "银联", "微信", "铜锣"];
 
 const CN_DIGIT: Record<string, number> = { 零: 0, 〇: 0, 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
 const CN_UNIT: Record<string, number> = { 十: 10, 百: 100, 千: 1000, 万: 10000 };
 
-// "三十五" -> 35, "两百" -> 200, "十二" -> 12. Good enough for prices, hours and counts said at a stall.
-function cnToInt(s: string): number {
-  let total = 0, section = 0, num = 0;
-  for (const ch of s) {
-    if (ch in CN_DIGIT) num = CN_DIGIT[ch];
-    else if (ch in CN_UNIT) {
+// A run of Chinese numerals -> the numbers in it, the way people say prices at a stall:
+// "三十五" 35, "二十五一斤" 25 and 1, "两百八" 280, "一百二" 120, "三千五" 3500, "一万二" 12000, "一百零五" 105,
+// "五一" (May Day) 5 and 1.
+function cnRunToNumbers(run: string): number[] {
+  const out: number[] = [];
+  let total = 0, section = 0, num: number | null = null, lastUnit = 0, afterUnit = 0, zero = false, started = false;
+  const flush = () => {
+    if (started) {
+      const tail = num ?? 0;
+      const scaled = afterUnit >= 100 && !zero ? tail * (afterUnit / 10) : tail; // 两百八 = 280
+      out.push(total + section + scaled);
+    }
+    total = 0; section = 0; num = null; lastUnit = 0; afterUnit = 0; zero = false; started = false;
+  };
+  for (const ch of run) {
+    if (ch === "零" || ch === "〇") { if (started) { zero = true; continue; } num = 0; started = true; continue; }
+    if (ch in CN_DIGIT) {
+      if (num !== null) flush();
+      afterUnit = started && lastUnit && num === null ? lastUnit : 0;
+      num = CN_DIGIT[ch]; started = true;
+    } else if (ch in CN_UNIT) {
       const u = CN_UNIT[ch];
-      if (u === 10000) { total += (section + num) * u; section = 0; }
-      else section += (num || 1) * u;
-      num = 0;
+      if (u === 10000) { total = (total + section + (num ?? 0)) * u; section = 0; }
+      else section += (num ?? 1) * u;
+      num = null; lastUnit = u; afterUnit = 0; zero = false; started = true;
     }
   }
-  return total + section + num;
+  flush();
+  return out;
 }
 
-// Replace Chinese numerals with digits; "三块五" -> "3块5" (plus 3.5 added by numbersIn).
+// Replace Chinese numerals with digits: "两百八一面" -> " 280 1 面".
 export function normalizeNumerals(s: string): string {
   return s
     .replace(/星期[一二三四五六日天]|周[一二三四五六日天]|礼拜[一二三四五六日天]/g, "") // weekdays are not quantities
-    .replace(/[零〇一二两三四五六七八九十百千万]+/g, (m) => {
-      if (/[十百千万]/.test(m)) return ` ${cnToInt(m)} `;
-      return " " + [...m].map((c) => CN_DIGIT[c] ?? c).join(" ") + " "; // "五一个" = 5 and 1, not 51
-    });
+    .replace(/[零〇一二两三四五六七八九十百千万]+/g, (m) => ` ${cnRunToNumbers(m).join(" ")} `);
 }
 
 export function numbersIn(raw: string): Set<string> {
@@ -81,21 +102,28 @@ export function numbersIn(raw: string): Set<string> {
     out.add(String(Number(m[0])));
   }
   // "3块5" = 3.5, but "5块1碗" = 5 yuan for 1 bowl.
-  for (const m of s.matchAll(/(\d+)\s*(?:块|元)\s*(\d)(?!\d)(?!\s*[个碗张只件杯份串盒包本支条对套])/g)) out.add(String(Number(`${m[1]}.${m[2]}`)));
+  for (const m of s.matchAll(/(\d+)\s*(?:块|元)\s*(\d)(?!\d)(?!\s*[个碗张只件杯份串盒包本支条对套瓶斤两根束袋罐双副把片])/g)) out.add(String(Number(`${m[1]}.${m[2]}`)));
+  for (const m of s.matchAll(/(\d+)\s*毛/g)) out.add(String(Number(m[1]) / 10)); // 五毛 = 0.5
   for (const m of s.matchAll(/(\d+)\s*(?:块|元)半/g)) out.add(String(Number(m[1]) + 0.5));
   return out;
 }
 
 const stripTimeWords = (s: string) => s.replace(/最近|最后/g, "");
 
-export function superlatives(text: string): string[] {
-  const t = stripTimeWords(text);
+// factual=true (for answers) lets plain price/time comparisons through: "最便宜", "the earliest".
+export function superlatives(text: string, factual = false): string[] {
+  let t = stripTimeWords(text);
+  if (factual) t = t.replace(FACTUAL, " ");
   const hits = SUPER_ZH.filter((w) => t.includes(w));
   for (const m of t.matchAll(SUPER_EN)) hits.push(m[0]);
+  for (const m of t.matchAll(/\b([a-z]{2,}est)\b/gi)) if (!EST_OK.has(m[1].toLowerCase())) hits.push(m[1]);
   return [...new Set(hits.map((h) => h.toLowerCase()))];
 }
+export function unverifiableClaims(text: string): string[] {
+  return claimFamilies(text).filter((f) => UNVERIFIABLE.has(f));
+}
 
-function claimFamilies(text: string): string[] {
+export function claimFamilies(text: string): string[] {
   let t = text;
   for (const w of CLAIM_ZH_IGNORE) t = t.split(w).join("");
   return CLAIMS.filter(([, zh, en]) => zh.some((w) => t.includes(w)) || en.test(t)).map(([name]) => name);
@@ -124,6 +152,13 @@ const SYL = new Set("a ai an ang ao ba bai ban bang bao bei ben beng bi bian bia
 // "chinese"…), from the system word list with common Chinese surnames and city names taken out.
 const EN_WORDS: Set<string> = new Set(JSON.parse(readFileSync(new URL("./en-pinyin-words.json", import.meta.url), "utf8")));
 const EN_OK = new Set("a an he she me man men can fan hang long sun tie die pie lie pin bin ping gong bang ban pan tan dan nan ran yo ye yen ma pa la hen pen bun gun run song dong zen gang ding wing yuan rmb lihuangpi hankou wuhan hubei jiangan huangpi i".split(" "));
+// An English word, or a compound of two ("Teaware" = tea + ware), or a plural of one.
+function isEnglish(w: string): boolean {
+  const l = w.toLowerCase();
+  if (EN_WORDS.has(l) || (l.endsWith("s") && EN_WORDS.has(l.slice(0, -1)))) return true;
+  for (let i = 3; i <= l.length - 3; i++) if (EN_WORDS.has(l.slice(0, i)) && (EN_WORDS.has(l.slice(i)) || EN_WORDS.has(l.slice(i).replace(/s$/, "")))) return true;
+  return false;
+}
 function isPinyin(w: string): boolean {
   w = w.toLowerCase().replace(/[^a-z]/g, "");
   if (!w) return false;
@@ -157,7 +192,7 @@ export function inventedRomanNames(text: string, source: string): string[] {
   for (const run of text.replace(/'s\b/g, "").match(/\b[A-Z][a-zA-Z]*(?:[\s-]+[A-Z][a-zA-Z]*)*/g) ?? []) {
     let group: string[] = [];
     const flush = () => {
-      group = group.filter((w) => !EN_WORDS.has(w.toLowerCase()) || /^[A-Z]{2,}$/.test(w));
+      group = group.filter((w) => !isEnglish(w) || /^[A-Z]{2,}$/.test(w));
       while (group.length && EN_OK.has(group[0].toLowerCase())) group.shift();
       if (group.length) {
         const joined = group.join("").toLowerCase();
@@ -176,6 +211,7 @@ export type ShopText = {
   name: Bi; tagline: Bi; about: Bi; owner?: Bi; location?: Bi; hours?: Bi; payment?: Bi; contact?: Bi;
   products: { name: Bi; price: number | null; unit?: Bi; desc: Bi }[];
   notes?: Bi[];
+  claims?: Bi[]; // the owner's own unverifiable claims, shown once as "owner says"
 };
 
 // Every text field of a shop, with a path for the report.
@@ -186,6 +222,7 @@ export function fields(shop: ShopText): [string, string][] {
   bi("location", shop.location); bi("hours", shop.hours); bi("payment", shop.payment); bi("contact", shop.contact);
   shop.products.forEach((p, i) => { bi(`products[${i}].name`, p.name); bi(`products[${i}].unit`, p.unit); bi(`products[${i}].desc`, p.desc); });
   (shop.notes ?? []).forEach((n, i) => bi(`notes[${i}]`, n));
+  (shop.claims ?? []).forEach((n, i) => bi(`claims[${i}]`, n));
   return out;
 }
 
@@ -203,6 +240,10 @@ export function checkShop(shop: ShopText, source: string): Issue[] {
   const issues: Issue[] = [];
   const all = fields(shop);
   for (const [field, text] of all) issues.push(...checkText(text, source, field));
+  // Unverifiable claims may only sit in the "owner says" list, never on cards, names or descriptions.
+  for (const [field, text] of all) if (!field.startsWith("claims[")) for (const fam of unverifiableClaims(text)) issues.push({ kind: "claim", term: `${fam} (only as "owner says")`, field, text });
+  // Chinese fields are Chinese: lowercase English words ("handmade candles", "gift box") must be translated.
+  for (const [field, text] of all) if (field.endsWith(".zh")) for (const m of text.match(/\b[a-z]{3,}\b/g) ?? []) issues.push({ kind: "lang", term: m, field, text });
   // Invented names. English side first, then map each invented name to the Chinese text that spells it.
   const badPy = new Set<string>();
   for (const [field, text] of all) if (field.endsWith(".en")) for (const n of inventedRomanNames(text, source)) { badPy.add(n); issues.push({ kind: "name", term: n, field, text }); }

@@ -19,13 +19,27 @@ export class SttError extends Error {
 const run = (cmd: string, args: string[], timeout: number) =>
   new Promise<void>((resolve, reject) => execFile(cmd, args, { timeout }, (err) => (err ? reject(err) : resolve())));
 
+// Only the containers browsers record (WebM/Matroska, Ogg, MP4/M4A) plus MP3 and WAV are accepted, checked by
+// magic bytes, and ffmpeg is told the exact demuxer and may read local files only (no URLs, no playlists).
+export function audioFormat(b: Buffer): string | null {
+  if (b.length < 12) return null;
+  if (b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3) return "matroska";
+  if (b.subarray(0, 4).toString("latin1") === "OggS") return "ogg";
+  if (b.subarray(4, 8).toString("latin1") === "ftyp") return "mov";
+  if (b.subarray(0, 4).toString("latin1") === "RIFF" && b.subarray(8, 12).toString("latin1") === "WAVE") return "wav";
+  if (b.subarray(0, 3).toString("latin1") === "ID3" || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0)) return "mp3";
+  return null;
+}
+
 export async function transcribe(audio: Buffer, lang: "zh" | "en"): Promise<string> {
+  const fmt = audioFormat(audio);
+  if (!fmt) throw new SttError(422, "这段录音读不出来，请再录一次，或者直接打字。", "Couldn't read that recording — please record again, or type.");
   const dir = await mkdtemp(join(tmpdir(), "stall-stt-"));
   try {
     const src = join(dir, "in"), wav = join(dir, "out.wav");
     await writeFile(src, audio);
     try {
-      await run(FFMPEG, ["-nostdin", "-loglevel", "error", "-y", "-i", src, "-t", "10", "-ar", "16000", "-ac", "1", wav], 15000);
+      await run(FFMPEG, ["-nostdin", "-loglevel", "error", "-y", "-protocol_whitelist", "file", "-f", fmt, "-i", src, "-t", "10", "-ar", "16000", "-ac", "1", wav], 15000);
     } catch {
       throw new SttError(422, "这段录音读不出来，请再录一次，或者直接打字。", "Couldn't read that recording — please record again, or type.");
     }

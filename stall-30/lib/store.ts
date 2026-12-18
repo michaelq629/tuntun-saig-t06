@@ -2,7 +2,8 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, appendFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Shop } from "./generate.ts";
+import { sanitize, type Shop } from "./generate.ts";
+import { checkShop } from "./checker.ts";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SAMPLES = join(ROOT, "samples");
@@ -15,6 +16,18 @@ const cache = new Map<string, Shop>();
 for (const dir of [SAMPLES, DATA]) {
   for (const f of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
     const s = JSON.parse(readFileSync(join(dir, f), "utf8")) as Shop;
+    s.claims ??= [];
+    // Shops built before a checker rule existed are re-checked on load; anything that now breaks the red line
+    // is removed (the same sanitize step a new shop gets), so old pages can't keep showing it.
+    if (dir === DATA) {
+      const src = [...(s.sentences ?? []), ...(s.extraFacts ?? []).map((f) => f.a)].join("\n");
+      const issues = checkShop(s, src);
+      if (issues.length) {
+        sanitize(s, issues);
+        s.check = { ...s.check, removed: [...(s.check?.removed ?? []), ...issues] };
+        writeFileSync(join(dir, f), JSON.stringify(s, null, 2));
+      }
+    }
     cache.set(s.id, s);
   }
 }

@@ -13,7 +13,13 @@ import { transcribe, SttError, STT_MAX_BYTES } from "./lib/stt.ts";
 // Speech-to-text limits: per visitor IP at most 8 recordings a minute, and at most 2 transcriptions at once.
 const sttHits = new Map<string, number[]>();
 let sttBusy = 0;
-const clientIp = (req: IncomingMessage) => String(req.headers["cf-connecting-ip"] ?? req.headers["x-forwarded-for"] ?? req.socket.remoteAddress ?? "").split(",")[0].trim();
+// The visitor's IP: Cloudflare's header is trusted only when the request comes from the local tunnel.
+const clientIp = (req: IncomingMessage) => {
+  const peer = req.socket.remoteAddress ?? "";
+  const local = peer === "127.0.0.1" || peer === "::1" || peer === "::ffff:127.0.0.1";
+  const cf = req.headers["cf-connecting-ip"];
+  return local && typeof cf === "string" && cf ? cf.trim() : peer;
+};
 async function rawBody(req: IncomingMessage, max: number): Promise<Buffer> {
   const chunks: Buffer[] = [];
   let size = 0;
@@ -136,7 +142,7 @@ const server = createServer(async (req, res) => {
         const shop: Shop = { ...g, id, extraFacts: [], createdAt: new Date().toISOString(), liveMs: null, ownerKey: randomBytes(8).toString("hex") };
         saveShop(shop);
         console.log(`shop ${id} live, model ${shop.model}, ${shop.genMs} ms`);
-        return json(res, 200, { id, url: shopUrl(id), path: `/s/${id}`, ownerKey: shop.ownerKey, genMs: shop.genMs, check: shop.check });
+        return json(res, 200, { id, url: shopUrl(id), path: `/s/${id}`, ownerKey: shop.ownerKey, name: shop.name, genMs: shop.genMs, check: shop.check });
       }
       if (p === "/api/stt") {
         const ip = clientIp(req), now = Date.now();
@@ -145,14 +151,15 @@ const server = createServer(async (req, res) => {
           await rawBody(req, STT_MAX_BYTES).catch(() => {});
           return err(res, 429, "录音太频繁了，请稍等一会儿再试，或者直接打字。", "Too many recordings — wait a moment and try again, or type.");
         }
-        hits.push(now); sttHits.set(ip, hits);
-        if (sttHits.size > 5000) sttHits.clear();
-        let audio: Buffer;
-        try { audio = await rawBody(req, STT_MAX_BYTES); }
-        catch { return err(res, 413, "录音太长了（最长 10 秒），请分两次说。", "That recording is too long (10 s max) — say it in two parts."); }
-        if (audio.length < 200) return err(res, 422, "没录到声音，请再试一次，或者直接打字。", "No sound recorded — try again, or type.");
-        sttBusy++;
+        hits.push(now);
+        sttHits.delete(ip); sttHits.set(ip, hits); // re-insert so the map stays oldest-first
+        while (sttHits.size > 5000) sttHits.delete(sttHits.keys().next().value!);
+        sttBusy++; // the slot is held from here, through reading the body, until the reply
         try {
+          let audio: Buffer;
+          try { audio = await rawBody(req, STT_MAX_BYTES); }
+          catch { return err(res, 413, "录音太长了（最长 10 秒），请分两次说。", "That recording is too long (10 s max) — say it in two parts."); }
+          if (audio.length < 200) return err(res, 422, "没录到声音，请再试一次，或者直接打字。", "No sound recorded — try again, or type.");
           const text = await transcribe(audio, url.searchParams.get("lang") === "en" ? "en" : "zh");
           return json(res, 200, { text });
         } catch (e) {

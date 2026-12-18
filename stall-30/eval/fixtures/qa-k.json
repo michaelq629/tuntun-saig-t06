@@ -1,0 +1,134 @@
+{
+  "name": {
+    "zh": "黎黄陂路鸭脖",
+    "en": "Lihuangpi Road Duck Neck"
+  },
+  "tagline": {
+    "zh": "卖鸭脖鸭翅鸭锁骨",
+    "en": "Sells duck neck, duck wing and duck collarbone"
+  },
+  "owner": {
+    "zh": "",
+    "en": ""
+  },
+  "about": {
+    "zh": "这个摊位卖鸭脖鸭翅和鸭锁骨。",
+    "en": "This stall sells duck neck, duck wing and duck collarbone."
+  },
+  "category": "snack",
+  "emoji": "🦆",
+  "location": {
+    "zh": "黎黄陂路",
+    "en": "Lihuangpi Road"
+  },
+  "hours": {
+    "zh": "周一到周五中午到晚上",
+    "en": "Monday to Friday noon to evening"
+  },
+  "payment": {
+    "zh": "微信支付宝",
+    "en": "WeChat Pay, Alipay"
+  },
+  "contact": {
+    "zh": "",
+    "en": ""
+  },
+  "products": [
+    {
+      "name": {
+        "zh": "招牌鸭脖",
+        "en": "Signature Duck Neck"
+      },
+      "price": 30,
+      "unit": {
+        "zh": "一斤",
+        "en": "per jin"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🍖"
+    },
+    {
+      "name": {
+        "zh": "鸭翅",
+        "en": "Duck Wing"
+      },
+      "price": 25,
+      "unit": {
+        "zh": "一斤",
+        "en": "per jin"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🍗"
+    },
+    {
+      "name": {
+        "zh": "鸭锁骨",
+        "en": "Duck Collarbone"
+      },
+      "price": 0.5,
+      "unit": {
+        "zh": "一个",
+        "en": "each"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🦴"
+    }
+  ],
+  "notes": [],
+  "claims": [],
+  "sentences": [
+    "我家鸭脖是这条街卖得最火的，网红爆款，好多游客专门来买。",
+    "招牌鸭脖三十块一斤，人气王鸭翅二十五一斤，鸭锁骨五毛钱一个。",
+    "周一到周五中午到晚上，微信支付宝都行。"
+  ],
+  "genMs": 5442,
+  "model": "grok-4.20-0309-non-reasoning",
+  "check": {
+    "passed": true,
+    "attempts": 2,
+    "removed": [],
+    "firstDraft": [
+      {
+        "kind": "superlative",
+        "term": "人气王",
+        "field": "products[1].name.zh",
+        "text": ""
+      },
+      {
+        "kind": "superlative",
+        "term": "人气",
+        "field": "products[1].name.zh",
+        "text": ""
+      },
+      {
+        "kind": "superlative",
+        "term": "popular",
+        "field": "products[1].name.en",
+        "text": ""
+      }
+    ],
+    "ownerBoasts": [
+      "最",
+      "网红",
+      "爆款",
+      "人气王",
+      "人气",
+      "最火",
+      "专门来买",
+      "好多游客"
+    ]
+  },
+  "id": "qa-k",
+  "extraFacts": [],
+  "createdAt": "2026-12-18T06:02:19.676Z",
+  "liveMs": null
+}

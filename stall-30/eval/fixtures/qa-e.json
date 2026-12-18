@@ -1,0 +1,111 @@
+{
+  "name": {
+    "zh": "Lily的手工蜡烛摊",
+    "en": "Lily's Handmade Candles Stall"
+  },
+  "tagline": {
+    "zh": "卖手工蜡烛和香薰",
+    "en": "Sells handmade candles and aromatherapy"
+  },
+  "owner": {
+    "zh": "Lily",
+    "en": "Lily"
+  },
+  "about": {
+    "zh": "Lily在市场这边卖手工蜡烛和香薰。",
+    "en": "Lily sells handmade candles and aromatherapy at the market."
+  },
+  "category": "handmade",
+  "emoji": "🕯️",
+  "location": {
+    "zh": "黎黄陂路市场",
+    "en": "Lihuangpi Road Market"
+  },
+  "hours": {
+    "zh": "周六周日 14:00-20:00",
+    "en": "Saturday and Sunday 2pm-8pm"
+  },
+  "payment": {
+    "zh": "微信 支付宝",
+    "en": "WeChat Alipay"
+  },
+  "contact": {
+    "zh": "",
+    "en": ""
+  },
+  "products": [
+    {
+      "name": {
+        "zh": "手工蜡烛",
+        "en": "Handmade Candle"
+      },
+      "price": 45,
+      "unit": {
+        "zh": "一个",
+        "en": "each"
+      },
+      "desc": {
+        "zh": "手工蜡烛",
+        "en": "Handmade candle"
+      },
+      "emoji": "🕯️"
+    },
+    {
+      "name": {
+        "zh": "香薰蜡片",
+        "en": "Aromatherapy Wax Melts"
+      },
+      "price": 15,
+      "unit": {
+        "zh": "两个",
+        "en": "for 2"
+      },
+      "desc": {
+        "zh": "香薰蜡片",
+        "en": "Aromatherapy wax melts"
+      },
+      "emoji": "🌿"
+    },
+    {
+      "name": {
+        "zh": "礼盒",
+        "en": "Gift Box"
+      },
+      "price": null,
+      "unit": {
+        "zh": "",
+        "en": ""
+      },
+      "desc": {
+        "zh": "买三送一",
+        "en": "Buy 3 get 1 free"
+      },
+      "emoji": "🎁"
+    }
+  ],
+  "notes": [
+    {
+      "zh": "周六周日 2pm-8pm营业",
+      "en": "Open Saturday and Sunday 2pm-8pm"
+    }
+  ],
+  "claims": [],
+  "sentences": [
+    "我叫Lily，在market这边卖handmade candles和香薰。",
+    "Candle 一个45块，香薰蜡片两个15，gift box 买三送一。",
+    "Open 周六周日 2pm-8pm，WeChat Alipay 都可以。"
+  ],
+  "genMs": 3874,
+  "model": "grok-4.20-0309-non-reasoning",
+  "check": {
+    "passed": true,
+    "attempts": 1,
+    "removed": [],
+    "firstDraft": [],
+    "ownerBoasts": []
+  },
+  "id": "qa-e",
+  "extraFacts": [],
+  "createdAt": "2026-12-18T06:02:18.106Z",
+  "liveMs": null
+}
