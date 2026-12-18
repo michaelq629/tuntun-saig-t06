@@ -2,13 +2,14 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createCipheriv, createDecipheriv, randomBytes, randomUUID } from "node:crypto";
+import { createCipheriv, createDecipheriv, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { readdirSync, rmSync, statSync } from "node:fs";
 import { numbers, renderSop } from "./sop.ts";
+import { Events, exportXlsx, renderAdmin, renderLogin, today, type Filter } from "./admin.ts";
 import { ILLUSTRATION, sealSvg } from "./art.ts";
 import { renderCard, renderGone, renderSealed } from "./card.ts";
 import { image } from "./llm.ts";
-import { detectLang, draftLetter, fmtDate, highlight, imagePromptFor, nextTurn, openingQuestion, scriptedQuestion, templateLetter, userTextOf, YEARS, type Lang, type Turn } from "./letter.ts";
+import { SAMPLE, cleanChoices, detectLang, draftLetter, fmtDate, highlight, imagePromptFor, nextTurn, openingQuestion, sampleLetter, scriptedQuestion, templateLetter, userTextOf, YEARS, type Choices, type Lang, type Turn } from "./letter.ts";
 import { checkOwnerKey, checkPin, hashPin, newToken, pinFailed, pinLocked, pinOk, sha256, Store, type Card } from "./store.ts";
 
 // Order #33 · Mark印 time capsule. Plain node:http, no framework.
@@ -17,7 +18,7 @@ const PUBLIC = join(here, "public");
 // The owner cookie lasts 30 minutes: booth tablets are shared, so after that the PIN is needed on this phone too.
 const OWNER_COOKIE_S = 30 * 60;
 
-type Draft = { id: string; key: Buffer; at: number; lang: Lang; name: string; userText: string; title: string; letter: string; imagePrompt: string; img?: { bytes: Buffer; mime: string }; imgJob?: Promise<boolean> };
+type Draft = { id: string; key: Buffer; at: number; lang: Lang; name: string; userText: string; title: string; letter: string; imagePrompt: string; choices: Choices; sample?: boolean; img?: { bytes: Buffer; mime: string }; imgJob?: Promise<boolean> };
 const DRAFT_TTL_MS = 2 * 3600_000; // unsealed drafts are deleted after 2 hours
 
 // Drafts survive a server restart (the tunnel or the process can drop mid-letter), but stay unreadable on disk:
@@ -40,6 +41,11 @@ function unseal(key: Buffer, blob: Buffer): Buffer | null {
 
 export function start(opts: { port: number; dataDir: string; offline?: boolean; maxImages?: number; quiet?: boolean }) {
   const store = new Store(opts.dataDir);
+  const events = new Events(join(opts.dataDir, "events.jsonl")); // anonymised: no letter content, ever
+  const ref = (id: string) => sha256("ref:" + id).slice(0, 10); // a card reference that reveals nothing
+  const ADMIN_PIN = process.env.CAPSULE_ADMIN_PIN ?? "2033"; // demo default, documented in the README
+  const adminSessions = new Map<string, number>(); // token → expiry
+  let adminFails = { n: 0, until: 0 };
   const drafts = new Map<string, Draft>();
   const draftDir = join(opts.dataDir, "drafts");
   mkdirSync(draftDir, { recursive: true });
@@ -104,9 +110,56 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
 
     if (m === "GET" && (p === "/" || p === "/index.html")) return file(res, "index.html", "text/html; charset=utf-8");
     if (m === "GET" && p === "/mark.css") return file(res, "mark.css", "text/css; charset=utf-8");
+    if (m === "GET" && p === "/tour.js") return file(res, "tour.js", "text/javascript; charset=utf-8");
     if (m === "GET" && p === "/favicon.svg") return raw(res, 200, "image/svg+xml", sealSvg(64, "i").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '));
     if (m === "GET" && p === "/art.svg") return raw(res, 200, "image/svg+xml", ILLUSTRATION.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '));
+    // ---- organiser dashboard: counts and timings only (admin.ts never reads a card) ----
+    if (p === "/admin" || p.startsWith("/admin/")) {
+      const alang = pickLang(url.searchParams.get("lang"), acceptLang(req));
+      const tok = cookies(req)["mk_admin"];
+      const authed = !!tok && (adminSessions.get(tok) ?? 0) > Date.now();
+      if (m === "POST" && p === "/admin/login") {
+        const form = new URLSearchParams(await body(req));
+        const lang = pickLang(form.get("lang"), alang);
+        if (adminFails.until > Date.now()) return redirect(res, `/admin?lang=${lang}&e=locked`);
+        const pin = form.get("pin") ?? "";
+        const a = Buffer.from(sha256(pin)), b2 = Buffer.from(sha256(ADMIN_PIN));
+        if (!(a.length === b2.length && timingSafeEqual(a, b2))) {
+          adminFails.n++;
+          if (adminFails.n >= 5) adminFails = { n: 0, until: Date.now() + 15 * 60_000 };
+          return redirect(res, `/admin?lang=${lang}&e=${adminFails.until > Date.now() ? "locked" : "wrong"}`);
+        }
+        adminFails = { n: 0, until: 0 };
+        const t = newToken(32);
+        adminSessions.set(t, Date.now() + 8 * 3600_000);
+        res.setHeader("Set-Cookie", `mk_admin=${t}; Path=/admin; Max-Age=${8 * 3600}; HttpOnly; SameSite=Lax${isHttps(req) ? "; Secure" : ""}`);
+        return redirect(res, `/admin?lang=${lang}`);
+      }
+      if (m === "POST" && p === "/admin/logout") {
+        if (tok) adminSessions.delete(tok);
+        const lang = pickLang(new URLSearchParams(await body(req)).get("lang"), alang);
+        res.setHeader("Set-Cookie", "mk_admin=; Path=/admin; Max-Age=0; HttpOnly; SameSite=Lax");
+        return redirect(res, `/admin?lang=${lang}`);
+      }
+      if (!authed) {
+        const e = url.searchParams.get("e");
+        return raw(res, p === "/admin" ? 200 : 401, "text/html; charset=utf-8", renderLogin(alang, e === "wrong" || e === "locked" ? e : undefined), privateHeaders());
+      }
+      const d0 = today();
+      const okDate = (v: string | null) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
+      const f: Filter = { from: okDate(url.searchParams.get("from")) ?? d0, to: okDate(url.searchParams.get("to")) ?? d0, tutorial: url.searchParams.get("tutorial") === "1", day: okDate(url.searchParams.get("day")) ?? undefined };
+      if (f.from > f.to) [f.from, f.to] = [f.to, f.from];
+      if (m === "GET" && p === "/admin") return raw(res, 200, "text/html; charset=utf-8", renderAdmin(alang, events.all(), f), privateHeaders());
+      if (m === "GET" && p === "/admin/export.xlsx") {
+        const buf = await exportXlsx(alang, events.all(), f);
+        return raw(res, 200, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buf, { ...privateHeaders(), "Content-Disposition": `attachment; filename="mark-capsule-${f.from}_${f.to}.xlsx"` });
+      }
+    }
     if (m === "GET" && (p === "/sop" || p === "/numbers")) return raw(res, 200, "text/html; charset=utf-8", renderSop(pickLang(url.searchParams.get("lang"), acceptLang(req)), p), { "Cache-Control": "no-cache" });
+    if (m === "GET" && p === "/api/sample") {
+      const s = SAMPLE[pickLang(url.searchParams.get("lang"), "zh")];
+      return send(res, 200, { name: s.name, answers: s.answers });
+    }
     if (m === "GET" && p === "/api/numbers") return send(res, 200, numbers(pickLang(url.searchParams.get("lang"), "zh")));
     if (m === "GET" && p === "/healthz") return send(res, 200, { ok: true, imagesUsed: imagesUsed(), maxImages });
 
@@ -116,7 +169,8 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
       const history = cleanHistory(b.history);
       const name = cleanName(b.name);
       const lang = detectLang(userTextOf(history), b.lang === "en" ? "en" : "zh");
-      const t = await nextTurn(history, lang, name, b.skip === true, !!opts.offline);
+      const t = await nextTurn(history, lang, name, b.skip === true, !!opts.offline || b.sample === true); // the tour runs without model calls
+      if (!history.length) events.log("start", { lang, sample: b.sample === true || undefined });
       const { source, ...pub } = t; // which model answered stays in the server log, never in the browser
       if (!opts.quiet) console.log(`[turn] ${source}${t.nudge ? " nudge" : ""}`);
       return send(res, 200, { ...pub, lang });
@@ -129,20 +183,26 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
       const lang = detectLang(userTextOf(history), b.lang === "en" ? "en" : "zh");
       if (!history.some((t) => t.role === "user")) return send(res, 400, { error: "no_answers" });
       const userText = userTextOf(history);
-      const d = opts.offline
-        ? { ...templateLetter(history, lang, new Date().getFullYear() + YEARS, fmtDate(new Date())), source: "template" }
-        : await draftLetter(history, lang, name);
+      const choices = cleanChoices(b.choices);
+      const sample = b.sample === true; // the guided tour: built-in letter, no model call
+      const d = sample
+        ? { ...sampleLetter(lang), imagePrompt: "", source: "sample" }
+        : opts.offline
+          ? { ...templateLetter(history, lang, new Date().getFullYear() + YEARS, fmtDate(new Date())), source: "template" }
+          : await draftLetter(history, lang, name, new Date(), choices);
       const id = randomUUID();
       const prev = getDraft(b.prevDraftId, b.prevDraftKey);
-      // "another version" keeps the picture already made for this person: no second image from the quota
+      // a new version keeps the picture already made, unless the person changed the picture choice or style
+      const keepImg = prev && choices.picture === "ai" && prev.choices.picture === "ai" && prev.choices.style === choices.style;
       const key = randomBytes(32);
-      const nd: Draft = { id, key, at: Date.now(), lang, name, userText, title: d.title, letter: d.letter, imagePrompt: d.imagePrompt, img: prev?.img };
-      if (!prev?.img && prev?.imgJob) nd.imgJob = prev.imgJob.then((ok) => { if (prev.img) { nd.img = prev.img; persist(nd); } return ok; });
+      const nd: Draft = { id, key, at: Date.now(), lang, name, userText, title: d.title, letter: d.letter, imagePrompt: d.imagePrompt || prev?.imagePrompt || "", choices, sample, img: keepImg ? prev.img : undefined };
+      if (keepImg && !prev.img && prev.imgJob) nd.imgJob = prev.imgJob.then((ok) => { if (prev.img) { nd.img = prev.img; persist(nd); } return ok; });
+      events.log("draft", { lang, tone: choices.tone, length: choices.length, sample: sample || undefined });
       drafts.set(id, nd);
       persist(nd);
       const h = highlight(d.letter, userText);
       if (!opts.quiet) console.log(`[draft] served ${d.source} own=${Math.round(h.ownRatio * 100)}%`);
-      return send(res, 200, { draftId: id, draftKey: key.toString("base64url"), title: d.title, letter: d.letter, segments: h.segments, ownRatio: h.ownRatio, lang, imagesLeft: Math.max(0, maxImages - imagesUsed()) });
+      return send(res, 200, { draftId: id, draftKey: key.toString("base64url"), title: d.title, letter: d.letter, segments: h.segments, ownRatio: h.ownRatio, lang, choices, imagesLeft: sample || choices.picture === "none" ? 0 : Math.max(0, maxImages - imagesUsed()) });
     }
 
     if (m === "POST" && p === "/api/highlight") {
@@ -158,6 +218,7 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
       const d = getDraft(b.draftId, b.draftKey);
       if (!d) return send(res, 410, { error: "draft_expired" });
       const imgUrl = `/api/draft-image/${d.id}?k=${d.key.toString("base64url")}`;
+      if (d.choices.picture === "none" || d.sample) return send(res, 200, { ok: false, reason: "not_chosen" });
       if (d.img) return send(res, 200, { ok: true, url: imgUrl });
       if (!d.imgJob) {
         if (opts.offline) {
@@ -168,7 +229,8 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
         }
         if (imagesUsed() >= maxImages) return send(res, 200, { ok: false, reason: "quota" });
         writeFileSync(countFile, JSON.stringify({ count: imagesUsed() + 1 }));
-        d.imgJob = image(imagePromptFor(d.imagePrompt))
+        events.log("image", { lang: d.lang });
+        d.imgJob = image(imagePromptFor(d.imagePrompt, d.choices.style))
           .then((r) => {
             d.img = { bytes: r.bytes, mime: r.mime };
             persist(d);
@@ -208,7 +270,7 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
       const open = new Date(now);
       open.setFullYear(now.getFullYear() + YEARS);
       const pinH = hashPin(pin);
-      const useAi = b.useImage !== false && !!d.img;
+      const useAi = d.choices.picture === "ai" && b.useImage !== false && !!d.img;
       const card: Card = {
         id,
         ownerHashes: [sha256(ownerKey)],
@@ -225,7 +287,9 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
         durationSec: Number.isFinite(b.durationSec) ? Math.max(0, Math.min(3600, Math.round(b.durationSec))) : null,
         image: useAi ? { ext: d.img!.mime.split("/")[1] ?? "png", mime: d.img!.mime, ai: true } : { ext: "svg", mime: "image/svg+xml", ai: false },
       };
+      if (d.sample) card.sample = true;
       store.put(card);
+      events.log("seal", { lang: d.lang, ref: ref(id), sec: card.durationSec ?? undefined, ai: useAi, tone: d.choices.tone, length: d.choices.length, sample: d.sample || undefined });
       store.putImage(id, card.image!.ext, useAi ? d.img!.bytes : Buffer.from(ILLUSTRATION.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')));
       forget(d.id); // the conversation and the encrypted draft are gone once the letter is sealed
       setOwnerCookie(req, res, id, ownerKey);
@@ -233,7 +297,7 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
     }
 
     // ---- the card ----
-    mm = p.match(/^\/c\/([A-Za-z0-9_-]{22})(\/(img|unlock|visibility|delete))?$/);
+    mm = p.match(/^\/c\/([A-Za-z0-9_-]{22})(\/(img|unlock|visibility|delete|nfc))?$/);
     if (mm) {
       const [, id, , action] = mm;
       const card = store.get(id);
@@ -281,11 +345,18 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
         if (typeof b.public !== "boolean") return send(res, 400, { error: "public_must_be_boolean" });
         card.public = b.public;
         store.put(card);
+        events.log(b.public ? "public" : "private", { ref: ref(id), sample: card.sample || undefined });
         return send(res, 200, { public: card.public });
+      }
+      if (m === "POST" && action === "nfc") {
+        if (!owner) return send(res, 403, { error: "owner_only" });
+        events.log("nfc", { ref: ref(id), sample: card.sample || undefined }); // a successful one-tap write on the page
+        return send(res, 200, { ok: true });
       }
       if (m === "POST" && action === "delete") {
         if (!owner) return send(res, 403, { error: "owner_only" });
         store.delete(card);
+        events.log("delete", { ref: ref(id), sample: card.sample || undefined });
         res.setHeader("Set-Cookie", `mk_${id}=; Path=/c/${id}; Max-Age=0; HttpOnly; SameSite=Lax`);
         return send(res, 200, { deleted: true });
       }

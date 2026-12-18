@@ -22,7 +22,8 @@ const browser = await chromium.launch({ executablePath: CHROME, headless: true, 
 const problems: string[] = [];
 let total = 0;
 for (const lang of langs) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: lang === "zh" ? "zh-CN" : "en-US" });
+  const mac = process.env.MAC === "1";
+  const ctx = await browser.newContext(mac ? { viewport: { width: 1440, height: 900 }, locale: lang === "zh" ? "zh-CN" : "en-US" } : { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: lang === "zh" ? "zh-CN" : "en-US" });
   await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
   const p: Page = await ctx.newPage();
   const where = () => p.url().replace(BASE, "").replace(/\/c\/[^/?]+/, "/c/<card>");

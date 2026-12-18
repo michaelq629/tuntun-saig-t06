@@ -1,0 +1,9 @@
+{
+  "name": "capsule-33",
+  "private": true,
+  "type": "module",
+  "description": "Order #33 · Mark印 time capsule. Plain Node (>= 22.18, native TypeScript); exceljs only for the organiser's .xlsx export.",
+  "dependencies": {
+    "exceljs": "4.4.0"
+  }
+}

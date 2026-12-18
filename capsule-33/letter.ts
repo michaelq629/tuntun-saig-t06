@@ -249,7 +249,32 @@ export function fmtDate(d: Date): string {
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
 }
 
-function drafterPrompt(lang: Lang, name: string, year: number, today: string): string {
+// ---------- the person's choices (rule 13) ----------
+export type Tone = "plain" | "warm" | "playful";
+export type Length = "short" | "medium";
+export type Style = "watercolor" | "ink" | "woodcut";
+export type Choices = { picture: "ai" | "none"; tone: Tone; length: Length; style: Style };
+export const DEFAULT_CHOICES: Choices = { picture: "ai", tone: "warm", length: "medium", style: "watercolor" };
+export function cleanChoices(c: unknown): Choices {
+  const o = (c && typeof c === "object" ? c : {}) as Record<string, unknown>;
+  const one = <T extends string>(v: unknown, ok: readonly T[], d: T): T => (ok.includes(v as T) ? (v as T) : d);
+  return {
+    picture: one(o.picture, ["ai", "none"] as const, DEFAULT_CHOICES.picture),
+    tone: one(o.tone, ["plain", "warm", "playful"] as const, DEFAULT_CHOICES.tone),
+    length: one(o.length, ["short", "medium"] as const, DEFAULT_CHOICES.length),
+    style: one(o.style, ["watercolor", "ink", "woodcut"] as const, DEFAULT_CHOICES.style),
+  };
+}
+const TONE_RULE: Record<Lang, Record<Tone, string>> = {
+  zh: { plain: "语气平实：像日记，直说事情，不加修饰。", warm: "语气温暖：像对老朋友说话，真诚、带一点体贴。", playful: "语气俏皮：轻松、带一点自嘲和幽默，但不油腻、不玩梗。" },
+  en: { plain: "Tone: plain, like a diary entry; say things straight, no flourish.", warm: "Tone: warm, like talking to an old friend; sincere, a little tender.", playful: "Tone: playful, light, a bit self-teasing and funny, never cheesy." },
+};
+const LENGTH_RULE: Record<Lang, Record<Length, string>> = {
+  zh: { short: "正文 100～150 字，2～3 段。", medium: "正文 150～260 字，3～4 段。" },
+  en: { short: "70–120 words, 2–3 short paragraphs.", medium: "110–200 words, 3–4 short paragraphs." },
+};
+
+function drafterPrompt(lang: Lang, name: string, year: number, today: string, ch: Choices = DEFAULT_CHOICES): string {
   if (lang === "zh")
     return `你替一个人写一封给「十年后的自己」的信。下面是TA在时光胶囊现场 3 分钟的对话。用第一人称“我”，写给“${year}年的我”。
 
@@ -258,7 +283,7 @@ function drafterPrompt(lang: Lang, name: string, year: number, today: string): s
 2. 引用TA的关键短语 4～6 处，一字不改，直接嵌进句子里，每处 4～15 个字（人、地方、物件、数字、TA自己的说法）。绝不整句照搬TA的回答，也不要按TA回答的顺序逐条复述。原话约占全信 40%～60%。
 3. 只写TA说过的内容。不编造任何TA没提到的事实、经历、人物、情绪，也不要加环境、氛围、天气之类的描写。你自己的连接句只做串联和点题，每句不超过 20 字。
 4. 禁止空话套话，例如：温柔以待、不忘初心、岁月静好、最好的自己、未来可期、星辰大海、时光荏苒、一切都会好起来。宁可朴素，也要具体。
-5. 语气像TA本人在说话：口语、真诚、不煽情。正文 150～260 字，3～4 段。
+5. 语气像TA本人在说话：口语、真诚、不煽情。${TONE_RULE.zh[ch.tone]}${LENGTH_RULE.zh[ch.length]}
 6. 用TA最后那个回答（原话）收尾。不要写署名和日期（卡片会自动加）。
 
 只输出 JSON：
@@ -272,7 +297,7 @@ Hard rules:
 2. Quote 4–6 of their key phrases word for word, woven into your sentences, each 3–12 words (people, places, objects, numbers, their own phrasings). Never copy a whole answer and never retell the answers one by one in order. Their own words should be about 40–60% of the letter.
 3. Only what they said. Do not invent any fact, event, person or feeling they did not mention, and add no scenery, atmosphere or mood description. Your own connecting sentences only link and point out meaning, max 15 words each.
 4. No platitudes (e.g. "best version of yourself", "follow your dreams", "the best is yet to come"). Plain and specific beats pretty.
-5. Sound like them talking: casual, sincere, not sentimental. 110–200 words, 3–4 short paragraphs.
+5. Sound like them talking: casual, sincere, not sentimental. ${TONE_RULE.en[ch.tone]} ${LENGTH_RULE.en[ch.length]}
 6. End with their last answer, in their own words. No signature or date (the card adds them).
 
 Output JSON only:
@@ -302,13 +327,13 @@ export function templateLetter(history: Turn[], lang: Lang, year: number, today:
   return { title: short(a4 || a1 || "To me, ten years on", 40).replace(/[.!?]$/, ""), letter, imagePrompt: "" };
 }
 
-export async function draftLetter(history: Turn[], lang: Lang, name: string, now = new Date()): Promise<Draft> {
+export async function draftLetter(history: Turn[], lang: Lang, name: string, now = new Date(), ch: Choices = DEFAULT_CHOICES): Promise<Draft> {
   const year = now.getFullYear() + YEARS;
   const today = fmtDate(now);
   const userText = userTextOf(history);
   const convo = history.map((t) => `${t.role === "user" ? (lang === "zh" ? "TA" : "Them") : lang === "zh" ? "引导员" : "Guide"}：${t.content}`).join("\n");
   const msgs: Msg[] = [
-    { role: "system", content: drafterPrompt(lang, name, year, today) },
+    { role: "system", content: drafterPrompt(lang, name, year, today, ch) },
     { role: "user", content: convo },
   ];
   let tries = 0;
@@ -374,7 +399,32 @@ export async function draftLetter(history: Turn[], lang: Lang, name: string, now
   return { ...t, imagePrompt: b?.imagePrompt ?? "", source: "template", ownRatio, banned: [], invented: [], tries };
 }
 
-export function imagePromptFor(p: string): string {
+const STYLE_PROMPT: Record<Style, string> = {
+  watercolor: "Soft watercolor illustration on warm textured paper, muted palette with a small touch of cinnabar red, calm and nostalgic, generous empty space.",
+  ink: "Chinese ink-wash painting on rice paper, black and grey ink with one small touch of cinnabar red, calm, lots of empty space.",
+  woodcut: "Warm woodcut print style, bold carved lines, two or three muted colours with a touch of cinnabar red, simple composition.",
+};
+export function imagePromptFor(p: string, style: Style = "watercolor"): string {
   const scene = p || "a quiet window sill at dusk with a paper envelope and a cup of tea";
-  return `Soft watercolor and ink illustration on warm textured paper, muted palette with a small touch of cinnabar red, calm and nostalgic, generous empty space. Scene: ${scene}. No text, no letters, no Chinese characters, no writing, no seal, no signature, no watermark, no faces.`;
+  return `${STYLE_PROMPT[style]} Scene: ${scene}. No text, no letters, no Chinese characters, no writing, no seal, no signature, no watermark, no faces.`;
+}
+
+// ---------- built-in sample run for the guided tour (rule 12): no typing, no model calls ----------
+export const SAMPLE: Record<Lang, { name: string; answers: string[]; title: string; letter: string }> = {
+  zh: {
+    name: "小林",
+    answers: ["今天在武汉光谷的黑客松现场，写了一晚上代码，楼下的热干面已经凉了。", "最放不下的是我妈，她今年刚退休，一直说想去新疆看雪，我老说等忙完这阵。", "想问十年后的我：你带她去新疆了吗？还有，你还会为了一个想法熬夜写代码吗？", "别再说等忙完这阵了。"],
+    title: "别再说等忙完这阵了",
+    letter: "致${OPEN}年的我：\n\n这封信只想说一件事：带妈妈去新疆，别再拖。写信时我在武汉光谷的黑客松现场，写了一晚上代码，楼下的热干面已经凉了。\n\n我最放不下的是我妈。她今年刚退休，一直说想去新疆看雪，我老说等忙完这阵。可这阵忙完，总还有下一阵。\n\n所以先问你：你带她去新疆了吗？还有，你还会为了一个想法熬夜写代码吗？希望这两样你都没丢。\n\n别再说等忙完这阵了。",
+  },
+  en: {
+    name: "Sam",
+    answers: ["I'm in a co-working space in Wuhan, my third coffee is going cold and I'm fixing a bug at 2am.", "My little sister Lily starts university next year and I promised to teach her to code before she goes.", "Did you keep the promise to Lily? And are you still building things just because they're fun?", "Stop waiting for the perfect time."],
+    title: "Stop waiting for the perfect time",
+    letter: "Dear me in ${OPEN},\n\nThis letter is about one promise. Right now I'm in a co-working space in Wuhan, my third coffee is going cold and I'm fixing a bug at 2am.\n\nMy little sister Lily starts university next year and I promised to teach her to code before she goes. Writing it down makes it harder to let slide.\n\nSo, straight question: did you keep the promise to Lily? And are you still building things just because they're fun? I think that's one question.\n\nStop waiting for the perfect time.",
+  },
+};
+export function sampleLetter(lang: Lang, now = new Date()): { title: string; letter: string } {
+  const open = String(now.getFullYear() + YEARS);
+  return { title: SAMPLE[lang].title, letter: SAMPLE[lang].letter.replace("${OPEN}", open) };
 }

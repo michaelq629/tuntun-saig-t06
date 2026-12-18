@@ -22,6 +22,8 @@ const X = {
     lockedOut: "错误次数太多", confirmDel: "删除后无法恢复", deleted: "这封信已删除", gone: "这张卡片不存在，或已被主人删除。", noPage: "找不到这个页面。",
     writeOwn: "写一封自己的信 →", aiArt: "AI 插画", art: "Mark印 插画", sendAria: "发送",
     nfcSimple: "复制这个链接，用任意 NFC App 写入卡片。", skip: "跳过", nudge: "能说一个具体的画面吗", thin: ["还好", "不知道"], netDrop: "连接断了，信还在", draftGone: "这份草稿已失效", restart: "重新开始", ready: "你的卡片做好了", returning: "已经写过？",
+    chGet: "你会得到：一封用你原话写成的信", writeIt: "写我的信", picNoneHint: "不生成任何 AI 图", toneHintPlain: "像日记", lenHintShort: "约 100–150 字",
+    tour0: "欢迎！", tour1: "第 1 步", tourStep6: "6 / 6", tourBtn: "演示教程", adminLogin: "主办方登录", adminTitle: "活动后台", adminWrong: "PIN 不对。",
     numsTitle: "这些数字是什么意思？", sopH1: "活动执行 SOP", sopLink: "活动执行 SOP",
     answers: ["今天在武汉光谷的黑客松现场，楼下的热干面已经凉了。", "最放不下的是我妈，她一直说想去新疆看雪。", "想问十年后的我：你带她去新疆了吗？还会熬夜写代码吗？", "别再说等忙完这阵了。"],
   },
@@ -34,6 +36,8 @@ const X = {
     lockedOut: "Too many tries", confirmDel: "This can't be undone", deleted: "The letter was deleted", gone: "This card doesn't exist, or its owner deleted it.", noPage: "This page doesn't exist.",
     writeOwn: "Write your own letter →", aiArt: "AI illustration", art: "Mark印 illustration", sendAria: "Send",
     nfcSimple: "Copy this link to write it to a card with any NFC app.", skip: "Skip", nudge: "Can you give me one concrete moment", thin: ["fine", "idk"], netDrop: "Connection dropped. Your letter is still here.", draftGone: "This draft is no longer valid", restart: "Start over", ready: "Your card is ready", returning: "Already wrote one?",
+    chGet: "You'll get a letter in your own words", writeIt: "Write my letter", picNoneHint: "No AI picture is made", toneHintPlain: "Like a diary", lenHintShort: "About 70–120 words",
+    tour0: "Welcome!", tour1: "Step 1", tourStep6: "6 / 6", tourBtn: "Show me how", adminLogin: "Organiser sign-in", adminTitle: "Organiser dashboard", adminWrong: "Wrong PIN.",
     numsTitle: "What do these numbers mean?", sopH1: "Event SOP", sopLink: "Event SOP",
     answers: ["I'm in a co-working space in Wuhan and my coffee is cold.", "My little sister Lily starts university next year.", "Did you keep the promise to Lily?", "Stop waiting for the perfect time."],
   },
@@ -110,13 +114,15 @@ async function audit(p: Page, lang: L, where: string) {
       }
       return { texts: out, htmlLang: document.documentElement.lang, title: document.title };
     });
-    const brand = lang === "en" ? ["Mark印", "时光胶囊", "数命SPU", "中文"] : ["Mark印", "Mark", "MARK", "Time Capsule", "TIME CAPSULE", "NFC Tools", "NFC", "Chrome", "iPhone", "App", "SPU", "PIN", "AI", "EN", "No.", "SOP", "SHA-256", "mod", "PUBLIC_BASE_URL", "NTAG215", "HTTPS", "/healthz", "claude -p", "total_cost_usd", "token", "app/server/llm.ts", "API", "Node", "GPU", "Mark印"];
+    const brand = lang === "en" ? ["Mark印", "时光胶囊", "数命SPU", "中文"] : ["Mark印", "Mark", "MARK", "Time Capsule", "TIME CAPSULE", "NFC Tools", "NFC", "Chrome", "iPhone", "App", "SPU", "PIN", "AI", "EN", "No.", "SOP", "SHA-256", "mod", "PUBLIC_BASE_URL", "NTAG215", "HTTPS", "/healthz", "claude -p", "total_cost_usd", "token", "app/server/llm.ts", "API", "Node", "GPU", "Excel", ".xlsx", "/sop", "Mark印"];
     const bad = texts.texts.filter((t) => {
       if (/^https?:\/\//.test(t)) return false;
       let s = t;
       for (const b of brand) s = s.split(b).join(" ");
       return lang === "en" ? /[一-鿿]/.test(s) : /[A-Za-z]{3,}/.test(s);
     });
+    const formula = texts.texts.find((t) => /[×÷＝]| = /.test(t));
+    assert(!formula, `formula text on the page: "${formula}"`);
     const leak = texts.texts.concat(texts.title).find((t) => MODEL_NAMES.test(t));
     assert(!leak, `model/provider name shown to users: "${leak}"`);
     assert(texts.htmlLang.startsWith(lang), `<html lang> is ${texts.htmlLang}`);
@@ -160,8 +166,9 @@ const CHROME = process.env.CHROME ?? "/home/michael/.cache/ms-playwright/chromiu
 const browser: Browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ["--disable-gpu"] });
 const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true };
 
-async function newPhone(lang: L, opts: { nfc?: boolean; clipboard?: boolean } = {}): Promise<{ ctx: BrowserContext; page: Page }> {
-  const ctx = await browser.newContext({ ...phone, locale: lang === "zh" ? "zh-CN" : "en-US" });
+async function newPhone(lang: L, opts: { nfc?: boolean; clipboard?: boolean; tour?: boolean; mac?: boolean } = {}): Promise<{ ctx: BrowserContext; page: Page }> {
+  const ctx = await browser.newContext(opts.mac ? { viewport: { width: 1440, height: 900 }, locale: lang === "zh" ? "zh-CN" : "en-US", acceptDownloads: true } : { ...phone, locale: lang === "zh" ? "zh-CN" : "en-US", acceptDownloads: true });
+  if (!opts.tour) await ctx.addInitScript(() => { try { localStorage.setItem("capsule33.tourDone", "1"); } catch {} });
   if (opts.clipboard) await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: B });
   if (opts.nfc)
     await ctx.addInitScript(() => {
@@ -294,13 +301,48 @@ for (const lang of ["zh", "en"] as L[]) {
     assert((await p.getAttribute("#input", "placeholder")) === x.inputPh, "placeholder did not switch back");
     return `placeholder + send label switch to ${other(lang)} and back`;
   });
-  await step("send button (answers 3 and 4) → draft", async () => {
+  await step("send button (answers 3 and 4) → choices sheet, nothing generated yet", async () => {
     for (const a of x.answers.slice(2)) {
       await p.fill("#input", a);
       await p.click("#sendBtn");
       await waitText(p, ".msg.me", a);
       if (a !== x.answers[3]) await p.waitForFunction(() => !document.querySelector(".typing"));
     }
+    await visible(p, "#s-choices", 10_000);
+    await waitText(p, "#chGet", x.chGet);
+    const c = await p.evaluate("getChoices()");
+    assert(JSON.stringify(c) === JSON.stringify({ picture: "ai", tone: "warm", length: "medium", style: "watercolor" }), `defaults ${JSON.stringify(c)}`);
+    assert(await p.isHidden("#draftView"), "a draft before the choices");
+    return "defaults: AI picture, warm, medium";
+  });
+  screen("choices");
+  await audit(p, lang, "choices");
+  const pick = (name: string, value: string) => p.click(`label:has(input[name="${name}"][value="${value}"])`);
+  await step("picture choice → its explanation", async () => {
+    await pick("picture", "none");
+    await waitText(p, "#picHint", x.picNoneHint);
+    await pick("picture", "ai");
+    return x.picNoneHint;
+  });
+  await step("tone + length choices → their explanations", async () => {
+    await pick("tone", "plain");
+    await waitText(p, "#toneHint", x.toneHintPlain);
+    await pick("length", "short");
+    await waitText(p, "#lenHint", x.lenHintShort);
+    await pick("tone", "warm");
+    await pick("length", "medium");
+    return "plain / short explained, back to defaults";
+  });
+  await step("More options → picture style", async () => {
+    await p.click("#more summary");
+    await pick("style", "ink");
+    assert((await p.evaluate("getChoices().style")) === "ink", "style not picked");
+    await pick("style", "watercolor");
+    await p.click("#more summary");
+    return "ink wash / watercolour";
+  });
+  await step(`"${x.writeIt}" → draft`, async () => {
+    await p.click("#writeIt");
     await visible(p, "#draftView", 15_000);
     await waitText(p, "#meter", x.meter);
     assert((await p.locator("#dLetter mark").count()) > 0, "no own-words underline");
@@ -308,22 +350,29 @@ for (const lang of ["zh", "en"] as L[]) {
   });
 
   screen("draft");
-  await step("AI picture arrives", async () => {
-    await visible(p, "#aiPick");
-    return waitText(p, "#artTag", x.aiTag);
-  });
+  await step("AI picture arrives (the person chose it)", async () => waitText(p, "#artTag", x.aiTag));
   await audit(p, lang, "draft");
-  await step("AI picture checkbox off → built-in picture", async () => {
-    await p.uncheck("#useAi");
-    const src = await p.getAttribute("#artImg", "src");
-    assert(src === "/art.svg", `src ${src}`);
-    return waitText(p, "#artTag", x.artTag);
+  await step("change choices → rewrite without chatting again (no AI picture, playful)", async () => {
+    const before = await p.evaluate("draft.draftId");
+    const msgs = await p.locator(".msg").count();
+    await p.click("#adjust summary");
+    await pick("picture", "none");
+    await pick("tone", "playful");
+    await p.click("#regen");
+    await p.waitForFunction((b) => (window as any).draft?.draftId !== b && !document.querySelector("#draftView")?.hasAttribute("hidden"), before, { timeout: 10_000 });
+    await waitText(p, "#artTag", x.artTag);
+    assert((await p.getAttribute("#artImg", "src")) === "/art.svg", "AI picture still shown");
+    assert((await p.locator(".msg").count()) === msgs, "the chat was redone");
+    assert((await p.evaluate("getChoices().tone")) === "playful", "choice lost");
+    return "new draft, Mark印 illustration, chat untouched";
   });
-  await step("AI picture checkbox on → AI picture", async () => {
-    await p.check("#useAi");
-    const src = await p.getAttribute("#artImg", "src");
-    assert(src?.startsWith("/api/draft-image/"), `src ${src}`);
-    return waitText(p, "#artTag", x.aiTag);
+  await step("change back to an AI picture → rewrite → AI picture", async () => {
+    await p.click("#adjust summary");
+    await pick("picture", "ai");
+    await pick("tone", "warm");
+    await p.click("#regen");
+    await waitText(p, "#artTag", x.aiTag, 10_000);
+    return x.aiTag;
   });
   const newTitle = lang === "zh" ? "给十年后的小林" : "To Sam, ten years on";
   const added = lang === "zh" ? "这一句是我自己改的。" : "I added this line myself.";
@@ -363,7 +412,7 @@ for (const lang of ["zh", "en"] as L[]) {
     const after = await p.evaluate("draft.draftId");
     assert(after !== before, "draft id unchanged");
     assert((await p.textContent("#dTitle")) !== newTitle, "old edited title still shown");
-    await visible(p, "#aiPick");
+    await waitText(p, "#artTag", x.aiTag);
     return "loader shown, fresh draft, AI picture kept";
   });
   await step('"another version" while offline → error + retry button', async () => {
@@ -628,9 +677,10 @@ for (const lang of ["zh", "en"] as L[]) {
     }
     await visible(q, "#early");
     await q.click("#early");
+    await visible(q, "#s-choices");
+    await q.click("#writeIt");
     await visible(q, "#draftView", 10_000);
     await waitText(q, "#artTag", x.artTag);
-    assert(await q.isHidden("#aiPick"), "AI checkbox shown without an AI picture");
     return `draft from 2 answers, "${x.artTag}"`;
   });
   let card2 = "";
@@ -699,6 +749,8 @@ for (const lang of ["zh", "en"] as L[]) {
     }
     await visible(r, "#early");
     await r.click("#early");
+    await visible(r, "#s-choices");
+    await r.click("#writeIt");
     await visible(r, "#draftView", 10_000);
     await r.route("**/api/save", (rt) => rt.fulfill({ status: 410, contentType: "application/json", body: '{"error":"draft_expired"}' }));
     await r.fill("#pin", "2468");
@@ -749,6 +801,114 @@ for (const lang of ["zh", "en"] as L[]) {
     await z.click("#unlock");
     return waitText(z, "#pinErr", x.lockedOut);
   });
+
+  screen("guided tour");
+  const { page: tp } = await newPhone(lang, { tour: true });
+  await step("first visit opens the tour (welcome, not a numbered step)", async () => {
+    await tp.goto(`${B}/?lang=${lang}`);
+    await waitText(tp, "#tourText", x.tour0);
+    return x.tour0;
+  });
+  await audit(tp, lang, "tour welcome");
+  await step("tour Start → step 1 spotlights Start; tapping the spotlight does it", async () => {
+    await tp.click("#tourNext");
+    await waitText(tp, "#tourText", x.tour1);
+    await visible(tp, "#tourHole");
+    await tp.click("#tourHole");
+    await waitText(tp, ".tour-n", "2 / 6");
+    return "step 2";
+  });
+  await step("tour steps 2–5 with sample answers, no typing: chat → choices → draft → seal", async () => {
+    for (const k of [3, 4, 5]) {
+      await tp.click("#tourNext");
+      await waitText(tp, ".tour-n", `${k} / 6`, 20_000);
+    }
+    await tp.click("#tourNext");
+    await tp.waitForURL(/\/c\/[A-Za-z0-9_-]{22}/, { timeout: 20_000 });
+    await waitText(tp, ".tour-n", x.tourStep6);
+    await visible(tp, "#owner");
+    return "card page, step 6 / 6";
+  });
+  await step("tour Done → finished, card is the sample letter", async () => {
+    await tp.click("#tourNext");
+    await hidden(tp, "#tourTip");
+    await waitText(tp, ".letter", lang === "zh" ? "别再说等忙完这阵了" : "Stop waiting for the perfect time");
+    return "done";
+  });
+  await step(`"${x.tourBtn}" link on the card replays the tour; Skip closes it`, async () => {
+    await tp.click("#tourLink");
+    await waitText(tp, "#tourText", x.tour0);
+    await tp.click("#tourSkip");
+    await hidden(tp, "#tourTip");
+    await tp.reload();
+    await tp.waitForTimeout(500);
+    assert((await tp.locator("#tourTip").count()) === 0, "tour came back after Skip");
+    return "replayed, skipped, stays closed";
+  });
+  await step(`"${x.tourBtn}" header button replays the tour`, async () => {
+    await tp.click("#tourBtn");
+    await waitText(tp, "#tourText", x.tour0);
+    await tp.click("#tourSkip");
+    return "replayed";
+  });
+  await tp.context().close();
+
+  screen("organiser dashboard");
+  for (const mac of [false, true]) {
+    const { page: ap } = await newPhone(lang, { mac });
+    const where = mac ? "Mac 1440×900" : "phone";
+    await step(`/admin asks for the organiser PIN (${where})`, async () => {
+      await ap.goto(`${B}/admin?lang=${lang}`);
+      return waitText(ap, "h1", x.adminLogin);
+    });
+    if (!mac) await audit(ap, lang, "admin login");
+    await step("wrong organiser PIN → message", async () => {
+      await ap.fill("#apin", "0000");
+      await ap.click("#adminEnter");
+      return waitText(ap, "#adminErr", x.adminWrong);
+    });
+    await step("right PIN → headline numbers, privacy note", async () => {
+      await ap.fill("#apin", "2033");
+      await ap.click("#adminEnter");
+      await waitText(ap, "h1", x.adminTitle);
+      assert((await ap.locator(".tile").count()) === 6, "6 headline numbers");
+      const text = await ap.evaluate(() => document.body.innerText);
+      for (const bad of [x.answers[0].slice(0, 8), x.answers[1].slice(0, 8), lang === "zh" ? "这一句是我自己改的" : "I added this line myself", "2580", "1357"]) assert(!text.includes(bad), `dashboard shows letter content: "${bad}"`);
+      return `${await ap.textContent("#kSealed .big")} sealed, no letter content`;
+    });
+    if (!mac) await audit(ap, lang, "admin");
+    await step("date filter + tutorial toggle", async () => {
+      await ap.check("#fTutorial");
+      await ap.click("#fApply");
+      await ap.waitForURL(/tutorial=1/);
+      assert(await ap.isChecked("#fTutorial"), "toggle lost");
+      return "filtered";
+    });
+    await step("drill-down: a day → its hours", async () => {
+      await ap.locator("a.drill").first().click();
+      await ap.waitForURL(/day=/);
+      return `${await ap.locator("#hourTable tr").count() - 1} hour rows`;
+    });
+    await step("export → .xlsx download", async () => {
+      const [dl] = await Promise.all([ap.waitForEvent("download"), ap.click("#export")]);
+      const name = dl.suggestedFilename();
+      const path = await dl.path();
+      const { statSync } = await import("node:fs");
+      assert(name.endsWith(".xlsx") && statSync(path!).size > 3000, `${name}`);
+      return name;
+    });
+    await step("dashboard language switch", async () => {
+      await ap.click("#langSwitch");
+      await waitText(ap, "h1", o.adminTitle);
+      await ap.click("#langSwitch");
+      return waitText(ap, "h1", x.adminTitle);
+    });
+    await step("sign out → PIN page again", async () => {
+      await ap.click("#adminLogout");
+      return waitText(ap, "h1", x.adminLogin);
+    });
+    await ap.context().close();
+  }
 }
 
 await browser.close();

@@ -24,6 +24,7 @@ export type Card = {
   ownRatio: number;
   durationSec: number | null;
   image: { ext: string; mime: string; ai: boolean } | null;
+  sample?: boolean; // made by the guided tour
 };
 
 export const ID_RE = /^[A-Za-z0-9_-]{22}$/;

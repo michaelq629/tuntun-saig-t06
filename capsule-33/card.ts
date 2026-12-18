@@ -50,7 +50,7 @@ const T = {
     confirmDel: "删除后无法恢复，卡片链接也会失效。确定删除？",
     aiArt: "AI 插画",
     art: "Mark印 插画",
-    footer: "Mark印 × 数命SPU社区 · 吉尼斯时光胶囊挑战",
+    footer: "Mark印 与 数命SPU社区 · 吉尼斯时光胶囊挑战",
     gone: "这张卡片不存在，或已被主人删除。",
     noPage: "找不到这个页面。",
     home: "写一封自己的信",
@@ -101,7 +101,7 @@ const T = {
     confirmDel: "This can't be undone and the card link will stop working. Delete?",
     aiArt: "AI illustration",
     art: "Mark印 illustration",
-    footer: "Mark印 × 数命SPU Community · Guinness time-capsule challenge",
+    footer: "Mark印 with 数命SPU Community · Guinness time-capsule challenge",
     gone: "This card doesn't exist, or its owner deleted it.",
     noPage: "This page doesn't exist.",
     home: "Write your own letter",
@@ -145,7 +145,7 @@ export function langBar(lang: L, here: string): string {
 }
 
 export function footer(lang: L): string {
-  return `<footer class="small"><a href="/?lang=${lang}" id="writeOwn">${T[lang].writeOwn}</a> · <a href="/sop?lang=${lang}" id="sopLink">${lang === "zh" ? "活动执行 SOP" : "Event SOP"}</a><br>${T[lang].footer}</footer>`;
+  return `<footer class="small"><a href="/?lang=${lang}" id="writeOwn">${T[lang].writeOwn}</a> · <a href="/sop?lang=${lang}" id="sopLink">${lang === "zh" ? "活动执行 SOP" : "Event SOP"}</a> · <a href="/?lang=${lang}&tour=1" id="tourLink">${lang === "zh" ? "演示教程" : "Show me how"}</a><br>${T[lang].footer}</footer>`;
 }
 
 export function page(lang: L, title: string, body: string): string {
@@ -208,7 +208,7 @@ export function renderCard(card: Card, o: { owner: boolean; url: string; lang: L
   document.getElementById("nfc").addEventListener("click", async () => {
     const msg = document.getElementById("nfcmsg");
     if (!("NDEFReader" in window)) { msg.textContent = T.nfcNo; return; }
-    try { msg.textContent = T.nfcReady; await new NDEFReader().write({ records: [{ recordType: "url", data: url }] }); msg.textContent = T.nfcDone; } catch (e) { msg.textContent = T.nfcFail; console.warn(e); }
+    try { msg.textContent = T.nfcReady; await new NDEFReader().write({ records: [{ recordType: "url", data: url }] }); msg.textContent = T.nfcDone; fetch("/c/" + id + "/nfc", { method: "POST" }).catch(() => {}); } catch (e) { msg.textContent = T.nfcFail; console.warn(e); }
   });
   let deleting = false;
   document.getElementById("del").addEventListener("click", async () => {
@@ -220,16 +220,31 @@ export function renderCard(card: Card, o: { owner: boolean; url: string; lang: L
 })();
 </script>`
     : "";
+  const tourEnd = { zh: "第 6 步：完成！这就是你的卡片。复制链接或写入 NFC 卡；别人只看到封面，你凭开启密码打开。", en: "Step 6: done! This is your card. Copy the link or write it to an NFC card; others only see the cover, you open it with your PIN." };
   const body = `<main class="wrap stack">
 ${langBar(lang, `/c/${card.id}`)}
+<div class="cols">
+<div class="col-a stack">
 ${face(card, card.title, lang)}
 ${art}
+${owner}
+</div>
+<div class="col-b stack">
 <article class="paper"><div class="letter" lang="${card.lang === "zh" ? "zh-CN" : "en"}">${paras}</div>
 <div class="sign">${esc(card.name || "")}${card.name ? "<br>" : ""}<small>${d(card.createdAt)} · ${t.writtenAt}</small><small>${t.daysLeft(days)}</small><small>${[card.ownRatio ? t.ownWords(Math.round(card.ownRatio * 100)) : "", card.durationSec ? t.took(card.durationSec) : ""].filter(Boolean).join(" · ")}</small>${sealSvg(60, "g")}</div></article>
-${owner}
 ${numsBox(lang, ["10", "%", "No.", "PIN", "3:00", "600"])}
+</div>
+</div>
 ${footer(lang)}
-</main>`;
+</main>
+<script src="/tour.js"></script>
+<script>
+(() => {
+  let s = null;
+  try { s = sessionStorage.getItem("capsule33.tour"); } catch {}
+  if (s === "card" && document.getElementById("owner")) Tour.run([{ target: "#owner", text: ${JSON.stringify(tourEnd)} }], { base: 5, total: 6 });
+})();
+</script>`;
   return page(lang, `${card.title} · Mark印`, body);
 }
 

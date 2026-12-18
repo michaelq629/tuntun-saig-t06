@@ -37,7 +37,8 @@ const PERSONA = {
   },
 }[lang];
 
-const tag = lang === "zh" ? "" : "-en";
+const MAC = process.env.MAC === "1"; // rule 16: the same run at 1440×900
+const tag = (lang === "zh" ? "" : "-en") + (MAC ? "-mac" : "");
 // headless Chrome sometimes refuses the first capture right after a navigation; wait a frame and retry
 async function shot(p: Page, name: string, full = false) {
   for (let i = 0; ; i++) {
@@ -53,8 +54,9 @@ async function shot(p: Page, name: string, full = false) {
 
 const CHROME = process.env.CHROME ?? "/home/michael/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell";
 const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ["--disable-gpu"] });
-const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: lang === "zh" ? "zh-CN" : "en-US" };
+const phone = MAC ? { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: lang === "zh" ? "zh-CN" : "en-US" } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: lang === "zh" ? "zh-CN" : "en-US" };
 const ctx = await browser.newContext(phone);
+await ctx.addInitScript(() => { try { localStorage.setItem("capsule33.tourDone", "1"); } catch {} }); // the tour has its own check
 const page = await ctx.newPage();
 page.on("pageerror", (e) => console.error("[page error]", e.message));
 
@@ -83,6 +85,10 @@ for (let i = 0; i < PERSONA.answers.length; i++) {
     }
   }
 }
+await page.waitForSelector("#s-choices:not([hidden])", { timeout: 30_000 });
+await page.waitForTimeout(400);
+await shot(page, "02b-choices");
+await page.click("#writeIt");
 const s = Date.now();
 await page.waitForSelector("#draftView:not([hidden])", { timeout: 120_000 });
 const draftMs = Date.now() - s;
@@ -108,7 +114,7 @@ const draft = await page.evaluate(() => ({
   letter: (document.querySelector("#dLetter") as HTMLElement).innerText,
   own: [...document.querySelectorAll("#dLetter mark")].map((m) => m.textContent),
   meter: document.querySelector("#meter")!.textContent,
-  ai: !document.querySelector("#aiPick")!.hasAttribute("hidden"),
+  ai: !!document.querySelector("#artTag")?.textContent?.includes("AI"),
 }));
 await page.click("#save");
 await page.waitForURL(/\/c\/[A-Za-z0-9_-]{22}(\?.*)?$/, { timeout: 30_000 });

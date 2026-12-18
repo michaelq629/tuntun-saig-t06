@@ -250,3 +250,72 @@ test("server: thin answer → nudge → skip; thin → nudge → rich; no third 
     s.close();
   }
 });
+
+test("organiser dashboard: PIN-protected, counts only, never any letter content; xlsx is clean", async () => {
+  const ExcelJS = (await import("exceljs")).default;
+  const dataDir = mkdtempSync(join(tmpdir(), "capsule-admin-"));
+  process.env.CAPSULE_ADMIN_PIN = "4321";
+  const s = await start({ port: 0, dataDir, offline: true, quiet: true });
+  const B = `http://127.0.0.1:${s.port}`;
+  const post = (p: string, body: unknown) => fetch(B + p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const MARK = "秘密标记XQ7"; // must never reach the dashboard
+  try {
+    // a real sealed letter with the marker in the name, an answer, the title and the letter
+    await post("/api/turn", { lang: "zh", history: [] });
+    const h: Turn[] = [{ role: "assistant", content: "Q1" }, { role: "user", content: `今天在武汉光谷，${MARK}的热干面已经凉了。` }];
+    const draft = await (await post("/api/draft", { lang: "zh", name: MARK, history: h, choices: { picture: "none", tone: "playful", length: "short" } })).json();
+    assert.equal(draft.choices.tone, "playful");
+    assert.equal(draft.imagesLeft, 0, "no AI picture when the person chose none");
+    const saved = await post("/api/save", { draftId: draft.draftId, draftKey: draft.draftKey, title: MARK, letter: `${draft.letter}\n\n${MARK}`, pin: "2580", confirm: true, durationSec: 150 });
+    assert.equal(saved.status, 200);
+    const sample = await (await post("/api/draft", { lang: "en", history: [{ role: "user", content: "x" }], sample: true })).json();
+    assert.match(sample.letter, /Stop waiting for the perfect time/, "tour uses the built-in sample letter");
+
+    // auth
+    assert.match(await (await fetch(B + "/admin?lang=zh")).text(), /主办方登录/, "login page first");
+    assert.equal((await fetch(B + "/admin/export.xlsx")).status, 401, "export needs the PIN");
+    const wrong = await fetch(B + "/admin/login", { method: "POST", body: new URLSearchParams({ pin: "0000", lang: "zh" }), redirect: "manual" });
+    assert.match(wrong.headers.get("location")!, /e=wrong/);
+    const ok = await fetch(B + "/admin/login", { method: "POST", body: new URLSearchParams({ pin: "4321", lang: "zh" }), redirect: "manual" });
+    const cookie = ok.headers.get("set-cookie")!.split(";")[0];
+    assert.match(ok.headers.get("set-cookie")!, /HttpOnly/);
+
+    // counts, and no content
+    const html = await (await fetch(B + "/admin?lang=zh", { headers: { cookie } })).text();
+    assert.ok(html.includes('id="kSealed"') && />1</.test(html.slice(html.indexOf('id="kSealed"'), html.indexOf('id="kAvg"'))), "1 letter sealed");
+    assert.ok(html.includes("2:30"), "average time to seal 2:30");
+    for (const bad of [MARK, "热干面", "2580", "光谷"]) assert.ok(!html.includes(bad), `dashboard leaks "${bad}"`);
+    assert.ok(!/[×÷]/.test(html.replace(/<script[\s\S]*?<\/script>/g, "")), "no formula symbols on the dashboard");
+
+    // xlsx: summary first, per hour, anonymised events last; frozen header; values only; no content
+    const x = await fetch(B + "/admin/export.xlsx?lang=en", { headers: { cookie } });
+    assert.equal(x.status, 200);
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(Buffer.from(await x.arrayBuffer()) as never);
+    assert.deepEqual(wb.worksheets.map((w) => w.name), ["Summary", "Per hour", "Events (anonymised)"]);
+    for (const ws of wb.worksheets) {
+      assert.equal((ws.views[0] as { ySplit?: number })?.ySplit, 1, `${ws.name}: header frozen`);
+      assert.ok(ws.getRow(1).font?.bold, `${ws.name}: bold header`);
+      ws.eachRow((row) =>
+        row.eachCell((c) => {
+          assert.ok(!c.formula && typeof c.value !== "object" || c.value instanceof Date || c.value === null, `${ws.name} ${c.address}: formula or rich value`);
+          const v = String(c.value ?? "");
+          for (const bad of [MARK, "热干面", "2580", "光谷"]) assert.ok(!v.includes(bad), `${ws.name} ${c.address} leaks "${bad}"`);
+          assert.ok(!/^=/.test(v), `${ws.name} ${c.address}: formula text`);
+        }),
+      );
+    }
+    const sum = wb.getWorksheet("Summary")!;
+    assert.equal(sum.getRow(3).getCell(2).value, 1, "Summary: letters sealed");
+
+    // logout ends the session
+    await fetch(B + "/admin/logout", { method: "POST", headers: { cookie }, body: new URLSearchParams({ lang: "zh" }) });
+    assert.equal((await fetch(B + "/admin/export.xlsx", { headers: { cookie } })).status, 401, "session ended");
+    // /sop explains numbers in words, no formula symbols
+    const sop = await (await fetch(B + "/sop?lang=zh")).text();
+    assert.ok(!/[×÷＝]| = /.test(sop.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "")), "no formula text on /sop");
+  } finally {
+    s.close();
+    delete process.env.CAPSULE_ADMIN_PIN;
+  }
+});

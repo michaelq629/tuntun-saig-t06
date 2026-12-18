@@ -61,7 +61,26 @@
   .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; cursor: pointer; }
   .check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--cinnabar); flex: none; }
   .pin { letter-spacing: .4em; text-align: center; font-size: 20px; }
-  .nums summary { cursor: pointer; font-weight: 600; }
+  .nums summary, #more summary, #adjust summary { cursor: pointer; font-weight: 600; }
+  fieldset.choice { border: 0; margin: 0; padding: 0; min-width: 0; }
+  fieldset.choice legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg label { position: relative; cursor: pointer; }
+  .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .seg span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: #fffaf2; box-shadow: inset 0 0 0 1.5px var(--line); font-size: 15px; }
+  .seg input:checked + span { background: var(--ink); color: #f6efe2; box-shadow: none; }
+  .seg input:focus-visible + span { outline: 2px solid var(--cinnabar); outline-offset: 2px; }
+  .choice-hint { margin: 6px 0 0; min-height: 1.2em; }
+  #adjust { order: 1; } #confirmBox { order: 2; } #numsDraft { order: 3; }
+  @media (min-width: 960px) {
+    header.bar { margin: 0 -32px; padding: 14px 32px; }
+    .cols > .col-a { position: sticky; top: 76px; }
+    #s-intro.cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: calc(100dvh - 120px); }
+    #s-intro .col-b { max-width: 440px; }
+    h1 { font-size: 34px; }
+    #s-chat, .narrow { max-width: 640px; margin: 0 auto; }
+    .composer .in { max-width: 640px; }
+  }
   .numlist { padding-left: 18px; margin: 8px 0; }
   .stampfx { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: #f2eadccc; backdrop-filter: blur(3px); }
   .stampfx .seal { animation: slam .7s cubic-bezier(.2, .9, .3, 1.3) both; }
@@ -72,16 +91,19 @@
 <main class="wrap" id="app">
   <header class="bar">
     <div class="brand"><img src="/favicon.svg" width="36" height="36" alt=""><div class="wordmark">Mark印<small data-t="kicker"></small></div></div>
-    <div class="right"><span class="timer" id="timer" hidden>0:00</span><button class="lang" id="lang" data-aria="switchLang">EN</button></div>
+    <div class="right"><span class="timer" id="timer" hidden>0:00</span><button class="lang" id="tourBtn" data-t="tourBtn"></button><button class="lang" id="lang" data-aria="switchLang">EN</button></div>
   </header>
 
   <!-- 1. intro -->
-  <section id="s-intro" class="stack">
+  <section id="s-intro" class="stack cols">
+    <div class="col-a">
     <div class="face" style="margin-top:8px">
       <div class="top"><div><div class="kicker">Time Capsule · 时光胶囊</div><div class="mk">Mark印</div></div><img src="/favicon.svg" width="44" height="44" alt=""></div>
       <div class="title" id="introTitle"></div>
       <div class="foot"><div><span data-t="sealed"></span> <b id="today"></b><br><span data-t="opens"></span> <b id="openday"></b></div><div>⌁ NFC</div></div>
     </div>
+    </div>
+    <div class="col-b stack">
     <h1 data-t="h1"></h1>
     <p class="lead" data-t="lead"></p>
     <ul class="feats">
@@ -94,6 +116,7 @@
     <p class="hint" id="returning" style="text-align:center;margin:0" data-t="returning"></p>
     <details class="panel nums" id="numsIntro"><summary data-t="numsTitle"></summary><ul class="hint numlist" data-keys="3:00|4 |10|PIN|600|2 "></ul><a class="numsAll" href="/sop#numbers" data-t="numsAll"></a></details>
     <p class="hint" style="text-align:center"><a href="/sop" id="sopLink" data-t="sop"></a></p>
+    </div>
   </section>
 
   <!-- 2. chat -->
@@ -113,18 +136,47 @@
     </div>
   </section>
 
+  <!-- 2b. choices: say what they'll get, let them shape it (defaults picked) -->
+  <section id="s-choices" hidden class="stack narrow">
+    <h2 style="font-family:var(--serif);font-size:22px;margin:8px 0 0" data-t="chTitle"></h2>
+    <p class="lead" id="chGet" data-t="chGet"></p>
+    <div id="choicesHome">
+    <div id="choicesBox" class="stack">
+      <fieldset class="choice" id="chPic"><legend data-t="pic"></legend>
+        <div class="seg"><label><input type="radio" name="picture" value="ai" checked><span data-t="picAi"></span></label><label><input type="radio" name="picture" value="none"><span data-t="picNone"></span></label></div>
+        <p class="hint choice-hint" id="picHint"></p></fieldset>
+      <fieldset class="choice" id="chTone"><legend data-t="tone"></legend>
+        <div class="seg"><label><input type="radio" name="tone" value="plain"><span data-t="tonePlain"></span></label><label><input type="radio" name="tone" value="warm" checked><span data-t="toneWarm"></span></label><label><input type="radio" name="tone" value="playful"><span data-t="tonePlayful"></span></label></div>
+        <p class="hint choice-hint" id="toneHint"></p></fieldset>
+      <fieldset class="choice" id="chLen"><legend data-t="len"></legend>
+        <div class="seg"><label><input type="radio" name="length" value="short"><span data-t="lenShort"></span></label><label><input type="radio" name="length" value="medium" checked><span data-t="lenMedium"></span></label></div>
+        <p class="hint choice-hint" id="lenHint"></p></fieldset>
+      <details id="more"><summary data-t="more"></summary>
+        <fieldset class="choice" id="chStyle" style="margin-top:10px"><legend data-t="style"></legend>
+          <div class="seg"><label><input type="radio" name="style" value="watercolor" checked><span data-t="styleWater"></span></label><label><input type="radio" name="style" value="ink"><span data-t="styleInk"></span></label><label><input type="radio" name="style" value="woodcut"><span data-t="styleWood"></span></label></div>
+          <p class="hint choice-hint" data-t="styleHint"></p></fieldset>
+      </details>
+    </div>
+    </div>
+    <button class="btn red block" id="writeIt" data-t="writeIt"></button>
+  </section>
+
   <!-- 3. draft + confirm -->
   <section id="s-draft" hidden class="stack">
     <div class="loading" id="drafting"><img class="seal" src="/favicon.svg" width="84" height="84" alt=""><p style="font-family:var(--serif);font-size:18px;margin:18px 0 4px" data-t="drafting"></p><p class="hint" data-t="draftingHint"></p></div>
     <div class="loading" id="draftErr" hidden><p data-t="draftErr"></p><button class="btn" id="draftRetry" data-t="retry"></button></div>
-    <div id="draftView" hidden class="stack">
+    <div id="draftView" hidden class="stack cols">
+      <div class="col-a stack">
       <div class="face">
         <div class="top"><div><div class="kicker">Time Capsule · 时光胶囊</div><div class="mk">Mark印</div></div><img src="/favicon.svg" width="44" height="44" alt=""></div>
         <div class="title" id="dTitle"></div>
         <div class="foot"><div><span data-t="sealed"></span> <b class="today"></b><br><span data-t="opens"></span> <b class="openday"></b></div><div>⌁ NFC</div></div>
       </div>
       <div class="art-frame" id="artFrame"><img id="artImg" src="/art.svg" alt=""><span class="art-tag" id="artTag"></span></div>
-      <label class="check" id="aiPick" hidden><input type="checkbox" id="useAi" checked><span data-t="useAi"></span></label>
+      <details class="panel" id="adjust"><summary data-t="adjust"></summary><div id="choicesAdjust" style="margin-top:10px"></div>
+        <button class="btn small" id="regen" data-t="regen" style="margin-top:12px"></button></details>
+      </div>
+      <div class="col-b stack">
       <div class="legend"><span><u data-t="legendU"></u> <span data-t="legend"></span></span><span class="meter" id="meter"></span></div>
       <p class="hint" id="meterNote" style="margin:0" data-t="meterNote"></p>
       <article class="paper" id="paper"><div class="letter" id="dLetter"></div>
@@ -146,6 +198,7 @@
         <p class="hint" style="margin:0" data-t="noSave"></p>
       </section>
       <details class="panel nums" id="numsDraft"><summary data-t="numsTitle"></summary><ul class="hint numlist" data-keys="%|40%|10|PIN|20–45|600|2 "></ul><a class="numsAll" href="/sop#numbers" data-t="numsAll"></a></details>
+      </div>
     </div>
   </section>
 </main>
@@ -162,15 +215,33 @@ const I18N = {
     introTitle: `写给 ${OPEN} 年的我`,
     h1: "不知道给十年后的自己写什么？",
     lead: "回答 4 个小问题，Mark印 用你自己的话，帮你写好这封信。",
-    f1: "<b>约 3 分钟</b>，像聊天一样", f2: "<b>配一幅画</b>，从你的故事里来", f3: "<b>只有你能看</b>，你确认后才会保存",
+    f1: "<b>约 3 分钟</b>，像聊天一样", f2: "<b>配一幅画</b>：AI 画一张，或用 Mark印 插画，由你选", f3: "<b>只有你能看</b>，你确认后才会保存",
     namePh: "怎么称呼你？（可不填）", start: "开始写信",
     inputPh: "用你自己的话说…", early: "差不多了，直接写信",
     chips: [["今天我在", "此刻我正在", "刚刚发生了一件小事："], ["我最在意的是", "最放不下的人是", "最近一直在烦恼"], ["想问你：", "希望你还保留着", "你后来……了吗？"], ["别忘了", "记得", "我想对你说："]],
     drafting: "正在写你的信…", draftingHint: "通常 20–45 秒",
-    timerNote: "⏱ 从点「开始写信」起计时；3:00 是活动给每人的目标时长（4 问 × 约 30 秒 + 写信约 1 分钟）。",
-    meterNote: "原话占比 = 信里与你回答逐字相同的片段（≥4 个汉字）字数 ÷ 正文字数，由程序比对得出，不是模型自报。合格区间 40%–75%。",
+    timerNote: "⏱ 从点「开始写信」起计时；3:00 是活动给每人的目标时长：4 个问题每个约 30 秒，再加写信约 1 分钟。",
+    meterNote: "原话占比：信里有多大比例和你的回答一字不差（至少 4 个汉字连续相同才算），由程序比对得出，不是模型自报。合格区间 40%–75%。",
     numsTitle: "这些数字是什么意思？", numsAll: "全部数字说明、成本测算和活动 SOP →", sop: "活动执行 SOP（给主办方）",
     returning: "已经写过？点开你的卡片链接或碰一下 NFC 卡。",
+    tourBtn: "演示教程",
+    chTitle: "最后一步：选一下你想要的样子", chGet: "你会得到：一封用你原话写成的信、一张配图，和一张可写入 NFC 卡的卡片页。默认已经选好，可以直接写。",
+    pic: "配图", picAi: "AI 画一张", picNone: "Mark印 插画（不用 AI）",
+    picHintAi: "根据你说的细节画一张图，约 5 秒；卡片上会标明「AI 插画」。", picHintNone: "用 Mark印 的水墨山水插画，不生成任何 AI 图。",
+    tone: "信的语气", tonePlain: "平实", toneWarm: "温暖", tonePlayful: "俏皮",
+    toneHint: { plain: "像日记，直说事情。", warm: "像对老朋友说话，真诚、体贴。", playful: "轻松，带一点自嘲和幽默。" },
+    len: "长度", lenShort: "短", lenMedium: "中", lenHint: { short: "约 100–150 字。", medium: "约 150–260 字。" },
+    more: "更多选项", style: "AI 配图的风格", styleWater: "水彩", styleInk: "水墨", styleWood: "版画", styleHint: "只在选了「AI 画一张」时有用。",
+    writeIt: "写我的信", adjust: "调整选择（不用重新聊）", regen: "按新选择重写",
+    tour: [
+      "欢迎！用 1 分钟看一遍：我们用示例回答走完整个流程，不用打字。随时可以跳过。",
+      "第 1 步：点「开始写信」。演示会用示例回答。",
+      "第 2 步：回答 4 个小问题。可以点这些起句提示，也可以直接说。演示里替你填好示例回答。",
+      "第 3 步：选配图、语气和长度。默认已经选好，风格在「更多选项」里。",
+      "第 4 步：这是你的信，红线是你的原话。想换语气或配图，点「调整选择」重写，不用重新聊。",
+      "第 5 步：设一个开启密码，勾选确认，盖印封存。演示用 2580。",
+    ],
+    tourStart: "开始演示",
     skip: "跳过", useButtons: "进度已保存，请用页面上的按钮继续。", draftGone: "这份草稿已失效（可能已在另一个页面封存，或超过了 2 小时）。", restart: "重新开始",
     netDrop: "连接断了，信还在，没有丢。网络恢复后点下面重试。", retrySave: "重试封存",
     aiTagLoading: "AI 正在作画…", aiTag: "AI 插画 · 来自你的故事", artTag: "Mark印 插画",
@@ -191,15 +262,33 @@ const I18N = {
     introTitle: `To me in ${OPEN}`,
     h1: "Not sure what to write to yourself in ten years?",
     lead: "Answer 4 small questions. Mark印 turns your own words into the letter.",
-    f1: "<b>About 3 minutes</b>, like a chat", f2: "<b>One picture</b>, drawn from your story", f3: "<b>Only you can read it</b>, saved only when you confirm",
+    f1: "<b>About 3 minutes</b>, like a chat", f2: "<b>One picture</b>: AI-drawn or the Mark印 illustration, your choice", f3: "<b>Only you can read it</b>, saved only when you confirm",
     namePh: "What should we call you? (optional)", start: "Start my letter",
     inputPh: "In your own words…", early: "That's enough, write my letter",
     chips: [["Today I'm in", "Right now I'm", "A small thing just happened:"], ["What matters most is", "The person I think about is", "Lately I keep worrying about"], ["I want to ask you:", "I hope you still have", "Did you ever…?"], ["Don't forget", "Remember", "I want to tell you:"]],
     drafting: "Writing your letter…", draftingHint: "Usually 20–45 seconds",
-    timerNote: "⏱ The timer starts when you tap Start; 3:00 is the event's target per person (4 questions × ~30 s + ~1 min for the letter).",
-    meterNote: "Own words = characters of the letter that match your answers word for word (runs of ≥12 letters) ÷ letter length, measured by the program, not reported by the model. Accepted range: 40–75%.",
+    timerNote: "⏱ The timer starts when you tap Start; 3:00 is the event's target per person: about 30 s for each of the 4 questions, plus about 1 min for the letter.",
+    meterNote: "Own words: the share of the letter that matches your answers word for word (only runs of 12+ letters count), measured by the program, not reported by the model. Accepted range: 40–75%.",
     numsTitle: "What do these numbers mean?", numsAll: "All numbers, cost estimate and the event SOP →", sop: "Event SOP (for organisers)",
     returning: "Already wrote one? Open your card link or tap your NFC card.",
+    tourBtn: "Show me how",
+    chTitle: "Last step: how should it look?", chGet: "You'll get a letter in your own words, one picture, and a card page you can write to an NFC card. Defaults are picked; you can just go.",
+    pic: "Picture", picAi: "AI picture", picNone: "Mark印 illustration (no AI)",
+    picHintAi: "A picture drawn from your details, about 5 s; the card labels it “AI illustration”.", picHintNone: "The Mark印 ink-landscape illustration. No AI picture is made.",
+    tone: "Tone", tonePlain: "Plain", toneWarm: "Warm", tonePlayful: "Playful",
+    toneHint: { plain: "Like a diary, straight to the point.", warm: "Like talking to an old friend, sincere.", playful: "Light, a bit self-teasing and funny." },
+    len: "Length", lenShort: "Short", lenMedium: "Medium", lenHint: { short: "About 70–120 words.", medium: "About 110–200 words." },
+    more: "More options", style: "AI picture style", styleWater: "Watercolour", styleInk: "Ink wash", styleWood: "Woodcut", styleHint: "Only used with “AI picture”.",
+    writeIt: "Write my letter", adjust: "Change choices (no need to chat again)", regen: "Rewrite with these choices",
+    tour: [
+      "Welcome! A one-minute walk-through with sample answers, no typing needed. You can skip any time.",
+      "Step 1: tap Start. The demo uses sample answers.",
+      "Step 2: answer 4 small questions. Tap a starter or just say it. The demo fills in sample answers for you.",
+      "Step 3: pick the picture, tone and length. Defaults are picked; the style is under More options.",
+      "Step 4: this is your letter; underlined parts are your own words. To change the tone or picture, use Change choices. No need to chat again.",
+      "Step 5: choose a PIN, tick to confirm, and seal it. The demo uses 2580.",
+    ],
+    tourStart: "Start the demo",
     skip: "Skip", useButtons: "Your progress is saved. Use the buttons on the page to continue.", draftGone: "This draft is no longer valid (sealed in another tab, or older than 2 hours).", restart: "Start over",
     netDrop: "Connection dropped. Your letter is still here. Tap below to retry once the network is back.", retrySave: "Retry sealing",
     aiTagLoading: "AI is painting…", aiTag: "AI illustration · from your story", artTag: "Mark印 illustration",
@@ -247,6 +336,7 @@ function applyLang() {
   $("introTitle").textContent = t("introTitle");
   renderChips();
   fillNums();
+  choiceHints();
   if (draft) { setArtTag(); renderMeter(); }
 }
 $("today").textContent = fmt(today); $("openday").textContent = fmt(openDay);
@@ -281,7 +371,7 @@ async function api(path, body, tries = 2) {
 // ---- chat ----
 const history = [];
 let name = "", busy = false, answers = 0;
-function show(id) { for (const s of ["s-intro", "s-chat", "s-draft"]) $(s).hidden = s !== id; window.scrollTo(0, 0); }
+function show(id) { for (const s of ["s-intro", "s-chat", "s-choices", "s-draft"]) $(s).hidden = s !== id; window.scrollTo(0, 0); }
 function bubble(role, text, first = history.length <= 1) {
   const d = document.createElement("div");
   d.className = "msg " + role;
@@ -340,7 +430,7 @@ $("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shif
 // ---- progress survives refresh and Back (this tab only, cleared once sealed) ----
 let stage = "intro", drafting = false, saving = false;
 function saveSession() {
-  try { sessionStorage.setItem("capsule33", JSON.stringify({ lang, name, history, answers, started, screen: stage, draft, aiOk, aiUrl, useAi: $("useAi").checked })); } catch {}
+  try { sessionStorage.setItem("capsule33", JSON.stringify({ lang, name, history, answers, started, screen: stage, draft, aiOk, aiUrl, choices: getChoices(), sample: sampleMode })); } catch {}
 }
 window.addEventListener("popstate", () => {
   if (stage === "intro") return;
@@ -363,7 +453,7 @@ async function ask(skip = false) {
   busy = true; $("sendBtn").disabled = true;
   const typing = bubble("ai", ""); typing.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
   try {
-    const r = await api("/api/turn", { lang, name, history, skip });
+    const r = await api("/api/turn", { lang, name, history, skip, sample: sampleMode });
     typing.remove();
     if (r.lang && r.lang !== lang) { lang = r.lang; applyLang(); }
     history.push(r.nudge ? { role: "assistant", content: r.reply, nudge: true } : { role: "assistant", content: r.reply });
@@ -371,7 +461,7 @@ async function ask(skip = false) {
     if (typeof r.answered === "number") { answers = r.answered; progress(); $("early").hidden = answers < 2 || answers >= 4; }
     renderChips();
     saveSession();
-    if (r.done) return toDraft();
+    if (r.done) return showChoices();
   } catch {
     typing.remove();
     const e = bubble("err", t("turnErr") + " ");
@@ -392,7 +482,34 @@ $("sendForm").onsubmit = async (e) => {
   saveSession();
   await ask();
 };
-$("early").onclick = () => toDraft();
+$("early").onclick = () => showChoices();
+
+// ---- choices (rule 13): defaults picked, explained, changeable after the draft ----
+let sampleMode = false, SAMPLE = null;
+function getChoices() {
+  const v = (n) => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
+  return { picture: v("picture"), tone: v("tone"), length: v("length"), style: v("style") };
+}
+function setChoices(c) {
+  for (const [k, v] of Object.entries(c || {})) { const el = document.querySelector(`input[name="${k}"][value="${v}"]`); if (el) el.checked = true; }
+  choiceHints();
+}
+function choiceHints() {
+  const c = getChoices();
+  $("picHint").textContent = t(c.picture === "ai" ? "picHintAi" : "picHintNone");
+  $("toneHint").textContent = t("toneHint")[c.tone] || "";
+  $("lenHint").textContent = t("lenHint")[c.length] || "";
+}
+document.querySelectorAll("#choicesBox input").forEach((el) => el.addEventListener("change", () => { choiceHints(); saveSession(); }));
+function showChoices() {
+  if (drafting) return;
+  stage = "choices";
+  $("composer").hidden = true; $("early").hidden = true;
+  $("choicesHome").appendChild($("choicesBox"));
+  show("s-choices"); choiceHints(); saveSession();
+}
+$("writeIt").onclick = () => toDraft();
+$("regen").onclick = () => { if (editing) $("editBtn").click(); toDraft(); };
 $("draftRetry").onclick = () => toDraft();
 
 // ---- draft ----
@@ -405,13 +522,14 @@ async function toDraft() {
     await new Promise((r) => setTimeout(r, 700));
     show("s-draft"); $("drafting").hidden = false; $("draftErr").hidden = true; $("draftView").hidden = true;
     try {
-      draft = await api("/api/draft", { lang, name, history, prevDraftId: draft && draft.draftId, prevDraftKey: draft && draft.draftKey }, 1);
+      draft = await api("/api/draft", { lang, name, history, choices: getChoices(), sample: sampleMode, prevDraftId: draft && draft.draftId, prevDraftKey: draft && draft.draftKey }, 1);
     } catch (e) {
       $("drafting").hidden = true; $("draftErr").hidden = false;
       return;
     }
   } finally { drafting = false; }
   stage = "draft";
+  $("choicesAdjust").appendChild($("choicesBox")); $("adjust").open = false;
   if (draft.lang && draft.lang !== lang) { lang = draft.lang; applyLang(); }
   $("drafting").hidden = true; $("draftView").hidden = false;
   $("dName").innerHTML = name ? `${esc(name)}<br>` : "";
@@ -428,10 +546,10 @@ function paint() {
   renderMeter();
 }
 function renderMeter() { $("meter").textContent = t("meter")(Math.round(draft.ownRatio * 100)); }
-function setArtTag() { $("artTag").textContent = aiOk && $("useAi").checked ? t("aiTag") : artLoading ? t("aiTagLoading") : t("artTag"); }
+function setArtTag() { $("artTag").textContent = aiOk ? t("aiTag") : artLoading ? t("aiTagLoading") : t("artTag"); }
 let artLoading = false;
 async function loadArt() {
-  aiOk = false; $("aiPick").hidden = true; $("artImg").src = "/art.svg";
+  aiOk = false; $("artImg").src = "/art.svg";
   if (!draft.imagesLeft) return setArtTag();
   artLoading = true; $("artFrame").classList.add("shimmer"); setArtTag();
   const id = draft.draftId;
@@ -440,13 +558,12 @@ async function loadArt() {
     if (draft.draftId !== id) return;
     if (r.ok) {
       await new Promise((ok, no) => { const im = new Image(); im.onload = ok; im.onerror = no; im.src = r.url; });
-      aiOk = true; aiUrl = r.url; $("artImg").src = r.url; $("aiPick").hidden = false; saveSession();
+      aiOk = true; aiUrl = r.url; $("artImg").src = r.url; saveSession();
     }
   } catch {}
   artLoading = false; $("artFrame").classList.remove("shimmer"); setArtTag();
 }
 let aiUrl = "";
-$("useAi").onchange = () => { $("artImg").src = $("useAi").checked && aiOk ? aiUrl : "/art.svg"; setArtTag(); saveSession(); };
 
 $("editBtn").onclick = async () => {
   editing = !editing;
@@ -474,13 +591,13 @@ async function doSave() {
     stopped = Date.now();
     const r = await api("/api/save", {
       draftId: draft.draftId, draftKey: draft.draftKey, title: draft.title, letter: draft.letter, pin: $("pin").value,
-      confirm: $("agree").checked === true, useImage: aiOk && $("useAi").checked, durationSec: Math.round((stopped - started) / 1000),
+      confirm: $("agree").checked === true, useImage: aiOk, durationSec: Math.round((stopped - started) / 1000),
     }, 1);
     const fx = document.createElement("div"); fx.className = "stampfx"; fx.innerHTML = '<img class="seal" src="/favicon.svg" width="140" height="140" alt="">';
     document.body.appendChild(fx);
     try { sessionStorage.removeItem("capsule33"); } catch {}
     stage = "intro";
-    setTimeout(() => location.replace(`${r.url}?new=1&lang=${lang}`), 900); // replace: Back must not return to a sealed draft
+    setTimeout(() => location.replace(`${r.url}?new=1&lang=${lang}`), sampleMode ? 300 : 900); // replace: Back must not return to a sealed draft
   } catch (e) {
     stopped = 0; saving = false;
     if (e.code === "draft_expired") $("draftGone").hidden = false;
@@ -493,11 +610,12 @@ $("save").onclick = doSave;
 $("restart").onclick = () => { try { sessionStorage.removeItem("capsule33"); } catch {} location.replace("/?lang=" + lang); };
 $("saveRetryBtn").onclick = doSave;
 applyLang();
-(function restore() {
+const restored = (function restore() {
   let st = null;
   try { st = JSON.parse(sessionStorage.getItem("capsule33") || "null"); } catch {}
-  if (!st || !st.started || st.screen === "intro") return;
-  lang = st.lang; name = st.name || ""; answers = st.answers || 0; started = st.started; draft = st.draft; aiOk = !!st.aiOk; aiUrl = st.aiUrl || "";
+  if (!st || !st.started || st.screen === "intro") return false;
+  lang = st.lang; name = st.name || ""; answers = st.answers || 0; started = st.started; draft = st.draft; aiOk = !!st.aiOk; aiUrl = st.aiUrl || ""; sampleMode = !!st.sample;
+  setChoices(st.choices);
   history.push(...(st.history || []));
   applyLang(); $("timer").hidden = false;
   history_.pushState({ capsule: 1 }, "");
@@ -506,17 +624,66 @@ applyLang();
     $("drafting").hidden = true; $("draftView").hidden = false;
     $("dName").innerHTML = name ? `${esc(name)}<br>` : "";
     paint();
-    if (aiOk) { $("aiPick").hidden = false; $("useAi").checked = st.useAi !== false; $("artImg").src = $("useAi").checked ? aiUrl : "/art.svg"; }
+    $("choicesAdjust").appendChild($("choicesBox"));
+    if (aiOk) $("artImg").src = aiUrl;
     setArtTag();
-    return;
+    return true;
   }
+  if (st.screen === "choices") { showChoices(); return true; }
   stage = "chat"; show("s-chat");
   history.forEach((m, i) => bubble(m.role === "user" ? "me" : "ai", m.content, i === 0));
   progress(); renderChips();
   $("early").hidden = answers < 2 || answers >= 4;
-  if (st.screen === "drafting" || answers >= 4) return toDraft();
+  if (st.screen === "drafting") { toDraft(); return true; }
+  if (answers >= 4) { showChoices(); return true; }
   if (!history.length || history[history.length - 1].role === "user") ask();
+  return true;
 })();
+</script>
+<script src="/tour.js"></script>
+<script>
+// ---- guided tour (rule 12): sample answers, no typing; the last step is on the card page ----
+const idle = () => !busy && !document.querySelector(".typing");
+async function tourAnswerAll() {
+  for (let k = 0; k < 8 && stage === "chat"; k++) {
+    await new Promise((r) => { const iv = setInterval(() => { if (idle()) { clearInterval(iv); r(); } }, 100); });
+    if (stage !== "chat") break;
+    $("input").value = SAMPLE.answers[Math.min(answers, 3)];
+    $("sendForm").requestSubmit();
+    await new Promise((r) => setTimeout(r, 200));
+  }
+}
+function tourSteps() {
+  const T = (k) => ({ zh: I18N.zh.tour[k], en: I18N.en.tour[k] });
+  return [
+    { target: null, text: T(0), nextLabel: { zh: I18N.zh.tourStart, en: I18N.en.tourStart } },
+    { target: "#start", text: T(1), next: async () => {
+        sampleMode = true;
+        SAMPLE = await (await fetch("/api/sample?lang=" + lang)).json();
+        $("name").value = SAMPLE.name;
+        $("start").click();
+      } },
+    { target: "#composer .in", wait: () => stage === "chat" && idle(), text: T(2), next: tourAnswerAll },
+    { target: "#choicesBox", wait: () => stage === "choices", text: T(3), next: async () => { $("writeIt").click(); } },
+    { target: "#paper", wait: () => stage === "draft" && !$("draftView").hidden, text: T(4) },
+    { target: "#confirmBox", text: T(5), next: async () => {
+        try { sessionStorage.setItem("capsule33.tour", "card"); } catch {}
+        $("pin").value = "2580"; $("agree").checked = true; canSave();
+        await doSave();
+      } },
+  ];
+}
+window.onTourEnd = () => { if (sampleMode && stage !== "intro") { try { sessionStorage.removeItem("capsule33"); } catch {} location.replace("/?lang=" + lang); } };
+$("tourBtn").onclick = () => {
+  try { sessionStorage.removeItem("capsule33"); sessionStorage.removeItem("capsule33.tour"); } catch {}
+  location.replace(`/?lang=${lang}&tour=1`);
+};
+let firstVisit = false;
+try { firstVisit = !localStorage.getItem("capsule33.tourDone"); } catch {}
+if (params.get("tour") === "1" || (firstVisit && !restored && !params.get("deleted"))) {
+  if (params.get("tour")) { params.delete("tour"); history_.replaceState(null, "", "/?" + params.toString()); } // a reload must not replay it
+  Tour.run(tourSteps(), { total: 6, intro: true });
+}
 </script>
 </body>
 </html>

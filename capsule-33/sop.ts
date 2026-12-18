@@ -40,7 +40,7 @@ const SOP: { phase: Bi; when: Bi; org: Bi; us: Bi; vol: Bi; deliver: Bi; accept:
   {
     phase: { zh: "2 部署", en: "2 Set-up" },
     when: { zh: "D-10 → D-5", en: "D-10 → D-5" },
-    org: { zh: `订购 NFC 空白卡（NTAG215，${Math.ceil(perDay * 1.1)} 张 = ${perDay} 人 + 10% 备用）并印 Mark印 卡面`, en: `Order blank NFC cards (NTAG215, ${Math.ceil(perDay * 1.1)} = ${perDay} people + 10% spare) and print the Mark印 face` },
+    org: { zh: `订购 NFC 空白卡（NTAG215，${Math.ceil(perDay * 1.1)} 张：${perDay} 人再多备 10%）并印 Mark印 卡面`, en: `Order blank NFC cards (NTAG215, ${Math.ceil(perDay * 1.1)}: ${perDay} people plus 10% spare) and print the Mark印 face` },
     us: { zh: "部署到活动 HTTPS 域名，设 PUBLIC_BASE_URL；单元测试和全按钮检查全部通过", en: "Deploy to the event HTTPS domain, set PUBLIC_BASE_URL; unit tests and the every-button check all pass" },
     vol: { zh: "—", en: "—" },
     deliver: { zh: "线上地址 + 测试报告", en: "Live URL + test report" },
@@ -92,13 +92,13 @@ const SOP: { phase: Bi; when: Bi; org: Bi; us: Bi; vol: Bi; deliver: Bi; accept:
 export function numbers(lang: L): { n: string; what: string }[] {
   const zh = lang === "zh";
   return [
-    { n: "3:00", what: zh ? "每人的目标时长（活动评分要求）。= 4 个问题 × 约 30 秒打字 + 约 1 分钟写信和确认。从点「开始写信」起算。" : "Target time per person (the event's scoring rule). = 4 questions × ~30 s typing + ~1 min for the letter and confirming. Counted from tapping Start." },
+    { n: "3:00", what: zh ? "每人的目标时长（活动评分要求）：4 个问题每个约 30 秒打字，再加约 1 分钟写信和确认。从点「开始写信」起算。" : "Target time per person (the event's scoring rule): about 30 s of typing for each of the 4 questions, plus about 1 min for the letter and confirming. Counted from tapping Start." },
     { n: zh ? "4 个问题" : "4 questions", what: zh ? "此刻 / 最在意 / 想问 / 最想看到的一句话。4 问是 3 分钟内答得完的上限（实测每问约 30 秒）。" : "Now / what matters / a question / one sentence. Four is the most that fits in 3 minutes (~30 s each, measured)." },
-    { n: zh ? "原话占比 %" : "own-words %", what: zh ? "信里与你回答逐字相同的片段（至少 4 个汉字或 12 个字母）的字数 ÷ 正文字数。程序逐字比对得出，不是模型自报。" : "Characters of the letter that match your answers word for word (runs of at least 4 Chinese characters or 12 letters) ÷ letter length. Measured by the program, not reported by the model." },
+    { n: zh ? "原话占比 %" : "own-words %", what: zh ? "信里有多大比例和你的回答一字不差（只算至少 4 个汉字或 12 个字母连续相同的片段），按正文字数计。程序逐字比对得出，不是模型自报。" : "The share of the letter, by length, that matches your answers word for word (only runs of at least 4 Chinese characters or 12 letters count). Measured by the program, not reported by the model." },
     { n: "40%–75%", what: zh ? "原话占比的合格区间（我们的设定）：低于 40% 像代写，高于 75% 像照抄。超出就带着实测值重写一次。" : "Accepted own-words range (our setting): under 40% reads like a ghost-writer, over 75% like pasted answers. Outside it, the letter is redrafted once with the measured value." },
-    { n: zh ? "10 年" : "10 years", what: zh ? "开启日期 = 封存日 + 10 年（订单主题：给十年后的自己）。距开启天数 = 开启日 − 今天。" : "Opening date = sealing date + 10 years (the brief: a letter to yourself in 10 years). Days left = opening date − today." },
+    { n: zh ? "10 年" : "10 years", what: zh ? "开启日期是封存那天往后 10 年（订单主题：给十年后的自己）。距开启天数是从今天数到开启日。" : "The opening date is 10 years after the sealing date (the brief: a letter to yourself in 10 years). Days left counts from today to the opening date." },
     { n: zh ? "4–8 位 PIN" : "4–8 digit PIN", what: zh ? "4 位好记，8 位封顶。连续输错 5 次锁 15 分钟（我们的设定）；配合 128 位随机链接，被猜中的概率可忽略。" : "4 digits is easy to remember, 8 is the cap. 5 wrong tries lock it for 15 minutes (our setting); behind a 128-bit random link, guessing is negligible." },
-    { n: "No. 00000", what: zh ? "卡片编号 = 链接令牌 SHA-256 的前 8 位十六进制 mod 100000。只用来区分卡片，看不出链接。" : "Card number = first 8 hex digits of SHA-256(link token) mod 100000. Tells cards apart without revealing the link." },
+    { n: "No. 00000", what: zh ? "卡片编号由链接令牌的哈希值算出的 5 位数字，只用来区分卡片，看不出链接本身。" : "The card number is a 5-digit number derived from a hash of the link token. It tells cards apart without revealing the link." },
     { n: zh ? "20–45 秒" : "20–45 s", what: zh ? "写信时间：实测 19.9–44.6 秒，最长不超过 85 秒。" : "Letter time: measured 19.9–44.6 s, never more than 85 s." },
     { n: zh ? "约 4–5 秒 / 600 张" : "~4–5 s / 600", what: zh ? `AI 插画：实测 3.9–4.8 秒生成。每台服务器上限 600 张（= 一天约 ${perDay} 人 + 余量，见下方测算），用完改用 Mark印 插画。` : `AI picture: measured 3.9–4.8 s to make. Cap of 600 per server (≈ ${perDay} people a day + margin, see the estimate below); after that the Mark印 illustration is used.` },
     { n: zh ? "30 分钟" : "30 minutes", what: zh ? "封存或输对 PIN 后，这台手机记住你是主人 30 分钟（我们的设定：活动现场的平板是共用的）。之后在这台手机上也要输 PIN。" : "After sealing or entering the PIN, this phone remembers you as the owner for 30 minutes (our setting: booth tablets are shared). After that, the PIN is needed here too." },
@@ -120,22 +120,22 @@ export function renderSop(lang: L, here: string): string {
   const load = zh
     ? [
         `活动时段：${EVENT.hours} 小时（10:00–18:00，一天）〔假设，组织方确认〕`,
-        `工位：${EVENT.stations} 台手机/平板〔假设〕；每人占用工位约 ${EVENT.minutesPerPerson} 分钟〔假设〕= 写信流程 3 分钟（目标，见下方 3:00）+ 写卡约 1 分钟 + 换人和讲解约 1 分钟 → 每台每小时 ${perStationHour} 人`,
-        `高峰：开场和吉尼斯计数各 1 小时满负荷 = ${peakPerHour} 人/小时；其余 ${EVENT.hours - EVENT.peakHours} 小时按 ${EVENT.offPeakUse * 100}% 〔假设〕`,
-        `一天 ≈ ${EVENT.peakHours} × ${peakPerHour} + ${EVENT.hours - EVENT.peakHours} × ${peakPerHour * EVENT.offPeakUse} = ${perDay} 封`,
+        `工位：${EVENT.stations} 台手机/平板〔假设〕；每人占用工位约 ${EVENT.minutesPerPerson} 分钟〔假设〕：写信流程 3 分钟（目标，见下方 3:00），写卡约 1 分钟，换人和讲解约 1 分钟，所以每台每小时 ${perStationHour} 人`,
+        `高峰：开场和吉尼斯计数各 1 小时满负荷，每小时 ${peakPerHour} 人；其余 ${EVENT.hours - EVENT.peakHours} 小时按 ${EVENT.offPeakUse * 100}% 〔假设〕`,
+        `一天约 ${perDay} 封：${EVENT.peakHours} 个高峰小时各 ${peakPerHour} 封，加上其余 ${EVENT.hours - EVENT.peakHours} 小时各 ${peakPerHour * EVENT.offPeakUse} 封`,
         `高峰负载：${peakPerHour} 封/小时 ≈ ${(peakPerHour / 60).toFixed(1)} 封/分钟；写信实测 20–45 秒 → 平均同时 ${((peakPerHour / 60) * 20 / 60).toFixed(1)}–${((peakPerHour / 60) * 45 / 60).toFixed(1)} 个，按 4 个并发准备`,
       ]
     : [
         `Event hours: ${EVENT.hours} (10:00–18:00, one day) [assumption; organiser confirms]`,
-        `Stations: ${EVENT.stations} phones/tablets [assumption]; each person holds a station for about ${EVENT.minutesPerPerson} min [assumption] = the 3-min letter flow (target, see 3:00 below) + about 1 min writing the card + about 1 min changeover → ${perStationHour} people per station per hour`,
-        `Peaks: the opening hour and the Guinness count hour at full use = ${peakPerHour}/hour; the other ${EVENT.hours - EVENT.peakHours} hours at ${EVENT.offPeakUse * 100}% [assumption]`,
-        `Per day ≈ ${EVENT.peakHours} × ${peakPerHour} + ${EVENT.hours - EVENT.peakHours} × ${peakPerHour * EVENT.offPeakUse} = ${perDay} letters`,
+        `Stations: ${EVENT.stations} phones/tablets [assumption]; each person holds a station for about ${EVENT.minutesPerPerson} min [assumption]: the 3-min letter flow (target, see 3:00 below), about 1 min writing the card and about 1 min changeover, so ${perStationHour} people per station per hour`,
+        `Peaks: the opening hour and the Guinness count hour at full use, ${peakPerHour} people an hour; the other ${EVENT.hours - EVENT.peakHours} hours at ${EVENT.offPeakUse * 100}% [assumption]`,
+        `About ${perDay} letters a day: ${EVENT.peakHours} peak hours at ${peakPerHour} each, plus the other ${EVENT.hours - EVENT.peakHours} hours at ${peakPerHour * EVENT.offPeakUse} each`,
         `Peak load: ${peakPerHour} letters/hour ≈ ${(peakPerHour / 60).toFixed(1)}/min; a letter takes 20–45 s (measured) → ${((peakPerHour / 60) * 20 / 60).toFixed(1)}–${((peakPerHour / 60) * 45 / 60).toFixed(1)} running on average; provision 4`,
       ];
   const cost = zh
     ? [
         `写信模型：${money(COST.claude)}〔实测估算：本地命令行工具对一次真实写信报告的费用，按 API 价格折算，不是账单；大头是工具自带的上下文。命令行工具只用于演示和测试，正式活动改用 API 直连，预计更低，上线前重测〕`,
-        `对话模型：3 次追问 × (约 300 输入 + 30 输出 token) × $1.25/$2.50 每百万 = ${money(COST.grokChat)}〔服务商公布价，见 app/server/llm.ts〕`,
+        `对话模型：约 ${money(COST.grokChat)}。3 次追问，每次约 300 个输入和 30 个输出 token，按每百万 token 输入 $1.25、输出 $2.50 计〔服务商公布价，见 app/server/llm.ts〕`,
         `插画模型：${money(COST.image)}〔服务商官方价，每张 $0.02，2026-12 查〕`,
         `每封合计 ≈ ${money(perLetter)}；若触发一次重写，最多 ${money(perLetterWorst)}〔汇率 ${COST.usdCny} 为假设〕`,
         `一天 ${perDay} 封 ≈ ${money(perDay * perLetter)}，最坏 ${money(perDay * perLetterWorst)}`,
@@ -143,7 +143,7 @@ export function renderSop(lang: L, here: string): string {
       ]
     : [
         `Letter model: ${money(COST.claude)} [measured estimate: the cost the local command-line tool reported for one real letter, at API prices, not an invoice; mostly the tool's own context. The tool is for demos and tests only; a real event would call the API directly, expected to cost less; re-measure before quoting]`,
-        `Chat model: 3 turns × (~300 in + 30 out tokens) × $1.25/$2.50 per M = ${money(COST.grokChat)} [provider's published price, app/server/llm.ts]`,
+        `Chat model: about ${money(COST.grokChat)}. Three turns of about 300 input and 30 output tokens each, at $1.25 per million input and $2.50 per million output tokens [provider's published price, app/server/llm.ts]`,
         `Picture model: ${money(COST.image)} [the provider's published price, $0.02 per image, checked Dec 2026]`,
         `Per letter ≈ ${money(perLetter)}; with one redraft at most ${money(perLetterWorst)} [exchange rate ${COST.usdCny} is an assumption]`,
         `A ${perDay}-letter day ≈ ${money(perDay * perLetter)}, worst case ${money(perDay * perLetterWorst)}`,
@@ -153,11 +153,11 @@ export function renderSop(lang: L, here: string): string {
   const nums = numbers(lang)
     .map((x) => `<li><b>${esc(x.n)}</b>：${esc(x.what)}</li>`)
     .join("");
-  const body = `<main class="wrap stack">
+  const body = `<main class="wrap stack narrow-wide">
 ${langBar(lang, here)}
 <h1 style="font-family:var(--serif);font-size:24px;margin:4px 0">${zh ? "Mark印 时光胶囊 · 活动执行 SOP" : "Mark印 Time Capsule · Event SOP"}</h1>
 <p class="hint">${zh ? "客户：数命SPU社区 / Mark印 活动方。角色：组织方、我方（技术）、志愿者。" : "Client: 数命SPU Community / the Mark印 event organiser. Roles: organiser, our team (tech), volunteers."}</p>
-${rows}
+<div class="sop-phases">${rows}</div>
 <h2 style="font-family:var(--serif);font-size:20px;margin:22px 0 4px">${zh ? "活动负载测算" : "Event load"}</h2>${list(load)}
 <h2 style="font-family:var(--serif);font-size:20px;margin:22px 0 4px">${zh ? "每封信成本" : "Cost per letter"}</h2>${list(cost)}
 <h2 id="numbers" style="font-family:var(--serif);font-size:20px;margin:22px 0 4px">${zh ? "页面上每个数字的含义" : "What every number on the pages means"}</h2><ul class="hint" style="padding-left:18px;margin:6px 0">${nums}</ul>

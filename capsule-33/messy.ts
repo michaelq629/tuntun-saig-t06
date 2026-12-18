@@ -53,6 +53,7 @@ function watch(p: Page, tag: string) {
 }
 async function newPhone(tag: string): Promise<{ ctx: BrowserContext; p: Page }> {
   const ctx = await browser.newContext({ ...phone, locale: L === "zh" ? "zh-CN" : "en-US" });
+  await ctx.addInitScript(() => { try { localStorage.setItem("capsule33.tourDone", "1"); } catch {} });
   await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
   const p = await ctx.newPage();
   watch(p, tag);
@@ -138,12 +139,19 @@ for (const lang of langs) {
     await p.click("#lang");
     assert((await meCount(p)) === 2, "answers lost");
   });
-  await step("answers 3 + 4 → drafting; refresh mid-draft resumes the draft", async () => {
+  await step("answers 3 + 4 → choices (refresh keeps them) → write → refresh mid-draft resumes the draft", async () => {
     for (const a of x.a.slice(2)) {
       await p.fill("#input", a);
       await p.click("#sendBtn");
       if (a !== x.a[3]) await idle(p);
     }
+    await p.locator("#s-choices").waitFor({ state: "visible", timeout: 15_000 });
+    await p.click('label:has(input[name="tone"][value="plain"])');
+    await p.reload();
+    await p.locator("#s-choices").waitFor({ state: "visible", timeout: 10_000 });
+    assert((await p.evaluate("getChoices().tone")) === "plain", "choice lost on refresh");
+    await p.click('label:has(input[name="tone"][value="warm"])');
+    await p.click("#writeIt", { clickCount: 2 });
     await p.locator("#drafting").waitFor({ state: "visible", timeout: 10_000 });
     await p.reload();
     await p.locator("#drafting, #draftView").first().waitFor({ state: "visible", timeout: 10_000 });
