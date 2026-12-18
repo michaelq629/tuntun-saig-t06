@@ -203,7 +203,7 @@ async function inventory(p: Page) {
   for (const tab of TABS) {
     await p.locator(`#tab-${tab}`).click();
     const list = await p.evaluate(() => [...document.querySelectorAll("a[href], button, input, select, [role=tab]")]
-      .filter((el) => !el.closest("[hidden]"))
+      .filter((el) => !el.closest("[hidden]") && !el.matches(".num-btn") && !el.closest("dialog"))
       .map((el) => ({ key: el.id || el.getAttribute("href") || "?", label: (el.getAttribute("aria-label") || (el as HTMLInputElement).labels?.[0]?.innerText || (el as HTMLElement).innerText || "").trim() })));
     for (const c of list) found.set(c.key, c.label);
   }
@@ -462,6 +462,20 @@ async function everyControl(lang: "zh" | "en") {
   const vt = await v.locator("#panel-schedule .card .big").innerText();
   ok([T("自动检查发现 1 个问题", "found 1 problem"), T("超出员工的可用时间", "Outside the person's available hours"), T("林晓雨", "Lin Xiaoyu"), T("周六", "Sat"), T("迎宾机器人", "Greeter robot")].every((x) => vt.includes(x)), "a schedule problem would be written out in this language", vt);
   await v.close();
+
+  // Tap a number, see how it was calculated, close with Esc (focus returns) and with the Close button.
+  await p.locator("#tab-pay").click();
+  const numBtn = p.locator("#panel-pay tbody .num-btn").nth(1);
+  await numBtn.click();
+  const calc = await p.locator("#calc-text").innerText();
+  ok((await p.locator("#calc-dlg").evaluate((d) => (d as HTMLDialogElement).open)) && calc.includes("=") && (await numBtn.getAttribute("aria-haspopup")) === "dialog", "tap a pay amount: the dialog shows its formula", calc);
+  await p.keyboard.press("Escape");
+  ok(!(await p.locator("#calc-dlg").evaluate((d) => (d as HTMLDialogElement).open)) && (await numBtn.evaluate((b) => b === document.activeElement)), "Esc closes it and focus returns to the number");
+  await p.locator("#tab-schedule").click();
+  await p.locator("#calc-line .num-btn").first().click();
+  const vcalc = await p.locator("#calc-text").innerText();
+  await p.locator("#calc-close").click();
+  ok(vcalc.includes("=") && !(await p.locator("#calc-dlg").evaluate((d) => (d as HTMLDialogElement).open)), `tap the problems count, then "${T("关闭", "Close")}"`, vcalc);
 
   // Every control found on every tab was clicked above.
   const missed = [...controls.keys()].filter((k) => !clicked.has(k));

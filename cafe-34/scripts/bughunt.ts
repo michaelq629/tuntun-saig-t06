@@ -351,6 +351,7 @@ async function monkey(lang: "zh" | "en", vp: keyof typeof VIEWPORTS, clicks = 30
   const stuck: string[] = [];
   const raw: string[] = [];
   for (let i = 0; i < clicks; i++) {
+    if (await p.locator("dialog[open]").count()) { await p.keyboard.press(rnd() < 0.5 ? "Escape" : "Enter"); continue; }
     const handles = await p.locator("a[href]:visible, button:visible:not([disabled]), select:visible, input:visible").elementHandles();
     if (!handles.length) { stuck.push(`step ${i}: nothing to click`); break; }
     const el = handles[Math.floor(rnd() * handles.length)];

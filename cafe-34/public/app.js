@@ -61,6 +61,12 @@ function nextShiftText(s = meStaff()) {
   return tr("noNext");
 }
 const PP = () => data.cafe.payPolicy;
+// A number you can tap: opens the shared "how it's calculated" dialog with this text.
+const calcBtn = (text, calc) => `<button type="button" class="num-btn" aria-haspopup="dialog" data-calc="${esc(calc)}">${esc(text)}</button>`;
+function rateCalc(s, rateFen) {
+  const b = data.rateBasis[s.id];
+  return tr("calcRate", { base: PP().baseRate, per: PP().perStation, n: b.robots, mentor: b.mentor ? tr("mentorPart", { bonus: PP().mentorBonus }) : "", rate: yuan(rateFen) });
+}
 function rateWhy(s = meStaff()) {
   const b = data.rateBasis[s.id];
   return tr("rateWhy", { rate: s.hourlyRate, base: PP().baseRate, per: PP().perStation, n: b.robots, mentor: b.mentor ? tr("mentorPart", { bonus: PP().mentorBonus }) : "" });
@@ -254,6 +260,7 @@ function renderSchedule() {
   const ok = !data.schedule.violations.length;
   h += `<div class="card"><p class="big ${ok ? "ok" : "gap"}">${ok ? '<span aria-hidden="true">✓ </span>' : ""}${esc(checkText())}</p>
     <p id="coverage">${esc(coverageText())}</p>
+    <p id="calc-line">${esc(tr("violWord"))} ${calcBtn(String(data.schedule.violations.length), tr("calcViol", { shifts: data.schedule.shifts.length, n: data.schedule.violations.length }))} · ${esc(tr("gapsWord"))} ${calcBtn(String(data.schedule.gaps.length), tr("calcGaps", { n: data.schedule.gaps.length, t: fmtDur(data.schedule.gaps.reduce((n, g) => n + toMin(g.end) - toMin(g.start), 0)) }))}<span class="muted">${esc(tr("calcHint"))}</span></p>
     <p class="muted">${esc(tr("peaksLine", { list: data.cafe.peaks.map((p) => `${L(p.name)} ${range(p.start, p.end)}`).join(sep()) }))}</p>
     <p class="muted">${esc(tr("rules", { open: data.cafe.open, close: data.cafe.close }))}</p>
     <button type="button" id="btn-rebuild">${esc(tr("rebuild"))}</button></div>`;
@@ -294,15 +301,16 @@ function renderPay() {
   for (const r of data.pay.rows) {
     const p = data.staff.find((x) => x.id === r.staffId);
     const plan = data.schedule.plan.find((x) => x.staffId === r.staffId);
-    const cells = [tr("perHour", { rate: yuan(r.hourlyRateFen) }), fmtDur(plan.minutes), fmtDur(r.shiftMinutes), fmtDur(r.trainingMinutes), fmtDur(r.totalMinutes), `¥${yuan(r.payFen)}`, String(r.openEntries), workingText(p, r)];
-    h += `<tr class="${r.staffId === ui.me ? "me-row" : ""}"><th scope="row">${esc(L(p.name))}</th>${cells.map((c, i) => `<td class="num" data-label="${esc(tr(cols[i + 1]))}">${esc(c)}</td>`).join("")}</tr>`;
+    const cells = [calcBtn(tr("perHour", { rate: yuan(r.hourlyRateFen) }), rateCalc(p, r.hourlyRateFen)), esc(fmtDur(plan.minutes)), esc(fmtDur(r.shiftMinutes)), esc(fmtDur(r.trainingMinutes)), esc(fmtDur(r.totalMinutes)),
+      calcBtn(`¥${yuan(r.payFen)}`, `${tr("calcPay", { min: r.totalMinutes, rate: yuan(r.hourlyRateFen), pay: yuan(r.payFen) })} ${rateCalc(p, r.hourlyRateFen)}`), esc(String(r.openEntries)), esc(workingText(p, r))];
+    h += `<tr class="${r.staffId === ui.me ? "me-row" : ""}"><th scope="row">${esc(L(p.name))}</th>${cells.map((c, i) => `<td class="num" data-label="${esc(tr(cols[i + 1]))}">${c}</td>`).join("")}</tr>`;
   }
   const tot = data.pay.totals;
   const planned = data.schedule.plan.reduce((n, x) => n + x.minutes, 0);
   const shiftT = data.pay.rows.reduce((n, r) => n + r.shiftMinutes, 0);
   const trainT = data.pay.rows.reduce((n, r) => n + r.trainingMinutes, 0);
-  const foot = ["", fmtDur(planned), fmtDur(shiftT), fmtDur(trainT), fmtDur(tot.totalMinutes), `¥${yuan(tot.payFen)}`, String(tot.openEntries), ""];
-  h += `</tbody><tfoot><tr><th scope="row">${esc(tr("total"))}</th>${foot.map((c, i) => `<td class="num" data-label="${esc(tr(cols[i + 1]))}">${esc(c)}</td>`).join("")}</tr></tfoot></table>`;
+  const foot = ["", esc(fmtDur(planned)), esc(fmtDur(shiftT)), esc(fmtDur(trainT)), esc(fmtDur(tot.totalMinutes)), calcBtn(`¥${yuan(tot.payFen)}`, tr("calcTotal", { n: data.pay.rows.length, pay: yuan(tot.payFen) })), esc(String(tot.openEntries)), ""];
+  h += `</tbody><tfoot><tr><th scope="row">${esc(tr("total"))}</th>${foot.map((c, i) => `<td class="num" data-label="${esc(tr(cols[i + 1]))}">${c}</td>`).join("")}</tr></tfoot></table>`;
   const v = { base: PP().baseRate, per: PP().perStation, bonus: PP().mentorBonus };
   h += `<h3>${esc(tr("colNotesH"))}</h3><ul class="plain">${["col_rate", "col_planned", "col_shift", "col_train", "col_total", "col_pay", "col_open", "col_sum"].map((k) => `<li>${esc(tr(k, v))}</li>`).join("")}</ul>`;
   h += `<p class="muted">${esc(tr("openNote"))}</p><p><a href="/api/paysheet.csv" download>${esc(tr("csv"))}</a></p>`;
@@ -492,6 +500,19 @@ function wire() {
   $("me").addEventListener("change", (e) => { ui.me = e.target.value; store.set("me", ui.me); render(); announce(tr("nowShowing", { name: L(meStaff().name) })); });
   $("mic-btn").addEventListener("click", (e) => { if (e.detail <= 1) toggleVoice(); });
   $("cmd-go").addEventListener("click", (e) => { if (e.detail > 1) e.preventDefault(); });
+  // Shared "how it's calculated" dialog. Native <dialog>: Esc closes it; focus goes back to the number.
+  const dlg = $("calc-dlg");
+  let opener = null;
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-calc]");
+    if (!b || dlg.open) return;
+    opener = b;
+    $("calc-text").textContent = b.dataset.calc;
+    dlg.showModal();
+    $("calc-close").focus();
+  });
+  $("calc-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("close", () => { $("calc-text").textContent = ""; if (opener?.isConnected) opener.focus(); opener = null; });
   // Skip links: move focus to the target, not only the scroll position.
   document.querySelectorAll("a.skip").forEach((a) => a.addEventListener("click", (e) => {
     const target = $(a.getAttribute("href").slice(1));
@@ -547,7 +568,7 @@ function wire() {
 }
 
 async function refresh() {
-  if (busy || !data) return;
+  if (busy || !data || $("calc-dlg").open) return;
   const before = lastJson;
   const j = await api("/api/bootstrap");
   if (j.staff && lastJson !== before) { data = j; render(); }

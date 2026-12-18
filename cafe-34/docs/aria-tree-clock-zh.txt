@@ -66,7 +66,7 @@
     - list:
       - listitem:
         - strong: 上班
-        - text: ：12:42 至 12:42，0 分钟
+        - text: ：12:55 至 12:55，0 分钟
       - listitem:
         - strong: 上班
-        - text: ：12:42 至 12:42，0 分钟
+        - text: ：12:55 至 12:55，0 分钟

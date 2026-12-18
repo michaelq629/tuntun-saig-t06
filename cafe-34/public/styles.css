@@ -161,3 +161,11 @@ tr.me-row th, tr.me-row td { background: var(--warn-bg); }
 .sop dt { font-weight: 700; }
 .sop dd { margin: 0; }
 @media (max-width: 40em) { .sop { grid-template-columns: 1fr; } .sop dd { margin-bottom: 0.4rem; } }
+
+.num-btn { min-height: 0; padding: 0 0.1em; border: 0; background: none; font: inherit; font-weight: inherit; color: inherit; text-decoration: underline dotted; text-underline-offset: 0.25em; cursor: help; }
+.num-btn:hover { color: var(--accent); }
+#calc-dlg { border: 0.15rem solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); max-width: min(32rem, calc(100% - 2rem)); padding: 1rem 1.25rem; }
+#calc-dlg::backdrop { background: rgb(0 0 0 / 0.4); }
+#calc-dlg h2 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+#calc-text { font-variant-numeric: tabular-nums; }
+@media (max-width: 40em) { #calc-dlg { margin: auto 0 0; max-width: 100%; width: 100%; border-radius: var(--radius) var(--radius) 0 0; } }
