@@ -13,7 +13,7 @@
 | **(a) 3-minute chat** | Four fixed questions: you right now → what matters most → what to ask your future self → one sentence you want to read in ten years. Before each question the model picks up one concrete detail you just said; the questions themselves are fixed, so the chat never drifts. A `0:42 / 3:00` timer sits at the top, and starter chips help people begin a sentence. |
 | **(b) One picture** | The drafter turns your details into one scene, and Grok `grok-imagine-image` paints it in about 4 s while you read. If the quota is spent or the call fails, a built-in ink-wash illustration (SVG) is used. "Another version" keeps the same picture, so no extra quota is spent. |
 | **(c) Mark印 card page** | `/c/<128-bit random token>`: one link per card, mobile-first and server-rendered, so it works without JS. The card face uses NFC card (ID-1) proportions, with a cinnabar seal, the sealed and opening dates, and a number. The owner can tap "Write to NFC card" (Web NFC on Android Chrome) or copy the link into an NFC app. |
-| **(d) Save only after confirmation** | The draft and any edits live in memory only. Saving needs the "I've read this letter" tick plus a 4–8 digit PIN, and the server itself refuses anything without `confirm === true` (400). Once sealed, the chat is discarded; only the letter is stored. |
+| **(d) Save only after confirmation** | Nothing is saved for good before confirmation: the draft is kept encrypted for up to 2 hours (AES-256-GCM, with the key only in your browser) so a dropped connection doesn't lose it, then deleted on sealing or expiry. Saving needs the "I've read this letter" tick plus a 4–8 digit PIN, and the server itself refuses anything without `confirm === true` (400). Once sealed, the chat is discarded; only the letter is stored. |
 
 ## Red line: visible only to its owner
 
@@ -24,7 +24,7 @@
 
 ## "The words say what you mean"
 
-The drafter must reuse your exact phrases, may only use what you said, and ends with your last answer. **We measure this ourselves rather than trusting the model:** the letter is compared word for word with your answers, your own words are underlined in red, and the page shows "63% your words". If the letter uses a platitude from the banned list, or is outside 35–85% your own words, it is redrafted once. If that also fails, a template built only from your answers is used instead.
+The drafter must reuse your exact phrases, may only use what you said, and ends with your last answer. **We measure this ourselves rather than trusting the model:** the letter is compared word for word with your answers, your own words are underlined in red, and the page shows "63% your words". If the letter uses a platitude from the banned list, or is outside 40–75% your own words, it is redrafted once. If that also fails, a template built only from your answers is used instead.
 
 ## Measured (real models, through the public URL, phone viewport)
 
@@ -35,9 +35,21 @@ The drafter must reuse your exact phrases, may only use what you said, and ends 
 | Picture (Grok `grok-imagine-image`, loads while you read) | 3.9 s | 4.8 s |
 | Total system time (plus about 2 min of human typing) | 55.6 s | 31.2 s |
 | Stranger | no letter, picture 403 | same |
-| Every control | `node capsule-33/buttons.ts`: 128/128 checks in zh + en (104 clicks + 24 language audits) | |
+| Every control | `node capsule-33/buttons.ts`: 163/163 checks in zh + en (135 clicks + 28 language audits) | |
 
 Before this change, a Grok letter was 93% pasted answers. Claude now restructures it ("可一忙起来，这一阵就没完过" / "once I'm busy, 'this stretch' never ends") and keeps only the key phrases word for word.
+
+## Event load and cost per letter (technical, for judges)
+
+- Stations: 8 phones/tablets [assumption]; each person holds a station for about 5 min [assumption] = the 3-min letter flow (target, see 3:00 below) + about 1 min writing the card + about 1 min changeover → 12 people per station per hour
+- An 8-hour event (10:00–18:00) [assumption]; the opening hour and the Guinness count hour at full use (96/hour), the other 6 hours at 50% [assumption] → about 480 letters a day
+- Peak load: 96 letters/hour ≈ 1.6/min; a letter takes 20–45 s (measured) → 0.5–1.2 running on average; provision 4
+- Letter model: $0.20 ≈ ¥1 [measured estimate: the total_cost_usd the local Claude CLI reported for one real letter, at API prices, not an invoice; mostly the CLI's own context. The CLI is for demos and tests only; a real event would call the API directly, expected to cost less; re-measure before quoting]
+- Chat model: 3 turns × (~300 in + 30 out tokens) × $1.25/$2.50 per M ≈ $0.0014 (Grok `grok-4.20-0309-non-reasoning` published price)
+- Picture model: $0.02 ≈ ¥0.14 [xAI's published price for grok-imagine-image, docs.x.ai, checked Dec 2026]
+- Per letter ≈ $0.22; a 480-letter day ≈ $107.02 ≈ ¥771; worst case (every letter redrafted once) $203.78 ≈ ¥1467 [exchange rate 7.2 is an assumption]
+- Electricity: not applicable. All models are cloud APIs, with no self-hosted GPU.
+- The full SOP (6 phases, who does what, deliverables, acceptance checks, durations) and what every number on the pages means are on the live `/sop` page.
 
 ## Run
 

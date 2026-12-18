@@ -19,7 +19,7 @@ const perDay = Math.round(EVENT.peakHours * peakPerHour + (EVENT.hours - EVENT.p
 export const COST = {
   claude: 0.2016, // measured: total_cost_usd of one real `claude -p` draft (in 2 + cache read 26,779 + cache write 19,390 + out 2,036 tokens)
   grokChat: 3 * ((300 * 1.25 + 30 * 2.5) / 1_000_000), // 3 echo turns × (~300 in + ~30 out tokens) at $1.25 / $2.50 per M (published, app/server/llm.ts)
-  image: 0.07, // ASSUMPTION: xAI's published per-image price for its earlier image model; confirm grok-imagine-image on console.x.ai
+  image: 0.02, // xAI published price for grok-imagine-image: $0.02 per image (https://docs.x.ai/developers/models/grok-imagine-image, checked Dec 2026)
   usdCny: 7.2, // ASSUMPTION: exchange rate
 };
 const perLetter = COST.claude + COST.grokChat + COST.image;
@@ -41,7 +41,7 @@ const SOP: { phase: Bi; when: Bi; org: Bi; us: Bi; vol: Bi; deliver: Bi; accept:
     phase: { zh: "2 部署", en: "2 Set-up" },
     when: { zh: "D-10 → D-5", en: "D-10 → D-5" },
     org: { zh: `订购 NFC 空白卡（NTAG215，${Math.ceil(perDay * 1.1)} 张 = ${perDay} 人 + 10% 备用）并印 Mark印 卡面`, en: `Order blank NFC cards (NTAG215, ${Math.ceil(perDay * 1.1)} = ${perDay} people + 10% spare) and print the Mark印 face` },
-    us: { zh: "部署到活动 HTTPS 域名，设 PUBLIC_BASE_URL；跑单元测试 8/8、全按钮检查 128+ 项", en: "Deploy to the event HTTPS domain, set PUBLIC_BASE_URL; unit tests 8/8, every-button check all pass" },
+    us: { zh: "部署到活动 HTTPS 域名，设 PUBLIC_BASE_URL；单元测试和全按钮检查全部通过", en: "Deploy to the event HTTPS domain, set PUBLIC_BASE_URL; unit tests and the every-button check all pass" },
     vol: { zh: "—", en: "—" },
     deliver: { zh: "线上地址 + 测试报告", en: "Live URL + test report" },
     accept: { zh: "中英文各走一遍完整流程，均 ≤ 3 分钟", en: "One full run in zh and one in en, each ≤ 3 min" },
@@ -53,8 +53,8 @@ const SOP: { phase: Bi; when: Bi; org: Bi; us: Bi; vol: Bi; deliver: Bi; accept:
     org: { zh: "确认卡面样品", en: "Approve the printed card sample" },
     us: { zh: "写 20 张样卡：安卓 Chrome 一键写入；iPhone 用 NFC Tools 写入", en: "Write 20 sample cards: one tap on Android Chrome; NFC Tools on iPhone" },
     vol: { zh: "两人协助碰卡测试", en: "Two volunteers help tap-test" },
-    deliver: { zh: "20 张已测样卡", en: "20 tested sample cards" },
-    accept: { zh: "20/20 张在 iPhone 和安卓上碰一下都直接打开对应卡片页", en: "20/20 cards open the right card page natively on iPhone and Android" },
+    deliver: { zh: "20 张样卡（写入并碰卡测试）", en: "20 sample cards (written and tap-tested)" },
+    accept: { zh: "目标：20/20 张在 iPhone XS 及更新机型和开启 NFC 的安卓手机上，亮屏解锁后碰一下即打开对应卡片页（更早的 iPhone 需从控制中心打开 NFC 读取器）", en: "Target: 20/20 cards open the right card page with one tap on iPhone XS or later and NFC-enabled Android phones, screen on and unlocked (older iPhones need the NFC reader in Control Center)" },
     dur: { zh: "0.5 天", en: "0.5 day" },
   },
   {
@@ -99,7 +99,7 @@ export function numbers(lang: L): { n: string; what: string }[] {
     { n: zh ? "10 年" : "10 years", what: zh ? "开启日期 = 封存日 + 10 年（订单主题：给十年后的自己）。距开启天数 = 开启日 − 今天。" : "Opening date = sealing date + 10 years (the brief: a letter to yourself in 10 years). Days left = opening date − today." },
     { n: zh ? "4–8 位 PIN" : "4–8 digit PIN", what: zh ? "4 位好记，8 位封顶。连续输错 5 次锁 15 分钟（我们的设定）；配合 128 位随机链接，被猜中的概率可忽略。" : "4 digits is easy to remember, 8 is the cap. 5 wrong tries lock it for 15 minutes (our setting); behind a 128-bit random link, guessing is negligible." },
     { n: "No. 00000", what: zh ? "卡片编号 = 链接令牌 SHA-256 的前 8 位十六进制 mod 100000。只用来区分卡片，看不出链接。" : "Card number = first 8 hex digits of SHA-256(link token) mod 100000. Tells cards apart without revealing the link." },
-    { n: zh ? "20–60 秒" : "20–60 s", what: zh ? "写信时间：实测 19.9–44.6 秒，最长不超过 85 秒。" : "Letter time: measured 19.9–44.6 s, never more than 85 s." },
+    { n: zh ? "20–45 秒" : "20–45 s", what: zh ? "写信时间：实测 19.9–44.6 秒，最长不超过 85 秒。" : "Letter time: measured 19.9–44.6 s, never more than 85 s." },
     { n: zh ? "约 4–5 秒 / 600 张" : "~4–5 s / 600", what: zh ? `AI 插画：实测 3.9–4.8 秒生成。每台服务器上限 600 张（= 一天约 ${perDay} 人 + 余量，见下方测算），用完改用 Mark印 插画。` : `AI picture: measured 3.9–4.8 s to make. Cap of 600 per server (≈ ${perDay} people a day + margin, see the estimate below); after that the Mark印 illustration is used.` },
     { n: zh ? "30 分钟" : "30 minutes", what: zh ? "封存或输对 PIN 后，这台手机记住你是主人 30 分钟（我们的设定：活动现场的平板是共用的）。之后在这台手机上也要输 PIN。" : "After sealing or entering the PIN, this phone remembers you as the owner for 30 minutes (our setting: booth tablets are shared). After that, the PIN is needed here too." },
     { n: zh ? "2 小时" : "2 hours", what: zh ? "未封存的草稿加密暂存最多 2 小时（钥匙只在你的浏览器里），用于断线恢复，到期自动删除。" : "An unsealed draft is kept encrypted for up to 2 hours (the key is only in your browser) so a dropped connection doesn't lose it, then deleted." },
@@ -120,31 +120,31 @@ export function renderSop(lang: L, here: string): string {
   const load = zh
     ? [
         `活动时段：${EVENT.hours} 小时（10:00–18:00，一天）〔假设，组织方确认〕`,
-        `工位：${EVENT.stations} 台手机/平板〔假设〕；每人约 ${EVENT.minutesPerPerson} 分钟（对话 3 + 等信 1 + 确认与写卡 1）→ 每台每小时 ${perStationHour} 人`,
+        `工位：${EVENT.stations} 台手机/平板〔假设〕；每人占用工位约 ${EVENT.minutesPerPerson} 分钟〔假设〕= 写信流程 3 分钟（目标，见下方 3:00）+ 写卡约 1 分钟 + 换人和讲解约 1 分钟 → 每台每小时 ${perStationHour} 人`,
         `高峰：开场和吉尼斯计数各 1 小时满负荷 = ${peakPerHour} 人/小时；其余 ${EVENT.hours - EVENT.peakHours} 小时按 ${EVENT.offPeakUse * 100}% 〔假设〕`,
         `一天 ≈ ${EVENT.peakHours} × ${peakPerHour} + ${EVENT.hours - EVENT.peakHours} × ${peakPerHour * EVENT.offPeakUse} = ${perDay} 封`,
-        `高峰负载：${peakPerHour} 封/小时 ≈ ${(peakPerHour / 60).toFixed(1)} 封/分钟；写信约 25 秒 → 平均同时 ${((peakPerHour / 60) * 25 / 60).toFixed(1)} 个，按 4 个并发准备`,
+        `高峰负载：${peakPerHour} 封/小时 ≈ ${(peakPerHour / 60).toFixed(1)} 封/分钟；写信实测 20–45 秒 → 平均同时 ${((peakPerHour / 60) * 20 / 60).toFixed(1)}–${((peakPerHour / 60) * 45 / 60).toFixed(1)} 个，按 4 个并发准备`,
       ]
     : [
         `Event hours: ${EVENT.hours} (10:00–18:00, one day) [assumption; organiser confirms]`,
-        `Stations: ${EVENT.stations} phones/tablets [assumption]; ~${EVENT.minutesPerPerson} min per person (3 chat + 1 letter wait + 1 confirm & card) → ${perStationHour} people per station per hour`,
+        `Stations: ${EVENT.stations} phones/tablets [assumption]; each person holds a station for about ${EVENT.minutesPerPerson} min [assumption] = the 3-min letter flow (target, see 3:00 below) + about 1 min writing the card + about 1 min changeover → ${perStationHour} people per station per hour`,
         `Peaks: the opening hour and the Guinness count hour at full use = ${peakPerHour}/hour; the other ${EVENT.hours - EVENT.peakHours} hours at ${EVENT.offPeakUse * 100}% [assumption]`,
         `Per day ≈ ${EVENT.peakHours} × ${peakPerHour} + ${EVENT.hours - EVENT.peakHours} × ${peakPerHour * EVENT.offPeakUse} = ${perDay} letters`,
-        `Peak load: ${peakPerHour} letters/hour ≈ ${(peakPerHour / 60).toFixed(1)}/min; a letter takes ~25 s → ${((peakPerHour / 60) * 25 / 60).toFixed(1)} running on average; provision 4 in parallel`,
+        `Peak load: ${peakPerHour} letters/hour ≈ ${(peakPerHour / 60).toFixed(1)}/min; a letter takes 20–45 s (measured) → ${((peakPerHour / 60) * 20 / 60).toFixed(1)}–${((peakPerHour / 60) * 45 / 60).toFixed(1)} running on average; provision 4`,
       ];
   const cost = zh
     ? [
-        `写信模型：${money(COST.claude)}〔实测：一次真实写信调用的计费；输入 2 + 缓存读 26,779 + 缓存写 19,390 + 输出 2,036 token，大头是调用工具自带的上下文〕`,
+        `写信模型：${money(COST.claude)}〔实测估算：本地命令行工具对一次真实写信报告的费用，按 API 价格折算，不是账单；大头是工具自带的上下文。命令行工具只用于演示和测试，正式活动改用 API 直连，预计更低，上线前重测〕`,
         `对话模型：3 次追问 × (约 300 输入 + 30 输出 token) × $1.25/$2.50 每百万 = ${money(COST.grokChat)}〔服务商公布价，见 app/server/llm.ts〕`,
-        `插画模型：${money(COST.image)}〔假设：按服务商早先公布的单张价格估，正式报价前需在服务商控制台确认〕`,
+        `插画模型：${money(COST.image)}〔服务商官方价，每张 $0.02，2026-12 查〕`,
         `每封合计 ≈ ${money(perLetter)}；若触发一次重写，最多 ${money(perLetterWorst)}〔汇率 ${COST.usdCny} 为假设〕`,
         `一天 ${perDay} 封 ≈ ${money(perDay * perLetter)}，最坏 ${money(perDay * perLetterWorst)}`,
         "电费：不适用。模型全部走云端 API，服务器只是一台笔记本级的 Node 进程，没有自建 GPU。",
       ]
     : [
-        `Letter model: ${money(COST.claude)} [measured: the billed cost of one real letter call; 2 in + 26,779 cache-read + 19,390 cache-write + 2,036 out tokens, mostly the calling tool's own context]`,
+        `Letter model: ${money(COST.claude)} [measured estimate: the cost the local command-line tool reported for one real letter, at API prices, not an invoice; mostly the tool's own context. The tool is for demos and tests only; a real event would call the API directly, expected to cost less; re-measure before quoting]`,
         `Chat model: 3 turns × (~300 in + 30 out tokens) × $1.25/$2.50 per M = ${money(COST.grokChat)} [provider's published price, app/server/llm.ts]`,
-        `Picture model: ${money(COST.image)} [ASSUMPTION: the provider's earlier published per-image price; confirm in the provider console before quoting]`,
+        `Picture model: ${money(COST.image)} [the provider's published price, $0.02 per image, checked Dec 2026]`,
         `Per letter ≈ ${money(perLetter)}; with one redraft at most ${money(perLetterWorst)} [exchange rate ${COST.usdCny} is an assumption]`,
         `A ${perDay}-letter day ≈ ${money(perDay * perLetter)}, worst case ${money(perDay * perLetterWorst)}`,
         "Electricity: not applicable. All models are cloud APIs and the server is one laptop-class Node process, with no self-hosted GPU.",
