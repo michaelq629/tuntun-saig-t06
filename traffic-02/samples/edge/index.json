@@ -1,0 +1,324 @@
+{
+ "title": {
+  "zh": "边界条件（合成）",
+  "en": "Edge conditions (synthetic)"
+ },
+ "source": {
+  "zh": "示例街景经程序合成的夜间、雨、雾、运动模糊（scripts/edge-augment.py）。",
+  "en": "Street samples with synthetic night, rain, fog and motion blur (scripts/edge-augment.py)."
+ },
+ "items": [
+  {
+   "file": "s01_car_enters_night.jpg",
+   "camera": "C01",
+   "zh": "夜间：小汽车驶入",
+   "en": "Night: car enters",
+   "condition": "night",
+   "zones": [
+    {
+     "type": "noentry",
+     "points": [
+      [
+       0.38,
+       0.45
+      ],
+      [
+       0.62,
+       0.45
+      ],
+      [
+       0.78,
+       1
+      ],
+      [
+       0.2,
+       1
+      ]
+     ]
+    },
+    {
+     "type": "walk",
+     "points": [
+      [
+       0,
+       0.56
+      ],
+      [
+       0.33,
+       0.5
+      ],
+      [
+       0.18,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "file": "s01_car_enters_rain.jpg",
+   "camera": "C01",
+   "zh": "雨天：小汽车驶入",
+   "en": "Rain: car enters",
+   "condition": "rain",
+   "zones": [
+    {
+     "type": "noentry",
+     "points": [
+      [
+       0.38,
+       0.45
+      ],
+      [
+       0.62,
+       0.45
+      ],
+      [
+       0.78,
+       1
+      ],
+      [
+       0.2,
+       1
+      ]
+     ]
+    },
+    {
+     "type": "walk",
+     "points": [
+      [
+       0,
+       0.56
+      ],
+      [
+       0.33,
+       0.5
+      ],
+      [
+       0.18,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "file": "s07_van_fog.jpg",
+   "camera": "C10",
+   "zh": "雾天：货车停在步行街",
+   "en": "Fog: van on the walking street",
+   "condition": "fog",
+   "zones": [
+    {
+     "type": "noentry",
+     "points": [
+      [
+       0.25,
+       0.5
+      ],
+      [
+       0.85,
+       0.5
+      ],
+      [
+       0.9,
+       1
+      ],
+      [
+       0.1,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "file": "s05_delivery_motion.jpg",
+   "camera": "C02",
+   "zh": "运动模糊：外卖电动摩托",
+   "en": "Motion blur: delivery e-motorbike",
+   "condition": "motion",
+   "zones": [
+    {
+     "type": "noentry",
+     "points": [
+      [
+       0.3,
+       0.55
+      ],
+      [
+       0.75,
+       0.55
+      ],
+      [
+       0.82,
+       1
+      ],
+      [
+       0.22,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "file": "c01_parked_bikes.jpg",
+   "camera": "C05",
+   "zh": "易混：无人骑的停放自行车",
+   "en": "Confuser: parked bicycles",
+   "condition": "confuser",
+   "zones": [
+    {
+     "type": "noentry",
+     "points": [
+      [
+       0.05,
+       0.45
+      ],
+      [
+       0.95,
+       0.45
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "file": "c02_car_poster.jpg",
+   "camera": "C05",
+   "zh": "易混：汽车海报与玩具车",
+   "en": "Confuser: car poster, toy car",
+   "condition": "confuser",
+   "zones": [
+    {
+     "type": "noentry",
+     "points": [
+      [
+       0.05,
+       0.45
+      ],
+      [
+       0.95,
+       0.45
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "file": "c03_boxes.jpg",
+   "camera": "C05",
+   "zh": "易混：快递纸箱",
+   "en": "Confuser: delivery boxes",
+   "condition": "confuser",
+   "zones": [
+    {
+     "type": "noentry",
+     "points": [
+      [
+       0.05,
+       0.45
+      ],
+      [
+       0.95,
+       0.45
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "file": "c04_umbrellas.jpg",
+   "camera": "C05",
+   "zh": "易混：雨伞人群",
+   "en": "Confuser: umbrellas",
+   "condition": "confuser",
+   "zones": [
+    {
+     "type": "noentry",
+     "points": [
+      [
+       0.05,
+       0.45
+      ],
+      [
+       0.95,
+       0.45
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "file": "c05_wheelchair.jpg",
+   "camera": "C05",
+   "zh": "易混：轮椅与婴儿车",
+   "en": "Confuser: wheelchair, stroller",
+   "condition": "confuser",
+   "zones": [
+    {
+     "type": "noentry",
+     "points": [
+      [
+       0.05,
+       0.45
+      ],
+      [
+       0.95,
+       0.45
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

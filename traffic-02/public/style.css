@@ -224,3 +224,5 @@ button.judge:hover { background: #3A3A3C; box-shadow: none; }
 .prose code { font-size: 12px; background: var(--canvas); padding: 1px 6px; border-radius: 6px; }
 .prose a { color: #0B57D0; text-decoration: none; }
 @media (max-width: 720px) { .flow { grid-template-columns: 1fr 1fr; } .flow li::after { display: none; } .prose { padding: 4px 16px 18px; } .prose table { display: block; overflow-x: auto; } }
+.prose tr.weak td { color: #C92A2A; }
+.prose ul { padding-left: 20px; }

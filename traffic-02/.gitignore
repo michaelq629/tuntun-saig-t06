@@ -10,3 +10,4 @@ eval/coco/
 # scratch screenshots from local test runs
 shots/_*
 eval/seq-dets.json
+eval/edge/

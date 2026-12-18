@@ -11,6 +11,7 @@ export const ZONE_TYPES = {
   noentry: { zh: '禁行区', en: 'No-entry zone', color: '#E03131' },
 };
 
+// 射线法判断点是否在多边形内：从点向右发一条射线，穿过边的次数为奇数即在内部；对凹多边形也成立。
 export function inPoly([x, y], poly) {
   let inside = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -21,6 +22,7 @@ export function inPoly([x, y], poly) {
 }
 
 // Where an object touches the ground: bottom-centre of its box, as a fraction of the picture.
+// 为什么用框底部中点（脚点）：摄像头俯视时，车身上半部会"压"到后方区域上，只有着地点才代表车真正在哪个区域。
 export const footPoint = (d, w, h) => [(d.box[0] + d.box[2] / 2) / w, (d.box[1] + d.box[3]) / h];
 
 export function iou(a, b) {

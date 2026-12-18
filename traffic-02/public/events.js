@@ -39,6 +39,8 @@ export function track(frames) {
 const centre = (b) => [b[0] + b[2] / 2, b[1] + b[3] / 2];
 
 // Prompts for a sequence: the first time a tracked vehicle has been inside a zone for `confirm` frames in a row.
+// 为什么连续 2 帧才提示：单帧的误检（阴影、海报）很少在下一帧同一位置重复出现，要求连续 2 帧可去掉大部分误报；
+// 同一跟踪编号只提示一次，避免车停在禁行区时每帧都报。
 export function runSequence(frames, zones, { confirm = SEQ.confirm } = {}) {
   const ids = track(frames);
   const streak = new Map(), prompted = new Set(), prompts = [];

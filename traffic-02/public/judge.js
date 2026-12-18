@@ -1,6 +1,7 @@
 // 评审演示: one line per acceptance criterion of order #02; "演示这一步" runs it on the main screen and shows the proof.
 import { $, esc, toast, api } from '/ui.js';
 import { L } from '/i18n.js';
+import { zoneHits, isVehicle } from '/rules.js';
 
 const D = (zh, en) => ({ zh, en });
 const pct = (x) => `${Math.round(x * 1000) / 10}%`;
@@ -83,6 +84,30 @@ const STEPS = [
       };
     },
   },
+  {
+    zh: '边界条件演示（加分项）', en: 'Edge conditions (bonus)', pts: 0,
+    async run(app) {
+      const demo = [['edge/s01_car_enters_night.jpg', '夜间', 'Night'], ['edge/s01_car_enters_rain.jpg', '雨天', 'Rain'],
+        ['edge/s07_van_fog.jpg', '雾天', 'Fog'], ['edge/s05_delivery_motion.jpg', '运动模糊', 'Motion blur'], ['edge/c02_car_poster.jpg', '汽车海报', 'Car poster']];
+      const seen = [];
+      for (const [name, zh, en] of demo) {
+        const res = await app.open(name); app.suggest();
+        const n = res.dets.filter(isVehicle).length, hit = zoneHits(res, app.state.zones).length;
+        seen.push({ zh, en, n, hit, poster: name.includes('poster') });
+        await new Promise((r) => setTimeout(r, 1200));
+      }
+      const r = await results(), e = r.edge;
+      const okPic = seen.every((x) => (x.poster ? x.hit === 0 : x.hit > 0));
+      const rows = e ? e.conditions.map((c) => `${c.name} ${pct(c.zoneRecall)}`).join(' · ') : '';
+      return {
+        ok: okPic,
+        zh: seen.map((x) => `${x.zh} ${x.poster ? (x.hit ? '误报 ✗' : `认成车 ${x.n} 个但不在禁行区，无提示 ✓`) : (x.hit ? '提示 ✓' : '漏 ✗')}`).join(' · '),
+        en: seen.map((x) => `${x.en} ${x.poster ? (x.hit ? 'false ✗' : `${x.n} seen as vehicle, outside the zone, no prompt ✓`) : (x.hit ? 'prompt ✓' : 'missed ✗')}`).join(' · '),
+        detail: D(`刚才依次识别了合成的夜间、雨天、雾天、运动模糊画面和一张汽车海报（不应提示）。同一组 ${e?.pictures ?? '—'} 张 COCO 标注图片在各条件下的禁行区召回：${rows}；夜间、模糊、低分辨率是薄弱点，对策见说明页。完整表格见说明页“边界测试”。`,
+          `Just detected synthetic night, rain, fog and motion-blur pictures and a car poster (no prompt expected). No-entry recall on the same ${e?.pictures ?? '—'} labelled COCO pictures per condition: ${rows}; night, blur and low resolution are the weak spots, mitigations on the Guide page. Full table on the Guide page, “Edge cases”.`),
+      };
+    },
+  },
 ];
 const fmt = (x) => (x == null ? '—' : x < 0.05 ? '0' : x.toFixed(1));
 
@@ -90,7 +115,7 @@ export function initJudge(app) {
   const sheet = $('#judge');
   const render = () => {
     $('#judgeSteps').innerHTML = STEPS.map((s, i) => `<li data-i="${i}" class="${s.out ? (s.out.ok ? 'ok' : 'no') : ''}">
-      <div class="jh"><span class="jt">${esc(L(s.zh, s.en))}</span><span class="pts">${s.pts} ${L('分', 'pts')}</span></div>
+      <div class="jh"><span class="jt">${esc(L(s.zh, s.en))}</span><span class="pts">${s.pts ? `${s.pts} ${L('分', 'pts')}` : L('加分', 'bonus')}</span></div>
       ${s.out ? `<div class="proof">${esc(L(s.out.zh, s.out.en))}</div><p class="jd">${esc(L(s.out.detail.zh, s.out.detail.en))}</p>` : ''}
       <button class="pill run" data-i="${i}">${s.busy ? L('演示中…', 'Running…') : L('演示这一步', 'Show this step')}</button></li>`).join('');
   };

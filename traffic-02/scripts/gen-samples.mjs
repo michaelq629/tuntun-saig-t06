@@ -1,12 +1,12 @@
 // Build-time only: generates AI street scenes (黎黄陂路-style pedestrian street) with the xAI image API.
 // Never called at runtime; the app itself is fully offline. No real surveillance footage is used anywhere.
-// Usage: node scripts/gen-samples.mjs <token-file> [name ...]
+// Usage: node scripts/gen-samples.mjs <token-file> [name ...]   (street scenes → samples/street, confusers → samples/edge)
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const token = fs.readFileSync(process.argv[2], 'utf8').trim();
-const OUT = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'samples', 'street');
+const SAMPLES = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'samples');
 const style = 'Realistic high-angle wide CCTV-style photo from a pole camera about 6 metres high, daytime, '
   + 'old red-brick colonial-era pedestrian street in Hankou Wuhan (Li Huangpi Road historic district), plane trees, stone paving. '
   + 'People are small in frame and seen from above, faces not visible, no text, no logos, no licence plates readable, no timestamp.';
@@ -20,11 +20,20 @@ export const SCENES = {
   s07_van: 'A delivery van parked half on the pedestrian street next to shops, people walking around it.',
   s08_mixed: 'Busy scene: pedestrians, two parked bicycles, one moving electric scooter and a taxi waiting at the street entrance.',
 };
-fs.mkdirSync(OUT, { recursive: true });
+// Confusers for the edge-case test (samples/edge): things that look like vehicles, or vehicles nobody rides.
+export const CONFUSERS = {
+  c01_parked_bikes: 'A row of parked shared bicycles with nobody riding them along the walking street, pedestrians passing.',
+  c02_car_poster: 'A large advertising poster showing a red sports car on a shop wall and a small toy car display in a shop window, pedestrians walking, no real vehicles.',
+  c03_boxes: 'Stacked cardboard delivery boxes and a hand trolley on the pavement in front of a shop, pedestrians walking, no vehicles.',
+  c04_umbrellas: 'Light rain, many pedestrians walking with open umbrellas, no vehicles.',
+  c05_wheelchair: 'A person in a wheelchair and a parent pushing a baby stroller among pedestrians, no bicycles or vehicles.',
+};
+const SETS = { street: SCENES, edge: CONFUSERS };
 const want = process.argv.slice(3);
-for (const [k, p] of Object.entries(SCENES)) {
+for (const [k, p, set] of Object.entries(SETS).flatMap(([set, o]) => Object.entries(o).map(([k, p]) => [k, p, set]))) {
   if (want.length && !want.includes(k)) continue;
-  const out = path.join(OUT, `${k}.jpg`);
+  fs.mkdirSync(path.join(SAMPLES, set), { recursive: true });
+  const out = path.join(SAMPLES, set, `${k}.jpg`);
   if (fs.existsSync(out)) { console.log('skip', k); continue; }
   try {
     const r = await fetch('https://api.x.ai/v1/images/generations', {

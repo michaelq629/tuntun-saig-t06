@@ -23,6 +23,34 @@ function render() {
     `<b>Processing time:</b> ${t.images} pictures, median ${(t.p50 / 1000).toFixed(2)} s, 95% within ${(t.p95 / 1000).toFixed(2)} s, slowest ${(t.max / 1000).toFixed(2)} s, ${t.over1s} over 1 s (${t.cpu}, ${t.threads} threads, shared with other projects, load ${t.loadAtStart} on ${t.cores} cores; about 0.45 s when idle).`)}</p>
   <p class="hint">${L(`自测日期 ${R.date.slice(0, 10)}，模型 ${R.model}，置信度阈值 ${R.conf}。复现：npm run eval。`, `Run on ${R.date.slice(0, 10)}, model ${R.model}, confidence threshold ${R.conf}. Reproduce: npm run eval.`)}</p>`;
 }
+const COND = {
+  clean: ['原图', 'Original'], night: ['夜间（变暗＋噪点）', 'Night (dark + noise)'], rain: ['雨天（雨丝＋变暗）', 'Rain (streaks + darker)'],
+  fog: ['雾霾（向灰白混合＋模糊）', 'Fog / haze (grey blend + blur)'], overcast: ['阴天低对比度', 'Overcast, low contrast'],
+  glare: ['逆光眩光', 'Backlight glare'], blur: ['失焦模糊', 'Out of focus'], motion: ['运动模糊', 'Motion blur'], lowres: ['低分辨率（1/4）＋JPEG 质量 10', 'Quarter resolution + JPEG quality 10'],
+};
+function renderEdge() {
+  const e = R?.edge;
+  if (!e) { $('#edge').innerHTML = `<p class="hint">${L('边界测试尚未运行（npm run eval）', 'Edge test not run yet (npm run eval)')}</p>`; return; }
+  const c0 = e.conditions[0];
+  const rows = e.conditions.map((c) => `<tr class="${c.recall < 0.7 ? 'weak' : ''}"><td>${L(...(COND[c.name] || [c.name, c.name]))}</td><td>${pct(c.classAcc)}</td><td>${pct(c.recall)}</td><td>${pct(c.precision)}</td><td>${pct(c.zoneRecall)}</td><td>${c.falseOnNegatives}/${c.negatives}</td></tr>`).join('');
+  const sb = e.subsets;
+  const conf = e.confusers.map((x) => `<tr><td>${L(x.zh, x.en)}</td><td>${x.motor}</td><td>${x.nonmotor}</td><td>${x.expectVehicles === 'bikes' ? L('应检出为非机动车', 'should be non-motor') : L('应为 0', 'should be 0')}</td></tr>`).join('');
+  $('#edge').innerHTML = `
+  <p>${L(`方法：把同一组 ${e.pictures} 张 COCO 人工标注图片（${c0.objects} 个目标）用程序合成 8 种恶劣条件（scripts/edge-augment.py，固定随机种子），框的位置不变，所以原标注仍然有效；每种条件下重新识别并按同一口径打分。图片数少（服务器与其他项目共用），数字仅作趋势参考。`,
+    `Method: the same ${e.pictures} hand-labelled COCO pictures (${c0.objects} objects) are rendered under 8 synthetic conditions (scripts/edge-augment.py, fixed seed); boxes do not move, so the labels stay valid. Each condition is detected again and scored the same way. A small set (shared server), so read the numbers as trends.`)}</p>
+  <table><tr><th>${L('条件', 'Condition')}</th><th>${L('类别准确率', 'Class acc.')}</th><th>${L('找全率', 'Recall')}</th><th>${L('报对率', 'Precision')}</th><th>${L('禁行区召回', 'Zone recall')}</th><th>${L('无车图误报', 'False on empty')}</th></tr>${rows}</table>
+  <p>${L(`难例子集（原图 ${R.dataset.positives + R.dataset.negatives} 张）：远处小目标（32–64 像素）${sb.small.objects} 个，找全率 ${pct(sb.small.recall)}；互相遮挡/拥挤目标 ${sb.overlapping.objects} 个，找全率 ${pct(sb.overlapping.recall)}；大目标 ${sb.large.objects} 个，找全率 ${pct(sb.large.recall)}。`,
+    `Hard subsets of the clean set (${R.dataset.positives + R.dataset.negatives} pictures): small distant objects (32–64 px) ${sb.small.objects}, recall ${pct(sb.small.recall)}; overlapping / crowded ${sb.overlapping.objects}, recall ${pct(sb.overlapping.recall)}; large ${sb.large.objects}, recall ${pct(sb.large.recall)}.`)}</p>
+  <table><tr><th>${L('易混画面（AI 生成）', 'Confuser (AI-generated)')}</th><th>${L('报为机动车', 'As motor')}</th><th>${L('报为非机动车', 'As non-motor')}</th><th>${L('期望', 'Expected')}</th></tr>${conf}</table>
+  <p><b>${L('薄弱点与对策', 'Weak spots and mitigations')}</b></p>
+  <ul>
+    <li>${L('类别判断在所有条件下都稳定，下降的是“找全”：夜间、失焦、运动模糊时禁行区召回约降到一半，低分辨率＋强压缩时几乎失效。对策：现场补光或用低照度摄像机、保证码流分辨率；禁行区提示要求连续 2 帧，单帧漏检会在下一帧补上。', 'Class decisions stay stable in every condition; what drops is recall: at night, out of focus or with motion blur no-entry recall falls to about half, and with low resolution plus heavy compression it nearly fails. Mitigation: lighting or low-light cameras, enough stream resolution; prompts need 2 frames in a row, so a single missed frame is caught on the next one.')}</li>
+    <li>${L('汽车广告海报会被认成机动车，轮椅、婴儿车会被认成非机动车：禁行区只画在路面上（墙上的海报脚点不在区内，不会提示），其余由人工复核排除。', 'A car poster is detected as a motor vehicle and wheelchairs or strollers as non-motor vehicles: draw no-entry zones on the road surface only (a poster on a wall has its ground point outside, so no prompt); the rest is dismissed at human review.')}</li>
+    <li>${L('不到 20 像素高的电动滑板车很难检出：禁行区应画在离摄像头较近的路段，或调整摄像头角度让目标更大。', 'E-scooters under 20 px tall are hard to detect: draw no-entry zones on the stretch nearer the camera, or aim the camera so targets are larger.')}</li>
+    <li>${L('无人骑的停放自行车本身就是非机动车，会被提示：值班民警复核时可快速排除；后续可加“静止不动不提示”的规则。', 'Parked bicycles with no rider are non-motor vehicles and will be prompted: officers dismiss them at review; a “do not prompt if stationary” rule can follow.')}</li>
+    <li>${L('所有结果只是提示，由人工复核；误报不会造成任何自动处置。', 'Every result is only a prompt for human review; a false prompt never triggers any action.')}</li>
+  </ul>`;
+}
 R = await api('/api/results').catch(() => null);
-render();
-document.addEventListener('langchange', render);
+render(); renderEdge();
+document.addEventListener('langchange', () => { render(); renderEdge(); });

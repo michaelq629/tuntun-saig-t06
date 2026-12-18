@@ -1,5 +1,5 @@
 {
- "date": "2026-12-18T09:14:30.572Z",
+ "date": "2026-12-18T09:22:11.017Z",
  "model": "YOLOX-m 640 (Apache-2.0)",
  "conf": 0.3,
  "matchIoU": 0.5,
@@ -267,5 +267,185 @@
    "zoneRecall": 0.8087248322147651,
    "falseOnNegatives": 0
   }
- ]
+ ],
+ "edge": {
+  "pictures": 18,
+  "conditions": [
+   {
+    "name": "clean",
+    "pictures": 18,
+    "objects": 76,
+    "classAcc": 1,
+    "recall": 0.9078947368421053,
+    "precision": 0.8117647058823529,
+    "zoneRecall": 0.8235294117647058,
+    "zoneVehicles": 17,
+    "falseOnNegatives": 0,
+    "negatives": 6
+   },
+   {
+    "name": "night",
+    "pictures": 18,
+    "objects": 76,
+    "classAcc": 1,
+    "recall": 0.7631578947368421,
+    "precision": 0.8405797101449275,
+    "zoneRecall": 0.5294117647058824,
+    "zoneVehicles": 17,
+    "falseOnNegatives": 0,
+    "negatives": 6
+   },
+   {
+    "name": "rain",
+    "pictures": 18,
+    "objects": 76,
+    "classAcc": 1,
+    "recall": 0.8157894736842105,
+    "precision": 0.8378378378378378,
+    "zoneRecall": 0.5294117647058824,
+    "zoneVehicles": 17,
+    "falseOnNegatives": 0,
+    "negatives": 6
+   },
+   {
+    "name": "fog",
+    "pictures": 18,
+    "objects": 76,
+    "classAcc": 1,
+    "recall": 0.881578947368421,
+    "precision": 0.8589743589743589,
+    "zoneRecall": 0.7058823529411765,
+    "zoneVehicles": 17,
+    "falseOnNegatives": 0,
+    "negatives": 6
+   },
+   {
+    "name": "overcast",
+    "pictures": 18,
+    "objects": 76,
+    "classAcc": 1,
+    "recall": 0.881578947368421,
+    "precision": 0.881578947368421,
+    "zoneRecall": 0.5882352941176471,
+    "zoneVehicles": 17,
+    "falseOnNegatives": 0,
+    "negatives": 6
+   },
+   {
+    "name": "glare",
+    "pictures": 18,
+    "objects": 76,
+    "classAcc": 1,
+    "recall": 0.8552631578947368,
+    "precision": 0.8552631578947368,
+    "zoneRecall": 0.5882352941176471,
+    "zoneVehicles": 17,
+    "falseOnNegatives": 0,
+    "negatives": 6
+   },
+   {
+    "name": "blur",
+    "pictures": 18,
+    "objects": 76,
+    "classAcc": 1,
+    "recall": 0.7894736842105263,
+    "precision": 0.8,
+    "zoneRecall": 0.5294117647058824,
+    "zoneVehicles": 17,
+    "falseOnNegatives": 0,
+    "negatives": 6
+   },
+   {
+    "name": "motion",
+    "pictures": 18,
+    "objects": 76,
+    "classAcc": 1,
+    "recall": 0.8157894736842105,
+    "precision": 0.8266666666666667,
+    "zoneRecall": 0.5294117647058824,
+    "zoneVehicles": 17,
+    "falseOnNegatives": 0,
+    "negatives": 6
+   },
+   {
+    "name": "lowres",
+    "pictures": 18,
+    "objects": 76,
+    "classAcc": 1,
+    "recall": 0.19736842105263158,
+    "precision": 0.8823529411764706,
+    "zoneRecall": 0.17647058823529413,
+    "zoneVehicles": 17,
+    "falseOnNegatives": 0,
+    "negatives": 6
+   }
+  ],
+  "subsets": {
+   "small": {
+    "objects": 620,
+    "recall": 0.8,
+    "classAcc": 0.9979879275653923,
+    "nonmotorRecall": 0.8076923076923077
+   },
+   "overlapping": {
+    "objects": 783,
+    "recall": 0.8109833971902938,
+    "classAcc": 0.9968602825745683,
+    "nonmotorRecall": 0.7608695652173914
+   },
+   "large": {
+    "objects": 1005,
+    "recall": 0.8875621890547264,
+    "classAcc": 0.9977628635346756,
+    "nonmotorRecall": 0.79
+   }
+  },
+  "confusers": [
+   {
+    "name": "c01_parked_bikes",
+    "expectVehicles": "bikes",
+    "zh": "无人骑的停放自行车",
+    "en": "parked bicycles, no rider",
+    "motor": 0,
+    "nonmotor": 19,
+    "vehicles": 19
+   },
+   {
+    "name": "c02_car_poster",
+    "expectVehicles": 0,
+    "zh": "汽车广告海报、橱窗玩具车",
+    "en": "car poster, toy car in a window",
+    "motor": 1,
+    "nonmotor": 0,
+    "vehicles": 1
+   },
+   {
+    "name": "c03_boxes",
+    "expectVehicles": 0,
+    "zh": "快递纸箱、手推车",
+    "en": "delivery boxes, hand trolley",
+    "motor": 0,
+    "nonmotor": 0,
+    "vehicles": 0
+   },
+   {
+    "name": "c04_umbrellas",
+    "expectVehicles": 0,
+    "zh": "雨天打伞的人群",
+    "en": "crowd with umbrellas",
+    "motor": 0,
+    "nonmotor": 0,
+    "vehicles": 0
+   },
+   {
+    "name": "c05_wheelchair",
+    "expectVehicles": 0,
+    "zh": "轮椅、婴儿车",
+    "en": "wheelchair, baby stroller",
+    "motor": 0,
+    "nonmotor": 2,
+    "vehicles": 2
+   }
+  ]
+ }
 }

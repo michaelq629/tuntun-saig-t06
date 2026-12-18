@@ -154,11 +154,12 @@ function finishDraft() {
 $('#btnFinish').addEventListener('click', finishDraft);
 $('#btnUndo').addEventListener('click', () => { S.draft?.points.pop(); redraw(); });
 $('#btnClear').addEventListener('click', () => { S.zones = []; setDrawing(null); zonesChanged(); });
-$('#btnSuggest').addEventListener('click', () => {
+$('#btnSuggest').addEventListener('click', () => suggest());
+function suggest() {
   const z = S.cur?.item?.zones;
   if (!z) return toast(L('上传的图片没有示例区域，请自己画', 'Uploaded pictures have no sample zones; draw your own'));
   S.zones = structuredClone(z); setDrawing(null); zonesChanged();
-});
+}
 async function saveZones() {
   const camera = $('#camera').value;
   const r = await api('/api/zones', { method: 'PUT', body: JSON.stringify({ camera, zones: S.zones }) });
@@ -224,6 +225,6 @@ document.addEventListener('langchange', () => { renderSamples(); renderKpis(); r
 
 // The judge panel drives the same screen a person uses.
 initJudge({
-  open: (name) => open(byName(name)), rerun: () => run(S.cur, { nocache: true }), play, drawZoneLive, saveZones,
+  open: (name) => open(byName(name)), suggest, rerun: () => run(S.cur, { nocache: true }), play, drawZoneLive, saveZones,
   get state() { return S; }, camera: () => $('#camera').value,
 });

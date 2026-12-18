@@ -11,6 +11,7 @@ import { iou } from '../public/rules.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const MODEL = process.env.MODEL_FILE || path.join(here, '..', 'models', 'yolox_m.onnx');
+// 为什么这样分：题目要的是三类，COCO 的 motorcycle 在国内街景里多半是电动车/电动滑板车，所以归入非机动车。
 export const COCO = { 0: ['person', 'person'], 1: ['nonmotor', 'bicycle'], 2: ['motor', 'car'], 3: ['nonmotor', 'motorcycle'], 5: ['motor', 'bus'], 7: ['motor', 'truck'] };
 export const CFG = { size: 640, conf: 0.3, iou: 0.45, riderOverlap: 0.3 };
 
@@ -50,6 +51,8 @@ function letterbox(img, S) {
   return { tensor: out, r };
 }
 
+// 为什么按三类分别做 NMS：同一辆车常同时被判为 car 和 truck，同一辆电动车同时像 bicycle 和 motorcycle；
+// 按大类去重才不会一辆车数成两辆，而行人和车之间不互相去重（骑车人和车本来就重叠）。
 // Decode the raw YOLOX head ([1, 8400, 85]: grid offsets, log sizes, objectness, 80 class scores) into boxes in
 // original-image pixels, then NMS within each of the three classes (so a vehicle seen as both "car" and "truck"
 // stays one 机动车, and an e-bike seen as both "bicycle" and "motorcycle" stays one 非机动车).
@@ -77,6 +80,7 @@ function decode(d, r, img, conf) {
   return keep.map((k) => ({ ...k, box: k.box.map(Math.round), score: Math.round(k.score * 100) / 100 }));
 }
 
+// 为什么要合并骑车人：骑车的人检测成 person，如果算行人，会把"电动车穿过人群"误算成人多；规则是人框与车框水平重叠、脚落在车框中下部。
 // A person whose box overlaps a bicycle/motorbike box and whose feet are near or below its middle is riding it.
 export function markRiders(dets) {
   const bikes = dets.filter((d) => d.cls === 'nonmotor');
