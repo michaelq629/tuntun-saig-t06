@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DICT } from "../public/i18n.js";
 import { parseCommand } from "../public/commands.js";
+import { ASSUMPTIONS, SOP } from "../public/content.js";
 
 const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
 const staffFile = readFileSync(new URL("../data/staff.json", import.meta.url), "utf8");
@@ -13,7 +14,7 @@ const staffFile = readFileSync(new URL("../data/staff.json", import.meta.url), "
 const BANNED_ZH = ["残废", "残疾人", "残障人", "身残志坚", "可怜", "不幸", "患者", "病人", "坚强", "励志", "克服残疾", "弱势", "照顾", "帮扶", "残缺", "瘸", "瞎", "聋", "哑", "智障", "正常人"];
 const BANNED_EN = ["handicap", "the disabled", "disabled people", "suffer", "victim", "wheelchair-bound", "confined to", "brave", "inspiring", "inspirational", "despite", "special needs", "cripple", "afflicted", "invalid", "normal people", "able-bodied"];
 
-const allText = [...Object.values(DICT.zh), ...Object.values(DICT.en), html.replace(/<[^>]+>/g, " "), staffFile].join("\n");
+const allText = [...Object.values(DICT.zh), ...Object.values(DICT.en), html.replace(/<[^>]+>/g, " "), staffFile, JSON.stringify(ASSUMPTIONS), JSON.stringify(SOP)].join("\n");
 
 test("no pitying, deficit or medical wording in any UI string, the page or the staff data", () => {
   const hits = [...BANNED_ZH, ...BANNED_EN].filter((w) => allText.toLowerCase().includes(w.toLowerCase()));
@@ -61,4 +62,10 @@ test("every error code the server can send has a message in Chinese and English"
   assert.ok(codes.size >= 10, `found ${codes.size} codes`);
   const missing = [...codes].flatMap((c) => (["zh", "en"] as const).filter((l) => !(DICT[l] as Record<string, string>)[`err_${c}`]).map((l) => `${l}:err_${c}`));
   assert.deepEqual(missing, []);
+});
+
+test("assumptions and SOP exist in both languages with the same structure", () => {
+  assert.equal(ASSUMPTIONS.zh.length, ASSUMPTIONS.en.length);
+  assert.equal(SOP.zh.phases.length, SOP.en.phases.length);
+  for (const l of ["zh", "en"] as const) for (const ph of SOP[l].phases) for (const k of ["when", "steps", "cafe", "us", "staff", "deliver", "check"]) assert.ok((ph as Record<string, string>)[k], `${l} ${ph.name} ${k}`);
 });

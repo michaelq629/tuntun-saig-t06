@@ -1,24 +1,165 @@
 {
-  "name": { "zh": "SPU 远程咖啡馆（示例）", "en": "SPU Remote Café (sample)" },
+  "name": {
+    "zh": "SPU 远程咖啡馆（示例）",
+    "en": "SPU Remote Café (sample)"
+  },
   "timezone": "Asia/Shanghai",
-  "open": "09:00",
+  "open": "07:30",
   "close": "19:00",
-  "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+  "days": [
+    "mon",
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+  ],
   "slotMinutes": 30,
   "minShiftMinutes": 60,
   "maxShiftMinutes": 240,
   "maxDailyMinutes": 240,
   "legalWeeklyMaxMinutes": 1440,
   "stations": [
-    { "id": "barista", "name": { "zh": "咖啡机器人", "en": "Barista robot" }, "requires": ["safety", "hygiene", "barista"] },
-    { "id": "delivery", "name": { "zh": "送餐机器人", "en": "Delivery robot" }, "requires": ["safety", "delivery"] },
-    { "id": "greeter", "name": { "zh": "迎宾机器人", "en": "Greeter robot" }, "requires": ["safety", "greeter"] }
+    {
+      "id": "barista",
+      "name": {
+        "zh": "咖啡机器人",
+        "en": "Barista robot"
+      },
+      "requires": [
+        "safety",
+        "hygiene",
+        "barista"
+      ]
+    },
+    {
+      "id": "barista2",
+      "name": {
+        "zh": "第二台咖啡机器人（仅高峰）",
+        "en": "Second barista robot (peaks only)"
+      },
+      "requires": [
+        "safety",
+        "hygiene",
+        "barista"
+      ],
+      "hours": [
+        [
+          "07:30",
+          "09:30"
+        ],
+        [
+          "11:30",
+          "13:30"
+        ],
+        [
+          "14:30",
+          "16:30"
+        ]
+      ]
+    },
+    {
+      "id": "delivery",
+      "name": {
+        "zh": "送餐机器人",
+        "en": "Delivery robot"
+      },
+      "requires": [
+        "safety",
+        "delivery"
+      ]
+    },
+    {
+      "id": "greeter",
+      "name": {
+        "zh": "迎宾机器人",
+        "en": "Greeter robot"
+      },
+      "requires": [
+        "safety",
+        "greeter"
+      ]
+    }
   ],
   "modules": [
-    { "id": "safety", "minutes": 30, "name": { "zh": "远程安全与急停", "en": "Remote safety and emergency stop" } },
-    { "id": "hygiene", "minutes": 30, "name": { "zh": "食品安全", "en": "Food safety" } },
-    { "id": "barista", "minutes": 45, "name": { "zh": "咖啡机器人操作", "en": "Operating the barista robot" } },
-    { "id": "delivery", "minutes": 30, "name": { "zh": "送餐机器人操作", "en": "Operating the delivery robot" } },
-    { "id": "greeter", "minutes": 30, "name": { "zh": "迎宾与顾客沟通", "en": "Greeting and talking with guests" } }
-  ]
+    {
+      "id": "safety",
+      "minutes": 30,
+      "name": {
+        "zh": "远程安全与急停",
+        "en": "Remote safety and emergency stop"
+      }
+    },
+    {
+      "id": "hygiene",
+      "minutes": 30,
+      "name": {
+        "zh": "食品安全",
+        "en": "Food safety"
+      }
+    },
+    {
+      "id": "barista",
+      "minutes": 45,
+      "name": {
+        "zh": "咖啡机器人操作",
+        "en": "Operating the barista robot"
+      }
+    },
+    {
+      "id": "delivery",
+      "minutes": 30,
+      "name": {
+        "zh": "送餐机器人操作",
+        "en": "Operating the delivery robot"
+      }
+    },
+    {
+      "id": "greeter",
+      "minutes": 30,
+      "name": {
+        "zh": "迎宾与顾客沟通",
+        "en": "Greeting and talking with guests"
+      }
+    }
+  ],
+  "peaks": [
+    {
+      "id": "morning",
+      "start": "07:30",
+      "end": "09:30",
+      "name": {
+        "zh": "早高峰",
+        "en": "Morning rush"
+      }
+    },
+    {
+      "id": "lunch",
+      "start": "11:30",
+      "end": "13:30",
+      "name": {
+        "zh": "午高峰",
+        "en": "Lunch rush"
+      }
+    },
+    {
+      "id": "tea",
+      "start": "14:30",
+      "end": "16:30",
+      "name": {
+        "zh": "下午茶高峰",
+        "en": "Afternoon-tea peak"
+      }
+    }
+  ],
+  "payPolicy": {
+    "baseRate": 26,
+    "perStation": 2,
+    "mentorBonus": 3,
+    "mentors": [
+      "s14"
+    ]
+  },
+  "openDaysPerMonth": 30
 }

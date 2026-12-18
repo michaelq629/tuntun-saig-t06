@@ -12,12 +12,14 @@ export type Day = "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun";
 export const DAYS: Day[] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 
 export interface Text { zh: string; en: string }
-export interface Station { id: string; name: Text; requires: string[] }
+export interface Station { id: string; name: Text; requires: string[]; hours?: [string, string][] }
+export interface Peak { id: string; start: string; end: string; name: Text }
 export interface Module { id: string; minutes: number; name: Text }
 export interface Cafe {
   name: Text; timezone: string; open: string; close: string; days: Day[];
   slotMinutes: number; minShiftMinutes: number; maxShiftMinutes: number; maxDailyMinutes: number;
-  legalWeeklyMaxMinutes: number; stations: Station[]; modules: Module[];
+  legalWeeklyMaxMinutes: number; stations: Station[]; modules: Module[]; peaks?: Peak[];
+  payPolicy?: { baseRate: number; perStation: number; mentorBonus: number; mentors: string[] }; openDaysPerMonth?: number;
 }
 export interface Staff {
   id: string; name: Text; hourlyRate: number; maxWeeklyHours: number; training: string[];
@@ -46,6 +48,16 @@ export function weekDates(monday: string): Record<Day, string> {
   return out;
 }
 
+/** End of the window in which the station runs at minute t, or 0 when it does not run then. */
+export function stationWindowEnd(st: Station, cafe: Cafe, t: number) {
+  const windows = st.hours ?? [[cafe.open, cafe.close]];
+  const w = windows.find(([a, b]) => toMin(a) <= t && t < toMin(b));
+  return w ? Math.min(toMin(w[1]), toMin(cafe.close)) : 0;
+}
+/** Minutes per day each station must be staffed. */
+export const neededMinutesPerDay = (cafe: Cafe) =>
+  cafe.stations.reduce((n, st) => n + (st.hours ?? [[cafe.open, cafe.close]]).reduce((m, [a, b]) => m + toMin(b) - toMin(a), 0), 0);
+
 export const qualifies = (s: Staff, st: Station) => st.requires.every((m) => s.training.includes(m));
 export const weeklyCapMinutes = (s: Staff, cafe: Cafe) => Math.min(s.maxWeeklyHours * 60, cafe.legalWeeklyMaxMinutes);
 
@@ -71,7 +83,7 @@ export function buildSchedule(staff: Staff[], cafe: Cafe, monday: string): { shi
     for (let t = open; t < close; t += slot) {
       // Fill the hardest-to-staff station first: the one with the fewest people who could start now.
       const order = cafe.stations
-        .filter((st) => coveredUntil.get(st.id)! <= t)
+        .filter((st) => coveredUntil.get(st.id)! <= t && stationWindowEnd(st, cafe, t) > 0)
         .map((st) => ({ st, n: staff.filter((s) => qualifies(s, st) && insideAvailability(s, day, t, t + slot) && !busy.get(s.id)!.has(t)).length }))
         .sort((a, b) => a.n - b.n || cafe.stations.indexOf(a.st) - cafe.stations.indexOf(b.st));
 
@@ -83,7 +95,7 @@ export function buildSchedule(staff: Staff[], cafe: Cafe, monday: string): { shi
             cafe.maxShiftMinutes,
             cafe.maxDailyMinutes - daily.get(s.id)!,
             weeklyCapMinutes(s, cafe) - weekly.get(s.id)!,
-            close - t,
+            stationWindowEnd(st, cafe, t) - t,
           );
           // Longest run of free, available slots from t, within the caps.
           let len = 0;
@@ -103,7 +115,7 @@ export function buildSchedule(staff: Staff[], cafe: Cafe, monday: string): { shi
       }
       // A station still open at t has nobody who can cover it: record a gap slot.
       for (const st of cafe.stations) {
-        if (coveredUntil.get(st.id)! <= t) {
+        if (coveredUntil.get(st.id)! <= t && stationWindowEnd(st, cafe, t) > 0) {
           const prev = gaps.findLast((g) => g.day === day && g.station === st.id);
           if (prev && prev.end === toHHMM(t)) prev.end = toHHMM(t + slot);
           else gaps.push({ day, date: dates[day], station: st.id, start: toHHMM(t), end: toHHMM(t + slot) });
@@ -137,7 +149,7 @@ export function validateSchedule(staff: Staff[], cafe: Cafe, shifts: Shift[]): V
     if (!qualifies(s, st)) v.push({ rule: "training-missing", ...at });
     if (b - a !== sh.minutes) v.push({ rule: "minutes-mismatch", ...at });
     if (b - a < cafe.minShiftMinutes || b - a > cafe.maxShiftMinutes) v.push({ rule: "shift-length", ...at });
-    if (a < open || b > close) v.push({ rule: "outside-opening-hours", ...at });
+    if (a < open || b > close || stationWindowEnd(st, cafe, a) < b) v.push({ rule: "outside-opening-hours", ...at });
     daily.set(`${s.id} ${sh.day}`, (daily.get(`${s.id} ${sh.day}`) ?? 0) + (b - a));
     weekly.set(s.id, (weekly.get(s.id) ?? 0) + (b - a));
   }

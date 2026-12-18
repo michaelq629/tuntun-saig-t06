@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildSchedule, validateSchedule, plannedHours, type Cafe, type Staff, type Shift } from "../src/scheduler.ts";
+import { buildSchedule, validateSchedule, plannedHours, neededMinutesPerDay, type Cafe, type Staff, type Shift } from "../src/scheduler.ts";
 
 const cafe: Cafe = JSON.parse(readFileSync(new URL("../data/cafe.json", import.meta.url), "utf8"));
 const staff: Staff[] = JSON.parse(readFileSync(new URL("../data/staff.json", import.meta.url), "utf8")).staff;
@@ -66,7 +66,7 @@ test("nobody is scheduled on a robot they have not finished training for", () =>
 test("every opening hour is either covered once or listed as a gap", () => {
   const coveredMinutes = shifts.reduce((n, x) => n + x.minutes, 0);
   const gapMinutes = gaps.reduce((n, g) => n + minutes(g.end) - minutes(g.start), 0);
-  const needed = cafe.days.length * cafe.stations.length * (minutes(cafe.close) - minutes(cafe.open));
+  const needed = cafe.days.length * neededMinutesPerDay(cafe);
   assert.equal(coveredMinutes + gapMinutes, needed);
 });
 
@@ -84,4 +84,19 @@ test("after a person finishes training they can be scheduled", () => {
   const again = buildSchedule(trained, cafe, MONDAY);
   assert.deepEqual(validateSchedule(trained, cafe, again.shifts), []);
   assert.deepEqual(outsideAvailability(again.shifts, trained), []);
+});
+
+test("pay rates follow the stated formula: base + per-robot premium (+ mentor bonus)", () => {
+  const pp = cafe.payPolicy!;
+  for (const s of staff) {
+    const robots = cafe.stations.filter((st) => !st.hours && st.requires.every((m) => s.training.includes(m))).length;
+    assert.equal(s.hourlyRate, pp.baseRate + pp.perStation * robots + (pp.mentors.includes(s.id) ? pp.mentorBonus : 0), s.id);
+  }
+});
+
+test("the peak-only robot is staffed only inside the three peak windows", () => {
+  for (const sh of shifts.filter((x) => x.station === "barista2")) {
+    assert.ok([["07:30", "09:30"], ["11:30", "13:30"], ["14:30", "16:30"]].some(([a, b]) => a <= sh.start && sh.end <= b), `${sh.start}-${sh.end}`);
+  }
+  assert.ok(shifts.some((x) => x.station === "barista2"), "peaks get a second barista robot");
 });

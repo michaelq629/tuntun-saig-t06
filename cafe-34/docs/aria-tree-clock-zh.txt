@@ -42,7 +42,7 @@
   - textbox "输入指令"
   - button "执行"
   - paragraph: 可以说或输入：查看我的排班、下一班、上班打卡、下班打卡、培训、工资、全部排班、放大字体、英文、帮助。
-  - status: 林晓雨：已记录 8 小时 2 分，应发 ¥241.00。本周已排 12 小时。
+  - status: 林晓雨：已记录 13 小时 34 分，应发 ¥434.13。本周已排 13 小时 30 分。
   - alert
 - navigation "功能":
   - text: 功能
@@ -52,18 +52,21 @@
     - tab "培训"
     - tab "全部排班"
     - tab "工时与工资"
+    - tab "假设与说明"
+    - tab "实施流程"
 - main:
   - tabpanel "打卡":
     - heading "上班打卡和下班打卡" [level=2]
     - paragraph: 当前状态：未上班。
-    - paragraph: 你现在在班上：09:00 到 13:00，迎宾机器人。
+    - paragraph: 本周没有接下来的班次。
     - button "上班打卡"
     - button "下班打卡"
     - heading "今天的打卡记录" [level=3]
+    - paragraph: 每条时长 = 下班打卡 − 上班打卡，四舍五入到整分钟。
     - list:
       - listitem:
         - strong: 上班
-        - text: ：11:41 至 11:41，0 分钟
+        - text: ：12:19 至 12:19，0 分钟
       - listitem:
         - strong: 上班
-        - text: ：11:41 至 11:41，0 分钟
+        - text: ：12:19 至 12:19，0 分钟

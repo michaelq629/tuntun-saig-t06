@@ -6,21 +6,23 @@ PASS axe WCAG 2.2 AA + best practice: zh clock tab
 PASS axe WCAG 2.2 AA + best practice: zh training tab
 PASS axe WCAG 2.2 AA + best practice: zh schedule tab
 PASS axe WCAG 2.2 AA + best practice: zh pay tab
+PASS axe WCAG 2.2 AA + best practice: zh assumptions tab
+PASS axe WCAG 2.2 AA + best practice: zh sop tab
 PASS first Tab lands on the skip link
 PASS Tab reaches the tab list (10 presses)
 PASS ArrowRight moves to the Time clock tab and shows its panel
 PASS Tab moves into the panel, onto Clock in
-PASS Enter on Clock in: live region says  已上班打卡，时间 11:41。
+PASS Enter on Clock in: live region says  已上班打卡，时间 12:19。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
 PASS focus stays on the button after the page updates
 PASS pressing Clock in again is refused politely in the alert region:  你已经上班打卡了。
-PASS Space on Clock out: live region says  已下班打卡，时间 11:41。本次工作 0 分钟。
-PASS voice 查看我的排班 opens My shifts and moves focus to its heading  听到：“查看我的排班”。 你现在在班上：09:00 到 13:00，迎宾机器人。 本周共 3 个班，12 小时，预计工资 ¥360.00。
-PASS voice 上班打卡 clocks in  听到：“上班打卡”。 已上班打卡，时间 11:41。
-PASS voice 下班打卡 clocks out  听到：“下班打卡”。 已下班打卡，时间 11:41。本次工作 0 分钟。
-PASS a question (明天几点上班) answers the next shift and does not clock in  听到：“明天几点上班”。 你现在在班上：09:00 到 13:00，迎宾机器人。
+PASS Space on Clock out: live region says  已下班打卡，时间 12:19。本次工作 0 分钟。
+PASS voice 查看我的排班 opens My shifts and moves focus to its heading  听到：“查看我的排班”。 本周没有接下来的班次。 本周共 4 个班，13 小时 30 分，预计工资 ¥432.00。
+PASS voice 上班打卡 clocks in  听到：“上班打卡”。 已上班打卡，时间 12:19。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS voice 下班打卡 clocks out  听到：“下班打卡”。 已下班打卡，时间 12:19。本次工作 0 分钟。
+PASS a question (明天几点上班) answers the next shift and does not clock in  听到：“明天几点上班”。 本周没有接下来的班次。
 PASS unknown speech gets a helpful message  听到：“唱首歌”。 没有找到指令“唱首歌”。可以说：查看我的排班、上班打卡、下班打卡、培训、工资、帮助。
-PASS typed fallback 工资 opens Hours and pay  林晓雨：已记录 8 小时 2 分，应发 ¥241.00。本周已排 12 小时。
-PASS team schedule shows the automatic check  ✓ 自动检查：63 个班次，0 个超出员工的可用时间，0 个违反培训或工时规则。
+PASS typed fallback 工资 opens Hours and pay  林晓雨：已记录 13 小时 34 分，应发 ¥434.13。本周已排 13 小时 30 分。
+PASS team schedule shows the automatic check  ✓ 自动检查：84 个班次，0 个超出员工的可用时间，0 个违反培训或工时规则。
 PASS mic button reacts in headless Chromium  aria-pressed=true alert=""
 PASS accessibility tree has named tabs, buttons, the labelled staff picker and a status region
 PASS every control has a visible name or label
@@ -36,6 +38,10 @@ PASS no sideways scrolling at 320 px with large text: schedule  overflow 0px
 PASS axe WCAG 2.2 AA + best practice: en large 320px schedule tab
 PASS no sideways scrolling at 320 px with large text: pay  overflow 0px
 PASS axe WCAG 2.2 AA + best practice: en large 320px pay tab
+PASS no sideways scrolling at 320 px with large text: assumptions  overflow 0px
+PASS axe WCAG 2.2 AA + best practice: en large 320px assumptions tab
+PASS no sideways scrolling at 320 px with large text: sop  overflow 0px
+PASS axe WCAG 2.2 AA + best practice: en large 320px sop tab
 PASS finishing the module marks it Done  Finished and checked in: Remote safety and emergency stop, 0 min.
 PASS English voice command works  Heard: “show my shifts”. No more shifts this week. This week: 0 shifts, 0 min, expected pay ¥0.00.
 PASS 200% zoom + large text, team schedule: no sideways scrolling  overflow 0px
@@ -45,6 +51,8 @@ PASS [zh] clock tab: every word on screen and in screen-reader labels is Chinese
 PASS [zh] training tab: every word on screen and in screen-reader labels is Chinese
 PASS [zh] schedule tab: every word on screen and in screen-reader labels is Chinese
 PASS [zh] pay tab: every word on screen and in screen-reader labels is Chinese
+PASS [zh] assumptions tab: every word on screen and in screen-reader labels is Chinese
+PASS [zh] sop tab: every word on screen and in screen-reader labels is Chinese
 PASS [zh] the language check catches a planted English word
 PASS [zh] skip link "跳到主要内容": visible when focused, moves focus to #main
 PASS [zh] skip link "跳到指令输入框": visible when focused, moves focus to #cmd
@@ -60,8 +68,8 @@ PASS [zh] an unknown command gets a message in this language  没有找到指令
 PASS [zh] "我是" picker switches to another person  当前显示：林晓雨。
 PASS [zh] mic button: listens in zh-CN, hears "查看我的排班", opens My shifts  听到：“查看我的排班”。 本周没有接下来的班次。 本周共 0 个班，0 分钟，预计工资 ¥0.00。
 PASS [zh] mic button returns to its resting label after listening
-PASS [zh] mic button: "上班打卡"  听到：“上班打卡”。 已上班打卡，时间 11:41。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
-PASS [zh] mic button: "下班打卡"  听到：“下班打卡”。 已下班打卡，时间 11:41。本次工作 0 分钟。
+PASS [zh] mic button: "上班打卡"  听到：“上班打卡”。 已上班打卡，时间 12:19。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS [zh] mic button: "下班打卡"  听到：“下班打卡”。 已下班打卡，时间 12:19。本次工作 0 分钟。
 PASS [zh] mic button, speech error "network": explained in Chinese  连不上语音识别服务（Chrome 的语音识别需要访问谷歌服务）。请在“输入指令”框里输入，或换用 Edge、Safari。
 PASS [zh] mic button, speech error "not-allowed": explained in Chinese  麦克风权限没有打开。请在浏览器设置里允许麦克风，或在“输入指令”框里输入。
 PASS [zh] mic button, speech error "no-speech": explained in Chinese  没有听到声音。请再按一次“语音指令”，或在“输入指令”框里输入。
@@ -74,9 +82,11 @@ PASS [zh] tab "打卡" opens only its own panel  上班打卡和下班打卡
 PASS [zh] tab "培训" opens only its own panel  在线培训
 PASS [zh] tab "全部排班" opens only its own panel  全部排班
 PASS [zh] tab "工时与工资" opens only its own panel  工时与工资
-PASS [zh] "上班打卡": status and today's records update; time outside the schedule is marked  已上班打卡，时间 11:41。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS [zh] tab "假设与说明" opens only its own panel  假设与数字说明
+PASS [zh] tab "实施流程" opens only its own panel  实施流程（给咖啡馆老板）
+PASS [zh] "上班打卡": status and today's records update; time outside the schedule is marked  已上班打卡，时间 12:19。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
 PASS [zh] "上班打卡" again is refused  你已经上班打卡了。
-PASS [zh] "下班打卡": status shows not clocked in  已下班打卡，时间 11:41。本次工作 0 分钟。
+PASS [zh] "下班打卡": status shows not clocked in  已下班打卡，时间 12:19。本次工作 0 分钟。
 PASS [zh] "下班打卡" again is refused  你还没有上班打卡。
 PASS [zh] with the network down, Clock in says so  网络出错，请再试一次。
 PASS [zh] the intro names "开始学习" and that button is on screen
@@ -91,20 +101,22 @@ PASS [zh] "开始学习" on 送餐机器人操作: in progress, button becomes "
 PASS [zh] "完成并签到" on 送餐机器人操作: done, button gone  已完成培训并签到：送餐机器人操作，用时 0 分钟。
 PASS [zh] "开始学习" on 迎宾与顾客沟通: in progress, button becomes "完成并签到"  已开始培训：迎宾与顾客沟通。
 PASS [zh] "完成并签到" on 迎宾与顾客沟通: done, button gone  已完成培训并签到：迎宾与顾客沟通，用时 0 分钟。
-PASS [zh] all 5 modules done: progress 5/5, intro says so, all three robots unlocked  可以操作：咖啡机器人、送餐机器人、迎宾机器人。
-PASS [zh] "重新生成排班": rebuilt, the check still finds 0 problems  排班已重新生成：64 个班次，4 个空缺时段。
-PASS [zh] after training + rebuild, 韩一鸣 has shifts  2: 周三 12月16日 11:30 至 14:00 送餐机器人 2 小时 30 分 周五 12月18日（今天） 13:00 至 14:00 咖啡机器人 1 小时
+PASS [zh] all 5 modules done: progress 5/5, intro says so, all three robots unlocked  可以操作：咖啡机器人、第二台咖啡机器人（仅高峰）、送餐机器人、迎宾机器人。
+PASS [zh] "重新生成排班": rebuilt, the check still finds 0 problems  排班已重新生成：84 个班次，12 个空缺时段。
+PASS [zh] after training + rebuild, 韩一鸣 has shifts  3: 周一 12月14日 11:30 至 13:30 第二台咖啡机器人（仅高峰） 2 小时 周三 12月16日 10:00 至 14:00 送餐机器人 4 小时 周五 12月18日（今天） 10:00 至 14:00 送餐机器人 4 小时
 PASS [zh] CSV link text is in this language
-PASS [zh] CSV download: bilingual header, 20 staff rows, total row equal to the page total  工号 ID,中文姓名 Name (zh),英文姓名 Name (en),时薪（元）Rate (yuan/h),本周已排 Scheduled (h:mm),上班时间 Shift time (h:mm),培训时间 Training (h:mm),合计工时 Total (h:mm),应发工资（元）Pay (yuan),未下班打卡 No clock-out | 合计 Total,,,,,,,118:38,3526.88,0 | page ¥3526.88
+PASS [zh] CSV download: bilingual header, 20 staff rows, total row equal to the page total  工号 ID,中文姓名 Name (zh),英文姓名 Name (en),时薪（元）Rate (yuan/h),本周已排 Scheduled (h:mm),上班时间 Shift time (h:mm),培训时间 Training (h:mm),合计工时 Total (h:mm),应发工资（元）Pay (yuan),未下班打卡 No clock-out | 合计 Total,,,,,,,154:50,4648.19,0 | page ¥4648.19
 PASS [zh] a schedule problem would be written out in this language  自动检查发现 1 个问题： 超出员工的可用时间，林晓雨，周六，09:00 至 11:00，迎宾机器人
-PASS [zh] every control on every tab was clicked and checked: 23 of 23
-[zh] controls clicked: 跳到主要内容 [#main] · 跳到指令输入框 [#cmd] · English [lang-btn] · 大字模式 [large-btn] · 朗读回复 [speak-box] · 我是 [me] · 语音指令 [mic-btn] · 输入指令 [cmd] · 执行 [cmd-go] · 我的排班 [tab-shifts] · 打卡 [tab-clock] · 培训 [tab-training] · 全部排班 [tab-schedule] · 工时与工资 [tab-pay] · 上班打卡 [btn-clock-in] · 下班打卡 [btn-clock-out] · 开始学习：远程安全与急停 [train-safety] · 开始学习：食品安全 [train-hygiene] · 开始学习：咖啡机器人操作 [train-barista] · 开始学习：送餐机器人操作 [train-delivery] · 开始学习：迎宾与顾客沟通 [train-greeter] · 重新生成排班 [btn-rebuild] · 下载工资表（CSV） [/api/paysheet.csv]
+PASS [zh] every control on every tab was clicked and checked: 25 of 25
+[zh] controls clicked: 跳到主要内容 [#main] · 跳到指令输入框 [#cmd] · English [lang-btn] · 大字模式 [large-btn] · 朗读回复 [speak-box] · 我是 [me] · 语音指令 [mic-btn] · 输入指令 [cmd] · 执行 [cmd-go] · 我的排班 [tab-shifts] · 打卡 [tab-clock] · 培训 [tab-training] · 全部排班 [tab-schedule] · 工时与工资 [tab-pay] · 假设与说明 [tab-assumptions] · 实施流程 [tab-sop] · 上班打卡 [btn-clock-in] · 下班打卡 [btn-clock-out] · 开始学习：远程安全与急停 [train-safety] · 开始学习：食品安全 [train-hygiene] · 开始学习：咖啡机器人操作 [train-barista] · 开始学习：送餐机器人操作 [train-delivery] · 开始学习：迎宾与顾客沟通 [train-greeter] · 重新生成排班 [btn-rebuild] · 下载工资表（CSV） [/api/paysheet.csv]
 PASS [en] page title is in this language  Shifts and time clock · SPU Remote Café
 PASS [en] shifts tab: every word on screen and in screen-reader labels is English
 PASS [en] clock tab: every word on screen and in screen-reader labels is English
 PASS [en] training tab: every word on screen and in screen-reader labels is English
 PASS [en] schedule tab: every word on screen and in screen-reader labels is English
 PASS [en] pay tab: every word on screen and in screen-reader labels is English
+PASS [en] assumptions tab: every word on screen and in screen-reader labels is English
+PASS [en] sop tab: every word on screen and in screen-reader labels is English
 PASS [en] the language check catches a planted Chinese word
 PASS [en] skip link "Skip to main content": visible when focused, moves focus to #main
 PASS [en] skip link "Skip to the command box": visible when focused, moves focus to #cmd
@@ -120,8 +132,8 @@ PASS [en] an unknown command gets a message in this language  No command matches
 PASS [en] "I am" picker switches to another person  Now showing: Lin Xiaoyu.
 PASS [en] mic button: listens in en-US, hears "show my shifts", opens My shifts  Heard: “show my shifts”. No more shifts this week. This week: 0 shifts, 0 min, expected pay ¥0.00.
 PASS [en] mic button returns to its resting label after listening
-PASS [en] mic button: "clock in"  Heard: “clock in”. Clocked in at 11:41. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
-PASS [en] mic button: "clock out"  Heard: “clock out”. Clocked out at 11:41. This session: 0 min.
+PASS [en] mic button: "clock in"  Heard: “clock in”. Clocked in at 12:20. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
+PASS [en] mic button: "clock out"  Heard: “clock out”. Clocked out at 12:20. This session: 0 min.
 PASS [en] mic button, speech error "network": explained in English  Couldn't reach the speech service (Chrome's recognition needs Google's servers). Type in the “Type a command” box, or try Edge or Safari.
 PASS [en] mic button, speech error "not-allowed": explained in English  Microphone access is off. Allow the microphone in your browser settings, or type in the “Type a command” box.
 PASS [en] mic button, speech error "no-speech": explained in English  No speech heard. Press “Voice command” again, or type in the “Type a command” box.
@@ -134,9 +146,11 @@ PASS [en] tab "Time clock" opens only its own panel  Clock in and clock out
 PASS [en] tab "Training" opens only its own panel  Online training
 PASS [en] tab "Team schedule" opens only its own panel  Team schedule
 PASS [en] tab "Hours and pay" opens only its own panel  Hours and pay
-PASS [en] "Clock in": status and today's records update; time outside the schedule is marked  Clocked in at 11:41. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
+PASS [en] tab "Assumptions" opens only its own panel  Assumptions and how the numbers work
+PASS [en] tab "Rollout SOP" opens only its own panel  Rollout SOP (for the café owner)
+PASS [en] "Clock in": status and today's records update; time outside the schedule is marked  Clocked in at 12:20. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
 PASS [en] "Clock in" again is refused  You're already clocked in.
-PASS [en] "Clock out": status shows not clocked in  Clocked out at 11:41. This session: 0 min.
+PASS [en] "Clock out": status shows not clocked in  Clocked out at 12:20. This session: 0 min.
 PASS [en] "Clock out" again is refused  You haven't clocked in yet.
 PASS [en] with the network down, Clock in says so  Network problem. Please try again.
 PASS [en] the intro names "Start" and that button is on screen
@@ -151,14 +165,14 @@ PASS [en] "Start" on Operating the delivery robot: in progress, button becomes "
 PASS [en] "Finish and check in" on Operating the delivery robot: done, button gone  Finished and checked in: Operating the delivery robot, 0 min.
 PASS [en] "Start" on Greeting and talking with guests: in progress, button becomes "Finish and check in"  Started training: Greeting and talking with guests.
 PASS [en] "Finish and check in" on Greeting and talking with guests: done, button gone  Finished and checked in: Greeting and talking with guests, 0 min.
-PASS [en] all 5 modules done: progress 5/5, intro says so, all three robots unlocked  You can run: Barista robot, Delivery robot, Greeter robot.
-PASS [en] "Rebuild schedule": rebuilt, the check still finds 0 problems  Schedule rebuilt: 64 shifts, 4 open slots.
-PASS [en] after training + rebuild, Han Yiming has shifts  2: Wed 16 Dec 11:30 to 14:00 Delivery robot 2 h 30 min Fri 18 Dec (today) 13:00 to 14:00 Barista robot 1 h
+PASS [en] all 5 modules done: progress 5/5, intro says so, all three robots unlocked  You can run: Barista robot, Second barista robot (peaks only), Delivery robot, Greeter robot.
+PASS [en] "Rebuild schedule": rebuilt, the check still finds 0 problems  Schedule rebuilt: 84 shifts, 12 open slots.
+PASS [en] after training + rebuild, Han Yiming has shifts  3: Mon 14 Dec 11:30 to 13:30 Second barista robot (peaks only) 2 h Wed 16 Dec 10:00 to 14:00 Delivery robot 4 h Fri 18 Dec (today) 10:00 to 14:00 Delivery robot 4 h
 PASS [en] CSV link text is in this language
-PASS [en] CSV download: bilingual header, 20 staff rows, total row equal to the page total  工号 ID,中文姓名 Name (zh),英文姓名 Name (en),时薪（元）Rate (yuan/h),本周已排 Scheduled (h:mm),上班时间 Shift time (h:mm),培训时间 Training (h:mm),合计工时 Total (h:mm),应发工资（元）Pay (yuan),未下班打卡 No clock-out | 合计 Total,,,,,,,118:38,3526.88,0 | page ¥3526.88
+PASS [en] CSV download: bilingual header, 20 staff rows, total row equal to the page total  工号 ID,中文姓名 Name (zh),英文姓名 Name (en),时薪（元）Rate (yuan/h),本周已排 Scheduled (h:mm),上班时间 Shift time (h:mm),培训时间 Training (h:mm),合计工时 Total (h:mm),应发工资（元）Pay (yuan),未下班打卡 No clock-out | 合计 Total,,,,,,,154:50,4648.19,0 | page ¥4648.19
 PASS [en] a schedule problem would be written out in this language  Automatic check found 1 problem(s): Outside the person's available hours, Lin Xiaoyu, Sat, 09:00 to 11:00, Greeter robot
-PASS [en] every control on every tab was clicked and checked: 23 of 23
-[en] controls clicked: Skip to main content [#main] · Skip to the command box [#cmd] · 中文 [lang-btn] · Large text [large-btn] · Read replies aloud [speak-box] · I am [me] · Voice command [mic-btn] · Type a command [cmd] · Go [cmd-go] · My shifts [tab-shifts] · Time clock [tab-clock] · Training [tab-training] · Team schedule [tab-schedule] · Hours and pay [tab-pay] · Clock in [btn-clock-in] · Clock out [btn-clock-out] · Start: Remote safety and emergency stop [train-safety] · Start: Food safety [train-hygiene] · Start: Operating the barista robot [train-barista] · Start: Operating the delivery robot [train-delivery] · Start: Greeting and talking with guests [train-greeter] · Rebuild schedule [btn-rebuild] · Download pay sheet (CSV) [/api/paysheet.csv]
+PASS [en] every control on every tab was clicked and checked: 25 of 25
+[en] controls clicked: Skip to main content [#main] · Skip to the command box [#cmd] · 中文 [lang-btn] · Large text [large-btn] · Read replies aloud [speak-box] · I am [me] · Voice command [mic-btn] · Type a command [cmd] · Go [cmd-go] · My shifts [tab-shifts] · Time clock [tab-clock] · Training [tab-training] · Team schedule [tab-schedule] · Hours and pay [tab-pay] · Assumptions [tab-assumptions] · Rollout SOP [tab-sop] · Clock in [btn-clock-in] · Clock out [btn-clock-out] · Start: Remote safety and emergency stop [train-safety] · Start: Food safety [train-hygiene] · Start: Operating the barista robot [train-barista] · Start: Operating the delivery robot [train-delivery] · Start: Greeting and talking with guests [train-greeter] · Rebuild schedule [btn-rebuild] · Download pay sheet (CSV) [/api/paysheet.csv]
 PASS unknown address: 404 page in Chinese and English  未找到这个页面。Page not found.
 PASS a plain form post (what a cross-site form sends) is refused  415
 PASS a post from another site's page is refused  403

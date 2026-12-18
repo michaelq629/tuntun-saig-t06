@@ -2,124 +2,142 @@ TAP version 13
 # Subtest: pay sheet matches hand-checked numbers
 ok 1 - pay sheet matches hand-checked numbers
   ---
-  duration_ms: 1.722159
+  duration_ms: 2.206587
   type: 'test'
   ...
 # Subtest: rate with fen: 3 h 20 min at 31.00 = 103.33; 1 h at 27.50 = 27.50
 ok 2 - rate with fen: 3 h 20 min at 31.00 = 103.33; 1 h at 27.50 = 27.50
   ---
-  duration_ms: 0.248392
+  duration_ms: 0.280906
   type: 'test'
   ...
 # Subtest: clock in, clock out, then pay: 1 h 30 min at 30 = 45.00
 ok 3 - clock in, clock out, then pay: 1 h 30 min at 30 = 45.00
   ---
-  duration_ms: 0.703811
+  duration_ms: 0.848783
   type: 'test'
   ...
 # Subtest: training check-in records paid minutes and blocks a shift clock-in meanwhile
 ok 4 - training check-in records paid minutes and blocks a shift clock-in meanwhile
   ---
-  duration_ms: 0.403306
+  duration_ms: 0.471918
   type: 'test'
   ...
-#   checked 63 shifts for 20 staff: s01:3/0 s02:4/0 s03:4/0 s04:3/0 s05:3/0 s06:2/0 s07:4/0 s08:4/0 s09:2/0 s10:5/0 s11:4/0 s12:5/0 s13:2/0 s14:3/0 s15:0/0 s16:3/0 s17:4/0 s18:5/0 s19:3/0 s20:0/0
+#   checked 84 shifts for 20 staff: s01:4/0 s02:5/0 s03:6/0 s04:3/0 s05:3/0 s06:5/0 s07:5/0 s08:7/0 s09:2/0 s10:6/0 s11:5/0 s12:5/0 s13:2/0 s14:5/0 s15:0/0 s16:3/0 s17:6/0 s18:8/0 s19:4/0 s20:0/0
 # Subtest: sample data has 20 fictional staff, each with hours, a rate and a training status
 ok 5 - sample data has 20 fictional staff, each with hours, a rate and a training status
   ---
-  duration_ms: 1.080307
+  duration_ms: 1.439875
   type: 'test'
   ...
 # Subtest: every shift fits the person's available hours: 0 violations across all 20 staff
 ok 6 - every shift fits the person's available hours: 0 violations across all 20 staff
   ---
-  duration_ms: 1.86058
+  duration_ms: 2.348455
   type: 'test'
   ...
 # Subtest: the availability check is not a rubber stamp: it catches a planted bad shift
 ok 7 - the availability check is not a rubber stamp: it catches a planted bad shift
   ---
-  duration_ms: 0.646432
+  duration_ms: 0.765104
   type: 'test'
   ...
 # Subtest: full rule check passes: training, 1-4 h shifts, 4 h/day, weekly limits, no double booking
 ok 8 - full rule check passes: training, 1-4 h shifts, 4 h/day, weekly limits, no double booking
   ---
-  duration_ms: 1.257642
+  duration_ms: 2.065021
   type: 'test'
   ...
 # Subtest: nobody is scheduled on a robot they have not finished training for
 ok 9 - nobody is scheduled on a robot they have not finished training for
   ---
-  duration_ms: 0.388653
+  duration_ms: 0.550076
   type: 'test'
   ...
 # Subtest: every opening hour is either covered once or listed as a gap
 ok 10 - every opening hour is either covered once or listed as a gap
   ---
-  duration_ms: 0.197801
+  duration_ms: 0.309329
   type: 'test'
   ...
 # Subtest: planned hours add up to the shifts
 ok 11 - planned hours add up to the shifts
   ---
-  duration_ms: 0.488044
+  duration_ms: 0.613084
   type: 'test'
   ...
 # Subtest: same input gives the same schedule (deterministic)
 ok 12 - same input gives the same schedule (deterministic)
   ---
-  duration_ms: 4.484798
+  duration_ms: 10.597368
   type: 'test'
   ...
 # Subtest: after a person finishes training they can be scheduled
 ok 13 - after a person finishes training they can be scheduled
   ---
-  duration_ms: 5.621307
+  duration_ms: 14.261049
+  type: 'test'
+  ...
+# Subtest: pay rates follow the stated formula: base + per-robot premium (+ mentor bonus)
+ok 14 - pay rates follow the stated formula: base + per-robot premium (+ mentor bonus)
+  ---
+  duration_ms: 0.798405
+  type: 'test'
+  ...
+# Subtest: the peak-only robot is staffed only inside the three peak windows
+ok 15 - the peak-only robot is staffed only inside the three peak windows
+  ---
+  duration_ms: 0.360675
   type: 'test'
   ...
 # Subtest: no pitying, deficit or medical wording in any UI string, the page or the staff data
-ok 14 - no pitying, deficit or medical wording in any UI string, the page or the staff data
+ok 16 - no pitying, deficit or medical wording in any UI string, the page or the staff data
   ---
-  duration_ms: 3.690525
+  duration_ms: 6.035696
   type: 'test'
   ...
 # Subtest: every UI string exists in both Chinese and English
-ok 15 - every UI string exists in both Chinese and English
+ok 17 - every UI string exists in both Chinese and English
   ---
-  duration_ms: 0.387434
+  duration_ms: 0.50669
   type: 'test'
   ...
 # Subtest: staff data is marked fictional and holds no ID, phone or medical fields
-ok 16 - staff data is marked fictional and holds no ID, phone or medical fields
+ok 18 - staff data is marked fictional and holds no ID, phone or medical fields
   ---
-  duration_ms: 0.717568
+  duration_ms: 0.862762
   type: 'test'
   ...
 # Subtest: voice and typed commands from the order, in Chinese and English
-ok 17 - voice and typed commands from the order, in Chinese and English
+ok 19 - voice and typed commands from the order, in Chinese and English
   ---
-  duration_ms: 0.446007
+  duration_ms: 0.564282
   type: 'test'
   ...
 # Subtest: every schedule rule has a name in Chinese and English
-ok 18 - every schedule rule has a name in Chinese and English
+ok 20 - every schedule rule has a name in Chinese and English
   ---
-  duration_ms: 1.944907
+  duration_ms: 3.249945
   type: 'test'
   ...
 # Subtest: every error code the server can send has a message in Chinese and English
-ok 19 - every error code the server can send has a message in Chinese and English
+ok 21 - every error code the server can send has a message in Chinese and English
   ---
-  duration_ms: 0.716974
+  duration_ms: 0.97287
   type: 'test'
   ...
-1..19
-# tests 19
+# Subtest: assumptions and SOP exist in both languages with the same structure
+ok 22 - assumptions and SOP exist in both languages with the same structure
+  ---
+  duration_ms: 0.449977
+  type: 'test'
+  ...
+1..22
+# tests 22
 # suites 0
-# pass 19
+# pass 22
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 164.367775
+# duration_ms 255.770547

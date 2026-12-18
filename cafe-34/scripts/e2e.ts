@@ -58,7 +58,7 @@ check((await page.locator("html").getAttribute("lang")) === "zh-CN", "page langu
 check((await page.locator("#panel-shifts tbody tr").count()) > 0, "my shifts table lists Lin Xiaoyu's shifts");
 check(await page.locator(".ok", { hasText: "所有班次都在你的可用时间之内" }).isVisible(), "my shifts says every shift is inside available hours");
 await page.screenshot({ path: `${SHOTS}1-my-shifts-zh.png`, fullPage: true });
-for (const tab of ["shifts", "clock", "training", "schedule", "pay"]) {
+for (const tab of ["shifts", "clock", "training", "schedule", "pay", "assumptions", "sop"]) {
   await page.locator(`#tab-${tab}`).click();
   await axe(page, `zh ${tab} tab`);
 }
@@ -143,7 +143,7 @@ check((await p2.evaluate(() => getComputedStyle(document.documentElement).fontSi
 await p2.locator("#train-safety").click();
 await p2.waitForFunction(() => /Started training/.test(document.getElementById("status")!.textContent ?? ""));
 check((await p2.locator("#train-safety").innerText()) === "Finish and check in", "training check-in: Start turns into Finish and check in", await p2.locator("#status").innerText());
-for (const tab of ["shifts", "clock", "training", "schedule", "pay"]) {
+for (const tab of ["shifts", "clock", "training", "schedule", "pay", "assumptions", "sop"]) {
   await p2.locator(`#tab-${tab}`).click();
   const over = await p2.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check(over <= 0, `no sideways scrolling at 320 px with large text: ${tab}`, `overflow ${over}px`);
@@ -172,7 +172,7 @@ check(over3 <= 0, "200% zoom + large text, team schedule: no sideways scrolling"
 
 
 // ---------- 5. Every control, in Chinese and in English (hackathon rules 7 and 8) ----------
-const TABS = ["shifts", "clock", "training", "schedule", "pay"] as const;
+const TABS = ["shifts", "clock", "training", "schedule", "pay", "assumptions", "sop"] as const;
 const MODULES = ["safety", "hygiene", "barista", "delivery", "greeter"];
 // Stand-ins for the browser's speech engines, so the real mic button can be clicked and every outcome checked.
 const FAKE_VOICE = `(() => {
@@ -250,7 +250,7 @@ async function everyControl(lang: "zh" | "en") {
     ok(bad.length === 0, `${tab} tab: every word on screen and in screen-reader labels is ${T("Chinese", "English")}`, bad.slice(0, 12).join(" "));
   }
   // Negative control: a planted word in the other language must be caught.
-  await p.evaluate((w) => document.getElementById("h-pay")!.insertAdjacentHTML("afterend", `<span id="plant">${w}</span>`), T("Planted", "测试"));
+  await p.evaluate((w) => document.getElementById("title")!.insertAdjacentHTML("afterend", `<span id="plant">${w}</span>`), T("Planted", "测试"));
   ok((await foreignWords()).includes(T("Planted", "测试")), `the language check catches a planted ${T("English", "Chinese")} word`);
   await p.evaluate(() => document.getElementById("plant")!.remove());
   await p.locator("#tab-shifts").click();
@@ -368,7 +368,7 @@ async function everyControl(lang: "zh" | "en") {
   await c2.close();
 
   // Tabs.
-  const heads = { shifts: T("本周排班", "This week's shifts"), clock: T("上班打卡和下班打卡", "Clock in and clock out"), training: T("在线培训", "Online training"), schedule: T("全部排班", "Team schedule"), pay: T("工时与工资", "Hours and pay") };
+  const heads = { shifts: T("本周排班", "This week's shifts"), clock: T("上班打卡和下班打卡", "Clock in and clock out"), training: T("在线培训", "Online training"), schedule: T("全部排班", "Team schedule"), pay: T("工时与工资", "Hours and pay"), assumptions: T("假设与数字说明", "Assumptions and how the numbers work"), sop: T("实施流程", "Rollout SOP") };
   for (const tab of TABS) {
     await p.locator(`#tab-${tab}`).click();
     ok((await p.getAttribute(`#tab-${tab}`, "aria-selected")) === "true" && (await p.locator(`#h-${tab}`).innerText()).includes(heads[tab]) && (await p.locator("[role=tabpanel]:not([hidden])").count()) === 1,

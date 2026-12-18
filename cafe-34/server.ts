@@ -2,7 +2,7 @@
 // Run from app/: node --import tsx cafe-34/server.ts
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
-import { buildSchedule, validateSchedule, plannedHours, weekDates, DAYS, type Cafe, type Staff, type Shift, type Gap, type Day } from "./src/scheduler.ts";
+import { buildSchedule, validateSchedule, plannedHours, weekDates, neededMinutesPerDay, DAYS, type Cafe, type Staff, type Shift, type Gap, type Day } from "./src/scheduler.ts";
 import { paySheet, clockIn, clockOut, startTraining, finishTraining, yuan, hoursText, type Entry } from "./src/pay.ts";
 
 const ROOT = new URL(".", import.meta.url).pathname;
@@ -69,6 +69,9 @@ function bootstrap() {
     schedule: { shifts: state.shifts, gaps: state.gaps, violations: validateSchedule(staff, cafe, state.shifts), plan, builtAt: state.builtAt },
     pay,
     entries: state.entries,
+    // How each hourly rate was set (from the profile at hire): robots the person could run, mentor or not.
+    rateBasis: Object.fromEntries(baseStaff.map((s) => [s.id, { robots: cafe.stations.filter((st) => !st.hours && st.requires.every((m) => s.training.includes(m))).length, mentor: cafe.payPolicy?.mentors.includes(s.id) ?? false }])),
+    neededMinutesPerDay: neededMinutesPerDay(cafe),
   };
 }
 

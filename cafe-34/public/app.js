@@ -1,6 +1,7 @@
 // Order #34 page logic. Plain ES modules, no framework, no build step.
 import { t } from "./i18n.js";
 import { parseCommand } from "./commands.js";
+import { ASSUMPTIONS, SOP } from "./content.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -9,7 +10,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(`cafe34.${k}`, v); } catch { /* private mode */ } },
 };
 const params = new URLSearchParams(location.search);
-const TABS = ["shifts", "clock", "training", "schedule", "pay"];
+const TABS = ["shifts", "clock", "training", "schedule", "pay", "assumptions", "sop"];
 const TZ = "Asia/Shanghai";
 const ui = {
   lang: params.get("lang") || store.get("lang") || "zh",
@@ -58,6 +59,15 @@ function nextShiftText(s = meStaff()) {
   const nx = mine.find((x) => at(x, "start") > now);
   if (nx) return tr("nextShift", { day: tr(nx.day), date: fmtDate(nx.date), start: nx.start, end: nx.end, station: stationName(nx.station) });
   return tr("noNext");
+}
+const PP = () => data.cafe.payPolicy;
+function rateWhy(s = meStaff()) {
+  const b = data.rateBasis[s.id];
+  return tr("rateWhy", { rate: s.hourlyRate, base: PP().baseRate, per: PP().perStation, n: b.robots, mentor: b.mentor ? tr("mentorPart", { bonus: PP().mentorBonus }) : "" });
+}
+function workingText(s, r) {
+  const b = data.rateBasis[s.id];
+  return tr("working", { min: r.totalMinutes, rate: yuan(r.hourlyRateFen), pay: yuan(r.payFen), base: PP().baseRate, per: PP().perStation, n: b.robots, mentor: b.mentor ? `+${PP().mentorBonus}` : "" });
 }
 function totalText(s = meStaff()) {
   const p = data.schedule.plan.find((x) => x.staffId === s.id);
@@ -113,6 +123,8 @@ function render() {
   $("panel-training").innerHTML = renderTraining();
   $("panel-schedule").innerHTML = renderSchedule();
   $("panel-pay").innerHTML = renderPay();
+  $("panel-assumptions").innerHTML = renderAssumptions();
+  $("panel-sop").innerHTML = renderSop();
   document.querySelectorAll("table.rtable").forEach(tableRoles);
   if (activeId && document.activeElement?.id !== activeId) $(activeId)?.focus();
 }
@@ -138,7 +150,9 @@ function renderShifts() {
   const dates = data.week.dates;
   let h = `<h2 id="h-shifts" tabindex="-1">${esc(tr("myShiftsH", { name: L(s.name) }))}</h2>`;
   h += `<p class="muted">${esc(tr("weekRange", { from: fmtDate(dates.mon), to: fmtDate(dates.sun) }))}</p>`;
-  h += `<div class="card"><p class="big">${esc(nextShiftText(s))}</p><p>${esc(totalText(s))}</p></div>`;
+  const plan = data.schedule.plan.find((x) => x.staffId === s.id);
+  h += `<div class="card"><p class="big">${esc(nextShiftText(s))}</p><p>${esc(totalText(s))}</p>
+    <p class="muted" id="why-shifts">${esc(tr("planWhy", { min: plan.minutes, rate: s.hourlyRate }))} ${esc(rateWhy(s))}</p></div>`;
   if (!mine.length) {
     h += `<p>${esc(tr("noShifts"))}</p>`;
     const miss = missingTraining(s);
@@ -161,7 +175,7 @@ function renderShifts() {
     const w = s.availability[d] ?? [];
     h += `<li><strong>${esc(tr(d))}</strong>${esc(tr("colon"))}${esc(w.length ? w.map(([a, b]) => range(a, b)).join(sep()) : tr("notAvailable"))}</li>`;
   }
-  h += `</ul><p>${esc(tr("weeklyLimit", { h: Math.min(s.maxWeeklyHours, 24) }))}</p>`;
+  h += `</ul><p>${esc(tr("weeklyLimit", { h: Math.min(s.maxWeeklyHours, 24) }))}</p><p class="muted">${esc(tr("capWhy", { cap: Math.min(s.maxWeeklyHours, 24), own: s.maxWeeklyHours }))}</p>`;
   if (mine.length && fits) h += `<p class="ok"><span aria-hidden="true">✓ </span>${esc(tr("availFit"))}</p>`;
   return h;
 }
@@ -180,7 +194,7 @@ function renderClock() {
     <div class="row clock-btns"><button type="button" id="btn-clock-in" class="primary">${esc(tr("clockIn"))}</button>
     <button type="button" id="btn-clock-out">${esc(tr("clockOut"))}</button></div></div>`;
   const todays = data.entries.filter((e) => e.staffId === s.id && shanghaiDate(Date.parse(e.start)) === data.today.date);
-  h += `<h3>${esc(tr("todayRecords"))}</h3>`;
+  h += `<h3>${esc(tr("todayRecords"))}</h3><p class="muted">${esc(tr("recWhy"))}</p>`;
   if (!todays.length) h += `<p>${esc(tr("noRecords"))}</p>`;
   else {
     h += `<ul class="plain">`;
@@ -226,6 +240,8 @@ function renderSchedule() {
   let h = `<h2 id="h-schedule" tabindex="-1">${esc(tr("schedH"))}</h2>`;
   const ok = !data.schedule.violations.length;
   h += `<div class="card"><p class="big ${ok ? "ok" : "gap"}">${ok ? '<span aria-hidden="true">✓ </span>' : ""}${esc(checkText())}</p>
+    <p id="coverage">${esc(coverageText())}</p>
+    <p class="muted">${esc(tr("peaksLine", { list: data.cafe.peaks.map((p) => `${L(p.name)} ${range(p.start, p.end)}`).join(sep()) }))}</p>
     <p class="muted">${esc(tr("rules", { open: data.cafe.open, close: data.cafe.close }))}</p>
     <button type="button" id="btn-rebuild">${esc(tr("rebuild"))}</button></div>`;
   h += `<table class="rtable"><caption>${esc(tr("schedCaption", { from: fmtDate(dates.mon), to: fmtDate(dates.sun) }))}</caption><thead><tr><th scope="col">${esc(tr("thDay"))}</th>`;
@@ -257,22 +273,51 @@ function renderSchedule() {
 function renderPay() {
   const s = meStaff();
   let h = `<h2 id="h-pay" tabindex="-1">${esc(tr("payH"))}</h2>`;
-  h += `<div class="card"><p class="big">${esc(myPayText(s))}</p><p class="muted">${esc(tr("payRule"))}</p></div>`;
-  const cols = ["thName", "thRate", "thPlanned", "thShift", "thTrain", "thTotal", "thPay", "thOpen"];
+  const mine = data.pay.rows.find((x) => x.staffId === s.id);
+  h += `<div class="card"><p class="big">${esc(myPayText(s))}</p><p id="why-pay">${esc(tr("payWhy", { min: mine.totalMinutes, rate: yuan(mine.hourlyRateFen), pay: yuan(mine.payFen) }))}</p>
+    <p class="muted">${esc(rateWhy(s))}</p><p class="muted">${esc(tr("payRule"))}</p></div>`;
+  const cols = ["thName", "thRate", "thPlanned", "thShift", "thTrain", "thTotal", "thPay", "thOpen", "thWorking"];
   h += `<table class="rtable"><caption>${esc(tr("payCaption"))}</caption><thead><tr>${cols.map((c, i) => `<th scope="col"${i ? ' class="num"' : ""}>${esc(tr(c))}</th>`).join("")}</tr></thead><tbody>`;
   for (const r of data.pay.rows) {
     const p = data.staff.find((x) => x.id === r.staffId);
     const plan = data.schedule.plan.find((x) => x.staffId === r.staffId);
-    const cells = [tr("perHour", { rate: yuan(r.hourlyRateFen) }), fmtDur(plan.minutes), fmtDur(r.shiftMinutes), fmtDur(r.trainingMinutes), fmtDur(r.totalMinutes), `¥${yuan(r.payFen)}`, String(r.openEntries)];
+    const cells = [tr("perHour", { rate: yuan(r.hourlyRateFen) }), fmtDur(plan.minutes), fmtDur(r.shiftMinutes), fmtDur(r.trainingMinutes), fmtDur(r.totalMinutes), `¥${yuan(r.payFen)}`, String(r.openEntries), workingText(p, r)];
     h += `<tr class="${r.staffId === ui.me ? "me-row" : ""}"><th scope="row">${esc(L(p.name))}</th>${cells.map((c, i) => `<td class="num" data-label="${esc(tr(cols[i + 1]))}">${esc(c)}</td>`).join("")}</tr>`;
   }
   const tot = data.pay.totals;
   const planned = data.schedule.plan.reduce((n, x) => n + x.minutes, 0);
   const shiftT = data.pay.rows.reduce((n, r) => n + r.shiftMinutes, 0);
   const trainT = data.pay.rows.reduce((n, r) => n + r.trainingMinutes, 0);
-  const foot = ["", fmtDur(planned), fmtDur(shiftT), fmtDur(trainT), fmtDur(tot.totalMinutes), `¥${yuan(tot.payFen)}`, String(tot.openEntries)];
+  const foot = ["", fmtDur(planned), fmtDur(shiftT), fmtDur(trainT), fmtDur(tot.totalMinutes), `¥${yuan(tot.payFen)}`, String(tot.openEntries), ""];
   h += `</tbody><tfoot><tr><th scope="row">${esc(tr("total"))}</th>${foot.map((c, i) => `<td class="num" data-label="${esc(tr(cols[i + 1]))}">${esc(c)}</td>`).join("")}</tr></tfoot></table>`;
+  const v = { base: PP().baseRate, per: PP().perStation, bonus: PP().mentorBonus };
+  h += `<h3>${esc(tr("colNotesH"))}</h3><ul class="plain">${["col_rate", "col_planned", "col_shift", "col_train", "col_total", "col_pay", "col_open", "col_sum"].map((k) => `<li>${esc(tr(k, v))}</li>`).join("")}</ul>`;
   h += `<p class="muted">${esc(tr("openNote"))}</p><p><a href="/api/paysheet.csv" download>${esc(tr("csv"))}</a></p>`;
+  return h;
+}
+
+function coverageText() {
+  const need = data.neededMinutesPerDay * data.cafe.days.length;
+  const done = data.schedule.shifts.reduce((n, x) => n + x.minutes, 0);
+  const gapMin = data.schedule.gaps.reduce((n, g) => n + toMin(g.end) - toMin(g.start), 0);
+  return tr("coverage", { pct: ((done / need) * 100).toFixed(1), done: fmtDur(done), need: fmtDur(need), perDay: fmtDur(data.neededMinutesPerDay), gaps: data.schedule.gaps.length, gapTime: fmtDur(gapMin) });
+}
+
+function renderAssumptions() {
+  const fill = (s) => s.replace(/\{(\w+)\}/g, (_, k) => ({ base: PP().baseRate, per: PP().perStation, bonus: PP().mentorBonus, perDay: fmtDur(data.neededMinutesPerDay), week: fmtDur(data.neededMinutesPerDay * data.cafe.days.length) })[k] ?? `{${k}}`);
+  let h = `<h2 id="h-assumptions" tabindex="-1">${esc(tr("assumpH"))}</h2><p>${esc(tr("assumpIntro"))}</p><ul class="plain">`;
+  for (const a of ASSUMPTIONS[ui.lang]) h += `<li><span class="badge todo">${esc(a.tag)}</span> <strong>${esc(a.title)}</strong>${esc(tr("colon"))}${esc(fill(a.body))}</li>`;
+  return `${h}</ul>`;
+}
+
+function renderSop() {
+  const s = SOP[ui.lang];
+  let h = `<h2 id="h-sop" tabindex="-1">${esc(tr("sopH"))}</h2><p>${esc(s.intro)}</p>`;
+  for (const ph of s.phases) {
+    h += `<div class="card"><h3>${esc(ph.name)}</h3><dl class="sop">`;
+    for (const k of ["when", "steps", "cafe", "us", "staff", "deliver", "check"]) h += `<dt>${esc(s.labels[k])}</dt><dd>${esc(ph[k])}</dd>`;
+    h += `</dl></div>`;
+  }
   return h;
 }
 

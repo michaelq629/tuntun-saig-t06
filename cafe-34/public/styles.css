@@ -156,3 +156,8 @@ tr.me-row th, tr.me-row td { background: var(--warn-bg); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { [role="tab"][aria-selected="true"], button[aria-pressed="true"] { border: 0.2rem solid Highlight; } }
+
+.sop { display: grid; grid-template-columns: minmax(6rem, max-content) 1fr; gap: 0.3rem 1rem; margin: 0; }
+.sop dt { font-weight: 700; }
+.sop dd { margin: 0; }
+@media (max-width: 40em) { .sop { grid-template-columns: 1fr; } .sop dd { margin-bottom: 0.4rem; } }
