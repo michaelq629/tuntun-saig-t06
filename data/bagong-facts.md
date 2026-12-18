@@ -1,105 +1,105 @@
 # Bagong House (巴公房子) fact sheet
 
-As of 2026-12-17. Source tags: [src:wiki-zh] = https://zh.wikipedia.org/wiki/巴公房子 ; [src:xinhua] = https://www.xinhuanet.com/politics/2020-11/30/c_1126802477.htm (Xinhua, 2020-11-30) ; [src:jiemian] = https://www.jiemian.com/article/12115880.html (Jiemian News, 2024-12-13) ; [src:cnr] = https://china.huanqiu.com/article/4OvJAq7S6Li (CNR report via Huanqiu, Oct 2025) ; [src:chinadaily] = https://global.chinadaily.com.cn/a/202607/02/WS6a43a016a310986e2b462bcc.html (China Daily, 2026-07-02) ; [src:chinawriter] = https://www.chinawriter.com.cn/n1/2026/0205/c404019-40660192.html (China Writers Association site 中国作家网, essay, 2026-02-05) ; [src:wa] = https://worldarchitecture.org/architecture-projects/pzvnm/the-renovation-and-adaptive-reuse-of-the-panoff-mansion-project-pages.html (World Architecture: Panoff Mansion restoration project) ; [src:tripedia] = https://chinatripedia.com/?p=14828 (China Tripedia travel guide) ; [src:163] = https://c.m.163.com/news/a/K81OR08L0528NCP7.html (NetEase 网易 self-media travel blog, 2025-09, weak) ; [src:ctrip] = https://hotels.ctrip.com/hotels/124576571.html (Ctrip hotel listing) ; [src:trip] = https://au.trip.com/hotels/wuhan-hotel-detail-124576571/hotel (Trip.com hotel listing) ; [src:wiki-dazhi] = https://en.wikipedia.org/wiki/Dazhi_Road_station ; [src:wiki-l2] = https://en.wikipedia.org/wiki/Line_2_(Wuhan_Metro) ; [src:wiki-l4] = https://en.wikipedia.org/wiki/Line_4_(Wuhan_Metro) ; [src:wiki-wuhanstn] = https://en.wikipedia.org/wiki/Wuhan_railway_station . Where sources disagree, both versions are given and the conflict is listed at the bottom.
+As of 2026-12-18. Chinese sources first; Baidu Baike is the main one. Source tags: [src:baike] = https://baike.baidu.com/item/巴公房子/2453946 (百度百科 Baidu Baike: 巴公房子) ; [src:wiki-zh] = https://zh.wikipedia.org/wiki/巴公房子 (维基百科 Chinese Wikipedia: 巴公房子) ; [src:xinhua] = https://www.xinhuanet.com/politics/2020-11/30/c_1126802477.htm (新华网 Xinhua, 2020-11-30) ; [src:jiemian] = https://www.jiemian.com/article/12115880.html (界面新闻 Jiemian News, 2024-12-13) ; [src:cnr] = https://china.huanqiu.com/article/4OvJAq7S6Li (央广网 CNR, via 环球网, 2025-10-28) ; [src:chinawriter] = https://www.chinawriter.com.cn/n1/2026/0205/c404019-40660192.html (中国作家网 China Writers Association, essay, 2026-02) ; [src:ifeng-dt81] = https://i.ifeng.com/c/8x3W2Tf88Y8 (凤凰网 ifeng: 洞庭81) ; [src:163] = https://c.m.163.com/news/a/K81OR08L0528NCP7.html (网易号 NetEase self-media travel blog, 2025-09, weak) ; [src:ctrip] = https://hotels.ctrip.com/hotels/124576571.html (携程 Ctrip hotel listing, read 2026-12-17) ; [src:trip] = https://au.trip.com/hotels/wuhan-hotel-detail-124576571/hotel (Trip.com listing, used only for the English hotel name) ; [src:wiki-l2] = https://zh.wikipedia.org/wiki/武汉轨道交通2号线 (维基百科: 武汉轨道交通2号线 Metro Line 2) ; [src:wiki-dazhi] = https://zh.wikipedia.org/wiki/大智路站 (维基百科: 大智路站 Dazhi Road station) ; [src:wiki-l4] = https://zh.wikipedia.org/wiki/武汉轨道交通4号线 (维基百科: 武汉轨道交通4号线 Metro Line 4) . Where sources disagree, both versions are given and the conflict is listed at the bottom.
 
 ## Names
-- Chinese name: 巴公房子. English spellings in use: Bagong House, Banov's House, Panoff Mansion. [src:wiki-zh] [src:chinadaily] [src:wa] [src:tripedia]
-- "Bagong" (巴公) is the local nickname of the Russian owners: "Big Bagong" (大巴公) and "Little Bagong" (小巴公). [src:xinhua] [src:tripedia]
-- The complex is two buildings: the "Big Bagong House" (大巴公房子) and the "Little Bagong House" (小巴公房子); the restoration calls them the J.K. Panoff Mansion and the Zeno Panoff Mansion and joined them with a doorway. [src:xinhua] [src:wa]
+- Chinese name: 巴公房子. English names in use: Bagong House, Banov's House, Panoff Mansion. [src:baike] [src:wiki-zh]
+- "Bagong" (巴公) is what Hankou people called the Russian owners, the Banov brothers: "Big Bagong" (大巴公) and "Little Bagong" (小巴公). [src:baike] [src:xinhua]
+- The complex is two joined buildings: "Big Bagong" (大巴公, on the Lanling Road 兰陵路 side) and "Little Bagong" (小巴公, on the Lihuangpi Road 黎黄陂路 side), with a triangular courtyard (天井) between them. [src:baike] [src:wiki-zh]
 
 ## Builders
-- Built by the Russian tea-merchant brothers J.K. Banov/Panoff (J·K·巴诺夫, "Big Bagong") and Zino Banov (齐诺·巴诺夫, "Little Bagong"). [src:xinhua] [src:tripedia]
-- J.K. Banov came to Hankou in 1869; in 1874 he co-founded the Fuchang (阜昌) tea firm; in 1896 he was elected to lead the Russian Concession municipal council. (single source) [src:tripedia]
-- J.K. Panoff bought riverside land in 1896, and part of it was used for the Bagong House apartment building. [src:chinawriter]
-- The brothers left Hankou in 1921. [src:tripedia] [src:163]
-- Design is credited to Kingdom & Co. (景明洋行) in one account and to an unnamed Russian engineer in another; the builder was Guangdachang construction firm (广大昌营造厂). [src:wiki-zh]
+- Built by the Russian tea-merchant brothers J.K. Banov (J·K·巴诺夫, "Big Bagong") and Zino Banov (齐诺·巴诺夫, "Little Bagong"). [src:baike] [src:xinhua]
+- J.K. Banov came to Hankou in 1869 (清同治八年), first worked at the Xintai firm (新泰洋行), and in 1874 joined the Fuchang (阜昌) tea business; his brother Zino came to Hankou and worked as a mechanic at Fuchang's brick-tea factory. [src:baike] [src:chinawriter]
+- After the Russian Concession was set up in 1896, J.K. Banov was elected to its municipal council; in 1902 he became Russian consul-general in Hankou. [src:chinawriter] [src:baike]
+- The brothers lived in Hankou for 52 years, from 1869 to 1921. [src:baike]
+- J.K. Banov is often said to have been a cousin of the last tsar, Nicholas II (尼古拉二世); this is a legend that cannot be confirmed. [src:chinawriter] [src:baike]
+- Builder: the Guangdachang construction firm (广大昌营造厂). The designer is given as Kingdom & Co. (景明洋行) in one account and as a Russian engineer in another. [src:wiki-zh]
 
 ## Dates
-- Built from 1909, finished in 1910, at a cost of 150,000 taels of silver. [src:wiki-zh] [src:chinawriter]
-- Finished in 1910. [src:xinhua] [src:jiemian] [src:cnr] [src:chinadaily] [src:tripedia]
-- A blog says work started in 1901 and finished in 1911, but also says a brick plaque on the building reads "1910". (single source) [src:163]
+- Banov paid 150,000 taels of silver (15万两白银) in 1909 to have it built; the Lanling Road side (Big Bagong) was finished first. [src:wiki-zh]
+- Finished in 1910 (清宣统二年). [src:baike] [src:xinhua] [src:jiemian]
+- A blog says work started in 1901 and finished in 1911. (single source) [src:163]
+- Timeline: 1910 finished; 1918 sold to the Canton Bank (广东银行); 1993 listed as a Grade I Wuhan Excellent Historic Building; 2016 residents moved out; 2019 put on China's World Heritage tentative list; restoration started in 2020; December 2021 listed as a Hubei provincial heritage site; 2023 restoration finished; 5 December 2024 opened as a hotel; Spring Festival 2025 opened to the public for the first time. [src:baike] [src:wiki-zh] [src:jiemian]
 
 ## Architecture
-- Russian-style apartment building. [src:wiki-zh] [src:tripedia]
-- Brick-and-timber structure; exposed red brick walls (清水红砖). [src:xinhua] [src:wa] [src:cnr]
-- Inside: wooden floors, wooden wainscoting and fireplaces for heating. [src:wiki-zh] [src:tripedia]
-- Floor plan is an acute triangle with a triangular inner courtyard; the sharp corner sits at a three-way street junction and has a tower room with a spire. [src:wiki-zh] [src:chinawriter]
-- The building sits between Dongting Street (洞庭街) and Poyang Street (鄱阳街), on the triangle between Lihuangpi Road (黎黄陂路) and Lanling Road (兰陵路). [src:xinhua] [src:163]
-- Floors: four above ground plus one basement level, about 15.8 m tall. [src:xinhua] [src:wiki-zh] [src:jiemian]
-- Original rooms: 220. [src:wiki-zh] [src:chinawriter] [src:tripedia]
-- Floor area of the main building: about 4,937 m² (nearly 5,000 m²). [src:wiki-zh] [src:chinawriter]
-- Both buildings together: about 12,330 m² [src:xinhua]; the restoration project gives a built area of 12,519 m² on a 2,681 m² site. [src:wa]
-- The original 10 wooden staircases were kept. [src:jiemian]
+- Style: early-modern classical revival (近代古典复兴式) with Byzantine influence, seen in its pilasters and arches. [src:baike]
+- Red brick, brick-and-timber structure; four floors above ground and one basement. [src:baike] [src:xinhua]
+- The whole building is a triangle with a triangular courtyard in the middle. Its sharp corner has a domed third-floor room shaped like a monk's cap, called the "Russian turban spire" (俄国缠头尖). [src:baike] [src:wiki-zh]
+- Built as apartments in self-contained units, each with its own entrance, bedrooms, a living room, a balcony, a bathroom and a kitchen. [src:baike]
+- About 15.8 m high, enclosed on three sides with entrances on all three streets: arched doorways on Poyang Street (鄱阳街), wooden doors on Lanling Road, and a carved entrance with Roman-style pilasters on Dongting Street (洞庭街). [src:baike]
+- Exposed red-brick walls (清水墙) of about 8,000 m²; at about 70 bricks per square metre that is roughly 560,000 red bricks. The base is grey stone. [src:baike]
+- All 10 original wooden staircases survive, with old and new handrail posts and treads side by side and the original carvings kept. [src:baike]
+- Floor area: close to 5,000 m² for the building. [src:baike] [src:wiki-zh]
 
 ## Uses over time
-- Built as high-end rental apartments for foreign staff of trading houses and banks; described as Wuhan's earliest high-end apartment building and the largest in Hankou at the time. [src:chinawriter] [src:chinadaily] [src:jiemian] [src:cnr]
-- 1918: sold to the Canton Bank (广东银行) for 180,000 taels of silver; later an asset of the Soong (T.V. Soong) family. [src:wiki-zh]
-- After 1949: state-owned, managed by the Jiang'an District housing office and used as ordinary housing. [src:wiki-zh] [src:chinadaily]
-- 2005: 138 households, nearly 500 residents. (single source) [src:wiki-zh]
-- A Shanghai-style barbershop operated in the building from the late 1920s until 2003. (single source) [src:chinawriter]
-- 2016: residents were moved out. [src:jiemian] [src:163]
-- It is an important surviving site of the China–Russia Tea Road (万里茶道). [src:jiemian] [src:wa]
+- Built as high-end rental apartments: Wuhan's earliest high-end apartment building, and the largest apartment building in Hankou at the time. [src:baike] [src:jiemian]
+- 1918: sold to the Canton Bank (广东银行) for 180,000 taels of silver; before the end of the civil war it belonged to the family of T.V. Soong (宋子文). [src:wiki-zh]
+- After 1949 it became ordinary housing; in 2005 it had 138 households, nearly 500 residents. (single source) [src:wiki-zh]
+- It was once home to more than 200 tenant households. [src:baike] [src:jiemian]
+- The writer Nie Hualing (聂华苓) recalled a fashionable "Shanghai Barbershop" (上海理发厅) at the fork of Liangyi Street (today's Dongting Street) in 1928; the essay's author places it at Bagong House's sharp corner and remembers it still there in the late 20th century. [src:chinawriter]
+- 2016: residents were moved out. [src:baike] [src:jiemian]
+- It is an important surviving site of the China–Russia Tea Road (中俄万里茶道) and a witness to Wuhan's urban history. [src:baike] [src:jiemian]
 
 ## Heritage status
-- 2019: put on China's Tentative List for World Cultural Heritage (中国世界文化遗产预备名单) by the National Cultural Heritage Administration. [src:jiemian]
-- 2021 (9 December): listed as a Hubei Provincial Cultural Heritage Protection Unit (湖北省文物保护单位). [src:wiki-zh] [src:jiemian]
-- Wuhan Excellent Historic Building (武汉市优秀历史建筑), Grade I protection. [src:wiki-zh] [src:xinhua]
+- 1993: listed in Wuhan's first group of Grade I Excellent Historic Buildings (武汉市首批一级优秀历史建筑). [src:baike]
+- 2019: put on China's Tentative List for World Cultural Heritage (中国世界文化遗产预备名单) by the National Cultural Heritage Administration. [src:baike] [src:jiemian]
+- December 2021: listed by the Hubei Provincial Government as one of the eighth group of Hubei provincial heritage sites (湖北省第八批省级文物保护单位). [src:baike]
 
 ## Restoration
-- Planning started in 2018; design by CITIC General Institute of Architectural Design and Research (中信建筑设计研究总院), lead architect Wang Xiang. [src:chinadaily] [src:wa]
-- Work started in 2020 (Xinhua, Nov 2020: aimed to open in 2021). [src:xinhua] [src:jiemian]
-- Principles: minimum intervention, "repair the old as old" (修旧如旧); more than 560,000 bricks were checked one by one; about 80 craftsmen worked on it. [src:chinadaily] [src:cnr]
-- May 2023: the facade restoration was finished. [src:jiemian]
-- 2023: the restoration project won a silver award (architecture) at the Berlin Design Awards. [src:cnr]
-- Two courtyards that were full of storage were reopened as public spaces: one for exhibitions and events, one a garden with cafes and restaurants. [src:chinadaily]
+- The protection, strengthening and interior renovation project started at the end of November 2020; at the time it was meant to open in 2021. [src:xinhua] [src:baike]
+- More than 80 craftsmen followed a "minimum intervention" rule and spent nearly a year repairing it "old as old" (修旧如旧); every red brick of the walls was cleaned and repaired by hand. [src:cnr]
+- 2023: the restoration project won a silver award for architecture at the Berlin Design Awards (柏林设计奖). [src:cnr]
+- 2023: the restoration work was finished. [src:baike]
 
 ## The hotel today
-- Name: Hotel Banov Townscape Wuhan (武汉风貌巴公邸酒店), often called 巴公邸. [src:ctrip] [src:trip] [src:jiemian]
-- Opened in December 2024. [src:jiemian] [src:wiki-zh]
+- Name: 武汉风貌巴公邸酒店, often called 巴公邸; English name: Hotel Banov Townscape Wuhan. [src:ctrip] [src:jiemian] [src:trip]
+- Opened as a hotel on 5 December 2024. [src:baike] [src:jiemian]
 - Run by the city townscape company (城市风貌公司) of Wuhan Culture & Tourism Group (武汉文旅集团). [src:jiemian]
-- 45 rooms, mostly suites, about 45 m² to 170 m², including three 170 m² Bagong suites. [src:jiemian] [src:chinadaily] [src:ctrip]
-- Listed address: No. 73 Dongting Street (洞庭街73号), Jiang'an District, Wuhan. [src:ctrip] [src:trip]
-- Check-in from 15:00, check-out by 12:00. [src:ctrip] [src:trip]
-- Breakfast: à la carte, Chinese and Western; Mon–Fri 07:00–10:00, Sat–Sun 07:00–10:30; price depends on what is ordered. [src:ctrip] [src:trip]
-- Front desk staffed 24 hours. Guests checking in must be 18 or older. [src:ctrip]
-- Pets are not allowed. [src:ctrip]
-- A deposit is required (third-party payment, cash, credit or debit card), refunded to the same method on check-out day. [src:ctrip]
-- No weddings, parties, gatherings or commercial shoots in rooms. [src:ctrip]
-- Cars usually cannot enter the pedestrian street; ask the hotel in advance about drop-off at the door. (single source, guest review) [src:ctrip]
-- Tea Road Exhibition Hall (万里茶道展览馆) on the ground floor: brick-tea moulds, Qing-dynasty tea knives and scales, and screens on the building's link to Hankou's tea port. Visitors could book a visit; the hotel area was open only to guests (as of Dec 2024). [src:jiemian] [src:chinadaily] [src:cnr]
-- The hotel has a bar, Bagong Little Tavern (巴公小酒馆). (single source) [src:163]
-- The nearby former Zhongyuan Cinema (中原电影院) was turned into a conference centre to go with the hotel. [src:wa]
+- Address on the hotel listing: No. 73 Dongting Street (洞庭街73号), Jiang'an District, Wuhan. [src:ctrip]
+- Layout: lobby, café and other public spaces on the ground floor, guest rooms from the second floor up, the courtyards open as public spaces, and the link between the two buildings used for a Tea Road exhibition. [src:baike]
+- 45 rooms, from 45 m² to 170 m², including three Bagong suites of about 170 m² each with a carved-ceiling living room, bedroom, dining room, study, walk-in closet and bathroom, looking down on Lihuangpi Road. [src:baike] [src:jiemian]
+- Big Bagong has a courtyard garden on the ground floor and a roof garden on the fourth-floor terrace. [src:baike]
+- Tea Road Exhibition Hall (万里茶道展览馆): two rooms on the ground floor by the Big Bagong courtyard, showing brick-tea moulds, Qing-dynasty tea knives and scales, with light shows on the building's link to Hankou's tea port. [src:baike]
+- Le Marchand (巴公小酒馆): the restaurant on the ground floor, with indoor tables and outdoor tables in the Little Bagong courtyard. [src:baike]
+- 1910Bar on the fourth floor: single-malt whisky, cocktails and snacks. [src:baike]
+- Facilities on the listing: café, gym (健身室), lobby bar, restaurant, bar, lift, free Wi-Fi in public areas, free luggage storage, taxi booking, concierge, porters, wake-up calls, a valuables safe at the front desk, room service, halal food, and paid laundry, dry cleaning and ironing. [src:ctrip]
+- Public areas are non-smoking and the floors are smoke-free. [src:ctrip]
+- Check-in after 15:00, check-out before 12:00. [src:ctrip]
+- Breakfast: ordered from a menu (单点), Chinese and Western; Monday–Friday 07:00–10:00, Saturday–Sunday 07:00–10:30; the price depends on what is ordered. [src:ctrip]
+- Front desk open 24 hours. The guest checking in must be 18 or older. Guests from any country are accepted. [src:ctrip]
+- Pets are not accepted, and the listing says service animals are not accepted either. [src:ctrip]
+- A deposit is taken (third-party payment, cash, credit or debit card) and refunded to the same method on check-out day. [src:ctrip]
+- Rooms cannot be used for weddings, parties, gatherings or commercial shoots. [src:ctrip]
+- The street outside is pedestrian and cars usually cannot drive in; a guest review says that if you contact the hotel in advance, a car can be let through to the door. (single source, guest review) [src:ctrip]
 
 ## Nearby (distances from the hotel listing)
-- Lihuangpi Road (黎黄陂路): 310 m. [src:ctrip] [src:trip]
-- Site of the August 7 Conference (八七会议会址): 140 m. [src:trip]
-- Hankou Riverside / Hankou Jiangtan (汉口江滩): 970 m. [src:ctrip] [src:trip]
-- Jianghan Road Pedestrian Street (江汉路步行街): 1.4 km. [src:ctrip] [src:trip]
-- Other nearby sights named by a travel site (no distances): Hankow Customs / Jianghan Customs House (江汉关), Jiqing Street (吉庆街, late-night food), Zhongshan Park, Wuhan Art Museum. (single source) [src:tripedia]
-- Jiqing Street is next to Exit A of Dazhi Road metro station. [src:wiki-dazhi]
+- Site of the August 7 Conference (八七会议会址): right next door, beside the front of the building. [src:wiki-zh]
+- Lihuangpi Road (黎黄陂路): 310 m. [src:ctrip]
+- Hankou Riverside / Hankou Jiangtan (汉口江滩): 970 m. [src:ctrip]
+- Jianghan Road Pedestrian Street (江汉路步行街): 1.4 km. [src:ctrip]
+- Dongting 81 (洞庭81), also on Dongting Street (洞庭街), the street of the hotel's listed address: the grounds of the former French Consulate and the Zhou Cangbai Mansion (周苍柏公馆), opened to the public with art shows and coffee under old trees; it links Bagong House, Tongxingli (同兴里), Lihuangpi Road and the riverside. [src:ifeng-dt81]
 
 ## Metro and transport
-- Nearest metro: Dazhi Road (大智路) station, Lines 1 and 6, about 1.14 km. [src:trip] [src:wiki-dazhi]
-- Jianghan Road (江汉路) station, Lines 2 and 6, about 1.3 km. [src:ctrip] [src:trip] [src:wiki-l2]
-- Bus 313 stops at Poyang Street–Lanling Road (鄱阳街兰陵路站). (single source) [src:tripedia]
-- From Tianhe Airport (天河机场, about 27 km away): Metro Line 2 runs direct from Tianhe International Airport station to Jianghan Road station (16 stops), no change needed; then walk about 1.3 km. [src:wiki-l2] [src:trip]
-- From Hankou Railway Station (汉口站): Metro Line 2 direct to Jianghan Road (6 stops). [src:wiki-l2]
-- From Wuhan Railway Station (武汉站, Hongshan District): Line 4 from Wuhan Railway Station to Hongshan Square (洪山广场), change to Line 2 toward the airport, ride to Jianghan Road. [src:wiki-l4] [src:wiki-l2] [src:wiki-wuhanstn]
+- Nearest metro: Dazhi Road (大智路) station, Lines 1 and 6; from Line 6 Exit G it is about 1.2 km on foot. [src:baike] [src:wiki-dazhi]
+- Jianghan Road (江汉路) station, Lines 2 and 6, is about 1.3 km away. [src:ctrip] [src:wiki-l2]
+- From Tianhe Airport (天河机场): Metro Line 2 runs from Tianhe Airport station to Jianghan Road station on the same line, no change needed; then walk about 1.3 km. [src:wiki-l2] [src:ctrip]
+- From Hankou Railway Station (汉口火车站): Metro Line 2 to Jianghan Road station, same line, no change. [src:wiki-l2]
+- From Wuhan Railway Station (武汉站): Metro Line 4 to Hongshan Square (洪山广场), change to Line 2 toward Tianhe Airport, and ride to Jianghan Road. [src:wiki-l4] [src:wiki-l2]
 
 ## Conflicts between sources
-- Start of construction: 1909 [src:wiki-zh] [src:chinawriter] vs 1901 [src:163]. Completion: 1910 (most sources) vs 1911 [src:163]. Use 1910.
-- Floors: 4 above ground + 1 basement [src:xinhua] [src:jiemian] [src:wiki-zh body] vs "five floors" [src:tripedia] [src:wiki-zh lead]. Likely the same count read two ways; say "four floors plus a basement".
-- Street address: hotel listing says 73 Dongting Street [src:ctrip] [src:trip]; Wikipedia says 46–56 Poyang Street [src:wiki-zh]; a travel site says 86 Poyang Street [src:tripedia]; a blog says 17 Lihuangpi Road [src:163]. The building runs between both streets; give guests the hotel's 73 Dongting Street.
-- Reopening: hotel opened December 2024 [src:jiemian] [src:wiki-zh]; a blog says it reopened in early 2023 [src:163], which matches the facade being finished in May 2023 [src:jiemian], not the hotel opening.
-- Residents before restoration: 138 households / ~500 people in 2005 [src:wiki-zh]; "200+ tenant households" [src:jiemian]; "220 households" [src:163]; 437 rooms by 2018 [src:chinadaily].
-- Floor area: ~4,937 m² for the main building [src:wiki-zh] vs ~12,330 m² for both buildings [src:xinhua] vs 12,519 m² built area after restoration [src:wa].
-- Architect: Kingdom & Co. (景明洋行) vs an unnamed Russian engineer [src:wiki-zh].
+- Start of construction: 1909 [src:wiki-zh] vs 1901 [src:163]. Completion: 1910 [src:baike] [src:xinhua] [src:jiemian] vs 1911 [src:163]. Use 1910.
+- Floors: four above ground plus a basement [src:baike] [src:xinhua] vs "five floors" [src:wiki-zh]. Probably the same building counted two ways; say "four floors plus a basement".
+- Street address: the hotel listing says 73 Dongting Street (洞庭街73号) [src:ctrip]; Baidu Baike says 86 Poyang Street (鄱阳街86号) [src:baike]; Chinese Wikipedia says 46–56 Poyang Street [src:wiki-zh]. The building fills the block where Poyang Street, Dongting Street, Lanling Road and Lihuangpi Road meet; give guests the hotel's 73 Dongting Street.
+- Restoration start: end of 2020 [src:xinhua] [src:baike] vs 2021 [src:cnr].
+- Floor area: close to 5,000 m² for the building [src:baike] [src:wiki-zh] vs about 12,330 m² for the whole project [src:xinhua].
+- Residents before restoration: 138 households / nearly 500 people in 2005 [src:wiki-zh] vs "more than 200 tenant households" [src:baike] [src:jiemian].
+- Royal link: Baidu Baike's summary calls J.K. Banov a relative of Tsar Nicholas I, its history section says a cousin of Nicholas II [src:baike]; the China Writers essay calls the Nicholas II link a legend [src:chinawriter].
+- Architect: Kingdom & Co. (景明洋行) vs a Russian engineer [src:wiki-zh].
 
 ## Not found
-- Walking distance to the Jianghan Customs House (江汉关) and to Zhongshan Avenue (中山大道).
-- Walking time (minutes) from any metro station.
-- Opening hours and booking method for the Tea Road Exhibition Hall today (only "by appointment", Dec 2024).
-- Exact day the hotel opened (sources say "recently" in a 2024-12-13 article).
-- Hotel facilities beyond breakfast (gym, laundry, restaurant hours), parking fees, Wi-Fi.
-- Official hotel website or Wuhan government / 江岸区 / 文旅 page (Baidu Baike returned 403; no government page found).
+- Walking time in minutes from any metro station (only distances are given).
+- Current opening hours for the Tea Road Exhibition Hall, the restaurant and the bar.
+- Parking fees.
+- The Wi-Fi password.
 - Taxi times and fares from the airport or railway stations.
+- An official hotel website.

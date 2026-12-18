@@ -62,8 +62,14 @@ export class Handoffs {
     return r ? this.row(r) : null;
   }
 
-  list(limit = 50): Handoff[] {
-    return (this.db.prepare("select * from handoffs order by ts desc limit ?").all(limit) as Record<string, string | number>[]).map((r) => this.row(r));
+  // Every open request first (oldest waiting at the top would be lost otherwise), then the latest closed ones.
+  list(limit = 100): Handoff[] {
+    return (this.db.prepare("select * from handoffs order by status = 'done', ts desc limit ?").all(limit) as Record<string, string | number>[]).map((r) => this.row(r));
+  }
+
+  // One guest can have at most a few open requests, so a single phone cannot flood the desk.
+  openCount(person: string): number {
+    return Number((this.db.prepare("select count(*) as n from handoffs where person = ? and status != 'done'").get(person) as { n: number }).n);
   }
 
   update(id: string, patch: { status?: unknown; reply?: unknown }): Handoff | null {

@@ -948,7 +948,7 @@ export function parseBagongSheet(md: string): Fact[] {
     const url = m[2] ?? "";
     const u = new URL(url);
     const wiki = u.hostname.endsWith("wikipedia.org") ? `Wikipedia: ${decodeURIComponent(u.pathname.split("/").pop() ?? "").replace(/_/g, " ")}` : "";
-    named.set(m[1] ?? "", { label: wiki || (m[3] ? `${m[3]}` : u.hostname.replace(/^www\./, "")), url });
+    named.set(m[1] ?? "", { label: m[3] || wiki || u.hostname.replace(/^www\./, ""), url });
   }
   const facts: Fact[] = [];
   let section = "";

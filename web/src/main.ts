@@ -81,11 +81,14 @@ function route() {
 function withCitations(text: string, citations: Citation[]): DocumentFragment {
   const frag = document.createDocumentFragment();
   const parts = text.split(/(\[\d+\])/g);
+  let touching = false; // the last thing added was a source mark, with no text since
   for (const p of parts) {
     const m = p.match(/^\[(\d+)\]$/);
     const c = m ? citations.find((x) => x.n === Number(m[1])) : undefined;
     if (c) {
       const sup = el("sup");
+      if (touching) sup.append(",");
+      touching = true;
       const a = el("a", undefined, String(c.n));
       a.href = c.url;
       a.target = "_blank";
@@ -93,7 +96,10 @@ function withCitations(text: string, citations: Citation[]): DocumentFragment {
       a.title = c.label;
       sup.append(a);
       frag.append(sup);
-    } else if (!m) frag.append(p);
+    } else if (!m && p) {
+      frag.append(p);
+      touching = false;
+    }
   }
   return frag;
 }
@@ -370,6 +376,10 @@ async function sendDesk(room: string, note: string) {
   scrollDown();
   try {
     const res = await fetch("/api/handoff", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ room, note, lang, turns: history.slice(-6) }) });
+    if (res.status === 429) {
+      line.textContent = t("deskBusy");
+      return;
+    }
     if (!res.ok) throw new Error(String(res.status));
     const { id } = (await res.json()) as { id: string };
     let seen = "";

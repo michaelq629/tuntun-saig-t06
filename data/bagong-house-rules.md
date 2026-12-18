@@ -27,7 +27,7 @@ Drafted by the team for the SAIG #32 demo, as the task allows ("自己拟的住�
 - Please do not fix anything to the walls, and do not climb on old railings, window sills or the roof. [rules]
 - The old wooden staircases are steep; there is a lift for guests with heavy bags or limited mobility (ask the front desk). [rules]
 - Quiet hours are 22:00–08:00. [rules]
-- Pets are not allowed, except assistance dogs of any kind (guide dogs and other service dogs, 导盲犬等服务犬). [rules]
+- Pets are not allowed. The hotel's Ctrip listing also says service animals are not accepted; a guest who needs a guide dog or other service animal should contact the front desk in advance, before booking or arriving. [rules]
 - Laundry service: hand in a bag at the front desk before 10:00 and it comes back the same evening; prices are on the list in the room. [rules]
 - Visitors who are not staying may meet guests in the lobby and courtyard; they cannot stay in rooms after 22:00. [rules]
 - Housekeeping cleans rooms between 09:00 and 15:00; hang the "Do not disturb" sign if you would rather not. [rules]

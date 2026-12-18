@@ -18,7 +18,8 @@
     <div class="lang"><button data-l="en">EN</button><button data-l="zh">中文</button></div>
   </div>
   <div class="hero">
-    <div class="ava"><img src="/tuntun.png" alt="Tuntun"></div>
+    <div class="ava"><img src="/tuntun.png" alt="Tuntun (AI-generated image)"></div>
+    <span class="ailabel" data-t="aiImg"></span>
     <h1 data-t="hi"></h1>
     <p data-t="sub"></p>
   </div>
@@ -38,11 +39,12 @@
 <section class="screen" id="chat">
   <div class="chathead">
     <button class="icb" data-go="home" style="background:none" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="mini"><img src="/tuntun.png" alt=""></div>
+    <div class="mini"><img src="/tuntun.png" alt="AI-generated image"></div>
     <div class="who"><b data-t="name"></b><span data-t="online"></span></div>
     <button class="deskhead" type="button" data-desk>🛎️ <span data-t="desk"></span></button>
     <button class="icb" data-go="call" aria-label="Call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>
   </div>
+  <div class="aidisc" data-t="aiText"></div>
   <div class="msgs" id="msgs"></div>
   <form class="composer" data-form><div class="bar"><textarea name="q" data-ph="ask" rows="1" autocomplete="off" enterkeyhint="send"></textarea><button type="button" class="icb" data-go="call" aria-label="Voice"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="icb send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div><div class="left" id="left"></div></form>
 </section>

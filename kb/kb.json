@@ -1,6 +1,6 @@
 {
- "version": "a35a91222a",
- "builtAt": "2026-12-18T02:22:07.187Z",
+ "version": "1d4018f654",
+ "builtAt": "2026-12-18T02:47:19.207Z",
  "facts": [
   {
    "id": "organizer-dc46861c",
@@ -13602,399 +13602,351 @@
    ]
   },
   {
-   "id": "bagong-be48afcb",
+   "id": "bagong-daeec9df",
    "topic": "bagong",
-   "text": "Chinese name: 巴公房子. English spellings in use: Bagong House, Banov's House, Panoff Mansion.",
+   "text": "Chinese name: 巴公房子. English names in use: Bagong House, Banov's House, Panoff Mansion.",
    "sources": [
     {
-     "label": "Wikipedia: 巴公房子",
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    },
+    {
+     "label": "维基百科 Chinese Wikipedia: 巴公房子",
      "url": "https://zh.wikipedia.org/wiki/巴公房子"
-    },
-    {
-     "label": "China Daily, 2026-07-02",
-     "url": "https://global.chinadaily.com.cn/a/202607/02/WS6a43a016a310986e2b462bcc.html"
-    },
-    {
-     "label": "World Architecture: Panoff Mansion restoration project",
-     "url": "https://worldarchitecture.org/architecture-projects/pzvnm/the-renovation-and-adaptive-reuse-of-the-panoff-mansion-project-pages.html"
-    },
-    {
-     "label": "China Tripedia travel guide",
-     "url": "https://chinatripedia.com/?p=14828"
     }
    ]
   },
   {
-   "id": "bagong-43ef9c18",
+   "id": "bagong-b7eeabba",
    "topic": "bagong",
-   "text": "\"Bagong\" (巴公) is the local nickname of the Russian owners: \"Big Bagong\" (大巴公) and \"Little Bagong\" (小巴公).",
+   "text": "\"Bagong\" (巴公) is what Hankou people called the Russian owners, the Banov brothers: \"Big Bagong\" (大巴公) and \"Little Bagong\" (小巴公).",
    "sources": [
     {
-     "label": "Xinhua, 2020-11-30",
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    },
+    {
+     "label": "新华网 Xinhua, 2020-11-30",
      "url": "https://www.xinhuanet.com/politics/2020-11/30/c_1126802477.htm"
-    },
-    {
-     "label": "China Tripedia travel guide",
-     "url": "https://chinatripedia.com/?p=14828"
     }
    ]
   },
   {
-   "id": "bagong-3a5b7083",
+   "id": "bagong-a37d1531",
    "topic": "bagong",
-   "text": "The complex is two buildings: the \"Big Bagong House\" (大巴公房子) and the \"Little Bagong House\" (小巴公房子); the restoration calls them the J.K. Panoff Mansion and the Zeno Panoff Mansion and joined them with a doorway.",
+   "text": "The complex is two joined buildings: \"Big Bagong\" (大巴公, on the Lanling Road 兰陵路 side) and \"Little Bagong\" (小巴公, on the Lihuangpi Road 黎黄陂路 side), with a triangular courtyard (天井) between them.",
    "sources": [
     {
-     "label": "Xinhua, 2020-11-30",
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    },
+    {
+     "label": "维基百科 Chinese Wikipedia: 巴公房子",
+     "url": "https://zh.wikipedia.org/wiki/巴公房子"
+    }
+   ]
+  },
+  {
+   "id": "bagong-f4b96b3c",
+   "topic": "bagong",
+   "text": "Built by the Russian tea-merchant brothers J.K. Banov (J·K·巴诺夫, \"Big Bagong\") and Zino Banov (齐诺·巴诺夫, \"Little Bagong\").",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    },
+    {
+     "label": "新华网 Xinhua, 2020-11-30",
      "url": "https://www.xinhuanet.com/politics/2020-11/30/c_1126802477.htm"
+    }
+   ]
+  },
+  {
+   "id": "bagong-9405aad7",
+   "topic": "bagong",
+   "text": "J.K. Banov came to Hankou in 1869 (清同治八年), first worked at the Xintai firm (新泰洋行), and in 1874 joined the Fuchang (阜昌) tea business; his brother Zino came to Hankou and worked as a mechanic at Fuchang's brick-tea factory.",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
     },
     {
-     "label": "World Architecture: Panoff Mansion restoration project",
-     "url": "https://worldarchitecture.org/architecture-projects/pzvnm/the-renovation-and-adaptive-reuse-of-the-panoff-mansion-project-pages.html"
-    }
-   ]
-  },
-  {
-   "id": "bagong-8ab04c52",
-   "topic": "bagong",
-   "text": "Built by the Russian tea-merchant brothers J.K. Banov/Panoff (J·K·巴诺夫, \"Big Bagong\") and Zino Banov (齐诺·巴诺夫, \"Little Bagong\").",
-   "sources": [
-    {
-     "label": "Xinhua, 2020-11-30",
-     "url": "https://www.xinhuanet.com/politics/2020-11/30/c_1126802477.htm"
-    },
-    {
-     "label": "China Tripedia travel guide",
-     "url": "https://chinatripedia.com/?p=14828"
-    }
-   ]
-  },
-  {
-   "id": "bagong-e40e05d9",
-   "topic": "bagong",
-   "text": "J.K. Banov came to Hankou in 1869; in 1874 he co-founded the Fuchang (阜昌) tea firm; in 1896 he was elected to lead the Russian Concession municipal council. (single source)",
-   "sources": [
-    {
-     "label": "China Tripedia travel guide",
-     "url": "https://chinatripedia.com/?p=14828"
-    }
-   ]
-  },
-  {
-   "id": "bagong-2e87497d",
-   "topic": "bagong",
-   "text": "J.K. Panoff bought riverside land in 1896, and part of it was used for the Bagong House apartment building.",
-   "sources": [
-    {
-     "label": "China Writers Association site 中国作家网, essay, 2026-02-05",
+     "label": "中国作家网 China Writers Association, essay, 2026-02",
      "url": "https://www.chinawriter.com.cn/n1/2026/0205/c404019-40660192.html"
     }
    ]
   },
   {
-   "id": "bagong-df952e8a",
+   "id": "bagong-951320c9",
    "topic": "bagong",
-   "text": "The brothers left Hankou in 1921.",
+   "text": "After the Russian Concession was set up in 1896, J.K. Banov was elected to its municipal council; in 1902 he became Russian consul-general in Hankou.",
    "sources": [
     {
-     "label": "China Tripedia travel guide",
-     "url": "https://chinatripedia.com/?p=14828"
+     "label": "中国作家网 China Writers Association, essay, 2026-02",
+     "url": "https://www.chinawriter.com.cn/n1/2026/0205/c404019-40660192.html"
     },
     {
-     "label": "NetEase 网易 self-media travel blog, 2025-09, weak",
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    }
+   ]
+  },
+  {
+   "id": "bagong-3582ba34",
+   "topic": "bagong",
+   "text": "The brothers lived in Hankou for 52 years, from 1869 to 1921.",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    }
+   ]
+  },
+  {
+   "id": "bagong-f3296d50",
+   "topic": "bagong",
+   "text": "J.K. Banov is often said to have been a cousin of the last tsar, Nicholas II (尼古拉二世); this is a legend that cannot be confirmed.",
+   "sources": [
+    {
+     "label": "中国作家网 China Writers Association, essay, 2026-02",
+     "url": "https://www.chinawriter.com.cn/n1/2026/0205/c404019-40660192.html"
+    },
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    }
+   ]
+  },
+  {
+   "id": "bagong-0f1c6288",
+   "topic": "bagong",
+   "text": "Builder: the Guangdachang construction firm (广大昌营造厂). The designer is given as Kingdom & Co. (景明洋行) in one account and as a Russian engineer in another.",
+   "sources": [
+    {
+     "label": "维基百科 Chinese Wikipedia: 巴公房子",
+     "url": "https://zh.wikipedia.org/wiki/巴公房子"
+    }
+   ]
+  },
+  {
+   "id": "bagong-f74b3245",
+   "topic": "bagong",
+   "text": "Banov paid 150,000 taels of silver (15万两白银) in 1909 to have it built; the Lanling Road side (Big Bagong) was finished first.",
+   "sources": [
+    {
+     "label": "维基百科 Chinese Wikipedia: 巴公房子",
+     "url": "https://zh.wikipedia.org/wiki/巴公房子"
+    }
+   ]
+  },
+  {
+   "id": "bagong-c88308a2",
+   "topic": "bagong",
+   "text": "Finished in 1910 (清宣统二年).",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    },
+    {
+     "label": "新华网 Xinhua, 2020-11-30",
+     "url": "https://www.xinhuanet.com/politics/2020-11/30/c_1126802477.htm"
+    },
+    {
+     "label": "界面新闻 Jiemian News, 2024-12-13",
+     "url": "https://www.jiemian.com/article/12115880.html"
+    }
+   ]
+  },
+  {
+   "id": "bagong-98b4cb45",
+   "topic": "bagong",
+   "text": "A blog says work started in 1901 and finished in 1911. (single source)",
+   "sources": [
+    {
+     "label": "网易号 NetEase self-media travel blog, 2025-09, weak",
      "url": "https://c.m.163.com/news/a/K81OR08L0528NCP7.html"
     }
    ]
   },
   {
-   "id": "bagong-d4289b5f",
+   "id": "bagong-21670eb1",
    "topic": "bagong",
-   "text": "Design is credited to Kingdom & Co. (景明洋行) in one account and to an unnamed Russian engineer in another; the builder was Guangdachang construction firm (广大昌营造厂).",
+   "text": "Timeline: 1910 finished; 1918 sold to the Canton Bank (广东银行); 1993 listed as a Grade I Wuhan Excellent Historic Building; 2016 residents moved out; 2019 put on China's World Heritage tentative list; restoration started in 2020; December 2021 listed as a Hubei provincial heritage site; 2023 restoration finished; 5 December 2024 opened as a hotel; Spring Festival 2025 opened to the public for the first time.",
    "sources": [
     {
-     "label": "Wikipedia: 巴公房子",
-     "url": "https://zh.wikipedia.org/wiki/巴公房子"
-    }
-   ]
-  },
-  {
-   "id": "bagong-816e3b57",
-   "topic": "bagong",
-   "text": "Built from 1909, finished in 1910, at a cost of 150,000 taels of silver.",
-   "sources": [
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    },
     {
-     "label": "Wikipedia: 巴公房子",
+     "label": "维基百科 Chinese Wikipedia: 巴公房子",
      "url": "https://zh.wikipedia.org/wiki/巴公房子"
     },
     {
-     "label": "China Writers Association site 中国作家网, essay, 2026-02-05",
-     "url": "https://www.chinawriter.com.cn/n1/2026/0205/c404019-40660192.html"
-    }
-   ]
-  },
-  {
-   "id": "bagong-163eb1d8",
-   "topic": "bagong",
-   "text": "Finished in 1910.",
-   "sources": [
-    {
-     "label": "Xinhua, 2020-11-30",
-     "url": "https://www.xinhuanet.com/politics/2020-11/30/c_1126802477.htm"
-    },
-    {
-     "label": "Jiemian News, 2024-12-13",
-     "url": "https://www.jiemian.com/article/12115880.html"
-    },
-    {
-     "label": "CNR report via Huanqiu, Oct 2025",
-     "url": "https://china.huanqiu.com/article/4OvJAq7S6Li"
-    },
-    {
-     "label": "China Daily, 2026-07-02",
-     "url": "https://global.chinadaily.com.cn/a/202607/02/WS6a43a016a310986e2b462bcc.html"
-    },
-    {
-     "label": "China Tripedia travel guide",
-     "url": "https://chinatripedia.com/?p=14828"
-    }
-   ]
-  },
-  {
-   "id": "bagong-9a06484b",
-   "topic": "bagong",
-   "text": "A blog says work started in 1901 and finished in 1911, but also says a brick plaque on the building reads \"1910\". (single source)",
-   "sources": [
-    {
-     "label": "NetEase 网易 self-media travel blog, 2025-09, weak",
-     "url": "https://c.m.163.com/news/a/K81OR08L0528NCP7.html"
-    }
-   ]
-  },
-  {
-   "id": "bagong-e09a6a5b",
-   "topic": "bagong",
-   "text": "Russian-style apartment building.",
-   "sources": [
-    {
-     "label": "Wikipedia: 巴公房子",
-     "url": "https://zh.wikipedia.org/wiki/巴公房子"
-    },
-    {
-     "label": "China Tripedia travel guide",
-     "url": "https://chinatripedia.com/?p=14828"
-    }
-   ]
-  },
-  {
-   "id": "bagong-21f57f2b",
-   "topic": "bagong",
-   "text": "Brick-and-timber structure; exposed red brick walls (清水红砖).",
-   "sources": [
-    {
-     "label": "Xinhua, 2020-11-30",
-     "url": "https://www.xinhuanet.com/politics/2020-11/30/c_1126802477.htm"
-    },
-    {
-     "label": "World Architecture: Panoff Mansion restoration project",
-     "url": "https://worldarchitecture.org/architecture-projects/pzvnm/the-renovation-and-adaptive-reuse-of-the-panoff-mansion-project-pages.html"
-    },
-    {
-     "label": "CNR report via Huanqiu, Oct 2025",
-     "url": "https://china.huanqiu.com/article/4OvJAq7S6Li"
-    }
-   ]
-  },
-  {
-   "id": "bagong-6842388e",
-   "topic": "bagong",
-   "text": "Inside: wooden floors, wooden wainscoting and fireplaces for heating.",
-   "sources": [
-    {
-     "label": "Wikipedia: 巴公房子",
-     "url": "https://zh.wikipedia.org/wiki/巴公房子"
-    },
-    {
-     "label": "China Tripedia travel guide",
-     "url": "https://chinatripedia.com/?p=14828"
-    }
-   ]
-  },
-  {
-   "id": "bagong-c27fa33c",
-   "topic": "bagong",
-   "text": "Floor plan is an acute triangle with a triangular inner courtyard; the sharp corner sits at a three-way street junction and has a tower room with a spire.",
-   "sources": [
-    {
-     "label": "Wikipedia: 巴公房子",
-     "url": "https://zh.wikipedia.org/wiki/巴公房子"
-    },
-    {
-     "label": "China Writers Association site 中国作家网, essay, 2026-02-05",
-     "url": "https://www.chinawriter.com.cn/n1/2026/0205/c404019-40660192.html"
-    }
-   ]
-  },
-  {
-   "id": "bagong-c7401a85",
-   "topic": "bagong",
-   "text": "The building sits between Dongting Street (洞庭街) and Poyang Street (鄱阳街), on the triangle between Lihuangpi Road (黎黄陂路) and Lanling Road (兰陵路).",
-   "sources": [
-    {
-     "label": "Xinhua, 2020-11-30",
-     "url": "https://www.xinhuanet.com/politics/2020-11/30/c_1126802477.htm"
-    },
-    {
-     "label": "NetEase 网易 self-media travel blog, 2025-09, weak",
-     "url": "https://c.m.163.com/news/a/K81OR08L0528NCP7.html"
-    }
-   ]
-  },
-  {
-   "id": "bagong-3235c257",
-   "topic": "bagong",
-   "text": "Floors: four above ground plus one basement level, about 15.8 m tall.",
-   "sources": [
-    {
-     "label": "Xinhua, 2020-11-30",
-     "url": "https://www.xinhuanet.com/politics/2020-11/30/c_1126802477.htm"
-    },
-    {
-     "label": "Wikipedia: 巴公房子",
-     "url": "https://zh.wikipedia.org/wiki/巴公房子"
-    },
-    {
-     "label": "Jiemian News, 2024-12-13",
+     "label": "界面新闻 Jiemian News, 2024-12-13",
      "url": "https://www.jiemian.com/article/12115880.html"
     }
    ]
   },
   {
-   "id": "bagong-67b23fb4",
+   "id": "bagong-e5dc4eb3",
    "topic": "bagong",
-   "text": "Original rooms: 220.",
+   "text": "Style: early-modern classical revival (近代古典复兴式) with Byzantine influence, seen in its pilasters and arches.",
    "sources": [
     {
-     "label": "Wikipedia: 巴公房子",
-     "url": "https://zh.wikipedia.org/wiki/巴公房子"
-    },
-    {
-     "label": "China Writers Association site 中国作家网, essay, 2026-02-05",
-     "url": "https://www.chinawriter.com.cn/n1/2026/0205/c404019-40660192.html"
-    },
-    {
-     "label": "China Tripedia travel guide",
-     "url": "https://chinatripedia.com/?p=14828"
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
     }
    ]
   },
   {
-   "id": "bagong-e90889fd",
+   "id": "bagong-b418f092",
    "topic": "bagong",
-   "text": "Floor area of the main building: about 4,937 m² (nearly 5,000 m²).",
+   "text": "Red brick, brick-and-timber structure; four floors above ground and one basement.",
    "sources": [
     {
-     "label": "Wikipedia: 巴公房子",
-     "url": "https://zh.wikipedia.org/wiki/巴公房子"
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
     },
     {
-     "label": "China Writers Association site 中国作家网, essay, 2026-02-05",
-     "url": "https://www.chinawriter.com.cn/n1/2026/0205/c404019-40660192.html"
-    }
-   ]
-  },
-  {
-   "id": "bagong-1130287e",
-   "topic": "bagong",
-   "text": "Both buildings together: about 12,330 m²; the restoration project gives a built area of 12,519 m² on a 2,681 m² site.",
-   "sources": [
-    {
-     "label": "Xinhua, 2020-11-30",
+     "label": "新华网 Xinhua, 2020-11-30",
      "url": "https://www.xinhuanet.com/politics/2020-11/30/c_1126802477.htm"
-    },
-    {
-     "label": "World Architecture: Panoff Mansion restoration project",
-     "url": "https://worldarchitecture.org/architecture-projects/pzvnm/the-renovation-and-adaptive-reuse-of-the-panoff-mansion-project-pages.html"
     }
    ]
   },
   {
-   "id": "bagong-853a20e8",
+   "id": "bagong-61aa9ee8",
    "topic": "bagong",
-   "text": "The original 10 wooden staircases were kept.",
+   "text": "The whole building is a triangle with a triangular courtyard in the middle. Its sharp corner has a domed third-floor room shaped like a monk's cap, called the \"Russian turban spire\" (俄国缠头尖).",
    "sources": [
     {
-     "label": "Jiemian News, 2024-12-13",
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    },
+    {
+     "label": "维基百科 Chinese Wikipedia: 巴公房子",
+     "url": "https://zh.wikipedia.org/wiki/巴公房子"
+    }
+   ]
+  },
+  {
+   "id": "bagong-cdf53ed4",
+   "topic": "bagong",
+   "text": "Built as apartments in self-contained units, each with its own entrance, bedrooms, a living room, a balcony, a bathroom and a kitchen.",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    }
+   ]
+  },
+  {
+   "id": "bagong-c318ff29",
+   "topic": "bagong",
+   "text": "About 15.8 m high, enclosed on three sides with entrances on all three streets: arched doorways on Poyang Street (鄱阳街), wooden doors on Lanling Road, and a carved entrance with Roman-style pilasters on Dongting Street (洞庭街).",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    }
+   ]
+  },
+  {
+   "id": "bagong-a337a5c6",
+   "topic": "bagong",
+   "text": "Exposed red-brick walls (清水墙) of about 8,000 m²; at about 70 bricks per square metre that is roughly 560,000 red bricks. The base is grey stone.",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    }
+   ]
+  },
+  {
+   "id": "bagong-6d089453",
+   "topic": "bagong",
+   "text": "All 10 original wooden staircases survive, with old and new handrail posts and treads side by side and the original carvings kept.",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    }
+   ]
+  },
+  {
+   "id": "bagong-b6865968",
+   "topic": "bagong",
+   "text": "Floor area: close to 5,000 m² for the building.",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    },
+    {
+     "label": "维基百科 Chinese Wikipedia: 巴公房子",
+     "url": "https://zh.wikipedia.org/wiki/巴公房子"
+    }
+   ]
+  },
+  {
+   "id": "bagong-a478b4ec",
+   "topic": "bagong",
+   "text": "Built as high-end rental apartments: Wuhan's earliest high-end apartment building, and the largest apartment building in Hankou at the time.",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    },
+    {
+     "label": "界面新闻 Jiemian News, 2024-12-13",
      "url": "https://www.jiemian.com/article/12115880.html"
     }
    ]
   },
   {
-   "id": "bagong-45131853",
+   "id": "bagong-3f3641f9",
    "topic": "bagong",
-   "text": "Built as high-end rental apartments for foreign staff of trading houses and banks; described as Wuhan's earliest high-end apartment building and the largest in Hankou at the time.",
+   "text": "1918: sold to the Canton Bank (广东银行) for 180,000 taels of silver; before the end of the civil war it belonged to the family of T.V. Soong (宋子文).",
    "sources": [
     {
-     "label": "China Writers Association site 中国作家网, essay, 2026-02-05",
-     "url": "https://www.chinawriter.com.cn/n1/2026/0205/c404019-40660192.html"
+     "label": "维基百科 Chinese Wikipedia: 巴公房子",
+     "url": "https://zh.wikipedia.org/wiki/巴公房子"
+    }
+   ]
+  },
+  {
+   "id": "bagong-eb9a2525",
+   "topic": "bagong",
+   "text": "After 1949 it became ordinary housing; in 2005 it had 138 households, nearly 500 residents. (single source)",
+   "sources": [
+    {
+     "label": "维基百科 Chinese Wikipedia: 巴公房子",
+     "url": "https://zh.wikipedia.org/wiki/巴公房子"
+    }
+   ]
+  },
+  {
+   "id": "bagong-bc99f245",
+   "topic": "bagong",
+   "text": "It was once home to more than 200 tenant households.",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
     },
     {
-     "label": "China Daily, 2026-07-02",
-     "url": "https://global.chinadaily.com.cn/a/202607/02/WS6a43a016a310986e2b462bcc.html"
-    },
-    {
-     "label": "Jiemian News, 2024-12-13",
+     "label": "界面新闻 Jiemian News, 2024-12-13",
      "url": "https://www.jiemian.com/article/12115880.html"
-    },
-    {
-     "label": "CNR report via Huanqiu, Oct 2025",
-     "url": "https://china.huanqiu.com/article/4OvJAq7S6Li"
     }
    ]
   },
   {
-   "id": "bagong-4595edc7",
+   "id": "bagong-21e668ab",
    "topic": "bagong",
-   "text": "1918: sold to the Canton Bank (广东银行) for 180,000 taels of silver; later an asset of the Soong (T.V. Soong) family.",
+   "text": "The writer Nie Hualing (聂华苓) recalled a fashionable \"Shanghai Barbershop\" (上海理发厅) at the fork of Liangyi Street (today's Dongting Street) in 1928; the essay's author places it at Bagong House's sharp corner and remembers it still there in the late 20th century.",
    "sources": [
     {
-     "label": "Wikipedia: 巴公房子",
-     "url": "https://zh.wikipedia.org/wiki/巴公房子"
-    }
-   ]
-  },
-  {
-   "id": "bagong-e665f57e",
-   "topic": "bagong",
-   "text": "After 1949: state-owned, managed by the Jiang'an District housing office and used as ordinary housing.",
-   "sources": [
-    {
-     "label": "Wikipedia: 巴公房子",
-     "url": "https://zh.wikipedia.org/wiki/巴公房子"
-    },
-    {
-     "label": "China Daily, 2026-07-02",
-     "url": "https://global.chinadaily.com.cn/a/202607/02/WS6a43a016a310986e2b462bcc.html"
-    }
-   ]
-  },
-  {
-   "id": "bagong-bf2292e4",
-   "topic": "bagong",
-   "text": "2005: 138 households, nearly 500 residents. (single source)",
-   "sources": [
-    {
-     "label": "Wikipedia: 巴公房子",
-     "url": "https://zh.wikipedia.org/wiki/巴公房子"
-    }
-   ]
-  },
-  {
-   "id": "bagong-4bf23548",
-   "topic": "bagong",
-   "text": "A Shanghai-style barbershop operated in the building from the late 1920s until 2003. (single source)",
-   "sources": [
-    {
-     "label": "China Writers Association site 中国作家网, essay, 2026-02-05",
+     "label": "中国作家网 China Writers Association, essay, 2026-02",
      "url": "https://www.chinawriter.com.cn/n1/2026/0205/c404019-40660192.html"
     }
    ]
@@ -14005,27 +13957,38 @@
    "text": "2016: residents were moved out.",
    "sources": [
     {
-     "label": "Jiemian News, 2024-12-13",
-     "url": "https://www.jiemian.com/article/12115880.html"
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
     },
     {
-     "label": "NetEase 网易 self-media travel blog, 2025-09, weak",
-     "url": "https://c.m.163.com/news/a/K81OR08L0528NCP7.html"
+     "label": "界面新闻 Jiemian News, 2024-12-13",
+     "url": "https://www.jiemian.com/article/12115880.html"
     }
    ]
   },
   {
-   "id": "bagong-f930f440",
+   "id": "bagong-d6ff49fd",
    "topic": "bagong",
-   "text": "It is an important surviving site of the China–Russia Tea Road (万里茶道).",
+   "text": "It is an important surviving site of the China–Russia Tea Road (中俄万里茶道) and a witness to Wuhan's urban history.",
    "sources": [
     {
-     "label": "Jiemian News, 2024-12-13",
-     "url": "https://www.jiemian.com/article/12115880.html"
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
     },
     {
-     "label": "World Architecture: Panoff Mansion restoration project",
-     "url": "https://worldarchitecture.org/architecture-projects/pzvnm/the-renovation-and-adaptive-reuse-of-the-panoff-mansion-project-pages.html"
+     "label": "界面新闻 Jiemian News, 2024-12-13",
+     "url": "https://www.jiemian.com/article/12115880.html"
+    }
+   ]
+  },
+  {
+   "id": "bagong-da90a762",
+   "topic": "bagong",
+   "text": "1993: listed in Wuhan's first group of Grade I Excellent Historic Buildings (武汉市首批一级优秀历史建筑).",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
     }
    ]
   },
@@ -14035,150 +13998,105 @@
    "text": "2019: put on China's Tentative List for World Cultural Heritage (中国世界文化遗产预备名单) by the National Cultural Heritage Administration.",
    "sources": [
     {
-     "label": "Jiemian News, 2024-12-13",
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    },
+    {
+     "label": "界面新闻 Jiemian News, 2024-12-13",
      "url": "https://www.jiemian.com/article/12115880.html"
     }
    ]
   },
   {
-   "id": "bagong-c6fd29d7",
+   "id": "bagong-5554dcd3",
    "topic": "bagong",
-   "text": "2021 (9 December): listed as a Hubei Provincial Cultural Heritage Protection Unit (湖北省文物保护单位).",
+   "text": "December 2021: listed by the Hubei Provincial Government as one of the eighth group of Hubei provincial heritage sites (湖北省第八批省级文物保护单位).",
    "sources": [
     {
-     "label": "Wikipedia: 巴公房子",
-     "url": "https://zh.wikipedia.org/wiki/巴公房子"
-    },
-    {
-     "label": "Jiemian News, 2024-12-13",
-     "url": "https://www.jiemian.com/article/12115880.html"
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
     }
    ]
   },
   {
-   "id": "bagong-14795ef3",
+   "id": "bagong-ed303dca",
    "topic": "bagong",
-   "text": "Wuhan Excellent Historic Building (武汉市优秀历史建筑), Grade I protection.",
+   "text": "The protection, strengthening and interior renovation project started at the end of November 2020; at the time it was meant to open in 2021.",
    "sources": [
     {
-     "label": "Wikipedia: 巴公房子",
-     "url": "https://zh.wikipedia.org/wiki/巴公房子"
-    },
-    {
-     "label": "Xinhua, 2020-11-30",
-     "url": "https://www.xinhuanet.com/politics/2020-11/30/c_1126802477.htm"
-    }
-   ]
-  },
-  {
-   "id": "bagong-af8a0c29",
-   "topic": "bagong",
-   "text": "Planning started in 2018; design by CITIC General Institute of Architectural Design and Research (中信建筑设计研究总院), lead architect Wang Xiang.",
-   "sources": [
-    {
-     "label": "China Daily, 2026-07-02",
-     "url": "https://global.chinadaily.com.cn/a/202607/02/WS6a43a016a310986e2b462bcc.html"
-    },
-    {
-     "label": "World Architecture: Panoff Mansion restoration project",
-     "url": "https://worldarchitecture.org/architecture-projects/pzvnm/the-renovation-and-adaptive-reuse-of-the-panoff-mansion-project-pages.html"
-    }
-   ]
-  },
-  {
-   "id": "bagong-040be687",
-   "topic": "bagong",
-   "text": "Work started in 2020 (Xinhua, Nov 2020: aimed to open in 2021).",
-   "sources": [
-    {
-     "label": "Xinhua, 2020-11-30",
+     "label": "新华网 Xinhua, 2020-11-30",
      "url": "https://www.xinhuanet.com/politics/2020-11/30/c_1126802477.htm"
     },
     {
-     "label": "Jiemian News, 2024-12-13",
-     "url": "https://www.jiemian.com/article/12115880.html"
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
     }
    ]
   },
   {
-   "id": "bagong-038fba08",
+   "id": "bagong-04bc4262",
    "topic": "bagong",
-   "text": "Principles: minimum intervention, \"repair the old as old\" (修旧如旧); more than 560,000 bricks were checked one by one; about 80 craftsmen worked on it.",
+   "text": "More than 80 craftsmen followed a \"minimum intervention\" rule and spent nearly a year repairing it \"old as old\" (修旧如旧); every red brick of the walls was cleaned and repaired by hand.",
    "sources": [
     {
-     "label": "China Daily, 2026-07-02",
-     "url": "https://global.chinadaily.com.cn/a/202607/02/WS6a43a016a310986e2b462bcc.html"
-    },
-    {
-     "label": "CNR report via Huanqiu, Oct 2025",
+     "label": "央广网 CNR, via 环球网, 2025-10-28",
      "url": "https://china.huanqiu.com/article/4OvJAq7S6Li"
     }
    ]
   },
   {
-   "id": "bagong-7f3cdbf6",
+   "id": "bagong-709f1cb2",
    "topic": "bagong",
-   "text": "May 2023: the facade restoration was finished.",
+   "text": "2023: the restoration project won a silver award for architecture at the Berlin Design Awards (柏林设计奖).",
    "sources": [
     {
-     "label": "Jiemian News, 2024-12-13",
-     "url": "https://www.jiemian.com/article/12115880.html"
-    }
-   ]
-  },
-  {
-   "id": "bagong-c576b2f2",
-   "topic": "bagong",
-   "text": "2023: the restoration project won a silver award (architecture) at the Berlin Design Awards.",
-   "sources": [
-    {
-     "label": "CNR report via Huanqiu, Oct 2025",
+     "label": "央广网 CNR, via 环球网, 2025-10-28",
      "url": "https://china.huanqiu.com/article/4OvJAq7S6Li"
     }
    ]
   },
   {
-   "id": "bagong-890644d8",
+   "id": "bagong-0cf8497d",
    "topic": "bagong",
-   "text": "Two courtyards that were full of storage were reopened as public spaces: one for exhibitions and events, one a garden with cafes and restaurants.",
+   "text": "2023: the restoration work was finished.",
    "sources": [
     {
-     "label": "China Daily, 2026-07-02",
-     "url": "https://global.chinadaily.com.cn/a/202607/02/WS6a43a016a310986e2b462bcc.html"
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
     }
    ]
   },
   {
-   "id": "bagong-13fd8384",
+   "id": "bagong-7a5d4329",
    "topic": "bagong",
-   "text": "Name: Hotel Banov Townscape Wuhan (武汉风貌巴公邸酒店), often called 巴公邸.",
+   "text": "Name: 武汉风貌巴公邸酒店, often called 巴公邸; English name: Hotel Banov Townscape Wuhan.",
    "sources": [
     {
-     "label": "Ctrip hotel listing",
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
      "url": "https://hotels.ctrip.com/hotels/124576571.html"
     },
     {
-     "label": "Trip.com hotel listing",
-     "url": "https://au.trip.com/hotels/wuhan-hotel-detail-124576571/hotel"
+     "label": "界面新闻 Jiemian News, 2024-12-13",
+     "url": "https://www.jiemian.com/article/12115880.html"
     },
     {
-     "label": "Jiemian News, 2024-12-13",
-     "url": "https://www.jiemian.com/article/12115880.html"
+     "label": "Trip.com listing, used only for the English hotel name",
+     "url": "https://au.trip.com/hotels/wuhan-hotel-detail-124576571/hotel"
     }
    ]
   },
   {
-   "id": "bagong-2299d487",
+   "id": "bagong-c5fb3954",
    "topic": "bagong",
-   "text": "Opened in December 2024.",
+   "text": "Opened as a hotel on 5 December 2024.",
    "sources": [
     {
-     "label": "Jiemian News, 2024-12-13",
-     "url": "https://www.jiemian.com/article/12115880.html"
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
     },
     {
-     "label": "Wikipedia: 巴公房子",
-     "url": "https://zh.wikipedia.org/wiki/巴公房子"
+     "label": "界面新闻 Jiemian News, 2024-12-13",
+     "url": "https://www.jiemian.com/article/12115880.html"
     }
    ]
   },
@@ -14188,168 +14106,199 @@
    "text": "Run by the city townscape company (城市风貌公司) of Wuhan Culture & Tourism Group (武汉文旅集团).",
    "sources": [
     {
-     "label": "Jiemian News, 2024-12-13",
+     "label": "界面新闻 Jiemian News, 2024-12-13",
      "url": "https://www.jiemian.com/article/12115880.html"
     }
    ]
   },
   {
-   "id": "bagong-43bb4756",
+   "id": "bagong-d0883929",
    "topic": "bagong",
-   "text": "45 rooms, mostly suites, about 45 m² to 170 m², including three 170 m² Bagong suites.",
+   "text": "Address on the hotel listing: No. 73 Dongting Street (洞庭街73号), Jiang'an District, Wuhan.",
    "sources": [
     {
-     "label": "Jiemian News, 2024-12-13",
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    }
+   ]
+  },
+  {
+   "id": "bagong-fdf5d5f0",
+   "topic": "bagong",
+   "text": "Layout: lobby, café and other public spaces on the ground floor, guest rooms from the second floor up, the courtyards open as public spaces, and the link between the two buildings used for a Tea Road exhibition.",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    }
+   ]
+  },
+  {
+   "id": "bagong-c22c1596",
+   "topic": "bagong",
+   "text": "45 rooms, from 45 m² to 170 m², including three Bagong suites of about 170 m² each with a carved-ceiling living room, bedroom, dining room, study, walk-in closet and bathroom, looking down on Lihuangpi Road.",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    },
+    {
+     "label": "界面新闻 Jiemian News, 2024-12-13",
      "url": "https://www.jiemian.com/article/12115880.html"
-    },
+    }
+   ]
+  },
+  {
+   "id": "bagong-cbe7d104",
+   "topic": "bagong",
+   "text": "Big Bagong has a courtyard garden on the ground floor and a roof garden on the fourth-floor terrace.",
+   "sources": [
     {
-     "label": "China Daily, 2026-07-02",
-     "url": "https://global.chinadaily.com.cn/a/202607/02/WS6a43a016a310986e2b462bcc.html"
-    },
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    }
+   ]
+  },
+  {
+   "id": "bagong-5c546a71",
+   "topic": "bagong",
+   "text": "Tea Road Exhibition Hall (万里茶道展览馆): two rooms on the ground floor by the Big Bagong courtyard, showing brick-tea moulds, Qing-dynasty tea knives and scales, with light shows on the building's link to Hankou's tea port.",
+   "sources": [
     {
-     "label": "Ctrip hotel listing",
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    }
+   ]
+  },
+  {
+   "id": "bagong-07e45474",
+   "topic": "bagong",
+   "text": "Le Marchand (巴公小酒馆): the restaurant on the ground floor, with indoor tables and outdoor tables in the Little Bagong courtyard.",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    }
+   ]
+  },
+  {
+   "id": "bagong-8ad8e8e5",
+   "topic": "bagong",
+   "text": "1910Bar on the fourth floor: single-malt whisky, cocktails and snacks.",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    }
+   ]
+  },
+  {
+   "id": "bagong-ac4043cd",
+   "topic": "bagong",
+   "text": "Facilities on the listing: café, gym (健身室), lobby bar, restaurant, bar, lift, free Wi-Fi in public areas, free luggage storage, taxi booking, concierge, porters, wake-up calls, a valuables safe at the front desk, room service, halal food, and paid laundry, dry cleaning and ironing.",
+   "sources": [
+    {
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
      "url": "https://hotels.ctrip.com/hotels/124576571.html"
     }
    ]
   },
   {
-   "id": "bagong-fedfd76f",
+   "id": "bagong-5137da28",
    "topic": "bagong",
-   "text": "Listed address: No. 73 Dongting Street (洞庭街73号), Jiang'an District, Wuhan.",
+   "text": "Public areas are non-smoking and the floors are smoke-free.",
    "sources": [
     {
-     "label": "Ctrip hotel listing",
-     "url": "https://hotels.ctrip.com/hotels/124576571.html"
-    },
-    {
-     "label": "Trip.com hotel listing",
-     "url": "https://au.trip.com/hotels/wuhan-hotel-detail-124576571/hotel"
-    }
-   ]
-  },
-  {
-   "id": "bagong-2e25cf93",
-   "topic": "bagong",
-   "text": "Check-in from 15:00, check-out by 12:00.",
-   "sources": [
-    {
-     "label": "Ctrip hotel listing",
-     "url": "https://hotels.ctrip.com/hotels/124576571.html"
-    },
-    {
-     "label": "Trip.com hotel listing",
-     "url": "https://au.trip.com/hotels/wuhan-hotel-detail-124576571/hotel"
-    }
-   ]
-  },
-  {
-   "id": "bagong-aac6d4bb",
-   "topic": "bagong",
-   "text": "Breakfast: à la carte, Chinese and Western; Mon–Fri 07:00–10:00, Sat–Sun 07:00–10:30; price depends on what is ordered.",
-   "sources": [
-    {
-     "label": "Ctrip hotel listing",
-     "url": "https://hotels.ctrip.com/hotels/124576571.html"
-    },
-    {
-     "label": "Trip.com hotel listing",
-     "url": "https://au.trip.com/hotels/wuhan-hotel-detail-124576571/hotel"
-    }
-   ]
-  },
-  {
-   "id": "bagong-957f1d9d",
-   "topic": "bagong",
-   "text": "Front desk staffed 24 hours. Guests checking in must be 18 or older.",
-   "sources": [
-    {
-     "label": "Ctrip hotel listing",
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
      "url": "https://hotels.ctrip.com/hotels/124576571.html"
     }
    ]
   },
   {
-   "id": "bagong-c270bc71",
+   "id": "bagong-e15eb522",
    "topic": "bagong",
-   "text": "Pets are not allowed.",
+   "text": "Check-in after 15:00, check-out before 12:00.",
    "sources": [
     {
-     "label": "Ctrip hotel listing",
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
      "url": "https://hotels.ctrip.com/hotels/124576571.html"
     }
    ]
   },
   {
-   "id": "bagong-edc3e77b",
+   "id": "bagong-354c68cd",
    "topic": "bagong",
-   "text": "A deposit is required (third-party payment, cash, credit or debit card), refunded to the same method on check-out day.",
+   "text": "Breakfast: ordered from a menu (单点), Chinese and Western; Monday–Friday 07:00–10:00, Saturday–Sunday 07:00–10:30; the price depends on what is ordered.",
    "sources": [
     {
-     "label": "Ctrip hotel listing",
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
      "url": "https://hotels.ctrip.com/hotels/124576571.html"
     }
    ]
   },
   {
-   "id": "bagong-5a58adb4",
+   "id": "bagong-08f62a87",
    "topic": "bagong",
-   "text": "No weddings, parties, gatherings or commercial shoots in rooms.",
+   "text": "Front desk open 24 hours. The guest checking in must be 18 or older. Guests from any country are accepted.",
    "sources": [
     {
-     "label": "Ctrip hotel listing",
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
      "url": "https://hotels.ctrip.com/hotels/124576571.html"
     }
    ]
   },
   {
-   "id": "bagong-af034908",
+   "id": "bagong-b2ae2554",
    "topic": "bagong",
-   "text": "Cars usually cannot enter the pedestrian street; ask the hotel in advance about drop-off at the door. (single source, guest review)",
+   "text": "Pets are not accepted, and the listing says service animals are not accepted either.",
    "sources": [
     {
-     "label": "Ctrip hotel listing",
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
      "url": "https://hotels.ctrip.com/hotels/124576571.html"
     }
    ]
   },
   {
-   "id": "bagong-5074cd87",
+   "id": "bagong-3667dfed",
    "topic": "bagong",
-   "text": "Tea Road Exhibition Hall (万里茶道展览馆) on the ground floor: brick-tea moulds, Qing-dynasty tea knives and scales, and screens on the building's link to Hankou's tea port. Visitors could book a visit; the hotel area was open only to guests (as of Dec 2024).",
+   "text": "A deposit is taken (third-party payment, cash, credit or debit card) and refunded to the same method on check-out day.",
    "sources": [
     {
-     "label": "Jiemian News, 2024-12-13",
-     "url": "https://www.jiemian.com/article/12115880.html"
-    },
-    {
-     "label": "China Daily, 2026-07-02",
-     "url": "https://global.chinadaily.com.cn/a/202607/02/WS6a43a016a310986e2b462bcc.html"
-    },
-    {
-     "label": "CNR report via Huanqiu, Oct 2025",
-     "url": "https://china.huanqiu.com/article/4OvJAq7S6Li"
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
     }
    ]
   },
   {
-   "id": "bagong-a4c32e5e",
+   "id": "bagong-aa3837cd",
    "topic": "bagong",
-   "text": "The hotel has a bar, Bagong Little Tavern (巴公小酒馆). (single source)",
+   "text": "Rooms cannot be used for weddings, parties, gatherings or commercial shoots.",
    "sources": [
     {
-     "label": "NetEase 网易 self-media travel blog, 2025-09, weak",
-     "url": "https://c.m.163.com/news/a/K81OR08L0528NCP7.html"
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
     }
    ]
   },
   {
-   "id": "bagong-85508d34",
+   "id": "bagong-a3b08ec4",
    "topic": "bagong",
-   "text": "The nearby former Zhongyuan Cinema (中原电影院) was turned into a conference centre to go with the hotel.",
+   "text": "The street outside is pedestrian and cars usually cannot drive in; a guest review says that if you contact the hotel in advance, a car can be let through to the door. (single source, guest review)",
    "sources": [
     {
-     "label": "World Architecture: Panoff Mansion restoration project",
-     "url": "https://worldarchitecture.org/architecture-projects/pzvnm/the-renovation-and-adaptive-reuse-of-the-panoff-mansion-project-pages.html"
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    }
+   ]
+  },
+  {
+   "id": "bagong-9cd42413",
+   "topic": "bagong",
+   "text": "Site of the August 7 Conference (八七会议会址): right next door, beside the front of the building.",
+   "sources": [
+    {
+     "label": "维基百科 Chinese Wikipedia: 巴公房子",
+     "url": "https://zh.wikipedia.org/wiki/巴公房子"
     }
    ]
   },
@@ -14359,23 +14308,8 @@
    "text": "Lihuangpi Road (黎黄陂路): 310 m.",
    "sources": [
     {
-     "label": "Ctrip hotel listing",
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
      "url": "https://hotels.ctrip.com/hotels/124576571.html"
-    },
-    {
-     "label": "Trip.com hotel listing",
-     "url": "https://au.trip.com/hotels/wuhan-hotel-detail-124576571/hotel"
-    }
-   ]
-  },
-  {
-   "id": "bagong-e7528991",
-   "topic": "bagong",
-   "text": "Site of the August 7 Conference (八七会议会址): 140 m.",
-   "sources": [
-    {
-     "label": "Trip.com hotel listing",
-     "url": "https://au.trip.com/hotels/wuhan-hotel-detail-124576571/hotel"
     }
    ]
   },
@@ -14385,12 +14319,8 @@
    "text": "Hankou Riverside / Hankou Jiangtan (汉口江滩): 970 m.",
    "sources": [
     {
-     "label": "Ctrip hotel listing",
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
      "url": "https://hotels.ctrip.com/hotels/124576571.html"
-    },
-    {
-     "label": "Trip.com hotel listing",
-     "url": "https://au.trip.com/hotels/wuhan-hotel-detail-124576571/hotel"
     }
    ]
   },
@@ -14400,124 +14330,90 @@
    "text": "Jianghan Road Pedestrian Street (江汉路步行街): 1.4 km.",
    "sources": [
     {
-     "label": "Ctrip hotel listing",
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    }
+   ]
+  },
+  {
+   "id": "bagong-73c73307",
+   "topic": "bagong",
+   "text": "Dongting 81 (洞庭81), also on Dongting Street (洞庭街), the street of the hotel's listed address: the grounds of the former French Consulate and the Zhou Cangbai Mansion (周苍柏公馆), opened to the public with art shows and coffee under old trees; it links Bagong House, Tongxingli (同兴里), Lihuangpi Road and the riverside.",
+   "sources": [
+    {
+     "label": "凤凰网 ifeng: 洞庭81",
+     "url": "https://i.ifeng.com/c/8x3W2Tf88Y8"
+    }
+   ]
+  },
+  {
+   "id": "bagong-80a492b5",
+   "topic": "bagong",
+   "text": "Nearest metro: Dazhi Road (大智路) station, Lines 1 and 6; from Line 6 Exit G it is about 1.2 km on foot.",
+   "sources": [
+    {
+     "label": "百度百科 Baidu Baike: 巴公房子",
+     "url": "https://baike.baidu.com/item/巴公房子/2453946"
+    },
+    {
+     "label": "维基百科: 大智路站 Dazhi Road station",
+     "url": "https://zh.wikipedia.org/wiki/大智路站"
+    }
+   ]
+  },
+  {
+   "id": "bagong-0dca6cf8",
+   "topic": "bagong",
+   "text": "Jianghan Road (江汉路) station, Lines 2 and 6, is about 1.3 km away.",
+   "sources": [
+    {
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
      "url": "https://hotels.ctrip.com/hotels/124576571.html"
     },
     {
-     "label": "Trip.com hotel listing",
-     "url": "https://au.trip.com/hotels/wuhan-hotel-detail-124576571/hotel"
+     "label": "维基百科: 武汉轨道交通2号线 Metro Line 2",
+     "url": "https://zh.wikipedia.org/wiki/武汉轨道交通2号线"
     }
    ]
   },
   {
-   "id": "bagong-1d6fa8d4",
+   "id": "bagong-bcf63885",
    "topic": "bagong",
-   "text": "Other nearby sights named by a travel site (no distances): Hankow Customs / Jianghan Customs House (江汉关), Jiqing Street (吉庆街, late-night food), Zhongshan Park, Wuhan Art Museum. (single source)",
+   "text": "From Tianhe Airport (天河机场): Metro Line 2 runs from Tianhe Airport station to Jianghan Road station on the same line, no change needed; then walk about 1.3 km.",
    "sources": [
     {
-     "label": "China Tripedia travel guide",
-     "url": "https://chinatripedia.com/?p=14828"
-    }
-   ]
-  },
-  {
-   "id": "bagong-d70598b3",
-   "topic": "bagong",
-   "text": "Jiqing Street is next to Exit A of Dazhi Road metro station.",
-   "sources": [
-    {
-     "label": "Wikipedia: Dazhi Road station",
-     "url": "https://en.wikipedia.org/wiki/Dazhi_Road_station"
-    }
-   ]
-  },
-  {
-   "id": "bagong-96d761d7",
-   "topic": "bagong",
-   "text": "Nearest metro: Dazhi Road (大智路) station, Lines 1 and 6, about 1.14 km.",
-   "sources": [
-    {
-     "label": "Trip.com hotel listing",
-     "url": "https://au.trip.com/hotels/wuhan-hotel-detail-124576571/hotel"
+     "label": "维基百科: 武汉轨道交通2号线 Metro Line 2",
+     "url": "https://zh.wikipedia.org/wiki/武汉轨道交通2号线"
     },
     {
-     "label": "Wikipedia: Dazhi Road station",
-     "url": "https://en.wikipedia.org/wiki/Dazhi_Road_station"
-    }
-   ]
-  },
-  {
-   "id": "bagong-695305be",
-   "topic": "bagong",
-   "text": "Jianghan Road (江汉路) station, Lines 2 and 6, about 1.3 km.",
-   "sources": [
-    {
-     "label": "Ctrip hotel listing",
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
      "url": "https://hotels.ctrip.com/hotels/124576571.html"
-    },
-    {
-     "label": "Trip.com hotel listing",
-     "url": "https://au.trip.com/hotels/wuhan-hotel-detail-124576571/hotel"
-    },
-    {
-     "label": "Wikipedia: Line 2 (Wuhan Metro)",
-     "url": "https://en.wikipedia.org/wiki/Line_2_(Wuhan_Metro)"
     }
    ]
   },
   {
-   "id": "bagong-52a8df78",
+   "id": "bagong-f139e9dc",
    "topic": "bagong",
-   "text": "Bus 313 stops at Poyang Street–Lanling Road (鄱阳街兰陵路站). (single source)",
+   "text": "From Hankou Railway Station (汉口火车站): Metro Line 2 to Jianghan Road station, same line, no change.",
    "sources": [
     {
-     "label": "China Tripedia travel guide",
-     "url": "https://chinatripedia.com/?p=14828"
+     "label": "维基百科: 武汉轨道交通2号线 Metro Line 2",
+     "url": "https://zh.wikipedia.org/wiki/武汉轨道交通2号线"
     }
    ]
   },
   {
-   "id": "bagong-e7db0afc",
+   "id": "bagong-65d685ed",
    "topic": "bagong",
-   "text": "From Tianhe Airport (天河机场, about 27 km away): Metro Line 2 runs direct from Tianhe International Airport station to Jianghan Road station (16 stops), no change needed; then walk about 1.3 km.",
+   "text": "From Wuhan Railway Station (武汉站): Metro Line 4 to Hongshan Square (洪山广场), change to Line 2 toward Tianhe Airport, and ride to Jianghan Road.",
    "sources": [
     {
-     "label": "Wikipedia: Line 2 (Wuhan Metro)",
-     "url": "https://en.wikipedia.org/wiki/Line_2_(Wuhan_Metro)"
+     "label": "维基百科: 武汉轨道交通4号线 Metro Line 4",
+     "url": "https://zh.wikipedia.org/wiki/武汉轨道交通4号线"
     },
     {
-     "label": "Trip.com hotel listing",
-     "url": "https://au.trip.com/hotels/wuhan-hotel-detail-124576571/hotel"
-    }
-   ]
-  },
-  {
-   "id": "bagong-98c88ecd",
-   "topic": "bagong",
-   "text": "From Hankou Railway Station (汉口站): Metro Line 2 direct to Jianghan Road (6 stops).",
-   "sources": [
-    {
-     "label": "Wikipedia: Line 2 (Wuhan Metro)",
-     "url": "https://en.wikipedia.org/wiki/Line_2_(Wuhan_Metro)"
-    }
-   ]
-  },
-  {
-   "id": "bagong-1a032e19",
-   "topic": "bagong",
-   "text": "From Wuhan Railway Station (武汉站, Hongshan District): Line 4 from Wuhan Railway Station to Hongshan Square (洪山广场), change to Line 2 toward the airport, ride to Jianghan Road.",
-   "sources": [
-    {
-     "label": "Wikipedia: Line 4 (Wuhan Metro)",
-     "url": "https://en.wikipedia.org/wiki/Line_4_(Wuhan_Metro)"
-    },
-    {
-     "label": "Wikipedia: Line 2 (Wuhan Metro)",
-     "url": "https://en.wikipedia.org/wiki/Line_2_(Wuhan_Metro)"
-    },
-    {
-     "label": "Wikipedia: Wuhan railway station",
-     "url": "https://en.wikipedia.org/wiki/Wuhan_railway_station"
+     "label": "维基百科: 武汉轨道交通2号线 Metro Line 2",
+     "url": "https://zh.wikipedia.org/wiki/武汉轨道交通2号线"
     }
    ]
   },
@@ -14720,9 +14616,9 @@
    ]
   },
   {
-   "id": "bagong-b8f06b31",
+   "id": "bagong-b8bcba90",
    "topic": "bagong",
-   "text": "Pets are not allowed, except assistance dogs of any kind (guide dogs and other service dogs, 导盲犬等服务犬).",
+   "text": "Pets are not allowed. The hotel's Ctrip listing also says service animals are not accepted; a guest who needs a guide dog or other service animal should contact the front desk in advance, before booking or arriving.",
    "sources": [
     {
      "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",

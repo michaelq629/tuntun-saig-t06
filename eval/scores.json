@@ -1,11 +1,11 @@
 {
  "core": {
-  "passed": 51,
+  "passed": 50,
   "questions": 51,
-  "at": "2026-12-06T17:39:52.458Z",
-  "kb": "9569ea54ab",
-  "avgCostUsd": 0.006279,
-  "p50ms": 3270
+  "at": "2026-12-18T02:35:59.939Z",
+  "kb": "a35a91222a",
+  "avgCostUsd": 0.007632,
+  "p50ms": 2515
  },
  "real": {
   "passed": 43,

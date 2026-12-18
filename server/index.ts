@@ -167,7 +167,7 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
   app.post("/api/feedback", async (c) => {
     const body = (await c.req.json().catch(() => ({}))) as { id?: string; vote?: number; note?: string };
     if (!body.id || (body.vote !== 1 && body.vote !== -1)) return c.json({ error: "bad" }, 400);
-    deps.stats?.feedback(body.id, body.vote, body.note ? String(body.note).slice(0, 500) : null);
+    deps.stats?.feedback(body.id, body.vote, body.note ? redactIds(String(body.note)).slice(0, 500) : null);
     return c.json({ ok: true });
   });
 
@@ -176,7 +176,9 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
   app.post("/api/handoff", async (c) => {
     const body = (await c.req.json().catch(() => null)) as Record<string, unknown> | null;
     if (!body || typeof body !== "object") return c.json({ error: "bad json" }, 400);
-    const h = handoffs.create(body, person(c));
+    const p = person(c);
+    if (handoffs.openCount(p) >= 3) return c.json({ error: "too many open requests" }, 429);
+    const h = handoffs.create(body, p);
     return c.json({ id: h.id, status: h.status, room: h.room });
   });
   app.get("/api/handoff/:id", (c) => {

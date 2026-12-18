@@ -71,6 +71,9 @@ const en = {
   deskReply: "Front desk",
   deskErr: "Couldn't reach the front desk screen. Please call or walk to the desk on the ground floor.",
   rulesLink: "Guest information sheet →",
+  deskBusy: "You already have 3 requests open with the front desk. Staff will get to them shortly; for anything urgent, call or walk to the desk on the ground floor.",
+  aiImg: "AI-generated image",
+  aiText: "Answers are AI-generated. For anything important, the front desk has the final word.",
 };
 
 const zh: typeof en = {
@@ -142,6 +145,9 @@ const zh: typeof en = {
   deskReply: "前台",
   deskErr: "暂时连不上前台屏幕，请到一楼前台或打电话联系。",
   rulesLink: "住客须知 →",
+  deskBusy: "你已经有 3 个请求在等前台处理，工作人员马上会看到；紧急情况请直接到一楼前台或打电话。",
+  aiImg: "AI 生成形象",
+  aiText: "回答由 AI 生成，重要事项以前台为准。",
 };
 
 // Bagong House (巴公房子) guest-assistant wording, used when <html data-mode="bagong">.

@@ -26,3 +26,14 @@ test("front desk request stores no ID, only its owner sees the status, staff rep
   assert.deepEqual([h.get(r.id)?.status, h.get(r.id)?.reply], ["on-it", "Coming to 305 now"]);
   assert.equal(h.update(r.id, { status: "deleted" })?.status, "on-it");
 });
+
+test("open requests stay on the desk ahead of closed ones; one guest is capped at 3 open", () => {
+  const h = new Handoffs(":memory:");
+  const first = h.create({ note: "oldest, still waiting" }, "g0");
+  for (let i = 0; i < 120; i++) h.update(h.create({ note: `n${i}` }, `g${i + 1}`).id, { status: "done" });
+  assert.equal(h.list()[0]?.id, first.id);
+  for (let i = 0; i < 3; i++) h.create({ note: "x" }, "busy");
+  assert.equal(h.openCount("busy"), 3);
+  h.update(h.list().find((r) => r.person === "busy")!.id, { status: "done" });
+  assert.equal(h.openCount("busy"), 2);
+});
