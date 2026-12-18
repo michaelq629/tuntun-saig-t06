@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import ort from 'onnxruntime-node';
+// onnxruntime-node is loaded inside load(), so a blocked native library cannot stop the web server from starting.
+let ort;
 import jpeg from 'jpeg-js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -40,8 +41,10 @@ async function makeSession(file) {
   return ort.InferenceSession.create(p, { ...opts, executionProviders: ['cpu'] });
 }
 
-export async function load() {
-  if (sessions) return sessions;
+let loading = null;
+export function load() { return (loading ||= loadNow()); }
+async function loadNow() {
+  ort = (await import('onnxruntime-node')).default;
   const t = Date.now();
   sessions = {
     sha: await makeSession('DM-Count_SHA.int8.onnx'),

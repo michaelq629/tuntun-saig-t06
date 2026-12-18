@@ -9,9 +9,9 @@ mkdir -p "$LIVE"; rsync -a --delete --exclude data --exclude node_modules --excl
 # models and demo images are release assets (not in git): copy them from this checkout
 for d in node_modules models samples; do rsync -a --delete "crowd-01/$d/" "$LIVE/$d/"; done
 rm -rf "$TMP"; echo "$SHA" > "$LIVE/VERSION"
-# code-only update for the Mac (tar -xzf over ~/saig-t01); WITH_SAMPLES=1 also ships samples/
-mkdir -p "$LIVE/public/dl"; EXTRA=(); [ "${WITH_SAMPLES:-0}" = 1 ] || EXTRA=(--exclude crowd-live/samples)
-tar -C "$(dirname "$LIVE")" -czf "$LIVE/public/dl/crowd01-update.tgz.tmp" --exclude crowd-live/node_modules --exclude crowd-live/models --exclude crowd-live/shots --exclude crowd-live/tests --exclude crowd-live/data --exclude crowd-live/public/dl "${EXTRA[@]}" "$(basename "$LIVE")"
+# update for the Mac (tar -xzf over ~/saig-t01): code + samples + the sample-result cache, so the Mac starts warm
+mkdir -p "$LIVE/public/dl"
+tar -C "$(dirname "$LIVE")" -czf "$LIVE/public/dl/crowd01-update.tgz.tmp" --exclude crowd-live/node_modules --exclude crowd-live/shots --exclude crowd-live/tests --exclude crowd-live/models --exclude crowd-live/public/dl --exclude crowd-live/data/alerts.jsonl --exclude crowd-live/data/snaps "$(basename "$LIVE")"
 mv "$LIVE/public/dl/crowd01-update.tgz.tmp" "$LIVE/public/dl/crowd01-update.tgz"; ls -la "$LIVE/public/dl/"
 systemctl --user stop t01-crowd 2>/dev/null || true; systemctl --user reset-failed t01-crowd 2>/dev/null || true
 systemd-run --user --unit=t01-crowd --property=Restart=always --property=RestartSec=2 --working-directory="$LIVE" --setenv=PORT=5741 "$(command -v node)" "$LIVE/server.mjs"

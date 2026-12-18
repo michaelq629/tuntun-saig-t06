@@ -64,7 +64,7 @@ const authed = (req) => !KEY || (req.headers.cookie || '').split(/;\s*/).include
 
 // Built-in samples are analysed by name (no upload over slow links) and cached; ?nocache=1 re-runs the model.
 const CACHE_FILE = path.join(DATA, `sample-cache-${CFG.denseSwitch}-${CFG.probeSide}-${CFG.densityMaxSide}.json`);
-const sampleCache = new Map(fs.existsSync(CACHE_FILE) ? JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')) : []);
+const sampleCache = new Map((() => { try { return JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')); } catch { return []; } })());
 const saveCache = () => fs.writeFile(CACHE_FILE, JSON.stringify([...sampleCache]), () => {});
 async function analyzeSample(name, opts, nocache) {
   if (!/^[a-z0-9_]+\/[a-z0-9_]+\.jpg$/.test(name)) throw Object.assign(new Error('unknown sample'), { code: 404 });
@@ -131,7 +131,8 @@ const server = http.createServer(async (req, res) => {
       const sets = fs.existsSync(dir) ? fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, 'index.json'))) : [];
       return send(res, 200, sets);
     }
-    if (p === '/api/health') return send(res, 200, { ok: true, version: VERSION, provider: providerName(), cfg: CFG, board: BOARD || 'off', offline: true });
+    if (p === '/api/health') return send(res, 200, { ok: !modelError, modelError: modelError && modelError.message, version: VERSION, provider: providerName(), cfg: CFG, board: BOARD || 'off', offline: true });
+    if (p === '/api/analyze' && modelError) return send(res, 503, { error: `本机模型没有加载成功：${modelError.message}（看启动窗口里的修复命令）` });
     if (p === '/api/analyze') {
       const mode = ['auto', 'dense', 'street'].includes(url.searchParams.get('mode')) ? url.searchParams.get('mode') : 'auto';
       const maxSide = [768, 1024].includes(Number(url.searchParams.get('size'))) ? Number(url.searchParams.get('size')) : CFG.densityMaxSide;
@@ -169,11 +170,24 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-await load();
-server.listen(PORT, HOST, () => console.log(`crowd-t01 ${VERSION} listening on http://localhost:${PORT} (provider ${providerName()})`));
+// Start serving at once; models load in the background. If the native ONNX Runtime cannot load, the pages still
+// open, /api/analyze answers 503, and the console prints the exact fix.
+let modelError = null;
+const onListen = () => console.log(`\n已启动 http://localhost:${PORT} （版本 ${VERSION}，样例缓存 ${sampleCache.size} 张已就绪）\nStarted http://localhost:${PORT} (version ${VERSION}, ${sampleCache.size} cached sample results ready)\n`);
+server.listen(PORT, HOST, onListen);
+// "localhost" may resolve to ::1 first (macOS): listen there too when IPv6 loopback exists.
+if (HOST === '127.0.0.1') http.createServer(server.listeners('request')[0]).on('error', () => {}).listen(PORT, '::1');
+server.on('error', (e) => { console.error(e.code === 'EADDRINUSE' ? `端口 ${PORT} 已被占用：先关掉另一个窗口里的服务，或用 PORT=5742 ./run-mac.sh` : e); process.exit(1); });
+load().then(() => console.log(`模型已加载（${providerName()}）/ models loaded`)).catch((e) => {
+  modelError = e;
+  console.error(`\n✗ ONNX Runtime 无法加载 / failed to load: ${e.message}`);
+  if (process.platform === 'darwin') console.error(`  修复 / fix:  xattr -dr com.apple.quarantine "${here}"  然后重新运行 ./run-mac.sh`);
+  console.error(`  如仍失败 / if it still fails:  cd "${here}" && npm install onnxruntime-node@1.31.1\n`);
+});
 // Warm the sample cache in the background so the first demo click answers at once.
 (async () => {
   const dir = path.join(here, 'samples');
+  try { await load(); } catch { return; }
   if (!fs.existsSync(dir)) return;
   for (const set of fs.readdirSync(dir)) {
     if (!fs.existsSync(path.join(dir, set, 'index.json'))) continue;
@@ -182,5 +196,5 @@ server.listen(PORT, HOST, () => console.log(`crowd-t01 ${VERSION} listening on h
       try { await analyzeSample(`${set}/${f}`, { mode: 'auto', maxSide: CFG.densityMaxSide, boxes: true }, false); } catch { /* skip */ }
     }
   }
-  console.log(`sample cache warm: ${sampleCache.size} images`);
+  console.log(`样例缓存已就绪 ${sampleCache.size} 张 / sample cache ready: ${sampleCache.size}`);
 })();

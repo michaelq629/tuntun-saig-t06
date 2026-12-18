@@ -17,17 +17,8 @@ cp -R node_modules/onnxruntime-node/package.json node_modules/onnxruntime-node/d
 cp -R node_modules/onnxruntime-node/bin/napi-v6/darwin/arm64 "$PKG/node_modules/onnxruntime-node/bin/napi-v6/darwin/"
 ( cd "$PKG/node_modules/onnxruntime-node/bin/napi-v6/darwin/arm64" && rm -f libonnxruntime.1.dylib && ln -s libonnxruntime.1.*.*.dylib libonnxruntime.1.dylib )
 # Node.js binary (so the Mac needs nothing installed)
-tar -xzf "$NODE_TGZ" -C "$PKG/runtime" --strip-components=2 '*/bin/node'
-cat > "$PKG/run-mac.sh" <<'RUN'
-#!/bin/bash
-# One command: start the offline crowd service and open it in the browser.
-cd "$(dirname "$0")"
-xattr -dr com.apple.quarantine . 2>/dev/null   # files copied/AirDropped to the Mac are quarantined; this is our own package
-NODE=./runtime/node
-export PORT=${PORT:-5741} HOST=127.0.0.1 BOARD_URL=${BOARD_URL-http://localhost:5744/api/alerts}
-( sleep 3; open "http://localhost:$PORT" ) &
-exec "$NODE" server.mjs
-RUN
+tar -xzf "$NODE_TGZ" -C "$PKG/runtime" --strip-components=2 --wildcards '*/bin/node'
+cp run-mac.sh "$PKG/"
 cat > "$PKG/bench-mac.sh" <<'RUN'
 #!/bin/bash
 # Speed benchmark on this Mac (needs no network). Prints per-stage times and whether every image is ≤1 s.
