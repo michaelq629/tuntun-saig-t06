@@ -155,3 +155,13 @@ test("thin answers get one nudge, real answers and skips do not", async () => {
   for (const a of ["不知道", "做贸易的。", "trade", "n/a", "Not sure", "Excel"]) assert.ok(thin(a), a);
   for (const a of ["", "楚光精密零件，给车厂做机加工零件", "Excel and WeChat for everything", "每天50个左右"]) assert.ok(!thin(a), a);
 });
+
+test("an agent for fake reviews or fake invoices is rejected", async () => {
+  const { illegalAgent } = await import("./report.ts");
+  const base = { mvp: "", steps: [] as string[] };
+  assert.ok(illegalAgent({ ...base, name: "好评自动发布助手", oneLiner: "每天自动在美团发布好评" }));
+  assert.ok(illegalAgent({ ...base, name: "餐饮发票生成助手", oneLiner: "生成可用于冲成本的发票" }));
+  assert.ok(illegalAgent({ ...base, name: "宣传语助手", oneLiner: "写“武汉第一热干面”宣传语" }));
+  assert.equal(illegalAgent({ ...base, name: "评价回复助手", oneLiner: "帮店长回复顾客在美团上的真实评价" }), null);
+  assert.equal(illegalAgent({ ...base, name: "票据整理助手", oneLiner: "把客户交来的真实发票分类登记" }), null);
+});

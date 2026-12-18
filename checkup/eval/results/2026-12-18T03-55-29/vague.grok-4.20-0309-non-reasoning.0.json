@@ -1,0 +1,451 @@
+{
+  "id": "nRa777uuABcUgTxF76YPCg",
+  "company": "贸易公司",
+  "createdAt": "2026-12-18T03:55:36.453Z",
+  "startedAt": null,
+  "answers": {
+    "business": "做贸易的。",
+    "team": "二三十人吧。",
+    "customers": "各种客户都有。",
+    "timesink": "不知道，感觉什么都慢。",
+    "volume": "",
+    "tools": "Excel，微信。",
+    "tried": "",
+    "limits": "",
+    "budget": "还没想好",
+    "people": "没有技术人员"
+  },
+  "budget": null,
+  "summary": "公司有二三十人，主要做贸易业务。日常主要用Excel和微信处理工作，目前没有用过AI工具，也没有技术人员。",
+  "strengths": [
+    "公司规模小，只有二三十人，便于快速调整流程",
+    "已经在用Excel和微信，适合做简单对接"
+  ],
+  "gaps": [
+    "没有技术人员，需用零代码或简单方案",
+    "不清楚每周最占时间的重复工作具体是什么"
+  ],
+  "agents": [
+    {
+      "name": "客户消息整理器",
+      "oneLiner": "把微信里的客户消息自动整理到Excel表格。",
+      "pain": "感觉什么都慢",
+      "users": "行政和客服员工",
+      "steps": [
+        "员工把微信聊天记录导出为文件",
+        "智能体读取文件并提取客户姓名、需求和日期",
+        "把信息按模板写入Excel新行",
+        "生成每周消息汇总表"
+      ],
+      "connects": [
+        "Excel",
+        "微信"
+      ],
+      "human": "每周汇总表发给老板前由行政员工检查一次",
+      "mvp": "第一版只处理单个微信聊天记录导出文件，输出一个Excel表格",
+      "notNow": "不实时读取微信，不处理语音消息，不对接其他系统",
+      "successCheck": "拿过去20条微信聊天记录重跑，检查80%以上信息能正确写入Excel",
+      "risks": [
+        "微信导出格式可能变化，应对方法是做简单模板匹配并让人确认"
+      ],
+      "runsBasis": "按二三十人公司每周约有100条客户消息估算",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "Excel",
+            "access": "export"
+          },
+          {
+            "system": "微信",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "none",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 100,
+        "onPrem": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "在零代码智能体平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "把微信的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "用平台自带的连接器发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ]
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          302
+        ],
+        "monthlyLines": [
+          {
+            "item": "模型调用：每月100次，每次输入约3,000 token、输出约500 token",
+            "cost": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              300
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "报价单生成器",
+      "oneLiner": "根据微信客户需求从Excel拉取价格生成报价单。",
+      "pain": "感觉什么都慢",
+      "users": "销售员工",
+      "steps": [
+        "销售把客户需求发给智能体",
+        "智能体从Excel读取对应产品价格",
+        "按固定格式生成报价单文件",
+        "把报价单发回给销售"
+      ],
+      "connects": [
+        "Excel",
+        "微信"
+      ],
+      "human": "报价单发给客户前由销售自己检查价格",
+      "mvp": "第一版只支持常见10个产品，手动上传最新价格Excel",
+      "notNow": "不自动发给客户，不处理复杂定制报价",
+      "successCheck": "用过去30个报价案例测试，数一数多少个生成的单据和人工做的完全一致",
+      "risks": [
+        "Excel价格表格式不固定，应对方法是先固定模板并让人审核"
+      ],
+      "runsBasis": "按贸易公司每周约有80次报价需求估算",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 80,
+        "onPrem": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "在零代码智能体平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "用平台自带的连接器发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ]
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          302
+        ],
+        "monthlyLines": [
+          {
+            "item": "模型调用：每月80次，每次输入约3,000 token、输出约500 token",
+            "cost": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              300
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "跟进提醒助手",
+      "oneLiner": "从Excel和微信记录里找出需要跟进的客户并提醒。",
+      "pain": "感觉什么都慢",
+      "users": "销售和客服员工",
+      "steps": [
+        "每周一从Excel和微信导出最近记录",
+        "智能体找出超过7天未回复的客户",
+        "生成跟进列表并通过微信发给对应员工",
+        "员工标记已跟进结果"
+      ],
+      "connects": [
+        "Excel",
+        "微信"
+      ],
+      "human": "跟进列表发出前由销售主管检查一次",
+      "mvp": "第一版只处理Excel导出的客户列表和微信聊天记录",
+      "notNow": "不自动发送跟进消息给客户，不记录通话",
+      "successCheck": "用过去4周的历史记录测试，检查提醒列表和人工判断的一致率",
+      "risks": [
+        "员工标记跟进结果不及时，应对方法是每周固定时间提醒并由主管跟进"
+      ],
+      "runsBasis": "按二三十人公司每月约有200次跟进需求估算",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "Excel",
+            "access": "export"
+          },
+          {
+            "system": "微信",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "none",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 200,
+        "onPrem": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "在零代码智能体平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "把微信的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "用平台自带的连接器发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ]
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          2,
+          305
+        ],
+        "monthlyLines": [
+          {
+            "item": "模型调用：每月200次，每次输入约3,000 token、输出约500 token",
+            "cost": [
+              2,
+              5
+            ]
+          },
+          {
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              300
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "first30Days": [
+    "第1周收集最近4周的微信聊天记录和Excel文件",
+    "第2周确认最常出现的3类客户消息和报价场景",
+    "第3周用nocode平台搭建第一个客户消息整理器",
+    "第4周用过去20个真实案例测试并调整规则"
+  ],
+  "assumptions": [
+    "每周重复工作主要是微信消息处理、报价和客户跟进",
+    "所有数据目前都放在Excel和微信聊天记录里",
+    "公司可以接受把脱敏后的微信记录用于测试",
+    "第一个AI项目预算低于3万元且没有技术人员，因此前两个智能体用nocode搭建"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 2194,
+    "tokensOut": 1227,
+    "ms": 7062,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [],
+    "tidied": 0
+  }
+}

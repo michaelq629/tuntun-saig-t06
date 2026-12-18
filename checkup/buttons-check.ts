@@ -1,198 +1,185 @@
-// Rule 7: click every button and link in both languages and prove each one does what it says.
-// Usage: node --import tsx checkup/buttons-check.ts [base-url]   (server must be running; makes 2 real reports)
-import { chromium, type Browser, type Page } from "playwright-core";
+// 规则7：点遍每个按钮和链接，证明每一个都按它说的工作。
+// Usage: node --import tsx checkup/buttons-check.ts [base-url]   （服务要先开着；会真的生成1份报告）
+import { readFileSync } from "node:fs";
+import { chromium, type Browser } from "playwright-core";
 import { QUESTIONS } from "./questions.ts";
 import { SAMPLES } from "./samples/companies.ts";
 
-const base = process.argv[2] ?? "http://localhost:8731";
-const results: { lang: string; check: string; ok: boolean; detail: string }[] = [];
-const record = (lang: string, check: string, ok: boolean, detail = "") => {
-  results.push({ lang, check, ok, detail });
-  console.log(`${ok ? "PASS" : "FAIL"} [${lang}] ${check}${detail ? ` — ${detail}` : ""}`);
-};
-async function step(lang: string, check: string, fn: () => Promise<string | void>) {
+const base = process.argv[2] ?? "http://localhost:8732";
+const results: { check: string; ok: boolean; detail: string }[] = [];
+async function step(check: string, fn: () => Promise<string | void>) {
   try {
-    record(lang, check, true, (await fn()) ?? "");
+    const detail = (await fn()) ?? "";
+    results.push({ check, ok: true, detail });
+    console.log(`PASS ${check}${detail ? ` — ${detail}` : ""}`);
   } catch (err) {
-    record(lang, check, false, (err as Error).message.split("\n")[0]!.slice(0, 160));
+    const detail = (err as Error).message.split("\n")[0]!.slice(0, 160);
+    results.push({ check, ok: false, detail });
+    console.log(`FAIL ${check} — ${detail}`);
   }
 }
 const must = (cond: unknown, msg: string) => {
   if (!cond) throw new Error(msg);
 };
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0 Safari/537.36";
+const q = (n: number) => `第${n}题，共10题`;
+const noDashes = (text: string, where: string) => must(!/[—–]/.test(text), `${where} has a dash: ${text.match(/.{0,15}[—–].{0,15}/)?.[0]}`);
 
-const L = {
-  zh: { start: "开始体检", send: "发送", skip: "跳过这题", skipped: "（跳过）", q: (n: number) => `问题 ${n}/10`, nudge: "具体", writing: "正在写你的体检报告", ready: "报告写好了", pdf: "下载 PDF", open: "在新页面打开", again: "重新体检", retry: "重试", title: "AI 快速体检报告", sample: "chuguang-parts" },
-  en: { start: "Start the check-up", send: "Send", skip: "Skip this one", skipped: "(skipped)", q: (n: number) => `Question ${n} of 10`, nudge: "concrete", writing: "Writing your check-up report", ready: "Your report is ready", pdf: "Download PDF", open: "Open in a new tab", again: "New check-up", retry: "Try again", title: "AI Check-Up Report", sample: "qinghe-crossborder" },
-} as const;
-
-async function fullRun(browser: Browser, lang: "zh" | "en") {
-  const t = L[lang];
+async function fullRun(browser: Browser) {
   const ctx = await browser.newContext({ viewport: { width: 1200, height: 900 }, acceptDownloads: true });
   const page = await ctx.newPage();
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(base);
 
-  await step(lang, "language button switches every label", async () => {
-    await page.click(`#lang button[data-l="${lang}"]`);
-    must((await page.textContent("#start"))?.trim() === t.start, `start button reads "${await page.textContent("#start")}"`);
-    must((await page.textContent("#send"))?.trim() === t.send, "send label");
-    must((await page.textContent("#skip"))?.trim() === t.skip, "skip label");
-    return `start = "${t.start}"`;
+  await step("首页：标题、开始诊断按钮、AI标识，没有破折号", async () => {
+    must((await page.title()) === "企业AI转型快速诊断", `title ${await page.title()}`);
+    must((await page.textContent("#start"))?.trim() === "开始诊断", "start button");
+    const body = (await page.textContent("body"))!;
+    must(body.includes("报告内容由AI生成"), "AI label missing");
+    noDashes(body, "home page");
   });
 
-  await step(lang, "every sample report link opens a PDF", async () => {
-    const hrefs = await page.$$eval(".samples a", (as) => as.map((a) => (a as HTMLAnchorElement).href));
-    must(hrefs.length === SAMPLES.length, `${hrefs.length} links for ${SAMPLES.length} samples`);
-    for (const h of hrefs) {
-      const r = await fetch(h);
+  await step("每个样例报告链接都打开一份PDF", async () => {
+    const links = await page.$$eval(".samples a", (as) => as.map((a) => ({ href: (a as HTMLAnchorElement).href, text: a.textContent })));
+    must(links.length === SAMPLES.length, `${links.length} links`);
+    for (const l of links) {
+      const r = await fetch(l.href);
       const head = Buffer.from(await r.arrayBuffer()).subarray(0, 5).toString();
-      must(r.status === 200 && head === "%PDF-", `${h} → ${r.status} ${head}`);
+      must(r.status === 200 && head === "%PDF-", `${l.href} → ${r.status}`);
     }
-    return `${hrefs.length} PDFs`;
+    return links.map((l) => l.text).join("、");
   });
 
-  await step(lang, "start button opens question 1 and the timer", async () => {
+  await step("开始诊断：出现第1题和计时器", async () => {
     await page.click("#start");
-    await page.waitForSelector(`.msg.bot:has-text("${t.q(1)}")`, { timeout: 5000 });
+    await page.waitForSelector(`.msg.bot:has-text("${q(1)}")`, { timeout: 5000 });
     must(await page.isVisible("#timer"), "timer hidden");
   });
 
-  const answers = SAMPLES.find((s) => s.slug === t.sample)!.answers;
-  await step(lang, "a thin answer gets one nudge, the reply moves on", async () => {
-    await page.fill("#input", lang === "zh" ? "做贸易的" : "trade");
+  const answers = SAMPLES[0]!.answers;
+  await step("回答太笼统时追问一次，补充后进入下一题", async () => {
+    await page.fill("#input", "做贸易的");
     await page.click("#send");
-    await page.waitForSelector(`.msg.bot:has-text("${t.nudge}")`, { timeout: 5000 });
+    await page.waitForSelector(`.msg.bot:has-text("能再说具体一点吗")`, { timeout: 5000 });
     await page.fill("#input", answers.business!);
     await page.keyboard.press("Enter");
-    await page.waitForSelector(`.msg.bot:has-text("${t.q(2)}")`, { timeout: 5000 });
+    await page.waitForSelector(`.msg.bot:has-text("${q(2)}")`, { timeout: 5000 });
   });
 
-  await step(lang, "a quick-answer chip fills the box and Send sends it", async () => {
+  await step("快捷回答按钮填进输入框，发送按钮发出去", async () => {
     const chip = page.locator("#chips button").first();
     const label = (await chip.textContent())!.trim();
     await chip.click();
     must((await page.inputValue("#input")) === label, `box has "${await page.inputValue("#input")}"`);
     await page.click("#send");
     await page.waitForSelector(`.msg.me:has-text("${label}")`, { timeout: 5000 });
-    await page.waitForSelector(`.msg.bot:has-text("${t.q(3)}")`, { timeout: 5000 });
-    return `chip "${label}"`;
+    await page.waitForSelector(`.msg.bot:has-text("${q(3)}")`, { timeout: 5000 });
+    return `“${label}”`;
   });
 
-  await step(lang, "Skip records a skipped answer and moves on", async () => {
+  await step("跳过这题：记为（跳过）并进入下一题", async () => {
     await page.click("#skip");
-    await page.waitForSelector(`.msg.me.skip:has-text("${t.skipped}")`, { timeout: 5000 });
-    await page.waitForSelector(`.msg.bot:has-text("${t.q(4)}")`, { timeout: 5000 });
+    await page.waitForSelector(`.msg.me.skip:has-text("（跳过）")`, { timeout: 5000 });
+    await page.waitForSelector(`.msg.bot:has-text("${q(4)}")`, { timeout: 5000 });
   });
 
-  await step(lang, "questions 4–10 answered with Enter", async () => {
+  await step("第4到10题用回车发送", async () => {
     for (let n = 4; n <= 10; n++) {
-      await page.waitForSelector(`.msg.bot:has-text("${t.q(n)}")`, { timeout: 5000 });
-      await page.fill("#input", answers[QUESTIONS[n - 1]!.id] || "-");
+      await page.waitForSelector(`.msg.bot:has-text("${q(n)}")`, { timeout: 5000 });
+      await page.fill("#input", answers[QUESTIONS[n - 1]!.id] || "没有");
       await page.keyboard.press("Enter");
     }
-    await page.waitForSelector(`#writing h2:has-text("${t.writing}")`, { timeout: 5000 });
+    await page.waitForSelector(`#writing h2:has-text("正在写诊断报告")`, { timeout: 5000 });
   });
 
   const t0 = Date.now();
-  await step(lang, "a real report comes back", async () => {
-    await page.waitForSelector(`#result h2:has-text("${t.ready}")`, { timeout: 300_000 });
-    return `${((Date.now() - t0) / 1000).toFixed(0)} s`;
+  await step("真的生成一份报告", async () => {
+    await page.waitForSelector(`#result h2:has-text("诊断报告写好了")`, { timeout: 300_000 });
+    return `${((Date.now() - t0) / 1000).toFixed(0)}秒`;
   });
 
-  await step(lang, "Download PDF downloads a PDF", async () => {
-    const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 60_000 }), page.click(`#result a:has-text("${t.pdf}")`)]);
-    const path = await dl.path();
-    const { readFileSync } = await import("node:fs");
-    const buf = readFileSync(path!);
+  await step("下载PDF：下载到的是PDF", async () => {
+    const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 60_000 }), page.click(`#result a:has-text("下载PDF")`)]);
+    const buf = readFileSync((await dl.path())!);
     must(buf.subarray(0, 5).toString() === "%PDF-", "not a PDF");
-    return `${dl.suggestedFilename()} (${buf.length} bytes)`;
+    return `${dl.suggestedFilename()}（${buf.length}字节）`;
   });
 
-  let reportUrl = "";
-  await step(lang, "Open in a new tab shows the report", async () => {
-    const [popup] = await Promise.all([ctx.waitForEvent("page"), page.click(`#result a:has-text("${t.open}")`)]);
+  await step("在新页面打开：显示报告，有AI标识，没有破折号", async () => {
+    const [popup] = await Promise.all([ctx.waitForEvent("page"), page.click(`#result a:has-text("在新页面打开")`)]);
     await popup.waitForLoadState();
-    reportUrl = popup.url();
     const title = await popup.title();
-    must(title.startsWith(t.title), `title "${title}"`);
+    must(title.startsWith("企业AI转型快速诊断报告"), `title "${title}"`);
+    const body = (await popup.textContent("body"))!;
+    must(body.includes("本报告由AI生成"), "AI label missing");
+    noDashes(body, "report");
     await popup.close();
     return title;
   });
 
-  await step(lang, "every link inside the report works", async () => {
-    const frame = page.frameLocator("#result iframe");
-    const hrefs = await frame.locator("a[href]").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+  await step("报告里的每个链接都能打开", async () => {
+    const hrefs = await page.frameLocator("#result iframe").locator("a[href]").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
     must(hrefs.length >= 2, `${hrefs.length} links`);
     for (const h of hrefs) {
       const r = await fetch(h, { headers: { "User-Agent": UA }, redirect: "follow" });
       must(r.status === 200, `${h} → ${r.status}`);
     }
-    return `${hrefs.length} links: ${hrefs.map((h) => new URL(h).host).join(", ")}`;
+    return hrefs.map((h) => new URL(h).host).join("、");
   });
 
-  await step(lang, "New check-up starts over", async () => {
-    await page.click(`#result button:has-text("${t.again}")`);
+  await step("重新诊断：回到首页", async () => {
+    await page.click(`#result button:has-text("重新诊断")`);
     await page.waitForSelector("#start", { state: "visible", timeout: 10_000 });
   });
 
-  await step(lang, "no script errors on the page", async () => {
-    must(!errors.length, errors.join("; "));
-  });
+  await step("页面没有脚本错误", async () => must(!errors.length, errors.join("; ")));
   await ctx.close();
-  return reportUrl;
 }
 
-async function errorPath(browser: Browser, lang: "zh" | "en") {
-  const t = L[lang];
-  const page: Page = await browser.newPage();
+async function errorPath(browser: Browser) {
+  const page = await browser.newPage();
   let posts = 0;
   await page.route("**/api/report", (route) => {
     posts++;
-    return route.fulfill({ status: 500, json: { error: lang === "zh" ? "测试用的错误" : "test error" } });
+    return route.fulfill({ status: 500, json: { error: "测试用的错误" } });
   });
   await page.goto(base);
-  await page.click(`#lang button[data-l="${lang}"]`);
   await page.click("#start");
   for (let n = 1; n <= 10; n++) {
-    await page.waitForSelector(`.msg.bot:has-text("${t.q(n)}")`, { timeout: 5000 });
-    await page.fill("#input", lang === "zh" ? "这是一个足够长的测试回答" : "this is a long enough test answer");
+    await page.waitForSelector(`.msg.bot:has-text("${q(n)}")`, { timeout: 5000 });
+    await page.fill("#input", "这是一个足够长的测试回答");
     await page.keyboard.press("Enter");
   }
-  await step(lang, "a failed report shows the error and a Retry button", async () => {
-    await page.waitForSelector(`#writing button:has-text("${t.retry}")`, { timeout: 10_000 });
+  await step("报告失败时显示中文错误和重试按钮", async () => {
+    await page.waitForSelector(`#writing button:has-text("重试")`, { timeout: 10_000 });
+    must((await page.textContent("#writing"))!.includes("测试用的错误"), "error text");
   });
-  await step(lang, "Retry sends the report request again", async () => {
-    await page.click(`#writing button:has-text("${t.retry}")`);
-    await page.waitForSelector(`#writing button:has-text("${t.retry}")`, { timeout: 10_000 });
+  await step("重试按钮会重新发请求", async () => {
+    await page.click(`#writing button:has-text("重试")`);
+    await page.waitForSelector(`#writing button:has-text("重试")`, { timeout: 10_000 });
     must(posts === 2, `${posts} requests`);
-    return "2 requests";
+    return "发了2次";
   });
   await page.close();
 }
 
 async function notFound(browser: Browser) {
   const page = await browser.newPage();
-  await step("zh+en", "a missing report shows a 404 page in both languages", async () => {
+  await step("找不到的报告显示中文404页", async () => {
     const res = await page.goto(`${base}/r/AAAAAAAAAAAAAAAAAAAAAA`);
-    const body = (await page.textContent("body"))!;
-    must(res?.status() === 404 && body.includes("找不到这份报告") && body.includes("Report not found"), body.slice(0, 80));
+    must(res?.status() === 404 && (await page.textContent("body"))!.includes("找不到这份报告"), "404 page");
   });
-  for (const text of ["返回首页", "Back to the check-up"]) {
-    await step("zh+en", `404 page link "${text}" goes home`, async () => {
-      await page.goto(`${base}/r/AAAAAAAAAAAAAAAAAAAAAA`);
-      await page.click(`a:has-text("${text}")`);
-      await page.waitForSelector("#start", { timeout: 10_000 });
-    });
-  }
+  await step("404页的“返回首页”回到首页", async () => {
+    await page.click(`a:has-text("返回首页")`);
+    await page.waitForSelector("#start", { timeout: 10_000 });
+  });
   await page.close();
 }
 
 const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
-await Promise.all([fullRun(browser, "zh"), fullRun(browser, "en"), errorPath(browser, "zh"), errorPath(browser, "en"), notFound(browser)]);
+await Promise.all([fullRun(browser), errorPath(browser), notFound(browser)]);
 await browser.close();
 const failed = results.filter((r) => !r.ok);
-console.log(`\n${results.length - failed.length}/${results.length} checks passed${failed.length ? `, FAILED: ${failed.map((f) => `[${f.lang}] ${f.check}`).join("; ")}` : ""}`);
+console.log(`\n${results.length - failed.length}/${results.length} checks passed${failed.length ? `; FAILED: ${failed.map((f) => f.check).join("; ")}` : ""}`);
 process.exit(failed.length ? 1 : 0);
