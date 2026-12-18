@@ -3,6 +3,7 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { buildSchedule, validateSchedule, plannedHours, weekDates, neededMinutesPerDay, DAYS, type Cafe, type Staff, type Shift, type Gap, type Day } from "./src/scheduler.ts";
+import { resolveIntent, type Call } from "./src/intent.ts";
 import { paySheet, clockIn, clockOut, startTraining, finishTraining, yuan, hoursText, type Entry } from "./src/pay.ts";
 
 const ROOT = new URL(".", import.meta.url).pathname;
@@ -10,6 +11,22 @@ const PORT = Number(process.env.PORT ?? 5734);
 const STATE_FILE = process.env.CAFE_STATE ?? `${ROOT}.state/state.json`;
 const cafe: Cafe = JSON.parse(readFileSync(`${ROOT}data/cafe.json`, "utf8"));
 const baseStaff: Staff[] = JSON.parse(readFileSync(`${ROOT}data/staff.json`, "utf8")).staff;
+
+// Language model for commands. The key file is re-read on every call (it is refreshed elsewhere) and never logged.
+const XAI_TOKEN_FILE = process.env.XAI_TOKEN_FILE ?? "/home/michael/tuntun-public/data/xai-token";
+const INTENT_MODEL = process.env.CAFE_INTENT_MODEL ?? "grok-4.20-0309-non-reasoning";
+const callModel: Call = async (messages) => {
+  if (process.env.CAFE_LLM === "off") throw new Error("model off");
+  const r = await fetch("https://api.x.ai/v1/chat/completions", {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: `Bearer ${readFileSync(XAI_TOKEN_FILE, "utf8").trim()}` },
+    body: JSON.stringify({ model: INTENT_MODEL, messages, temperature: 0, max_tokens: 150, response_format: { type: "json_object" } }),
+    signal: AbortSignal.timeout(4000),
+  });
+  if (!r.ok) throw new Error(`model ${r.status}`);
+  const j = (await r.json()) as { choices?: { message?: { content?: string } }[] };
+  return j.choices?.[0]?.message?.content ?? "";
+};
 
 interface State { monday: string; entries: Entry[]; trained: Record<string, string[]>; shifts: Shift[]; gaps: Gap[]; builtAt: string }
 
@@ -142,6 +159,28 @@ const server = createServer(async (req, res) => {
         if (!cafe.modules.some((m) => m.id === body.moduleId)) return send(res, 400, { ok: false, code: "unknown_module" });
         result = body.action === "finish" ? finishTraining(state.entries, who.id, body.moduleId, now) : startTraining(state.entries, who.id, body.moduleId, now);
         if (result.ok && body.action === "finish") state.trained[who.id] = [...new Set([...(state.trained[who.id] ?? []), body.moduleId])];
+      } else if (path === "/api/intent") {
+        // Reads the command with the model; on any failure the page uses its fixed phrases instead.
+        const text = typeof body.text === "string" ? body.text.trim() : "";
+        if (!who || !text || text.length > 300) return send(res, 200, { ok: false, code: "fallback" });
+        const lang = body.lang === "en" ? "en" : "zh";
+        const b = bootstrap();
+        const row = b.pay.rows.find((r) => r.staffId === who.id)!;
+        const plan = b.schedule.plan.find((p) => p.staffId === who.id)!;
+        const nowMs = Date.now();
+        const mine = b.schedule.shifts.filter((x) => x.staffId === who.id);
+        const facts = {
+          name: who.name[lang], today: `${b.today.day} ${b.today.date}`, now: new Intl.DateTimeFormat("en-GB", { timeZone: cafe.timezone, hour: "2-digit", minute: "2-digit", hour12: false }).format(nowMs),
+          hourlyRateYuan: yuan(row.hourlyRateFen), recordedHoursTotal: hoursText(row.totalMinutes), payYuan: yuan(row.payFen),
+          scheduledThisWeek: hoursText(plan.minutes), expectedPayThisWeekYuan: yuan(plan.payFen), weeklyLimitHours: Math.min(who.maxWeeklyHours, 24),
+          shiftsThisWeek: mine.map((x) => `${x.day} ${x.date} ${x.start}-${x.end} ${cafe.stations.find((s) => s.id === x.station)!.name[lang]}`),
+          shiftNow: mine.find((x) => Date.parse(`${x.date}T${x.start}:00+08:00`) <= nowMs && nowMs < Date.parse(`${x.date}T${x.end}:00+08:00`)) ?? null,
+          nextShift: mine.find((x) => Date.parse(`${x.date}T${x.start}:00+08:00`) > nowMs) ?? null,
+          trainingDone: who.training.map((m) => cafe.modules.find((x) => x.id === m)?.name[lang]), trainingLeft: cafe.modules.filter((m) => !who.training.includes(m.id)).map((m) => m.name[lang]),
+          clockedIn: b.entries.some((e) => e.staffId === who.id && !e.end && e.kind === "shift"),
+        };
+        const intent = await resolveIntent(text.slice(0, 300), { lang, tab: String(body.tab ?? ""), facts }, callModel);
+        return send(res, 200, intent ? { ok: true, ...intent } : { ok: false, code: "fallback" });
       } else if (path === "/api/schedule/rebuild") {
         Object.assign(state, buildSchedule(staff, cafe, state.monday), { builtAt: now.toISOString() });
       } else if (path === "/api/reset") {

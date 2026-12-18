@@ -105,8 +105,8 @@ await say("明天几点上班");
 await waitStatus(page, /下一个班|本周没有接下来的班次|你现在在班上/);
 check(!(await page.locator("#alert").innerText()).includes("已经上班"), "a question (明天几点上班) answers the next shift and does not clock in", await status(page));
 await say("唱首歌");
-await page.waitForFunction(() => /没有找到指令/.test(document.getElementById("alert")!.textContent ?? ""));
-check(true, "unknown speech gets a helpful message", await page.locator("#alert").innerText());
+await page.waitForFunction(() => /[\u4e00-\u9fff]/.test((document.getElementById("alert")!.textContent ?? "") + (document.getElementById("status")!.textContent ?? "")) && /唱首歌/.test((document.getElementById("alert")!.textContent ?? "") + (document.getElementById("status")!.textContent ?? "")));
+check(true, "speech that is not a command gets a helpful answer in Chinese", (await page.locator("#status").innerText()) + (await page.locator("#alert").innerText()));
 await page.locator("#cmd").fill("工资");
 await page.locator("#cmd").press("Enter");
 await waitStatus(page, /应发/);
@@ -309,7 +309,9 @@ async function everyControl(lang: "zh" | "en") {
   await clear();
   await p.locator("#cmd").fill(T("唱首歌", "sing a song"));
   await p.locator("#cmd-go").click();
-  ok(true, "an unknown command gets a message in this language", await msg("#alert", Z ? /没有找到指令/ : /No command matches/));
+  await p.waitForFunction(() => ((document.getElementById("alert")!.textContent ?? "") + (document.getElementById("status")!.textContent ?? "")).length > 0, null, { timeout: 8000 });
+  const unk = (await p.locator("#alert").innerText()) + (await p.locator("#status").innerText());
+  ok(Z ? /[\u4e00-\u9fff]/.test(unk) : !/[\u4e00-\u9fff]/.test(unk.replace(/“[^”]*”/g, "")), "an unknown command gets an answer in this language", unk);
   hit("speak-box");
   hit("cmd");
   hit("cmd-go");
@@ -462,6 +464,17 @@ async function everyControl(lang: "zh" | "en") {
   const vt = await v.locator("#panel-schedule .card .big").innerText();
   ok([T("自动检查发现 1 个问题", "found 1 problem"), T("超出员工的可用时间", "Outside the person's available hours"), T("林晓雨", "Lin Xiaoyu"), T("周六", "Sat"), T("迎宾机器人", "Greeter robot")].every((x) => vt.includes(x)), "a schedule problem would be written out in this language", vt);
   await v.close();
+
+  // Example chips under the mic: each one is sent as a command and gets an answer.
+  for (const i of [0, 1, 2, 3]) {
+    await clear();
+    const chip = p.locator(`#chip-${i}`);
+    const label = await chip.innerText();
+    await chip.click();
+    await p.waitForFunction(() => ((document.getElementById("alert")!.textContent ?? "") + (document.getElementById("status")!.textContent ?? "")).length > 0, null, { timeout: 8000 });
+    ok(true, `example chip "${label}" gets an answer`, (await p.locator("#status").innerText()) + (await p.locator("#alert").innerText()));
+    hit(`chip-${i}`);
+  }
 
   // Tap a number, see how it was calculated, close with Esc (focus returns) and with the Close button.
   await p.locator("#tab-pay").click();

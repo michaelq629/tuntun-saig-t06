@@ -117,6 +117,7 @@ function render() {
   $("large-btn").setAttribute("aria-pressed", String(ui.large));
   $("speak-box").checked = ui.speak;
   updateMic();
+  $("chips").innerHTML = [0, 1, 2, 3].map((i) => `<button type="button" class="chip" id="chip-${i}">${esc(tr(`chip${i}`))}</button>`).join("");
   const sel = $("me");
   sel.innerHTML = data.staff.map((s) => `<option value="${s.id}">${esc(L(s.name))}</option>`).join("");
   sel.value = ui.me;
@@ -437,12 +438,17 @@ async function run(text, source) {
     return announce(tr("emptyCmd"), true);
   }
   const shown = [...said].length > 40 ? `${[...said].slice(0, 40).join("")}…` : said;
-  const action = parseCommand(said);
   const heard = source === "voice" ? `${tr("heard", { text: shown })} ` : "";
-  if (!action) return announce(heard + tr("unknownCmd", { text: shown }), true);
+  // Every command is read by the server's language model first; the fixed phrases are the fallback.
+  const ai = await api("/api/intent", { text: said.slice(0, 300), staffId: ui.me, lang: ui.lang, tab: ui.tab });
+  const action = ai?.ok ? (ai.action === "none" ? null : ai.action) : parseCommand(said);
+  const reply = ai?.ok && typeof ai.reply === "string" ? ai.reply : "";
+  if (!action) return reply ? announce(heard + reply) : announce(heard + tr("unknownCmd", { text: shown }), true);
   const r = await doAction(action);
   if (!r) return; // the same action is already on its way
-  announce(heard + r.msg, !!r.error);
+  // A reply is shown for questions; for actions that change something, only the real result is shown.
+  const changes = ["clockIn", "clockOut", "largeText", "normalText", "english", "chinese"].includes(action);
+  announce(heard + (reply && !changes && !r.error ? `${reply} ${r.msg}` : r.msg), !!r.error);
 }
 
 // ---------- voice (Web Speech API) ----------
@@ -500,6 +506,7 @@ function wire() {
   $("me").addEventListener("change", (e) => { ui.me = e.target.value; store.set("me", ui.me); render(); announce(tr("nowShowing", { name: L(meStaff().name) })); });
   $("mic-btn").addEventListener("click", (e) => { if (e.detail <= 1) toggleVoice(); });
   $("cmd-go").addEventListener("click", (e) => { if (e.detail > 1) e.preventDefault(); });
+  $("chips").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (c && e.detail <= 1) run(c.textContent, "typed"); });
   // Shared "how it's calculated" dialog. Native <dialog>: Esc closes it; focus goes back to the number.
   const dlg = $("calc-dlg");
   let opener = null;

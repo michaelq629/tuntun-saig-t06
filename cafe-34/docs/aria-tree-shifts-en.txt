@@ -42,7 +42,13 @@
   - textbox "Type a command"
   - button "Go"
   - paragraph: "Say or type: show my shifts, next shift, clock in, clock out, training, pay, full schedule, large text, Chinese, help."
-  - status: "Heard: “show my shifts”. No more shifts this week. This week: 0 shifts, 0 min, expected pay ¥0.00."
+  - group "Try saying:":
+    - text: "Try saying:"
+    - button "How much did I earn this week?"
+    - button "When is my next shift?"
+    - button "Which training is left?"
+    - button "Clock in"
+  - status: "Heard: “show my shifts”. Showing your shifts this week. No more shifts this week. This week: 0 shifts, 0 min, expected pay ¥0.00."
   - alert
 - navigation "Sections":
   - text: Sections

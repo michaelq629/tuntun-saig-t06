@@ -268,12 +268,14 @@ async function flows(lang: "zh" | "en", vp: keyof typeof VIEWPORTS) {
   // Commands: empty, spaces, garbage, 2000 characters, emoji, HTML.
   for (const [input, what] of [["", "empty"], ["   ", "spaces only"], ["asdf qwer zxcv", "garbage"], ["😀☕🤖", "emoji"]] as const) {
     await clear(p); await p.locator("#cmd").fill(input); await p.locator("#cmd-go").click();
-    await settle(p, 300);
+    // Commands are read by the language model first (about 1 s), so wait for the answer rather than a fixed pause.
+    await p.waitForFunction(() => ((document.getElementById("alert")!.textContent ?? "") + (document.getElementById("status")!.textContent ?? "")).length > 0, null, { timeout: 8000 }).catch(() => {});
     const said = (await p.locator("#alert").innerText()) + (await p.locator("#status").innerText());
     ok(said.length > 0, `${what} command: the screen says what to do`, said);
   }
   await clear(p); await p.locator("#cmd").fill("x".repeat(2000)); await p.locator("#cmd-go").click(); await settle(p, 300);
-  const long = await p.locator("#alert").innerText();
+  await p.waitForFunction(() => ((document.getElementById("alert")!.textContent ?? "") + (document.getElementById("status")!.textContent ?? "")).length > 0, null, { timeout: 8000 });
+  const long = (await p.locator("#alert").innerText()) + (await p.locator("#status").innerText());
   ok(long.length > 0 && long.length < 400, "2000-character command: short message, no wall of text", `${long.length} chars`);
   await clear(p); await p.locator("#cmd").fill('<img src=x onerror="window.__xss=1">'); await p.locator("#cmd-go").click(); await settle(p, 300);
   ok(!(await p.evaluate(() => (window as unknown as { __xss?: number }).__xss)), "HTML in a command is shown as text, never run");

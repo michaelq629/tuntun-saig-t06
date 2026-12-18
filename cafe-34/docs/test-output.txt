@@ -1,143 +1,173 @@
 TAP version 13
-# Subtest: pay sheet matches hand-checked numbers
-ok 1 - pay sheet matches hand-checked numbers
+# Subtest: 3 natural Chinese sentences map to the right action with a checked reply
+ok 1 - 3 natural Chinese sentences map to the right action with a checked reply
   ---
-  duration_ms: 1.643435
+  duration_ms: 3.391213
+  type: 'test'
+  ...
+# Subtest: 2 natural English sentences map to the right action
+ok 2 - 2 natural English sentences map to the right action
+  ---
+  duration_ms: 0.618878
+  type: 'test'
+  ...
+# Subtest: a reply with a number we never gave the model is dropped (no made-up numbers)
+ok 3 - a reply with a number we never gave the model is dropped (no made-up numbers)
+  ---
+  duration_ms: 0.402864
+  type: 'test'
+  ...
+# Subtest: timeouts, errors, bad JSON and unknown actions fall back (null)
+ok 4 - timeouts, errors, bad JSON and unknown actions fall back (null)
+  ---
+  duration_ms: 0.788002
+  type: 'test'
+  ...
+# Subtest: the prompt carries the actions, language, tab and the person's facts, and no model name
+ok 5 - the prompt carries the actions, language, tab and the person's facts, and no model name
+  ---
+  duration_ms: 0.845164
+  type: 'test'
+  ...
+# Subtest: pay sheet matches hand-checked numbers
+ok 6 - pay sheet matches hand-checked numbers
+  ---
+  duration_ms: 4.995054
   type: 'test'
   ...
 # Subtest: rate with fen: 3 h 20 min at 31.00 = 103.33; 1 h at 27.50 = 27.50
-ok 2 - rate with fen: 3 h 20 min at 31.00 = 103.33; 1 h at 27.50 = 27.50
+ok 7 - rate with fen: 3 h 20 min at 31.00 = 103.33; 1 h at 27.50 = 27.50
   ---
-  duration_ms: 0.219025
+  duration_ms: 0.607618
   type: 'test'
   ...
 # Subtest: clock in, clock out, then pay: 1 h 30 min at 30 = 45.00
-ok 3 - clock in, clock out, then pay: 1 h 30 min at 30 = 45.00
+ok 8 - clock in, clock out, then pay: 1 h 30 min at 30 = 45.00
   ---
-  duration_ms: 0.695178
+  duration_ms: 1.755846
   type: 'test'
   ...
 # Subtest: training check-in records paid minutes and blocks a shift clock-in meanwhile
-ok 4 - training check-in records paid minutes and blocks a shift clock-in meanwhile
+ok 9 - training check-in records paid minutes and blocks a shift clock-in meanwhile
   ---
-  duration_ms: 0.372045
+  duration_ms: 1.114065
   type: 'test'
   ...
 #   checked 84 shifts for 20 staff: s01:4/0 s02:5/0 s03:6/0 s04:3/0 s05:3/0 s06:5/0 s07:5/0 s08:7/0 s09:2/0 s10:6/0 s11:5/0 s12:5/0 s13:2/0 s14:5/0 s15:0/0 s16:3/0 s17:6/0 s18:8/0 s19:4/0 s20:0/0
 # Subtest: sample data has 20 fictional staff, each with hours, a rate and a training status
-ok 5 - sample data has 20 fictional staff, each with hours, a rate and a training status
+ok 10 - sample data has 20 fictional staff, each with hours, a rate and a training status
   ---
-  duration_ms: 1.124561
+  duration_ms: 1.840602
   type: 'test'
   ...
 # Subtest: every shift fits the person's available hours: 0 violations across all 20 staff
-ok 6 - every shift fits the person's available hours: 0 violations across all 20 staff
+ok 11 - every shift fits the person's available hours: 0 violations across all 20 staff
   ---
-  duration_ms: 1.795536
+  duration_ms: 3.095359
   type: 'test'
   ...
 # Subtest: the availability check is not a rubber stamp: it catches a planted bad shift
-ok 7 - the availability check is not a rubber stamp: it catches a planted bad shift
+ok 12 - the availability check is not a rubber stamp: it catches a planted bad shift
   ---
-  duration_ms: 0.617822
+  duration_ms: 1.011362
   type: 'test'
   ...
 # Subtest: full rule check passes: training, 1-4 h shifts, 4 h/day, weekly limits, no double booking
-ok 8 - full rule check passes: training, 1-4 h shifts, 4 h/day, weekly limits, no double booking
+ok 13 - full rule check passes: training, 1-4 h shifts, 4 h/day, weekly limits, no double booking
   ---
-  duration_ms: 1.651582
+  duration_ms: 2.626311
   type: 'test'
   ...
 # Subtest: nobody is scheduled on a robot they have not finished training for
-ok 9 - nobody is scheduled on a robot they have not finished training for
+ok 14 - nobody is scheduled on a robot they have not finished training for
   ---
-  duration_ms: 0.436111
+  duration_ms: 0.688168
   type: 'test'
   ...
 # Subtest: every opening hour is either covered once or listed as a gap
-ok 10 - every opening hour is either covered once or listed as a gap
+ok 15 - every opening hour is either covered once or listed as a gap
   ---
-  duration_ms: 0.254365
+  duration_ms: 0.412164
   type: 'test'
   ...
 # Subtest: planned hours add up to the shifts
-ok 11 - planned hours add up to the shifts
+ok 16 - planned hours add up to the shifts
   ---
-  duration_ms: 0.499366
+  duration_ms: 0.797623
   type: 'test'
   ...
 # Subtest: same input gives the same schedule (deterministic)
-ok 12 - same input gives the same schedule (deterministic)
+ok 17 - same input gives the same schedule (deterministic)
   ---
-  duration_ms: 9.376089
+  duration_ms: 14.74555
   type: 'test'
   ...
 # Subtest: after a person finishes training they can be scheduled
-ok 13 - after a person finishes training they can be scheduled
+ok 18 - after a person finishes training they can be scheduled
   ---
-  duration_ms: 12.278651
+  duration_ms: 29.811551
   type: 'test'
   ...
 # Subtest: pay rates follow the stated formula: base + per-robot premium (+ mentor bonus)
-ok 14 - pay rates follow the stated formula: base + per-robot premium (+ mentor bonus)
+ok 19 - pay rates follow the stated formula: base + per-robot premium (+ mentor bonus)
   ---
-  duration_ms: 0.662402
+  duration_ms: 1.042418
   type: 'test'
   ...
 # Subtest: the peak-only robot is staffed only inside the three peak windows
-ok 15 - the peak-only robot is staffed only inside the three peak windows
+ok 20 - the peak-only robot is staffed only inside the three peak windows
   ---
-  duration_ms: 0.338921
+  duration_ms: 0.743961
   type: 'test'
   ...
 # Subtest: no pitying, deficit or medical wording in any UI string, the page or the staff data
-ok 16 - no pitying, deficit or medical wording in any UI string, the page or the staff data
+ok 21 - no pitying, deficit or medical wording in any UI string, the page or the staff data
   ---
-  duration_ms: 4.794262
+  duration_ms: 13.302801
   type: 'test'
   ...
 # Subtest: every UI string exists in both Chinese and English
-ok 17 - every UI string exists in both Chinese and English
+ok 22 - every UI string exists in both Chinese and English
   ---
-  duration_ms: 0.402134
+  duration_ms: 1.107605
   type: 'test'
   ...
 # Subtest: staff data is marked fictional and holds no ID, phone or medical fields
-ok 18 - staff data is marked fictional and holds no ID, phone or medical fields
+ok 23 - staff data is marked fictional and holds no ID, phone or medical fields
   ---
-  duration_ms: 0.677573
+  duration_ms: 1.820984
   type: 'test'
   ...
 # Subtest: voice and typed commands from the order, in Chinese and English
-ok 19 - voice and typed commands from the order, in Chinese and English
+ok 24 - voice and typed commands from the order, in Chinese and English
   ---
-  duration_ms: 0.447087
+  duration_ms: 2.243103
   type: 'test'
   ...
 # Subtest: every schedule rule has a name in Chinese and English
-ok 20 - every schedule rule has a name in Chinese and English
+ok 25 - every schedule rule has a name in Chinese and English
   ---
-  duration_ms: 2.550405
+  duration_ms: 5.335707
   type: 'test'
   ...
 # Subtest: every error code the server can send has a message in Chinese and English
-ok 21 - every error code the server can send has a message in Chinese and English
+ok 26 - every error code the server can send has a message in Chinese and English
   ---
-  duration_ms: 1.994587
+  duration_ms: 1.829152
   type: 'test'
   ...
 # Subtest: assumptions and SOP exist in both languages with the same structure
-ok 22 - assumptions and SOP exist in both languages with the same structure
+ok 27 - assumptions and SOP exist in both languages with the same structure
   ---
-  duration_ms: 0.364895
+  duration_ms: 0.971117
   type: 'test'
   ...
-1..22
-# tests 22
+1..27
+# tests 27
 # suites 0
-# pass 22
+# pass 27
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 173.111168
+# duration_ms 378.78811
