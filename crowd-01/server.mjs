@@ -2,6 +2,7 @@
 // No cloud calls. The only outbound request is the optional POST to the local #10 alert board.
 import http from 'node:http';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -67,7 +68,7 @@ const authed = (req) => !KEY || (req.headers.cookie || '').split(/;\s*/).include
 // The 处理耗时 shown must be a real run of that image on THIS machine while it was not busy: a cached entry is
 // "fresh" once re-measured here (idle pass below, or a click); until then a single-image click runs the model again.
 // Of two real runs of the same image the faster one is kept (the count is identical; only the timing differs).
-const HOST_ID = os.hostname();
+const HOST_ID = crypto.createHash('sha256').update(`crowd-t01:${os.hostname()}`).digest('hex').slice(0, 12); // which machine timed it; never sent to browsers
 const CACHE_FILE = path.join(DATA, `sample-cache-${CFG.denseSwitch}-${CFG.probeSide}-${CFG.densityMaxSide}.json`);
 const sampleCache = new Map((() => { try { return JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')); } catch { return []; } })());
 const saveCache = () => fs.writeFile(CACHE_FILE, JSON.stringify([...sampleCache]), () => {});
@@ -78,10 +79,11 @@ async function analyzeSample(name, opts, { nocache = false, allowStale = false }
   const file = path.join(here, 'samples', name);
   if (!fs.existsSync(file)) throw Object.assign(new Error('unknown sample'), { code: 404 });
   const key = sampleKey(name, opts); const old = sampleCache.get(key);
-  if (!nocache && old && (fresh(old) || allowStale)) return { ...old, cached: true };
+  const pub = ({ measuredOn, ...r }, cached) => ({ ...r, cached });
+  if (!nocache && old && (fresh(old) || allowStale)) return pub(old, true);
   const r = { ...(await analyze(fs.readFileSync(file), opts)), measuredOn: HOST_ID };
   if (!fresh(old) || r.ms.total < old.ms.total) { sampleCache.set(key, r); saveCache(); }
-  return { ...r, cached: false };
+  return pub(r, false);
 }
 
 // Alerts are "提示" for human review only: stored locally (append-only) and forwarded to the #10 board.
@@ -209,4 +211,8 @@ const idle = async () => { while (pending() > 0) await new Promise((r) => setTim
     }
   }
   console.log(`样例缓存已就绪 ${sampleCache.size} 张（本机重新计时 ${n} 张）/ sample cache ready: ${sampleCache.size} (${n} re-timed here)`);
+  // every 5 minutes, when idle, re-time the 5 single-image samples once more and keep the faster real run
+  setInterval(async () => {
+    for (const f of fs.readdirSync(path.join(dir, 'ds')).filter((x) => x.endsWith('.jpg'))) { await idle(); try { await analyzeSample(`ds/${f}`, opts, { nocache: true }); } catch { /* skip */ } }
+  }, 5 * 60 * 1000).unref();
 })();
