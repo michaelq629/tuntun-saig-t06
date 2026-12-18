@@ -186,6 +186,9 @@ const DICT = [
   ['只有一张图满足可能是误检，连续两张都满足才提示——这是把误报压到每小时 3 次以下的主要手段。', 'One frame could be a detection glitch; requiring two in a row is the main way false alarms stay under 3 per hour.'],
   ['同一处聚集持续时不会反复刷屏。', 'A lasting gathering does not flood the list.'],
   ['到当前这张为止，没有满足突增或围聚规则的区域（白名单区域/时段除外）。', 'Up to this frame no zone meets the rise or gathering rule (whitelist zones/periods excluded).'],
+  ['段正常人流 AI 连续画面（含排队区、表演区白名单场景），共', 'normal-flow AI sequences (incl. queue and stage whitelist scenes), total'], ['张，按每张间隔 90 秒折合', 'frames; at 90 s per frame that is'],
+  ['小时，用默认规则跑一遍；这些画面里没有异常聚集，所以任何提示都算误报。', 'hours, run with the default rules; there is no abnormal gathering in this footage, so any prompt is a false alarm.'],
+  ['相邻两张实际只隔约 0.8 秒，人走动得比真实 90 秒间隔少，静止度偏高，这个测法偏严。', 'Consecutive frames are really only ~0.8 s apart, so people move less than in 90 s and stillness reads high: this test is on the strict side.'],
   // ---- cameras
   ['黎黄陂路·中山大道口', 'Li Huangpi Rd / Zhongshan Ave'], ['黎黄陂路·胜利街口', 'Li Huangpi Rd / Shengli St'], ['巴公房子正门', 'Bagong House main gate'], ['黎黄陂路·鄱阳街口', 'Li Huangpi Rd / Poyang St'],
   ['鄱阳街东段', 'Poyang St east'], ['黎黄陂路·洞庭街口', 'Li Huangpi Rd / Dongting St'], ['黎黄陂路·沿江大道口', 'Li Huangpi Rd / Riverside Ave'], ['洞庭街西段', 'Dongting St west'], ['胜利街西段', 'Shengli St west'], ['巴公房子后巷', 'Bagong House back lane'],

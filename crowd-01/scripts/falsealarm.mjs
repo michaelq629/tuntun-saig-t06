@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { analyze, load } from '../lib/infer.mjs';
-import { zoneCount, inZone, FULL } from '../public/common.js';
+import { zoneCount, inZone, FULL } from '../public/geometry.js';
 import { DEFAULT_RULES, evaluate, stillness } from '../public/gather-rules.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -27,7 +27,8 @@ async function run(name, dir) {
   const excl = (z) => (z.wl === 'none' ? wl : []);
   const fr = [];
   for (const [k, file] of frames.entries()) {
-    const res = await analyze(fs.readFileSync(file), { detector: false });
+    const res = await analyze(fs.readFileSync(file), { boxes: false });
+    const q = Buffer.from(res.density.b64, 'base64'); res.density.data = Float32Array.from(q, (b) => (b / 255) * res.density.scale); // same unpacking as the page
     fr.push({ res, t: k * INTERVAL, zc: zones.map((z) => zoneCount(res, z.pts, excl(z))), still: zones.map((z) => (k ? stillness(fr[k - 1].res, res, z.pts, inZone, excl(z)) : null)) });
   }
   // the page never shows a time-whitelist hit here: no activity periods are set for the self-test

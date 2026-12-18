@@ -9,3 +9,4 @@ models/*.onnx
 samples/
 # scratch screenshots from local test runs
 shots/_*
+build-tmp/

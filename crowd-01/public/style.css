@@ -184,14 +184,6 @@ button.big { font-size: 15px; padding: 9px 16px; }
 .spin { width: 22px; height: 22px; border: 3px solid rgba(255,255,255,.25); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; display: inline-block; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .viewer .err { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; background: rgba(5,8,13,.85); padding: 20px; text-align: center; z-index: 4; }
-.thrq { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; background: var(--panel2); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
-.thrq .lbl { font-weight: 600; }
-.thrq .vals { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.thrq .tv { display: inline-flex; align-items: center; gap: 3px; }
-.thrq .tv input { width: 58px; padding: 2px 4px; }
-.thrq .tv .level { font-size: 12px; padding: 1px 6px; }
-.thrq .sw { display: inline-flex; gap: 4px; }
-.thrq button { padding: 3px 8px; font-size: 13px; }
 
 .sw4 { display: inline-flex; gap: 2px; } .sw4 i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
 .sw4 .blue { background: var(--blue); } .sw4 .yellow { background: var(--yellow); } .sw4 .orange { background: var(--orange); } .sw4 .red { background: var(--red); }
