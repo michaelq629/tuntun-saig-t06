@@ -32,6 +32,7 @@ for (const lang of ["zh", "en"]) {
   const visits = new Map<string, number>();
   let taps = 0, typed = 0;
   for (let i = 0; i < CLICKS; i++) {
+   try {
     const url = new URL(page.url());
     if (url.origin !== new URL(BASE).origin) { fail(`[${lang}] left the site: ${page.url()}`); await page.goto(`${BASE}/?lang=${lang}`); continue; }
     const path = url.pathname.replace(/\/s\/[0-9a-f]{8}$/, "/s/<new>");
@@ -54,6 +55,11 @@ for (const lang of ["zh", "en"]) {
     await page.waitForLoadState("domcontentloaded").catch(() => {});
     // Occasionally use the browser's Back button like a real tourist.
     if (rnd() < 0.05) await page.goBack().catch(() => {});
+   } catch (e) {
+    // The page navigated under us (a link, or the guided tour moving on): not a failure, carry on.
+    if (!/context was destroyed|navigat|Target closed/i.test((e as Error).message)) throw e;
+    await page.waitForLoadState("domcontentloaded").catch(() => {});
+   }
   }
   // Let in-flight requests (a shop being created, an answer) finish so their errors are caught too.
   await page.waitForTimeout(8000);

@@ -34,6 +34,8 @@ function pinOk(req: IncomingMessage, pin: unknown): "ok" | "bad" | "locked" {
   if (pinFails.size > 5000) pinFails.delete(pinFails.keys().next().value!);
   return "bad";
 }
+// The sample sentences the guided tour fills in (the same ones as new.html's examples and samples.json).
+const SAMPLE_SENTENCES = new Set<string>(JSON.parse(readFileSync(join(ROOT, "samples.json"), "utf8")).map((x: any) => x.sentences.join("\n")));
 const readFilters = (b: any): Filters => ({
   from: /^\d{4}-\d{2}-\d{2}$/.test(b.from ?? "") ? b.from : undefined, to: /^\d{4}-\d{2}-\d{2}$/.test(b.to ?? "") ? b.to : undefined,
   category: ["handmade", "snack", "vintage", "print", "artisan", "other"].includes(b.category) ? b.category : undefined,
@@ -177,8 +179,9 @@ const server = createServer(async (req, res) => {
         if (!g.products.length) return err(res, 422, "没听到具体商品，请在第二句说出卖什么、多少钱。", "No products heard — please say what you sell and the prices in sentence 2.");
         const id = randomBytes(4).toString("hex");
         const test = isTestTraffic(req);
-        // A shop built during the guided tour is marked "tour" (shown with the test stalls, never deleted).
-        const shop: Shop = { ...g, id, extraFacts: [], createdAt: new Date().toISOString(), liveMs: null, ownerKey: randomBytes(8).toString("hex"), options: readOptions(b.options), ...(test ? { test: true } : {}), ...(b.tour === true ? { tour: true } : {}) };
+        // A shop built during the guided tour is marked "tour" (grouped with the test stalls, never deleted) — only
+        // when it really is the built-in sample, so a visitor can't use the flag to hide a real shop.
+        const shop: Shop = { ...g, id, extraFacts: [], createdAt: new Date().toISOString(), liveMs: null, ownerKey: randomBytes(8).toString("hex"), options: readOptions(b.options), ...(test ? { test: true } : {}), ...(b.tour === true && SAMPLE_SENTENCES.has(sentences.join("\n")) ? { tour: true } : {}) };
         saveShop(shop);
         console.log(`shop ${id} live, model ${shop.model}, ${shop.genMs} ms`);
         return json(res, 200, { id, url: shopUrl(id), path: `/s/${id}`, ownerKey: shop.ownerKey, name: shop.name, genMs: shop.genMs, check: shop.check, options: shop.options });
