@@ -109,15 +109,16 @@ const routes = {
 };
 
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://x');
-  const p = decodeURIComponent(url.pathname);
+  let url, p;
+  try { url = new URL(req.url, 'http://x'); p = decodeURIComponent(url.pathname); } catch { return send(res, 400, { error: '路径无效' }); }
+  if (p.includes('..') || p.includes('\\') || p.includes('\0')) return send(res, 400, { error: '路径无效' });
   const origin = req.headers.origin;
   if (req.method !== 'GET' && origin && origin.replace(/^https?:\/\//, '') !== req.headers.host) return send(res, 403, { error: '仅允许本页面操作' });
   try {
     const route = routes[`${req.method} ${p}`];
     if (route) return send(res, 200, await route(req, url));
     if (req.method !== 'GET') return send(res, 404, { error: '接口不存在' });
-    if (p.startsWith('/library/images/')) return file(res, inside(LIBRARY, p.slice(9)) || '', 'public, max-age=86400');
+    if (p.startsWith('/library/images/')) return file(res, inside(path.join(LIBRARY, 'images'), p.slice('/library/images/'.length)) || '', 'public, max-age=86400');
     if (p === '/README.md') return file(res, path.join(ROOT, 'README.md'));
     if (p.startsWith('/shots/')) return file(res, inside(path.join(ROOT, 'shots'), p.slice(7)) || '');
     const f = inside(path.join(ROOT, 'public'), p === '/' ? 'index.html' : p.slice(1));
@@ -126,4 +127,5 @@ const server = http.createServer(async (req, res) => {
     send(res, err.code || 500, { error: String(err.message || err) });
   }
 });
+process.on('unhandledRejection', (e) => console.error('unhandled', e));
 server.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`#07 跨摄像头轨迹溯源 http://localhost:${PORT}  (${lib.images.length} 张图片)`));
