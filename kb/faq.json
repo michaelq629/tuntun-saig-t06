@@ -1,0 +1,630 @@
+[
+ {
+  "id": "saig-what",
+  "lang": "en",
+  "questions": [
+   "what is saig",
+   "what is the saig competition",
+   "tell me about saig",
+   "what's saig",
+   "introduce saig"
+  ],
+  "answer": "SAIG is the Digital Life SPU AI International Games, an international AI competition in the century-old streets of Jiang'an, Wuhan, on December 18–20, 2026. Its theme is AI For Everyone: 108 participants from China and abroad use AI to take on real orders from real clients, with a US$1,000,000 prize pool (half cash, half AI model usage credits). [1]",
+  "sources": [
+   {
+    "label": "SAIG official site",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "saig-what-zh",
+  "lang": "zh",
+  "questions": [
+   "saig是什么",
+   "什么是saig",
+   "介绍一下saig",
+   "saig比赛是什么",
+   "数命spu国际ai大赛是什么"
+  ],
+  "answer": "SAIG 是数命 SPU 国际 AI 大赛，2026 年 12 月 18–20 日在武汉江岸的百年老街区举办，主题是 AI For Everyone。来自全球的 108 位选手用 AI 现场承接真实客户订单，总奖池 100 万美元（一半现金，一半 AI 模型使用额度）。[1]",
+  "sources": [
+   {
+    "label": "SAIG 官网",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "saig-when",
+  "lang": "en",
+  "questions": [
+   "when is saig",
+   "when is the competition",
+   "saig dates",
+   "how long is the competition",
+   "is it 48 hours",
+   "what time does saig start",
+   "saig schedule",
+   "is saig 48 hours",
+   "how many hours is the competition",
+   "what are the saig dates",
+   "when is the saig competition",
+   "when does the saig competition start",
+   "saig competition dates"
+  ],
+  "answer": "Check-in and a full run-through are on December 17. The on-site competition runs December 18 and 19, 10:00–18:00 each day: 16 hours in total, no overnight sessions, at Pinghe Packing Factory. December 18 starts with a 15-minute opening press conference at Zhiminli, the SPU community and SAIG's main venue. December 20 has no competition, with a closing AI gala in Optics Valley that evening (invitation only). Older materials said 48 hours; the official site has since changed it to 16. [1]",
+  "sources": [
+   {
+    "label": "SAIG official site",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "saig-when-zh",
+  "lang": "zh",
+  "questions": [
+   "saig什么时候",
+   "比赛什么时候",
+   "比赛时间",
+   "比赛多长时间",
+   "是48小时吗",
+   "saig日程",
+   "比赛是48小时吗",
+   "saig是48小时吗",
+   "比赛多久",
+   "比赛几天"
+  ],
+  "answer": "12 月 17 日签到、设备检查和全流程彩排；12 月 18、19 日现场比赛，每天 10:00–18:00，共 16 小时，不熬夜，比赛地点在平和打包厂；12 月 18 日上午先在主会场智民里（数命 SPU 社区）开约 15 分钟的开幕发布会；12 月 20 日不比赛，晚上在光谷有闭幕 AI 晚会（仅限受邀）。旧资料写的是 48 小时，官网已改为 16 小时。[1]",
+  "sources": [
+   {
+    "label": "SAIG 官网",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "saig-enter",
+  "lang": "en",
+  "questions": [
+   "how do i enter saig",
+   "how to register",
+   "how can i join the competition",
+   "registration deadline",
+   "how do i sign up",
+   "can i still register"
+  ],
+  "answer": "Entry is individual and free. Build a \"Wuhan Digital Life SPU City AI Receptionist\" in any form that covers four things: introduce Wuhan, introduce the SPU community, plan a Wuhan trip, and introduce SPU and SAIG. Then submit a project description and a demo video link tagged #SAIG. Registration has been extended, and the organizers haven't announced the new deadline yet. [1]",
+  "sources": [
+   {
+    "label": "SAIG official site",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "saig-enter-zh",
+  "lang": "zh",
+  "questions": [
+   "怎么报名saig",
+   "怎么报名",
+   "怎么参加比赛",
+   "报名截止时间",
+   "还能报名吗"
+  ],
+  "answer": "个人参赛，免费报名。用任意形式做一个“武汉数命 SPU 城市 AI 接待员”，要能介绍武汉、介绍数命 SPU 社区、做武汉旅游规划、介绍数命 SPU 和 SAIG，然后提交项目说明和带 #SAIG 标签的演示视频链接。报名已延期，截止日期等官方公布。[1]",
+  "sources": [
+   {
+    "label": "SAIG 官网",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "saig-prizes",
+  "lang": "en",
+  "questions": [
+   "what are the prizes",
+   "saig prize money",
+   "how much can i win",
+   "prize pool",
+   "what does the champion get"
+  ],
+  "answer": "The pool is US$1,000,000: US$500,000 cash plus US$500,000 in AI model usage credits. Champion $100,000 cash + $15,500 credits; runner-up $60,000 + $15,500; third $40,000 + $15,500; places 4–10 $20,000 + $15,500 each; places 11–30 $5,000 + $7,500 each; places 31–108 $2,500 in credits each. There are also 4 special awards of $15,000 cash. [1]",
+  "sources": [
+   {
+    "label": "SAIG official site",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "saig-prizes-zh",
+  "lang": "zh",
+  "questions": [
+   "奖金多少",
+   "saig奖金",
+   "冠军奖金",
+   "奖池多少",
+   "能赢多少钱",
+   "saig的奖池有多少",
+   "奖池有多少",
+   "奖金有多少",
+   "总奖金多少",
+   "一共多少奖金",
+   "比赛奖金有多少"
+  ],
+  "answer": "总奖池 100 万美元：50 万现金 + 50 万 AI 模型使用额度。冠军 10 万现金 + 1.55 万额度；亚军 6 万 + 1.55 万；季军 4 万 + 1.55 万；第 4–10 名各 2 万 + 1.55 万；第 11–30 名各 5000 + 7500；第 31–108 名各 2500 额度。另有 4 个特别奖，各 1.5 万现金。[1]",
+  "sources": [
+   {
+    "label": "SAIG 官网",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "saig-score",
+  "lang": "en",
+  "questions": [
+   "how are online entries scored",
+   "how is the qualifier scored",
+   "what is the scoring rubric",
+   "how are entries judged",
+   "scoring rules for saig"
+  ],
+  "answer": "In the online qualifier, mentors score your demo video on four functions, 25 points each, 100 in total: introduce Wuhan; introduce the Digital Life SPU community; plan a Wuhan trip; introduce Digital Life SPU and SAIG. Scores are not made public. [1] For finalists, the final score is 40% on-site plus 60% market testing, which runs to March 31, 2027. [1]",
+  "sources": [
+   {
+    "label": "SAIG official site",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "saig-score-zh",
+  "lang": "zh",
+  "questions": [
+   "初赛怎么评分",
+   "评分标准是什么",
+   "作品怎么打分",
+   "线上作品怎么评",
+   "saig评分规则"
+  ],
+  "answer": "线上初赛由导师看演示视频打分，四项功能各 25 分，共 100 分：介绍武汉；介绍数命SPU社区；规划武汉行程；介绍数命SPU和SAIG。分数不公开。[1] 进入决赛后，最终成绩 = 现场 40% + 市场验证 60%，市场验证持续到 2027 年 3 月 31 日。[1]",
+  "sources": [
+   {
+    "label": "SAIG 官网",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "saig-models",
+  "lang": "en",
+  "questions": [
+   "is there a tech stack requirement for saig",
+   "can i use any model",
+   "can i bring my own model",
+   "which model do we use at saig",
+   "what models are allowed in the competition",
+   "does saig have a tech stack requirement",
+   "can i use any model for the competition",
+   "is there a rule on which ai model to use",
+   "do we have to use a specific model",
+   "is there a tech stack or model requirement",
+   "what tech stack should i use for saig",
+   "is there a model requirement for the hackathon"
+  ],
+  "answer": "For the on-site tasks, the organizers provide the models, and you keep the IP in what you make. [1] The official site lists no tech-stack rule and does not say whether you can bring your own model, so check the site or ask the organizers. [1]",
+  "sources": [
+   {
+    "label": "SAIG official site",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ],
+  "need": "model|stack|framework|模型|技术栈|框架|自带|自己带",
+  "avoid": "tuntun|吞吞|你是|你用|are you|do you use|you running|you built"
+ },
+ {
+  "id": "saig-models-zh",
+  "lang": "zh",
+  "questions": [
+   "比赛对技术栈有要求吗",
+   "用什么模型都行吗",
+   "可以自己带模型吗",
+   "比赛用什么模型",
+   "saig对技术栈有要求吗",
+   "saig对技术栈有要求吗用什么模型都行",
+   "比赛有技术栈要求吗",
+   "用什么模型都可以吗",
+   "比赛对用什么AI模型有规定吗",
+   "必须用指定的模型吗",
+   "比赛有没有规定用哪个模型",
+   "必须用主办方的模型吗"
+  ],
+  "answer": "现场任务用的模型由主办方提供，作品的知识产权归选手自己。[1] 官网没写技术栈要求，也没说能不能用自己带的模型，以官网和主办方通知为准。[1]",
+  "sources": [
+   {
+    "label": "SAIG 官网",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ],
+  "need": "model|stack|framework|模型|技术栈|框架|自带|自己带",
+  "avoid": "tuntun|吞吞|你是|你用|are you|do you use|you running|you built"
+ },
+ {
+  "id": "spu-what",
+  "lang": "en",
+  "questions": [
+   "what is spu",
+   "what does spu mean",
+   "what is a super person unit",
+   "spu meaning"
+  ],
+  "answer": "SPU stands for Super Person Unit: one person plus AI is a complete unit of production, able to deliver a whole piece of work alone. Digital Life describes five abilities behind it: independent judgment, using AI, organizing tasks, delivering, and taking responsibility for the result. [1][2]",
+  "sources": [
+   {
+    "label": "Digital Life SPU community site",
+    "url": "https://www.dlife.love/community/"
+   },
+   {
+    "label": "SAIG S01 official materials",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "spu-what-zh",
+  "lang": "zh",
+  "questions": [
+   "spu是什么",
+   "什么是spu",
+   "超级个体单元是什么",
+   "spu什么意思"
+  ],
+  "answer": "SPU 全称 Super Person Unit，超级个体单元：一个人加上 AI 就是一个完整的生产单元，能独立交付一整件工作。数命把它拆成五项能力：独立判断、调用 AI、组织任务、完成交付、承担责任。[1][2]",
+  "sources": [
+   {
+    "label": "数命 SPU 社区",
+    "url": "https://www.dlife.love/community/"
+   },
+   {
+    "label": "SAIG S01 官方资料",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "community-where",
+  "lang": "en",
+  "questions": [
+   "where is the spu community",
+   "how do i get to the spu community",
+   "where is zhiminli",
+   "spu community address",
+   "how to get to zhiminli",
+   "what is the digital life spu community",
+   "how do i get to the digital life spu community by metro",
+   "metro to the spu community",
+   "which metro station for zhiminli",
+   "metro to zhiminli"
+  ],
+  "answer": "The Digital Life SPU community is a hands-on AI community where people learn from real client orders, with mentors alongside. It's set in six protected heritage buildings at Zhiminli, in Wuhan's Jiang'an historic district. Take the metro to Jianghan Road Station (Lines 2 and 6) or Dazhi Road Station (Lines 1 and 6); from Wuchang, Line 2 runs straight under the Yangtze to Jianghan Road. It's the main venue for SAIG on December 18–20, 2026 (the matches themselves are at Pinghe Packing Factory), and stays open year-round after that. [1]",
+  "sources": [
+   {
+    "label": "Digital Life SPU community site",
+    "url": "https://www.dlife.love/community/"
+   }
+  ]
+ },
+ {
+  "id": "community-where-zh",
+  "lang": "zh",
+  "questions": [
+   "spu社区在哪",
+   "数命spu社区在哪里",
+   "智民里在哪",
+   "怎么去智民里",
+   "数命spu社区是什么",
+   "怎么坐地铁去数命spu社区",
+   "去智民里坐几号线",
+   "智民里地铁站"
+  ],
+  "answer": "数命 SPU 社区是一个以真实订单为教材、导师带新人的 AI 实战社区，位于武汉江岸历史街区智民里的六栋文保建筑里。地铁到江汉路站（2、6 号线）或大智路站（1、6 号线）；从武昌过来，坐 2 号线过江直达江汉路站。2026 年 12 月 18–20 日是 SAIG 主会场（比赛本身在平和打包厂），赛后全年开放。[1]",
+  "sources": [
+   {
+    "label": "数命 SPU 社区",
+    "url": "https://www.dlife.love/community/"
+   }
+  ]
+ },
+ {
+  "id": "tuntun-who",
+  "lang": "en",
+  "questions": [
+   "who are you",
+   "what are you",
+   "who is tuntun",
+   "are you human",
+   "are you a robot"
+  ],
+  "answer": "I'm Tuntun, an AI receptionist shaped like a Yangtze finless porpoise. Digital Life's Tuntun agent also appears on Wuhan's Youth smart card for first-year university students. I can introduce Wuhan, tell you about the SPU community and SAIG, and plan your trip, in whatever language you speak. [1]",
+  "sources": [
+   {
+    "label": "Digital Life company site",
+    "url": "https://www.dlife.love/company/"
+   }
+  ]
+ },
+ {
+  "id": "tuntun-who-zh",
+  "lang": "zh",
+  "questions": [
+   "你是谁",
+   "你是什么",
+   "豚豚是谁",
+   "你是真人吗",
+   "你是机器人吗"
+  ],
+  "answer": "我是豚豚，一只长江江豚模样的 AI 接待员。武汉今年发给大学新生的智能卡，用手机一碰就会出现豚豚，技术由数命提供。我可以介绍武汉、讲讲数命 SPU 社区和 SAIG，还能帮你规划行程，用什么语言问都行。[1]",
+  "sources": [
+   {
+    "label": "数命科技官网",
+    "url": "https://www.dlife.love/company/"
+   }
+  ]
+ },
+ {
+  "id": "digital-life-what",
+  "lang": "en",
+  "questions": [
+   "what is digital life",
+   "who organizes saig",
+   "who is behind saig",
+   "what company runs saig",
+   "who is the organizer"
+  ],
+  "answer": "SAIG is organized by Digital Life Technology (Wuhan) Co., Ltd., an AI company headquartered in Wuhan and founded by Luo Biwen. It builds BIWEN (an AI agent that organizes delivery), the Digital Life SPU community, the Super Brain Engine and the Mark Seal. The team is 11 people on a four-day working week. Contact: developer@markyin.com. [1][2]",
+  "sources": [
+   {
+    "label": "Digital Life company site",
+    "url": "https://www.dlife.love/company/"
+   },
+   {
+    "label": "SAIG S01 official materials",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "digital-life-what-zh",
+  "lang": "zh",
+  "questions": [
+   "数命科技是什么",
+   "谁主办saig",
+   "saig主办方是谁",
+   "数命是什么公司"
+  ],
+  "answer": "SAIG 由数命科技（武汉）有限公司主办，这是一家总部在武汉的 AI 公司，创始人 Luo Biwen。公司做 BIWEN 组织交付智能体、数命 SPU 社区、超级大脑引擎和 Mark Seal。团队 11 人，每周工作四天。联系邮箱 developer@markyin.com。[1][2]",
+  "sources": [
+   {
+    "label": "数命科技官网",
+    "url": "https://www.dlife.love/company/"
+   },
+   {
+    "label": "SAIG S01 官方资料",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "visit-tickets",
+  "lang": "en",
+  "questions": [
+   "how do i visit saig",
+   "saig tickets",
+   "how much are tickets",
+   "can i visit as a tourist",
+   "ticket price"
+  ],
+  "answer": "Visitors can come December 18–20. Five century-old landmarks become AI exhibition spaces, open 10:00–20:00 every day. Entry is by timed reservation, and the organizers haven't announced ticket prices or the on-sale date yet (there's a ticket alert sign-up on the site). The basic ticket covers all six theme zones, making your own AI creation, and partner-shop vouchers. Metro: Jianghan Road or Dazhi Road Station. [1]",
+  "sources": [
+   {
+    "label": "SAIG official site",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "visit-tickets-zh",
+  "lang": "zh",
+  "questions": [
+   "怎么去看saig",
+   "saig门票",
+   "门票多少钱",
+   "游客能去吗",
+   "怎么买票"
+  ],
+  "answer": "12 月 18–20 日，五处百年地标变成 AI 展馆，每天 10:00–20:00 开放，分时段预约入场。票价和开售时间还没公布，官网可以登记开票提醒。基础票包含全部六个主题区、亲手做一个 AI 作品和合作商户兑换券。地铁到江汉路站或大智路站。[1]",
+  "sources": [
+   {
+    "label": "SAIG 官网",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "airport-city",
+  "lang": "en",
+  "questions": [
+   "how do i get from the airport to the city",
+   "airport to city",
+   "how to get from tianhe airport to downtown",
+   "i just landed at the airport how do i get into the city",
+   "can i take the metro from the airport to the city and how long",
+   "is the metro or a taxi better from the airport"
+  ],
+  "answer": "The metro (Line 2) leaves from Terminal 3. If you land at Terminal 2, take the free Konggang 3 shuttle (空港3路) to Terminal 3 first: it runs about every 5 minutes, 06:00–23:00, and the ride takes about 10 minutes. [1][3] From the airport station, Line 2 takes about 35 minutes to Hankou Railway Station and about 50 minutes to Jianghan Road; one traveller counted 1.5 hours or more door to door from Terminal 2 to Hankou, for 7 RMB. [2][3] Airport bus Route 1 goes to Hankou Railway Station (12 RMB) and Wuchang Railway Station (20 RMB). [1] Line 2 at the airport runs 06:00–23:00 on weekdays (from 06:30 on public holidays). [1]",
+  "sources": [
+   {
+    "label": "Wuhan Tianhe International Airport: public transport",
+    "url": "http://www.whairport.com/jttc/ggjt/"
+   },
+   {
+    "label": "Wuhan government English site: transportation",
+    "url": "https://english.wuhan.gov.cn/travel/transportation/202110/t20211026_1819463.shtml"
+   },
+   {
+    "label": "Xiaohongshu 小红书: 天河机场 到 市区, Oct 2025 and Aug 2026",
+    "url": "https://www.xiaohongshu.com/search_result?keyword=%E5%A4%A9%E6%B2%B3%E6%9C%BA%E5%9C%BA%20%E5%88%B0%20%E5%B8%82%E5%8C%BA"
+   }
+  ],
+  "avoid": "\\bto (?:the )?(?:tianhe )?airport\\b|(?:去|到|往|回)(?:天河)?(?:国际)?机场",
+  "need": "city|downtown|town|hankou|wuchang|jianghan|hotel|get in|市区|城里|进城|汉口|武昌|江汉路|酒店|市中心"
+ },
+ {
+  "id": "airport-city-zh",
+  "lang": "zh",
+  "questions": [
+   "机场到市区怎么走",
+   "机场到城里咋走",
+   "天河机场怎么去市区",
+   "刚落地天河机场怎么进城",
+   "天河机场到市区怎么走最方便",
+   "机场到市区地铁能直达吗",
+   "机场坐地铁到市区要多久",
+   "从天河机场去汉口怎么走",
+   "天河机场到市区地铁能直达吗要多久",
+   "机场到市区坐地铁还是打车方便"
+  ],
+  "answer": "地铁2号线从T3航站楼发车。落地T2的话，先坐免费的空港3路摆渡车到T3，大约5分钟一班，06:00–23:00，车程约10分钟。[1][3] 从机场站坐2号线到汉口火车站约35分钟，到江汉路约50分钟；有游客从T2门到门到汉口用了1.5小时以上，花了7元。[2][3] 也可以坐机场大巴1线，到汉口火车站12元，到武昌火车站20元。[1] 机场的2号线工作日06:00–23:00运营，法定节假日06:30首班。[1]",
+  "sources": [
+   {
+    "label": "天河机场：公共交通",
+    "url": "http://www.whairport.com/jttc/ggjt/"
+   },
+   {
+    "label": "武汉市政府英文网：交通",
+    "url": "https://english.wuhan.gov.cn/travel/transportation/202110/t20211026_1819463.shtml"
+   },
+   {
+    "label": "小红书：天河机场 到 市区（2025年10月、2026年8月）",
+    "url": "https://www.xiaohongshu.com/search_result?keyword=%E5%A4%A9%E6%B2%B3%E6%9C%BA%E5%9C%BA%20%E5%88%B0%20%E5%B8%82%E5%8C%BA"
+   }
+  ],
+  "avoid": "\\bto (?:the )?(?:tianhe )?airport\\b|(?:去|到|往|回)(?:天河)?(?:国际)?机场",
+  "need": "city|downtown|town|hankou|wuchang|jianghan|hotel|get in|市区|城里|进城|汉口|武昌|江汉路|酒店|市中心"
+ },
+ {
+  "id": "yct-visit",
+  "lang": "en",
+  "questions": [
+   "yellow crane tower opening hours",
+   "when does yellow crane tower open",
+   "how much is a yellow crane tower ticket",
+   "is yellow crane tower open",
+   "yellow crane tower tickets and hours"
+  ],
+  "answer": "Yellow Crane Tower is open 8:30–18:00 and stops entry at 17:20 (traveller note, September 2026); the night session runs 19:30–22:00. [1] Day tickets are 70 yuan (35 yuan for students, children and seniors with ID); night tickets are 120 yuan. [1][2] Book with your real name through the 黄鹤楼公园 WeChat account and scan your ID at the gate. [1] Take Metro Line 5 to Simenkou Yellow Crane Tower Station (司门口黄鹤楼站); exit C is the free red-wall photo spot. [3]",
+  "sources": [
+   {
+    "label": "Xiaohongshu 小红书: 黄鹤楼攻略, Sep and Nov 2026",
+    "url": "https://www.xiaohongshu.com/search_result?keyword=%E9%BB%84%E9%B9%A4%E6%A5%BC%E6%94%BB%E7%95%A5"
+   },
+   {
+    "label": "Xiaohongshu 小红书: 武汉三天两夜, Sep 2026",
+    "url": "https://www.xiaohongshu.com/search_result?keyword=%E6%AD%A6%E6%B1%89%E4%B8%89%E5%A4%A9%E4%B8%A4%E5%A4%9C"
+   },
+   {
+    "label": "Xiaohongshu 小红书: 武汉地铁攻略, Oct 2026",
+    "url": "https://www.xiaohongshu.com/search_result?keyword=%E6%AD%A6%E6%B1%89%E5%9C%B0%E9%93%81%E6%94%BB%E7%95%A5"
+   }
+  ],
+  "need": "open|hour|ticket|price|cost|how much|book|reserv|close|开门|关门|几点|门票|多少钱|开放|预约|票价|营业",
+  "avoid": "worth|值得|附近|nearby|\\bnear\\b|吃|eat|food|拍|photo|夜景|怎么去|how (?:do i )?get"
+ },
+ {
+  "id": "yct-visit-zh",
+  "lang": "zh",
+  "questions": [
+   "黄鹤楼开门了没",
+   "黄鹤楼几点开门",
+   "黄鹤楼门票多少钱",
+   "黄鹤楼开放时间",
+   "黄鹤楼几点关门",
+   "黄鹤楼要预约吗"
+  ],
+  "answer": "黄鹤楼白天8:30–18:00开放，17:20停止入园（2026年9月游客笔记）；夜场19:30–22:00。[1] 白天票70元，学生、儿童和老人凭证件35元；夜场票120元。[1][2] 在微信公众号「黄鹤楼公园」实名预约，进门刷身份证。[1] 坐地铁5号线到司门口黄鹤楼站，C口出来就是免费拍照的红墙。[3]",
+  "sources": [
+   {
+    "label": "小红书：黄鹤楼攻略（2026年9月、11月）",
+    "url": "https://www.xiaohongshu.com/search_result?keyword=%E9%BB%84%E9%B9%A4%E6%A5%BC%E6%94%BB%E7%95%A5"
+   },
+   {
+    "label": "小红书：武汉三天两夜（2026年9月）",
+    "url": "https://www.xiaohongshu.com/search_result?keyword=%E6%AD%A6%E6%B1%89%E4%B8%89%E5%A4%A9%E4%B8%A4%E5%A4%9C"
+   },
+   {
+    "label": "小红书：武汉地铁攻略（2026年10月）",
+    "url": "https://www.xiaohongshu.com/search_result?keyword=%E6%AD%A6%E6%B1%89%E5%9C%B0%E9%93%81%E6%94%BB%E7%95%A5"
+   }
+  ],
+  "need": "open|hour|ticket|price|cost|how much|book|reserv|close|开门|关门|几点|门票|多少钱|开放|预约|票价|营业",
+  "avoid": "worth|值得|附近|nearby|\\bnear\\b|吃|eat|food|拍|photo|夜景|怎么去|how (?:do i )?get"
+ },
+ {
+  "id": "zhiminli-visit",
+  "lang": "en",
+  "questions": [
+   "can i walk into zhiminli",
+   "can visitors visit the spu community",
+   "is zhiminli open to visitors",
+   "can i just walk in to the spu community",
+   "is the spu community open now",
+   "can tourists go inside zhiminli",
+   "is the spu community open to visitors",
+   "can i visit zhiminli on a normal day"
+  ],
+  "need": "walk|visit|open|go in|look around|tour|enter|进|逛|开放|参观|开门",
+  "avoid": "how (?:do i |can i |to )?get|metro|subway|address|where is|direction|ticket|price|cost|kid|child|wheelchair|怎么去|怎么走|在哪|地址|地铁|门票|多少钱|小孩|孩子|轮椅|报名|比赛|compete|register",
+  "answer": "The SPU community at Zhiminli (智民里) is in Jiang'an, Hankou, but its opening hours and walk-in rules outside SAIG have not been published yet, so I can't say whether you can just walk in. [1] Check https://www.dlife.love/saig/ for updates before you go. [2] To get there, take the metro to Jianghan Road (Lines 2 and 6) or Dazhi Road (Lines 1 and 6) and search 智民里 数命SPU in Amap. [1]",
+  "sources": [
+   {
+    "label": "Digital Life SPU community site",
+    "url": "https://www.dlife.love/community/"
+   },
+   {
+    "label": "SAIG official site",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ },
+ {
+  "id": "zhiminli-visit-zh",
+  "lang": "zh",
+  "questions": [
+   "智民里能进去逛吗",
+   "智民里现在开放吗",
+   "外地人能进智民里吗",
+   "数命SPU社区能参观吗",
+   "路过能直接进智民里吗",
+   "智民里周末能进去吗",
+   "智民里现在能逛了吗",
+   "外地人周末能进智民里逛吗"
+  ],
+  "need": "walk|visit|open|go in|look around|tour|enter|进|逛|开放|参观|开门",
+  "avoid": "how (?:do i |can i |to )?get|metro|subway|address|where is|direction|ticket|price|cost|kid|child|wheelchair|怎么去|怎么走|在哪|地址|地铁|门票|多少钱|小孩|孩子|轮椅|报名|比赛|compete|register",
+  "answer": "智民里数命SPU社区在汉口江岸区，平时的开放时间和能不能直接进去逛都还没公布，所以我没法说能不能直接进。[1] 去之前先看官网 https://www.dlife.love/saig/ 的最新消息。[2] 坐地铁到江汉路站（2号线、6号线）或大智路站（1号线、6号线），再用高德地图搜“智民里 数命SPU”。[1]",
+  "sources": [
+   {
+    "label": "Digital Life SPU community site",
+    "url": "https://www.dlife.love/community/"
+   },
+   {
+    "label": "SAIG official site",
+    "url": "https://www.dlife.love/saig/"
+   }
+  ]
+ }
+]

@@ -1,0 +1,1293 @@
+[
+ {
+  "id": "yellow-crane-tower",
+  "nameEn": "Yellow Crane Tower",
+  "nameZh": "黄鹤楼",
+  "kind": "sight",
+  "district": "Wuchang",
+  "minutes": 90,
+  "score": 10,
+  "tags": [
+   "history",
+   "culture"
+  ],
+  "note": "Wuhan's landmark tower on Snake Hill (Wuchang), with views over the Yangtze from the top; first built in AD 223, today's tower dates from 1985; ¥70",
+  "noteZh": "武汉地标，建在武昌蛇山上，登楼能看长江；始建于公元223年，现在的楼建于1985年；门票70元",
+  "lat": 30.54694,
+  "lon": 114.29694,
+  "hours": {
+   "open": "08:00",
+   "close": "18:00"
+  },
+  "sources": [
+   {
+    "label": "Wikidata",
+    "url": "https://www.wikidata.org/wiki/Q462372"
+   },
+   {
+    "label": "Wikivoyage: Wuhan/Wuchang",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Wuchang"
+   }
+  ]
+ },
+ {
+  "id": "hubei-museum",
+  "nameEn": "Hubei Provincial Museum",
+  "nameZh": "湖北省博物馆",
+  "kind": "museum",
+  "district": "Wuchang",
+  "minutes": 150,
+  "score": 9.5,
+  "tags": [
+   "history",
+   "culture"
+  ],
+  "note": "Home of the Marquis Yi of Zeng bronze bells and the Sword of Goujian; free, closed Mondays",
+  "noteZh": "曾侯乙编钟和越王勾践剑都在这里；免费，周一闭馆",
+  "lat": 30.56389,
+  "lon": 114.35889,
+  "hours": {
+   "open": "09:00",
+   "close": "16:00"
+  },
+  "sources": [
+   {
+    "label": "Wikidata",
+    "url": "https://www.wikidata.org/wiki/Q4391403"
+   },
+   {
+    "label": "Wikivoyage: Wuhan/East",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/East"
+   }
+  ],
+  "closedDays": [
+   1
+  ]
+ },
+ {
+  "id": "east-lake",
+  "nameEn": "East Lake Greenway",
+  "nameZh": "东湖绿道",
+  "kind": "park",
+  "district": "Wuchang",
+  "minutes": 120,
+  "score": 8.5,
+  "tags": [
+   "nature"
+  ],
+  "note": "Huge city lake with a long walking and cycling greenway",
+  "noteZh": "很大的城中湖，有长长的步行和骑行绿道",
+  "lat": 30.59019,
+  "lon": 114.38825,
+  "hours": null,
+  "sources": [
+   {
+    "label": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/way/775020620"
+   }
+  ]
+ },
+ {
+  "id": "moshan",
+  "nameEn": "Moshan Hill",
+  "nameZh": "磨山",
+  "kind": "park",
+  "district": "Wuchang",
+  "minutes": 120,
+  "score": 6.5,
+  "tags": [
+   "nature"
+  ],
+  "note": "Hill park on East Lake with gardens and lake views",
+  "noteZh": "东湖边的山地公园，有园林和湖景",
+  "lat": 30.55306,
+  "lon": 114.41158,
+  "hours": {
+   "open": "09:00",
+   "close": "18:00"
+  },
+  "sources": [
+   {
+    "label": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/1228779104"
+   },
+   {
+    "label": "Wikivoyage: Wuhan/East",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/East"
+   }
+  ]
+ },
+ {
+  "id": "whu",
+  "nameEn": "Wuhan University",
+  "nameZh": "武汉大学",
+  "kind": "sight",
+  "district": "Wuchang",
+  "minutes": 90,
+  "score": 7.5,
+  "tags": [
+   "culture",
+   "nature",
+   "history"
+  ],
+  "note": "Historic hillside campus famous for its old buildings and cherry trees; walk in with ID about 8:00-18:00, booking only in cherry season (March)",
+  "noteZh": "依山而建的老校园，以老建筑和樱花出名；约8:00-18:00刷证件进校，只有三月樱花季要预约",
+  "lat": 30.54083,
+  "lon": 114.36111,
+  "hours": {
+   "open": "08:00",
+   "close": "18:00"
+  },
+  "sources": [
+   {
+    "label": "Wikidata",
+    "url": "https://www.wikidata.org/wiki/Q1108197"
+   }
+  ]
+ },
+ {
+  "id": "tanhualin",
+  "nameEn": "Tanhualin",
+  "nameZh": "昙华林",
+  "kind": "street",
+  "district": "Wuchang",
+  "minutes": 75,
+  "score": 7.5,
+  "tags": [
+   "culture",
+   "history"
+  ],
+  "note": "Old Wuchang street of century-old buildings, cafés and small galleries",
+  "noteZh": "武昌老街，百年老房子里开着咖啡馆和小画廊",
+  "lat": 30.55361,
+  "lon": 114.30801,
+  "hours": null,
+  "sources": [
+   {
+    "label": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/way/105570368"
+   }
+  ]
+ },
+ {
+  "id": "red-building",
+  "nameEn": "Wuchang Uprising Memorial (Red Building)",
+  "nameZh": "辛亥革命武昌起义纪念馆",
+  "kind": "museum",
+  "district": "Wuchang",
+  "minutes": 75,
+  "score": 7.5,
+  "tags": [
+   "history"
+  ],
+  "note": "The red-brick building where the 1911 Wuchang Uprising set up its military government; free, closed Mondays",
+  "noteZh": "1911年武昌起义后成立军政府的红楼；免费，周一闭馆",
+  "lat": 30.54445,
+  "lon": 114.30084,
+  "hours": {
+   "open": "09:00",
+   "close": "16:00"
+  },
+  "sources": [
+   {
+    "label": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/way/1136234331"
+   },
+   {
+    "label": "Wikivoyage: Wuhan/Wuchang",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Wuchang"
+   }
+  ],
+  "closedDays": [
+   1
+  ]
+ },
+ {
+  "id": "yangtze-bridge",
+  "nameEn": "Wuhan Yangtze River Bridge",
+  "nameZh": "武汉长江大桥",
+  "kind": "sight",
+  "district": "Wuchang",
+  "minutes": 45,
+  "score": 7.5,
+  "tags": [
+   "history",
+   "night"
+  ],
+  "note": "The first bridge across the Yangtze, opened in 1957; walk it for river views",
+  "noteZh": "长江上第一座大桥，1957年通车；可以走上桥看江景",
+  "lat": 30.5522,
+  "lon": 114.28279,
+  "hours": null,
+  "sources": [
+   {
+    "label": "Wikidata",
+    "url": "https://www.wikidata.org/wiki/Q8039097"
+   }
+  ]
+ },
+ {
+  "id": "hubu-alley",
+  "nameEn": "Hubu Alley",
+  "nameZh": "户部巷",
+  "kind": "food",
+  "district": "Wuchang",
+  "minutes": 60,
+  "score": 8,
+  "tags": [
+   "food",
+   "history",
+   "breakfast"
+  ],
+  "note": "Famous breakfast and snack street: hot dry noodles, doupi, soup dumplings",
+  "noteZh": "有名的过早小吃街：热干面、豆皮、汤包",
+  "lat": 30.54966,
+  "lon": 114.29266,
+  "hours": null,
+  "sources": [
+   {
+    "label": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/way/733293316"
+   }
+  ]
+ },
+ {
+  "id": "liangdao-street",
+  "nameEn": "Liangdao Street",
+  "nameZh": "粮道街",
+  "kind": "food",
+  "district": "Wuchang",
+  "minutes": 60,
+  "score": 7,
+  "tags": [
+   "food"
+  ],
+  "note": "Local food street that Wuhan people actually queue on",
+  "noteZh": "本地人也愿意排队的美食街",
+  "lat": 30.55013,
+  "lon": 114.303,
+  "hours": null,
+  "sources": [
+   {
+    "label": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/way/740776416"
+   }
+  ]
+ },
+ {
+  "id": "chuhe-hanjie",
+  "nameEn": "Chu River and Han Street",
+  "nameZh": "楚河汉街",
+  "kind": "street",
+  "district": "Wuchang",
+  "minutes": 75,
+  "score": 6.5,
+  "tags": [
+   "shopping",
+   "night"
+  ],
+  "note": "Riverside shopping street in Republic-era style, busy at night",
+  "noteZh": "民国风格的滨水商业街，晚上很热闹",
+  "lat": 30.55901,
+  "lon": 114.33602,
+  "hours": null,
+  "sources": [
+   {
+    "label": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/way/492737408"
+   }
+  ]
+ },
+ {
+  "id": "guiyuan-temple",
+  "nameEn": "Guiyuan Temple",
+  "nameZh": "归元寺",
+  "kind": "temple",
+  "district": "Hanyang",
+  "minutes": 60,
+  "score": 7,
+  "tags": [
+   "culture",
+   "history"
+  ],
+  "note": "Buddhist temple known for its hall of 500 arhat statues; ¥10",
+  "noteZh": "以五百罗汉堂闻名的佛寺；门票10元",
+  "lat": 30.54808,
+  "lon": 114.25467,
+  "hours": {
+   "open": "08:00",
+   "close": "16:30"
+  },
+  "sources": [
+   {
+    "label": "Wikidata",
+    "url": "https://www.wikidata.org/wiki/Q5616939"
+   },
+   {
+    "label": "Wikivoyage: Wuhan/Hanyang",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hanyang"
+   }
+  ]
+ },
+ {
+  "id": "jianghan-road",
+  "nameEn": "Jianghan Road Pedestrian Street",
+  "nameZh": "江汉路步行街",
+  "kind": "street",
+  "district": "Jianghan",
+  "minutes": 75,
+  "score": 8,
+  "tags": [
+   "shopping",
+   "history",
+   "night"
+  ],
+  "note": "Hankou's main pedestrian street, lined with early 1900s buildings",
+  "noteZh": "汉口最主要的步行街，两边是20世纪初的老建筑",
+  "lat": 30.58524,
+  "lon": 114.28363,
+  "hours": null,
+  "sources": [
+   {
+    "label": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/way/177627147"
+   }
+  ]
+ },
+ {
+  "id": "jianghan-customs",
+  "nameEn": "Jianghan Customs House Museum",
+  "nameZh": "江汉关博物馆",
+  "kind": "museum",
+  "district": "Jianghan",
+  "minutes": 45,
+  "score": 7,
+  "tags": [
+   "history"
+  ],
+  "note": "1920s customs house with a clock tower, now a museum of Hankou's port history; free, closed Mondays",
+  "noteZh": "20世纪20年代建成、带钟楼的海关大楼，现在是讲汉口港口历史的博物馆；免费，周一闭馆",
+  "lat": 30.57869,
+  "lon": 114.29208,
+  "hours": {
+   "open": "09:00",
+   "close": "16:00"
+  },
+  "sources": [
+   {
+    "label": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/6799539485"
+   },
+   {
+    "label": "Wikivoyage: Wuhan/Hankou",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hankou"
+   }
+  ],
+  "closedDays": [
+   1
+  ]
+ },
+ {
+  "id": "hankou-riverside",
+  "nameEn": "Hankou Riverside Park",
+  "nameZh": "汉口江滩",
+  "kind": "park",
+  "district": "Jiang'an",
+  "minutes": 60,
+  "score": 8,
+  "tags": [
+   "nature",
+   "night"
+  ],
+  "note": "Long riverside park; the bridge and skyline light up at night",
+  "noteZh": "很长的江边公园；晚上大桥和沿江楼群会亮灯",
+  "lat": 30.59031,
+  "lon": 114.29874,
+  "hours": null,
+  "sources": [
+   {
+    "label": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/way/1056629988"
+   }
+  ]
+ },
+ {
+  "id": "li-huangpi-road",
+  "nameEn": "Li Huangpi Road",
+  "nameZh": "黎黄陂路",
+  "kind": "street",
+  "district": "Jiang'an",
+  "minutes": 60,
+  "score": 7.5,
+  "tags": [
+   "history",
+   "culture"
+  ],
+  "note": "Quiet street of former concession buildings and cafés",
+  "noteZh": "安静的老租界街道，有老建筑和咖啡馆",
+  "lat": 30.5893,
+  "lon": 114.29524,
+  "hours": null,
+  "sources": [
+   {
+    "label": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/way/177632669"
+   }
+  ]
+ },
+ {
+  "id": "jiqing-street",
+  "nameEn": "Jiqing Street",
+  "nameZh": "吉庆街",
+  "kind": "food",
+  "district": "Jiang'an",
+  "minutes": 60,
+  "score": 6.5,
+  "tags": [
+   "food",
+   "night"
+  ],
+  "note": "Hankou night-food street",
+  "noteZh": "汉口的夜宵美食街",
+  "lat": 30.58801,
+  "lon": 114.2861,
+  "hours": null,
+  "sources": [
+   {
+    "label": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/way/177629406"
+   }
+  ]
+ },
+ {
+  "id": "wansongyuan",
+  "nameEn": "Wansongyuan Food Street",
+  "nameZh": "万松园美食街",
+  "kind": "food",
+  "district": "Jianghan",
+  "minutes": 60,
+  "score": 7,
+  "tags": [
+   "food",
+   "night"
+  ],
+  "note": "Dense Hankou food area, good for crayfish and late dinners",
+  "noteZh": "汉口美食扎堆的地方，适合吃小龙虾、晚饭和夜宵",
+  "lat": 30.59471,
+  "lon": 114.26075,
+  "hours": null,
+  "sources": [
+   {
+    "label": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/way/1580069162"
+   }
+  ]
+ },
+ {
+  "id": "wuhan-museum",
+  "nameEn": "Wuhan Museum",
+  "nameZh": "武汉博物馆",
+  "kind": "museum",
+  "district": "Jianghan",
+  "minutes": 75,
+  "score": 6,
+  "tags": [
+   "history"
+  ],
+  "note": "City history museum in Hankou; free, 09:00-17:00 (last entry 16:30), closed Tuesdays",
+  "noteZh": "在汉口的城市历史博物馆；免费，09:00-17:00（16:30停止入馆），周二闭馆",
+  "lat": 30.61387,
+  "lon": 114.25106,
+  "hours": {
+   "open": "09:00",
+   "close": "17:00"
+  },
+  "sources": [
+   {
+    "label": "Wikidata",
+    "url": "https://www.wikidata.org/wiki/Q8039084"
+   },
+   {
+    "label": "Wikivoyage: Wuhan/Hankou",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hankou"
+   },
+   {
+    "label": "Amap place search (高德地图), 2026-12-06",
+    "url": "https://www.amap.com/"
+   }
+  ],
+  "closedDays": [
+   2
+  ]
+ },
+ {
+  "id": "hubei-art-museum",
+  "nameEn": "Hubei Museum of Art",
+  "nameZh": "湖北美术馆",
+  "kind": "museum",
+  "district": "Wuchang",
+  "minutes": 60,
+  "score": 5.5,
+  "tags": [
+   "culture"
+  ],
+  "note": "Art museum next to the Hubei Provincial Museum; free, closed Mondays",
+  "noteZh": "湖北省博物馆旁边的美术馆；免费，周一闭馆",
+  "lat": 30.56632,
+  "lon": 114.36005,
+  "hours": {
+   "open": "09:00",
+   "close": "16:00"
+  },
+  "sources": [
+   {
+    "label": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/way/363656367"
+   },
+   {
+    "label": "Wikivoyage: Wuhan/East",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/East"
+   }
+  ],
+  "closedDays": [
+   1
+  ]
+ },
+ {
+  "id": "optics-valley-street",
+  "nameEn": "Optics Valley Walking Street",
+  "nameZh": "光谷步行街",
+  "kind": "street",
+  "district": "Hongshan",
+  "minutes": 60,
+  "score": 5.5,
+  "tags": [
+   "shopping",
+   "night",
+   "food"
+  ],
+  "note": "Young, busy shopping street in Wuhan's tech district",
+  "noteZh": "光谷科技区里年轻热闹的商业街",
+  "lat": 30.48862,
+  "lon": 114.42521,
+  "hours": null,
+  "sources": [
+   {
+    "label": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/4647204763"
+   }
+  ]
+ },
+ {
+  "id": "zhiminli",
+  "nameEn": "Zhiminli · Digital Life SPU Community",
+  "nameZh": "智民里 · 数命 SPU 社区",
+  "kind": "sight",
+  "district": "Jiang'an",
+  "minutes": 75,
+  "score": 8.5,
+  "tags": [
+   "spu",
+   "culture",
+   "history"
+  ],
+  "note": "Six heritage buildings that house the Digital Life SPU community; main venue of SAIG on Dec 18–20, 2026. Metro: Jianghan Road (Lines 2, 6) or Dazhi Road (Lines 1, 6). Opening hours and walk-in rules are not published: check https://www.dlife.love/saig/ before you go.",
+  "noteZh": "六栋历史建筑，数命SPU社区所在地；2026年12月18–20日SAIG主会场。地铁：江汉路站（2、6号线）或大智路站（1、6号线）。开放时间和能否直接进入还没公布，去之前先看官网 https://www.dlife.love/saig/ 。",
+  "lat": 30.5875,
+  "lon": 114.2895,
+  "hours": null,
+  "approx": true,
+  "sources": [
+   {
+    "label": "Digital Life SPU community site",
+    "url": "https://www.dlife.love/community/"
+   }
+  ]
+ },
+ {
+  "id": "old-lute-platform",
+  "nameEn": "Old Lute Platform",
+  "nameZh": "古琴台",
+  "kind": "sight",
+  "district": "Hanyang",
+  "minutes": 45,
+  "score": 7,
+  "tags": [
+   "history",
+   "culture"
+  ],
+  "note": "Garden memorial to the musician Yu Boya and his friend Zhong Ziqi, a classic story of true friendship; 08:00-17:00, ¥15",
+  "noteZh": "纪念俞伯牙和钟子期知音故事的园林；08:00-17:00，门票15元",
+  "lat": 30.55681,
+  "lon": 114.25839,
+  "hours": {
+   "open": "08:00",
+   "close": "16:45"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Hanyang",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hanyang"
+   }
+  ]
+ },
+ {
+  "id": "qingchuan-pavilion",
+  "nameEn": "Qingchuan Pavilion",
+  "nameZh": "晴川阁",
+  "kind": "sight",
+  "district": "Hanyang",
+  "minutes": 45,
+  "score": 7,
+  "tags": [
+   "history",
+   "culture",
+   "nature"
+  ],
+  "note": "Riverside pavilion and Temple of Yu the Great facing the Yellow Crane Tower across the Yangtze; free, Tuesday to Sunday 09:00-17:00 (last entry 16:30), closed Mondays",
+  "noteZh": "江边的楼阁和禹王庙，隔着长江和黄鹤楼相望；免费，周二至周日09:00-17:00（16:30停止入园），周一闭园",
+  "lat": 30.55865,
+  "lon": 114.27969,
+  "hours": {
+   "open": "09:00",
+   "close": "16:30"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Hanyang",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hanyang"
+   },
+   {
+    "label": "Ctrip (携程) sight page, read 2026-12-06",
+    "url": "https://gs.ctrip.com/html5/you/sight/Jiayu2700/89781.html"
+   }
+  ],
+  "closedDays": [
+   1
+  ]
+ },
+ {
+  "id": "hanyangzao",
+  "nameEn": "Hanyangzao Art District",
+  "nameZh": "汉阳造艺术区",
+  "kind": "street",
+  "district": "Hanyang",
+  "minutes": 60,
+  "score": 6,
+  "tags": [
+   "culture",
+   "shopping"
+  ],
+  "note": "Old factory turned artist village with graffiti, sculpture and cafes; free",
+  "noteZh": "老厂房改成的艺术区，有涂鸦、雕塑和咖啡馆；免费",
+  "lat": 30.55825,
+  "lon": 114.26213,
+  "hours": null,
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Hanyang",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hanyang"
+   }
+  ]
+ },
+ {
+  "id": "guishan-tower",
+  "nameEn": "Guishan TV Tower",
+  "nameZh": "龟山电视塔",
+  "kind": "sight",
+  "district": "Hanyang",
+  "minutes": 45,
+  "score": 5,
+  "tags": [
+   "nature",
+   "night"
+  ],
+  "note": "221 m tower on Tortoise Hill with an observation deck over the rivers; 09:30-20:50, ¥120",
+  "noteZh": "龟山上221米高的电视塔，观景台能看两江交汇；09:30-20:50，门票120元",
+  "lat": 30.55814,
+  "lon": 114.27503,
+  "hours": {
+   "open": "09:30",
+   "close": "20:00"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Hanyang",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hanyang"
+   }
+  ]
+ },
+ {
+  "id": "zhang-zhidong-museum",
+  "nameEn": "Zhang Zhidong and Wuhan Museum",
+  "nameZh": "张之洞与武汉博物馆",
+  "kind": "museum",
+  "district": "Hanyang",
+  "minutes": 60,
+  "score": 6,
+  "tags": [
+   "history"
+  ],
+  "note": "How a late-Qing governor turned Wuhan into an industrial city; free, closed Mondays",
+  "noteZh": "讲晚清张之洞怎样把武汉变成工业城市；免费，周一闭馆",
+  "lat": 30.56201,
+  "lon": 114.23771,
+  "hours": {
+   "open": "09:00",
+   "close": "16:30"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Hanyang",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hanyang"
+   }
+  ],
+  "closedDays": [
+   1
+  ]
+ },
+ {
+  "id": "wuhan-zoo",
+  "nameEn": "Wuhan Zoo",
+  "nameZh": "武汉动物园",
+  "kind": "park",
+  "district": "Hanyang",
+  "minutes": 120,
+  "score": 5,
+  "tags": [
+   "nature",
+   "kids"
+  ],
+  "note": "Big Hanyang zoo with a bonsai garden and small rides; ¥20",
+  "noteZh": "汉阳的大型动物园，有盆景园和小型游乐设施；门票20元",
+  "lat": 30.54475,
+  "lon": 114.23691,
+  "hours": {
+   "open": "08:00",
+   "close": "17:00"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Hanyang",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hanyang"
+   }
+  ]
+ },
+ {
+  "id": "gude-temple",
+  "nameEn": "Gude Temple",
+  "nameZh": "古德寺",
+  "kind": "temple",
+  "district": "Jiang'an",
+  "minutes": 45,
+  "score": 7,
+  "tags": [
+   "culture",
+   "history"
+  ],
+  "note": "1870s Buddhist temple with a rare mix of European, Burmese and Chinese styles; 07:00-17:30, ¥13",
+  "noteZh": "19世纪70年代的佛寺，少见地融合了欧洲、缅甸和中式风格；07:00-17:30，门票13元",
+  "lat": 30.62104,
+  "lon": 114.30207,
+  "hours": {
+   "open": "07:00",
+   "close": "17:30"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Hankou",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hankou"
+   }
+  ]
+ },
+ {
+  "id": "st-joseph-cathedral",
+  "nameEn": "St. Joseph's Cathedral",
+  "nameZh": "上海路天主堂",
+  "kind": "sight",
+  "district": "Jiang'an",
+  "minutes": 20,
+  "score": 5,
+  "tags": [
+   "history"
+  ],
+  "note": "Wuhan's oldest and largest Catholic church, completed in 1876, in the old concession area",
+  "noteZh": "武汉最老、最大的天主教堂，1876年建成，在老租界区",
+  "lat": 30.58274,
+  "lon": 114.29035,
+  "hours": null,
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Hankou",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hankou"
+   }
+  ]
+ },
+ {
+  "id": "song-qingling-residence",
+  "nameEn": "Song Qingling's Former Residence",
+  "nameZh": "宋庆龄汉口旧居纪念馆",
+  "kind": "museum",
+  "district": "Jiang'an",
+  "minutes": 40,
+  "score": 4,
+  "tags": [
+   "history"
+  ],
+  "note": "1896 Russian-style house where Sun Yat-sen's widow lived in 1926-27; free, closed Mondays",
+  "noteZh": "1896年的俄式小楼，宋庆龄1926–27年住在这里；免费，周一闭馆",
+  "lat": 30.58892,
+  "lon": 114.29675,
+  "hours": {
+   "open": "09:00",
+   "close": "16:00"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Hankou",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hankou"
+   }
+  ],
+  "closedDays": [
+   1
+  ]
+ },
+ {
+  "id": "nationalist-gov-site",
+  "nameEn": "Former Wuhan Nationalist Government",
+  "nameZh": "武汉国民政府旧址",
+  "kind": "museum",
+  "district": "Jianghan",
+  "minutes": 45,
+  "score": 5,
+  "tags": [
+   "history"
+  ],
+  "note": "1917 building that was the seat of the 1927 Wuhan Nationalist Government; free, closed Mondays",
+  "noteZh": "1917年的大楼，1927年武汉国民政府在这里办公；免费，周一闭馆",
+  "lat": 30.57822,
+  "lon": 114.28132,
+  "hours": {
+   "open": "09:00",
+   "close": "16:30"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Hankou",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hankou"
+   }
+  ],
+  "closedDays": [
+   1
+  ]
+ },
+ {
+  "id": "zhongshan-park",
+  "nameEn": "Zhongshan Park",
+  "nameZh": "中山公园",
+  "kind": "park",
+  "district": "Jianghan",
+  "minutes": 60,
+  "score": 6,
+  "tags": [
+   "nature",
+   "kids"
+  ],
+  "note": "One of China's oldest modern parks, from 1910, with lakes, gardens and a small amusement park; free",
+  "noteZh": "国内最早的近代公园之一，1910年建成，有湖、园林和小游乐场；免费",
+  "lat": 30.58932,
+  "lon": 114.2658,
+  "hours": {
+   "open": "06:30",
+   "close": "22:30"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Hankou",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hankou"
+   }
+  ]
+ },
+ {
+  "id": "wuhan-art-museum",
+  "nameEn": "Wuhan Art Museum",
+  "nameZh": "武汉美术馆",
+  "kind": "museum",
+  "district": "Jiang'an",
+  "minutes": 60,
+  "score": 5,
+  "tags": [
+   "culture",
+   "art"
+  ],
+  "note": "Art museum inside the 1930s Jincheng Bank building; free, closed Mondays",
+  "noteZh": "开在20世纪30年代金城银行大楼里的美术馆；免费，周一闭馆",
+  "lat": 30.58654,
+  "lon": 114.28753,
+  "hours": {
+   "open": "09:00",
+   "close": "16:00"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Hankou",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hankou"
+   }
+  ],
+  "closedDays": [
+   1
+  ]
+ },
+ {
+  "id": "expo-garden",
+  "nameEn": "Wuhan Garden Expo Park",
+  "nameZh": "武汉园博园",
+  "kind": "park",
+  "district": "Qiaokou",
+  "minutes": 120,
+  "score": 5,
+  "tags": [
+   "nature"
+  ],
+  "note": "Huge garden park built on a former landfill for the 2015 Garden Expo; 08:30-17:30, ¥60",
+  "noteZh": "建在原垃圾填埋场上的大型园林，为2015年园博会而建；08:30-17:30，门票60元",
+  "lat": 30.62571,
+  "lon": 114.21628,
+  "hours": {
+   "open": "08:30",
+   "close": "17:30"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Hankou",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hankou"
+   }
+  ]
+ },
+ {
+  "id": "yangtze-civilization-museum",
+  "nameEn": "Yangtze River Civilization Museum",
+  "nameZh": "长江文明馆",
+  "kind": "museum",
+  "district": "Qiaokou",
+  "minutes": 90,
+  "score": 6,
+  "tags": [
+   "history",
+   "nature",
+   "kids"
+  ],
+  "note": "Museum of the Yangtze's nature and history at the Garden Expo Park; closed Mondays",
+  "noteZh": "园博园里讲长江自然与历史的博物馆；周一闭馆",
+  "lat": 30.62554,
+  "lon": 114.21636,
+  "hours": {
+   "open": "09:00",
+   "close": "16:30"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Hankou",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Hankou"
+   }
+  ],
+  "closedDays": [
+   1
+  ]
+ },
+ {
+  "id": "baotong-temple",
+  "nameEn": "Baotong Temple",
+  "nameZh": "宝通禅寺",
+  "kind": "temple",
+  "district": "Wuchang",
+  "minutes": 45,
+  "score": 6,
+  "tags": [
+   "culture",
+   "history"
+  ],
+  "note": "Large Chan Buddhist temple at the foot of Hongshan with the Hall of 500 Arhats and Hongshan Pagoda; 07:00-16:00, ¥10",
+  "noteZh": "洪山脚下的大型禅寺，有五百罗汉堂和洪山宝塔；07:00-16:00，门票10元",
+  "lat": 30.53447,
+  "lon": 114.33548,
+  "hours": {
+   "open": "07:00",
+   "close": "16:00"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Wuchang",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Wuchang"
+   }
+  ]
+ },
+ {
+  "id": "changchun-temple",
+  "nameEn": "Changchun Taoist Temple",
+  "nameZh": "长春观",
+  "kind": "temple",
+  "district": "Wuchang",
+  "minutes": 40,
+  "score": 6,
+  "tags": [
+   "culture",
+   "history"
+  ],
+  "note": "Large working Taoist temple; speak quietly and no photos of statues; 08:00-16:30, ¥10",
+  "noteZh": "规模很大、仍在使用的道观；请小声说话，不要拍神像；08:00-16:30，门票10元",
+  "lat": 30.54261,
+  "lon": 114.31519,
+  "hours": {
+   "open": "08:00",
+   "close": "16:30"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Wuchang",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Wuchang"
+   }
+  ]
+ },
+ {
+  "id": "revolution-museum-1911",
+  "nameEn": "1911 Revolution Museum",
+  "nameZh": "辛亥革命博物馆",
+  "kind": "museum",
+  "district": "Wuchang",
+  "minutes": 75,
+  "score": 7,
+  "tags": [
+   "history"
+  ],
+  "note": "The story of the 1911 Revolution that ended imperial China, next to the Red Building; free, closed Mondays",
+  "noteZh": "讲结束帝制的辛亥革命，就在红楼旁边；免费，周一闭馆",
+  "lat": 30.53946,
+  "lon": 114.30033,
+  "hours": {
+   "open": "09:00",
+   "close": "16:10"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Wuchang",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Wuchang"
+   }
+  ],
+  "closedDays": [
+   1
+  ]
+ },
+ {
+  "id": "uprising-gate",
+  "nameEn": "Uprising Gate",
+  "nameZh": "起义门",
+  "kind": "sight",
+  "district": "Wuchang",
+  "minutes": 20,
+  "score": 4,
+  "tags": [
+   "history"
+  ],
+  "note": "Ming city gate where the first battle of the 1911 Wuchang Uprising was fought; free, closed Mondays",
+  "noteZh": "明代城门，1911年武昌起义第一仗在这里打响；免费，周一闭馆",
+  "lat": 30.52823,
+  "lon": 114.30181,
+  "hours": {
+   "open": "09:00",
+   "close": "16:00"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Wuchang",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Wuchang"
+   }
+  ],
+  "closedDays": [
+   1
+  ]
+ },
+ {
+  "id": "wuchang-riverside",
+  "nameEn": "Wuchang Riverside",
+  "nameZh": "武昌江滩",
+  "kind": "park",
+  "district": "Wuchang",
+  "minutes": 45,
+  "score": 6,
+  "tags": [
+   "nature",
+   "night"
+  ],
+  "note": "Riverside park facing Hankou; the skyline light show starts around 20:00 for half an hour",
+  "noteZh": "和汉口隔江相望的江边公园；灯光秀大约20:00开始，持续半小时左右",
+  "lat": 30.56131,
+  "lon": 114.29665,
+  "hours": null,
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Wuchang",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Wuchang"
+   }
+  ]
+ },
+ {
+  "id": "shahu-park",
+  "nameEn": "Shahu Lake Park",
+  "nameZh": "沙湖公园",
+  "kind": "park",
+  "district": "Wuchang",
+  "minutes": 60,
+  "score": 4,
+  "tags": [
+   "nature"
+  ],
+  "note": "Wuchang's second lake after East Lake, with lakeside paths; free",
+  "noteZh": "武昌除东湖外的第二个大湖，有沿湖步道；免费",
+  "lat": 30.56637,
+  "lon": 114.33286,
+  "hours": null,
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Wuchang",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Wuchang"
+   }
+  ]
+ },
+ {
+  "id": "lianxi-temple",
+  "nameEn": "Lianxi Temple",
+  "nameZh": "莲溪寺",
+  "kind": "temple",
+  "district": "Wuchang",
+  "minutes": 30,
+  "score": 4,
+  "tags": [
+   "culture"
+  ],
+  "note": "Quiet Buddhist temple founded in the early Ming dynasty; free",
+  "noteZh": "明初建的安静佛寺；免费",
+  "lat": 30.52255,
+  "lon": 114.32096,
+  "hours": {
+   "open": "08:00",
+   "close": "16:00"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/Wuchang",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/Wuchang"
+   }
+  ]
+ },
+ {
+  "id": "botanical-garden",
+  "nameEn": "Wuhan Botanical Garden",
+  "nameZh": "武汉植物园",
+  "kind": "park",
+  "district": "Hongshan",
+  "minutes": 120,
+  "score": 6,
+  "tags": [
+   "nature",
+   "kids"
+  ],
+  "note": "One of China's top research botanical gardens, with greenhouses, by East Lake; 08:00-17:00, ¥35",
+  "noteZh": "国内顶尖的科研植物园之一，有温室，就在东湖边；08:00-17:00，门票35元",
+  "lat": 30.54488,
+  "lon": 114.4144,
+  "hours": {
+   "open": "08:00",
+   "close": "17:00"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/East",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/East"
+   }
+  ]
+ },
+ {
+  "id": "wanlin-art-museum",
+  "nameEn": "Wanlin Art Museum",
+  "nameZh": "万林艺术博物馆",
+  "kind": "museum",
+  "district": "Hongshan",
+  "minutes": 45,
+  "score": 5,
+  "tags": [
+   "culture",
+   "art"
+  ],
+  "note": "Striking art museum on the Wuhan University campus; free, closed Mondays",
+  "noteZh": "武汉大学校园里造型很特别的美术馆；免费，周一闭馆",
+  "lat": 30.53896,
+  "lon": 114.35769,
+  "hours": {
+   "open": "09:00",
+   "close": "16:30"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/East",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/East"
+   }
+  ],
+  "closedDays": [
+   1
+  ]
+ },
+ {
+  "id": "liyuan-park",
+  "nameEn": "Liyuan Park",
+  "nameZh": "梨园公园",
+  "kind": "park",
+  "district": "Hongshan",
+  "minutes": 45,
+  "score": 4,
+  "tags": [
+   "nature"
+  ],
+  "note": "Old East Lake park on the west shore, easy to reach; 07:00-18:00, free",
+  "noteZh": "东湖西岸的老公园，交通方便；07:00-18:00，免费",
+  "lat": 30.57611,
+  "lon": 114.3696,
+  "hours": {
+   "open": "07:00",
+   "close": "18:00"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/East",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/East"
+   }
+  ]
+ },
+ {
+  "id": "geosciences-museum",
+  "nameEn": "Yifu Museum (China University of Geosciences)",
+  "nameZh": "中国地质大学逸夫博物馆",
+  "kind": "museum",
+  "district": "Hongshan",
+  "minutes": 90,
+  "score": 5,
+  "tags": [
+   "kids",
+   "nature"
+  ],
+  "note": "Minerals and big dinosaur skeletons; ¥40, check opening days before going",
+  "noteZh": "有矿石和大型恐龙骨架；门票40元，去之前先查开放日",
+  "lat": 30.52022,
+  "lon": 114.39486,
+  "hours": {
+   "open": "08:00",
+   "close": "17:00"
+  },
+  "sources": [
+   {
+    "label": "Wikivoyage: Wuhan/East",
+    "url": "https://en.wikivoyage.org/wiki/Wuhan/East"
+   }
+  ]
+ }
+]

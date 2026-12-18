@@ -1,0 +1,24 @@
+{"id": "conv-01", "lang": "en", "turns": ["first time in Wuhan, three days, mostly food and walking by the river. where should we stay?", "what about the second day, if we want to get over to Wuchang?", "how do I get there from the hotel?"]}
+{"id": "conv-02", "lang": "en", "turns": ["can you plan us a day around Yellow Crane Tower and Hubu Alley?", "make it cheaper, we can skip the tower ticket if there's a view from outside", "actually we have kids, 5 and 8, so nowhere too packed"]}
+{"id": "conv-03", "lang": "en", "turns": ["what's a good local dinner near my hotel in Hanyang, not a chain", "sorry I meant Hankou not Hanyang", "is that place open on Monday?"]}
+{"id": "conv-04", "lang": "en", "turns": ["hey I'm trying to enter SAIG, student team from Singapore, where do we sign up?", "ok and what are the prizes if we actually place? cash or credits?", "do overseas entrants get a visa invitation letter?", "any travel support or are we on our own for the flight?"]}
+{"id": "conv-05", "lang": "en", "turns": ["where's a good breakfast near Jianghan Road, the kind locals actually queue for?", "what time does that one open?", "is it open on Monday?", "anything there if one of us is vegetarian?"]}
+{"id": "conv-06", "lang": "en", "turns": ["thinking East Lake in the morning and the university campus after", "it's going to rain all day, can you swap that for a rainy day version?"]}
+{"id": "conv-07", "lang": "en", "turns": ["I want to look around the SPU community on Friday afternoon, I'm not competing", "how do I get there from my hotel by Hankou railway station?", "wait no, I keep mixing them up. Zhiminli, not the Pinghe packing factory"]}
+{"id": "conv-08", "lang": "en", "turns": ["is the ferry still a normal way to cross the river, or just for tourists?", "what about at night, does it still run?"]}
+{"id": "conv-09", "lang": "en", "turns": ["friends are in town Saturday. coffee and a walk somewhere in the old concession", "one of them has a bad knee, so less walking", "and we're six, so not a tiny shop where we won't fit"]}
+{"id": "conv-10", "lang": "en", "turns": ["can I use the metro with a foreign credit card?", "what about taxis, same thing?", "ok so which one do I set up tonight before the flight, Alipay or WeChat?"]}
+{"id": "conv-11", "lang": "en", "turns": ["hi, how do I get from Tianhe airport to Zhiminli on the 18th?", "if I land at 7am is the metro even running yet?", "我队友中文比较好，你用中文说下报名在哪栋楼"]}
+{"id": "conv-12", "lang": "en", "turns": ["is it safe to walk the Hankou riverfront at night?", "even in December, with the wind off the water?"]}
+{"id": "conv-13", "lang": "zh", "turns": ["第一次来武汉，想吃热干面再去江滩走走，住哪方便啊", "那第二天呢，想去黄鹤楼", "从酒店过去咋走，地铁几号线"]}
+{"id": "conv-14", "lang": "zh", "turns": ["想带我妈逛户部巷和江汉路", "我妈腿脚不好，少走点路", "那家店几点关门，我们可能下午才到"]}
+{"id": "conv-15", "lang": "zh", "turns": ["明天打算去东湖骑行，再去武汉大学看看", "换成下雨天的方案吧，东湖算了"]}
+{"id": "conv-16", "lang": "zh", "turns": ["数命那个社区地址发我一下，我人在汉口站", "不是，我说的是智民里不是平和打包厂", "那智民里周末外地人能进去逛吗"]}
+{"id": "conv-17", "lang": "zh", "turns": ["黄鹤楼周一开门吗", "那门票是现场买还是得提前在手机上约", "老人有优惠吗，我爸六十二了"]}
+{"id": "conv-18", "lang": "zh", "turns": ["我想报名参加数命SPU那场比赛，一个人能报吗", "奖金呢，是发现金还是只给调用额度", "我们从外地过去，有没有路费或者住宿补助"]}
+{"id": "conv-19", "lang": "zh", "turns": ["智民里旁边有没有能坐一会儿的咖啡店", "周末人会不会特别多", "sorry my friend just got here. is that cafe open on monday?"]}
+{"id": "conv-20", "lang": "zh", "turns": ["武汉大学附近推荐个晚饭，辣一点的", "啊忘了说，我们带着小孩，五岁，不要太辣", "那改成便宜点的，不用坐下来吃也行"]}
+{"id": "conv-21", "lang": "zh", "turns": ["从汉阳站到黄鹤楼怎么走", "说错了，我是汉口站，不是汉阳"]}
+{"id": "conv-22", "lang": "zh", "turns": ["江汉路附近哪家热干面是本地人爱吃的", "那家店几点关门", "下雨天还开吗"]}
+{"id": "conv-23", "lang": "zh", "turns": ["帮我排个两天的，想去湖北省博和江滩，别太赶", "能再便宜点吗，博物馆要是得预约就算了", "那第二天就在江边吃吧，有没有不辣的"]}
+{"id": "conv-24", "lang": "zh", "turns": ["智民里现在是不是已经能逛了", "里面那个机器人咖啡还能点吗", "我们有一个人坐轮椅，楼里台阶多不多", "要是台阶多就换个室内的，别安排江滩了"]}

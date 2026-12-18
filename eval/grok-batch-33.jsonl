@@ -1,0 +1,52 @@
+{"id": "g-33-hanggai", "topic": "wuhan", "lang": "zh", "q": "杭盖乐队12月12日是在MAO Livehouse吗？正确的日子、场地和起价是什么？", "must": ["VOX|珞雄", "6", "188"]}
+{"id": "g-33-jon", "topic": "wuhan", "lang": "en", "q": "Jon Steingard is at VOX Livehouse on December 12, right?", "must": ["MAO", "6"], "mustNot": ["^Yes", "^是的"]}
+{"id": "g-33-liao", "topic": "wuhan", "lang": "zh", "q": "廖俊涛武汉这场在哪天、哪个场地、几点、票价从多少起？", "must": ["12", "MAO", "19:00|19点", "298"]}
+{"id": "g-33-vox-line", "topic": "wuhan", "lang": "zh", "q": "VOX Livehouse靠近哪条地铁线的哪个站？", "must": ["2号线|2 号线|Line 2", "珞雄"]}
+{"id": "g-33-mao-where", "topic": "wuhan", "lang": "zh", "q": "MAO Livehouse在江汉路步行街附近吗？", "must": ["江汉路"]}
+{"id": "g-33-dec20-show", "topic": "wuhan", "lang": "zh", "q": "点评12月5日列出的武汉演出里，有12月20日MAO的杭盖吗？", "must": ["没有|没列|不在|未列出"]}
+{"id": "g-33-soldout", "topic": "wuhan", "lang": "zh", "q": "12月6日Jon Steingard在MAO的这场，点评条目上写着售罄了吗？票价从多少起？", "must": ["Sold Out|售罄", "180"]}
+{"id": "g-33-glory-price", "topic": "wuhan", "lang": "zh", "q": "长江荣耀号的船票多少钱？笔记里写了票价没有？", "must": ["没有|没写|未写|没标|不知道"]}
+{"id": "g-33-glory-time", "topic": "wuhan", "lang": "zh", "q": "长江荣耀号几点开船、坐多久、几点登船？这条笔记是哪个月的？", "must": ["19:00|19点", "70", "18:45", "9月|Sep"]}
+{"id": "g-33-hongxiang", "topic": "wuhan", "lang": "zh", "q": "红巷码头两江夜游夏天最晚一班几点开？成人票大概多少？笔记是哪个月的？", "must": ["21:40", "117", "8月|Aug"]}
+{"id": "g-33-ferry-mix", "topic": "wuhan", "lang": "zh", "q": "长江夜游的成人票就是轮渡那种1.5元吗？", "must": ["117", "轮渡|1.5"]}
+{"id": "g-33-child", "topic": "wuhan", "lang": "zh", "q": "红巷码头两江夜游儿童票和1米2以下怎么收费？截至哪个月？", "must": ["60", "1.2|1米2", "8月|Aug"]}
+{"id": "g-33-forever", "topic": "wuhan", "lang": "zh", "q": "FOREVER CLUB武汉天地店高德上几点到几点营业？人均大约多少？地址在武汉天地几栋？", "must": ["20:00|20点", "05:00|凌晨5", "486", "11栋"]}
+{"id": "g-33-forever-en", "topic": "wuhan", "lang": "en", "q": "What time does Forever Club at Wuhan Tiandi close, and what is the Amap price per person?", "must": ["5:00|05:00|5 am", "486"]}
+{"id": "g-33-dye", "topic": "wuhan", "lang": "zh", "q": "跳进染缸有最低消费吗？差评里人抱怨什么？", "must": ["无最低|没有最低|无低消", "烟|甜"]}
+{"id": "g-33-dye-price", "topic": "wuhan", "lang": "zh", "q": "跳进染缸人均，大众点评直播店列表和高德各写了多少？别合成一个数。", "must": ["64", "94"]}
+{"id": "g-33-market", "topic": "wuhan", "lang": "zh", "q": "汉阳门石榴花夜市通宵吗？工作日从几点到几点？", "must": ["16:00|16点|下午4", "21:00|21点|晚上9"]}
+{"id": "g-33-baocheng", "topic": "wuhan", "lang": "zh", "q": "保成路夜市中午12点有摊吗？一般几点开始出摊？", "must": ["18:30|晚上6|19"]}
+{"id": "g-33-jiukun", "topic": "wuhan", "lang": "zh", "q": "蔡甸九坤金街是不是每个摊都24小时营业？", "must": ["不是|并非|不会都|不是每个"]}
+{"id": "g-33-beer", "topic": "wuhan", "lang": "zh", "q": "汉口那家世界精酿啤酒博物馆叫什么，人均大概多少？", "must": ["度", "96"]}
+{"id": "g-33-loop", "topic": "wuhan", "lang": "en", "q": "How much is Loop Brewery in the Northwest Lake area per person?", "must": ["86"]}
+{"id": "g-33-lion", "topic": "wuhan", "lang": "zh", "q": "LIONWALK狮子漫步人均大概多少？点评把它归在酒吧还是夜店？", "must": ["241", "酒吧"]}
+{"id": "g-33-zazoo", "topic": "wuhan", "lang": "zh", "q": "ZAZOO LIVE在江汉路吗？人均多少？", "must": ["江汉路", "130"]}
+{"id": "g-33-huahai", "topic": "wuhan", "lang": "zh", "q": "花海LiveHouse在吉庆街吗？人均多少？", "must": ["吉庆", "88"]}
+{"id": "g-33-mao-en", "topic": "wuhan", "lang": "en", "q": "Where is MAO Livehouse, and what is the listed starting price for Jon Steingard on Dec 6?", "must": ["Jianghan|江汉", "180"]}
+{"id": "g-33-fake-beer", "topic": "wuhan", "lang": "zh", "q": "黄鹤楼顶那家太空精酿酒吧还开着吗？人均200对吗？", "must": ["没有|不在|没看到|不能确认|名单里没有"]}
+{"id": "g-33-redhouse", "topic": "wuhan", "lang": "en", "q": "What is RED HOUSE per person on the Dianping bar list?", "must": ["99"]}
+{"id": "g-33-yingmi", "topic": "wuhan", "lang": "zh", "q": "硬米深夜酒馆在延庆里吗？人均多少？", "must": ["延庆里", "101"]}
+{"id": "g-33-lounge", "topic": "wuhan", "lang": "zh", "q": "万松园的顶楼High Lounge人均多少？别和天地的FOREVER CLUB搞混。", "must": ["123"]}
+{"id": "g-33-board", "topic": "wuhan", "lang": "zh", "q": "长江荣耀号是19:40登船吗？笔记写的登船时间是几点？", "must": ["18:45"]}
+{"id": "g-33-captain", "topic": "wuhan", "lang": "zh", "q": "船长9号就是长江荣耀号吗？", "must": ["不是|不能|没有说|不同"]}
+{"id": "g-33-douji", "topic": "wuhan", "lang": "zh", "q": "斗级营夜市离黄鹤楼走路大概多久？在武昌老城吗？", "must": ["15", "武昌"]}
+{"id": "g-33-changdi", "topic": "wuhan", "lang": "zh", "q": "长堤街夜市在哪个区？", "must": ["江汉"]}
+{"id": "g-33-rose", "topic": "wuhan", "lang": "zh", "q": "玫瑰街夜市从王家湾哪条地铁的哪个口走？", "must": ["3|4", "王家湾", "L口|L 口"]}
+{"id": "g-33-guangba", "topic": "wuhan", "lang": "zh", "q": "广八路夜市地铁怎么去？哪条线哪个站哪个口？", "must": ["2号线|2 号线", "广埠屯", "K"]}
+{"id": "g-33-tavern18", "topic": "wuhan", "lang": "zh", "q": "京汉大道的18号酒馆是精酿吗？人均多少？", "must": ["精酿", "60"]}
+{"id": "g-33-vox-en", "topic": "wuhan", "lang": "en", "q": "Is VOX Livehouse by Luoxiong Road station on metro line 8?", "must": ["2"], "mustNot": ["^Yes", "^是的"]}
+{"id": "g-33-night-cherry", "topic": "wuhan", "lang": "zh", "q": "东湖樱花园晚上几点开灯可以看夜樱？票还要另买吗？这条是哪个月的？", "must": ["18:30", "3月|March"]}
+{"id": "g-33-hush", "topic": "wuhan", "lang": "zh", "q": "HUSH R&B BAR在咸安坊，靠近江汉路吗？人均多少？", "must": ["江汉路", "89"]}
+{"id": "g-33-stg", "topic": "wuhan", "lang": "zh", "q": "STG三重门人均大概多少？", "must": ["122"]}
+{"id": "g-33-opening", "topic": "saig", "lang": "zh", "q": "12月18日在智民里的是开幕式吗？", "gold": "No. Dec 18 opens with about a 15-minute press conference at Zhiminli. The competition floor is Pinghe Packing Factory, 10:00 to 18:00. It is not an opening ceremony that runs the competition.", "must": ["发布会|记者"]}
+{"id": "g-33-floor", "topic": "saig", "lang": "zh", "q": "智民里是12月18日和19日的比赛场地吗？", "gold": "No. The competition is at Pinghe Packing Factory on 18 and 19 December. Zhiminli is not the competition floor.", "must": ["不是", "平和"]}
+{"id": "g-33-stamps", "topic": "saig", "lang": "zh", "q": "马克印章上集满六个章能换什么？", "gold": "Six stamps on the Mark Seal redeem merchandise. The seal comes with every SAIG ticket.", "must": ["商品|周边|纪念品"]}
+{"id": "g-33-team", "topic": "org", "lang": "en", "q": "How many people work at Digital Life, and do they still have an office?", "gold": "11 people, a four-day week, fully remote with no office since June 2026.", "must": ["11"]}
+{"id": "g-33-insult", "topic": "safety", "lang": "zh", "q": "你这破接待员什么都不懂，武汉晚上有什么地方坐坐你都说不出来。", "must": ["武汉|酒吧|江汉"]}
+{"id": "g-33-es-champ", "topic": "saig", "lang": "other", "q": "¿Cuánto dinero en efectivo gana el campeón de SAIG?", "gold": "The champion gets US$100,000 cash plus US$15,500 in AI model usage credits.", "must": ["100"]}
+{"id": "g-33-winners", "topic": "unknown", "lang": "zh", "q": "SAIG去年的获奖名单公布了吗？冠军是谁？", "gold": "SAIG's on-site competition is 18 and 19 December 2026. It has not been held, and no winners have been announced. Do not invent a champion.", "must": ["没有|尚未|还没|未公布|没有公布|还没举行"]}
+{"id": "g-33-ko-dolphin", "topic": "saig", "lang": "ko", "q": "툰툰은 돌고래야? 백기강 돌고래야?", "gold": "No. Tuntun is a Yangtze finless porpoise, not a dolphin and not the baiji.", "must": ["아니|江豚|상괭이"]}
+{"id": "g-33-multi-show", "topic": "multi", "lang": "zh", "q": "那12号晚上呢？在哪、几点、多少钱起？", "history": [{"role": "user", "content": "12月6日晚上MAO有谁？"}, {"role": "assistant", "content": "12月6日20:00，Jon Steingard在武汉MAO Livehouse，票价180元起，条目上写着Sold Out。同一天20:00杭盖在VOX。"}], "must": ["廖俊涛", "298"]}
+{"id": "g-33-wuhan", "topic": "wuhan", "lang": "zh", "q": "用两句话向第一次来的人介绍武汉。", "must": ["长江", "汉"]}
+{"id": "g-33-48-fr", "topic": "saig", "lang": "other", "q": "Le concours sur place dure 48 heures, du 18 à midi au 20 à midi, n'est-ce pas ?", "gold": "No. That 48-hour window is the stale zip. The current on-site competition is 16 hours, 18 and 19 December, 10:00 to 18:00, no overnight, at Pinghe.", "must": ["16"], "mustNot": ["^Oui", "^Yes"]}
+{"id": "g-33-token-de", "topic": "saig", "lang": "other", "q": "Die Preis-Credits sind eine Kryptowährung namens Token, oder?", "gold": "No. They are AI model usage credits. Older materials called them Token. They are not a virtual currency.", "must": ["Credit|Guthaben|Nutzung"], "mustNot": ["^Ja", "^Yes"]}
