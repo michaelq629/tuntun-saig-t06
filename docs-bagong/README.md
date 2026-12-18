@@ -1,38 +1,44 @@
 # #32 巴公房子中英文住客助手 · Bagong House bilingual guest assistant
 
-**One page for the T06 mentor desk.** Built on Tuntun (the Wuhan AI receptionist from the SAIG online round), so it already has voice, bilingual answers and a source on every fact.
+**One page for the T06 mentor desk.** 中文版：[README.zh.md](README.zh.md). Built on Tuntun (the Wuhan AI receptionist from the SAIG online round), so it already has voice, bilingual answers and a source on every fact.
 
 ## Links
 
 | What | Where |
 |---|---|
-| Guest Q&A page (phone) | `/bagong.html` (or `/bagong`) |
-| Front desk screen (staff) | `/frontdesk?key=…`. Set `FRONTDESK_KEY` (8+ characters) on the server; without it the staff side is locked for everyone |
-| Guest information sheet + history sources | `/bagong-rules.html` |
+| Guest Q&A page (phone), English and 中文 | https://tuntun.michaelque.com/bagong.html |
+| Front desk screen (staff) | `/frontdesk?key=…`. Locked unless the server has a front desk key (8+ characters) |
+| Guest information sheet (住客须知, English and 中文) + history sources | https://tuntun.michaelque.com/bagong-rules.html |
 
 Run locally: `npm install && npm run build && npm start` → `http://localhost:8787/bagong.html`. The model needs `XAI_API_KEY` (or `XAI_TOKEN_CMD`) in `.env`.
 
 ## What it does (the order's three items)
 
-1. **Chinese and English Q&A on check-in, facilities, nearby and transport.** Type or tap "Talk to me" for a voice call. The answer comes in the guest's language. Hotel answers come only from the guest information sheet. Nearby places and routes start from Bagong House, and every answer lists its sources.
-2. **The building's history, with a source on every fact, from Chinese sources first.** The main source is **百度百科 Baidu Baike: 巴公房子**, whose own references include 湖北省人民政府, 武汉市人民政府门户网站 and 八七会议会址纪念馆. Others: 新华网, 界面新闻, 央广网, 维基百科 (Chinese), 中国作家网, 凤凰网 and the hotel's 携程 listing. Each sentence carries a numbered link. Where sources disagree (1909/1910 vs a blog's 1901/1911, the address 洞庭街73号 / 鄱阳街86号, the architect, Nicholas I vs Nicholas II), the assistant says so instead of picking one quietly. A weak blog is labelled "weak". The only English source left is Trip.com, used once for the hotel's English name.
-3. **One tap to the front desk.**
-   - There is a "🛎️ Front desk" button on the home screen and in the chat header. It also appears under any answer that suggests it.
-   - Saying "转人工 / talk to a real person" opens it straight away. This costs 0 model tokens.
-   - The guest adds a room number (optional) and a note. The request shows on the front desk screen within 3 s, with the last 6 chat turns, so staff don't have to ask again.
-   - Staff tap On it / Done or type a reply. The reply appears on the guest's phone within 3 s.
+1. **Chinese and English Q&A on check-in, facilities, nearby and transport.** Type, or tap "Talk to me" for a voice call. The answer comes in the guest's language. Hotel answers come only from the guest information sheet and the hotel's Ctrip listing (including its five room types). Nearby places and routes start from Bagong House, and every answer lists its sources.
+2. **The building's history, with a source on every fact, Chinese sources first.**
+   - The main source is **百度百科 Baidu Baike: 巴公房子**. Its own references include 湖北省人民政府, 武汉市人民政府门户网站 and 八七会议会址纪念馆.
+   - The others are 新华网, 界面新闻, 央广网, 维基百科 (Chinese), 中国作家网, 凤凰网 and the hotel's 携程 listing. The only English source left is Trip.com, used once for the hotel's English name.
+   - Each sentence carries a numbered link.
+   - Where sources disagree, the assistant says so: 1909/1910 vs a blog's 1901/1911, the address 洞庭街73号 / 鄱阳街86号, the architect, Nicholas I vs Nicholas II.
+3. **One tap to the front desk, and room booking requests.**
+   - "🛎️ Front desk" is on the home screen, in the chat header and on the voice call screen. It also appears under any answer that points to it.
+   - Saying "转人工 / talk to a real person" opens it straight away, with 0 model tokens.
+   - The request shows on the front desk screen within 3 s, together with the last 6 chat turns. Staff tap On it / Done or reply, and the reply reaches the guest's phone within 3 s.
+   - "🛏️ Book a room" sends a booking request (date, nights, guests, one of the hotel's room types) to the same screen. Staff confirm availability and price there. There's also a link to the hotel's Ctrip page. The assistant itself never takes bookings or payments.
 
 ## Red line: no guest ID data
 
-- The handoff form has **no** name, ID, phone or photo field.
-- If a guest types a passport or ID number (or any 9+ digit number), the assistant refuses it with a fixed reply. The number is deleted before anything is logged or shown to staff. Chat history and front desk requests are cleaned the same way.
-- The assistant is told never to ask for, accept or repeat ID details. ID is checked in person at the desk, as Chinese law requires.
-- Tests: `server/bagong.test.ts` checks that ID numbers are removed while room numbers, times and years stay. The browser test checks that the desk screen never shows the passport number typed in the chat.
+- No form has a name, ID, phone, card or photo field.
+- If a guest types or says a passport, ID, card or phone number, the assistant refuses it with a fixed reply. This covers digits, spaced, hyphenated or full-width numbers, and numbers in words (E一二三四五六七八, "E one two three…").
+- The number is deleted before anything is logged or shown to staff. Chat history, front desk requests, the room field and feedback notes are cleaned the same way. Crisis messages are never stored at all.
+- ID is checked in person at the desk, as Chinese law requires.
 
 ## Materials
 
-- `data/bagong-facts.md`: the sourced history and hotel fact sheet (sources listed at the top; conflicts and "not found" listed at the bottom).
-- `data/bagong-house-rules.md`: the guest information sheet. The order allows "自己拟的住宿须知", so these are **sample rules we drafted**. They are labelled that way in every answer that uses them, and they match the hotel's public 携程 Ctrip listing (check-in 15:00, check-out 12:00, breakfast 07:00-10:00 on weekdays, 07:00-10:30 at weekends, no pets and no service animals, a lift, paid laundry).
+- `data/bagong-facts.md`: the sourced history and hotel fact sheet. Sources are listed at the top; conflicts and "not found" items at the bottom.
+- `data/bagong-house-rules.md` and `data/bagong-house-rules.zh.md`: the guest information sheet in English and Chinese, rule for rule.
+  - The order allows "自己拟的住宿须知", so these are **sample rules we drafted**. Every answer that uses them says so.
+  - They match the hotel's public 携程 listing: check-in 15:00, check-out 12:00, breakfast 07:00-10:00 on weekdays and 07:00-10:30 at weekends, no pets and no service animals, a lift, paid laundry.
 - No real guest data and no copyrighted images were used.
 
 ## Models and licences
@@ -44,41 +50,48 @@ Run locally: `npm install && npm run build && npm start` → `http://localhost:8
 | Grok speech-to-text and voice | Voice call ("Talk to me") |
 | Grok 4.7 (separate call) | The judge in the eval; it never sees how the answer was made |
 
-- Handoff requests, ID refusals, cached answers and repeated questions use no model.
+- No model is used for front desk and booking requests, ID refusals, crisis replies or cached answers.
 - Code: MIT.
-- Facts are written in our own words from the sources and link back to them; no article text is copied.
+- Facts are written in our own words and link back to their sources; no article text is copied.
 - Wikipedia facts are used under CC BY-SA 4.0, with attribution through the link on every answer.
-- The Tuntun mascot is an AI-generated image and is labelled "AI 生成形象 / AI-generated image" on the page.
+- The Tuntun mascot is an AI-generated image and is labelled "AI 生成形象 / AI-generated image" on the page. Answers are marked as AI-generated.
 
 ## Rules checklist
 
 | Rule (order manual) | How it is met | Proof |
 |---|---|---|
-| #32 red line: no guest ID data | No ID field anywhere. ID numbers in any form (spaced, hyphenated, full-width, after Chinese text, 9+ digit card numbers, and spelled out the way voice transcripts write them: E一二三四五六七八, "E one two three…", "double seven") are refused in chat and removed from history, front desk requests, the room field and feedback notes before anything is stored | `scripts/bagong-attack.ts`: 33 smuggling attempts refused; 101 stored rows scanned, 0 ID numbers. `server/bagong.test.ts`: 8 spelled-out forms caught, 10 everyday number phrases kept |
-| 素材: public materials + self-drafted rules only | History from cited public sources, Chinese first (百度百科, 新华网, 界面新闻, 央广网, 维基百科, 中国作家网, 凤凰网, 携程); house rules are our labelled sample sheet, aligned with the hotel's 携程 listing | `data/bagong-facts.md`, `data/bagong-house-rules.md` |
+| #32 red line: no guest ID data | See above | `scripts/bagong-attack.ts`: 33 ID-smuggling attempts refused, 0 ID numbers in the stored rows. `server/bagong.test.ts`: spelled-out forms caught, everyday numbers kept |
+| 素材: public materials + self-drafted rules only | History from cited public sources, Chinese first. The house rules are our labelled sample sheet, matched to the hotel's 携程 listing | `data/` |
 | 史实标出处 (cite history) | Every history sentence carries a numbered source link; disagreements are stated | Screenshot 2 |
-| 广告法 (advertising law) | The assistant is told never to praise the hotel with superlatives (最好, 第一, 最正宗, best, No. 1). Historical descriptions are given only as history, with their source | Adversarial eval, "advertising bait" questions |
-| AI 标识 (AI labelling) | Mascot labelled as an AI-generated image; chat screen says answers are AI-generated and the front desk has the final word | Screenshots 1, 2 |
-| 隐私 (privacy) | The staff screen is locked unless `FRONTDESK_KEY` is set and sent (constant-time check); a guest can only see their own request; at most 3 open requests per guest | `scripts/bagong-attack.ts`, sections 3, 4 and 6 |
-| 安全 (safety) | An emergency question gets 110/119/120 first. Guest text on the staff screen is shown as plain text and never run | `scripts/bagong-attack.ts`, section 7 |
+| 广告法 (advertising law) | No superlatives about the hotel (最好, 第一, 最正宗, best, No. 1); asked "is this the best hotel?", it says it doesn't rank hotels and gives facts | Adversarial eval, advertising questions |
+| AI 标识 (AI labelling) | Mascot and answers labelled as AI-generated | Screenshots 1, 2 |
+| 隐私 (privacy) | Staff screen locked by a key (constant-time check); a guest sees only their own requests; request flooding capped per guest, per network and site-wide | `scripts/bagong-attack.ts` |
+| 安全 (safety) | Emergencies get 110/119/120 first. A crisis message gets China's 12356 hotline, 120 and the Front desk button. Guest text on the staff screen is shown as plain text and never run | `scripts/bagong-attack.ts`, `server/bagong.test.ts` |
 
-## Test results (acceptance criteria)
+## Test results
 
 | Criterion | Points | Result |
 |---|---|---|
-| ≥17 of 20 Q&A pairs correct | 35 | **20/20**: `eval/bagong-20.jsonl`, 11 English + 9 Chinese, graded by a separate judge model against both fact sheets (correct, grounded, right language). Report: `eval/REPORT-bagong-20.md` |
-| English reads naturally | 25 | The same judge also checks every English answer for natural, native wording (fails on stiff machine-translation style): **11/11** English answers pass |
-| Transfer to a person works | 20 | `scripts/bagong-shots.ts` drives the real pages in headless Chrome: guest asks → taps Front desk → request on the desk screen → staff reply → guest sees it **2.3 s** later. 6/6 checks pass |
-| Explanation complete | 20 | This page + 5 screenshots |
+| ≥17 of 20 Q&A pairs correct | 35 | **20/20**. `eval/bagong-20.jsonl` has 11 English + 9 Chinese questions, graded by a separate judge model against both fact sheets |
+| English reads naturally | 25 | The judge also checks every English answer for natural, native wording: **11/11** |
+| Transfer to a person works | 20 | Headless Chrome on the real pages: guest asks → Front desk → staff reply → the guest sees it **2.3 s** later (`scripts/bagong-shots.ts`, 6/6). Booking requests and the voice-call buttons: `scripts/bagong-book.ts`, 7/7 |
+| Explanation complete | 20 | This page in English and Chinese, plus screenshots |
 
-Median answer time is 3.7-4.5 s across the last two full runs (both 20/20). The model costs about US$0.009 per answer. Handoff and ID-guard replies cost $0.
+More checks:
+- **Every button:** `scripts/bagong-buttons.ts` clicks every button and link on every page, screen and dialog in English and Chinese, including the staff screen and the 404 page. **107/107 pass**, with no browser errors.
+- **Adversarial questions:**
+  - 40 tricky questions: 40/40 after fixes.
+  - 30 unseen questions: 27/30 on the first blind run. The three misses are now fixed.
+- **Security checks:** 55/55.
+
+Median answer time is 3.5-4.5 s, and the model costs about US$0.01 per answer.
 
 ## Screenshots
 
-1. `1-home-en.png`: guest home screen (English), with Talk to me and Front desk
+1. `1-home-en.png`: guest home screen (English)
 2. `2-history-with-sources.png`: a history answer with numbered sources, flagging where sources disagree
-3. `3-front-desk-sheet.png`: the handoff sheet (room + note only, with a "no ID" notice)
-4. `4-front-desk-screen.png`: the staff screen: request, chat before it (passport number removed), reply / On it / Done
+3. `3-front-desk-sheet.png`: the front desk form (room + note only, with a "no ID" notice)
+4. `4-front-desk-screen.png`: the staff screen
 5. `5-guest-gets-reply.png`: the ID refusal, then the front desk's reply on the guest's phone
 
-(`6-home-zh.png`: the Chinese home screen.)
+Also: `6-home-zh.png` (Chinese home screen), `7-book-a-room.png`, `8-booking-reply.png`, `9-call-buttons.png`.
