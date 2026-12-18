@@ -1,7 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
-APP="$ROOT/app"
+# The live site runs from a frozen release copy (a git worktree pinned to a tested commit, built
+# by deploy/public/release.sh), so edits in the working checkout never reach the live site by accident.
+APP="$ROOT/release"
+[ -d "$APP/node_modules" ] && [ -d "$APP/web/dist" ] || APP="$ROOT/app"
 DATA="$ROOT/data"
 NODE_DIR="$HOME/.nvm/versions/node/v24.18.0"
 exec bwrap --unshare-all --die-with-parent --new-session \
