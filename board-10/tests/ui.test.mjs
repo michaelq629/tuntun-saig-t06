@@ -69,14 +69,17 @@ try {
   ok(await p.evaluate(() => { const r = document.querySelector('#film .th.sel').getBoundingClientRect(); const f = document.querySelector('#film').getBoundingClientRect(); return r.left >= f.left - 2 && r.right <= f.right + 2; }), 'snapshot strip scrolled the linked thumbnail into view');
   await shot(p, '01-linkage-map-list-snapshot.png');
   const mk = await p.evaluate(() => [...document.querySelectorAll('.mk')].map((g) => g.dataset.id).find((id) => id !== S.sel));
-  await p.click(`.mk[data-id="${mk}"]`, { force: true }); await p.waitForTimeout(300);
+  await p.click(`.mk[data-id="${mk}"]`); await p.waitForTimeout(300);
   l = await linked(p); ok(allLinked(l) && l.sel === mk, 'map dot click → list + snapshot + detail follow', JSON.stringify(l));
   ok(await p.evaluate(() => { const r = document.querySelector('.item.sel').getBoundingClientRect(); const c = document.querySelector('#list').getBoundingClientRect(); return r.top >= c.top - 2 && r.bottom <= c.bottom + 2; }), 'list scrolled the linked item into view');
   const th = await p.$$eval('#film .th', (els) => els.map((e) => e.dataset.id)); const thId = th[th.length - 1];
   await p.click(`#film .th[data-id="${thId}"]`); await p.waitForTimeout(300);
   l = await linked(p); ok(allLinked(l) && l.sel === thId, 'snapshot thumbnail click → list + map + detail follow', JSON.stringify(l));
+  ok(await p.locator('#lightbox').isVisible() && (await p.textContent('#lbCap')).includes(thId), 'snapshot thumbnail click also opens it full size');
+  await p.keyboard.press('Escape'); ok(!(await p.locator('#lightbox').isVisible()), 'Esc closes the full-size viewer');
   const rel = await p.$$eval('.related button', (els) => els.map((e) => e.dataset.id));
-  if (rel.length) { await p.click(`.related button[data-id="${rel[0]}"]`); await p.waitForTimeout(300); l = await linked(p); ok(l.sel === rel[0] && l.list === rel[0], 'related snapshot (same camera) click → selects that alert'); }
+  if (rel.length) { await p.click(`.related button[data-id="${rel[0]}"]`); await p.waitForTimeout(300); ok(await p.locator('#lightbox').isVisible() && (await p.textContent('#lbCap')).includes(rel[0]), 'related snapshot (same camera) click → opens it full size');
+    await p.click('#lbOpen'); await p.waitForTimeout(300); l = await linked(p); ok(!(await p.locator('#lightbox').isVisible()) && l.sel === rel[0] && l.list === rel[0], '“open this alert” in the viewer → selects that alert'); }
   await p.click('.cam[data-cam="C03"]', { force: true }); await p.waitForTimeout(300);
   ok(await p.evaluate(() => S.f.cam === 'C03' && [...document.querySelectorAll('.item')].every((e) => S.alerts.get(e.dataset.id).camera === 'C03') && [...document.querySelectorAll('#film .th')].every((e) => S.alerts.get(e.dataset.id).camera === 'C03')), 'camera square → list + snapshot strip filtered to C03');
   ok((await p.inputValue('#fCam')) === 'C03', 'camera filter select reflects map click');
@@ -213,9 +216,10 @@ try {
   ok((await pp.$$eval('#timeline li', (e) => e[0].textContent)).includes('李卫东'), 'phone: review recorded with officer');
   await pp.click('#tabs button[data-tab="mapPanel"]'); await pp.waitForTimeout(300); ok(await pp.locator('#mapPanel').isVisible() && await pp.locator(`.mk[data-id="${pi[0]}"] .mk-ring`).count() === 1, 'phone: map tab shows the selected alert ringed');
   await shot(pp, '08-phone-map.png');
-  const pm = await pp.evaluate(() => [...document.querySelectorAll('.mk')].map((g) => g.dataset.id).find((id) => id !== S.sel)); await pp.click(`.mk[data-id="${pm}"]`, { force: true }); await pp.waitForTimeout(300);
+  const pm = await pp.evaluate(() => [...document.querySelectorAll('.mk')].map((g) => g.dataset.id).find((id) => id !== S.sel)); await pp.click(`.mk[data-id="${pm}"]`); await pp.waitForTimeout(300);
   ok(await pp.locator('#detailPanel').isVisible() && (await selId(pp)) === pm, 'phone: tapping a map dot opens its detail');
-  await pp.click('#tabs button[data-tab="mapPanel"]'); await pp.click('#film .th >> nth=0'); await pp.waitForTimeout(300); ok(await pp.locator('#detailPanel').isVisible(), 'phone: tapping a snapshot opens detail');
+  await pp.click('#tabs button[data-tab="mapPanel"]'); await pp.click('#film .th >> nth=0'); await pp.waitForTimeout(300); ok(await pp.locator('#detailPanel').isVisible() && await pp.locator('#lightbox').isVisible(), 'phone: tapping a snapshot opens detail + full-size viewer');
+  await pp.click('#lbClose'); ok(!(await pp.locator('#lightbox').isVisible()), 'phone: viewer close button');
   await pp.click('#tabs button[data-tab="listPanel"]'); ok(await pp.locator('.item.sel').count() === 1, 'phone: list keeps the selection highlighted');
   await pp.click('#menuBtn'); ok(await pp.locator('#demoBtn').isVisible(), 'phone: menu shows header buttons');
   await shot(pp, '08-phone-menu.png');

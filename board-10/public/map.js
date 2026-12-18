@@ -23,22 +23,39 @@ function mapStreetsSvg() {
 function drawMap(el, { cameras, alerts, selectedId, camFilter, onAlert, onCam }) {
   const openByCam = {};
   for (const a of alerts) if (a.status === 'open') openByCam[a.camera] = (openByCam[a.camera] || 0) + 1;
+  // Pixels per map unit, so dots and their tap areas keep a minimum on-screen size (phone map is ~0.3×).
+  const legendH = el.clientWidth < 520 ? 56 : 34;
+  const sc = el.clientWidth ? Math.min(el.clientWidth / MAP_W, Math.max(50, el.clientHeight - legendH) / MAP_H) : 0.45;
+  const px = (n) => n / sc;
   let s = `<svg viewBox="0 0 ${MAP_W} ${MAP_H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="map">${mapStreetsSvg()}`;
   const sel = alerts.find((a) => a.id === selectedId);
   const camOf = (id) => cameras.find((c) => c.id === id);
-  if (sel) { const c = camOf(sel.camera); if (c) s += `<line x1="${c.x * MAP_W}" y1="${c.y * MAP_H}" x2="${sel.location.x * MAP_W}" y2="${sel.location.y * MAP_H}" stroke="#fff" stroke-dasharray="8 8" stroke-width="3"/>`; }
   const ordered = [...alerts].sort((a, b) => (a.id === selectedId) - (b.id === selectedId) || (a.status === 'open') - (b.status === 'open'));
+  // Alerts reported at (almost) the same spot are fanned out a little so each dot can be seen and tapped on its own.
+  // The selected and open ones keep their true position; others shift by at most a few dot widths (schematic map).
+  const pos = new Map(); const placed = []; const md = px(15);
+  for (const a of [...ordered].reverse()) {
+    const x0 = a.location.x * MAP_W, y0 = a.location.y * MAP_H; let x = x0, y = y0;
+    for (let k = 0; k < 24 && placed.some(([px2, py2]) => Math.hypot(px2 - x, py2 - y) < md); k++) { const ang = k * 2.4, rr = md * (1 + k * 0.18); x = x0 + Math.cos(ang) * rr; y = y0 + Math.sin(ang) * rr; }
+    placed.push([x, y]); pos.set(a.id, [x, y]);
+  }
+  if (sel) { const c = camOf(sel.camera); const [sx, sy] = pos.get(sel.id); if (c) s += `<line x1="${c.x * MAP_W}" y1="${c.y * MAP_H}" x2="${sx}" y2="${sy}" stroke="#fff" stroke-dasharray="8 8" stroke-width="3"/>`; }
+  // Layer 1: invisible tap areas (≥ 36 px across), under the camera squares so a square stays tappable.
+  let hits = '', dots = '';
   for (const a of ordered) {
-    const x = a.location.x * MAP_W, y = a.location.y * MAP_H; const col = LV_COLOR[a.level] || '#94a3b8';
+    const [x, y] = pos.get(a.id); const col = LV_COLOR[a.level] || '#94a3b8';
     const isSel = a.id === selectedId; const isOpen = a.status === 'open';
     const dim = camFilter && a.camera !== camFilter;
-    const r = isSel ? 22 : isOpen ? 17 : 11;
-    s += `<g class="mk ${dim ? 'dim' : ''}" data-id="${a.id}" tabindex="0"><title>${esc(a.title)}</title>`;
-    if (isSel || (isOpen && (a.level === 'red' || a.level === 'orange'))) s += `<circle class="mk-pulse" cx="${x}" cy="${y}" r="${r}" stroke="${col}"/>`;
-    s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" fill-opacity="${isOpen || isSel ? 1 : 0.45}" stroke="${isOpen ? '#fde68a' : '#0a1120'}" stroke-width="${isOpen ? 4 : 2}"/>`;
-    if (isSel) s += `<circle class="mk-ring" cx="${x}" cy="${y}" r="${r + 9}"/>`;
-    s += `</g>`;
+    const r = Math.max(isSel ? 22 : isOpen ? 17 : 11, px(isSel ? 9 : isOpen ? 7 : 5));
+    hits += `<circle class="mk-hit" data-id="${a.id}" cx="${x}" cy="${y}" r="${Math.max(r + 8, px(18))}"/>`;
+    dots += `<g class="mk ${dim ? 'dim' : ''}" data-id="${a.id}" tabindex="0"><title>${esc(a.title)}</title>`;
+    if (isSel || (isOpen && (a.level === 'red' || a.level === 'orange'))) dots += `<circle class="mk-pulse" cx="${x}" cy="${y}" r="${r}" stroke="${col}"/>`;
+    dots += `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" fill-opacity="${isOpen || isSel ? 1 : 0.55}" stroke="${isOpen ? '#fde68a' : '#0a1120'}" stroke-width="${isOpen ? Math.max(4, px(1.5)) : 2}"/>`;
+    if (isSel) dots += `<circle class="mk-ring" cx="${x}" cy="${y}" r="${r + Math.max(9, px(3))}" style="stroke-width:${Math.max(5, px(2))}"/>`;
+    dots += `</g>`;
   }
+  s += hits;
+  // Layer 2: camera squares. Layer 3: visible alert dots on top, so no dot is ever hidden under a square.
   const extra = [...new Set(alerts.map((a) => a.camera))].filter((id) => !camOf(id));
   const cams = [...cameras, ...extra.map((id) => { const a = alerts.find((x) => x.camera === id); return { id, zh: id, en: id, x: a.location.x, y: a.location.y, adhoc: true }; })];
   for (const c of cams) {
@@ -48,9 +65,10 @@ function drawMap(el, { cameras, alerts, selectedId, camFilter, onAlert, onCam })
     if (n) s += `<circle class="cnt" cx="${x + w / 2}" cy="${y - 18}" r="16"/><text x="${x + w / 2}" y="${y - 11}" text-anchor="middle" fill="#000" style="font-size:20px;font-weight:700">${n}</text>`;
     s += `</g>`;
   }
-  s += `</svg>`;
+  s += dots + `</svg>`;
+  // Legend sits below the map (not over it), so it never covers a dot or the Riverside Ave camera.
   el.innerHTML = s + `<div class="maplegend">${['red', 'orange', 'yellow', 'blue', 'info'].map((l) => `<span><i class="dot lv-${l}"></i>${LANG === 'zh' ? { red: '红', orange: '橙', yellow: '黄', blue: '蓝', info: '信息' }[l] : l}</span>`).join('')}<span>${LANG === 'zh' ? '大圆点 + 黄边 = 待复核' : 'big dot + yellow rim = awaiting review'}</span><span>${LANG === 'zh' ? '方块 = 摄像头（数字=待复核数）' : 'square = camera (number = awaiting)'}</span></div>`;
-  el.querySelectorAll('.mk').forEach((g) => { g.addEventListener('click', () => onAlert(g.dataset.id)); g.addEventListener('keydown', (e) => { if (e.key === 'Enter') onAlert(g.dataset.id); }); });
+  el.querySelectorAll('.mk, .mk-hit').forEach((g) => { g.addEventListener('click', () => onAlert(g.dataset.id)); g.addEventListener('keydown', (e) => { if (e.key === 'Enter') onAlert(g.dataset.id); }); });
   el.querySelectorAll('.cam').forEach((g) => { g.addEventListener('click', () => onCam(g.dataset.cam)); g.addEventListener('keydown', (e) => { if (e.key === 'Enter') onCam(g.dataset.cam); }); });
 }
 function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }

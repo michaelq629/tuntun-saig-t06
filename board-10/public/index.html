@@ -90,6 +90,15 @@
   </div>
 </dialog>
 
+<!-- full-size snapshot viewer -->
+<div class="lb hidden" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <span class="lb-hint" data-i18n="lbHint">← → 翻页 · Esc 或点空白处关闭</span>
+  <button class="lb-btn lb-close" id="lbClose" type="button"><span aria-hidden="true">✕</span><span data-i18n="close">关闭</span></button>
+  <button class="lb-btn lb-nav prev" id="lbPrev" type="button" aria-label="prev">‹</button>
+  <figure class="lb-fig" id="lbFig"><div id="lbMedia"></div><figcaption class="lb-cap" id="lbCap"></figcaption></figure>
+  <button class="lb-btn lb-nav next" id="lbNext" type="button" aria-label="next">›</button>
+</div>
+
 <div class="toasts" id="toasts"></div>
 <script src="/i18n.js"></script>
 <script src="/map.js"></script>

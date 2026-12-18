@@ -27,11 +27,12 @@ const I18N = {
     tourSteps: [
       ['① 选一条提示', '提示列表汇集了 #01–#09 的全部提示。点高亮的这一条（黄色“待复核”标签 = 还没人处理）。'],
       ['② 地图点位联动', '刚才那条提示在地图上闪烁定位。也可以直接点地图上的圆点选提示，点蓝色方块只看这个摄像头。'],
-      ['③ 截图联动', '截图条和大图同步跳到这条提示。点任一缩略图，列表和地图也会跟着走。'],
+      ['③ 截图联动', '截图条和大图同步跳到这条提示。点任一缩略图，列表和地图也会跟着走，并放大查看原图。'],
       ['④ 人工复核', '看图后按“确认 / 误报 / 已处置”。误报和已处置必须写说明。系统从不自动确认或处置。'],
       ['⑤ 处置记录可追溯', '每次按钮都记下谁、何时、改成什么、说明，并带防篡改指纹。点“处置台账”可校验整条记录链。'],
       ['⑥ 实时推送与日报', '点“模拟一条新提示”看新提示实时推到看板；“值班日报”自动统计并可下载 Excel / 打印。'],
     ],
+    zoom: '🔍 放大', zoomTip: '点击放大查看', noSnap: '无截图', noSnapSub: '子系统没有附带截图', badSnap: '截图无法显示', badSnapSub: '图片损坏或已丢失', lbHint: '← → 翻页 · Esc 或点空白处关闭', lbOpen: '在看板中打开这条', lbPrev: '上一张', lbNext: '下一张', lbSameCam: '同点位',
     tourNext: '下一步', tourPrev: '上一步', tourSkip: '跳过', tourDone: '完成', tourStep: '第 {i} / {n} 步',
   },
   en: {
@@ -61,11 +62,12 @@ const I18N = {
     tourSteps: [
       ['1 · Pick an alert', 'The list gathers every alert from #01–#09. Tap the highlighted one (yellow "Awaiting review" tag = nobody has handled it yet).'],
       ['2 · Map follows', 'That alert now pulses on the map. You can also tap a dot on the map, or a blue square to see one camera only.'],
-      ['3 · Snapshots follow', 'The snapshot strip and the large photo jump to the same alert. Tap any thumbnail and the list and map follow.'],
+      ['3 · Snapshots follow', 'The snapshot strip and the large photo jump to the same alert. Tap any thumbnail and the list and map follow, and the photo opens full size.'],
       ['4 · Human review', 'After looking, press Confirm / False alarm / Handled. False alarm and Handled need a note. The system never confirms or acts by itself.'],
       ['5 · Traceable record', 'Every press records who, when, the new status and the note, with a tamper-evident fingerprint. Open the Audit ledger to verify the chain.'],
       ['6 · Live feed & report', 'Press "Simulate a new alert" to watch it arrive live; "Duty report" builds the daily report with Excel download and print.'],
     ],
+    zoom: '🔍 Enlarge', zoomTip: 'Click to view full size', noSnap: 'No snapshot', noSnapSub: 'The sub-system sent no image', badSnap: 'Snapshot unavailable', badSnapSub: 'Image is damaged or missing', lbHint: '← → to browse · Esc or click outside to close', lbOpen: 'Open this alert on the board', lbPrev: 'Previous', lbNext: 'Next', lbSameCam: 'Same camera',
     tourNext: 'Next', tourPrev: 'Back', tourSkip: 'Skip', tourDone: 'Done', tourStep: 'Step {i} of {n}',
   },
 };

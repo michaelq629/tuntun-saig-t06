@@ -64,12 +64,18 @@ function renderFilters() {
   $('#fRange').onchange = (e) => { S.f.range = e.target.value; renderAll(); };
   const cc = $('#clearCam'); if (cc) cc.onclick = () => { S.f.cam = ''; renderAll(); };
 }
-const snapUrl = (a) => a.snapshot || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"%3E%3Crect width="16" height="9" fill="%23111"/%3E%3C/svg%3E';
+// Snapshot or a clear "no snapshot" placeholder (never a black box). Images that fail to load are swapped for the placeholder too.
+const noSnapHtml = (cls = '', bad = false) => `<span class="nosnap ${cls}"><b>${t(bad ? 'badSnap' : 'noSnap')}</b><small>${t(bad ? 'badSnapSub' : 'noSnapSub')}</small></span>`;
+const snapImg = (a, cls = '', attrs = '') => (a.snapshot ? `<img class="${cls}" data-snap="1" ${attrs} src="${esc(a.snapshot)}" alt="">` : noSnapHtml(cls));
+document.addEventListener('error', (e) => {
+  const im = e.target; if (!im || im.tagName !== 'IMG' || !im.dataset.snap) return;
+  const d = document.createElement('span'); d.innerHTML = noSnapHtml(im.className, true); im.replaceWith(d.firstElementChild);
+}, true);
 function renderList() {
   const list = filtered();
   $('#listCount').textContent = `(${list.length})`;
   $('#list').innerHTML = list.length ? list.map((a) => `<button class="item ${a.id === S.sel ? 'sel' : ''}" data-id="${esc(a.id)}" id="item-${esc(a.id)}">
-      <span class="bar lv-${esc(a.level)}"></span><img loading="lazy" src="${esc(snapUrl(a))}" alt="">
+      <span class="bar lv-${esc(a.level)}"></span>${snapImg(a, '', 'loading="lazy"')}
       <span><span class="t">${esc(titleOf(a))}</span><span class="m"><span class="st st-${a.status}">${stName(a.status)}</span><span class="tag">#${esc(a.source)} ${esc(typeName(a.source))}</span><span>${esc(a.camera)}</span><span>${fmtT(a.time, Date.parse(a.time) < dutyStart())}</span>${a.sim ? `<span class="tag">${t('sim')}</span>` : ''}</span></span></button>`).join('')
     : `<div class="empty">${t('noAlerts')}</div>`;
   $('#list').querySelectorAll('.item').forEach((b) => b.onclick = () => select(b.dataset.id, 'list'));
@@ -80,8 +86,9 @@ function renderMap() {
 }
 function renderFilm() {
   const list = filtered().filter((a) => a.snapshot).slice(0, 80);
-  $('#film').innerHTML = list.map((a) => `<button class="th ${a.id === S.sel ? 'sel' : ''} ${a.status === 'open' ? 'open' : ''}" data-id="${esc(a.id)}" title="${esc(titleOf(a))}"><img loading="lazy" src="${esc(a.snapshot)}" alt=""><span class="lv lv-${esc(a.level)}"></span><span class="cap">${fmtT(a.time).slice(0, 5)} ${esc(a.camera)}</span></button>`).join('');
-  $('#film').querySelectorAll('.th').forEach((b) => b.onclick = () => select(b.dataset.id, 'film'));
+  $('#film').innerHTML = list.map((a) => `<button class="th ${a.id === S.sel ? 'sel' : ''} ${a.status === 'open' ? 'open' : ''}" data-id="${esc(a.id)}" title="${esc(titleOf(a))} · ${esc(t('zoomTip'))}">${snapImg(a, '', 'loading="lazy"')}<span class="lv lv-${esc(a.level)}"></span><span class="zoomhint">🔍</span><span class="cap">${fmtT(a.time).slice(0, 5)} ${esc(a.camera)}</span></button>`).join('');
+  // A thumbnail selects the alert (list + map + detail follow) and opens it full size.
+  $('#film').querySelectorAll('.th').forEach((b) => b.onclick = () => { select(b.dataset.id, 'film'); if (!Tour.active()) openLightbox(snapList(S.alerts.get(b.dataset.id)), b.dataset.id); });
 }
 function renderBadges() { const n = [...S.alerts.values()].filter((a) => a.status === 'open').length; $('#tabBadge').textContent = n || ''; }
 
@@ -93,7 +100,8 @@ function renderDetail() {
   const related = [...S.alerts.values()].filter((x) => x.camera === a.camera && x.id !== a.id && x.snapshot).sort((x, y) => Date.parse(y.time) - Date.parse(x.time)).slice(0, 8);
   const hist = [...a.history].reverse();
   $('#detail').innerHTML = `
-    <div class="snap" id="bigSnap"><img src="${esc(snapUrl(a))}" alt="snapshot"><span class="lvbadge lvt lv-${esc(a.level)}">${esc(lvName(a.level))}</span><span class="aigc">${a.sim || a.demo ? t('aigc') : t('uploaded')}</span></div>
+    ${a.snapshot ? `<button class="snap zoomable" id="bigSnap" type="button" title="${esc(t('zoomTip'))}"><img data-snap="1" src="${esc(a.snapshot)}" alt="snapshot"><span class="lvbadge lvt lv-${esc(a.level)}">${esc(lvName(a.level))}</span><span class="aigc">${a.sim || a.demo ? t('aigc') : t('uploaded')}</span><span class="zoomhint">${t('zoom')}</span></button>`
+      : `<div class="snap" id="bigSnap">${noSnapHtml()}<span class="lvbadge lvt lv-${esc(a.level)}">${esc(lvName(a.level))}</span></div>`}
     <p class="dtitle">${esc(titleOf(a))}</p>
     <dl class="kv">
       <dt>${t('d_status')}</dt><dd><span class="st st-${a.status}" id="detailStatus">${stName(a.status)}</span></dd>
@@ -109,9 +117,11 @@ function renderDetail() {
     <div class="review" id="reviewBtns">${ACT.map((x) => `<button class="rb ${x}" data-act="${x}" id="btn-${x}" ${S.meta.status && a.status === ({ confirm: 'confirmed', false_alarm: 'false_alarm', handled: 'handled' })[x] ? 'disabled' : ''}>${t('a_' + x)}</button>`).join('')}<button class="rb note" data-act="note" id="btn-note">${t('a_note')}</button></div>
     <h3 class="sec">${t('history')}</h3>
     <ol class="timeline" id="timeline">${hist.map((e) => `<li class="a-${esc(e.action)}"><div class="h"><span>${fmtFull(e.at)}</span><span class="who">${esc(e.officer)}</span><span>${esc(t('a_' + e.action) || e.action)}</span>${e.to && e.action !== 'received' ? `<span class="st st-${esc(e.to)}">${esc(stName(e.from))} → ${esc(stName(e.to))}</span>` : ''}${e.sim ? `<span class="tag">${t('sim')}</span>` : ''}</div>${e.note ? `<div>${esc(e.note)}</div>` : ''}<div class="hash">#${e.seq} · ${esc(e.hash.slice(0, 16))}</div></li>`).join('')}</ol>
-    ${related.length ? `<h3 class="sec">${t('related')}</h3><div class="related">${related.map((x) => `<button data-id="${esc(x.id)}" title="${esc(titleOf(x))}"><img src="${esc(x.snapshot)}" alt=""></button>`).join('')}</div>` : ''}`;
+    ${related.length ? `<h3 class="sec">${t('related')}</h3><div class="related">${related.map((x) => `<button data-id="${esc(x.id)}" type="button" title="${esc(titleOf(x))} · ${esc(t('zoomTip'))}"><img data-snap="1" loading="lazy" src="${esc(x.snapshot)}" alt=""><span class="zoomhint">🔍</span><span class="cap">${fmtT(x.time, true)}</span></button>`).join('')}</div>` : ''}`;
   $('#reviewBtns').querySelectorAll('.rb').forEach((b) => b.onclick = () => openReview(b.dataset.act));
-  $('#detail').querySelectorAll('.related button').forEach((b) => b.onclick = () => select(b.dataset.id, 'related'));
+  const sameCam = [...(a.snapshot ? [a] : []), ...related];
+  $('#detail').querySelectorAll('.related button').forEach((b) => b.onclick = () => openLightbox(sameCam, b.dataset.id, 'related'));
+  const big = $('#bigSnap.zoomable'); if (big) big.onclick = () => openLightbox(snapList(a), a.id);
 }
 
 function select(id, from) {
@@ -127,6 +137,55 @@ function select(id, from) {
   if (isPhone() && from !== 'tour') setTab('detailPanel');
   if (from === 'list' || from === 'map' || from === 'film') Tour.advanceIf(0);
   try { history.replaceState(null, '', `#${id}`); } catch {}
+}
+
+// ---------- lightbox: full-size snapshot viewer ----------
+const LB = { list: [], i: 0, ctx: '', ret: null };
+const lbOpen = () => !$('#lightbox').classList.contains('hidden');
+function snapList(a) { const l = filtered().filter((x) => x.snapshot); if (a && !l.some((x) => x.id === a.id)) l.unshift(a); return l; }
+function openLightbox(list, id, ctx = '') {
+  if (!list.length) return;
+  LB.list = list; LB.i = Math.max(0, list.findIndex((x) => x.id === id)); LB.ctx = ctx; LB.ret = document.activeElement;
+  $('#lightbox').classList.remove('hidden'); document.body.classList.add('lb-open');
+  renderLightbox(); $('#lbClose').focus();
+}
+function closeLightbox() {
+  if (!lbOpen()) return;
+  $('#lightbox').classList.add('hidden'); document.body.classList.remove('lb-open');
+  if (LB.ret && LB.ret.isConnected) LB.ret.focus({ preventScroll: true });
+}
+// Scale the photo up or down to fill the free screen area while keeping its shape (snapshots are often small).
+function fitLb() {
+  const im = $('#lbImg'); if (!im || !im.naturalWidth || !lbOpen()) return;
+  const phone = isPhone(); const availW = innerWidth - (phone ? 16 : 160), availH = innerHeight - (phone ? 250 : 200);
+  const k = Math.min(availW / im.naturalWidth, availH / im.naturalHeight);
+  im.style.width = `${Math.round(im.naturalWidth * k)}px`; im.style.height = `${Math.round(im.naturalHeight * k)}px`;
+}
+function lbGo(d) { const n = LB.i + d; if (n < 0 || n >= LB.list.length) return; LB.i = n; renderLightbox(); }
+function renderLightbox() {
+  const a = S.alerts.get(LB.list[LB.i].id) || LB.list[LB.i];
+  $('#lbMedia').innerHTML = a.snapshot ? `<img class="lb-img" id="lbImg" data-snap="1" src="${esc(a.snapshot)}" alt="${esc(titleOf(a))}">` : noSnapHtml('lb-img');
+  $('#lbCap').innerHTML = `<span class="lb-title" id="lbTitle">${esc(titleOf(a))}</span><span class="lvt lv-${esc(a.level)}">${esc(lvName(a.level))}</span><span class="st st-${esc(a.status)}">${stName(a.status)}</span>
+    <span>${esc(camName(a.camera))}</span><span class="muted">${fmtFull(a.time)}</span><span class="muted">${esc(a.id)}</span><span class="muted">${a.sim || a.demo ? t('aigc') : t('uploaded')}</span>
+    ${a.id !== S.sel ? `<button class="btn primary" id="lbOpen" type="button">${t('lbOpen')}</button>` : ''}<span class="lb-n" id="lbN">${LB.ctx === 'related' ? t('lbSameCam') + ' · ' : ''}${LB.i + 1} / ${LB.list.length}</span>`;
+  const im = $('#lbImg'); if (im) { if (im.complete) fitLb(); im.addEventListener('load', fitLb); }
+  $('#lbPrev').disabled = LB.i === 0; $('#lbNext').disabled = LB.i === LB.list.length - 1;
+  $('#lbPrev').title = t('lbPrev'); $('#lbNext').title = t('lbNext');
+  const ob = $('#lbOpen'); if (ob) ob.onclick = () => { closeLightbox(); select(a.id, 'lightbox'); };
+}
+function initLightbox() {
+  const box = $('#lightbox');
+  $('#lbClose').onclick = closeLightbox; $('#lbPrev').onclick = () => lbGo(-1); $('#lbNext').onclick = () => lbGo(1);
+  // Click on the dark backdrop (anywhere that is not the photo, caption or a button) closes.
+  box.addEventListener('click', (e) => { if (e.target === box || e.target.id === 'lbFig' || e.target.id === 'lbMedia') closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if (!lbOpen()) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); } else if (e.key === 'ArrowLeft') lbGo(-1); else if (e.key === 'ArrowRight') lbGo(1);
+  });
+  // Swipe left / right on a phone.
+  let sx = null, sy = 0;
+  box.addEventListener('touchstart', (e) => { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+  box.addEventListener('touchend', (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) lbGo(dx < 0 ? 1 : -1); }, { passive: true });
 }
 
 // ---------- review ----------
@@ -281,13 +340,15 @@ async function boot() {
   renderAll();
   if (hashId && S.alerts.has(hashId)) select(hashId, 'hash'); else if (!isPhone()) { const a = filtered().find((x) => x.status === 'open'); if (a) { S.sel = a.id; renderAll(); } }
   connectLive();
+  initLightbox();
+  let rz; window.addEventListener('resize', () => { fitLb(); clearTimeout(rz); rz = setTimeout(renderMap, 150); });
   $('#demoBtn').onclick = () => demoAlert().catch((e) => toast(e.message));
   $('#auditBtn').onclick = () => openAudit();
   $('#auditClose').onclick = () => $('#auditDlg').close();
   $('#verifyBtn').onclick = () => verify();
   $('#auditOfficer').onchange = renderAudit; $('#auditAction').onchange = renderAudit;
   $('#tourBtn').onclick = () => { $('#actions').classList.remove('open'); S.sel = null; renderAll(); Tour.start(tourSteps()); };
-  $('#langBtn').onclick = () => { setLang(LANG === 'zh' ? 'en' : 'zh'); applyI18n(); $('#langBtn').textContent = LANG === 'zh' ? 'EN' : '中文'; renderAll(); if (Tour.active()) Tour.show(); };
+  $('#langBtn').onclick = () => { setLang(LANG === 'zh' ? 'en' : 'zh'); applyI18n(); $('#langBtn').textContent = LANG === 'zh' ? 'EN' : '中文'; renderAll(); if (lbOpen()) renderLightbox(); if (Tour.active()) Tour.show(); };
   $('#officerBtn').onclick = openLogin; $('#officerBtn').onkeydown = (e) => { if (e.key === 'Enter') openLogin(); };
   $('#loginOk').onclick = () => login().catch((e) => { $('#loginErr').textContent = e.message; });
   $('#logoutBtn').onclick = () => logout().catch((e) => toast(e.message));
