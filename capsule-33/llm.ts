@@ -199,7 +199,7 @@ export const CLAUDE_BIN = process.env.CAPSULE_CLAUDE_BIN ?? "/home/michael/.loca
 export const CLAUDE_MODEL = process.env.CAPSULE_CLAUDE_MODEL ?? "claude-opus-5-5";
 
 /** One-shot `claude -p` (no shell: the prompt is a single argv entry). Runs in a temp dir so no project context loads. */
-export function claudeCli(prompt: string, timeoutMs = 45_000): Promise<Reply> {
+export function claudeCli(prompt: string, timeoutMs = 75_000): Promise<Reply> {
   const start = Date.now();
   return new Promise((ok, fail) => {
     const child = execFile(

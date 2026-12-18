@@ -230,7 +230,7 @@ export async function draftLetter(history: Turn[], lang: Lang, name: string, now
   if (DRAFTER === "claude") {
     tries++;
     try {
-      const r = await claudeCli(`${msgs[0].content}\n\n${lang === "zh" ? "对话：" : "Conversation:"}\n${convo}`, Number(process.env.CAPSULE_DRAFT_MS ?? 45_000));
+      const r = await claudeCli(`${msgs[0].content}\n\n${lang === "zh" ? "对话：" : "Conversation:"}\n${convo}`, Number(process.env.CAPSULE_DRAFT_MS ?? 75_000));
       const d = consider(r.text, r.model);
       console.log(`[draft] ${r.model} ${r.ms}ms own=${Math.round(d.ownRatio * 100)}%`);
       if (good(d)) return d;
