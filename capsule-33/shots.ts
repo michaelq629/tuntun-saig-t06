@@ -111,11 +111,11 @@ const draft = await page.evaluate(() => ({
   ai: !document.querySelector("#aiPick")!.hasAttribute("hidden"),
 }));
 await page.click("#save");
-await page.waitForURL(/\/c\/[A-Za-z0-9_-]{22}$/, { timeout: 30_000 });
+await page.waitForURL(/\/c\/[A-Za-z0-9_-]{22}(\?.*)?$/, { timeout: 30_000 });
 const total = Date.now() - t0;
 await page.waitForLoadState("networkidle");
 await shot(page, "05-card-owner", true);
-const cardUrl = page.url();
+const cardUrl = page.url().split("?")[0];
 
 // a stranger taps the same NFC card on their own phone: sealed
 const stranger = await (await browser.newContext(phone)).newPage();

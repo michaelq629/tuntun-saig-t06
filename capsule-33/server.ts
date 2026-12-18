@@ -14,7 +14,8 @@ import { checkOwnerKey, checkPin, hashPin, newToken, pinFailed, pinLocked, pinOk
 // Order #33 · Mark印 time capsule. Plain node:http, no framework.
 const here = dirname(fileURLToPath(import.meta.url));
 const PUBLIC = join(here, "public");
-const TEN_YEARS_S = 10 * 365 * 24 * 3600;
+// The owner cookie lasts 30 minutes: booth tablets are shared, so after that the PIN is needed on this phone too.
+const OWNER_COOKIE_S = 30 * 60;
 
 type Draft = { id: string; key: Buffer; at: number; lang: Lang; name: string; userText: string; title: string; letter: string; imagePrompt: string; img?: { bytes: Buffer; mime: string }; imgJob?: Promise<boolean> };
 const DRAFT_TTL_MS = 2 * 3600_000; // unsealed drafts are deleted after 2 hours
@@ -116,7 +117,9 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
       const name = cleanName(b.name);
       const lang = detectLang(userTextOf(history), b.lang === "en" ? "en" : "zh");
       const t = await nextTurn(history, lang, name, b.skip === true, !!opts.offline);
-      return send(res, 200, { ...t, lang });
+      const { source, ...pub } = t; // which model answered stays in the server log, never in the browser
+      if (!opts.quiet) console.log(`[turn] ${source}${t.nudge ? " nudge" : ""}`);
+      return send(res, 200, { ...pub, lang });
     }
 
     if (m === "POST" && p === "/api/draft") {
@@ -138,7 +141,8 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
       drafts.set(id, nd);
       persist(nd);
       const h = highlight(d.letter, userText);
-      return send(res, 200, { draftId: id, draftKey: key.toString("base64url"), title: d.title, letter: d.letter, segments: h.segments, ownRatio: h.ownRatio, source: d.source, lang, imagesLeft: Math.max(0, maxImages - imagesUsed()) });
+      if (!opts.quiet) console.log(`[draft] served ${d.source} own=${Math.round(h.ownRatio * 100)}%`);
+      return send(res, 200, { draftId: id, draftKey: key.toString("base64url"), title: d.title, letter: d.letter, segments: h.segments, ownRatio: h.ownRatio, lang, imagesLeft: Math.max(0, maxImages - imagesUsed()) });
     }
 
     if (m === "POST" && p === "/api/highlight") {
@@ -358,7 +362,7 @@ function absUrl(req: IncomingMessage, path: string) {
   return base.replace(/\/$/, "") + path;
 }
 function setOwnerCookie(req: IncomingMessage, res: ServerResponse, id: string, key: string) {
-  res.setHeader("Set-Cookie", `mk_${id}=${key}; Path=/c/${id}; Max-Age=${TEN_YEARS_S}; HttpOnly; SameSite=Lax${isHttps(req) ? "; Secure" : ""}`);
+  res.setHeader("Set-Cookie", `mk_${id}=${key}; Path=/c/${id}; Max-Age=${OWNER_COOKIE_S}; HttpOnly; SameSite=Lax${isHttps(req) ? "; Secure" : ""}`);
 }
 function privateHeaders(): Record<string, string> {
   return {

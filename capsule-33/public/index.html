@@ -25,7 +25,8 @@
   .progress { display: flex; gap: 6px; margin: 4px 0 2px; }
   .progress span { flex: 1; height: 4px; border-radius: 4px; background: #1d1a1614; transition: background .3s; }
   .progress span.on { background: var(--cinnabar); }
-  .msgs { display: flex; flex-direction: column; gap: 10px; padding: 8px 0 170px; }
+  .msgs { display: flex; flex-direction: column; gap: 10px; padding: 8px 0 calc(var(--composer-h, 170px) + 16px); }
+  .msg { scroll-margin-bottom: calc(var(--composer-h, 170px) + 12px); scroll-margin-top: 70px; }
   .msg { max-width: 86%; padding: 11px 14px; border-radius: 18px; white-space: pre-wrap; word-break: break-word; animation: rise .25s ease both; }
   .msg.ai { align-self: flex-start; background: var(--paper-2); border-bottom-left-radius: 6px; box-shadow: 0 1px 2px #5b4a3322; font-family: var(--serif); font-size: 16.5px; }
   .msg.me { align-self: flex-end; background: var(--ink); color: #f6efe2; border-bottom-right-radius: 6px; }
@@ -36,7 +37,7 @@
   .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
   @keyframes blink { 0%, 80%, 100% { opacity: .25 } 40% { opacity: 1 } }
   @keyframes rise { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
-  .composer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: linear-gradient(transparent, var(--paper) 18px); padding: 18px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .composer { position: fixed; left: 0; right: 0; bottom: var(--kb, 0px); z-index: 6; background: linear-gradient(transparent, var(--paper) 18px); padding: 18px 16px calc(12px + env(safe-area-inset-bottom)); }
   .composer .in { max-width: 428px; margin: 0 auto; }
   .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
   .chips button { flex: none; border: 0; border-radius: 999px; padding: 7px 12px; font-size: 13.5px; background: #fffaf2; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); cursor: pointer; }
@@ -144,7 +145,7 @@
         <div id="saveRetry" hidden role="alert" class="stack" style="background:#b8322a14;border-radius:12px;padding:12px"><span data-t="netDrop"></span><button class="btn small" id="saveRetryBtn" data-t="retrySave"></button></div>
         <p class="hint" style="margin:0" data-t="noSave"></p>
       </section>
-      <details class="panel nums" id="numsDraft"><summary data-t="numsTitle"></summary><ul class="hint numlist" data-keys="%|40%|10|PIN|20–75|600|2 "></ul><a class="numsAll" href="/sop#numbers" data-t="numsAll"></a></details>
+      <details class="panel nums" id="numsDraft"><summary data-t="numsTitle"></summary><ul class="hint numlist" data-keys="%|40%|10|PIN|20–60|600|2 "></ul><a class="numsAll" href="/sop#numbers" data-t="numsAll"></a></details>
     </div>
   </section>
 </main>
@@ -165,7 +166,7 @@ const I18N = {
     namePh: "怎么称呼你？（可不填）", start: "开始写信",
     inputPh: "用你自己的话说…", early: "差不多了，直接写信",
     chips: [["今天我在", "此刻我正在", "刚刚发生了一件小事："], ["我最在意的是", "最放不下的人是", "最近一直在烦恼"], ["想问你：", "希望你还保留着", "你后来……了吗？"], ["别忘了", "记得", "我想对你说："]],
-    drafting: "正在用你自己的话写信…", draftingHint: "通常 20–60 秒（Claude Opus 写信；超过 75 秒自动改用 Grok）",
+    drafting: "正在写你的信…", draftingHint: "通常 20–60 秒",
     timerNote: "⏱ 从点「开始写信」起计时；3:00 是活动给每人的目标时长（4 问 × 约 30 秒 + 写信约 1 分钟）。",
     meterNote: "原话占比 = 信里与你回答逐字相同的片段（≥4 个汉字）字数 ÷ 正文字数，由程序比对得出，不是模型自报。合格区间 40%–75%。",
     numsTitle: "这些数字是什么意思？", numsAll: "全部数字说明、成本测算和活动 SOP →", sop: "活动执行 SOP（给主办方）",
@@ -194,7 +195,7 @@ const I18N = {
     namePh: "What should we call you? (optional)", start: "Start my letter",
     inputPh: "In your own words…", early: "That's enough, write my letter",
     chips: [["Today I'm in", "Right now I'm", "A small thing just happened:"], ["What matters most is", "The person I think about is", "Lately I keep worrying about"], ["I want to ask you:", "I hope you still have", "Did you ever…?"], ["Don't forget", "Remember", "I want to tell you:"]],
-    drafting: "Writing your letter in your own words…", draftingHint: "Usually 20–60 s (Claude Opus writes it; after 75 s it switches to Grok)",
+    drafting: "Writing your letter…", draftingHint: "Usually 20–60 seconds",
     timerNote: "⏱ The timer starts when you tap Start; 3:00 is the event's target per person (4 questions × ~30 s + ~1 min for the letter).",
     meterNote: "Own words = characters of the letter that match your answers word for word (runs of ≥12 letters) ÷ letter length, measured by the program, not reported by the model. Accepted range: 40–75%.",
     numsTitle: "What do these numbers mean?", numsAll: "All numbers, cost estimate and the event SOP →", sop: "Event SOP (for organisers)",
@@ -291,16 +292,37 @@ function bubble(role, text, first = history.length <= 1) {
     d.append(e, document.createTextNode(lines[1]));
   } else d.textContent = text;
   $("msgs").appendChild(d);
-  d.scrollIntoView({ behavior: "smooth", block: "end" });
+  scrollLast();
   return d;
 }
+// ---- chat stays readable: composer pinned above the keyboard, newest bubble kept in view above it ----
+let stick = true; // false only after the user deliberately scrolls up to read
+function layout() {
+  const c = $("composer");
+  if (window.visualViewport) {
+    const kb = Math.max(0, window.innerHeight - visualViewport.height - visualViewport.offsetTop);
+    document.documentElement.style.setProperty("--kb", kb + "px"); // iOS: keep the composer above the keyboard
+  }
+  document.documentElement.style.setProperty("--composer-h", (c.hidden ? 0 : c.offsetHeight) + "px");
+}
+function scrollLast(force = false) {
+  if (force) stick = true;
+  if (!stick || $("s-chat").hidden) return;
+  layout();
+  const last = $("msgs").lastElementChild;
+  if (last) requestAnimationFrame(() => last.scrollIntoView({ block: "end", behavior: "smooth" }));
+}
+const nearBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 140;
+["wheel", "touchmove"].forEach((ev) => window.addEventListener(ev, () => setTimeout(() => (stick = nearBottom()), 120), { passive: true }));
+window.addEventListener("resize", () => { layout(); scrollLast(); });
+if (window.visualViewport) visualViewport.addEventListener("resize", () => { layout(); scrollLast(); });
 function nudgePending() { const l = history[history.length - 1]; return !!(l && l.role === "assistant" && l.nudge); }
 function renderChips() {
   const box = $("chips"); box.innerHTML = "";
   if (nudgePending()) {
     // a nudge for more detail: one tap moves on, no nagging
     const k = document.createElement("button"); k.type = "button"; k.id = "skipNudge"; k.textContent = t("skip");
-    k.onclick = () => { if (!busy) ask(true); };
+    k.onclick = () => { if (!busy) { stick = true; ask(true); $("input").focus({ preventScroll: true }); } };
     box.appendChild(k);
   }
   (t("chips")[Math.min(answers, 3)] || []).forEach((c) => {
@@ -308,9 +330,10 @@ function renderChips() {
     b.onclick = () => { const i = $("input"); i.value = c.replace(/……|…/, ""); i.focus(); grow(); };
     box.appendChild(b);
   });
+  layout(); scrollLast();
 }
 function progress() { [...$("progress").children].forEach((s, i) => s.classList.toggle("on", i < answers)); }
-function grow() { const i = $("input"); i.style.height = "auto"; i.style.height = Math.min(132, i.scrollHeight) + "px"; }
+function grow() { const i = $("input"); i.style.height = "auto"; i.style.height = Math.min(132, i.scrollHeight) + "px"; layout(); }
 $("input").addEventListener("input", grow);
 $("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("sendForm").requestSubmit(); } });
 
@@ -332,6 +355,8 @@ $("start").onclick = async () => {
   stage = "chat";
   started = Date.now(); $("timer").hidden = false;
   show("s-chat");
+  layout();
+  $("input").focus({ preventScroll: true });
   await ask();
 };
 async function ask(skip = false) {
@@ -359,7 +384,9 @@ $("sendForm").onsubmit = async (e) => {
   const v = $("input").value.trim();
   if (!v || busy) return;
   $("input").value = ""; grow();
+  $("input").focus({ preventScroll: true }); // type the next answer right away
   history.push({ role: "user", content: v });
+  stick = true;
   bubble("me", v);
   renderChips();
   saveSession();
@@ -389,6 +416,7 @@ async function toDraft() {
   $("drafting").hidden = true; $("draftView").hidden = false;
   $("dName").innerHTML = name ? `${esc(name)}<br>` : "";
   paint();
+  window.scrollTo({ top: 0, behavior: "smooth" }); // the draft starts at its card face
   saveSession();
   loadArt();
 }

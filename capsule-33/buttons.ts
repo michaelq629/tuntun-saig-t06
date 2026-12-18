@@ -110,16 +110,45 @@ async function audit(p: Page, lang: L, where: string) {
       }
       return { texts: out, htmlLang: document.documentElement.lang, title: document.title };
     });
-    const brand = lang === "en" ? ["Mark印", "时光胶囊", "数命SPU", "中文"] : ["Mark印", "Mark", "MARK", "Time Capsule", "TIME CAPSULE", "NFC Tools", "NFC", "Chrome", "iPhone", "App", "SPU", "PIN", "AI", "EN", "No.", "SOP", "Claude Opus", "Claude", "Opus", "Grok", "grok-imagine-image", "SHA-256", "mod", "PUBLIC_BASE_URL", "NTAG215", "HTTPS", "/healthz", "claude -p", "total_cost_usd", "token", "app/server/llm.ts", "console.x.ai", "xAI", "CLI", "API", "Node", "GPU", "Mark印"];
+    const brand = lang === "en" ? ["Mark印", "时光胶囊", "数命SPU", "中文"] : ["Mark印", "Mark", "MARK", "Time Capsule", "TIME CAPSULE", "NFC Tools", "NFC", "Chrome", "iPhone", "App", "SPU", "PIN", "AI", "EN", "No.", "SOP", "SHA-256", "mod", "PUBLIC_BASE_URL", "NTAG215", "HTTPS", "/healthz", "claude -p", "total_cost_usd", "token", "app/server/llm.ts", "API", "Node", "GPU", "Mark印"];
     const bad = texts.texts.filter((t) => {
       if (/^https?:\/\//.test(t)) return false;
       let s = t;
       for (const b of brand) s = s.split(b).join(" ");
       return lang === "en" ? /[一-鿿]/.test(s) : /[A-Za-z]{3,}/.test(s);
     });
+    const leak = texts.texts.concat(texts.title).find((t) => MODEL_NAMES.test(t));
+    assert(!leak, `model/provider name shown to users: "${leak}"`);
     assert(texts.htmlLang.startsWith(lang), `<html lang> is ${texts.htmlLang}`);
     assert(bad.length === 0, `wrong-language strings: ${JSON.stringify(bad.slice(0, 5))}`);
     return `${texts.texts.length} strings, html lang=${texts.htmlLang}`;
+  });
+}
+
+const MODEL_NAMES = /\b(opus|claude|anthropic|grok|xai|x\.ai|deepseek|qwen|gpt|openai)\b/i;
+const leaks: string[] = [];
+
+/** Rule: the newest chat bubble is fully visible above the pinned composer, and the input is on screen. */
+async function chatInView(p: Page, what: string) {
+  await step(`after ${what}: newest bubble fully above the composer, input on screen`, async () => {
+    try {
+      await p.waitForFunction(() => {
+        const last = document.querySelector("#msgs")?.lastElementChild as HTMLElement | null;
+        const comp = document.querySelector("#composer .in") as HTMLElement | null;
+        const inp = document.querySelector("#input") as HTMLElement | null;
+        if (!last || !comp || !inp) return false;
+        const lb = last.getBoundingClientRect(), cb = comp.getBoundingClientRect(), ib = inp.getBoundingClientRect();
+        return lb.bottom <= cb.top + 1 && lb.bottom > 0 && ib.top >= 0 && ib.bottom <= window.innerHeight;
+      }, null, { timeout: 4000 });
+    } catch {
+      const g = await p.evaluate(() => {
+        const r = (s: string) => document.querySelector(s)?.getBoundingClientRect();
+        const last = (document.querySelector("#msgs")?.lastElementChild as HTMLElement)?.getBoundingClientRect();
+        return { lastBottom: last?.bottom, composerTop: r("#composer .in")?.top, inputBottom: r("#input")?.bottom, vh: window.innerHeight };
+      });
+      throw new Error(`not in view: ${JSON.stringify(g)}`);
+    }
+    return "in view without scrolling";
   });
 }
 
@@ -146,6 +175,13 @@ async function newPhone(lang: L, opts: { nfc?: boolean; clipboard?: boolean } = 
     });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => rows.push({ ...cur, control: "no page errors", ok: false, detail: e.message }));
+  page.on("response", async (r) => {
+    const type = r.headers()["content-type"] ?? "";
+    if (!r.url().startsWith(B) || !/json|html/.test(type)) return;
+    const body = await r.text().catch(() => "");
+    const m = body.replace(/<script[\s\S]*?<\/script>/g, "").match(MODEL_NAMES);
+    if (m) leaks.push(`[${cur.lang}] ${r.url().replace(B, "").split("?")[0]} says "${m[0]}"`);
+  });
   return { ctx, page };
 }
 
@@ -234,6 +270,7 @@ for (const lang of ["zh", "en"] as L[]) {
     assert(on === 1, `progress shows ${on}/4`);
     return "question 2 shown, progress 1/4";
   });
+  await chatInView(p, "question 2");
   await step("Enter key sends", async () => {
     await p.locator("#chips button").first().click();
     await p.fill("#input", x.answers[1]);
@@ -242,6 +279,7 @@ for (const lang of ["zh", "en"] as L[]) {
     await p.waitForFunction(() => document.querySelectorAll(".msg.ai").length >= 3 && !document.querySelector(".typing"));
     return "answer 2 sent, question 3 shown";
   });
+  await chatInView(p, "answer 2 + question 3");
   await step(`"${x.early}" button appears after 2 answers`, async () => {
     await visible(p, "#early");
     return waitText(p, "#early", x.early);
@@ -615,9 +653,13 @@ for (const lang of ["zh", "en"] as L[]) {
     await n.click("#sendBtn");
     await waitText(n, ".msg.ai", x.nudge);
     await waitText(n, "#skipNudge", x.skip);
+    await n.waitForTimeout(400);
+    const nb = await n.evaluate(() => { const l = document.querySelector("#msgs")!.lastElementChild!.getBoundingClientRect(); return l.bottom <= document.querySelector("#composer .in")!.getBoundingClientRect().top + 1; });
+    assert(nb, "nudge bubble hidden behind the composer");
     assert((await n.locator("#progress span.on").count()) === 0, "progress moved on a nudge");
     await n.click("#skipNudge");
     await waitText(n, ".msg.ai", x.q2);
+    assert(await n.evaluate(() => document.activeElement?.id === "input"), "input lost focus after Skip");
     assert((await n.locator("#progress span.on").count()) === 1, "progress not 1/4 after skip");
     assert((await n.locator("#skipNudge").count()) === 0, "skip chip still shown");
     await n.context().close();
@@ -634,6 +676,10 @@ for (const lang of ["zh", "en"] as L[]) {
     await n.fill("#input", x.answers[0]);
     await n.click("#sendBtn");
     await waitText(n, ".msg.ai", x.q2);
+    assert(await n.evaluate(() => document.activeElement?.id === "input"), "input lost focus after Send");
+    await n.waitForTimeout(500);
+    const ok = await n.evaluate(() => { const l = document.querySelector("#msgs")!.lastElementChild!.getBoundingClientRect(); const c = document.querySelector("#composer .in")!.getBoundingClientRect(); const i = document.querySelector("#input")!.getBoundingClientRect(); return l.bottom <= c.top + 1 && l.bottom > 0 && i.bottom <= innerHeight; });
+    assert(ok, "question 2 not in view above the composer");
     assert((await n.locator("#progress span.on").count()) === 1, "progress not 1/4");
     await n.context().close();
     return "nudge → detail → question 2";
@@ -707,6 +753,8 @@ for (const lang of ["zh", "en"] as L[]) {
 
 await browser.close();
 srv.close();
+for (const l of [...new Set(leaks)]) rows.push({ lang: "zh", screen: "responses", control: "no model/provider names in pages or API responses", ok: false, detail: l });
+if (!leaks.length) rows.push({ lang: "zh", screen: "responses", control: "no model/provider names in any page or API response (zh + en)", ok: true, detail: "" });
 const fails = rows.filter((r) => !r.ok);
 const controls = rows.filter((r) => !r.control.startsWith("language audit"));
 console.log(`\n${rows.length} checks (${controls.length} control clicks + ${rows.length - controls.length} language audits) in zh + en: ${rows.length - fails.length} passed, ${fails.length} failed`);
