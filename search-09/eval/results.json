@@ -1,0 +1,789 @@
+{
+ "builtAt": "2026-12-18T08:15:42.432Z",
+ "images": 320,
+ "people": 2222,
+ "variants": [
+  {
+   "name": "整图 CLIP（基线） / whole image only",
+   "hits": 16,
+   "top1": 12,
+   "total": 20,
+   "medianMs": 15,
+   "maxMs": 53
+  },
+  {
+   "name": "+ 逐人裁剪 / + per-person crops",
+   "hits": 20,
+   "top1": 15,
+   "total": 20,
+   "medianMs": 25,
+   "maxMs": 98
+  },
+  {
+   "name": "+ 分句打分（采用） / + split parts (used)",
+   "hits": 20,
+   "top1": 14,
+   "total": 20,
+   "medianMs": 26,
+   "maxMs": 120
+  }
+ ],
+ "result": {
+  "k": 5,
+  "hits": 20,
+  "top1": 14,
+  "total": 20,
+  "rate": 1,
+  "medianMs": 26,
+  "maxMs": 120,
+  "rows": [
+   {
+    "id": "q01",
+    "q": "下午3点后穿红外套、背黑色双肩包的人",
+    "parsed": {
+     "text": "穿红外套、背黑色双肩包的人",
+     "from": "15:00",
+     "to": null,
+     "camera": null,
+     "understood": [
+      "时间 15:00–23:59（来自“下午3点后”）"
+     ]
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C03-072",
+      "ok": true
+     },
+     {
+      "id": "C03-055",
+      "ok": false
+     },
+     {
+      "id": "C04-050",
+      "ok": true
+     },
+     {
+      "id": "C03-074",
+      "ok": false
+     },
+     {
+      "id": "C03-061",
+      "ok": false
+     }
+    ],
+    "firstHitRank": 1,
+    "relevant": 6,
+    "ms": 97
+   },
+   {
+    "id": "q02",
+    "q": "穿白色羽绒服的女性",
+    "parsed": {
+     "text": "穿白色羽绒服的女性",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C02-074",
+      "ok": true
+     },
+     {
+      "id": "C02-005",
+      "ok": false
+     },
+     {
+      "id": "C03-080",
+      "ok": false
+     },
+     {
+      "id": "C04-055",
+      "ok": true
+     },
+     {
+      "id": "C03-026",
+      "ok": true
+     }
+    ],
+    "firstHitRank": 1,
+    "relevant": 13,
+    "ms": 30
+   },
+   {
+    "id": "q03",
+    "q": "拉着行李箱的人",
+    "parsed": {
+     "text": "拉着行李箱的人",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C01-005",
+      "ok": true
+     },
+     {
+      "id": "C02-054",
+      "ok": true
+     },
+     {
+      "id": "C02-021",
+      "ok": true
+     },
+     {
+      "id": "C03-040",
+      "ok": true
+     },
+     {
+      "id": "C01-002",
+      "ok": true
+     }
+    ],
+    "firstHitRank": 1,
+    "relevant": 38,
+    "ms": 26
+   },
+   {
+    "id": "q04",
+    "q": "骑电动车的外卖员",
+    "parsed": {
+     "text": "骑电动车的外卖员",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C02-060",
+      "ok": true
+     },
+     {
+      "id": "C02-054",
+      "ok": true
+     },
+     {
+      "id": "C02-038",
+      "ok": true
+     },
+     {
+      "id": "C03-013",
+      "ok": true
+     },
+     {
+      "id": "C04-029",
+      "ok": true
+     }
+    ],
+    "firstHitRank": 1,
+    "relevant": 5,
+    "ms": 29
+   },
+   {
+    "id": "q05",
+    "q": "推婴儿车的人",
+    "parsed": {
+     "text": "推婴儿车的人",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C03-047",
+      "ok": false
+     },
+     {
+      "id": "C02-059",
+      "ok": true
+     },
+     {
+      "id": "C03-080",
+      "ok": false
+     },
+     {
+      "id": "C03-012",
+      "ok": false
+     },
+     {
+      "id": "C02-073",
+      "ok": true
+     }
+    ],
+    "firstHitRank": 2,
+    "relevant": 5,
+    "ms": 27
+   },
+   {
+    "id": "q06",
+    "q": "穿黄色上衣的人",
+    "parsed": {
+     "text": "穿黄色上衣的人",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C01-043",
+      "ok": true
+     },
+     {
+      "id": "C03-012",
+      "ok": true
+     },
+     {
+      "id": "C04-080",
+      "ok": true
+     },
+     {
+      "id": "C03-001",
+      "ok": false
+     },
+     {
+      "id": "C02-054",
+      "ok": true
+     }
+    ],
+    "firstHitRank": 1,
+    "relevant": 18,
+    "ms": 26
+   },
+   {
+    "id": "q07",
+    "q": "打红色雨伞的人",
+    "parsed": {
+     "text": "打红色雨伞的人",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C02-043",
+      "ok": true
+     },
+     {
+      "id": "C03-037",
+      "ok": false
+     },
+     {
+      "id": "C03-069",
+      "ok": true
+     },
+     {
+      "id": "C03-044",
+      "ok": true
+     },
+     {
+      "id": "C03-072",
+      "ok": false
+     }
+    ],
+    "firstHitRank": 1,
+    "relevant": 5,
+    "ms": 25
+   },
+   {
+    "id": "q08",
+    "q": "背红色书包的小孩",
+    "parsed": {
+     "text": "背红色书包的小孩",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C01-018",
+      "ok": true
+     },
+     {
+      "id": "C02-075",
+      "ok": true
+     },
+     {
+      "id": "C01-080",
+      "ok": false
+     },
+     {
+      "id": "C01-021",
+      "ok": false
+     },
+     {
+      "id": "C04-013",
+      "ok": true
+     }
+    ],
+    "firstHitRank": 1,
+    "relevant": 5,
+    "ms": 26
+   },
+   {
+    "id": "q09",
+    "q": "穿蓝白校服的学生",
+    "parsed": {
+     "text": "穿蓝白校服的学生",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C04-014",
+      "ok": true
+     },
+     {
+      "id": "C03-073",
+      "ok": true
+     },
+     {
+      "id": "C03-022",
+      "ok": true
+     },
+     {
+      "id": "C04-064",
+      "ok": true
+     },
+     {
+      "id": "C03-057",
+      "ok": true
+     }
+    ],
+    "firstHitRank": 1,
+    "relevant": 5,
+    "ms": 28
+   },
+   {
+    "id": "q10",
+    "q": "戴黑色帽子、穿灰色卫衣的人",
+    "parsed": {
+     "text": "戴黑色帽子、穿灰色卫衣的人",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C04-014",
+      "ok": true
+     },
+     {
+      "id": "C03-014",
+      "ok": false
+     },
+     {
+      "id": "C03-074",
+      "ok": false
+     },
+     {
+      "id": "C02-042",
+      "ok": true
+     },
+     {
+      "id": "C03-028",
+      "ok": false
+     }
+    ],
+    "firstHitRank": 1,
+    "relevant": 9,
+    "ms": 104
+   },
+   {
+    "id": "q11",
+    "q": "遛狗的人",
+    "parsed": {
+     "text": "遛狗的人",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C03-043",
+      "ok": false
+     },
+     {
+      "id": "C03-047",
+      "ok": false
+     },
+     {
+      "id": "C03-026",
+      "ok": true
+     },
+     {
+      "id": "C03-080",
+      "ok": false
+     },
+     {
+      "id": "C01-030",
+      "ok": true
+     }
+    ],
+    "firstHitRank": 3,
+    "relevant": 5,
+    "ms": 21
+   },
+   {
+    "id": "q12",
+    "q": "穿绿色外套、黑色裤子的男子",
+    "parsed": {
+     "text": "穿绿色外套、黑色裤子的男子",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C03-001",
+      "ok": false
+     },
+     {
+      "id": "C03-019",
+      "ok": true
+     },
+     {
+      "id": "C03-007",
+      "ok": true
+     },
+     {
+      "id": "C01-059",
+      "ok": false
+     },
+     {
+      "id": "C03-080",
+      "ok": false
+     }
+    ],
+    "firstHitRank": 2,
+    "relevant": 5,
+    "ms": 102
+   },
+   {
+    "id": "q13",
+    "q": "拄拐杖的老人",
+    "parsed": {
+     "text": "拄拐杖的老人",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C02-048",
+      "ok": true
+     },
+     {
+      "id": "C03-061",
+      "ok": true
+     },
+     {
+      "id": "C03-026",
+      "ok": false
+     },
+     {
+      "id": "C03-037",
+      "ok": true
+     },
+     {
+      "id": "C02-042",
+      "ok": false
+     }
+    ],
+    "firstHitRank": 1,
+    "relevant": 5,
+    "ms": 25
+   },
+   {
+    "id": "q14",
+    "q": "骑自行车的人",
+    "parsed": {
+     "text": "骑自行车的人",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C03-047",
+      "ok": false
+     },
+     {
+      "id": "C03-003",
+      "ok": true
+     },
+     {
+      "id": "C04-002",
+      "ok": true
+     },
+     {
+      "id": "C03-041",
+      "ok": true
+     },
+     {
+      "id": "C03-012",
+      "ok": false
+     }
+    ],
+    "firstHitRank": 2,
+    "relevant": 5,
+    "ms": 26
+   },
+   {
+    "id": "q15",
+    "q": "穿粉色上衣的人",
+    "parsed": {
+     "text": "穿粉色上衣的人",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C03-004",
+      "ok": true
+     },
+     {
+      "id": "C03-058",
+      "ok": true
+     },
+     {
+      "id": "C02-039",
+      "ok": true
+     },
+     {
+      "id": "C03-053",
+      "ok": true
+     },
+     {
+      "id": "C03-049",
+      "ok": true
+     }
+    ],
+    "firstHitRank": 1,
+    "relevant": 19,
+    "ms": 26
+   },
+   {
+    "id": "q16",
+    "q": "晚上8点以后穿白色衣服的人",
+    "parsed": {
+     "text": "穿白色衣服的人",
+     "from": "20:00",
+     "to": null,
+     "camera": null,
+     "understood": [
+      "时间 20:00–23:59（来自“晚上8点以后”）"
+     ]
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C02-076",
+      "ok": false
+     },
+     {
+      "id": "C04-073",
+      "ok": true
+     },
+     {
+      "id": "C03-074",
+      "ok": false
+     },
+     {
+      "id": "C04-077",
+      "ok": true
+     },
+     {
+      "id": "C04-076",
+      "ok": true
+     }
+    ],
+    "firstHitRank": 2,
+    "relevant": 11,
+    "ms": 22
+   },
+   {
+    "id": "q17",
+    "q": "穿黑色长大衣、拎棕色手提包的女士",
+    "parsed": {
+     "text": "穿黑色长大衣、拎棕色手提包的女士",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C02-001",
+      "ok": false
+     },
+     {
+      "id": "C04-009",
+      "ok": false
+     },
+     {
+      "id": "C03-021",
+      "ok": true
+     },
+     {
+      "id": "C03-018",
+      "ok": false
+     },
+     {
+      "id": "C02-066",
+      "ok": false
+     }
+    ],
+    "firstHitRank": 3,
+    "relevant": 6,
+    "ms": 120
+   },
+   {
+    "id": "q18",
+    "q": "上午在地铁站口穿橙色外套、蓝色牛仔裤的人",
+    "parsed": {
+     "text": "穿橙色外套、蓝色牛仔裤的人",
+     "from": "06:00",
+     "to": "12:00",
+     "camera": "C01",
+     "understood": [
+      "时间 06:00–12:00（来自“上午”）",
+      "摄像头 C01"
+     ]
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C01-026",
+      "ok": true
+     },
+     {
+      "id": "C01-029",
+      "ok": true
+     },
+     {
+      "id": "C01-020",
+      "ok": true
+     },
+     {
+      "id": "C01-023",
+      "ok": true
+     },
+     {
+      "id": "C01-004",
+      "ok": false
+     }
+    ],
+    "firstHitRank": 1,
+    "relevant": 6,
+    "ms": 92
+   },
+   {
+    "id": "q19",
+    "q": "穿紫色衣服的人",
+    "parsed": {
+     "text": "穿紫色衣服的人",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C01-022",
+      "ok": true
+     },
+     {
+      "id": "C02-050",
+      "ok": true
+     },
+     {
+      "id": "C02-056",
+      "ok": true
+     },
+     {
+      "id": "C03-042",
+      "ok": true
+     },
+     {
+      "id": "C03-001",
+      "ok": false
+     }
+    ],
+    "firstHitRank": 1,
+    "relevant": 15,
+    "ms": 24
+   },
+   {
+    "id": "q20",
+    "q": "提着购物袋的人",
+    "parsed": {
+     "text": "提着购物袋的人",
+     "from": null,
+     "to": null,
+     "camera": null,
+     "understood": []
+    },
+    "hit": true,
+    "top": [
+     {
+      "id": "C01-037",
+      "ok": true
+     },
+     {
+      "id": "C03-076",
+      "ok": true
+     },
+     {
+      "id": "C02-002",
+      "ok": false
+     },
+     {
+      "id": "C04-076",
+      "ok": false
+     },
+     {
+      "id": "C02-064",
+      "ok": true
+     }
+    ],
+    "firstHitRank": 1,
+    "relevant": 5,
+    "ms": 24
+   }
+  ]
+ }
+}

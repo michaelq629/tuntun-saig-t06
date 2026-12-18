@@ -21,5 +21,6 @@ export async function evaluate(lib, queries, truth, { k = 5, rankOpts } = {}) {
   }
   const hits = rows.filter((r) => r.hit).length;
   const ms = rows.map((r) => r.ms).sort((a, b) => a - b);
-  return { k, hits, total: rows.length, rate: hits / rows.length, medianMs: ms[Math.floor(ms.length / 2)], maxMs: ms[ms.length - 1], rows };
+  const top1 = rows.filter((r) => r.firstHitRank === 1).length;
+  return { k, hits, top1, total: rows.length, rate: hits / rows.length, medianMs: ms[Math.floor(ms.length / 2)], maxMs: ms[ms.length - 1], rows };
 }

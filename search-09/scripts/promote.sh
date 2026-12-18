@@ -11,6 +11,6 @@ rsync -a --delete node_modules/ "$LIVE/node_modules/"; rsync -a --delete models/
 rsync -a --delete library/images/ "$LIVE/library/images/"; cp library/index.json library/vectors.bin library/cameras.json "$LIVE/library/"
 rm -rf "$TMP"; echo "$SHA" > "$LIVE/VERSION"
 systemctl --user stop t01-search 2>/dev/null || true; systemctl --user reset-failed t01-search 2>/dev/null || true
-systemd-run --user --unit=t01-search --property=Restart=always --property=RestartSec=2 --working-directory="$LIVE" --setenv=PORT=5743 --setenv=BOARD_URL=http://localhost:5744 "$(command -v node)" "$LIVE/server.mjs"
+systemd-run --user --unit=t01-search --property=Restart=always --property=Nice=10 --property=RestartSec=2 --working-directory="$LIVE" --setenv=PORT=5743 --setenv=BOARD_URL=http://localhost:5744 "$(command -v node)" "$LIVE/server.mjs"
 for i in $(seq 1 40); do curl -sf localhost:5743/api/health >/dev/null && break; sleep 1; done
 curl -s localhost:5743/api/health; echo; echo "live = $SHA"
