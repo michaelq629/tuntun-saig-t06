@@ -1,6 +1,10 @@
 // Order #34 server: plain node:http, static page plus a small JSON API. Port 5734.
 // Run from app/: node --import tsx cafe-34/server.ts
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { execFile } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import * as OpenCC from "opencc-js";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { buildSchedule, validateSchedule, plannedHours, weekDates, neededMinutesPerDay, robotsFor, rateFor, DAYS, type Cafe, type Staff, type Shift, type Gap, type Day } from "./src/scheduler.ts";
 import { resolveIntent, type Call } from "./src/intent.ts";
@@ -45,6 +49,37 @@ function allowModel(req: IncomingMessage) {
   if (hits.size > 5000) hits.delete(hits.keys().next().value!); // drop the oldest visitor, keep the rest
   return true;
 }
+// Speech to text on this machine: ffmpeg -> 16 kHz mono wav -> local Whisper server (whisper-stt unit).
+const WHISPER = process.env.CAFE_WHISPER ?? "http://127.0.0.1:8910/inference";
+const toSimplified = OpenCC.Converter({ from: "tw", to: "cn" });
+async function transcribe(audio: Buffer): Promise<string> {
+  const dir = mkdtempSync(`${tmpdir()}/cafe34-stt-`);
+  try {
+    writeFileSync(`${dir}/in`, audio);
+    await new Promise<void>((ok, bad) => execFile("/usr/bin/ffmpeg", ["-loglevel", "error", "-y", "-i", `${dir}/in`, "-t", "20", "-ar", "16000", "-ac", "1", "-f", "wav", `${dir}/x.wav`], { timeout: 15_000 }, (e) => (e ? bad(e) : ok())));
+    const form = new FormData();
+    form.append("file", new Blob([readFileSync(`${dir}/x.wav`)], { type: "audio/wav" }), "x.wav");
+    form.append("response_format", "json");
+    form.append("language", "auto");
+    const r = await fetch(WHISPER, { method: "POST", body: form, signal: AbortSignal.timeout(25_000) });
+    if (!r.ok) throw new Error(`whisper ${r.status}`);
+    const text = String(((await r.json()) as { text?: string }).text ?? "").replace(/\[[^\]]*\]|\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+    return toSimplified(text);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+async function readRaw(req: IncomingMessage, max: number): Promise<Buffer | null> {
+  const parts: Buffer[] = [];
+  let n = 0;
+  for await (const chunk of req) {
+    n += chunk.length;
+    if (n > max) return null;
+    parts.push(chunk as Buffer);
+  }
+  return Buffer.concat(parts);
+}
+
 // Hours as people say them: 13 小时 34 分 / 13 h 34 min.
 const spoken = (min: number, lang: "zh" | "en") => {
   const h = Math.floor(min / 60);
@@ -166,6 +201,20 @@ const server = createServer(async (req, res) => {
     }
 
     if (req.method === "POST" && path.startsWith("/api/")) {
+      // Voice clip -> text. Same origin only, at most 2 MB, rate-limited like the model; every failure has a code.
+      if (path === "/api/stt") {
+        if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) return send(res, 403, { ok: false, code: "forbidden" });
+        if (!allowModel(req)) return send(res, 200, { ok: false, code: "busy" });
+        const audio = await readRaw(req, 2 * 1024 * 1024);
+        if (!audio) return send(res, 200, { ok: false, code: "too_big" });
+        if (!audio.length) return send(res, 200, { ok: true, text: "" });
+        try {
+          return send(res, 200, { ok: true, text: await transcribe(audio) });
+        } catch (e) {
+          console.error("stt", String(e).slice(0, 200));
+          return send(res, 200, { ok: false, code: "stt_failed" });
+        }
+      }
       // Cheap guards for a login-free demo: JSON only (a plain cross-site form can't send it) and same-origin only.
       if (!String(req.headers["content-type"] ?? "").startsWith("application/json")) return send(res, 415, { ok: false, code: "bad_request" });
       if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) return send(res, 403, { ok: false, code: "forbidden" });

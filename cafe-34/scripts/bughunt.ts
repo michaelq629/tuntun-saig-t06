@@ -28,22 +28,13 @@ function findBrowser() {
   return undefined;
 }
 const exe = findBrowser();
-const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : {}), headless: true, args: ["--disable-gpu"] });
+const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : {}), headless: true, args: ["--disable-gpu", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
 
 const VIEWPORTS = {
   phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
   desktop: { viewport: { width: 1280, height: 900 } },
 } as const;
-const FAKE_VOICE = `(() => {
-  window.__srQueue = [];
-  class FakeRecognition {
-    start() { const next = window.__srQueue.shift() || { result: "" }; setTimeout(() => {
-      if (next.error) this.onerror && this.onerror({ error: next.error }); else this.onresult && this.onresult({ results: [[{ transcript: next.result }]] });
-      this.onend && this.onend(); }, 20); }
-    stop() { this.onend && this.onend(); }
-  }
-  window.SpeechRecognition = FakeRecognition; window.webkitSpeechRecognition = FakeRecognition;
-})();`;
+const FAKE_VOICE = ""; // the microphone is Chromium's fake device; speech-to-text is stubbed where a test needs it
 const RAW = /\b(err|rule|tab|col)_[a-z]|undefined|NaN|\{[a-zA-Z]+\}|\[object Object\]|Infinity/;
 
 // One watched page: console errors, uncaught errors, 5xx responses.
@@ -284,8 +275,9 @@ async function flows(lang: "zh" | "en", vp: keyof typeof VIEWPORTS) {
   await clear(p); await p.locator("#btn-clock-out").click(); await msg(p, "#status", Z ? /已下班打卡/ : /Clocked out/);
   ok(true, "a command with emoji still works");
   await clear(p);
-  await p.evaluate(() => (window as unknown as { __srQueue: object[] }).__srQueue.push({ result: "" }));
-  await p.locator("#mic-btn").click(); await settle(p, 400);
+  await p.route("**/api/stt", (r) => r.fulfill({ json: { ok: true, text: "" } }));
+  await p.locator("#mic-btn").click(); await settle(p, 400); await p.locator("#mic-btn").click(); await settle(p, 800);
+  await p.unroute("**/api/stt");
   ok(((await p.locator("#alert").innerText()) + (await p.locator("#status").innerText())).length > 0, "voice heard nothing: the screen says so");
 
   // Offline mid clock-in, then restore and retry.

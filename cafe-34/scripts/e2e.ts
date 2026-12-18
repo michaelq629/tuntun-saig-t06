@@ -31,7 +31,7 @@ function findBrowser() {
   return undefined;
 }
 const exe = findBrowser();
-const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : {}), headless: true, args: ["--disable-gpu"] });
+const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : {}), headless: true, args: ["--disable-gpu", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
 
 async function axe(page: Page, label: string) {
   if (!(await page.evaluate(() => "axe" in window))) await page.addScriptTag({ path: `${ROOT}node_modules/axe-core/axe.min.js` });
@@ -174,28 +174,13 @@ check(over3 <= 0, "200% zoom + large text, team schedule: no sideways scrolling"
 // ---------- 5. Every control, in Chinese and in English (hackathon rules 7 and 8) ----------
 const TABS = ["shifts", "clock", "training", "schedule", "pay", "assumptions", "sop"] as const;
 const MODULES = ["safety", "hygiene", "barista", "delivery", "greeter"];
-// Stand-ins for the browser's speech engines, so the real mic button can be clicked and every outcome checked.
+// Speech synthesis stand-in (so "read replies aloud" can be checked). The microphone is Chromium's fake device.
 const FAKE_VOICE = `(() => {
-  window.__srQueue = []; window.__srLangs = []; window.__spoken = [];
-  class FakeRecognition {
-    start() {
-      window.__srLangs.push(this.lang);
-      const next = window.__srQueue.shift() || { result: "" };
-      if (next.hold) return;
-      setTimeout(() => {
-        if (next.error) this.onerror && this.onerror({ error: next.error });
-        else this.onresult && this.onresult({ results: [[{ transcript: next.result }]] });
-        this.onend && this.onend();
-      }, 30);
-    }
-    stop() { this.onend && this.onend(); }
-  }
-  window.SpeechRecognition = FakeRecognition;
-  window.webkitSpeechRecognition = FakeRecognition;
+  window.__spoken = [];
   try { speechSynthesis.speak = (u) => window.__spoken.push({ text: u.text, lang: u.lang }); speechSynthesis.cancel = () => {}; } catch {}
 })();`;
-const NO_VOICE = "window.SpeechRecognition = undefined; window.webkitSpeechRecognition = undefined;";
-type W = { __srQueue: object[]; __srLangs: string[]; __spoken: { text: string; lang: string }[] };
+const NO_VOICE = "window.MediaRecorder = undefined;"; // a browser that cannot record
+type W = { __spoken: { text: string; lang: string }[] };
 
 // Every interactive element on the page and on each tab, keyed by id (links by href).
 async function inventory(p: Page) {
@@ -361,44 +346,60 @@ async function everyControl(lang: "zh" | "en") {
   await p.locator("#h-shifts", { hasText: T("韩一鸣", "Han Yiming") }).waitFor();
   hit("me");
 
-  // Mic button: a heard command, two clock commands, three speech errors, and stop while listening.
-  const queue = (item: object) => p.evaluate((x) => (window as unknown as W).__srQueue.push(x), item);
+  // Mic button: records with MediaRecorder (Chromium's fake microphone), the clip goes to /api/stt (stubbed here from a
+  // queue; the real server path is checked at the end), and the text runs as a command. Then the failure paths.
+  const sttQueue: object[] = [];
+  await p.route("**/api/stt", async (r) => { const next = sttQueue.shift() ?? { ok: true, text: "" }; await new Promise((x) => setTimeout(x, 300)); await r.fulfill({ json: next }); });
+  const speak = async (reply: object) => {
+    sttQueue.push(reply);
+    await clear();
+    await p.locator("#mic-btn").click();
+    await p.waitForFunction(() => document.getElementById("mic-btn")!.getAttribute("aria-pressed") === "true");
+    await p.waitForTimeout(400);
+    await p.locator("#mic-btn").click();
+  };
   await p.locator("#tab-pay").click();
-  await queue({ result: T("查看我的排班", "show my shifts") });
+  sttQueue.push({ ok: true, text: T("查看我的排班", "show my shifts") });
   await clear();
   await p.locator("#mic-btn").click();
+  await p.waitForFunction(() => document.getElementById("mic-btn")!.getAttribute("aria-pressed") === "true");
+  const listeningText = await p.locator("#status").innerText();
+  ok(listeningText === T("正在听……（再按一次结束，最长 15 秒）", "Listening… (press again to stop, 15 s at most)") && (await p.locator("#mic-label").innerText()) === T("停止听", "Stop listening"), "mic button: recording starts, shows listening and the stop label", listeningText);
+  await p.waitForTimeout(400);
+  await p.locator("#mic-btn").click();
+  const sawTranscribing = await p.waitForFunction((t) => document.getElementById("status")!.textContent === t, T("正在识别……", "Transcribing…"), { timeout: 3000 }).then(() => true, () => false);
   const heard = await msg("#status", Z ? /听到：“查看我的排班”/ : /Heard: “show my shifts”/);
-  ok((await p.getAttribute("#tab-shifts", "aria-selected")) === "true" && (await p.evaluate(() => (window as unknown as W).__srLangs.slice(-1)[0])) === T("zh-CN", "en-US"),
-    `mic button: listens in ${T("zh-CN", "en-US")}, hears "${T("查看我的排班", "show my shifts")}", opens My shifts`, heard);
-  ok((await p.getAttribute("#mic-btn", "aria-pressed")) === "false" && (await p.locator("#mic-label").innerText()) === T("语音指令", "Voice command"), "mic button returns to its resting label after listening");
+  ok(sawTranscribing && (await p.getAttribute("#tab-shifts", "aria-selected")) === "true" && (await p.getAttribute("#mic-btn", "aria-pressed")) === "false" && (await p.locator("#mic-label").innerText()) === T("语音指令", "Voice command"),
+    `mic: stop -> "${T("正在识别……", "Transcribing…")}" -> "${T("查看我的排班", "show my shifts")}" opens My shifts, button back to rest`, heard);
   for (const [say, re] of [[T("上班打卡", "clock in"), Z ? /已上班打卡/ : /Clocked in/], [T("下班打卡", "clock out"), Z ? /已下班打卡/ : /Clocked out/]] as const) {
-    await queue({ result: say });
-    await clear();
-    await p.locator("#mic-btn").click();
-    ok(true, `mic button: "${say}"`, await msg("#status", re));
+    await speak({ ok: true, text: say });
+    ok(true, `mic: "${say}"`, await msg("#status", re));
   }
-  for (const [error, re] of [["network", Z ? /连不上语音识别服务/ : /Couldn't reach the speech service/], ["not-allowed", Z ? /麦克风权限没有打开/ : /Microphone access is off/], ["no-speech", Z ? /没有听到声音/ : /No speech heard/]] as const) {
-    await queue({ error });
-    await clear();
-    await p.locator("#mic-btn").click();
-    ok((await msg("#alert", re)).length > 0 && (await p.evaluate(() => document.activeElement?.id)) === "cmd", `mic button, speech error "${error}": explained in ${T("Chinese", "English")}, cursor in the command box`, await p.locator("#alert").innerText());
+  for (const [reply, what, re] of [
+    [{ ok: false, code: "stt_failed" }, "speech service down", Z ? /连不上语音识别服务/ : /Couldn't reach the speech service/],
+    [{ ok: true, text: "" }, "nothing heard", Z ? /没有听到声音/ : /No speech heard/],
+    [{ ok: false, code: "too_big" }, "clip too big", Z ? /录音太长/ : /too long/],
+    [{ ok: false, code: "busy" }, "rate limit", Z ? /请求太频繁/ : /Too many requests/],
+  ] as const) {
+    await speak(reply);
+    ok((await msg("#alert", re)).length > 0 && (await p.evaluate(() => document.activeElement?.id)) === "cmd", `mic, ${what}: explained in ${T("Chinese", "English")}, cursor in the command box`, await p.locator("#alert").innerText());
   }
-  await queue({ hold: true });
+  await p.unroute("**/api/stt");
+  await p.evaluate(() => { navigator.mediaDevices.getUserMedia = () => Promise.reject(new Error("denied")); });
+  await clear();
   await p.locator("#mic-btn").click();
-  ok((await p.getAttribute("#mic-btn", "aria-pressed")) === "true" && (await p.locator("#mic-label").innerText()) === T("停止听", "Stop listening"), `while listening the button reads "${T("停止听", "Stop listening")}" and shows pressed`);
-  await p.locator("#mic-btn").click();
-  ok((await p.getAttribute("#mic-btn", "aria-pressed")) === "false" && (await p.locator("#mic-label").innerText()) === T("语音指令", "Voice command"), "pressing it again stops listening");
+  ok((await msg("#alert", Z ? /麦克风权限没有打开/ : /Microphone access is off/)).length > 0 && (await p.evaluate(() => document.activeElement?.id)) === "cmd", "mic, microphone permission refused: explained, cursor in the command box", await p.locator("#alert").innerText());
   hit("mic-btn");
 
-  // Mic button in a browser with no speech recognition: explains, then the text fallback works.
+  // Mic button in a browser that cannot record: explains, then the text fallback works.
   const c2 = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: T("zh-CN", "en-US"), timezoneId: "Asia/Shanghai" });
   await c2.addInitScript({ content: NO_VOICE });
   const q = await c2.newPage();
   await q.goto(`${BASE}/?lang=${lang}&me=s20`);
   await q.locator("#h-shifts").waitFor();
   await q.locator("#mic-btn").click();
-  await q.waitForFunction((src) => new RegExp(src).test(document.getElementById("alert")!.textContent ?? ""), (Z ? /不支持语音识别/ : /doesn't support speech recognition/).source);
-  ok((await q.evaluate(() => document.activeElement?.id)) === "cmd", "no speech recognition in this browser: the mic button says so and puts the cursor in the command box", await q.locator("#alert").innerText());
+  await q.waitForFunction((src) => new RegExp(src).test(document.getElementById("alert")!.textContent ?? ""), (Z ? /不支持录音/ : /can't record audio/).source);
+  ok((await q.evaluate(() => document.activeElement?.id)) === "cmd", "browser cannot record: the mic button says so and puts the cursor in the command box", await q.locator("#alert").innerText());
   await q.keyboard.type(T("培训", "training"));
   await q.keyboard.press("Enter");
   await q.waitForFunction(() => document.getElementById("tab-training")?.getAttribute("aria-selected") === "true");
@@ -540,6 +541,15 @@ async function everyControl(lang: "zh" | "en") {
 }
 await everyControl("zh");
 await everyControl("en");
+
+// Real speech-to-text on our own server (ffmpeg + local Whisper): a 1.7 s Chinese clip, garbage audio, an oversized clip.
+const wav = readFileSync(`${ROOT}test/fixtures/zh-shifts.wav`);
+const stt = await (await fetch(`${BASE}/api/stt`, { method: "POST", headers: { "content-type": "audio/wav" }, body: wav })).json();
+check(stt.ok === true && /查看我的排班/.test(stt.text), "real speech-to-text: the Chinese clip comes back as 查看我的排班 (simplified)", JSON.stringify(stt));
+const junk = await (await fetch(`${BASE}/api/stt`, { method: "POST", headers: { "content-type": "audio/webm" }, body: Buffer.from("this is not audio at all") })).json();
+check(junk.ok === false && junk.code === "stt_failed", "garbage audio: a clear failure code, not a crash", JSON.stringify(junk));
+const huge = await (await fetch(`${BASE}/api/stt`, { method: "POST", headers: { "content-type": "audio/webm" }, body: Buffer.alloc(2 * 1024 * 1024 + 10) })).json();
+check(huge.ok === false && huge.code === "too_big", "a clip over 2 MB is refused", JSON.stringify(huge));
 
 // Server-side messages and guards.
 const nf = await fetch(`${BASE}/nope`);

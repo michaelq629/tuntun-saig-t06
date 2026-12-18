@@ -444,12 +444,13 @@ function closeConfirm() { pending = null; $("confirm").hidden = true; }
 
 // While the model reads a command: say so in the result region (busy) and hold the Go button.
 let thinkingNow = false;
-function thinking(on) {
+let busyKey = "thinking";
+function thinking(on, key = "thinking") {
   thinkingNow = on;
   const st = $("status");
   st.setAttribute("aria-busy", String(on));
   $("cmd-go").setAttribute("aria-disabled", String(on));
-  if (on) { $("alert").textContent = ""; st.textContent = tr("thinking"); } else if (st.textContent === tr("thinking")) st.textContent = "";
+  if (on) { busyKey = key; $("alert").textContent = ""; st.textContent = tr(key); } else if (st.textContent === tr(busyKey)) st.textContent = "";
 }
 
 async function run(text, source) {
@@ -481,8 +482,8 @@ async function run(text, source) {
   announce(heard + (reply && !own && !r.error ? reply : r.msg), !!r.error);
 }
 
-// ---------- voice (Web Speech API) ----------
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+// ---------- voice: record in the browser, transcribe on our own server (open-source Whisper) ----------
+const CAN_RECORD = !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
 let audio = null;
 function earcon() {
   try {
@@ -500,29 +501,46 @@ function handleSpeech(alternatives) {
   const pick = alternatives.find((a) => parseCommand(a)) ?? alternatives[0] ?? "";
   return run(pick, "voice");
 }
-function toggleVoice() {
-  if (listening) { rec?.stop(); return; }
-  if (!SR) { announce(tr("voiceUnsupported"), true); $("cmd").focus(); return; }
-  rec = new SR();
-  rec.lang = ui.lang === "zh" ? "zh-CN" : "en-US";
-  rec.interimResults = false;
-  rec.maxAlternatives = 3;
-  rec.continuous = false;
-  rec.onresult = (e) => handleSpeech(Array.from(e.results[0]).map((a) => a.transcript));
-  rec.onerror = (e) => {
-    const key = { network: "voiceNetwork", "no-speech": "voiceNoSpeech", "not-allowed": "voiceDenied", "service-not-allowed": "voiceDenied" }[e.error] ?? "voiceNoSpeech";
-    announce(tr(key), true);
-    $("cmd").focus();
-  };
-  rec.onend = () => { listening = false; updateMic(); };
-  try {
-    rec.start();
-    listening = true;
+let recorder = null;
+let stopTimer = null;
+function voiceFailed(key) { announce(tr(key), true); $("cmd").focus(); }
+async function toggleVoice() {
+  if (recorder?.state === "recording") { recorder.stop(); return; }
+  if (!CAN_RECORD) return voiceFailed("voiceUnsupported");
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { return voiceFailed("voiceDenied"); }
+  const type = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"].find((t) => window.MediaRecorder.isTypeSupported?.(t)) ?? "";
+  try { recorder = new MediaRecorder(stream, type ? { mimeType: type } : undefined); } catch { stream.getTracks().forEach((t) => t.stop()); return voiceFailed("voiceUnsupported"); }
+  const chunks = [];
+  recorder.ondataavailable = (e) => { if (e.data?.size) chunks.push(e.data); };
+  recorder.onstop = async () => {
+    clearTimeout(stopTimer);
+    stream.getTracks().forEach((t) => t.stop());
+    listening = false;
     updateMic();
-    earcon(); // a short tone, not a spoken message, so the screen reader is not picked up by the microphone
-  } catch {
-    announce(tr("voiceNoSpeech"), true);
-  }
+    thinking(false);
+    await sendClip(new Blob(chunks, { type: recorder.mimeType || type || "audio/webm" }));
+  };
+  recorder.start();
+  listening = true;
+  updateMic();
+  thinking(true, "listening");
+  earcon(); // a short tone, not a spoken message, so the screen reader is not picked up by the microphone
+  stopTimer = setTimeout(() => { if (recorder?.state === "recording") recorder.stop(); }, 15_000); // 15 s at most
+}
+async function sendClip(blob) {
+  if (!blob.size) return voiceFailed("voiceNoSpeech");
+  if (blob.size > 2 * 1024 * 1024) return voiceFailed("err_too_big");
+  thinking(true, "transcribing");
+  let j;
+  try {
+    const r = await fetch("/api/stt", { method: "POST", headers: { "content-type": blob.type || "application/octet-stream" }, body: blob, signal: AbortSignal.timeout(30_000) });
+    j = await r.json();
+  } catch { j = { ok: false, code: "stt_failed" }; }
+  thinking(false);
+  if (!j.ok) return voiceFailed(j.code === "too_big" ? "err_too_big" : j.code === "busy" ? "err_busy" : "voiceNetwork");
+  if (!String(j.text ?? "").trim()) return voiceFailed("voiceNoSpeech");
+  return handleSpeech([j.text]);
 }
 // Test hook: drives the exact path a real recognition result takes.
 window.__cafe34 = { simulateSpeech: (text) => handleSpeech([text]), parseCommand };
