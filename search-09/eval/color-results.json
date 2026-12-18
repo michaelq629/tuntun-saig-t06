@@ -1,0 +1,497 @@
+{
+ "builtAt": "2026-12-18T09:03:33.221Z",
+ "crops": 190,
+ "night": 61,
+ "perColor": {
+  "red": 18,
+  "orange": 12,
+  "yellow": 13,
+  "green": 15,
+  "blue": 20,
+  "purple": 14,
+  "pink": 18,
+  "brown": 20,
+  "black": 20,
+  "white": 20,
+  "gray": 20
+ },
+ "before": {
+  "m": {
+   "red": {
+    "red": 13,
+    "orange": 1,
+    "yellow": 0,
+    "green": 2,
+    "blue": 2,
+    "purple": 0,
+    "pink": 0,
+    "brown": 0,
+    "black": 0,
+    "white": 0,
+    "gray": 0,
+    "uncertain": 0
+   },
+   "orange": {
+    "red": 1,
+    "orange": 10,
+    "yellow": 0,
+    "green": 0,
+    "blue": 0,
+    "purple": 0,
+    "pink": 0,
+    "brown": 1,
+    "black": 0,
+    "white": 0,
+    "gray": 0,
+    "uncertain": 0
+   },
+   "yellow": {
+    "red": 0,
+    "orange": 0,
+    "yellow": 12,
+    "green": 0,
+    "blue": 0,
+    "purple": 0,
+    "pink": 0,
+    "brown": 0,
+    "black": 1,
+    "white": 0,
+    "gray": 0,
+    "uncertain": 0
+   },
+   "green": {
+    "red": 1,
+    "orange": 0,
+    "yellow": 0,
+    "green": 12,
+    "blue": 2,
+    "purple": 0,
+    "pink": 0,
+    "brown": 0,
+    "black": 0,
+    "white": 0,
+    "gray": 0,
+    "uncertain": 0
+   },
+   "blue": {
+    "red": 0,
+    "orange": 0,
+    "yellow": 0,
+    "green": 1,
+    "blue": 14,
+    "purple": 0,
+    "pink": 1,
+    "brown": 1,
+    "black": 1,
+    "white": 1,
+    "gray": 1,
+    "uncertain": 0
+   },
+   "purple": {
+    "red": 0,
+    "orange": 0,
+    "yellow": 0,
+    "green": 0,
+    "blue": 1,
+    "purple": 11,
+    "pink": 2,
+    "brown": 0,
+    "black": 0,
+    "white": 0,
+    "gray": 0,
+    "uncertain": 0
+   },
+   "pink": {
+    "red": 0,
+    "orange": 0,
+    "yellow": 0,
+    "green": 0,
+    "blue": 0,
+    "purple": 1,
+    "pink": 17,
+    "brown": 0,
+    "black": 0,
+    "white": 0,
+    "gray": 0,
+    "uncertain": 0
+   },
+   "brown": {
+    "red": 0,
+    "orange": 0,
+    "yellow": 1,
+    "green": 5,
+    "blue": 2,
+    "purple": 0,
+    "pink": 1,
+    "brown": 10,
+    "black": 1,
+    "white": 0,
+    "gray": 0,
+    "uncertain": 0
+   },
+   "black": {
+    "red": 1,
+    "orange": 0,
+    "yellow": 0,
+    "green": 1,
+    "blue": 2,
+    "purple": 1,
+    "pink": 1,
+    "brown": 7,
+    "black": 6,
+    "white": 1,
+    "gray": 0,
+    "uncertain": 0
+   },
+   "white": {
+    "red": 1,
+    "orange": 0,
+    "yellow": 0,
+    "green": 0,
+    "blue": 2,
+    "purple": 2,
+    "pink": 3,
+    "brown": 4,
+    "black": 0,
+    "white": 8,
+    "gray": 0,
+    "uncertain": 0
+   },
+   "gray": {
+    "red": 0,
+    "orange": 0,
+    "yellow": 0,
+    "green": 0,
+    "blue": 5,
+    "purple": 1,
+    "pink": 3,
+    "brown": 9,
+    "black": 0,
+    "white": 0,
+    "gray": 2,
+    "uncertain": 0
+   }
+  },
+  "correct": 115,
+  "total": 190
+ },
+ "after": {
+  "m": {
+   "red": {
+    "red": 7,
+    "orange": 0,
+    "yellow": 0,
+    "green": 0,
+    "blue": 0,
+    "purple": 0,
+    "pink": 1,
+    "brown": 0,
+    "black": 8,
+    "white": 0,
+    "gray": 0,
+    "uncertain": 2
+   },
+   "orange": {
+    "red": 7,
+    "orange": 0,
+    "yellow": 0,
+    "green": 0,
+    "blue": 0,
+    "purple": 0,
+    "pink": 0,
+    "brown": 2,
+    "black": 0,
+    "white": 0,
+    "gray": 0,
+    "uncertain": 3
+   },
+   "yellow": {
+    "red": 0,
+    "orange": 0,
+    "yellow": 3,
+    "green": 0,
+    "blue": 0,
+    "purple": 0,
+    "pink": 0,
+    "brown": 3,
+    "black": 2,
+    "white": 0,
+    "gray": 0,
+    "uncertain": 5
+   },
+   "green": {
+    "red": 0,
+    "orange": 0,
+    "yellow": 0,
+    "green": 5,
+    "blue": 2,
+    "purple": 0,
+    "pink": 0,
+    "brown": 0,
+    "black": 6,
+    "white": 0,
+    "gray": 0,
+    "uncertain": 2
+   },
+   "blue": {
+    "red": 0,
+    "orange": 0,
+    "yellow": 0,
+    "green": 0,
+    "blue": 3,
+    "purple": 0,
+    "pink": 0,
+    "brown": 0,
+    "black": 15,
+    "white": 0,
+    "gray": 0,
+    "uncertain": 2
+   },
+   "purple": {
+    "red": 0,
+    "orange": 0,
+    "yellow": 0,
+    "green": 0,
+    "blue": 3,
+    "purple": 5,
+    "pink": 0,
+    "brown": 0,
+    "black": 2,
+    "white": 0,
+    "gray": 0,
+    "uncertain": 4
+   },
+   "pink": {
+    "red": 1,
+    "orange": 0,
+    "yellow": 0,
+    "green": 0,
+    "blue": 1,
+    "purple": 0,
+    "pink": 10,
+    "brown": 0,
+    "black": 2,
+    "white": 0,
+    "gray": 0,
+    "uncertain": 4
+   },
+   "brown": {
+    "red": 0,
+    "orange": 0,
+    "yellow": 0,
+    "green": 0,
+    "blue": 0,
+    "purple": 0,
+    "pink": 0,
+    "brown": 3,
+    "black": 5,
+    "white": 0,
+    "gray": 6,
+    "uncertain": 6
+   },
+   "black": {
+    "red": 0,
+    "orange": 0,
+    "yellow": 0,
+    "green": 0,
+    "blue": 0,
+    "purple": 0,
+    "pink": 0,
+    "brown": 0,
+    "black": 20,
+    "white": 0,
+    "gray": 0,
+    "uncertain": 0
+   },
+   "white": {
+    "red": 0,
+    "orange": 0,
+    "yellow": 0,
+    "green": 0,
+    "blue": 0,
+    "purple": 0,
+    "pink": 0,
+    "brown": 0,
+    "black": 1,
+    "white": 5,
+    "gray": 6,
+    "uncertain": 8
+   },
+   "gray": {
+    "red": 0,
+    "orange": 0,
+    "yellow": 0,
+    "green": 0,
+    "blue": 2,
+    "purple": 0,
+    "pink": 0,
+    "brown": 0,
+    "black": 11,
+    "white": 0,
+    "gray": 4,
+    "uncertain": 3
+   }
+  },
+  "correct": 65,
+  "total": 190
+ },
+ "gate": {
+  "ask yellow, wear green": {
+   "before": {
+    "accepted": 0,
+    "of": 15
+   },
+   "after": {
+    "accepted": 0,
+    "of": 15
+   }
+  },
+  "ask green, wear yellow": {
+   "before": {
+    "accepted": 0,
+    "of": 13
+   },
+   "after": {
+    "accepted": 0,
+    "of": 13
+   }
+  },
+  "ask yellow, wear brown": {
+   "before": {
+    "accepted": 1,
+    "of": 20
+   },
+   "after": {
+    "accepted": 0,
+    "of": 20
+   }
+  },
+  "ask brown, wear yellow": {
+   "before": {
+    "accepted": 0,
+    "of": 13
+   },
+   "after": {
+    "accepted": 0,
+    "of": 13
+   }
+  }
+ },
+ "recall": {
+  "red": {
+   "before": {
+    "accepted": 13,
+    "of": 18
+   },
+   "after": {
+    "accepted": 14,
+    "of": 18
+   }
+  },
+  "orange": {
+   "before": {
+    "accepted": 10,
+    "of": 12
+   },
+   "after": {
+    "accepted": 10,
+    "of": 12
+   }
+  },
+  "yellow": {
+   "before": {
+    "accepted": 12,
+    "of": 13
+   },
+   "after": {
+    "accepted": 8,
+    "of": 13
+   }
+  },
+  "green": {
+   "before": {
+    "accepted": 12,
+    "of": 15
+   },
+   "after": {
+    "accepted": 9,
+    "of": 15
+   }
+  },
+  "blue": {
+   "before": {
+    "accepted": 14,
+    "of": 20
+   },
+   "after": {
+    "accepted": 15,
+    "of": 20
+   }
+  },
+  "purple": {
+   "before": {
+    "accepted": 11,
+    "of": 14
+   },
+   "after": {
+    "accepted": 12,
+    "of": 14
+   }
+  },
+  "pink": {
+   "before": {
+    "accepted": 17,
+    "of": 18
+   },
+   "after": {
+    "accepted": 16,
+    "of": 18
+   }
+  },
+  "brown": {
+   "before": {
+    "accepted": 10,
+    "of": 20
+   },
+   "after": {
+    "accepted": 13,
+    "of": 20
+   }
+  },
+  "black": {
+   "before": {
+    "accepted": 6,
+    "of": 20
+   },
+   "after": {
+    "accepted": 8,
+    "of": 20
+   }
+  },
+  "white": {
+   "before": {
+    "accepted": 8,
+    "of": 20
+   },
+   "after": {
+    "accepted": 10,
+    "of": 20
+   }
+  },
+  "gray": {
+   "before": {
+    "accepted": 2,
+    "of": 20
+   },
+   "after": {
+    "accepted": 4,
+    "of": 20
+   }
+  }
+ },
+ "falseAccepts": {
+  "before": 75,
+  "after": 123,
+  "of": 1900
+ }
+}

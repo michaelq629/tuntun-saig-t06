@@ -23,9 +23,9 @@ const variants = [
 const out = { builtAt: new Date().toISOString(), images: lib.builtin.length, people: lib.builtin.reduce((s, e) => s + e.persons.length, 0), variants: [] };
 for (const [name, opts] of variants) {
   const r = await evaluate(lib, queries, truth, { rankOpts: opts });
-  out.variants.push({ name, hits: r.hits, top1: r.top1, total: r.total, medianMs: r.medianMs, maxMs: r.maxMs });
-  console.log(`${name.padEnd(40)} top-5 ${r.hits}/${r.total}  top-1 ${r.top1}/${r.total}  median ${r.medianMs} ms  max ${r.maxMs} ms`);
+  out.variants.push({ name, hits: r.hits, top1: r.top1, mainPrecision: r.mainPrecision, total: r.total, medianMs: r.medianMs, maxMs: r.maxMs });
+  console.log(`${name.padEnd(40)} top-5 ${r.hits}/${r.total}  top-1 ${r.top1}/${r.total}  main-grid precision ${r.mainCorrect}/${r.mainShown}  median ${r.medianMs} ms  max ${r.maxMs} ms`);
   if (opts === DEFAULTS) out.result = r;
 }
-for (const row of out.result.rows) console.log(`${row.hit ? '✓' : '✗'} ${row.id} first hit #${row.firstHitRank} of ${row.relevant}  ${row.q}  -> "${row.parsed.text}" ${row.parsed.from || ''}-${row.parsed.to || ''} ${row.parsed.camera || ''}`);
+for (const row of out.result.rows) console.log(`${row.hit ? '✓' : '✗'} ${row.id} first hit #${row.firstHitRank} of ${row.relevant}  main ${row.mainCorrect}/${row.mainShown}  ${row.q}  -> "${row.parsed.text}" ${row.parsed.from || ''}-${row.parsed.to || ''} ${row.parsed.camera || ''}`);
 fs.writeFileSync(path.join(ROOT, 'eval/results.json'), JSON.stringify(out, null, 1));

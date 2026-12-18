@@ -24,14 +24,18 @@ export const DEFAULTS = { partWeight: 0.5, framePenalty: 0.03, frameOnly: false 
  * Score one snapshot. `vectors` holds its regions (region 0 = whole frame, then one per person), 512 floats each.
  * Returns { score, region } where region is the index of the best region.
  */
-export function scoreImage(vectors, nRegions, full, parts, opts = DEFAULTS) {
-  let best = -1, region = 0;
+export function scoreImage(vectors, nRegions, full, parts, opts = DEFAULTS, colorCheck = null) {
+  let best = -1, region = 0, bestOk = -Infinity, regionOk = -1;
   for (let r = 0; r < (opts.frameOnly ? 1 : nRegions); r++) {
     const off = r * 512;
     let s = dot(full, vectors, off);
     if (parts.length) { let m = 0; for (const p of parts) m += dot(p, vectors, off); s = (1 - opts.partWeight) * s + opts.partWeight * (m / parts.length); }
     if (r === 0 && nRegions > 1 && !opts.frameOnly) s -= opts.framePenalty; // a whole busy frame matches loosely; prefer one person
     if (s > best) { best = s; region = r; }
+    // colour named in the description: only a person whose measured garment colour fits can be a main result
+    const c = colorCheck && r > 0 ? colorCheck(r - 1) : null;
+    if (c?.ok && s + c.bonus > bestOk) { bestOk = s + c.bonus; regionOk = r; }
   }
-  return { score: best, region };
+  if (!colorCheck) return { score: best, region, colorOk: true };
+  return regionOk >= 0 ? { score: bestOk, region: regionOk, colorOk: true } : { score: best, region, colorOk: false };
 }

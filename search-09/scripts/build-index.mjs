@@ -1,9 +1,12 @@
 // Build-time: index the built-in snapshot library (person detection + Chinese-CLIP embeddings) so the
 // package starts instantly. Writes library/cameras.json, library/index.json and library/vectors.bin.
 // Usage: ORT_THREADS=8 node scripts/build-index.mjs
+//        node scripts/build-index.mjs --colors-only   (re-measure clothing colours only; keeps the embeddings)
 import fs from 'node:fs';
 import path from 'node:path';
-import { indexImage, writeIndex } from '../lib/library.mjs';
+import { indexImage, readIndex, writeIndex } from '../lib/library.mjs';
+import { decode } from '../lib/image.mjs';
+import { personColors } from '../lib/colors.mjs';
 
 const LIB = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'library');
 const manifest = JSON.parse(fs.readFileSync(path.join(LIB, 'manifest.json'), 'utf8'));
@@ -16,6 +19,15 @@ const cameras = [
   { id: 'C04', name: '公交站', location: { x: 0.4, y: 0.7 } },
 ];
 fs.writeFileSync(path.join(LIB, 'cameras.json'), JSON.stringify({ source: manifest.source, cameras }, null, 1));
+
+if (process.argv.includes('--colors-only')) {
+  const old = JSON.parse(fs.readFileSync(path.join(LIB, 'index.json'), 'utf8'));
+  const entries = readIndex(LIB);
+  for (const e of entries) personColors(decode(fs.readFileSync(path.join(LIB, e.file))), e.persons).forEach((c, i) => { e.persons[i].colors = c; });
+  writeIndex(LIB, entries, { builtAt: old.builtAt, ms: old.ms, colorsAt: new Date().toISOString() });
+  console.log(`colours measured for ${entries.reduce((s, e) => s + e.persons.length, 0)} people`);
+  process.exit(0);
+}
 
 const entries = [];
 const t0 = Date.now();

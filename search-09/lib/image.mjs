@@ -53,8 +53,20 @@ export function squareBox([x, y, w, h], margin = 0.08) {
   return [x + w / 2 - side / 2, y + h / 2 - side / 2, side, side];
 }
 
-/** Draw a rectangle outline (in place) — used to mark the matched person on exported / alert images. */
-export function drawBox(img, box, color = [255, 200, 0], thick = 3) {
+/**
+ * Mark the matched person (in place) on exported / alert images: a white frame between two dark lines.
+ * Neutral on purpose: a coloured frame would read as a clothing-colour label.
+ */
+export function drawMatchBox(img, box, thick = 3) {
+  const [x, y, w, h] = box;
+  drawBox(img, [x - 1, y - 1, w + 2, h + 2], [20, 20, 20], 1);
+  drawBox(img, [x, y, w, h], [255, 255, 255], thick);
+  drawBox(img, [x + thick, y + thick, w - 2 * thick, h - 2 * thick], [20, 20, 20], 1);
+  return img;
+}
+
+/** Draw a rectangle outline (in place), clamped to the image. */
+export function drawBox(img, box, color, thick = 3) {
   // clamp to the image so a bad box can never loop over more than the image's own pixels
   const x = Math.max(0, Math.min(img.w - 1, Math.round(box[0]))), y = Math.max(0, Math.min(img.h - 1, Math.round(box[1])));
   const w = Math.max(1, Math.min(img.w - 1 - x, Math.round(box[2]))), h = Math.max(1, Math.min(img.h - 1 - y, Math.round(box[3])));

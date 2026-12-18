@@ -60,9 +60,11 @@ async function search(body) {
   };
   const ranked = await lib.search(p.text, f);
   const limit = Math.min(60, Number(body.limit) || 24);
+  const out = (r, i) => ({ rank: i + 1, ...pub(r.e), score: Math.round(r.score * 1000) / 1000, box: r.region ? r.e.persons[r.region - 1].box : null, colors: r.colors });
   return {
     parsed: p, filters: f, candidates: ranked.length, ms: Math.round(performance.now() - t0),
-    results: ranked.slice(0, limit).map((r, i) => ({ rank: i + 1, ...pub(r.e), score: Math.round(r.score * 1000) / 1000, box: r.region ? r.e.persons[r.region - 1].box : null })),
+    results: ranked.filter((r) => r.main).map(out),
+    possible: ranked.filter((r) => !r.main).slice(0, limit).map(out),
   };
 }
 

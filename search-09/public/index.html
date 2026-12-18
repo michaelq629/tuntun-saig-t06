@@ -64,7 +64,13 @@
     </div>
     <p class="hint redline">结果仅为<b>提示</b>，须人工复核后再判断 · 只比对衣着、携带物品等外观，<b>不做人脸识别、不识别身份</b></p>
 
+    <p class="legend" id="legend" hidden><i aria-hidden="true"></i>方框 = 匹配区域，最符合描述的人（框的颜色不代表衣服颜色）</p>
     <div class="grid" id="results"></div>
+    <details class="possible" id="possible" hidden>
+      <summary>可能相关（颜色或特征不完全符合）<span id="possibleCount"></span></summary>
+      <p class="muted small">这些图片相似度较低，或其中最像的人衣服颜色核对不上；不计入“符合”的结果，也不在“一键导出”里，可逐张查看后勾选导出。</p>
+      <div class="grid" id="possibleGrid"></div>
+    </details>
     <div class="empty" id="emptyState">
       <p>输入一句话，或点上面的示例。</p>
       <p class="muted">图库：<span id="libCount">…</span> 张抓拍（4 个模拟摄像头，一天内），也可以在“图库与上传”里加入自己的图片。</p>

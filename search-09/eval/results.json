@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-18T08:15:42.432Z",
+ "builtAt": "2026-12-18T09:04:32.842Z",
  "images": 320,
  "people": 2222,
  "variants": [
@@ -7,35 +7,41 @@
    "name": "整图 CLIP（基线） / whole image only",
    "hits": 16,
    "top1": 12,
+   "mainPrecision": 0.56,
    "total": 20,
-   "medianMs": 15,
-   "maxMs": 53
+   "medianMs": 119,
+   "maxMs": 3187
   },
   {
    "name": "+ 逐人裁剪 / + per-person crops",
    "hits": 20,
-   "top1": 15,
+   "top1": 17,
+   "mainPrecision": 0.451,
    "total": 20,
-   "medianMs": 25,
-   "maxMs": 98
+   "medianMs": 206,
+   "maxMs": 893
   },
   {
    "name": "+ 分句打分（采用） / + split parts (used)",
    "hits": 20,
-   "top1": 14,
+   "top1": 15,
+   "mainPrecision": 0.449,
    "total": 20,
-   "medianMs": 26,
-   "maxMs": 120
+   "medianMs": 107,
+   "maxMs": 562
   }
  ],
  "result": {
   "k": 5,
   "hits": 20,
-  "top1": 14,
+  "top1": 15,
+  "mainPrecision": 0.449,
+  "mainShown": 178,
+  "mainCorrect": 80,
   "total": 20,
   "rate": 1,
-  "medianMs": 26,
-  "maxMs": 120,
+  "medianMs": 107,
+  "maxMs": 562,
   "rows": [
    {
     "id": "q01",
@@ -64,17 +70,19 @@
       "ok": true
      },
      {
-      "id": "C03-074",
-      "ok": false
+      "id": "C02-078",
+      "ok": true
      },
      {
-      "id": "C03-061",
+      "id": "C01-080",
       "ok": false
      }
     ],
     "firstHitRank": 1,
+    "mainShown": 11,
+    "mainCorrect": 5,
     "relevant": 6,
-    "ms": 97
+    "ms": 562
    },
    {
     "id": "q02",
@@ -89,29 +97,31 @@
     "hit": true,
     "top": [
      {
-      "id": "C02-074",
+      "id": "C03-026",
       "ok": true
+     },
+     {
+      "id": "C01-072",
+      "ok": false
      },
      {
       "id": "C02-005",
       "ok": false
      },
      {
-      "id": "C03-080",
-      "ok": false
-     },
-     {
-      "id": "C04-055",
+      "id": "C02-074",
       "ok": true
      },
      {
-      "id": "C03-026",
+      "id": "C02-041",
       "ok": true
      }
     ],
     "firstHitRank": 1,
+    "mainShown": 21,
+    "mainCorrect": 6,
     "relevant": 13,
-    "ms": 30
+    "ms": 299
    },
    {
     "id": "q03",
@@ -147,8 +157,10 @@
      }
     ],
     "firstHitRank": 1,
+    "mainShown": 7,
+    "mainCorrect": 6,
     "relevant": 38,
-    "ms": 26
+    "ms": 226
    },
    {
     "id": "q04",
@@ -184,8 +196,10 @@
      }
     ],
     "firstHitRank": 1,
+    "mainShown": 4,
+    "mainCorrect": 4,
     "relevant": 5,
-    "ms": 29
+    "ms": 363
    },
    {
     "id": "q05",
@@ -221,8 +235,10 @@
      }
     ],
     "firstHitRank": 2,
+    "mainShown": 6,
+    "mainCorrect": 3,
     "relevant": 5,
-    "ms": 27
+    "ms": 63
    },
    {
     "id": "q06",
@@ -237,11 +253,11 @@
     "hit": true,
     "top": [
      {
-      "id": "C01-043",
+      "id": "C03-012",
       "ok": true
      },
      {
-      "id": "C03-012",
+      "id": "C01-043",
       "ok": true
      },
      {
@@ -249,17 +265,19 @@
       "ok": true
      },
      {
-      "id": "C03-001",
-      "ok": false
+      "id": "C02-029",
+      "ok": true
      },
      {
-      "id": "C02-054",
+      "id": "C02-052",
       "ok": true
      }
     ],
     "firstHitRank": 1,
+    "mainShown": 7,
+    "mainCorrect": 7,
     "relevant": 18,
-    "ms": 26
+    "ms": 106
    },
    {
     "id": "q07",
@@ -295,8 +313,10 @@
      }
     ],
     "firstHitRank": 1,
+    "mainShown": 1,
+    "mainCorrect": 1,
     "relevant": 5,
-    "ms": 25
+    "ms": 78
    },
    {
     "id": "q08",
@@ -332,8 +352,10 @@
      }
     ],
     "firstHitRank": 1,
+    "mainShown": 4,
+    "mainCorrect": 2,
     "relevant": 5,
-    "ms": 26
+    "ms": 66
    },
    {
     "id": "q09",
@@ -369,8 +391,10 @@
      }
     ],
     "firstHitRank": 1,
+    "mainShown": 3,
+    "mainCorrect": 3,
     "relevant": 5,
-    "ms": 28
+    "ms": 61
    },
    {
     "id": "q10",
@@ -385,7 +409,15 @@
     "hit": true,
     "top": [
      {
-      "id": "C04-014",
+      "id": "C03-028",
+      "ok": false
+     },
+     {
+      "id": "C02-042",
+      "ok": true
+     },
+     {
+      "id": "C04-067",
       "ok": true
      },
      {
@@ -395,19 +427,13 @@
      {
       "id": "C03-074",
       "ok": false
-     },
-     {
-      "id": "C02-042",
-      "ok": true
-     },
-     {
-      "id": "C03-028",
-      "ok": false
      }
     ],
-    "firstHitRank": 1,
+    "firstHitRank": 2,
+    "mainShown": 24,
+    "mainCorrect": 3,
     "relevant": 9,
-    "ms": 104
+    "ms": 303
    },
    {
     "id": "q11",
@@ -443,8 +469,10 @@
      }
     ],
     "firstHitRank": 3,
+    "mainShown": 6,
+    "mainCorrect": 3,
     "relevant": 5,
-    "ms": 21
+    "ms": 55
    },
    {
     "id": "q12",
@@ -459,29 +487,31 @@
     "hit": true,
     "top": [
      {
-      "id": "C03-001",
-      "ok": false
-     },
-     {
-      "id": "C03-019",
-      "ok": true
-     },
-     {
       "id": "C03-007",
       "ok": true
      },
      {
-      "id": "C01-059",
+      "id": "C03-012",
       "ok": false
      },
      {
-      "id": "C03-080",
+      "id": "C01-011",
+      "ok": false
+     },
+     {
+      "id": "C03-006",
+      "ok": false
+     },
+     {
+      "id": "C03-051",
       "ok": false
      }
     ],
-    "firstHitRank": 2,
+    "firstHitRank": 1,
+    "mainShown": 2,
+    "mainCorrect": 1,
     "relevant": 5,
-    "ms": 102
+    "ms": 249
    },
    {
     "id": "q13",
@@ -517,8 +547,10 @@
      }
     ],
     "firstHitRank": 1,
+    "mainShown": 8,
+    "mainCorrect": 3,
     "relevant": 5,
-    "ms": 25
+    "ms": 52
    },
    {
     "id": "q14",
@@ -554,8 +586,10 @@
      }
     ],
     "firstHitRank": 2,
+    "mainShown": 4,
+    "mainCorrect": 3,
     "relevant": 5,
-    "ms": 26
+    "ms": 42
    },
    {
     "id": "q15",
@@ -570,11 +604,15 @@
     "hit": true,
     "top": [
      {
+      "id": "C03-053",
+      "ok": true
+     },
+     {
       "id": "C03-004",
       "ok": true
      },
      {
-      "id": "C03-058",
+      "id": "C03-049",
       "ok": true
      },
      {
@@ -582,17 +620,15 @@
       "ok": true
      },
      {
-      "id": "C03-053",
-      "ok": true
-     },
-     {
-      "id": "C03-049",
+      "id": "C03-076",
       "ok": true
      }
     ],
     "firstHitRank": 1,
+    "mainShown": 11,
+    "mainCorrect": 10,
     "relevant": 19,
-    "ms": 26
+    "ms": 107
    },
    {
     "id": "q16",
@@ -609,11 +645,7 @@
     "hit": true,
     "top": [
      {
-      "id": "C02-076",
-      "ok": false
-     },
-     {
-      "id": "C04-073",
+      "id": "C01-074",
       "ok": true
      },
      {
@@ -621,17 +653,23 @@
       "ok": false
      },
      {
-      "id": "C04-077",
+      "id": "C02-066",
+      "ok": false
+     },
+     {
+      "id": "C01-072",
       "ok": true
      },
      {
-      "id": "C04-076",
-      "ok": true
+      "id": "C01-075",
+      "ok": false
      }
     ],
-    "firstHitRank": 2,
+    "firstHitRank": 1,
+    "mainShown": 7,
+    "mainCorrect": 3,
     "relevant": 11,
-    "ms": 22
+    "ms": 63
    },
    {
     "id": "q17",
@@ -667,8 +705,10 @@
      }
     ],
     "firstHitRank": 3,
+    "mainShown": 24,
+    "mainCorrect": 3,
     "relevant": 6,
-    "ms": 120
+    "ms": 321
    },
    {
     "id": "q18",
@@ -707,8 +747,10 @@
      }
     ],
     "firstHitRank": 1,
+    "mainShown": 0,
+    "mainCorrect": 0,
     "relevant": 6,
-    "ms": 92
+    "ms": 258
    },
    {
     "id": "q19",
@@ -727,25 +769,27 @@
       "ok": true
      },
      {
-      "id": "C02-050",
-      "ok": true
-     },
-     {
-      "id": "C02-056",
-      "ok": true
-     },
-     {
       "id": "C03-042",
       "ok": true
      },
      {
-      "id": "C03-001",
-      "ok": false
+      "id": "C01-066",
+      "ok": true
+     },
+     {
+      "id": "C04-002",
+      "ok": true
+     },
+     {
+      "id": "C02-050",
+      "ok": true
      }
     ],
     "firstHitRank": 1,
+    "mainShown": 22,
+    "mainCorrect": 11,
     "relevant": 15,
-    "ms": 24
+    "ms": 134
    },
    {
     "id": "q20",
@@ -781,8 +825,10 @@
      }
     ],
     "firstHitRank": 1,
+    "mainShown": 6,
+    "mainCorrect": 3,
     "relevant": 5,
-    "ms": 24
+    "ms": 58
    }
   ]
  }

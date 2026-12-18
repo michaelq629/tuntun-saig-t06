@@ -6,7 +6,27 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { decode } from './image.mjs';
 import { detectPersons, embedRegions, embedTexts, regionBoxes } from './models.mjs';
-import { scoreImage, splitParts } from './rank.mjs';
+import { dot, scoreImage, splitParts } from './rank.mjs';
+import { COLORS, ZH, accepts, colorMatch, colorTerms, dominant, personColors } from './colors.mjs';
+
+const COLOR_BONUS = 0.05; // per unit of colour share, added to the CLIP score of a person who passes the colour check
+// Main grid: within this similarity of the best match, no padding. Narrow without a colour check (measured main-grid
+// precision 32% at 0.06 -> 61% at 0.02, top-5 unchanged); wider when every shown person passed the colour check.
+const MAIN_GAP = 0.02, MAIN_GAP_COLOR = 0.06;
+const MAIN_MAX = 24;
+
+// CLIP's own colour judgement of a person crop: the 11 colour sentences per body part, encoded once.
+let colorPrompts = null;
+const loadColorPrompts = async () => (colorPrompts ??= {
+  upper: await embedTexts(COLORS.map((c) => `穿${ZH[c]}色衣服的人`)),
+  lower: await embedTexts(COLORS.map((c) => `穿${ZH[c]}色裤子的人`)),
+});
+/** Rank (0 = best) of `color` among the 11 colour sentences for region `r` of an image. */
+function clipColorRank(vectors, r, prompts, color) {
+  const off = r * 512, k = COLORS.indexOf(color);
+  const mine = dot(prompts[k], vectors, off);
+  return prompts.reduce((n, p, j) => n + (j !== k && dot(p, vectors, off) > mine ? 1 : 0), 0);
+}
 
 const minutes = (iso) => { const m = /T(\d{2}):(\d{2})/.exec(iso); return m ? +m[1] * 60 + +m[2] : 0; };
 const hm = (s) => (s ? +s.slice(0, 2) * 60 + +s.slice(3, 5) : null);
@@ -15,12 +35,13 @@ const hm = (s) => (s ? +s.slice(0, 2) * 60 + +s.slice(3, 5) : null);
 export async function indexImage(buf) {
   const img = decode(buf);
   const persons = await detectPersons(img);
+  personColors(img, persons).forEach((c, i) => { persons[i].colors = c; });
   const vecs = await embedRegions(img, regionBoxes(img, persons));
   return { w: img.w, h: img.h, persons, vecs };
 }
 
 /** On-disk index: index.json (entries) + vectors.bin (Float32, regions x 512 in entry order). */
-function readIndex(dir) {
+export function readIndex(dir) {
   const f = path.join(dir, 'index.json');
   if (!fs.existsSync(f)) return [];
   const entries = JSON.parse(fs.readFileSync(f, 'utf8')).images;
@@ -108,11 +129,33 @@ export class Library {
   }
 
   /** Rank the filtered images for a description. Returns all candidates scored, best first. */
+  /**
+   * Rank the filtered images for a description. Every candidate is returned, best first, each with `main`:
+   * true for the results shown in the main grid (colour check passed, close to the best match), false for
+   * "possibly related". `colors` reports the measured colour of the matched person per named garment.
+   */
   async search(text, filters, opts) {
     const parts = splitParts(text);
+    const terms = colorTerms(text);
     const [full, ...partVecs] = await embedTexts([text, ...parts]);
-    return this.filter(filters)
-      .map((e) => ({ e, ...scoreImage(e.vectors, e.persons.length + 1, full, partVecs, opts) }))
-      .sort((p, q) => q.score - p.score);
+    const prompts = terms.length ? await loadColorPrompts() : null;
+    const check = (e) => (terms.length ? (i) => {
+      const c = e.persons[i].colors;
+      if (!c) return { ok: true, bonus: 0 }; // indexed before the colour check existed
+      const ok = terms.every((t) => accepts(c[t.part], t.color, clipColorRank(e.vectors, i + 1, prompts[t.part], t.color)));
+      return { ok, bonus: COLOR_BONUS * Math.min(...terms.map((t) => colorMatch(c[t.part], t.color))) };
+    } : null);
+    const ranked = this.filter(filters)
+      .map((e) => ({ e, ...scoreImage(e.vectors, e.persons.length + 1, full, partVecs, opts, check(e)) }))
+      .sort((p, q) => (q.colorOk - p.colorOk) || q.score - p.score);
+    const top = ranked.find((r) => r.colorOk)?.score ?? -Infinity;
+    let shown = 0;
+    for (const r of ranked) {
+      r.main = r.colorOk && r.score >= top - (opts?.mainGap ?? (terms.length ? MAIN_GAP_COLOR : MAIN_GAP)) && shown < MAIN_MAX;
+      if (r.main) shown++;
+      const c = r.region ? r.e.persons[r.region - 1].colors : null;
+      r.colors = terms.map((t) => ({ ...t, share: c ? Math.round(colorMatch(c[t.part], t.color) * 100) / 100 : null, seen: c ? dominant(c[t.part]) : null }));
+    }
+    return ranked;
   }
 }

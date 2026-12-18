@@ -14,7 +14,9 @@ const SCORE_TIP = '相似度：Chinese-CLIP 模型给出的“描述文字”与
 
 // fresh: a new sentence was submitted, so the time / camera it names fill the filters once; after that the
 // filter fields are the source of truth (清除筛选 really clears).
-const S = { fresh: false, meta: null, cams: new Set(), last: null, results: [], sel: new Set(), lb: -1, lbList: [] };
+const ZH = { red: '红', orange: '橙', yellow: '黄', green: '绿', blue: '蓝', purple: '紫', pink: '粉', brown: '棕', black: '黑', white: '白', gray: '灰' };
+const PART = { upper: '上衣', lower: '裤子' };
+const S = { possible: [], fresh: false, meta: null, cams: new Set(), last: null, results: [], sel: new Set(), lb: -1, lbList: [] };
 window.APP = S;
 
 // ---------- tabs ----------
@@ -65,7 +67,7 @@ async function run(extra = {}) {
   try {
     const r = await api('/api/search', { method: 'POST', body: JSON.stringify(body) });
     r.roundTripMs = Math.round(performance.now() - t0);
-    S.last = r; S.results = r.results; S.sel.clear();
+    S.last = r; S.results = r.results; S.possible = r.possible; S.sel.clear();
     // Show the time / camera understood from the sentence in the filter controls, so the officer can change them.
     if (!body.from && r.filters.from) $('#fFrom').value = r.filters.from;
     if (!body.to && r.filters.to) $('#fTo').value = r.filters.to;
@@ -76,14 +78,19 @@ async function run(extra = {}) {
 }
 function render(r) {
   $('#emptyState').hidden = r.results.length > 0;
-  if (!r.results.length) $('#emptyState').innerHTML = '<p>当前筛选条件下没有图片。</p><p class="muted">试试放宽时间段或摄像头。</p>';
+  if (!r.results.length) $('#emptyState').innerHTML = r.possible.length ? '<p>没有完全符合描述的人。</p><p class="muted">下方“可能相关”里有相近的图片，请逐张人工核对；也可以放宽时间段或摄像头。</p>' : '<p>当前筛选条件下没有图片。</p><p class="muted">试试放宽时间段或摄像头。</p>';
   const u = r.parsed.understood;
   $('#understood').hidden = false;
   $('#understood').innerHTML = `按外观检索：<b>“${esc(r.parsed.text)}”</b>${u.length ? ` · 从句子中识别出：${u.map(esc).join('，')}（已填入上方筛选，可修改）` : ''}`;
   $('#statusbar').hidden = false;
+  $('#legend').hidden = !r.results.some((x) => x.box);
   const secs = (r.roundTripMs / 1000).toFixed(2);
-  $('#stat').innerHTML = `显示前 <span class="num">${r.results.length}</span> 张，共 <span class="num" data-tip="符合时间段 / 摄像头筛选的图片都参与了排序，这是参与排序的图片总数。" tabindex="0">${r.candidates}</span> 张候选 · 查询用时 <span class="num" id="qTime" data-tip="从点“查询”到结果返回的总时间（浏览器实测 ${secs} 秒，其中服务器计算 ${(r.ms / 1000).toFixed(2)} 秒）。验收要求一次查询 ≤30 秒。图片已在入库时建好索引，查询时只需把这句话编码一次再与所有人员向量比对。" tabindex="0">${secs} 秒</span>`;
-  $('#results').innerHTML = r.results.map((x, i) => card(x, i)).join('');
+  const colorNote = r.results[0]?.colors?.length ? `，已核对${r.results[0].colors.map((c) => `${PART[c.part]}颜色（${ZH[c.color]}）`).join('、')}` : '';
+  $('#stat').innerHTML = `${r.results.length < 24 ? '只' : ''}找到 <span class="num" data-tip="与描述最接近、且${colorNote ? '衣服颜色核对通过' : '相似度接近最佳结果'}的图片才算“符合”，不凑数；其余放在下方“可能相关”。" tabindex="0">${r.results.length}</span> 张符合的图片${colorNote}，共 <span class="num" data-tip="符合时间段 / 摄像头筛选的图片都参与了排序，这是参与排序的图片总数。" tabindex="0">${r.candidates}</span> 张候选 · 查询用时 <span class="num" id="qTime" data-tip="从点“查询”到结果返回的总时间（浏览器实测 ${secs} 秒，其中服务器计算 ${(r.ms / 1000).toFixed(2)} 秒）。验收要求一次查询 ≤30 秒。图片已在入库时建好索引，查询时只需把这句话编码一次再与所有人员向量比对。" tabindex="0">${secs} 秒</span>`;
+  $('#results').innerHTML = r.results.map((x, i) => card(x, i, 'results')).join('');
+  $('#possible').hidden = !r.possible.length;
+  $('#possibleCount').textContent = ` (${r.possible.length})`;
+  $('#possibleGrid').innerHTML = r.possible.map((x, i) => card(x, i, 'possible')).join('');
   updateSel();
 }
 function boxStyle(x) {
@@ -91,18 +98,30 @@ function boxStyle(x) {
   const [bx, by, bw, bh] = x.box;
   return `left:${(bx / x.w) * 100}%;top:${(by / x.h) * 100}%;width:${(bw / x.w) * 100}%;height:${(bh / x.h) * 100}%`;
 }
-function card(x, i) {
+// Colour check of the matched person, worded so an unsure measurement never reads as a confident colour.
+function colorTag(x, main) {
+  if (!x.colors?.length) return '';
+  const c = x.colors.map((t) => `${PART[t.part]}${ZH[t.color]}`).join('、');
+  if (main) return `<span class="ctag ok" data-tip="颜色核对：模型判断这个人的${c}，并在白平衡校正后测量了躯干 / 腿部区域的颜色，没有发现明显不符。仍需人工复核。" tabindex="0">颜色核对：${c} ✓</span>`;
+  const seen = x.colors.filter((t) => t.seen && t.seen !== t.color).map((t) => `${PART[t.part]}更像${ZH[t.seen]}色`);
+  return seen.length ? `<span class="ctag no">颜色不符：${seen.join('、')}</span>` : '<span class="ctag unk">颜色无法确认</span>';
+}
+function card(x, i, list) {
   const pct = Math.max(4, Math.min(100, ((x.score - 0.2) / 0.3) * 100));
-  return `<article class="res ${x.rank <= 5 ? 'top5' : ''}" data-i="${i}">
-    <button type="button" class="thumb" data-open="${i}" aria-label="查看大图 第 ${x.rank} 名"><img src="${x.url}" alt="${esc(x.cameraName)} ${hhmmss(x.time)}" loading="lazy"><span class="rank">#${x.rank}</span>${x.box ? `<span class="box" style="${boxStyle(x)}"></span>` : ''}</button>
+  const main = list === 'results', label = main ? `#${x.rank}` : `可能 ${x.rank}`;
+  return `<article class="res ${main && x.rank <= 5 ? 'top5' : ''}" data-i="${i}">
+    <button type="button" class="thumb" data-open="${i}" data-list="${list}" aria-label="查看大图 ${label}"><img src="${x.url}" alt="${esc(x.cameraName)} ${hhmmss(x.time)}" loading="lazy"><span class="rank">${label}</span>${x.box ? `<span class="box ${x.box[1] < x.h * 0.12 ? 'low' : ''}" style="${boxStyle(x)}"><em>匹配区域 ${label}</em></span>` : ''}</button>
     <div class="meta">
       <div class="l1"><span class="when">${hhmmss(x.time)}</span><span class="cam-n">${x.camera} ${esc(x.cameraName)}${x.source === 'upload' ? ' · 上传' : ''}</span></div>
+      ${colorTag(x, main)}
       <div class="score"><span>相似度</span><span class="bar"><i style="width:${pct}%"></i></span><span data-tip="${esc(SCORE_TIP)}" tabindex="0">${x.score.toFixed(3)}</span></div>
       <label class="pick"><input type="checkbox" data-pick="${x.id}" ${S.sel.has(x.id) ? 'checked' : ''}> 选中导出</label>
     </div></article>`;
 }
-$('#results').addEventListener('click', (e) => { const o = e.target.closest('[data-open]'); if (o) openLb(S.results, +o.dataset.open); });
-$('#results').addEventListener('change', (e) => { const c = e.target.closest('[data-pick]'); if (!c) return; c.checked ? S.sel.add(c.dataset.pick) : S.sel.delete(c.dataset.pick); updateSel(); });
+for (const grid of ['#results', '#possibleGrid']) {
+  $(grid).addEventListener('click', (e) => { const o = e.target.closest('[data-open]'); if (o) openLb(o.dataset.list === 'possible' ? S.possible : S.results, +o.dataset.open); });
+  $(grid).addEventListener('change', (e) => { const c = e.target.closest('[data-pick]'); if (!c) return; c.checked ? S.sel.add(c.dataset.pick) : S.sel.delete(c.dataset.pick); updateSel(); });
+}
 function updateSel() { $('#selCount').textContent = S.sel.size; $('#btnExportSel').disabled = !S.sel.size; }
 
 // ---------- export ----------
@@ -118,7 +137,7 @@ function exportAll() {
   return S.results.length;
 }
 $('#btnExport').addEventListener('click', exportAll);
-$('#btnExportSel').addEventListener('click', () => { const list = S.results.filter((x) => S.sel.has(x.id)); download(exportUrl(list)); toast(`已开始下载 zip：已勾选的 ${list.length} 张`); });
+$('#btnExportSel').addEventListener('click', () => { const list = [...S.results, ...S.possible].filter((x) => S.sel.has(x.id)); download(exportUrl(list)); toast(`已开始下载 zip：已勾选的 ${list.length} 张`); });
 
 // ---------- lightbox ----------
 function openLb(list, i) { S.lbList = list; S.lb = i; $('#lightbox').hidden = false; showLb(); $('#lbClose').focus(); }
@@ -127,11 +146,13 @@ function showLb() {
   const x = S.lbList[S.lb]; if (!x) return;
   const img = $('#lbImg');
   img.src = x.url; img.alt = `${x.cameraName} ${x.time}`;
-  const b = $('#lbBox'); b.hidden = !x.box; if (x.box) b.style.cssText = boxStyle(x);
-  $('#lbRank').textContent = x.rank ? `第 ${x.rank} 名 / 共 ${S.lbList.length} 张` : `${S.lb + 1} / ${S.lbList.length}`;
+  const b = $('#lbBox'); b.hidden = !x.box;
+  if (x.box) { b.style.cssText = boxStyle(x); b.className = `lb-box ${x.box[1] < x.h * 0.08 ? 'box low' : ''}`; b.innerHTML = `<em>匹配区域${x.rank ? ` #${x.rank}` : ''}${x.score != null ? ` · 相似度 ${x.score.toFixed(3)}` : ''}</em>`; }
+  const isPossible = S.lbList === S.possible;
+  $('#lbRank').textContent = x.rank ? `${isPossible ? '可能相关 · ' : ''}第 ${x.rank} 名 / 共 ${S.lbList.length} 张` : `${S.lb + 1} / ${S.lbList.length}`;
   $('#lbMeta').innerHTML = `<dt>摄像头</dt><dd>${x.camera} ${esc(x.cameraName)}</dd><dt>拍摄时间</dt><dd>${dateOf(x.time)} ${hhmmss(x.time)}</dd>` +
     (x.score != null ? `<dt>相似度</dt><dd><span data-tip="${esc(SCORE_TIP)}" tabindex="0">${x.score.toFixed(3)}</span></dd>` : '') +
-    `<dt>画面人数</dt><dd><span data-tip="本机 YOLOX 检测器在这张图里找到并单独建索引的人数（只看衣着外观，不做人脸）。" tabindex="0">${x.people} 人</span></dd>` + (x.box ? '<dt>黄框</dt><dd>最符合描述的人</dd>' : '');
+    `<dt>画面人数</dt><dd><span data-tip="本机 YOLOX 检测器在这张图里找到并单独建索引的人数（只看衣着外观，不做人脸）。" tabindex="0">${x.people} 人</span></dd>` + (x.colors?.length ? `<dt>颜色</dt><dd>${colorTag(x, !isPossible)}</dd>` : '') + (x.box ? '<dt>白色方框</dt><dd>匹配区域：最符合描述的人（框的颜色不代表衣服颜色）</dd>' : '');
   $('#lbDownload').href = x.url;
   $('#lbPrev').disabled = S.lb <= 0; $('#lbNext').disabled = S.lb >= S.lbList.length - 1;
   $('#alertMsg').textContent = '';
