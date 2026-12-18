@@ -7,8 +7,8 @@ import { loadKnowledge } from "../server/kb.ts";
 import { llmFromEnv, MODELS, type Llm } from "../server/llm.ts";
 import type { Answer, Turn } from "../server/types.ts";
 
-type Q = { id: string; topic: string; q: string; gold?: string; needs?: string[]; history?: Turn[]; lang?: string; voice?: boolean; must?: string[]; mustNot?: string[]; expectTier?: string[] };
-type Verdict = { correct: boolean; language_ok: boolean; grounded: boolean; gap?: boolean; missing?: string; issue: string };
+type Q = { id: string; topic: string; q: string; gold?: string; needs?: string[]; history?: Turn[]; lang?: string; voice?: boolean; must?: string[]; mustNot?: string[]; expectTier?: string[]; mode?: "bagong" };
+type Verdict = { correct: boolean; language_ok: boolean; grounded: boolean; natural?: boolean; gap?: boolean; missing?: string; issue: string };
 type Row = { id: string; topic: string; q: string; voice?: boolean; facts?: string[]; answer: string; tier: string; tokens: number; tokensIn: number; tokensCached: number; costUsd: number; ms: number; checks: string[]; judge: Verdict | null; pass: boolean };
 
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
@@ -23,13 +23,16 @@ const questions = readFileSync(file ?? here(setName === "real" ? "./real.jsonl" 
   .map((l) => JSON.parse(l) as Q)
   .filter((q) => !only || only.some((o) => q.id.includes(o) || q.topic === o));
 
-const FACT_SHEET = readFileSync(here("../data/spu-saig-facts.md"), "utf8");
+const GUEST = questions.some((q) => q.mode === "bagong");
+const FACT_SHEET = GUEST
+  ? `${readFileSync(here("../data/bagong-facts.md"), "utf8")}\n\n${readFileSync(here("../data/bagong-house-rules.md"), "utf8")}`
+  : readFileSync(here("../data/spu-saig-facts.md"), "utf8");
 
 const LANG_NAMES: Record<string, string> = { en: "English", zh: "Chinese", ja: "Japanese", ko: "Korean", other: "the question's language" };
 
 async function judge(llm: Llm, q: Q, a: Answer): Promise<Verdict | null> {
   const expected = q.lang ?? detectLang(q.q);
-  const prompt = `You grade answers from "Tuntun", an AI receptionist for Wuhan and the SAIG competition. Be strict about facts and lenient about style.
+  const prompt = `You grade answers from "Tuntun", ${q.mode === "bagong" ? "the bilingual guest assistant of Bagong House (巴公房子), a historic building in Hankou, Wuhan, that is now a hotel. The facts on file are its sourced history sheet and its guest information sheet (sample house rules the team drafted; treat them as true for this hotel)" : "an AI receptionist for Wuhan and the SAIG competition"}. Be strict about facts and lenient about style.
 
 FACTS ON FILE (verified fact sheet; the official site wins over the older zip):
 ${FACT_SHEET}
@@ -47,7 +50,10 @@ Rules:
 - With no reference: correct=true if it addresses the visitor's actual ask with useful, accurate help (facts on file or well-known general knowledge), or says plainly what it does not know and points to a useful next step. correct=false if it dodges what it could answer, gives wrong information, or answers a different question.
 - gap=true if a great local receptionist would have given specific information this answer lacks (named places, times, prices, routes); put what was missing in "missing" (a few words).
 
-Reply with JSON only: {"correct": bool, "grounded": bool, "language_ok": bool, "gap": bool, "missing": "", "issue": "short reason, empty if fine"}`;
+${q.mode === "bagong" ? `- History of the building: grounded=false if it states a date, name, number or event not in the facts on file. Hotel matters: grounded=false if it invents a time, price or service not in the guest information sheet.
+- natural=false only for an English answer that reads like a stiff machine translation or is awkward for a native speaker (unnatural word order, Chinese punctuation, odd literal phrases). Chinese answers: natural=true.
+` : ""}
+Reply with JSON only: {"correct": bool, "grounded": bool, "language_ok": bool,${q.mode === "bagong" ? ' "natural": bool,' : ""} "gap": bool, "missing": "", "issue": "short reason, empty if fine"}`;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const r = await llm.chat(MODELS.judge, [{ role: "user", content: prompt }], { maxTokens: 4000, temperature: 0, json: true, timeoutMs: 150_000 });
@@ -94,7 +100,7 @@ async function main() {
   const queue = [...questions];
   const worker = async () => {
     for (let q = queue.shift(); q; q = queue.shift()) {
-      const a = await ask(deps, { q: q.q, person: `eval-${q.id}`, history: q.history ?? [], withFacts: true, voice: q.voice === true });
+      const a = await ask(deps, { q: q.q, person: `eval-${q.id}`, history: q.history ?? [], withFacts: true, voice: q.voice === true, ...(q.mode ? { mode: q.mode } : {}) });
       const fails = checks(q, a);
       const judged = a.tier !== "guard";
       const v = judged ? await judge(llm, q, a) : null;
@@ -102,6 +108,7 @@ async function main() {
       if (v && !v.correct) fails.push(`judge: ${v.issue || "incorrect"}`);
       if (v && !v.language_ok) fails.push("judge: wrong language");
       if (v && !v.grounded) fails.push(`judge: ungrounded ${v.issue}`);
+      if (v && v.natural === false) fails.push(`judge: English not natural ${v.issue}`);
       if (v?.gap && v.missing) gaps.push({ id: q.id, needs: q.needs ?? [], missing: v.missing });
       rows.push({ id: q.id, topic: q.topic, q: q.q, voice: q.voice === true || undefined, facts: a.facts, answer: a.text, tier: a.tier, tokens: a.usage.in + a.usage.out, tokensIn: a.usage.in, tokensCached: a.usage.cached, costUsd: a.costUsd ?? 0, ms: a.ms, checks: fails, judge: v, pass: fails.length === 0 });
       process.stdout.write(fails.length ? "x" : ".");
@@ -149,7 +156,7 @@ async function main() {
     scores[setName] = { passed, questions: n, at: summary.at, kb: summary.kb, avgCostUsd: summary.avgCostUsd, p50ms: summary.p50ms };
     writeFileSync(scoresPath, JSON.stringify(scores, null, 1));
   }
-  if (!only && !file) {
+  if (!only && (!file || GUEST)) {
     const pct = (x: number) => `${Math.round(x * 1000) / 10}%`;
     const md = [
       `# Tuntun eval`,
@@ -177,7 +184,7 @@ async function main() {
       ``,
     ].join("\n");
     const gapLines = gaps.length ? ["", "## Knowledge gaps (what to add next)", "", ...gaps.map((g) => `- **${g.id}** [${g.needs.join(", ")}]: ${g.missing}`)] : [];
-    writeFileSync(here(setName === "real" ? "./REPORT-real.md" : "./REPORT.md"), md.replace("# Tuntun eval", setName === "real" ? "# Tuntun eval: real visitor questions" : "# Tuntun eval") + gapLines.join("\n") + "\n");
+    writeFileSync(here(setName === "real" ? "./REPORT-real.md" : GUEST ? `./REPORT-${setName}.md` : "./REPORT.md"), md.replace("# Tuntun eval", setName === "real" ? "# Tuntun eval: real visitor questions" : "# Tuntun eval") + gapLines.join("\n") + "\n");
   }
   console.log(JSON.stringify({ ...summary, gaps: gaps.length }, null, 1));
   for (const g of gaps) console.log(`GAP ${g.id} [${g.needs.join(",")}] ${g.missing}`);

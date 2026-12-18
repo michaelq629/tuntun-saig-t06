@@ -109,6 +109,8 @@ export function tripSpeech(trip: Trip, lang: string): string {
 }
 
 export const GREETING: Record<string, string> = {
+  "bagong-en": "Welcome to Bagong House. I'm Tuntun. Ask me about your stay, the building's history or the neighbourhood.",
+  "bagong-zh": "欢迎入住巴公房子，我是豚豚。入住、这栋楼的历史、周边怎么玩，都可以问我。",
   en: "Hi, I'm Tuntun. Ask me anything about Wuhan, the SPU community or SAIG, or tell me how many days you have and I'll plan your trip.",
   zh: "你好，我是豚豚。武汉、数命 SPU 社区、SAIG，想问什么都可以，也可以告诉我你玩几天，我帮你排行程。",
 };

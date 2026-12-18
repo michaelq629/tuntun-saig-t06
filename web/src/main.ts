@@ -1,4 +1,4 @@
-import { AREA_ZH, T, type Lang } from "./i18n.ts";
+import { AREA_ZH, BAGONG, T, type Lang } from "./i18n.ts";
 import { Call, type CallState } from "./voice.ts";
 
 type Citation = { n: number; label: string; url: string };
@@ -19,9 +19,15 @@ type Answer = {
   left?: number;
   speech?: string;
   audio?: string[];
+  handoff?: boolean;
 };
 type Turn = { role: "user" | "assistant"; content: string };
 
+const MODE = document.documentElement.dataset.mode === "bagong" ? "bagong" : null;
+if (MODE) {
+  Object.assign(T.en, BAGONG.en);
+  Object.assign(T.zh, BAGONG.zh);
+}
 const params = new URLSearchParams(location.search);
 const judge = params.has("judge") || localStorage.getItem("tt-judge") === "1";
 if (params.has("judge")) localStorage.setItem("tt-judge", "1");
@@ -185,7 +191,7 @@ function scrollDown() {
 let busy = false;
 
 async function fetchAnswer(q: string, extra: Record<string, unknown> = {}): Promise<Answer> {
-  const res = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q, lang: "auto", history: history.slice(-6), ...extra }) });
+  const res = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q, lang: "auto", history: history.slice(-6), ...(MODE ? { mode: MODE } : {}), ...extra }) });
   if (!res.ok) throw new Error(String(res.status));
   return (await res.json()) as Answer;
 }
@@ -206,6 +212,12 @@ function renderAnswer(q: string, a: Answer) {
     bubble.append(srcs);
   }
   bubble.append(metaLine(a));
+  if (MODE && (a.handoff || /"Front desk" button|Front desk button|“转前台”|转前台/i.test(a.text))) {
+    const b = el("button", "deskbtn", `🛎️ ${t("desk")}`);
+    b.type = "button";
+    b.onclick = () => openDesk();
+    bubble.append(b);
+  }
   msgs.append(bubble);
   if (a.trip?.days.length) msgs.append(tripCard(a.trip));
   history.push({ role: "user", content: q }, { role: "assistant", content: a.text.replace(/\[\d+\]/g, "") });
@@ -276,7 +288,7 @@ function startCall() {
   const started = Date.now();
   captions.replaceChildren();
   caption("bot", t("greet"));
-  void call.start(`/api/tts/greet-${lang}`);
+  void call.start(`/api/tts/greet-${MODE ? `${MODE}-` : ""}${lang}`);
   if (callTimer) clearInterval(callTimer);
   callTimer = window.setInterval(() => {
     const s = Math.floor((Date.now() - started) / 1000);
@@ -334,6 +346,66 @@ for (const f of $$<HTMLFormElement>("[data-form]")) {
     box.value = "";
     fit(box);
     void send(q);
+  };
+}
+// Bagong House: "transfer to front desk". No name, ID or phone field, by design (red line).
+function openDesk() {
+  const dlg = $<HTMLDialogElement>("#desk");
+  if (!dlg) return;
+  const form = $<HTMLFormElement>("form", dlg);
+  form.reset();
+  const lastQ = [...history].reverse().find((h) => h.role === "user")?.content ?? "";
+  $<HTMLTextAreaElement>("textarea", form).value = lastQ;
+  dlg.showModal();
+}
+
+async function sendDesk(room: string, note: string) {
+  go("chat");
+  for (const quick of $$(".quick", msgs)) quick.remove();
+  if (note) msgs.append(el("div", "me", note));
+  const card = el("div", "bot desk-status");
+  const line = el("div", "desk-line", t("deskSent").replace("{room}", room ? (lang === "zh" ? `（${room} 房）` : ` (room ${room})`) : ""));
+  card.append(line);
+  msgs.append(card);
+  scrollDown();
+  try {
+    const res = await fetch("/api/handoff", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ room, note, lang, turns: history.slice(-6) }) });
+    if (!res.ok) throw new Error(String(res.status));
+    const { id } = (await res.json()) as { id: string };
+    let seen = "";
+    const started = Date.now();
+    const poll = window.setInterval(async () => {
+      if (Date.now() - started > 60 * 60_000) return clearInterval(poll);
+      const r = await fetch(`/api/handoff/${id}`).catch(() => null);
+      if (!r?.ok) return;
+      const h = (await r.json()) as { status: string; reply: string };
+      card.dataset.s = h.status;
+      if (h.status === "on-it") line.textContent = t("deskOnIt");
+      if (h.status === "done") line.textContent = t("deskDone");
+      if (h.reply && h.reply !== seen) {
+        seen = h.reply;
+        const reply = el("div", "bot staff");
+        reply.append(el("b", undefined, `🛎️ ${t("deskReply")}`), el("div", undefined, h.reply));
+        msgs.append(reply);
+        scrollDown();
+      }
+      if (h.status === "done") clearInterval(poll);
+    }, 3000);
+  } catch {
+    line.textContent = t("deskErr");
+  }
+}
+
+if (MODE) {
+  for (const b of $$("[data-desk]")) b.onclick = () => openDesk();
+  const dlg = $<HTMLDialogElement>("#desk");
+  const form = $<HTMLFormElement>("form", dlg);
+  $("[data-cancel]", dlg).onclick = () => dlg.close();
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    dlg.close();
+    void sendDesk(String(data.get("room") ?? "").trim(), String(data.get("note") ?? "").trim());
   };
 }
 if (judge) document.body.append(el("div", "judge", "judge mode"));

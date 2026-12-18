@@ -226,8 +226,9 @@ export class Knowledge {
     this.kb = kb;
     this.byId = new Map(kb.facts.map((f) => [f.id, f]));
     this.speller = new Speller([...kb.facts.map((f) => f.text), ...kb.faq.flatMap((e) => [...e.questions, e.answer])]);
+    // Bagong House facts are pinned whole in guest mode and kept out of search, so the main chat is unchanged.
     this.factIndex = new Index(
-      kb.facts.flatMap((f) => {
+      kb.facts.filter((f) => f.topic !== "bagong").flatMap((f) => {
         const parts = f.text.split(/(?<=[.。;；!?！？])\s+/).filter((x) => x.trim());
         const weight = f.id.startsWith("amapi-") ? 1 : /^(d|dz|dp|dpl|dph|dpm|xhs|amap)-/.test(f.id) ? 1 : 1.3;
         const docs = [{ id: f.id, text: `${f.topic} ${f.text}`, weight }];

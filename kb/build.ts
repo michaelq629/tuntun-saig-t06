@@ -938,6 +938,38 @@ function places(): Place[] {
   return seed.filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon));
 }
 
+const RULES: Source = { label: "Bagong House guest information sheet (sample house rules drafted for this demo)", url: "https://tuntun.michaelque.com/bagong-rules.html" };
+
+// Bagong House (巴公房子) guest-assistant facts: the sourced history sheet and the drafted house rules.
+// Topic "bagong", never core: the main Tuntun chat is unchanged; the guest mode pins them.
+export function parseBagongSheet(md: string): Fact[] {
+  const named = new Map<string, Source>();
+  for (const m of md.matchAll(/\[(src:[\w-]+)\]\s*=\s*(https?:\/\/[^\s;]+)\s*(?:\(([^)]*)\))?/g)) {
+    const url = m[2] ?? "";
+    const u = new URL(url);
+    const wiki = u.hostname.endsWith("wikipedia.org") ? `Wikipedia: ${decodeURIComponent(u.pathname.split("/").pop() ?? "").replace(/_/g, " ")}` : "";
+    named.set(m[1] ?? "", { label: wiki || (m[3] ? `${m[3]}` : u.hostname.replace(/^www\./, "")), url });
+  }
+  const facts: Fact[] = [];
+  let section = "";
+  for (const raw of md.split("\n")) {
+    const line = raw.trim();
+    const h = line.match(/^##\s+(.*)/);
+    if (h) section = h[1] ?? "";
+    if (h || !line.startsWith("- ") || /not found|sources?$/i.test(section)) continue;
+    const tags = [...line.matchAll(/\[((?:src:)?[\w-]+)\]/g)].map((m) => m[1] ?? "");
+    const sources = [...new Map(tags.map((t) => (t === "rules" ? RULES : named.get(t))).filter((x): x is Source => Boolean(x)).map((x) => [x.url, x])).values()];
+    if (/^`?\[src:/.test(line.slice(2)) || !sources.length) continue;
+    const text = line.slice(2).replace(/\s*\[(?:src:)?[\w-]+\]/g, "").replace(/\*\*/g, "").replace(/`/g, "").trim();
+    if (text) facts.push({ id: `bagong-${hash(text)}`, topic: "bagong", text, sources });
+  }
+  return facts;
+}
+
+export function bagongFacts(): Fact[] {
+  return ["data/bagong-facts.md", "data/bagong-house-rules.md"].filter((f) => existsSync(root(f))).flatMap((f) => parseBagongSheet(readFileSync(root(f), "utf8")));
+}
+
 function placeFacts(ps: Place[]): Fact[] {
   return ps.map((p) => ({
     id: `place-${p.id}`,
@@ -951,7 +983,7 @@ export function build(): KB {
   const sheet = parseFactSheet(readFileSync(root("data/spu-saig-facts.md"), "utf8"));
   const curated = places();
   const ps = [...curated, ...dianpingPlaces()];
-  const facts = [...sheet, ...placeFacts(curated), ...dianpingFacts(), ...amapFacts(curated), ...amapApiFacts(curated), ...xhsFacts(), ...dellFacts()];
+  const facts = [...sheet, ...placeFacts(curated), ...dianpingFacts(), ...amapFacts(curated), ...amapApiFacts(curated), ...xhsFacts(), ...dellFacts(), ...bagongFacts()];
   const faq = existsSync(root("kb/faq.json")) ? (JSON.parse(readFileSync(root("kb/faq.json"), "utf8")) as FaqEntry[]) : [];
   const body = JSON.stringify({ facts, places: ps, faq });
   return { version: hash(body, 10), builtAt: new Date().toISOString(), facts, places: ps, faq };

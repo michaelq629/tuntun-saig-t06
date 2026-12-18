@@ -12,6 +12,7 @@
     "dev:web": "vite web",
     "build": "vite build web && node --import tsx kb/build.ts",
     "kb": "node --import tsx kb/build.ts",
+    "kb:bagong": "node --import tsx kb/add-bagong.ts",
     "start": "node --env-file-if-exists=.env --import tsx server/index.ts",
     "test": "node --import tsx --test server/*.test.ts",
     "eval": "node --env-file-if-exists=.env --import tsx eval/run.ts",

@@ -1,6 +1,6 @@
 import type { Source } from "./kb.ts";
 
-export type Tier = "faq" | "cache" | "planner" | "fast" | "smart" | "fallback" | "capped" | "guard" | "clarify";
+export type Tier = "faq" | "cache" | "planner" | "fast" | "smart" | "fallback" | "capped" | "guard" | "clarify" | "handoff";
 
 export type Citation = { n: number; label: string; url: string };
 
@@ -58,6 +58,7 @@ export type Answer = {
   trip?: Trip;
   kbVersion: string;
   facts?: string[];
+  handoff?: boolean;
 };
 
 export type Turn = { role: "user" | "assistant"; content: string };

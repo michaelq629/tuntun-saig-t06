@@ -12,11 +12,13 @@ import { Caps, capConfigFromEnv } from "./caps.ts";
 import { ipGroup, validIp } from "./ip.ts";
 import { loadKnowledge } from "./kb.ts";
 import { llmFromEnv } from "./llm.ts";
+import { Handoffs, redactIds } from "./handoff.ts";
+import { loadSheet } from "./sheet.ts";
 import { Stats } from "./stats.ts";
 import { GREETING, baseLang, speechParts, speechSeconds, spoken, tripSpeech, ttsLang, voiceFromEnv, wavSeconds, type Voice } from "./voice.ts";
 import type { Turn } from "./types.ts";
 
-export function createApp(deps: Deps, voice: Voice | null = null) {
+export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Handoffs = new Handoffs(":memory:")) {
   const app = new Hono();
   type Spoken = { parts: string[]; lang: string; person: string; at: number };
   const speech = new Map<string, Spoken>();
@@ -86,17 +88,18 @@ export function createApp(deps: Deps, voice: Voice | null = null) {
   );
 
   app.post("/api/chat", async (c) => {
-    const body = (await c.req.json().catch(() => null)) as { q?: unknown; lang?: string; history?: Turn[]; voice?: boolean; speakLang?: string } | null;
+    const body = (await c.req.json().catch(() => null)) as { q?: unknown; lang?: string; history?: Turn[]; voice?: boolean; speakLang?: string; mode?: string } | null;
     if (!body || typeof body !== "object" || Array.isArray(body)) return c.json({ error: "bad json" }, 400);
     if (typeof body.q !== "string") return c.json({ error: "q must be a string" }, 400);
     const q = body.q;
     if (!q.trim()) return c.json({ error: "empty" }, 400);
-    const history = Array.isArray(body.history)
-      ? body.history.filter((h) => h && (h.role === "user" || h.role === "assistant") && typeof h.content === "string")
-      : [];
+    const mode = body.mode === "bagong" ? "bagong" : undefined;
+    const history = (Array.isArray(body.history) ? body.history.filter((h) => h && (h.role === "user" || h.role === "assistant") && typeof h.content === "string") : []).map((h) =>
+      mode ? { ...h, content: redactIds(h.content) } : h,
+    );
     const p = person(c);
     const ip = ipOf(c);
-    const answer = await ask(deps, { q, lang: body.lang, history, person: p, ip, voice: body.voice === true });
+    const answer = await ask(deps, { q, lang: body.lang, history, person: p, ip, voice: body.voice === true, ...(mode ? { mode } : {}) });
     if (body.voice !== true || !voice) return c.json({ ...answer, left: deps.caps.check(p, ip).left });
     const lang = baseLang(answer.tier === "planner" || answer.tier === "faq" ? answer.lang : (body.speakLang ?? answer.lang)) || answer.lang;
     const say = answer.trip?.days.length
@@ -140,10 +143,10 @@ export function createApp(deps: Deps, voice: Voice | null = null) {
     if (!voice) return c.json({ error: "voice off" }, 503);
     const id = c.req.param("id");
     const part = Number(c.req.param("part") ?? 0);
-    const greet = /^greet-(en|zh)$/.exec(id);
+    const greet = /^greet-((?:bagong-)?(?:en|zh))$/.exec(id);
     const p = person(c);
     const ip = ipOf(c);
-    const item = greet ? { parts: [GREETING[greet[1] ?? "en"] ?? ""], lang: greet[1] ?? "en", person: p } : speech.get(id);
+    const item = greet ? { parts: [GREETING[greet[1] ?? "en"] ?? ""], lang: (greet[1] ?? "en").replace("bagong-", ""), person: p } : speech.get(id);
     const text = item?.parts[part];
     if (!item || item.person !== p || !text) return c.json({ error: "not found" }, 404);
     if (greet) {
@@ -152,7 +155,7 @@ export function createApp(deps: Deps, voice: Voice | null = null) {
       deps.caps.consumeVoice(p, cost, ip);
     }
     try {
-      const audio = await audioFor(greet ? `greet/${item.lang}` : `${id}/${part}`, text, item.lang);
+      const audio = await audioFor(greet ? `greet/${greet[1]}` : `${id}/${part}`, text, item.lang);
       if (!audio) return c.json({ error: "voice off" }, 503);
       return c.body(audio, 200, { "content-type": "audio/mpeg", "cache-control": "private, max-age=900" });
     } catch (e) {
@@ -168,6 +171,33 @@ export function createApp(deps: Deps, voice: Voice | null = null) {
     return c.json({ ok: true });
   });
 
+  // Bagong House: "transfer to front desk". Guests create a request and poll its status;
+  // the front desk screen lists requests and answers them. FRONTDESK_KEY, when set, guards the staff side.
+  app.post("/api/handoff", async (c) => {
+    const body = (await c.req.json().catch(() => null)) as Record<string, unknown> | null;
+    if (!body || typeof body !== "object") return c.json({ error: "bad json" }, 400);
+    const h = handoffs.create(body, person(c));
+    return c.json({ id: h.id, status: h.status, room: h.room });
+  });
+  app.get("/api/handoff/:id", (c) => {
+    const h = handoffs.get(c.req.param("id"));
+    if (!h || h.person !== person(c)) return c.json({ error: "not found" }, 404);
+    return c.json({ id: h.id, status: h.status, reply: h.reply });
+  });
+  const staff = (c: Context) => !process.env.FRONTDESK_KEY || c.req.header("x-frontdesk-key") === process.env.FRONTDESK_KEY || c.req.query("key") === process.env.FRONTDESK_KEY;
+  app.get("/api/frontdesk", (c) => {
+    if (!staff(c)) return c.json({ error: "staff only" }, 401);
+    return c.json({ requests: handoffs.list().map(({ person: _p, ...h }) => h) });
+  });
+  app.post("/api/frontdesk/:id", async (c) => {
+    if (!staff(c)) return c.json({ error: "staff only" }, 401);
+    const body = (await c.req.json().catch(() => ({}))) as Record<string, unknown>;
+    const h = handoffs.update(c.req.param("id"), body);
+    if (!h) return c.json({ error: "not found" }, 404);
+    const { person: _p, ...out } = h;
+    return c.json(out);
+  });
+
   app.get("/api/stats", (c) => {
     let quality: unknown = {};
     try {
@@ -177,6 +207,10 @@ export function createApp(deps: Deps, voice: Voice | null = null) {
     }
     return c.json({ ...(deps.stats?.summary() ?? {}), caps: deps.caps.config, kb: deps.know.kb.version, quality });
   });
+
+  app.get("/bagong-rules.html", (c) => c.html(loadSheet(new URL("../", import.meta.url))));
+  app.get("/bagong", (c) => c.redirect("/bagong.html"));
+  app.get("/frontdesk", (c) => c.redirect(`/frontdesk.html${c.req.query("key") ? `?key=${encodeURIComponent(c.req.query("key") ?? "")}` : ""}`));
 
   app.use("/*", serveStatic({ root: "./web/dist" }));
 
@@ -192,7 +226,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     caps: new Caps(capConfigFromEnv()),
     stats: new Stats(),
   };
-  const fetch = createApp(deps, voiceFromEnv()).fetch;
+  const fetch = createApp(deps, voiceFromEnv(), new Handoffs()).fetch;
   const ready = (where: string) => console.log(`tuntun on ${where} kb=${know.kb.version} facts=${know.kb.facts.length} places=${know.kb.places.length}`);
   const sock = process.env.TUNTUN_SOCKET;
   if (sock) {

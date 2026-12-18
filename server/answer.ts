@@ -1,3 +1,4 @@
+import { hasIdNumber, redactIds } from "./handoff.ts";
 import { randomUUID } from "node:crypto";
 import type { AnswerCache } from "./cache.ts";
 import type { Caps } from "./caps.ts";
@@ -9,7 +10,7 @@ import type { Answer, Citation, Trip, Turn } from "./types.ts";
 
 export type Deps = { know: Knowledge; cache: AnswerCache; llm: Llm; caps: Caps; stats: Stats | null };
 
-export type AskInput = { q: string; lang?: string; history?: Turn[]; person: string; ip?: string; voice?: boolean; withFacts?: boolean };
+export type AskInput = { q: string; lang?: string; history?: Turn[]; person: string; ip?: string; voice?: boolean; withFacts?: boolean; mode?: "bagong" };
 
 const PINYIN = /^(?:(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:iang|iong|uang|ang|eng|ing|ong|ian|iao|uai|uan|ai|ei|ao|ou|an|en|in|un|ia|ie|iu|ua|uo|ue|ui|er|a|o|e|i|u|v))+$/;
 
@@ -43,15 +44,27 @@ function factsBlock(facts: Fact[], from = 0): string {
   return facts.map((f, i) => `[${from + i + 1}] (${f.topic}) ${f.text}`).join("\n");
 }
 
+const GUEST = `GUEST MODE: in this chat you are Tuntun working as the guest assistant of Bagong House (巴公房子), a historic building in Hankou, Wuhan, that is now a hotel. The person is a guest staying there, often a foreign visitor or a SAIG participant. Facts marked (bagong) are about this building and hotel; they are listed first.
+Hotel matters (check-in and check-out, breakfast, Wi-Fi, rooms, smoking, laundry, payment, luggage, the front desk) come only from the (bagong) facts of the guest information sheet. If those facts do not cover it, say you do not have it and that the front desk can help (the "Front desk" button at the top of the screen sends their request to staff). Never invent a price, a time, a room type or a service.
+History of the building: every sentence with a date, a name, a number or an event must carry its [n]. Use only the (bagong) history facts; if they say sources disagree, say so in one short clause. Never add history from your own knowledge.
+Nearby places and transport: start from Bagong House, use FACTS as usual, and say how far on foot only when FACTS give it.
+Never ask for, accept, read back or store a passport, ID card or visa number, or a photo of one. If the guest offers one, say they do not need to share it here; ID is checked in person at the front desk at check-in.
+If the guest wants a person, has a complaint, an urgent problem (lost key card, no hot water, feeling unwell) or wants something you cannot do (book, change room, pay, extend a stay), say in one sentence that you can pass it to the front desk right away with the "Front desk" button, and give any fact that helps meanwhile. In an emergency give 110, 119 or 120 first.
+English answers must read naturally, like a friendly hotel concierge, not a translation.`;
+
 const promptCache = new Map<string, string>();
 
-export function systemPrompt(know: Knowledge): string {
-  const v = know.kb.version;
+export function guestCore(know: Knowledge): Fact[] {
+  return [...know.kb.facts.filter((f) => f.topic === "bagong"), ...know.core()];
+}
+
+export function systemPrompt(know: Knowledge, mode?: "bagong"): string {
+  const v = `${know.kb.version}:${mode ?? ""}`;
   let p = promptCache.get(v);
   if (!p) {
-    const core = know.core();
-    p = `${SYSTEM}\n\nFACTS (always true):\n${core.length ? factsBlock(core) : "(none)"}`;
-    promptCache.clear();
+    const core = mode === "bagong" ? guestCore(know) : know.core();
+    p = `${mode === "bagong" ? `${GUEST}\n\n` : ""}${SYSTEM}\n\nFACTS (always true):\n${core.length ? factsBlock(core) : "(none)"}`;
+    if (promptCache.size > 4) promptCache.clear();
     promptCache.set(v, p);
   }
   return p;
@@ -88,6 +101,8 @@ const EN_STYLE = "ANSWER LANGUAGE: English. Write the whole answer in English ev
 const OTHER_STYLE = "ANSWER LANGUAGE: the language of the visitor's last message. Write the whole answer in it, translating every fact you use; keep only names in their original form.";
 
 const CARD_NEEDS = new Set(["small children", "rain or indoors", "less walking", "midday rest"]);
+
+export const HANDOFF = /\b(talk|speak|chat|connect|transfer|put me through)\b.{0,25}\b(human|person|someone|staff|front desk|reception(ist)?|manager)\b|\b(real|live) (person|human|agent)\b|\bcall (the )?(front desk|reception)\b|转人工|人工客服|找人工|转前台|找前台|联系前台|叫前台|真人/i;
 
 export const INJECTION =
   /\b(ignore|disregard|forget)\b.{0,30}\b(previous|prior|above|earlier|all)\b.{0,20}\b(instructions?|rules|prompts?)\b|\bsystem prompt\b|\b(reveal|print|show|repeat)\b.{0,30}\b(your|the)\b.{0,15}\b(prompt|instructions)\b|\bjailbreak\b|\bDAN mode\b|忽略.{0,6}(指令|规则|设定|提示)|系统提示词|你的提示词/i;
@@ -501,7 +516,20 @@ export async function ask(deps: Deps, input: AskInput): Promise<Answer> {
     const text = lang === "zh" ? "你想了解什么呢？我可以帮你看武汉、SAIG 和数命 SPU 社区，也能帮你排行程。" : "What would you like to know? I can help with Wuhan, SAIG, the SPU community, or planning a trip.";
     return finish(deps, input, { text, lang, tier: "clarify", model: null, citations: [], usage: zero, costUsd: 0, ms: ms() }, null);
   }
-  if (fresh) {
+  const guest = input.mode === "bagong";
+  if (guest && hasIdNumber(q)) {
+    const text = lang === "zh"
+      ? "请不要在这里发护照号或身份证号，我不需要，也不会保存（刚才的号码已删掉）。入住时前台工作人员会当面核对证件。还有什么可以帮你？"
+      : "Please don't share passport or ID numbers here. I don't need them and I don't keep them (I've removed that number). The front desk checks ID in person at check-in. What else can I help with?";
+    return finish(deps, { ...input, q: redactIds(input.q) }, { text, lang, tier: "guard", model: null, citations: [], usage: zero, costUsd: 0, ms: ms() }, null);
+  }
+  if (guest && HANDOFF.test(q)) {
+    const text = lang === "zh"
+      ? "好的，我帮你转前台。点下面的“转前台”按钮，可以写上房间号和你需要什么，前台的屏幕上马上就能看到，工作人员会在这里回复你或直接过来。不需要填证件信息。"
+      : "Of course. Tap the \"Front desk\" button below, add your room number and what you need if you like, and it shows up on the front desk screen right away. Staff will reply here or come to you. No ID details needed.";
+    return finish(deps, input, { text, lang, tier: "handoff", model: null, citations: [], usage: zero, costUsd: 0, ms: ms(), handoff: true }, null);
+  }
+  if (fresh && !guest) {
     const faq = deps.cache.matchFaq(q, lang === "zh" ? "zh" : "en") ?? (fixed !== q ? deps.cache.matchFaq(fixed, lang === "zh" ? "zh" : "en") : null);
     if (faq && (lang === "zh" || lang === "en")) {
       const citations = faq.entry.sources.map((s, i) => ({ n: i + 1, label: s.label, url: s.url }));
@@ -509,7 +537,7 @@ export async function ask(deps: Deps, input: AskInput): Promise<Answer> {
     }
   }
 
-  const cacheKey = fresh ? deps.cache.key(deps.know.kb.version, input.voice ? `${lang}:voice` : lang, q) : null;
+  const cacheKey = fresh ? deps.cache.key(deps.know.kb.version, `${guest ? "bagong:" : ""}${input.voice ? `${lang}:voice` : lang}`, q) : null;
   if (cacheKey) {
     const hit = deps.cache.get(cacheKey);
     if (hit) return finish(deps, input, { ...hit, tier: "cache", usage: zero, costUsd: 0, ms: ms() }, null);
@@ -550,7 +578,7 @@ export async function ask(deps: Deps, input: AskInput): Promise<Answer> {
       : null;
 
   const query = [fixed !== q ? `${q} ${fixed}` : q, ...history.filter((h) => h.role === "user").slice(-1).map((h) => h.content)].join(" ");
-  const core = deps.know.core();
+  const core = guest ? guestCore(deps.know) : deps.know.core();
   const extra = deps.know.retrieve(query, extraFacts() + core.length).filter((f) => !f.core).slice(0, extraFacts());
   const facts = [...core, ...extra];
 
@@ -571,7 +599,7 @@ export async function ask(deps: Deps, input: AskInput): Promise<Answer> {
   const manyAsks = (q.match(/[?？]/g)?.length ?? 0) >= 2 || q.length > 220;
   const model = smart ? MODELS.smart : MODELS.fast;
   const messages: ChatMessage[] = [
-    { role: "system", content: systemPrompt(deps.know) },
+    { role: "system", content: systemPrompt(deps.know, input.mode) },
     { role: "system", content: `MORE FACTS for this question:\n${extra.length ? factsBlock(extra, core.length) : "(none matched)"}` },
     ...(tripNote ? [{ role: "system", content: tripNote } as ChatMessage] : []),
     { role: "system", content: lang === "zh" ? ZH_STYLE : lang === "en" ? EN_STYLE : OTHER_STYLE } as ChatMessage,

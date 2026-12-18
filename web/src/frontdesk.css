@@ -1,0 +1,22 @@
+:root{--bg:#F6F7F9;--card:#fff;--ink:#0B1B33;--muted:#5E6B80;--line:#E7EAF0;--navy:#081A3A;--warn:#FFF1E6;--warnInk:#9A4A00;--ok:#F1FBF4;--okInk:#16733A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;background:var(--navy);color:#fff}
+header b{display:block;font-size:18px}header span{font-size:13px;opacity:.75}
+.count{background:#fff;color:var(--navy);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;opacity:1!important;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:16px;display:grid;gap:12px}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.req{background:var(--card);border:1px solid var(--line);border-left:6px solid #F59E0B;border-radius:16px;padding:14px 16px}
+.req[data-s="on-it"]{border-left-color:#22C55E}.req[data-s="done"]{border-left-color:var(--line);opacity:.65}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.room{font-size:20px;font-weight:800}.when{font-size:13px;color:var(--muted)}
+.st{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--warn);color:var(--warnInk)}
+.req[data-s="on-it"] .st{background:var(--ok);color:var(--okInk)}.req[data-s="done"] .st{background:var(--bg);color:var(--muted)}
+.note{font-size:16px;margin:8px 0;line-height:1.4}
+details{font-size:13.5px;color:var(--muted);margin:6px 0}details p{margin:4px 0;line-height:1.4}details b{color:var(--ink)}
+.sent{font-size:14px;background:var(--ok);color:var(--okInk);border-radius:10px;padding:8px 10px;margin:8px 0}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.act input{flex:1 1 220px;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px}
+.act button{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--bg);color:var(--ink)}
+.act button.main{background:var(--navy);color:#fff}
+@media (max-width:420px){header{padding:14px 16px}main{padding:12px}}

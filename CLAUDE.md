@@ -2,7 +2,7 @@
 
 We are building a narrow B2B agent for a hackathon. Every agent and subagent follows these rules exactly.
 
-**The one job:** _TBD — fill in once defined._
+**The one job:** SAIG order #32 — Bagong House (巴公房子) bilingual guest assistant: zh/en Q&A on check-in, facilities, nearby and transport; the building's history with a source on every fact; one-tap transfer to the front desk. Red line: never collect guest ID/passport info.
 
 1. **One job only.** Do not expand scope. If a task isn't the one job, don't do it.
 2. **Prove your work.** Every report shows the input, the output, and a short test result. Never just say "done".
