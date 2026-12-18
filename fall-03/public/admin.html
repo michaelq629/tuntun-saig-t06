@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Prompt log · #03">提示记录 · #03</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/fall.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%221%22 y=%221%22 width=%2214%22 height=%2214%22 rx=%224%22 fill=%22%23F2545B%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><i class="mark"></i><span data-en="Fall Alert">倒地提示</span><small data-en="#03 · Jiang’an Police">#03 · 江岸区公安分局</small></a>
+  <nav class="seg">
+    <a href="/" data-en="Detect">识别</a>
+    <a href="/admin" class="cur" data-en="Prompts">提示记录</a>
+    <a href="/guide" data-en="Guide">说明</a>
+  </nav>
+  <div class="actions"><button id="btnLang" class="pill" title="Switch language / 切换语言">EN</button></div>
+</header>
+<p class="redline" data-en="Every result is only a prompt for human review — the system never decides or acts. No face recognition, no identity: only body-joint geometry. Runs offline on this machine.">所有结果只是“提示”，进入人工复核，系统不自动定性、不自动处置。不做人脸识别、不做身份比对，只用人体关节点的几何位置。全部在本机离线运行。</p>
+<main class="doc">
+  <h1 class="pagetitle" data-en="Prompt log">提示记录</h1>
+  <p class="lead" data-en="Every prompt this system created, newest first. Confirming, dismissing and sending someone happen on the unified alert board by duty officers; this system never acts on its own.">本系统生成的全部提示，最新的在前。确认、排除误报、派人到场由值班民警在统一预警看板上完成，本系统不自动处置。</p>
+  <div class="numbers sum" id="sum"></div>
+  <div class="filters seg" id="filters">
+    <button data-f="" class="on" data-en="All">全部</button>
+    <button data-f="red" data-en="Red">红色</button>
+    <button data-f="orange" data-en="Orange">橙色</button>
+  </div>
+  <button class="pill" id="btnCsv" data-en="Export CSV">导出 CSV</button>
+  <div class="sheet"><table class="log"><thead><tr>
+    <th data-en="Time">时间</th><th data-en="Snapshot">截图</th><th data-en="Camera / place">摄像头 / 地点</th><th data-en="Down for">倒地时长</th><th data-en="Level">等级</th><th data-en="Confidence">置信度</th><th data-en="Status">状态</th><th data-en="Board">看板</th>
+  </tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<script type="module" src="/admin.js"></script>
+</body>
+</html>

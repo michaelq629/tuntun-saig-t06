@@ -1,0 +1,12 @@
+# 运行时依赖与数据
+node_modules
+data/
+data-staging/
+*.log
+# 模型权重与测试图片是构建产物（scripts/fetch-models.sh、scripts/gen-sequences.mjs），不进 git；index.json 标签进 git
+models/*.onnx
+samples/**/*.jpg
+eval/videos/
+eval/dets.json
+eval/edge/
+shots/_*

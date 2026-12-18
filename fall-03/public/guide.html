@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Guide · #03">说明 · #03</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/fall.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%221%22 y=%221%22 width=%2214%22 height=%2214%22 rx=%224%22 fill=%22%23F2545B%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><i class="mark"></i><span data-en="Fall Alert">倒地提示</span><small data-en="#03 · Jiang’an Police">#03 · 江岸区公安分局</small></a>
+  <nav class="seg">
+    <a href="/" data-en="Detect">识别</a>
+    <a href="/admin" data-en="Prompts">提示记录</a>
+    <a href="/guide" class="cur" data-en="Guide">说明</a>
+  </nav>
+  <div class="actions"><button id="btnLang" class="pill" title="Switch language / 切换语言">EN</button></div>
+</header>
+<p class="redline" data-en="Every result is only a prompt for human review — the system never decides or acts. No face recognition, no identity: only body-joint geometry. Runs offline on this machine.">所有结果只是“提示”，进入人工复核，系统不自动定性、不自动处置。不做人脸识别、不做身份比对，只用人体关节点的几何位置。全部在本机离线运行。</p>
+<main class="doc">
+  <h1 class="pagetitle" data-en="Guide">说明</h1>
+  <p class="lead" data-en="One page: what it detects, how a prompt is decided, which models and licences, measured results, edge cases, hardware and rollout.">一页说明：识别什么、提示怎样判定、用了哪些模型与许可证、实测结果、边界测试、硬件要求与实施步骤。</p>
+  <div class="prose">
+    <h2 data-en="How it works">工作原理</h2>
+    <ol class="flow">
+      <li><b data-en="Frames">图片序列</b><span data-en="1 frame per second with timestamps (sample or upload)">每秒 1 帧，带时间（示例或上传）</span></li>
+      <li><b data-en="RTMO-s pose">RTMO-s 姿态</b><span data-en="One ONNX pass: person boxes + 17 body joints, on this CPU">一次 ONNX 推理：人框 + 17 个关节点，本机 CPU</span></li>
+      <li><b data-en="Posture">姿态判定</b><span data-en="Torso angle, leg angle, hip-to-foot drop, box shape → stand / sit / squat / bend / lying">躯干角、腿角、髋到脚落差、框形状 → 站 / 坐 / 蹲 / 弯腰 / 躺地</span></li>
+      <li><b data-en="Track">跟踪</b><span data-en="Same person across frames by box centre">按框中心把同一个人连起来</span></li>
+      <li><b data-en="2-frame confirm">2 帧确认</b><span data-en="Lying in 2 frames in a row starts the timer">连续 2 帧躺地才开始计时</span></li>
+      <li><b data-en="Hold ≥ 10 s">持续 ≥10 秒</b><span data-en="Adjustable; sitting / squatting never time">可调；坐、蹲永不计时</span></li>
+      <li><b data-en="Prompt">提示</b><span data-en="Screenshot, time, camera place; awaiting human review">截图、时间、摄像头位置；待人工复核</span></li>
+      <li><b data-en="#10 board">#10 看板</b><span data-en="Sent to the unified alert board">推送到统一预警看板</span></li>
+    </ol>
+    <h2 data-en="How “on the ground” is decided">怎样算“倒地”</h2>
+    <p data-en="Only joint geometry is used, never the face. A person counts as lying only when the torso (shoulders→hips) is at least 55° from vertical AND the legs (hips→ankles) at least 45°. Bending to tie a shoelace or crouching for a photo can tilt the torso, but the legs stay upright on the ground, so they never count; sitting and squatting keep the torso upright. When the legs are hidden (occlusion, far away) the box shape (wider than tall) stands in, with lower confidence. A prompt needs the same person lying in 2 frames in a row and then for at least the set time (10 s by default).">只用关节点的几何位置，不看脸。只有躯干（肩→髋）与竖直方向夹角 ≥55° <b>并且</b>腿（髋→踝）夹角 ≥45° 才算躺地。弯腰系鞋带、蹲拍照时躯干可能前倾，但腿仍竖着撑地，所以不算；坐、蹲时躯干是竖的。腿被挡住（遮挡、太远）时改看人框宽高比（横的比竖的宽），可信度打折。同一个人连续 2 帧躺地才开始计时，持续满设定时间（默认 10 秒）才提示。</p>
+    <h2 data-en="Self-test results">准确率自测结果</h2>
+    <div id="results"><p class="hint" data-en="Loading…">读取中…</p></div>
+    <h2 data-en="Edge cases">边界测试</h2>
+    <div id="edge"><p class="hint" data-en="Loading…">读取中…</p></div>
+    <h2 data-en="Models and licences">模型与许可证</h2>
+    <table>
+      <tr><th data-en="Part">部分</th><th data-en="What">内容</th><th data-en="Licence">许可证</th></tr>
+      <tr><td data-en="Pose model">姿态模型</td><td data-en="RTMO-s (OpenMMLab MMPose), body7-trained, official ONNX export, input 640×640, 17 COCO joints; boxes + joints in one pass">RTMO-s（OpenMMLab MMPose），body7 数据训练，官方 ONNX，输入 640×640，17 个 COCO 关节点；人框与关节一次推理</td><td>Apache-2.0</td></tr>
+      <tr><td data-en="Runtime">推理</td><td data-en="ONNX Runtime on the CPU of this machine; no network at runtime">ONNX Runtime，本机 CPU，运行时不联网</td><td>MIT</td></tr>
+      <tr><td data-en="Test sequences">测试序列</td><td data-en="AI-generated at build time with xAI Grok Imagine video (scripts/gen-sequences.mjs); no real surveillance footage, no real people">构建时用 xAI Grok Imagine 视频生成（scripts/gen-sequences.mjs）；不含真实监控画面、不含真实人物</td><td data-en="generated for this project">本项目生成</td></tr>
+    </table>
+    <h2 data-en="Hardware">硬件要求</h2>
+    <p data-en="Any Mac with Apple Silicon (8 GB RAM) or a PC with a 4-core x86 CPU and 8 GB RAM; no GPU. About 0.4 GB of memory while running. At 1 frame per second per camera, one 4-core machine keeps up with one camera in real time; for 10 cameras use a 10-core machine or sample every 2 s (the 10 s rule still holds).">任一 Apple Silicon 的 Mac（8 GB 内存），或 4 核 x86、8 GB 内存的电脑，不需要显卡；运行时约占 0.4 GB 内存。每路摄像头每秒 1 帧时，一台 4 核机器可实时处理 1 路；10 路建议 10 核以上，或每 2 秒取 1 帧（10 秒规则仍成立）。</p>
+    <h2 data-en="Code map">代码地图</h2>
+    <table><tr><th data-en="File">文件</th><th data-en="Role">作用</th><th data-en="Key functions">关键函数</th></tr>
+      <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/public/fall.js">public/fall.js</a></td><td data-en="Posture rules and the time rule (shared by browser and self-test)">姿态判定与时序规则（浏览器与自测共用）</td><td><code>classify(), runSequence()</code></td></tr>
+      <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/lib/detect.mjs">lib/detect.mjs</a></td><td data-en="RTMO-s: letterbox, ONNX run, boxes and joints">RTMO-s 推理：缩放、ONNX、人框与关节点</td><td><code>detect()</code></td></tr>
+      <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/server.mjs">server.mjs</a></td><td data-en="HTTP server: samples by name with cache, uploads, prompt API">HTTP 服务：示例按名识别并缓存、上传识别、提示接口</td><td><code>/api/analyze, /api/alerts</code></td></tr>
+      <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/lib/alerts.mjs">lib/alerts.mjs</a></td><td data-en="Store prompts, forward to the #10 board">保存提示并推送到 #10 看板</td><td><code>createAlert()</code></td></tr>
+      <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/public/app.js">public/app.js</a></td><td data-en="Main page: play, status, prompts">识别页：播放、状态、提示</td><td><code>recompute(), firePrompt()</code></td></tr>
+      <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/public/scene.js">public/scene.js</a></td><td data-en="Skeleton overlay, non-overlapping labels, snapshot">骨架叠加、不重叠标签、截图</td><td><code>drawScene(), snapshot()</code></td></tr>
+      <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/public/judge.js">public/judge.js</a></td><td data-en="Judge demo: runs each acceptance line">评审演示：逐条运行验收标准</td><td><code>STEPS</code></td></tr>
+      <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/scripts/eval.mjs">scripts/eval.mjs</a></td><td data-en="Recall / false-prompt / latency self-test">召回、误报、时延自测</td><td><code>score()</code></td></tr>
+      <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/scripts/gen-sequences.mjs">scripts/gen-sequences.mjs</a></td><td data-en="Build-time AI test sequences">构建时生成 AI 测试序列</td><td><code>SEQUENCES</code></td></tr>
+      <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/tests/">tests/</a></td><td data-en="npm test: posture/time-rule unit tests and API end-to-end">npm test：姿态与时序规则单元测试、接口端到端测试</td><td></td></tr>
+    </table>
+    <h2 data-en="Tools &amp; stack">技术栈与工具</h2>
+    <table><tr><th data-en="Tool">工具</th><th data-en="Used for">用途</th><th data-en="Licence">许可证</th></tr>
+      <tr><td>Node.js 22</td><td data-en="Runs the service (one command on a Mac: run-mac.sh)">运行服务（Mac 上 run-mac.sh 一条命令启动）</td><td>MIT</td></tr>
+      <tr><td>onnxruntime-node</td><td data-en="On-device CPU inference">本机 CPU 推理</td><td>MIT</td></tr>
+      <tr><td>RTMO-s (MMPose)</td><td data-en="Multi-person pose model">多人姿态模型</td><td>Apache-2.0</td></tr>
+      <tr><td>jpeg-js</td><td data-en="JPEG decoding on the server">服务器端 JPEG 解码</td><td>BSD-3-Clause</td></tr>
+      <tr><td>xAI Grok Imagine</td><td data-en="Build time only: AI test videos; never called at runtime">只在构建时生成测试视频，运行时不调用</td><td>—</td></tr>
+      <tr><td>ffmpeg</td><td data-en="Build time: frames from video, edge-case renders">构建时视频抽帧、边界条件合成</td><td>LGPL</td></tr>
+      <tr><td>playwright-core</td><td data-en="Browser tests and screenshots">浏览器自动测试与截图</td><td>Apache-2.0</td></tr>
+      <tr><td>node:test</td><td data-en="Unit and API tests">单元与接口测试</td><td>MIT</td></tr>
+    </table>
+    <p data-en="Built in-house for this order: the posture rules and time rule, the skeleton overlay with non-overlapping labels, the judge demo panel, the recall/false-prompt evaluator and the AI test-sequence generator. Written with AI coding assistance (Claude); all code is covered by automated tests.">为本单自研：姿态判定与时序规则、不重叠标签的骨架叠加、评审演示面板、召回/误报自测程序、AI 测试序列生成。AI 辅助编程（Claude），全部代码经自动化测试。</p>
+    <h2 data-en="Implementation SOP">实施步骤（SOP）</h2>
+    <table><tr><th data-en="Phase">阶段</th><th data-en="Who / what">谁 / 做什么</th><th data-en="Deliverable / check">交付 / 验收</th><th data-en="Time">时间</th></tr>
+      <tr><td data-en="1 Survey">1 勘察</td><td data-en="Bureau + us: list camera points (C01–C10) with place names, angles, night lighting">分局 + 我方：列出摄像头点位（C01–C10）、地点名、角度、夜间照明</td><td data-en="Camera list signed">点位清单签字</td><td data-en="1 day">1 天</td></tr>
+      <tr><td data-en="2 Install">2 安装</td><td data-en="Us: one Mac or x86 PC on the police network, offline; frame grabber at 1 fps">我方：一台 Mac 或 x86 电脑接入公安内网，离线；每秒抽 1 帧</td><td data-en="Health page green, board receives a test prompt">健康检查通过，看板收到测试提示</td><td data-en="half a day">半天</td></tr>
+      <tr><td data-en="3 Set times">3 设定</td><td data-en="Duty officers: hold time per camera (10 s default; shorter at elderly hotspots)">值班民警：按点位设持续时间（默认 10 秒，老人多的点可缩短）</td><td data-en="Settings recorded">设置记录</td><td data-en="half a day">半天</td></tr>
+      <tr><td data-en="4 Trial">4 试运行</td><td data-en="Both: 2 weeks; officers mark each prompt true/false on the board; we tune">双方：2 周；民警在看板上标注每条提示真假，我方调参</td><td data-en="Recall ≥85%, false ≤10% on staged tests">现场演练召回 ≥85%、误报 ≤10%</td><td data-en="2 weeks">2 周</td></tr>
+      <tr><td data-en="5 Acceptance">5 验收</td><td data-en="Bureau: re-test against the criteria, sign off">分局：按验收标准复测并签字</td><td data-en="Acceptance form">验收单</td><td data-en="1 day">1 天</td></tr>
+    </table>
+    <h2 data-en="Red lines">红线保证</h2>
+    <ul>
+      <li data-en="No face recognition, no identity matching, no identity output: the model gives 17 joint positions; nothing about faces or appearance is stored or compared.">不做人脸识别、不做身份比对、不输出身份信息：模型只给出 17 个关节点位置，不提取、不保存、不比对任何外貌或人脸特征。</li>
+      <li data-en="Every result is only a prompt with status “awaiting human review”; the system never decides or acts.">所有结果只是“提示”，状态固定为“待人工复核”；系统不自动定性、不自动处置。</li>
+      <li data-en="Runs fully offline on this machine; the only outbound call is to the local #10 alert board. AI image generation is used only at build time to make test data.">完全本机离线运行；唯一的对外请求是本机 #10 统一预警看板。AI 生成只在构建时用于制作测试数据。</li>
+    </ul>
+  </div>
+</main>
+<script type="module" src="/guide.js"></script>
+</body>
+</html>
