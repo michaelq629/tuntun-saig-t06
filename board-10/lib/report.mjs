@@ -7,10 +7,12 @@ const avg = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);
 const r1 = (x) => (x === null ? null : Math.round(x * 10) / 10);
 const camName = (id) => CAMERAS.find((c) => c.id === id)?.zh || id;
 
+// 日报完全由代码按存档记录统计，不调用 AI：同样的记录永远得到同样的数字，每个数都能回查到具体提示和处置记录。
 export function buildReport(store, day, now = Date.now()) {
   const [start, end] = dutyWindow(day);
   const until = Math.min(end, now);
   // Status of each alert as at the end of the window (or now, if the window is still running).
+  // 按“统计截止时刻”回放状态：补打往日日报时，看到的是当时的状态，而不是今天被改过之后的状态。
   const statusAt = (a) => { let s = 'open'; for (const e of a.history) if (Date.parse(e.at) < until && e.to) s = e.to; return s; };
   const firstAction = (a) => a.history.find((e) => e.action !== 'received' && e.officer !== '系统');
   const handledEv = (a) => a.history.find((e) => e.action === 'handled');
@@ -18,6 +20,7 @@ export function buildReport(store, day, now = Date.now()) {
   const list = all.filter((a) => { const t = Date.parse(a.time); return t >= start && t < until; }).sort((a, b) => Date.parse(a.time) - Date.parse(b.time));
   const rows = list.map((a) => {
     const fa = firstAction(a); const he = handledEv(a);
+    // 响应时间 = 看板收到提示 → 值班员第一次按按钮；系统自动记录不算，只统计人的动作。
     const respMin = fa && Date.parse(fa.at) < until ? (Date.parse(fa.at) - Date.parse(a.receivedAt)) / 60000 : null;
     const handleMin = he && Date.parse(he.at) < until ? (Date.parse(he.at) - Date.parse(a.receivedAt)) / 60000 : null;
     return { a, status: statusAt(a), respMin, handleMin, firstBy: fa?.officer || '', handledBy: he?.officer || '', lastNote: [...a.history].reverse().find((e) => e.note && e.officer !== '系统')?.note || '' };
@@ -61,6 +64,7 @@ export function buildReport(store, day, now = Date.now()) {
   const topType = [...byType].sort((a, b) => b.total - a.total)[0];
   const topCam = byCamera[0];
   const pct = (x) => (x === null ? '—' : `${Math.round(x * 100)}%`);
+  // 文字小结用固定模板拼接（不是 AI 生成），句中每个数字都来自上面的 totals，可逐项核对。
   const summary = rows.length === 0 ? `${day} 值班日内暂无提示。` :
     `${day} 值班日（${fmtBj(start).slice(5, 16)} 至 ${fmtBj(until).slice(5, 16)}）共收到 AI 提示 ${totals.total} 条，其中红/橙级 ${totals.redOrange} 条。` +
     `人工已复核 ${totals.reviewed} 条：确认后已处置 ${totals.handled} 条、确认待处置 ${totals.confirmed} 条、判为误报 ${totals.falseAlarm} 条（误报率 ${pct(totals.faRate)}）；仍有 ${totals.open} 条待复核。` +
@@ -78,6 +82,7 @@ export function buildReport(store, day, now = Date.now()) {
 }
 
 const ACT_ZH = { confirm: '确认', false_alarm: '误报', handled: '已处置', note: '补充记录', received: '接收' };
+// Excel 各工作表：每个指标旁写明“含义与算法”，单元格只放结果值、不放公式，转给他人也不会算错或被篡改。
 export function reportSheets(rep) {
   const S = (s) => STATUS[s]?.zh || s; const L = (l) => LEVELS[l]?.zh || l;
   const t = rep.totals;

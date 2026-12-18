@@ -20,8 +20,10 @@ const store = new Store(DATA);
 if (store.isEmpty() && process.env.NO_SEED !== '1') console.log(`seeded ${seed(store)} simulated alerts`);
 
 // ---------- live push (SSE) ----------
+// 为什么用 SSE：只需服务器→看板单向推送，浏览器原生支持、断线自动重连，不引入任何依赖；前端另有 20 秒轮询兜底。
 const clients = new Set();
 function broadcast(type, data) { const msg = `event: ${type}\ndata: ${JSON.stringify(data)}\n\n`; for (const c of clients) c.write(msg); }
+// 每 20 秒发一行注释作心跳，防止代理/CDN 因空闲断开长连接。
 setInterval(() => { for (const c of clients) c.write(': ping\n\n'); }, 20000);
 
 // ---------- helpers ----------
@@ -43,8 +45,11 @@ const officerOf = (req) => { try { return decodeURIComponent(req.headers['x-offi
 const publicAlert = (a) => ({ ...a, history: a.history });
 
 // Identity-like content is refused (red line: no identity output anywhere).
+// 红线：身份证号、手机号、“姓名：”“人脸比对/身份比对”一律拒收——看板只处理“事件提示”，不承载任何身份信息。
 const IDENTITY_RE = /(\d{17}[\dXx])|(\b1[3-9]\d{9}\b)|身份证|姓名[:：]|人脸比对|身份比对/;
 
+// 入口校验：子系统送来的数据不可信，逐字段检查类型、范围和长度；type/camera 禁止引号尖括号，从源头杜绝页面注入（XSS）。
+// 返回全部错误而不是遇到第一个就停，方便对接方一次改完。
 function validateAlert(b) {
   const errs = [];
   if (!/^0[1-9]$/.test(String(b.source))) errs.push('source 必须是 "01"–"09"');
@@ -74,13 +79,16 @@ function ingest(b, snap) {
   let snapshot = null;
   if (snap) { const f = `${id}.${snap.ext}`; fs.writeFileSync(path.join(DATA, 'uploads', f), snap.buf); snapshot = `/uploads/${f}`; }
   // Whitelist fields only — anything else the sender includes is dropped.
+  // 白名单：只取已知字段，子系统多带的字段（如 faceId、姓名）直接丢弃，不落盘、不显示。
   const alert = { id, source: String(b.source), type: b.type.trim(), level: b.level, camera: b.camera.trim(), time: new Date(Date.parse(b.time)).toISOString(),
     location: { x: +b.location.x.toFixed(4), y: +b.location.y.toFixed(4) }, title: b.title.trim(), snapshot, confidence: b.confidence ?? null, count: b.count ?? null, demo: !!b.demo };
+  // 新提示一律是“待复核”(open)：服务端没有任何自动确认/自动处置的路径，结论只能由值班员人工给出。
   const a = store.addAlert(alert, { at: now });
   broadcast('alert', publicAlert(a));
   return a;
 }
 
+// 按来源限流：某个子系统故障刷屏时，不至于淹没其他子系统的提示和值班员的注意力。
 const rate = new Map(); // simple per-source rate limit: 60 alerts / minute
 function rateOk(src) { const now = Date.now(); const arr = (rate.get(src) || []).filter((t) => now - t < 60e3); if (arr.length >= 60) return false; arr.push(now); rate.set(src, arr); return true; }
 
@@ -112,6 +120,8 @@ async function api(req, res, url) {
   if ((mm = /^\/api\/alerts\/([\w-]+)\/review$/.exec(p)) && m === 'POST') {
     const a = store.alerts.get(mm[1]); if (!a) return send(res, 404, { ok: false, errors: ['提示不存在'] });
     if (!String(req.headers['content-type'] || '').includes('application/json')) return send(res, 415, { ok: false, errors: ['需要 application/json'] });
+    // 复核规则（为什么这样定）：必须有值班员身份才能留痕；误报/已处置/改结论必须写说明，事后可追溯“为什么”；
+    // 重复同一结论返回 409，避免台账里出现无意义的重复记录。
     const officer = officerOf(req); if (!officer) return send(res, 401, { ok: false, errors: ['请先选择值班员身份'] });
     const b = await readBody(req);
     const action = b.action; const note = String(b.note || '').trim().slice(0, 300);
@@ -121,6 +131,7 @@ async function api(req, res, url) {
     if (to && to === a.status) return send(res, 409, { ok: false, errors: [`该提示已是“${STATUS[to].zh}”`] });
     if (a.status !== 'open' && to && !note) return send(res, 400, { ok: false, errors: ['更改已复核的结论必须填写原因'] });
     if (IDENTITY_RE.test(note)) return send(res, 422, { ok: false, errors: ['处置说明不得写入身份证号、手机号等身份信息'] });
+    // 状态从不覆盖：只往记录链末尾追加一条“谁、何时、从什么改成什么、说明”，当前状态由记录回放得出。
     const e = store.appendEvent({ at: new Date().toISOString(), officer, alertId: a.id, action, from: a.status, to, note });
     broadcast('review', { alert: publicAlert(store.alerts.get(a.id)), event: e });
     return send(res, 200, { ok: true, alert: publicAlert(store.alerts.get(a.id)), event: e });
@@ -136,9 +147,11 @@ async function api(req, res, url) {
     const evs = (id ? store.events.filter((e) => e.alertId === id) : store.events).slice(-limit).reverse();
     return send(res, 200, { events: evs, total: store.events.length });
   }
+  // 一键校验：从头重算整条 SHA-256 记录链，任何一行被改、被删都会在这里报出断点序号。
   if (p === '/api/audit/verify') return send(res, 200, store.verify());
   if (p === '/api/report') return send(res, 200, buildReport(store, url.searchParams.get('day') || dutyDayOf(Date.now())));
   if (p === '/api/report.xlsx') {
+    // Excel 由自研写出器生成，单元格里只有数值和文字、没有公式，打开即是结果，不会因公式被改而变数。
     const day = url.searchParams.get('day') || dutyDayOf(Date.now());
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return send(res, 400, { ok: false, errors: ['day 格式 YYYY-MM-DD'] });
     const buf = buildXlsx(reportSheets(buildReport(store, day)));
@@ -158,6 +171,7 @@ function serveStatic(req, res, url) {
   if (p === '/') p = '/index.html';
   let base = path.join(ROOT, 'public');
   if (p.startsWith('/uploads/')) { base = path.join(DATA, 'uploads'); p = p.slice('/uploads'.length); }
+  // 防目录穿越：规范化后的路径必须仍在 public/ 或 uploads/ 之内，否则 404。
   const f = path.normalize(path.join(base, p));
   if (!f.startsWith(base) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return send(res, 404, '404');
   const ext = path.extname(f);
