@@ -77,7 +77,9 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
         ? { ...templateLetter(history, lang, new Date().getFullYear() + YEARS, "today"), source: "template" }
         : await draftLetter(history, lang, name);
       const id = randomUUID();
-      drafts.set(id, { id, at: Date.now(), lang, name, userText, title: d.title, letter: d.letter, imagePrompt: d.imagePrompt });
+      const prev = drafts.get(String(b.prevDraftId ?? ""));
+      // "another version" keeps the picture already made for this person: no second image from the quota
+      drafts.set(id, { id, at: Date.now(), lang, name, userText, title: d.title, letter: d.letter, imagePrompt: d.imagePrompt, img: prev?.img, imgJob: prev?.img ? undefined : prev?.imgJob?.then((ok) => { const n = drafts.get(id); if (n && prev?.img) n.img = prev.img; return ok; }) });
       const h = highlight(d.letter, userText);
       return send(res, 200, { draftId: id, title: d.title, letter: d.letter, segments: h.segments, ownRatio: h.ownRatio, source: d.source, lang, imagesLeft: Math.max(0, maxImages - imagesUsed()) });
     }
@@ -182,9 +184,10 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
         return raw(res, 200, card.image!.mime, bytes, privateHeaders());
       }
       if (m === "POST" && action === "unlock") {
+        const pin = new URLSearchParams(await body(req)).get("pin") ?? "";
+        // no await between the lock check, the PIN check and counting the failure: parallel requests can't slip past the lock
         const locked = pinLocked(id);
         if (locked) return raw(res, 429, "text/html; charset=utf-8", renderSealed(card, { error: "locked", minutes: locked }), privateHeaders());
-        const pin = new URLSearchParams(await body(req)).get("pin") ?? "";
         if (!/^\d{4,8}$/.test(pin) || !checkPin(card, pin)) {
           pinFailed(id);
           const l = pinLocked(id);

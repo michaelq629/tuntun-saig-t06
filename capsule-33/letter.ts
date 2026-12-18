@@ -53,8 +53,8 @@ No question, no judging, no advice, no platitudes, add nothing they did not say.
 Example: they say "Working late at the office, it's drizzling and my takeout hasn't come." → A late night at the office, drizzle outside, takeout still on its way.`;
 }
 
-function balanceQuotes(s: string): string {
-  for (const [o, c] of [["“", "”"], ["「", "」"], ["‘", "’"]]) if (s.split(o).length !== s.split(c).length) s = s.split(o).join("").split(c).join("");
+export function balanceQuotes(s: string): string {
+  for (const [o, c] of [["“", "”"], ["「", "」"]]) if (s.split(o).length !== s.split(c).length) s = s.split(o).join("").split(c).join("");
   if ((s.split('"').length - 1) % 2) s = s.split('"').join("");
   return s;
 }
@@ -74,7 +74,7 @@ export async function nextTurn(history: Turn[], lang: Lang, name: string): Promi
         { role: "system", content: echoPrompt(lang) },
         { role: "user", content: last.slice(0, 600) },
       ],
-      { models: [MAIN, FAST], maxTokens: 60, timeoutMs: 12_000 },
+      { models: [MAIN, FAST], maxTokens: 60, timeoutMs: 8_000 },
     );
     let echo = balanceQuotes(r.text.trim().split("\n")[0].replace(/^["“「]|["”」]$/g, "").trim());
     if (/[?？]$/.test(echo) || echo.length > 60) echo = ""; // the echo must not be a second question or an essay
@@ -104,14 +104,22 @@ const PUNCT = /^[\s\p{P}\p{S}]*$/u;
 
 /** Mark the parts of the letter that are the person's exact words (≥4 CJK chars or ≥12 latin chars, verbatim). */
 export function highlight(letter: string, userText: string): { segments: Segment[]; ownRatio: number } {
-  const corpus = userText.replace(/\s+/g, " ");
+  // bounded work: input caps, a max match length, skip past rejected matches, and a 50 ms budget
+  const corpus = userText.replace(/\s+/g, " ").slice(0, 12_000);
+  letter = letter.slice(0, 4000);
+  const deadline = Date.now() + 50;
+  const MAX = 300;
   const segs: Segment[] = [];
   let i = 0;
   let plain = "";
   let own = 0;
   while (i < letter.length) {
+    if (Date.now() > deadline) {
+      plain += letter.slice(i);
+      break;
+    }
     let len = 0;
-    while (i + len < letter.length && letter[i + len] !== "\n" && corpus.includes(letter.slice(i, i + len + 1))) len++;
+    while (len < MAX && i + len < letter.length && letter[i + len] !== "\n" && corpus.includes(letter.slice(i, i + len + 1))) len++;
     const piece = letter.slice(i, i + len);
     const cjk = (piece.match(/[一-鿿]/g) ?? []).length;
     const ok = !PUNCT.test(piece) && (CJK.test(piece) ? cjk >= 4 : piece.trim().length >= 12);
@@ -122,8 +130,9 @@ export function highlight(letter: string, userText: string): { segments: Segment
       own += piece.replace(/\s/g, "").length;
       i += len;
     } else {
-      plain += letter[i];
-      i++;
+      const step = Math.max(1, len);
+      plain += letter.slice(i, i + step);
+      i += step;
     }
   }
   if (plain) segs.push({ text: plain, own: false });
@@ -144,7 +153,7 @@ function drafterPrompt(lang: Lang, name: string, year: number, today: string): s
 硬性要求：
 1. 写成一封真正的信：现在的我对十年后的我说话（称对方为“你”）。不要把TA的回答按顺序原样堆在一起，要用你自己的短句把它们串起来、点出TA真正想说的意思。
 2. 但至少 4 处一字不改地使用TA的原话（直接嵌进句子里，不加引号），尤其是具体的人、地方、物件、数字和TA自己的说法。原话大约占全信的一半。
-3. 只写TA说过的内容。不编造任何TA没提到的事实、经历、人物、情绪。
+3. 只写TA说过的内容。不编造任何TA没提到的事实、经历、人物、情绪，也不要加环境、氛围、天气之类的描写。你自己的连接句只做串联和点题，每句不超过 20 字。
 4. 禁止空话套话，例如：温柔以待、不忘初心、岁月静好、最好的自己、未来可期、星辰大海、时光荏苒、一切都会好起来。宁可朴素，也要具体。
 5. 语气像TA本人在说话：口语、真诚、不煽情。正文 150～260 字，3～4 段。
 6. 用TA最后那个回答（原话）收尾。不要写署名和日期（卡片会自动加）。
@@ -158,7 +167,7 @@ function drafterPrompt(lang: Lang, name: string, year: number, today: string): s
 Hard rules:
 1. Make it a real letter: present-me talking to future-me ("you"). Do not just paste their answers in order; connect them with your own short sentences that bring out what they really mean.
 2. But reuse their exact words at least 4 times, woven into sentences without quotation marks: the concrete people, places, objects, numbers and their own phrasings. Roughly half the letter should be their own words.
-3. Only what they said. Do not invent any fact, event, person or feeling they did not mention.
+3. Only what they said. Do not invent any fact, event, person or feeling they did not mention, and add no scenery, atmosphere or mood description. Your own connecting sentences only link and point out meaning, max 15 words each.
 4. No platitudes (e.g. "best version of yourself", "follow your dreams", "the best is yet to come"). Plain and specific beats pretty.
 5. Sound like them talking: casual, sincere, not sentimental. 110–200 words, 3–4 short paragraphs.
 6. End with their last answer, in their own words. No signature or date (the card adds them).
@@ -204,7 +213,7 @@ export async function draftLetter(history: Turn[], lang: Lang, name: string, now
   for (const models of [[MAIN, FAST], [FAST, MAIN]]) {
     tries++;
     try {
-      const r = await chat(msgs, { models, maxTokens: 1200, timeoutMs: 45_000, json: true });
+      const r = await chat(msgs, { models, maxTokens: 1200, timeoutMs: 22_000, json: true }); // normal: 6–9 s
       const j = parseJson<{ title?: string; letter?: string; image_prompt?: string }>(r.text);
       const letter = (j.letter ?? "").replace(/\r/g, "").trim();
       if (letter.length < 40) throw new Error("letter too short");

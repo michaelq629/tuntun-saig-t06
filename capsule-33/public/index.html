@@ -305,7 +305,7 @@ async function toDraft() {
   await new Promise((r) => setTimeout(r, 700));
   show("s-draft"); $("drafting").hidden = false; $("draftView").hidden = true;
   try {
-    draft = await api("/api/draft", { lang, name, history }, 2);
+    draft = await api("/api/draft", { lang, name, history, prevDraftId: draft && draft.draftId }, 2);
   } catch (e) {
     $("drafting").innerHTML = `<p>${t("turnErr")}</p><button class="btn" onclick="toDraft()">${t("retry")}</button>`;
     return;

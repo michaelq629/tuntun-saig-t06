@@ -90,7 +90,13 @@ const draftMs = Date.now() - s;
 const si = Date.now();
 await page.waitForFunction(() => !document.querySelector("#artFrame.shimmer"), null, { timeout: 120_000 });
 const imageMs = Date.now() - si;
-const transcript = await page.$$eval(".msg", (els) => els.map((e) => ({ role: e.classList.contains("me") ? "me" : "ai", text: (e as HTMLElement).innerText })));
+const transcript = await page.$$eval(".msg", (els) =>
+  els.map((e) => {
+    const echo = e.querySelector(".echo")?.textContent;
+    const text = echo ? `${echo}\n${e.lastChild?.textContent ?? ""}` : (e as HTMLElement).innerText;
+    return { role: e.classList.contains("me") ? "me" : "ai", text };
+  }),
+);
 await shot(page, "03-draft", true);
 
 await page.fill("#pin", PERSONA.pin);

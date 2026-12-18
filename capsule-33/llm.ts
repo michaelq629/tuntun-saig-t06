@@ -1,12 +1,15 @@
 import { readFileSync } from "node:fs";
 import https from "node:https";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 // OpenAI-compatible client for the SAIG event endpoint (copied from checkup-31 and trimmed).
 // - The key is read from a file outside the repo at call time; it is never logged.
 // - The endpoint serves one request at a time and new connections often hang, so every call goes
 //   through a single queue, gets a short connect timeout with quick retries, and a hard total timeout.
 const BASE = new URL(process.env.SAIG_BASE_URL ?? "https://llm.markyin.com/v1/");
-const KEY_FILE = process.env.SAIG_KEY_FILE ?? "/home/michael/tuntun-public/data/saig-key";
+// outside the repo: <repo>/../data/saig-key (same place as the other event tokens)
+const KEY_FILE = process.env.SAIG_KEY_FILE ?? resolve(dirname(fileURLToPath(import.meta.url)), "../../data/saig-key");
 export const FAST = process.env.CAPSULE_FAST ?? "qwen3.8-flash";
 export const MAIN = process.env.CAPSULE_MAIN ?? "deepseek-v4-pro";
 export const IMAGE = process.env.CAPSULE_IMAGE ?? "qwen-image-2.0";
@@ -68,19 +71,23 @@ function post(path: string, body: string, timeoutMs: number): Promise<{ status: 
 }
 
 async function postRetry(path: string, payload: string, timeoutMs: number): Promise<{ status: number; text: string; tries: number }> {
+  // One deadline for the whole call. Connect failures retry at once; 429 (ACTIVITY_BUSY: another request on the same
+  // event key is running, e.g. another team tool) and 5xx back off and retry until the deadline.
+  const deadline = Date.now() + timeoutMs;
   let tries = 0;
+  let connectFails = 0;
   for (;;) {
     tries++;
+    const left = deadline - Date.now();
     try {
-      const res = await post(path, payload, timeoutMs);
-      // 429/5xx: the server is busy or flaky, try again a couple of times
-      if ((res.status === 429 || res.status >= 500) && tries < 3) {
-        await new Promise((r) => setTimeout(r, 800 * tries));
+      const res = await post(path, payload, Math.max(1_000, left));
+      if ((res.status === 429 || res.status >= 500) && deadline - Date.now() > 2_000) {
+        await new Promise((r) => setTimeout(r, Math.min(600 * tries, 2_500)));
         continue;
       }
       return { ...res, tries };
     } catch (err) {
-      if (!(err instanceof ConnectError) || tries >= CONNECT_TRIES) throw err;
+      if (!(err instanceof ConnectError) || ++connectFails >= CONNECT_TRIES || deadline - Date.now() < 1_000) throw err;
     }
   }
 }

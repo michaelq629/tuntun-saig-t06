@@ -1,0 +1,72 @@
+{
+  "lang": "en",
+  "persona": "Sam",
+  "transcript": [
+    {
+      "role": "ai",
+      "text": "Hi Sam! Four quick questions, three minutes, one letter to yourself in 2036.\nFirst, right now: where are you today and what are you busy with? One small detail is enough."
+    },
+    {
+      "role": "me",
+      "text": "I'm in a co-working space in Wuhan, my third coffee is going cold and I'm fixing a bug at 2am."
+    },
+    {
+      "role": "ai",
+      "text": "Third coffee going cold, fixing a bug at 2am in Wuhan.\nWhat matters most to you right now, or what can't you let go of? A goal, a worry, or a person."
+    },
+    {
+      "role": "me",
+      "text": "My little sister Lily starts university next year and I promised to teach her to code before she goes."
+    },
+    {
+      "role": "ai",
+      "text": "You promised to teach Lily to code before university.\nWhat would you like to ask your future self? Or what do you hope they still have?"
+    },
+    {
+      "role": "me",
+      "text": "Did you keep the promise to Lily? And are you still building things just because they're fun?"
+    },
+    {
+      "role": "ai",
+      "text": "Last one: is there one sentence you most want to read when you open this in ten years?"
+    },
+    {
+      "role": "me",
+      "text": "Stop waiting for the perfect time."
+    },
+    {
+      "role": "ai",
+      "text": "Got it. Drafting your letter in your own words…"
+    }
+  ],
+  "draft": {
+    "title": "Stop waiting for the perfect time",
+    "letter": "Dear me in 2036,\n\nI'm writing this at a co-working space in Wuhan, my third coffee is going cold and I'm fixing a bug at 2am. It's the kind of night that feels like it matters, even if I'm not sure why yet.\n\nLily starts university next year. I know I promised to teach her to code before she goes, and right now that promise is more real than this bug. Did you keep the promise to Lily?\n\nI hope you didn't get too serious. Are you still building things just because they're fun? That's the part of me I don't want to lose.\n\nStop waiting for the perfect time.",
+    "own": [
+      "a co-working space in Wuhan, my third coffee is going cold and I'm fixing a bug at 2am. ",
+      "Lily starts university next year",
+      " I promised to teach her to code before she goes",
+      ". Did you keep the promise to Lily?",
+      "re you still building things just because they're fun? ",
+      "Stop waiting for the perfect time."
+    ],
+    "meter": "55% your words",
+    "ai": true
+  },
+  "timing": {
+    "totalSec": 37.2,
+    "modelWaitsMs": [
+      21,
+      2835,
+      2511,
+      2338
+    ],
+    "draftMs": 7325,
+    "imageMs": 16767
+  },
+  "cardUrl": "http://localhost:5733/c/<token>",
+  "privacy": {
+    "strangerSeesLetter": false,
+    "strangerImageStatus": 403
+  }
+}

@@ -25,6 +25,20 @@ test("highlight ignores short coincidences (<4 CJK chars)", () => {
   assert.equal(segments.filter((s) => s.own).length, 0);
 });
 
+test("highlight stays fast on hostile input", () => {
+  const t = Date.now();
+  highlight("!".repeat(4000), "!".repeat(12000));
+  highlight("a".repeat(3999) + "b", "a".repeat(12000));
+  highlight("今天".repeat(2000), "今天".repeat(6000));
+  assert.ok(Date.now() - t < 500, `took ${Date.now() - t}ms`);
+});
+
+test("echo cleanup keeps apostrophes and drops stray quotes", async () => {
+  const { balanceQuotes } = await import("./letter.ts");
+  assert.equal(balanceQuotes("Still building things because they’re fun."), "Still building things because they’re fun.");
+  assert.equal(balanceQuotes("等忙完这阵”这句话"), "等忙完这阵这句话");
+});
+
 test("banned platitudes are caught", () => {
   assert.deepEqual(bannedIn("愿你被这个世界温柔以待，未来可期"), ["被这个世界温柔以待", "温柔以待", "未来可期"]);
   assert.deepEqual(bannedIn("Be the best version of yourself"), ["best version of yourself"]);
@@ -107,9 +121,11 @@ test("server: save needs explicit confirmation; card is private by default; owne
     assert.equal(ok.status, 303);
     const cookie2 = ok.headers.get("set-cookie")!.split(";")[0];
     assert.ok((await (await fetch(B + url, { headers: { cookie: cookie2 } })).text()).includes("武汉光谷"));
-    for (let i = 0; i < 4; i++) await form("1111");
-    const locked = await form("1111");
-    assert.equal(locked.status, 429);
+    // 20 wrong guesses in parallel: the lock still holds (at most 5 tries in total before it closes)
+    const burst = await Promise.all(Array.from({ length: 20 }, () => form("1111")));
+    const tried = burst.filter((r) => r.status === 401).length;
+    assert.ok(tried <= 4, `${tried} parallel guesses were checked; the 5th wrong one closes the lock`);
+    assert.equal(burst.filter((r) => r.status === 429).length, 20 - tried);
     assert.equal((await form("2580")).status, 429, "even the right PIN waits during the lock");
 
     // unknown or malformed ids
