@@ -7,7 +7,7 @@ export const COMMANDS = [
   { action: "clockIn", zh: ["上班打卡", "打卡上班", "开始上班", "我要上班", "上班"], en: ["clock in", "clock me in", "start my shift", "start shift", "start work"] },
   { action: "clockOut", zh: ["下班打卡", "打卡下班", "结束上班", "我要下班", "下班"], en: ["clock out", "clock me out", "end my shift", "end shift", "finish work"] },
   { action: "training", zh: ["查看培训", "我的培训", "培训", "课程"], en: ["show training", "my training", "training", "course"] },
-  { action: "pay", zh: ["查看工资", "我的工资", "工时", "工资", "薪水"], en: ["show my pay", "my pay", "pay", "timesheet", "hours"] },
+  { action: "pay", zh: ["查看工资", "我的工资", "工时", "工资", "薪水", "挣了多少", "赚了多少", "挣多少", "赚多少", "挣了多少钱", "赚了多少钱", "收入"], en: ["show my pay", "my pay", "pay", "timesheet", "hours", "how much did i earn", "how much have i earned", "how much did i make", "how much have i made", "my earnings", "earnings"] },
   { action: "fullSchedule", zh: ["查看全部排班", "全部排班", "总排班", "全体排班"], en: ["full schedule", "team schedule", "all shifts", "everyone's shifts"] },
   { action: "largeText", zh: ["放大字体", "大字", "字大一点", "放大"], en: ["large text", "bigger text", "larger text", "zoom in"] },
   { action: "normalText", zh: ["恢复字体", "正常字体", "字小一点", "缩小"], en: ["normal text", "smaller text", "zoom out"] },

@@ -2,7 +2,7 @@
 // Run from app/: node --import tsx cafe-34/server.ts
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
-import { buildSchedule, validateSchedule, plannedHours, weekDates, neededMinutesPerDay, DAYS, type Cafe, type Staff, type Shift, type Gap, type Day } from "./src/scheduler.ts";
+import { buildSchedule, validateSchedule, plannedHours, weekDates, neededMinutesPerDay, robotsFor, rateFor, DAYS, type Cafe, type Staff, type Shift, type Gap, type Day } from "./src/scheduler.ts";
 import { resolveIntent, type Call } from "./src/intent.ts";
 import { paySheet, clockIn, clockOut, startTraining, finishTraining, yuan, hoursText, type Entry } from "./src/pay.ts";
 
@@ -45,6 +45,12 @@ function allowModel(req: IncomingMessage) {
   if (hits.size > 5000) hits.delete(hits.keys().next().value!); // drop the oldest visitor, keep the rest
   return true;
 }
+// Hours as people say them: 13 小时 34 分 / 13 h 34 min.
+const spoken = (min: number, lang: "zh" | "en") => {
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return lang === "zh" ? `${h} 小时${m ? ` ${m} 分` : ""}` : `${h} h${m ? ` ${m} min` : ""}`;
+};
 const TAB_IDS = ["shifts", "clock", "training", "schedule", "pay", "assumptions", "sop"];
 
 interface State { monday: string; entries: Entry[]; trained: Record<string, string[]>; shifts: Shift[]; gaps: Gap[]; builtAt: string }
@@ -61,7 +67,11 @@ function today(now = new Date()) {
 }
 
 // ---- state ----
-const staffNow = (st: State): Staff[] => baseStaff.map((s) => ({ ...s, training: [...new Set([...s.training, ...(st.trained[s.id] ?? [])])] }));
+// Training finished in the app counts at once, and so does the pay rate that follows from it.
+const staffNow = (st: State): Staff[] => baseStaff.map((s) => {
+  const t = { ...s, training: [...new Set([...s.training, ...(st.trained[s.id] ?? [])])] };
+  return { ...t, hourlyRate: rateFor(t, cafe) };
+});
 
 function seed(): State {
   const { monday } = today();
@@ -113,7 +123,7 @@ function bootstrap() {
     pay,
     entries: state.entries,
     // How each hourly rate was set (from the profile at hire): robots the person could run, mentor or not.
-    rateBasis: Object.fromEntries(baseStaff.map((s) => [s.id, { robots: cafe.stations.filter((st) => !st.hours && st.requires.every((m) => s.training.includes(m))).length, mentor: cafe.payPolicy?.mentors.includes(s.id) ?? false }])),
+    rateBasis: Object.fromEntries(staff.map((s) => [s.id, { robots: robotsFor(s, cafe), mentor: cafe.payPolicy?.mentors.includes(s.id) ?? false }])),
     neededMinutesPerDay: neededMinutesPerDay(cafe),
   };
 }
@@ -123,7 +133,7 @@ const TYPES: Record<string, string> = { html: "text/html; charset=utf-8", js: "t
 const PUBLIC = new Set(readdirSync(`${ROOT}public`));
 
 function send(res: ServerResponse, code: number, body: unknown, type = "application/json; charset=utf-8") {
-  res.writeHead(code, { "content-type": type, "cache-control": "no-store" });
+  res.writeHead(code, { "content-type": type, "cache-control": "no-store", "cdn-cache-control": "no-store" });
   res.end(typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 }
 async function readJson(req: IncomingMessage): Promise<Record<string, string>> {
@@ -151,7 +161,7 @@ const server = createServer(async (req, res) => {
         lines.push([s.id, s.name.zh, s.name.en, yuan(r.hourlyRateFen), hoursText(p.minutes), hoursText(r.shiftMinutes), hoursText(r.trainingMinutes), hoursText(r.totalMinutes), yuan(r.payFen), r.openEntries].join(","));
       }
       lines.push(["合计 Total", "", "", "", "", "", "", hoursText(b.pay.totals.totalMinutes), yuan(b.pay.totals.payFen), b.pay.totals.openEntries].join(","));
-      res.writeHead(200, { "content-type": "text/csv; charset=utf-8", "content-disposition": "attachment; filename=paysheet.csv" });
+      res.writeHead(200, { "content-type": "text/csv; charset=utf-8", "content-disposition": "attachment; filename=paysheet.csv", "cache-control": "no-store", "cdn-cache-control": "no-store" });
       return res.end("﻿" + lines.join("\n") + "\n");
     }
 
@@ -190,8 +200,8 @@ const server = createServer(async (req, res) => {
         const mine = b.schedule.shifts.filter((x) => x.staffId === who.id);
         const facts = {
           name: who.name[lang], today: `${b.today.day} ${b.today.date}`, now: new Intl.DateTimeFormat("en-GB", { timeZone: cafe.timezone, hour: "2-digit", minute: "2-digit", hour12: false }).format(nowMs),
-          hourlyRateYuan: yuan(row.hourlyRateFen), recordedHoursTotal: hoursText(row.totalMinutes), payYuan: yuan(row.payFen),
-          scheduledThisWeek: hoursText(plan.minutes), expectedPayThisWeekYuan: yuan(plan.payFen), weeklyLimitHours: Math.min(who.maxWeeklyHours, 24),
+          hourlyRateYuan: yuan(row.hourlyRateFen), recordedHoursTotal: spoken(row.totalMinutes, lang), payYuan: yuan(row.payFen),
+          scheduledThisWeek: spoken(plan.minutes, lang), expectedPayThisWeekYuan: yuan(plan.payFen), weeklyLimitHours: Math.min(who.maxWeeklyHours, 24),
           shiftsThisWeek: mine.map((x) => `${x.day} ${x.date} ${x.start}-${x.end} ${cafe.stations.find((s) => s.id === x.station)!.name[lang]}`),
           shiftNow: mine.find((x) => Date.parse(`${x.date}T${x.start}:00+08:00`) <= nowMs && nowMs < Date.parse(`${x.date}T${x.end}:00+08:00`)) ?? null,
           nextShift: mine.find((x) => Date.parse(`${x.date}T${x.start}:00+08:00`) > nowMs) ?? null,

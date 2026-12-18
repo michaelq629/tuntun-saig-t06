@@ -34,6 +34,19 @@ test("staff data is marked fictional and holds no ID, phone or medical fields", 
   assert.doesNotMatch(JSON.stringify(data.staff), /\d{17}[\dXx]|1[3-9]\d{9}|diagnos|disabilit|诊断|残疾证/); // no ID numbers, phone numbers or diagnoses
 });
 
+test("every documented phrase goes to its own action through the fixed parser (longest match)", async () => {
+  const { COMMANDS } = await import("../public/commands.js");
+  const wrong: string[] = [];
+  let n = 0;
+  for (const c of COMMANDS) for (const p of [...c.zh, ...c.en]) { n++; if (parseCommand(p) !== c.action) wrong.push(`${p} -> ${parseCommand(p)} (want ${c.action})`); }
+  assert.deepEqual(wrong, []);
+  assert.ok(n >= 94, `${n} phrases`);
+  // Questions about the next shift never clock anyone in or out; pay phrasings from the chips map to pay.
+  for (const q of ["上班吗", "下班吗", "哪天上班", "几点下班", "明天几点上班", "when do i work"]) assert.equal(parseCommand(q), "nextShift", q);
+  for (const q of ["我这周挣了多少？", "我赚了多少钱", "How much did I earn this week?", "how much have I made"]) assert.equal(parseCommand(q), "pay", q);
+  for (const [q, a] of [["zoom out", "normalText"], ["all shifts", "fullSchedule"], ["看排班", "myShifts"], ["排班", "myShifts"]] as const) assert.equal(parseCommand(q), a, q);
+});
+
 test("voice and typed commands from the order, in Chinese and English", () => {
   const cases: [string, string][] = [
     ["查看我的排班", "myShifts"], ["show my shifts", "myShifts"], ["Show my shifts.", "myShifts"],

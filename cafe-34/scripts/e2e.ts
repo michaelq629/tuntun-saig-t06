@@ -313,15 +313,40 @@ async function everyControl(lang: "zh" | "en") {
   const unk = (await p.locator("#alert").innerText()) + (await p.locator("#status").innerText());
   ok(Z ? /[\u4e00-\u9fff]/.test(unk) : !/[\u4e00-\u9fff]/.test(unk.replace(/“[^”]*”/g, "")), "an unknown command gets an answer in this language", unk);
   // While the model reads a command: "working on it" in the busy result region and Go held; then one answer replaces it.
-  await p.route("**/api/intent", async (r) => { await new Promise((x) => setTimeout(x, 800)); await r.continue(); });
+  await p.route("**/api/intent", async (r) => { await new Promise((x) => setTimeout(x, 800)); await r.fulfill({ json: { ok: true, action: "pay", reply: "" } }); });
   await clear();
-  await p.locator("#cmd").fill(T("工资", "pay"));
+  await p.locator("#cmd").fill(T("这周给我的钱让我瞧瞧", "let me see the money for this week"));
   await p.locator("#cmd-go").click();
   const during = await p.evaluate(() => [document.getElementById("status")!.getAttribute("aria-busy"), document.getElementById("status")!.textContent, document.getElementById("cmd-go")!.getAttribute("aria-disabled")]);
   ok(during[0] === "true" && during[1] === T("正在理解……", "Working on it…") && during[2] === "true", "while the command is being read: busy message shown, Go held", during.join(" | "));
   const answer = await msg("#status", /\S/);
   ok((await p.getAttribute("#cmd-go", "aria-disabled")) === "false" && answer !== T("正在理解……", "Working on it…") && (await p.getAttribute("#tab-pay", "aria-selected")) === "true", "then one answer replaces it and Go is free again", answer);
   await p.unroute("**/api/intent");
+  // The model alone never clocks in or out: it asks first. Confirm clocks in; Cancel records nothing.
+  await p.route("**/api/intent", (r) => r.fulfill({ json: { ok: true, action: "clockIn", reply: "" } }));
+  await clear();
+  await p.locator("#cmd").fill(T("我准备开工了", "ready to get going"));
+  await p.locator("#cmd-go").click();
+  await p.locator("#confirm:not([hidden])").waitFor();
+  ok((await p.locator("#confirm-text").innerText()) === T("要上班打卡吗？", "Clock in now?") && (await p.evaluate(() => document.activeElement?.id)) === "confirm-yes", "a model-suggested clock-in asks first, focus on Confirm");
+  await clear();
+  await p.locator("#confirm-yes").click();
+  ok(true, `"${T("确认", "Confirm")}" clocks in`, await msg("#status", Z ? /已上班打卡/ : /Clocked in/));
+  await p.unroute("**/api/intent");
+  await p.route("**/api/intent", (r) => r.fulfill({ json: { ok: true, action: "clockOut", reply: "" } }));
+  await clear();
+  await p.locator("#cmd").fill(T("我准备收工了", "ready to wrap up"));
+  await p.locator("#cmd-go").click();
+  await p.locator("#confirm:not([hidden])").waitFor();
+  await clear();
+  await p.locator("#confirm-no").click();
+  const cancelled = await msg("#status", Z ? /已取消/ : /Cancelled/);
+  const stillIn = await p.evaluate(async () => (await (await fetch("/api/bootstrap")).json()).entries.some((e: { staffId: string; end?: string }) => e.staffId === "s20" && !e.end));
+  ok(stillIn && (await p.locator("#confirm").isHidden()), `"${T("取消", "Cancel")}" records nothing`, cancelled);
+  await p.unroute("**/api/intent");
+  await p.evaluate(() => fetch("/api/clock", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ staffId: "s20", action: "out" }) }));
+  await p.reload();
+  await p.locator("[role=tabpanel]:not([hidden]) h2").first().waitFor();
   await p.locator("#tab-shifts").click();
   hit("speak-box");
   hit("cmd");
@@ -454,14 +479,20 @@ async function everyControl(lang: "zh" | "en") {
 
   // Pay sheet CSV download.
   await p.locator("#tab-pay").click();
-  const link = p.locator('a[href="/api/paysheet.csv"]');
+  const link = p.locator("#csv-link");
   ok((await link.innerText()) === T("下载工资表（CSV）", "Download pay sheet (CSV)"), "CSV link text is in this language");
   const [dl] = await Promise.all([p.waitForEvent("download"), link.click()]);
   const lines = readFileSync((await dl.path())!, "utf8").replace(/^﻿/, "").trim().split("\n");
   const pageTotal = (await p.locator("#panel-pay tfoot td").nth(5).innerText()).trim();
   ok(dl.suggestedFilename() === "paysheet.csv" && lines.length === 22 && lines[0].includes("姓名") && lines[0].includes("Name") && lines[21].startsWith("合计 Total") && pageTotal === `¥${lines[21].split(",")[8]}`,
     "CSV download: bilingual header, 20 staff rows, total row equal to the page total", `${lines[0]} | ${lines[21]} | page ${pageTotal}`);
-  hit("/api/paysheet.csv");
+  hit("csv-link");
+  // The rate follows training: all 3 robots now, so ¥26 + ¥2 × 3 = ¥32, and the popover says so.
+  const rateBtn = p.locator("#panel-pay tbody tr", { hasText: T("韩一鸣", "Han Yiming") }).locator(".num-btn").first();
+  await rateBtn.click();
+  const rc = await p.locator("#calc-text").innerText();
+  await p.keyboard.press("Escape");
+  ok(rc.includes("× 3") && rc.includes("32.00") && (Z || rc.includes("3 robots")), "after training the rate rises: popover shows × 3 robots and ¥32", rc);
 
   // A schedule problem, if one ever appeared, reads in words in this language (injected into the page data).
   const v = await c.newPage();

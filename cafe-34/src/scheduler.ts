@@ -58,6 +58,15 @@ export function stationWindowEnd(st: Station, cafe: Cafe, t: number) {
 export const neededMinutesPerDay = (cafe: Cafe) =>
   cafe.stations.reduce((n, st) => n + (st.hours ?? [[cafe.open, cafe.close]]).reduce((m, [a, b]) => m + toMin(b) - toMin(a), 0), 0);
 
+/** Robots a person can run now (the peak-only second barista robot is not counted twice). */
+export const robotsFor = (s: Staff, cafe: Cafe) => cafe.stations.filter((st) => !st.hours && st.requires.every((m) => s.training.includes(m))).length;
+/** Hourly rate from the person's current training: base + per robot + mentor bonus (cafe.payPolicy). */
+export function rateFor(s: Staff, cafe: Cafe) {
+  const pp = cafe.payPolicy;
+  if (!pp) return s.hourlyRate;
+  return pp.baseRate + pp.perStation * robotsFor(s, cafe) + (pp.mentors.includes(s.id) ? pp.mentorBonus : 0);
+}
+
 export const qualifies = (s: Staff, st: Station) => st.requires.every((m) => s.training.includes(m));
 export const weeklyCapMinutes = (s: Staff, cafe: Cafe) => Math.min(s.maxWeeklyHours * 60, cafe.legalWeeklyMaxMinutes);
 

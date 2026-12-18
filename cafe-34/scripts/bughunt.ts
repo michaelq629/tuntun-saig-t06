@@ -141,7 +141,7 @@ async function flows(lang: "zh" | "en", vp: keyof typeof VIEWPORTS) {
   const gapsSaid = Number((await p.locator("#coverage").innerText()).match(T(/空缺 (\d+) 段/, /Gaps: (\d+)/))?.[1]);
   ok(gapsListed === gapsSaid && gapsInTable === gapsSaid && rb.includes(String(gapsSaid)), "manager: gap count agrees in the message, coverage line, table and list", `${rb} | list ${gapsListed} table ${gapsInTable} said ${gapsSaid}`);
   await p.locator("#tab-pay").click();
-  const [dl] = await Promise.all([p.waitForEvent("download"), p.locator('a[href="/api/paysheet.csv"]').click()]);
+  const [dl] = await Promise.all([p.waitForEvent("download"), p.locator("#csv-link").click()]);
   const lines = readFileSync((await dl.path())!, "utf8").replace(/^﻿/, "").trim().split("\n").map((l) => l.split(","));
   const toMin = (hm: string) => Number(hm.split(":")[0]) * 60 + Number(hm.split(":")[1]);
   const csvBad = lines.slice(1, 21).filter((r) => Math.round((toMin(r[7]) * Math.round(Number(r[3]) * 100)) / 60) !== Math.round(Number(r[8]) * 100));

@@ -94,6 +94,16 @@ test("pay rates follow the stated formula: base + per-robot premium (+ mentor bo
   }
 });
 
+test("the rate follows current training: s20 finishes safety + greeter, so 1 robot and ¥26 -> ¥28", async () => {
+  const { rateFor, robotsFor } = await import("../src/scheduler.ts");
+  const s20 = staff.find((s) => s.id === "s20")!;
+  assert.equal(rateFor(s20, cafe), 26);
+  const trained = { ...s20, training: ["safety", "greeter"] };
+  assert.equal(robotsFor(trained, cafe), 1);
+  assert.equal(rateFor(trained, cafe), 28);
+  assert.equal(rateFor({ ...s20, training: ["safety", "hygiene", "barista", "delivery", "greeter"] }, cafe), 32);
+});
+
 test("the peak-only robot is staffed only inside the three peak windows", () => {
   for (const sh of shifts.filter((x) => x.station === "barista2")) {
     assert.ok([["07:30", "09:30"], ["11:30", "13:30"], ["14:30", "16:30"]].some(([a, b]) => a <= sh.start && sh.end <= b), `${sh.start}-${sh.end}`);

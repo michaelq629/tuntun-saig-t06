@@ -65,11 +65,11 @@ const PP = () => data.cafe.payPolicy;
 const calcBtn = (text, calc) => `<button type="button" class="num-btn" aria-haspopup="dialog" data-calc="${esc(calc)}">${esc(text)}</button>`;
 function rateCalc(s, rateFen) {
   const b = data.rateBasis[s.id];
-  return tr("calcRate", { base: PP().baseRate, per: PP().perStation, n: b.robots, mentor: b.mentor ? tr("mentorPart", { bonus: PP().mentorBonus }) : "", rate: yuan(rateFen) });
+  return tr("calcRate", { base: PP().baseRate, per: PP().perStation, n: b.robots, robots: tr(b.robots === 1 ? "robots1" : "robotsN"), mentor: b.mentor ? tr("mentorPart", { bonus: PP().mentorBonus }) : "", rate: yuan(rateFen) });
 }
 function rateWhy(s = meStaff()) {
   const b = data.rateBasis[s.id];
-  return tr("rateWhy", { rate: s.hourlyRate, base: PP().baseRate, per: PP().perStation, n: b.robots, mentor: b.mentor ? tr("mentorPart", { bonus: PP().mentorBonus }) : "" });
+  return tr("rateWhy", { rate: s.hourlyRate, base: PP().baseRate, per: PP().perStation, n: b.robots, robots: tr(b.robots === 1 ? "robots1" : "robotsN"), mentor: b.mentor ? tr("mentorPart", { bonus: PP().mentorBonus }) : "" });
 }
 function workingText(s, r) {
   const b = data.rateBasis[s.id];
@@ -314,7 +314,8 @@ function renderPay() {
   h += `</tbody><tfoot><tr><th scope="row">${esc(tr("total"))}</th>${foot.map((c, i) => `<td class="num" data-label="${esc(tr(cols[i + 1]))}">${c}</td>`).join("")}</tr></tfoot></table>`;
   const v = { base: PP().baseRate, per: PP().perStation, bonus: PP().mentorBonus };
   h += `<h3>${esc(tr("colNotesH"))}</h3><ul class="plain">${["col_rate", "col_planned", "col_shift", "col_train", "col_total", "col_pay", "col_open", "col_sum"].map((k) => `<li>${esc(tr(k, v))}</li>`).join("")}</ul>`;
-  h += `<p class="muted">${esc(tr("openNote"))}</p><p><a href="/api/paysheet.csv" download>${esc(tr("csv"))}</a></p>`;
+  // ?t= makes every download a fresh copy, even past a cache.
+  h += `<p class="muted">${esc(tr("openNote"))}</p><p><a id="csv-link" href="/api/paysheet.csv?t=${Date.now()}" download="paysheet.csv">${esc(tr("csv"))}</a></p>`;
   return h;
 }
 
@@ -430,6 +431,17 @@ async function doAction(action) {
   return { msg: tr("help") };
 }
 
+// Confirm step for a clock action the model suggested ("要上班打卡吗？ [确认] [取消]").
+let pending = null;
+function askConfirm(action, heard = "") {
+  pending = action;
+  $("confirm-text").textContent = tr(action === "clockIn" ? "confirmIn" : "confirmOut");
+  $("confirm").hidden = false;
+  announce(heard + tr(action === "clockIn" ? "confirmIn" : "confirmOut"));
+  $("confirm-yes").focus();
+}
+function closeConfirm() { pending = null; $("confirm").hidden = true; }
+
 // While the model reads a command: say so in the result region (busy) and hold the Go button.
 let thinkingNow = false;
 function thinking(on) {
@@ -449,11 +461,17 @@ async function run(text, source) {
   }
   const shown = [...said].length > 40 ? `${[...said].slice(0, 40).join("")}…` : said;
   const heard = source === "voice" ? `${tr("heard", { text: shown })} ` : "";
-  // Every command is read by the server's language model first; the fixed phrases are the fallback.
-  thinking(true);
-  const ai = await api("/api/intent", { text: said.slice(0, 300), staffId: ui.me, lang: ui.lang, tab: ui.tab }).finally(() => thinking(false));
-  const action = ai?.ok ? (ai.action === "none" ? null : ai.action) : parseCommand(said);
-  const reply = ai?.ok && typeof ai.reply === "string" ? ai.reply : "";
+  // Fixed phrases first (exact, instant). Only when none matches is the sentence read by the language model.
+  let action = parseCommand(said);
+  let reply = "";
+  if (!action) {
+    thinking(true);
+    const ai = await api("/api/intent", { text: said.slice(0, 300), staffId: ui.me, lang: ui.lang, tab: ui.tab }).finally(() => thinking(false));
+    action = ai?.ok && ai.action !== "none" ? ai.action : null;
+    reply = ai?.ok && typeof ai.reply === "string" ? ai.reply : "";
+    // The model alone never clocks anyone in or out: ask first.
+    if (action === "clockIn" || action === "clockOut") return askConfirm(action, heard);
+  }
   if (!action) return reply ? announce(heard + reply) : announce(heard + tr("unknownCmd", { text: shown }), true);
   const r = await doAction(action);
   if (!r) return; // the same action is already on its way
@@ -519,6 +537,14 @@ function wire() {
   $("me").addEventListener("change", (e) => { ui.me = e.target.value; store.set("me", ui.me); render(); announce(tr("nowShowing", { name: L(meStaff().name) })); });
   $("mic-btn").addEventListener("click", (e) => { if (e.detail <= 1) toggleVoice(); });
   $("cmd-go").addEventListener("click", (e) => { if (e.detail > 1) e.preventDefault(); });
+  $("confirm-yes").addEventListener("click", async (e) => {
+    if (e.detail > 1 || !pending) return;
+    const action = pending;
+    closeConfirm();
+    const r = await doAction(action);
+    if (r) announce(r.msg, !!r.error);
+  });
+  $("confirm-no").addEventListener("click", (e) => { if (e.detail > 1) return; closeConfirm(); announce(tr("cancelled")); $("cmd").focus(); });
   $("chips").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (c && e.detail <= 1) run(c.textContent, "typed"); });
   // Shared "how it's calculated" dialog. Native <dialog>: Esc closes it; focus goes back to the number.
   const dlg = $("calc-dlg");

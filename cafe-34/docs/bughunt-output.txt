@@ -16,15 +16,15 @@ PASS [zh phone] manager: gap count agrees in the message, coverage line, table a
 PASS [zh phone] manager: CSV rows = minutes × rate, total row = sum of rows
 PASS [zh phone] manager: assumptions tab lists every assumption
 PASS [zh phone] manager: SOP tab has 5 phases with 7 fields each
-PASS [zh phone] voice "查看我的排班"  当前显示：林晓雨。
-PASS [zh phone] voice "上班打卡"  听到：“上班打卡”。 已上班打卡，时间 13:19。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
-PASS [zh phone] voice "下班打卡"  听到：“下班打卡”。 已下班打卡，时间 13:19。本次工作 0 分钟。
+PASS [zh phone] voice "查看我的排班"  听到：“查看我的排班”。 本周没有接下来的班次。 本周共 4 个班，13 小时 30 分，预计工资 ¥432.00。
+PASS [zh phone] voice "上班打卡"  听到：“上班打卡”。 已上班打卡，时间 13:27。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS [zh phone] voice "下班打卡"  听到：“下班打卡”。 已下班打卡，时间 13:27。本次工作 0 分钟。
 PASS [zh phone] voice "培训"  听到：“培训”。 已完成 5 / 5 门培训。
 PASS [zh phone] voice "工资"  听到：“工资”。 林晓雨：已记录 13 小时 34 分，应发 ¥434.13。本周已排 13 小时 30 分。
 PASS [zh phone] voice "全部排班"  听到：“全部排班”。 自动检查：84 个班次，0 个超出员工的可用时间，0 个违反培训或工时规则。
 PASS [zh phone] typed "查看我的排班"  本周没有接下来的班次。 本周共 4 个班，13 小时 30 分，预计工资 ¥432.00。
-PASS [zh phone] typed "上班打卡"  已上班打卡，时间 13:19。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
-PASS [zh phone] typed "下班打卡"  已下班打卡，时间 13:19。本次工作 0 分钟。
+PASS [zh phone] typed "上班打卡"  已上班打卡，时间 13:27。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS [zh phone] typed "下班打卡"  已下班打卡，时间 13:27。本次工作 0 分钟。
 PASS [zh phone] typed "培训"  已完成 5 / 5 门培训。
 PASS [zh phone] typed "工资"  林晓雨：已记录 13 小时 34 分，应发 ¥434.13。本周已排 13 小时 30 分。
 PASS [zh phone] typed "全部排班"  自动检查：84 个班次，0 个超出员工的可用时间，0 个违反培训或工时规则。
@@ -38,7 +38,7 @@ PASS [zh phone] double-click language: switches exactly once, page and button ag
 PASS [zh phone] double-click Go on a clock-in command: one clock-in, no error
 PASS [zh phone] refresh keeps the chosen person, language and tab  s02 en pay=true
 PASS [zh phone] Back then Forward: the page works  http://localhost:5799/?lang=zh&me=s02&tab=pay&large=0
-PASS [zh phone] refresh during clock-in: within seconds the screen matches what the server recorded  1 open; screen: 当前状态：已上班，13:19 开始，已工作 0 分钟（现在 − 上班打卡时间）。
+PASS [zh phone] refresh during clock-in: within seconds the screen matches what the server recorded  1 open; screen: 当前状态：已上班，13:28 开始，已工作 0 分钟（现在 − 上班打卡时间）。
 PASS [zh phone] language switch mid-training: state kept, labels switch
 PASS [zh phone] large text on mid-flow: finishing still works
 PASS [zh phone] switch person mid-shift: the other person's own status shows
@@ -47,15 +47,15 @@ PASS [zh phone] clock in twice: refused politely  你已经上班打卡了。
 PASS [zh phone] clock out without clocking in: refused politely  你还没有上班打卡。
 PASS [zh phone] empty command: the screen says what to do  请先输入指令，例如：上班打卡、查看我的排班、帮助。
 PASS [zh phone] spaces only command: the screen says what to do  请先输入指令，例如：上班打卡、查看我的排班、帮助。
-PASS [zh phone] garbage command: the screen says what to do  没有找到指令“asdf qwer zxcv”。可以说：查看我的排班、上班打卡、下班打卡、培训、工资、帮助。
-PASS [zh phone] emoji command: the screen says what to do  没有找到指令“😀☕🤖”。可以说：查看我的排班、上班打卡、下班打卡、培训、工资、帮助。
-PASS [zh phone] 2000-character command: short message, no wall of text  80 chars
+PASS [zh phone] garbage command: the screen says what to do  抱歉，我不明白这个指令。请试试其他命令？
+PASS [zh phone] emoji command: the screen says what to do  你好！有什么可以帮你的吗？
+PASS [zh phone] 2000-character command: short message, no wall of text  12 chars
 PASS [zh phone] HTML in a command is shown as text, never run
 PASS [zh phone] a command with emoji still works
 PASS [zh phone] voice heard nothing: the screen says so
 PASS [zh phone] offline clock-in says so; after reconnecting, retry works once
 PASS [zh phone] response lost after clock-out: retry leaves screen and server agreeing  你还没有上班打卡。
-PASS [zh phone] second tab: shows the clock-in made in the first tab when you come back to it  当前状态：已上班，13:19 开始，已工作 0 分钟（现在 − 上班打卡时间）。
+PASS [zh phone] second tab: shows the clock-in made in the first tab when you come back to it  当前状态：已上班，13:28 开始，已工作 0 分钟（现在 − 上班打卡时间）。
 PASS [zh phone] second tab clocks out: one record closed, no error
 PASS [zh phone] clocked in at 23:40, now 00:20: status says 40 min and today's records show the open shift  当前状态：已上班，23:40 开始，已工作 40 分钟（现在 − 上班打卡时间）。 | 上班：23:40，进行中
 PASS [zh phone] end of flows: no raw codes or broken numbers on screen
@@ -69,15 +69,15 @@ PASS [zh desktop] manager: gap count agrees in the message, coverage line, table
 PASS [zh desktop] manager: CSV rows = minutes × rate, total row = sum of rows
 PASS [zh desktop] manager: assumptions tab lists every assumption
 PASS [zh desktop] manager: SOP tab has 5 phases with 7 fields each
-PASS [zh desktop] voice "查看我的排班"  听到：“查看我的排班”。 本周排班13:30小时，周一到周四有班次。
-PASS [zh desktop] voice "上班打卡"  听到：“上班打卡”。 已上班打卡，时间 13:19。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
-PASS [zh desktop] voice "下班打卡"  听到：“下班打卡”。 已下班打卡，时间 13:19。本次工作 0 分钟。
-PASS [zh desktop] voice "培训"  听到：“培训”。 您已完成所有在线培训。
-PASS [zh desktop] voice "工资"  听到：“工资”。 本周已工作13:34小时，工资434.13元。
-PASS [zh desktop] voice "全部排班"  听到：“全部排班”。 这是本周全部排班，请查看。
+PASS [zh desktop] voice "查看我的排班"  听到：“查看我的排班”。 本周没有接下来的班次。 本周共 4 个班，13 小时 30 分，预计工资 ¥432.00。
+PASS [zh desktop] voice "上班打卡"  听到：“上班打卡”。 已上班打卡，时间 13:28。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS [zh desktop] voice "下班打卡"  听到：“下班打卡”。 已下班打卡，时间 13:28。本次工作 0 分钟。
+PASS [zh desktop] voice "培训"  听到：“培训”。 已完成 5 / 5 门培训。
+PASS [zh desktop] voice "工资"  听到：“工资”。 林晓雨：已记录 13 小时 34 分，应发 ¥434.13。本周已排 13 小时 30 分。
+PASS [zh desktop] voice "全部排班"  听到：“全部排班”。 自动检查：84 个班次，0 个超出员工的可用时间，0 个违反培训或工时规则。
 PASS [zh desktop] typed "查看我的排班"  本周没有接下来的班次。 本周共 4 个班，13 小时 30 分，预计工资 ¥432.00。
-PASS [zh desktop] typed "上班打卡"  已上班打卡，时间 13:19。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
-PASS [zh desktop] typed "下班打卡"  已下班打卡，时间 13:19。本次工作 0 分钟。
+PASS [zh desktop] typed "上班打卡"  已上班打卡，时间 13:28。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS [zh desktop] typed "下班打卡"  已下班打卡，时间 13:28。本次工作 0 分钟。
 PASS [zh desktop] typed "培训"  已完成 5 / 5 门培训。
 PASS [zh desktop] typed "工资"  林晓雨：已记录 13 小时 34 分，应发 ¥434.13。本周已排 13 小时 30 分。
 PASS [zh desktop] typed "全部排班"  自动检查：84 个班次，0 个超出员工的可用时间，0 个违反培训或工时规则。
@@ -91,7 +91,7 @@ PASS [zh desktop] double-click language: switches exactly once, page and button 
 PASS [zh desktop] double-click Go on a clock-in command: one clock-in, no error
 PASS [zh desktop] refresh keeps the chosen person, language and tab  s02 en pay=true
 PASS [zh desktop] Back then Forward: the page works  http://localhost:5799/?lang=zh&me=s02&tab=pay&large=0
-PASS [zh desktop] refresh during clock-in: within seconds the screen matches what the server recorded  1 open; screen: 当前状态：已上班，13:19 开始，已工作 0 分钟（现在 − 上班打卡时间）。
+PASS [zh desktop] refresh during clock-in: within seconds the screen matches what the server recorded  1 open; screen: 当前状态：已上班，13:28 开始，已工作 0 分钟（现在 − 上班打卡时间）。
 PASS [zh desktop] language switch mid-training: state kept, labels switch
 PASS [zh desktop] large text on mid-flow: finishing still works
 PASS [zh desktop] switch person mid-shift: the other person's own status shows
@@ -100,15 +100,15 @@ PASS [zh desktop] clock in twice: refused politely  你已经上班打卡了。
 PASS [zh desktop] clock out without clocking in: refused politely  你还没有上班打卡。
 PASS [zh desktop] empty command: the screen says what to do  请先输入指令，例如：上班打卡、查看我的排班、帮助。
 PASS [zh desktop] spaces only command: the screen says what to do  请先输入指令，例如：上班打卡、查看我的排班、帮助。
-PASS [zh desktop] garbage command: the screen says what to do  抱歉，我不明白这个指令。请试试其他说法？
-PASS [zh desktop] emoji command: the screen says what to do  没有找到指令“😀☕🤖”。可以说：查看我的排班、上班打卡、下班打卡、培训、工资、帮助。
-PASS [zh desktop] 2000-character command: short message, no wall of text  12 chars
+PASS [zh desktop] garbage command: the screen says what to do  抱歉，我不明白这个指令。请试试其他命令？
+PASS [zh desktop] emoji command: the screen says what to do  你好！有什么可以帮你的吗？
+PASS [zh desktop] 2000-character command: short message, no wall of text  13 chars
 PASS [zh desktop] HTML in a command is shown as text, never run
 PASS [zh desktop] a command with emoji still works
 PASS [zh desktop] voice heard nothing: the screen says so
 PASS [zh desktop] offline clock-in says so; after reconnecting, retry works once
 PASS [zh desktop] response lost after clock-out: retry leaves screen and server agreeing  你还没有上班打卡。
-PASS [zh desktop] second tab: shows the clock-in made in the first tab when you come back to it  当前状态：已上班，13:19 开始，已工作 0 分钟（现在 − 上班打卡时间）。
+PASS [zh desktop] second tab: shows the clock-in made in the first tab when you come back to it  当前状态：已上班，13:28 开始，已工作 0 分钟（现在 − 上班打卡时间）。
 PASS [zh desktop] second tab clocks out: one record closed, no error
 PASS [zh desktop] clocked in at 23:40, now 00:20: status says 40 min and today's records show the open shift  当前状态：已上班，23:40 开始，已工作 40 分钟（现在 − 上班打卡时间）。 | 上班：23:40，进行中
 PASS [zh desktop] end of flows: no raw codes or broken numbers on screen
@@ -125,15 +125,15 @@ PASS [en phone] manager: gap count agrees in the message, coverage line, table a
 PASS [en phone] manager: CSV rows = minutes × rate, total row = sum of rows
 PASS [en phone] manager: assumptions tab lists every assumption
 PASS [en phone] manager: SOP tab has 5 phases with 7 fields each
-PASS [en phone] voice "show my shifts"  Heard: “show my shifts”. Here are your shifts this week.
-PASS [en phone] voice "clock in"  Heard: “clock in”. Clocked in at 13:21. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
-PASS [en phone] voice "clock out"  Heard: “clock out”. Clocked out at 13:21. This session: 0 min.
+PASS [en phone] voice "show my shifts"  Now showing: Lin Xiaoyu.
+PASS [en phone] voice "clock in"  Heard: “clock in”. Clocked in at 13:29. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
+PASS [en phone] voice "clock out"  Heard: “clock out”. Clocked out at 13:29. This session: 0 min.
 PASS [en phone] voice "training"  Heard: “training”. 5 of 5 modules done.
 PASS [en phone] voice "pay"  Heard: “pay”. Lin Xiaoyu: 13 h 34 min recorded, pay ¥434.13. 13 h 30 min scheduled this week.
 PASS [en phone] voice "full schedule"  Heard: “full schedule”. Automatic check: 84 shifts, 0 outside anyone's available hours, 0 breaking training or hour rules.
 PASS [en phone] typed "show my shifts"  No more shifts this week. This week: 4 shifts, 13 h 30 min, expected pay ¥432.00.
-PASS [en phone] typed "clock in"  Clocked in at 13:21. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
-PASS [en phone] typed "clock out"  Clocked out at 13:21. This session: 0 min.
+PASS [en phone] typed "clock in"  Clocked in at 13:29. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
+PASS [en phone] typed "clock out"  Clocked out at 13:29. This session: 0 min.
 PASS [en phone] typed "training"  5 of 5 modules done.
 PASS [en phone] typed "pay"  Lin Xiaoyu: 13 h 34 min recorded, pay ¥434.13. 13 h 30 min scheduled this week.
 PASS [en phone] typed "full schedule"  Automatic check: 84 shifts, 0 outside anyone's available hours, 0 breaking training or hour rules.
@@ -147,7 +147,7 @@ PASS [en phone] double-click language: switches exactly once, page and button ag
 PASS [en phone] double-click Go on a clock-in command: one clock-in, no error
 PASS [en phone] refresh keeps the chosen person, language and tab  s02 zh-CN pay=true
 PASS [en phone] Back then Forward: the page works  http://localhost:5799/?lang=en&me=s02&tab=pay&large=0
-PASS [en phone] refresh during clock-in: within seconds the screen matches what the server recorded  1 open; screen: Status: clocked in since 13:21, worked 0 min so far (now − clock-in time).
+PASS [en phone] refresh during clock-in: within seconds the screen matches what the server recorded  1 open; screen: Status: clocked in since 13:29, worked 0 min so far (now − clock-in time).
 PASS [en phone] language switch mid-training: state kept, labels switch
 PASS [en phone] large text on mid-flow: finishing still works
 PASS [en phone] switch person mid-shift: the other person's own status shows
@@ -156,15 +156,15 @@ PASS [en phone] clock in twice: refused politely  You're already clocked in.
 PASS [en phone] clock out without clocking in: refused politely  You haven't clocked in yet.
 PASS [en phone] empty command: the screen says what to do  Type a command first, for example: clock in, show my shifts, help.
 PASS [en phone] spaces only command: the screen says what to do  Type a command first, for example: clock in, show my shifts, help.
-PASS [en phone] garbage command: the screen says what to do  No command matches “asdf qwer zxcv”. You can say: show my shifts, clock in, clock out, training, pay, help.
-PASS [en phone] emoji command: the screen says what to do  No command matches “😀☕🤖”. You can say: show my shifts, clock in, clock out, training, pay, help.
-PASS [en phone] 2000-character command: short message, no wall of text  134 chars
+PASS [en phone] garbage command: the screen says what to do  Sorry, I didn't understand that.
+PASS [en phone] emoji command: the screen says what to do  Hello! How can I help you today?
+PASS [en phone] 2000-character command: short message, no wall of text  32 chars
 PASS [en phone] HTML in a command is shown as text, never run
 PASS [en phone] a command with emoji still works
 PASS [en phone] voice heard nothing: the screen says so
 PASS [en phone] offline clock-in says so; after reconnecting, retry works once
 PASS [en phone] response lost after clock-out: retry leaves screen and server agreeing  You haven't clocked in yet.
-PASS [en phone] second tab: shows the clock-in made in the first tab when you come back to it  Status: clocked in since 13:21, worked 0 min so far (now − clock-in time).
+PASS [en phone] second tab: shows the clock-in made in the first tab when you come back to it  Status: clocked in since 13:29, worked 0 min so far (now − clock-in time).
 PASS [en phone] second tab clocks out: one record closed, no error
 PASS [en phone] clocked in at 23:40, now 00:20: status says 40 min and today's records show the open shift  Status: clocked in since 23:40, worked 40 min so far (now − clock-in time). | Shift: 23:40, in progress
 PASS [en phone] end of flows: no raw codes or broken numbers on screen
@@ -178,15 +178,15 @@ PASS [en desktop] manager: gap count agrees in the message, coverage line, table
 PASS [en desktop] manager: CSV rows = minutes × rate, total row = sum of rows
 PASS [en desktop] manager: assumptions tab lists every assumption
 PASS [en desktop] manager: SOP tab has 5 phases with 7 fields each
-PASS [en desktop] voice "show my shifts"  Heard: “show my shifts”. Here are your shifts this week.
-PASS [en desktop] voice "clock in"  Heard: “clock in”. Clocked in at 13:21. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
-PASS [en desktop] voice "clock out"  Heard: “clock out”. Clocked out at 13:21. This session: 0 min.
-PASS [en desktop] voice "training"  Heard: “training”. You have completed all training.
-PASS [en desktop] voice "pay"  Heard: “pay”. You have 13:34 hours recorded, pay is 434.13 yuan.
-PASS [en desktop] voice "full schedule"  Heard: “full schedule”. Showing the full team schedule.
+PASS [en desktop] voice "show my shifts"  Now showing: Lin Xiaoyu.
+PASS [en desktop] voice "clock in"  Heard: “clock in”. Clocked in at 13:29. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
+PASS [en desktop] voice "clock out"  Heard: “clock out”. Clocked out at 13:29. This session: 0 min.
+PASS [en desktop] voice "training"  Heard: “training”. 5 of 5 modules done.
+PASS [en desktop] voice "pay"  Heard: “pay”. Lin Xiaoyu: 13 h 34 min recorded, pay ¥434.13. 13 h 30 min scheduled this week.
+PASS [en desktop] voice "full schedule"  Heard: “full schedule”. Automatic check: 84 shifts, 0 outside anyone's available hours, 0 breaking training or hour rules.
 PASS [en desktop] typed "show my shifts"  No more shifts this week. This week: 4 shifts, 13 h 30 min, expected pay ¥432.00.
-PASS [en desktop] typed "clock in"  Clocked in at 13:21. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
-PASS [en desktop] typed "clock out"  Clocked out at 13:21. This session: 0 min.
+PASS [en desktop] typed "clock in"  Clocked in at 13:29. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
+PASS [en desktop] typed "clock out"  Clocked out at 13:29. This session: 0 min.
 PASS [en desktop] typed "training"  5 of 5 modules done.
 PASS [en desktop] typed "pay"  Lin Xiaoyu: 13 h 34 min recorded, pay ¥434.13. 13 h 30 min scheduled this week.
 PASS [en desktop] typed "full schedule"  Automatic check: 84 shifts, 0 outside anyone's available hours, 0 breaking training or hour rules.
@@ -200,7 +200,7 @@ PASS [en desktop] double-click language: switches exactly once, page and button 
 PASS [en desktop] double-click Go on a clock-in command: one clock-in, no error
 PASS [en desktop] refresh keeps the chosen person, language and tab  s02 zh-CN pay=true
 PASS [en desktop] Back then Forward: the page works  http://localhost:5799/?lang=en&me=s02&tab=pay&large=0
-PASS [en desktop] refresh during clock-in: within seconds the screen matches what the server recorded  1 open; screen: Status: clocked in since 13:22, worked 0 min so far (now − clock-in time).
+PASS [en desktop] refresh during clock-in: within seconds the screen matches what the server recorded  1 open; screen: Status: clocked in since 13:30, worked 0 min so far (now − clock-in time).
 PASS [en desktop] language switch mid-training: state kept, labels switch
 PASS [en desktop] large text on mid-flow: finishing still works
 PASS [en desktop] switch person mid-shift: the other person's own status shows
@@ -217,7 +217,7 @@ PASS [en desktop] a command with emoji still works
 PASS [en desktop] voice heard nothing: the screen says so
 PASS [en desktop] offline clock-in says so; after reconnecting, retry works once
 PASS [en desktop] response lost after clock-out: retry leaves screen and server agreeing  You haven't clocked in yet.
-PASS [en desktop] second tab: shows the clock-in made in the first tab when you come back to it  Status: clocked in since 13:22, worked 0 min so far (now − clock-in time).
+PASS [en desktop] second tab: shows the clock-in made in the first tab when you come back to it  Status: clocked in since 13:30, worked 0 min so far (now − clock-in time).
 PASS [en desktop] second tab clocks out: one record closed, no error
 PASS [en desktop] clocked in at 23:40, now 00:20: status says 40 min and today's records show the open shift  Status: clocked in since 23:40, worked 40 min so far (now − clock-in time). | Shift: 23:40, in progress
 PASS [en desktop] end of flows: no raw codes or broken numbers on screen

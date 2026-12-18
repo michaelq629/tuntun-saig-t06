@@ -49,7 +49,7 @@
     - button "下班打卡"
     - button "我这周挣了多少？"
     - button "放大字体"
-  - status: 本周已录工时13:34，工资434.13元。
+  - status: 林晓雨：已记录 13 小时 34 分，应发 ¥434.13。本周已排 13 小时 30 分。
   - alert
 - navigation "功能":
   - text: 功能
@@ -73,7 +73,7 @@
     - list:
       - listitem:
         - strong: 上班
-        - text: ：13:24 至 13:24，0 分钟
+        - text: ：13:27 至 13:27，0 分钟
       - listitem:
         - strong: 上班
-        - text: ：13:24 至 13:24，0 分钟
+        - text: ：13:27 至 13:27，0 分钟
