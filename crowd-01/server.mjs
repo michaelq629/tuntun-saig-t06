@@ -4,7 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { analyze, load, providerName, CFG } from './lib/infer.mjs';
+import { analyze, detectOnly, load, providerName, CFG } from './lib/infer.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 5741);
@@ -29,16 +29,24 @@ function readBody(req, limit) {
     req.on('error', reject);
   });
 }
+function serveFile(res, p, cache) {
+  fs.stat(p, (err, st) => {
+    if (err || !st.isFile()) return send(res, 404, { error: '未找到 / not found' });
+    const stream = fs.createReadStream(p);
+    stream.on('open', () => { res.writeHead(200, { 'content-type': TYPES[path.extname(p).toLowerCase()] || 'application/octet-stream', 'cache-control': cache }); stream.pipe(res); });
+    stream.on('error', () => (res.headersSent ? res.destroy() : send(res, 404, { error: 'not found' })));
+  });
+}
 function serveStatic(res, rel) {
   const base = rel.startsWith('samples/') ? here : path.join(here, 'public');
   const p = path.normalize(path.join(base, rel));
-  if (!p.startsWith(base)) return send(res, 403, { error: 'forbidden' });
-  fs.stat(p, (err, st) => {
-    if (err || !st.isFile()) return send(res, 404, { error: '未找到 / not found' });
-    res.writeHead(200, { 'content-type': TYPES[path.extname(p).toLowerCase()] || 'application/octet-stream', 'cache-control': rel.startsWith('samples/') ? 'max-age=3600' : 'no-cache' });
-    fs.createReadStream(p).pipe(res);
-  });
+  if (!p.startsWith(base + path.sep)) return send(res, 403, { error: 'forbidden' });
+  serveFile(res, p, rel.startsWith('samples/') ? 'max-age=3600' : 'no-cache');
 }
+// Optional access key for real deployments (ACCESS_KEY env): open the app once as /?key=… to get a cookie.
+// The public hackathon demo runs without it so mentors can test without credentials.
+const KEY = process.env.ACCESS_KEY || '';
+const authed = (req) => !KEY || (req.headers.cookie || '').split(/;\s*/).includes(`ck=${encodeURIComponent(KEY)}`);
 
 // Alerts are "提示" for human review only: stored locally (append-only) and forwarded to the #10 board.
 const LEVELS = new Set(['blue', 'yellow', 'orange', 'red', 'info']);
@@ -82,6 +90,13 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const p = url.pathname;
   try {
+    if (KEY && url.searchParams.get('key') === KEY) res.setHeader('set-cookie', `ck=${encodeURIComponent(KEY)}; HttpOnly; SameSite=Strict; Path=/`);
+    else if (!authed(req) && (p.startsWith('/api/alerts') || p.startsWith('/api/snap/') || p === '/admin')) return send(res, 401, { error: '需要访问密钥（ACCESS_KEY）' });
+    if (p === '/api/samples') { // which demo sets are installed (they are release assets, see scripts/fetch-assets.sh)
+      const dir = path.join(here, 'samples');
+      const sets = fs.existsSync(dir) ? fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, 'index.json'))) : [];
+      return send(res, 200, sets);
+    }
     if (p === '/api/health') return send(res, 200, { ok: true, provider: providerName(), cfg: CFG, board: BOARD || 'off', offline: true });
     if (p === '/api/analyze' && req.method === 'POST') {
       const buf = await readBody(req, 12 * 1024 * 1024);
@@ -95,6 +110,11 @@ const server = http.createServer(async (req, res) => {
       r.ms.server = Math.round(performance.now() - t);
       return send(res, 200, r);
     }
+    if (p === '/api/detect' && req.method === 'POST') {
+      const buf = await readBody(req, 12 * 1024 * 1024);
+      if (buf[0] !== 0xff || buf[1] !== 0xd8) return send(res, 415, { error: '请上传 JPEG 图片' });
+      return send(res, 200, await detectOnly(buf));
+    }
     if (p === '/api/alerts' && req.method === 'POST') {
       // same-origin JSON only (blocks cross-site form posts)
       if (!String(req.headers['content-type'] || '').startsWith('application/json')) return send(res, 415, { error: '需要 application/json' });
@@ -105,7 +125,7 @@ const server = http.createServer(async (req, res) => {
     if (p.startsWith('/api/snap/')) {
       const f = path.basename(p);
       if (!/^L[a-z0-9]+\.jpg$/.test(f)) return send(res, 404, { error: 'not found' });
-      return fs.createReadStream(path.join(DATA, 'snaps', f)).on('error', () => send(res, 404, { error: 'not found' })).pipe(res.writeHead(200, { 'content-type': 'image/jpeg' }) && res);
+      return serveFile(res, path.join(DATA, 'snaps', f), 'no-store');
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'method not allowed' });
     return serveStatic(res, ROUTES[p] || p.slice(1));

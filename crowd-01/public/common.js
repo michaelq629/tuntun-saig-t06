@@ -12,8 +12,11 @@ export const CAMERAS = [
 ];
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const fmt = (n, d = 0) => (n == null || Number.isNaN(n) ? '—' : Number(n).toFixed(d));
+// Settings live only for this browser tab session, so every demo starts from the defaults.
+// Only "tutorial already seen" is remembered across visits.
 export function store(key, val) {
-  try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || 'null'); localStorage.setItem(key, JSON.stringify(val)); } catch { return null; }
+  const st = key.endsWith('.tour') ? localStorage : sessionStorage;
+  try { if (val === undefined) return JSON.parse(st.getItem(key) || 'null'); st.setItem(key, JSON.stringify(val)); } catch { return null; }
 }
 export function toast(msg, ms = 2600) {
   let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.append(t); }
@@ -42,6 +45,10 @@ export async function urlToJpeg(src, maxSide) {
   const r = await fetch(src); const blob = await r.blob();
   return fileToJpeg(new File([blob], src.split('/').pop(), { type: blob.type }), maxSide);
 }
+export async function detectBoxes(blob) {
+  const r = await fetch('/api/detect', { method: 'POST', body: blob, headers: { 'content-type': 'image/jpeg' } });
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`); return j;
+}
 export async function analyze(blob, opts = {}) {
   const q = new URLSearchParams({ mode: opts.mode || 'auto', size: String(opts.size || 768), det: opts.det || '1' });
   const t = performance.now();
@@ -63,16 +70,19 @@ export function inPoly(x, y, poly) {
 }
 // People in a zone (zone points are 0-1 image coordinates).
 // Density: sum of density-map cells whose centre is inside. Detector (sparse scenes): boxes whose foot point is inside.
-export function zoneCount(res, poly) {
-  if (res.method === 'detector') return res.boxes.filter((b) => inPoly((b[0] + b[2] / 2) / res.w, (b[1] + b[3]) / res.h, poly)).length;
+// `exclude`: polygons left out (e.g. whitelisted queue/stage areas inside a whole-frame zone).
+export const inZone = (x, y, poly, exclude = []) => inPoly(x, y, poly) && !exclude.some((e) => inPoly(x, y, e));
+export function zoneCount(res, poly, exclude = []) {
+  if (res.method === 'detector') return res.boxes.filter((b) => inZone((b[0] + b[2] / 2) / res.w, (b[1] + b[3]) / res.h, poly, exclude)).length;
   const { gw, gh, data } = res.density; let s = 0;
-  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { const v = data[y * gw + x]; if (v > 0 && inPoly((x + 0.5) / gw, (y + 0.5) / gh, poly)) s += v; }
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { const v = data[y * gw + x]; if (v > 0 && inZone((x + 0.5) / gw, (y + 0.5) / gh, poly, exclude)) s += v; }
   return s;
 }
 export const FULL = [[0, 0], [1, 0], [1, 1], [0, 1]];
 
 // ---------- drawing ----------
-const RAMP = [[0, [59, 130, 246, 0]], [0.15, [59, 130, 246, 0.45]], [0.35, [34, 211, 238, 0.6]], [0.55, [250, 204, 21, 0.7]], [0.75, [251, 146, 60, 0.78]], [1, [239, 68, 68, 0.85]]];
+// Purple → magenta → white: deliberately none of the alert colours (blue/yellow/orange/red mean alert levels only).
+const RAMP = [[0, [40, 0, 80, 0]], [0.15, [60, 10, 120, 0.4]], [0.4, [130, 30, 170, 0.58]], [0.7, [220, 70, 220, 0.72]], [1, [255, 235, 255, 0.85]]];
 function ramp(t) {
   t = Math.max(0, Math.min(1, t));
   for (let i = 1; i < RAMP.length; i++) if (t <= RAMP[i][0]) {
@@ -126,9 +136,10 @@ export function drawScene(cv, img, res, opt) {
     g.save(); g.globalAlpha = opt.opacity ?? 0.75; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     g.drawImage(res._heat || (res._heat = heatCanvas(res)), 0, 0, W, H); g.restore();
   }
-  if (res && opt.boxes && res.boxes.length && res.method === 'detector') {
+  const boxes = opt.boxes && (opt.boxes === true ? res?.boxes : opt.boxes);
+  if (res && boxes && boxes.length) {
     g.strokeStyle = '#4ade80'; g.lineWidth = lw * 0.8; const sx = W / res.w, sy = H / res.h;
-    for (const b of res.boxes) g.strokeRect(b[0] * sx, b[1] * sy, b[2] * sx, b[3] * sy);
+    for (const b of boxes) g.strokeRect(b[0] * sx, b[1] * sy, b[2] * sx, b[3] * sy);
   }
   (opt.zones || []).forEach((z, i) => {
     const col = z.color || ZONE_COLORS[i % ZONE_COLORS.length];
@@ -337,6 +348,7 @@ export const imgTag = (src, alt, group, extra = '') => src
 
 // ---------- judge demo panel: one step per 验收标准 line ----------
 export function judgePanel({ title, steps, onOpen }) {
+  steps = steps.filter(Boolean); // optional steps are left out when their sample data is missing
   const el = document.createElement('aside'); el.id = 'judge'; el.hidden = true; el.setAttribute('aria-label', '评审演示');
   document.body.append(el);
   let i = 0; const results = steps.map(() => null);

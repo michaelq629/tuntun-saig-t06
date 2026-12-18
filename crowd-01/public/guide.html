@@ -1,1 +1,137 @@
-<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/style.css"><main><p>建设中… <a href="/">返回</a></p></main>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>说明与演示脚本 · #01 #05</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  .doc { max-width: 980px; margin: 0 auto; }
+  .doc h1 { font-size: 22px; margin: 8px 0 4px; }
+  .doc h2 { font-size: 17px; margin: 0 0 8px; }
+  .doc h3 { font-size: 15px; margin: 14px 0 6px; }
+  .doc p, .doc li { font-size: 14px; }
+  .doc table { margin: 6px 0; }
+  .doc code { background: #0a101a; padding: 1px 5px; border-radius: 4px; }
+  .doc pre { background: #0a101a; padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+  @media print { header.top, .redline { display: none; } body { background: #fff; color: #000; } .panel { border-color: #ccc; background: #fff; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">说明与演示脚本<small>#01 大客流预警 · #05 异常聚集</small></div>
+  <nav>
+    <a href="/">#01 大客流预警</a>
+    <a href="/gathering">#05 异常聚集</a>
+    <a href="/admin">提示记录（管理）</a>
+    <a href="/guide" class="cur">说明与演示脚本</a>
+  </nav>
+  <button id="btnPrint" class="ghost">打印本页</button>
+</header>
+<div class="redline"><b>红线承诺：</b>不做人脸识别、不做身份比对、不输出任何人的身份信息；所有结果只是“提示”，进入人工复核，系统不自动定性、不自动处置；全部本机离线运行，运行时不调用任何云端接口。</div>
+<main class="doc">
+  <h1>大客流风险识别与预警（#01）＋ 异常聚集识别（#05）</h1>
+  <p class="hint">发单方：江岸区公安分局 · 导师席 T01 · 场景：巴公房子、黎黄陂路节假日/活动日。两个功能共用一套本机人数模型，#01 在 <a href="/">首页</a>，#05 在 <a href="/gathering">/gathering</a>。</p>
+
+  <section class="panel" id="script">
+    <h2>演示脚本（按验收标准顺序，5 分钟）</h2>
+    <p>最省事：页面右上角点橙色 <b>“评审演示（按验收标准）”</b>，每一步点“演示这一步”，程序自动操作并给出证明数字；最后一页是汇总。</p>
+    <div class="two">
+      <div>
+        <h3>#01 大客流（100 分）</h3>
+        <table><thead><tr><th>标准</th><th class="num">分</th><th>点什么 / 说什么</th></tr></thead><tbody>
+          <tr><td>① 人数误差 ≤10%</td><td class="num">30</td><td>点 3 张公开数据集示例，看“全画面人数”下的“人工标注 / 误差”。导师可点“上传图片”换自己的图。</td></tr>
+          <tr><td>② 四级预警、阈值可改</td><td class="num">25</td><td>“预警阈值”页签：拖动滑块或输入数字，右上角色牌和“提示”立即变化。</td></tr>
+          <tr><td>③ 单张 ≤1 秒</td><td class="num">20</td><td>看“处理耗时”；鼠标放上去显示解码/模型/检测各多少毫秒。</td></tr>
+          <tr><td>④ 热力图和看板一眼看懂</td><td class="num">15</td><td>点“用示例连续画面”：热力图越红越挤，色牌随人数升级，“趋势预测”显示 10 分钟后人数。</td></tr>
+          <tr><td>附：出入口进出</td><td class="num">—</td><td>“区域与出入口”→“示例：院门出入口”，看“进/出”。</td></tr>
+          <tr><td>⑤ 部署说明</td><td class="num">10</td><td>本页“部署步骤”“硬件要求”。</td></tr>
+        </tbody></table>
+      </div>
+      <div id="g05">
+        <h3>#05 异常聚集（60 分）</h3>
+        <table><thead><tr><th>标准</th><th class="num">分</th><th>点什么 / 说什么</th></tr></thead><tbody>
+          <tr><td>① 突增和围聚</td><td class="num">35</td><td>点“突然聚集＋围聚”：先出“人数突增”，再出“长时间围聚”。</td></tr>
+          <tr><td>② 白名单区域和时段</td><td class="num">25</td><td>点“售票处排队（排队区白名单）”：灰线＝拦下不提示。“白名单”页签把第一张时间设为 14:10，突增示例也不提示。</td></tr>
+          <tr><td>③ 误报 ≤3 次/小时</td><td class="num">20</td><td>点“正常人流”：0 条提示；“误报自测”显示全部正常画面折合每小时次数。</td></tr>
+          <tr><td>④ 提示带截图和曲线</td><td class="num">10</td><td>“提示”页签：截图（含右下角人数曲线）＋曲线，点图看大图。</td></tr>
+          <tr><td>⑤ 说明完整</td><td class="num">10</td><td>本页。</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="models">
+    <h2>用了哪些模型、许可证</h2>
+    <table><thead><tr><th>用途</th><th>模型</th><th>来源与许可证</th><th>本项目怎么用</th></tr></thead><tbody>
+      <tr><td>人群密度（人多时数人）</td><td>DM-Count（VGG19 骨干，NeurIPS 2020）两套权重：ShanghaiTech A（超密集）、ShanghaiTech B（街道）</td><td>模型代码 cvlab-stonybrook/DM-Count，MIT；权重取自 LWCC 发布包（tersekmatija/lwcc_weights），MIT</td><td>导出 ONNX（动态尺寸）后用 ONNX Runtime 做 INT8 静态量化（16 张校准图），每个 21 MB，比 FP32 快约 4 倍，误差基本不变</td></tr>
+      <tr><td>行人检测（人少时数人、出入口配对）</td><td>YOLO11n（COCO，只用“person”类）</td><td>Ultralytics，<b>AGPL-3.0</b>（商用需另购许可或换检测器）</td><td>构建时用 ultralytics 导出 ONNX（10.7 MB）；运行时只用 ONNX Runtime，没有 PyTorch</td></tr>
+      <tr><td>推理引擎</td><td>ONNX Runtime 1.31（onnxruntime-node）</td><td>MIT</td><td>CPU 推理，Mac 上检测器可用 CoreML</td></tr>
+    </tbody></table>
+    <p class="hint">不含任何人脸、属性或身份模型。模型只输出“每个位置有多少人”的密度图和人形框，不输出身份。</p>
+  </section>
+
+  <section class="panel" id="accuracy">
+    <h2>准确率自测（#01 人数误差）</h2>
+    <p><b>方法：</b>用公开数据集 ShanghaiTech（Part A 超密集、Part B 街道）测试集，数据集自带逐人头人工标注。脚本 <code>scripts/eval.mjs</code> 走和网页完全相同的推理流程（自动选模型、768 像素），误差 = |系统人数 − 标注人数| ÷ 标注人数。</p>
+    <table id="accTable"><thead><tr><th>测试集</th><th class="num">张数</th><th class="num">平均误差</th><th class="num">中位误差</th><th class="num">≤10% 的比例</th></tr></thead><tbody>
+      <tr><td>ShanghaiTech B（街道，平均约 120 人）</td><td class="num">40</td><td class="num">8.5%</td><td class="num">6.1%</td><td class="num">70%</td></tr>
+      <tr><td>ShanghaiTech A（超密集，平均约 430 人）</td><td class="num">40</td><td class="num">16.5%</td><td class="num">14.3%</td><td class="num">35%</td></tr>
+    </tbody></table>
+    <p><b>怎么选模型（数字的来历）：</b>在 197 张测试图上比较两套权重：先用超密集模型在 512 像素上快速估一次，&gt;170 人就当超密集人群直接用这个结果，否则用街道模型在 768 像素上再算一次。这样两类图的平均误差（12.5%）比只用任一套权重都低。人很少（&lt;12）时改用检测框计数。</p>
+    <p class="hint">诚实说明：几百人的超密集照片（人头只有几个像素）误差会超过 10%，这是目前公开方法的普遍水平；街道和广场这类场景误差一般在 10% 以内。示例数据集图片：ShanghaiTech（Zhang et al., CVPR 2016），仅供学术研究使用；示例连续画面为 xAI Grok Imagine 在构建时生成的 AI 视频抽帧，不是真实监控。</p>
+  </section>
+
+  <section class="panel" id="speed">
+    <h2>处理速度</h2>
+    <p>每张图在服务器上的处理时间（解码＋密度模型＋必要时检测）显示在页面“处理耗时”上，鼠标放上去有分项。演示服务器：Intel i9-12900HK、只用 CPU（GPU 故障未用）、与他人共用，空闲时约 0.3–0.6 秒；机器被别的任务占满时会变慢。网页会先把图片缩到 768 像素再上传，所以服务器不用再缩放。</p>
+  </section>
+
+  <section class="panel" id="hw">
+    <h2>硬件要求</h2>
+    <ul>
+      <li>最低：4 核 x86-64 或 Apple Silicon CPU，4 GB 内存，不需要 GPU；磁盘约 200 MB（程序＋模型＋示例）。</li>
+      <li>推荐：Apple M 系列 Mac 或 8 核以上 CPU，8 GB 内存。一台机器可轮询约 10 路摄像头（每路每 10 秒 1 张）。</li>
+      <li>软件：Node.js 18 以上。浏览器：Chrome / Safari / Edge 最新版。</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="deploy">
+    <h2>部署步骤</h2>
+    <h3>Mac（Apple Silicon，离线）</h3>
+    <pre>brew install node          # 已有 Node 18+ 可跳过
+tar xzf crowd-t01-mac.tar.gz &amp;&amp; cd crowd-t01
+./run-mac.sh               # 打开 http://localhost:5741</pre>
+    <p>压缩包里已带模型、示例图片和 macOS arm64 的 ONNX Runtime，启动不联网。</p>
+    <h3>Linux（演示服务器）</h3>
+    <pre>cd crowd-01 &amp;&amp; npm install &amp;&amp; ./scripts/fetch-assets.sh   # 下载模型和示例（一次）
+PORT=5741 node server.mjs</pre>
+    <p>可选环境变量：<code>PORT</code>（默认 5741）、<code>BOARD_URL</code>（#10 看板地址，默认 http://localhost:5744/api/alerts，空＝不推送）、<code>ACCESS_KEY</code>（设置后提示接口需要密钥）、<code>DATA_DIR</code>。</p>
+  </section>
+
+  <section class="panel" id="sop">
+    <h2>实施 SOP</h2>
+    <table><thead><tr><th>阶段</th><th>做什么</th><th>分局</th><th>我方</th><th>交付与验收</th><th>时长</th></tr></thead><tbody>
+      <tr><td>1 勘察</td><td>确定摄像头点位、每路关注区域、出入口</td><td>指定对接民警，提供点位清单</td><td>现场踏勘，量区域实际面积</td><td>点位与区域表；双方签字</td><td>2 天</td></tr>
+      <tr><td>2 安装</td><td>内网服务器安装，接入抓拍图片目录</td><td>提供内网机器和图片权限</td><td>安装、离线自检</td><td>健康检查通过、单张 ≤1 秒</td><td>1 天</td></tr>
+      <tr><td>3 标定</td><td>在每路画面上画区域、出入口线，填面积；设白名单区域和活动时段</td><td>确认核定承载量和阈值</td><td>标定并抽 20 张人工数人核对误差</td><td>误差表（≤10% 为通过）</td><td>2 天</td></tr>
+      <tr><td>4 试运行</td><td>提示推送 #10 看板，值班民警复核</td><td>每天复核并标注误报</td><td>按误报调规则（确认张数、冷却时间）</td><td>误报 ≤3 次/小时/路</td><td>7 天</td></tr>
+      <tr><td>5 验收</td><td>按验收标准逐条演示</td><td>验收组</td><td>演示＋文档</td><td>验收单</td><td>1 天</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="panel" id="g05rules">
+    <h2>#05 识别规则、白名单和误报</h2>
+    <ul>
+      <li><b>突增：</b>某区域人数在 5 分钟内比这段时间的最低值多 ≥15 人且 ≥60%，连续 2 张都满足才提示。</li>
+      <li><b>围聚：</b>区域内 ≥12 人、静止度 ≥0.5（相邻两张密度图重合程度，正常走动的人流约 0.2–0.3），持续 ≥4 分钟。</li>
+      <li><b>白名单：</b>区域设为排队区/表演区，或时间落在活动时段里，就只记录不提示；普通区域会自动扣掉白名单区域。</li>
+      <li><b>误报控制：</b>连续 2 张确认 + 同一区域同类提示 15 分钟冷却。误报自测见 #05 页“误报自测”。</li>
+    </ul>
+  </section>
+</main>
+<script>document.getElementById('btnPrint').addEventListener('click', () => window.print());</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { $, $$, LV, ZONE_COLORS, CAMERAS, esc, fmt, store, toast, loadImage, fileToJpeg, urlToJpeg, analyze, zoneCount, FULL, drawScene, snapshot, canvasPoint, holt, lineChart, crossings, postAlert, tour, initTips, initLightbox, imgTag, judgePanel, flash } from '/common.js';
+import { $, $$, LV, ZONE_COLORS, CAMERAS, esc, fmt, store, toast, loadImage, fileToJpeg, urlToJpeg, analyze, detectBoxes, zoneCount, FULL, drawScene, snapshot, canvasPoint, holt, lineChart, crossings, postAlert, tour, initTips, initLightbox, imgTag, judgePanel, flash } from '/common.js';
 
 const DEF_THR = { unit: 'density', density: { blue: 1, yellow: 2, orange: 3, red: 4 }, count: { blue: 50, yellow: 100, orange: 200, red: 300 } };
 const LEVELS = ['blue', 'yellow', 'orange', 'red'];
@@ -9,7 +9,7 @@ const S = {
   zones: store('c01.zones') || DEF_ZONES(),
   line: store('c01.line') || null,
   thr: store('c01.thr') || structuredClone(DEF_THR),
-  heat: true, draw: null, draft: [], lastRank: {}, alerts: [], busy: false,
+  heat: true, showBoxes: true, draw: null, draft: [], lastRank: {}, alerts: [], busy: false,
 };
 const cv = $('#cv');
 const tips = initTips(); const lb = initLightbox();
@@ -29,7 +29,9 @@ async function loadSamples() {
   S.samples = await (await fetch('/samples/ds/index.json')).json();
   $('#samples').innerHTML = S.samples.map((s, i) => `<button data-i="${i}" ${tipA(`<b>${esc(s.dataset)}</b> ${esc(s.orig)}<br>人工标注 ${s.gt} 人（数据集自带的逐人头标注）。点一下就在本机分析并对比误差。`)}><img src="/${s.file}" alt="示例 ${i + 1}" loading="lazy"><span>标注 ${s.gt} 人</span></button>`).join('');
   $$('#samples button').forEach((b) => b.addEventListener('click', () => runSample(Number(b.dataset.i))));
-  for (const k of ['seq01', 'gate']) { try { const r = await fetch(`/samples/${k}/index.json`); if (r.ok) S.seqs[k] = await r.json(); } catch { /* optional */ } }
+  const have = await (await fetch('/api/samples')).json();
+  for (const k of ['seq01', 'gate'].filter((x) => have.includes(x))) S.seqs[k] = await (await fetch(`/samples/${k}/index.json`)).json();
+  $('#btnGate').hidden = !S.seqs.gate;
   if (S.seqs.seq01) $('#btnSeq').textContent = `用示例连续画面（${S.seqs.seq01.frames.length} 张）`; else $('#btnSeq').hidden = true;
 }
 
@@ -47,7 +49,9 @@ async function addFrames(items, { zones, line = S.line } = {}) {
       const jp = it.file ? await fileToJpeg(it.file, o.size) : await urlToJpeg(it.url, o.size);
       const res = await analyze(jp.blob, { mode: o.mode, size: o.size, det: S.line ? 'always' : '1' });
       const img = await loadImage(jp.url);
-      S.frames.push({ name: it.name || jp.name, gt: it.gt, src: it.src, url: it.url, file: it.file, jp, img, res, t: base + i * o.interval });
+      const f = { name: it.name || jp.name, gt: it.gt, src: it.src, url: it.url, file: it.file, jp, img, res, t: base + i * o.interval, boxes: res.detRan ? res.boxes : null };
+      if (S.showBoxes && !f.boxes) f.boxes = (await detectBoxes(jp.blob)).boxes; // drawn only; never part of the timed count
+      S.frames.push(f);
       S.cur = S.frames.length - 1;
       compute(); render(); await checkAlerts(S.cur);
     }
@@ -112,7 +116,8 @@ function render() {
   if (!has) return;
   $('#frameLbl').textContent = `第 ${S.cur + 1} / ${S.frames.length} 张 · ${new Date(f.t * 1000).toTimeString().slice(0, 5)}`;
   const zones = S.zones.map((z, i) => ({ ...z, color: ZONE_COLORS[i % ZONE_COLORS.length], label: `${z.name} ${fmt(f.zc[i])}人`, levelColor: LCOL[f.zl[i]] }));
-  drawScene(cv, f.img, f.res, { heat: S.heat, opacity: 0.75, boxes: true, zones, line: S.line, draft: S.draw ? S.draft : null });
+  drawScene(cv, f.img, f.res, { heat: S.heat, opacity: 0.75, boxes: S.showBoxes && f.boxes, zones, line: S.line, draft: S.draw ? S.draft : null });
+  renderBadge(f);
   const r = f.res;
   $('#kCount').textContent = fmt(r.count);
   const how = r.method === 'detector'
@@ -125,9 +130,10 @@ function render() {
     countTip += `<br>误差 = (${fmt(r.count)} − ${f.gt}) ÷ ${f.gt} = ${e >= 0 ? '+' : ''}${fmt(e, 1)}%（要求 ≤10%）。<span class="src">${f.gt} 为 ${esc(f.src || '')} ${esc(f.name)} 的人工标注。</span>`;
   } else $('#kCountX').textContent = r.method === 'detector' ? '人少：逐人检测计数' : '密度图求和';
   $('#kpiCount').setAttribute('data-tip', countTip);
+  const busy = r.load > r.cores * 0.8;
   $('#kTime').textContent = `${fmt(r.ms.total / 1000, 2)} 秒`;
-  $('#kTimeX').innerHTML = `${r.ms.total <= 1000 ? '<b class="okc">≤1 秒 ✓</b>' : '<b class="badc">超过 1 秒</b>'} · 往返 ${fmt(r.ms.roundtrip / 1000, 2)} 秒`;
-  $('#kpiTime').setAttribute('data-tip', `<b>单张处理 ${r.ms.total} 毫秒</b>（服务器从收到图片到算完）<br>= 解码 ${r.ms.decode} + 密度模型 ${r.ms.density} + 行人检测 ${r.ms.detect} 毫秒${r.detRan ? '' : '（人多时不跑检测）'}。<br>往返 ${r.ms.roundtrip} 毫秒另含网页上传和下载。<span class="src">演示服务器实测：Intel i9-12900HK，只用 CPU，与他人共用；要求 ≤1 秒。</span>`);
+  $('#kTimeX').innerHTML = `${r.ms.total <= 1000 ? '<b class="okc">≤1 秒 ✓</b>' : '<b class="badc">超过 1 秒</b>'} · 模型 ${fmt((r.ms.density + r.ms.detect) / 1000, 2)} 秒${busy ? ' · 服务器繁忙' : ''}`;
+  $('#kpiTime').setAttribute('data-tip', `<b>单张处理 ${r.ms.total} 毫秒</b>（服务器开始处理到算完，计入验收）<br>= 解码 ${r.ms.decode} + 人数模型 ${r.ms.density}${r.detRan ? ` + 行人检测 ${r.ms.detect}` : ''} 毫秒。<br>排队 ${r.ms.queue} 毫秒（等前一张算完）和网页往返 ${r.ms.roundtrip} 毫秒（含上传）不计入。“显示人框”的检测框是另外算的，也不计入。<br>当时服务器负载 ${r.load}（${r.cores} 个逻辑核）${busy ? '：<b>这台演示服务器正被其他任务占用，时间会偏长</b>' : ''}。<span class="src">演示服务器：Intel i9-12900HK，只用 CPU（GPU 故障），与其他项目共用。</span>`);
   const fc = forecastFor(S.cur);
   $('#kFore').textContent = fc ? fmt(fc.end.v) : '—';
   $('#kForeX').textContent = fc ? `±${fmt(fc.end.band)} 人 · 每分钟 ${fc.slopePerMin >= 0 ? '+' : ''}${fmt(fc.slopePerMin, 1)}` : '需连续 3 张以上';
@@ -144,6 +150,16 @@ function render() {
   $('#bigText').innerHTML = lv === 'none' ? `各区域都低于蓝色阈值（共 ${S.zones.length} 个区域）。` : `<b>${esc(S.zones[worst].name)}</b>：${fmt(f.zc[worst])} 人${S.thr.unit === 'density' ? `，${fmt(f.zc[worst] / S.zones[worst].area, 2)} 人/㎡` : ''}，达到${LV[lv].zh}阈值。<br>已生成提示，请人工复核。`;
   $('#timing').textContent = f.gt != null ? `${f.src} · ${f.name}` : f.src || f.name;
   tips.refresh();
+}
+// Big overlay on the picture: the real alert level and which threshold it crossed (the heatmap colours are not levels).
+function renderBadge(f) {
+  const el = $('#imgBadge'); el.hidden = !f; if (!f) return;
+  const lv = f.level; const zi = lv === 'none' ? 0 : f.zl.indexOf(lv); const z = S.zones[zi]; const t = S.thr[S.thr.unit];
+  const v = S.thr.unit === 'density' ? `${fmt(f.zc[zi] / z.area, 2)} 人/㎡` : `${fmt(f.zc[zi])} 人`;
+  const next = lv === 'none' ? `&lt; 蓝色阈值 ${t.blue} ${unitTxt()}` : `≥ ${LV[lv].zh}阈值 ${t[lv]} ${unitTxt()}`;
+  el.innerHTML = `<span class="level ${lv}">${lv === 'none' ? '正常' : `${LV[lv].zh}预警`}</span><span>${esc(z.name)} ${v} ${next}</span>`;
+  const boxN = f.boxes ? f.boxes.length : null;
+  $('#legend').setAttribute('data-tip', `<b>热力图＝相对密度，不是预警等级</b><br>颜色表示人挤的程度：深紫＝稀 → 白＝本张图里最挤的地方。整张热力图（密度图）加起来＝人数 ${fmt(f.res.densitySum, 1)}。<br>预警等级只看左上角的大色牌（按阈值判定）。${boxN != null ? `<br>绿色框＝行人检测能单独看清的人（${boxN} 个），人很密时会漏框，人数以密度图为准。` : ''}`);
 }
 function renderZonesTable() {
   const f = S.frames[S.cur];
@@ -236,7 +252,7 @@ $('#btnDone').addEventListener('click', () => {
   const poly = S.draft.slice(); let a = 0; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) a += (poly[j][0] + poly[i][0]) * (poly[j][1] - poly[i][1]);
   const full = S.zones.find((z) => z.fixed)?.area || 600;
   S.zones.push({ name: `区域${S.zones.length}`, pts: poly, area: Math.max(10, Math.round((Math.abs(a) / 2) * full)) });
-  store('c01.zones', S.zones); setDraw(null); compute(); render(); checkAlerts(S.cur); toast('区域已添加：面积按占画面比例估算，请在表格里改成实测面积');
+  store('c01.zones', S.zones); compute(); setDraw(null); checkAlerts(S.cur); toast('区域已添加：面积按占画面比例估算，请在表格里改成实测面积');
 });
 $('#zoneRows').addEventListener('change', (e) => {
   const t = e.target;
@@ -262,6 +278,12 @@ $('#unitCount').addEventListener('click', () => setUnit('count'));
 
 // ---------- misc controls ----------
 $('#btnHeat').addEventListener('click', () => { S.heat = !S.heat; render(); });
+$('#btnBoxes').addEventListener('click', async () => {
+  S.showBoxes = !S.showBoxes; $('#btnBoxes').textContent = S.showBoxes ? '隐藏人框' : '显示人框'; $('#btnBoxes').classList.toggle('on', S.showBoxes);
+  if (S.showBoxes) for (const f of S.frames) if (!f.boxes) f.boxes = (await detectBoxes(f.jp.blob)).boxes;
+  render();
+});
+$('#btnThrReset').addEventListener('click', () => { S.thr = { ...structuredClone(DEF_THR), unit: S.thr.unit }; store('c01.thr', S.thr); compute(); render(); toast('已恢复默认阈值：密度 1/2/3/4 人/㎡，人数 50/100/200/300 人'); });
 $('#btnBig').addEventListener('click', () => {
   if (!S.frames.length) return toast('还没有结果画面');
   const k = S.cur; const items = S.frames.map((f, i) => { S.cur = i; render(); return { src: cv.toDataURL('image/jpeg', 0.9), cap: `第 ${i + 1} 张 · ${f.name} · ${fmt(f.res.count)} 人` }; });
@@ -285,7 +307,8 @@ $('#btnReset').addEventListener('click', () => {
 
 // ---------- judge demo: one step per 验收标准 line ----------
 const pct = (a, b) => ((a - b) / b) * 100;
-const JUDGE_SAMPLES = [0, 2, 3];
+const JUDGE_SAMPLES = [0, 1, 2];
+await loadSamples();
 const judge = judgePanel({
   title: '#01 评审演示',
   onOpen: () => tips.hide(),
@@ -307,7 +330,7 @@ const judge = judgePanel({
     },
     {
       label: '② 四级预警触发正确、阈值可配置', points: 25,
-      say: '阈值在“预警阈值”页签里，改了立即重新判定。演示：按人数分级 50/100/200/300，看 298 人这张图落在哪一级；再把红色阈值改到这张图的人数以下，看它变红并生成新提示。',
+      say: '阈值在“预警阈值”页签里，改了立即重新判定。演示：按人数分级 50/100/200/300，看这张 ShanghaiTech A 图（标注 277 人）落在哪一级；再把红色阈值改到这张图的人数以下，看它变红并生成新提示。',
       async run() {
         await runSample(3); showTab('thr');
         S.thr.count = { blue: 50, yellow: 100, orange: 200, red: 300 }; await setUnit('count');
@@ -345,7 +368,7 @@ const judge = judgePanel({
         return { pass: !!f, short: `热力图＋${f && f.level !== 'none' ? `${LV[f.level].zh}预警` : '正常'}色牌＋人数曲线，10 分钟后预计 ${fc ? fmt(fc.end.v) : '—'} 人`, html: '<p>鼠标放在任何数字上，会说明它是什么、怎么算、来自哪里。点“查看大图”可全屏逐张看。</p>' };
       },
     },
-    {
+    S.seqs.gate && {
       label: '附：出入口进出人数（任务要求）', points: 0,
       say: '任务要求还包括统计出入口进出人数：在院门画一条线，相邻两张图里的人框按位置配对，跨线一次算一次进或出（不识别是谁）。',
       async run() {
@@ -378,7 +401,7 @@ const TOUR = [
 ];
 $('#btnTour').addEventListener('click', () => tour(TOUR, 'c01.tour'));
 
-await loadSamples(); render(); renderAlerts();
+render(); renderAlerts();
 if (store('c01.tour') !== 'done' && !location.hash.includes('notour')) tour(TOUR, 'c01.tour');
 if (location.hash.includes('judge')) judge.open();
 window.__c01 = { S, runSample, runSeq, setThr, setUnit, judge };

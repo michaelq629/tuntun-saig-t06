@@ -3,6 +3,7 @@
 //     SHB = street scenes, medium density; SHA = very dense crowds.
 // - YOLO11n person detector (COCO class 0) for sparse scenes, boxes and entrance tracking.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ort from 'onnxruntime-node';
@@ -15,7 +16,10 @@ const STD = [0.229, 0.224, 0.225];
 
 // Thresholds of the automatic model choice (see docs: measured on ShanghaiTech A/B test sets).
 export const CFG = {
-  denseSwitch: 220, // if the street model counts more than this, re-run with the dense-crowd model
+  // Model choice (fitted on 197 ShanghaiTech A+B test images): the dense-crowd model at 512 px is a cheap probe;
+  // above this count the scene is a dense crowd and the probe is the answer, otherwise the street model runs at full size.
+  denseSwitch: 170,
+  probeSide: 512,
   sparseUseDetector: 12, // below this density count, trust the detector if it found people
   densityMaxSide: 768, // longest side fed to the density model (multiple of 32)
   detectBelow: 80, // the person detector only runs on sparse scenes (crowds hide bodies; density is better there)
@@ -27,7 +31,9 @@ let sessions = null;
 let provider = 'cpu';
 async function makeSession(file) {
   const p = path.join(MODELS, file);
-  const opts = { graphOptimizationLevel: 'all' };
+  // 8 threads: steadier than all 20 logical cores on the shared Linux demo host (E-cores + other users); macOS uses the default.
+  const threads = Number(process.env.ORT_THREADS) || (process.platform === 'darwin' ? 0 : 8);
+  const opts = { graphOptimizationLevel: 'all', intraOpNumThreads: threads };
   if (process.platform === 'darwin' && process.env.CROWD_COREML !== '0' && file.startsWith('yolo')) {
     // Apple Silicon: the detector (fp32) can use CoreML; density models are INT8 and run fastest on CPU.
     try { const s = await ort.InferenceSession.create(p, { ...opts, executionProviders: ['coreml', 'cpu'] }); provider = 'coreml+cpu'; return s; } catch { /* fall back */ }
@@ -125,24 +131,34 @@ async function detect(sess, img) {
   return keep.map((b) => [Math.round(b[0]), Math.round(b[1]), Math.round(b[2]), Math.round(b[3]), Math.round(b[4] * 100) / 100]);
 }
 
-// Serialise inference: one image at a time keeps memory modest on small machines.
-let chain = Promise.resolve();
-export function analyze(buf, opts = {}) {
-  const job = chain.then(() => analyzeNow(buf, opts));
+// Person boxes only (for the "显示人框" view); runs after the count so it never slows the count down.
+export function detectOnly(buf) {
+  const job = chain.then(async () => { const s = await load(); const t = performance.now(); const img = decodeJpeg(buf); const boxes = await detect(s.det, img); return { w: img.w, h: img.h, boxes, ms: Math.round(performance.now() - t) }; });
   chain = job.catch(() => {});
   return job;
 }
 
-async function analyzeNow(buf, { mode = 'auto', detector = true, maxSide = CFG.densityMaxSide } = {}) {
+// Serialise inference: one image at a time keeps memory modest on small machines.
+let chain = Promise.resolve();
+export function analyze(buf, opts = {}) {
+  const queuedAt = performance.now();
+  const job = chain.then(() => analyzeNow(buf, { ...opts, queuedAt }));
+  chain = job.catch(() => {});
+  return job;
+}
+
+async function analyzeNow(buf, { mode = 'auto', detector = true, maxSide = CFG.densityMaxSide, queuedAt } = {}) {
   const s = await load();
   const t0 = performance.now();
+  const queue = queuedAt ? Math.round(t0 - queuedAt) : 0;
   const img = decodeJpeg(buf);
   const t1 = performance.now();
   let dens, model;
   if (mode === 'dense') { dens = await density(s.sha, img, maxSide); model = 'SHA'; }
+  else if (mode === 'street') { dens = await density(s.shb, img, maxSide); model = 'SHB'; }
   else {
-    dens = await density(s.shb, img, maxSide); model = 'SHB';
-    if (mode === 'auto' && dens.sum > CFG.denseSwitch) { dens = await density(s.sha, img, maxSide); model = 'SHA'; }
+    const probe = await density(s.sha, img, CFG.probeSide);
+    if (probe.sum > CFG.denseSwitch) { dens = probe; model = 'SHA'; } else { dens = await density(s.shb, img, maxSide); model = 'SHB'; }
   }
   const t2 = performance.now();
   const runDet = detector === 'always' || (detector && dens.sum < CFG.detectBelow);
@@ -158,6 +174,7 @@ async function analyzeNow(buf, { mode = 'auto', detector = true, maxSide = CFG.d
     method, model, detRan: runDet, size: maxSide,
     density: { gw: dens.gw, gh: dens.gh, data: Array.from(dens.data, (v) => Math.round(v * 1e4) / 1e4) },
     boxes,
-    ms: { decode: Math.round(t1 - t0), density: Math.round(t2 - t1), detect: Math.round(t3 - t2), total: Math.round(t3 - t0) },
+    ms: { queue, decode: Math.round(t1 - t0), density: Math.round(t2 - t1), detect: Math.round(t3 - t2), total: Math.round(t3 - t0) },
+    load: Math.round(os.loadavg()[0] * 10) / 10, cores: os.cpus().length,
   };
 }

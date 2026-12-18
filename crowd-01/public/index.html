@@ -33,11 +33,12 @@
   <div class="grid">
     <section class="panel" id="pView">
       <h2>结果画面 <span class="sub" id="timing"></span></h2>
-      <div class="viewer" id="viewer"><div class="empty" id="empty">先上传图片，或点上面的示例图片</div><canvas id="cv" hidden></canvas><div class="busy">正在本机分析…</div></div>
+      <div class="viewer" id="viewer"><div class="badge" id="imgBadge" hidden></div><div class="empty" id="empty">先上传图片，或点上面的示例图片</div><canvas id="cv" hidden></canvas><div class="busy">正在本机分析…</div></div>
       <div class="frames" id="frames" hidden><span class="hint">连续画面</span><input type="range" id="frameSlider" min="0" max="0" value="0" aria-label="选择第几张"><span class="hint" id="frameLbl"></span></div>
       <div class="drawbar">
         <button id="btnHeat">隐藏热力图</button>
-        <span class="legend" data-tip="热力图颜色＝局部人群密度：每 100×100 像素内的人数（密度图在约 1/16 画面宽度上平滑）。颜色上限取本图最大值，但不低于 1.2 人，所以人少的街道只显示蓝/青色，真正挤的地方才变橙红。" tabindex="0"><span>稀</span><span class="ramp"></span><span>挤</span></span>
+        <button id="btnBoxes" class="on">隐藏人框</button>
+        <span class="legend" id="legend" tabindex="0"><span>稀</span><span class="ramp"></span><span>挤</span><span class="hint">相对密度：本张图里哪里最挤（不是预警等级）</span></span>
         <span style="flex:1"></span>
         <button id="btnBig">查看大图</button>
       </div>
@@ -68,6 +69,7 @@
         <div class="tabpane" data-pane="thr" hidden>
           <div class="row" style="margin-bottom:8px"><span class="hint">按什么分级：</span><button id="unitDensity" class="on">按密度（人/㎡）</button><button id="unitCount">按人数</button></div>
           <div class="thr" id="thrBox"></div>
+          <div class="row" style="margin-top:8px"><button id="btnThrReset">恢复默认阈值</button></div>
           <div class="hint" id="thrNote" style="margin-top:6px"></div>
         </div>
         <div class="tabpane" data-pane="zones" hidden>
