@@ -38,9 +38,9 @@ async function worker() {
 }
 // Earlier runs of this eval, kept so the score's history is visible (the agent prompt was tuned after runs 1 and 2).
 const HISTORY = [
-  { run: 1, at: "2026-12-18T04:30Z", passed: 93, total: 100, falseAnswers: 0, note: "first prompt: 7 over-cautious refusals (e.g. 'Open Monday?' when hours say Fri–Sun); one eval check too strict (21:00 vs 9pm)" },
-  { run: 2, at: "2026-12-18T04:31Z", passed: 98, total: 100, falseAnswers: 2, note: "added worked examples of plain implication; agent then invented 'only' for payment methods twice" },
-  { run: 3, at: "2026-12-18T04:31Z", passed: 100, total: 100, falseAnswers: 0, note: "rule: never write 'only' unless the owner said it" },
+  { run: 1, at: "2026-12-18T04:30Z", passed: 93, total: 100, falseAnswers: 0, note: { zh: "第一版提示词：7 题过于保守地拒答（例如出摊时间写着周五到周日，问“周一开吗”也拒答）；有 1 题评分标准太死（21:00 和晚上 9 点算同一个时间）", en: "first prompt: 7 over-cautious refusals (e.g. 'Open Monday?' when hours say Fri–Sun); one eval check too strict (21:00 vs 9pm)" } },
+  { run: 2, at: "2026-12-18T04:31Z", passed: 98, total: 100, falseAnswers: 2, note: { zh: "加了“可以直接推出的就回答”的示例；结果助手两次给付款方式加了摊主没说过的“只”", en: "added worked examples of plain implication; the agent then invented 'only' for payment methods twice" } },
+  { run: 3, at: "2026-12-18T04:31Z", passed: 100, total: 100, falseAnswers: 0, note: { zh: "加规则：摊主没说“只”，就不许写“只”", en: "rule added: never write 'only' unless the owner said it" } },
 ];
 const t0 = Date.now();
 await Promise.all(Array.from({ length: 6 }, worker));

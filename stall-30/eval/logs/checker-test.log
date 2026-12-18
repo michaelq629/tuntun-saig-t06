@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: Chinese superlatives are blocked, even if the owner said them
+ok 1 - Chinese superlatives are blocked, even if the owner said them
+  ---
+  duration_ms: 6.945593
+  type: 'test'
+  ...
+# Subtest: Time words 最近/最后 are not boasts
+ok 2 - Time words 最近/最后 are not boasts
+  ---
+  duration_ms: 0.798394
+  type: 'test'
+  ...
+# Subtest: English superlatives are blocked
+ok 3 - English superlatives are blocked
+  ---
+  duration_ms: 0.644369
+  type: 'test'
+  ...
+# Subtest: Plain descriptions pass
+ok 4 - Plain descriptions pass
+  ---
+  duration_ms: 1.709458
+  type: 'test'
+  ...
+# Subtest: Claims the owner never made are blocked; the same claim is allowed when the owner said it
+ok 5 - Claims the owner never made are blocked; the same claim is allowed when the owner said it
+  ---
+  duration_ms: 2.316118
+  type: 'test'
+  ...
+# Subtest: Invented prices and numbers are blocked; spoken Chinese numbers count
+ok 6 - Invented prices and numbers are blocked; spoken Chinese numbers count
+  ---
+  duration_ms: 1.243988
+  type: 'test'
+  ...
+# Subtest: sanitize() removes every violation so the shop passes
+ok 7 - sanitize() removes every violation so the shop passes
+  ---
+  duration_ms: 1.707455
+  type: 'test'
+  ...
+# Subtest: All 5 committed sample shops pass the checker against their owners' own sentences
+ok 8 - All 5 committed sample shops pass the checker against their owners' own sentences
+  ---
+  duration_ms: 10.488622
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 185.526044

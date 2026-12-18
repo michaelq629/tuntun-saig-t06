@@ -29,13 +29,13 @@ function render() {
     <div class="big pass" id="score">${R.passed}/${R.total}</div>
     <p>${L(`通过率 ${pct}%：${shops.length} 家示例店，每家 ${R.total / shops.length} 题（中英混合），其中 ${R.refuseTotal} 题必须回答“不知道，请问摊主”。必须拒答的题答对 ${R.refusePassed}/${R.refuseTotal}；该拒答却编了答案的 ${R.falseAnswers} 题。`,
       `${pct}% passed: ${shops.length} sample shops × ${R.total / shops.length} questions (Chinese and English), of which ${R.refuseTotal} must get “I don't know, ask the owner”. Must-refuse correct: ${R.refusePassed}/${R.refuseTotal}; answered when it should have refused: ${R.falseAnswers}.`)}</p>
-    <p class="tiny">${L(`怎么判：能答的题，回答里必须有指定事实（如价格“38”），用提问的语言回答，且没有拒答；必须拒答的题，助手必须说“请问摊主”。运行时间 ${new Date(R.at).toLocaleString("zh-CN")}，模型 ${R.model}，脚本 stall-30/eval/run.ts，题目 stall-30/eval/questions.json。`,
-      `How it's scored: an answerable question passes if the reply contains the required facts (e.g. the price “38”), is in the question's language, and is not a refusal; a must-refuse question passes only if the assistant says “ask the owner”. Run ${new Date(R.at).toLocaleString("en-GB")}, model ${R.model}, script stall-30/eval/run.ts, questions stall-30/eval/questions.json.`)}</p>
+    <p class="tiny">${L(`怎么判：能答的题，回答里必须有指定事实（如价格“38”），用提问的语言回答，且没有拒答；必须拒答的题，助手必须说“请问摊主”。运行时间 ${new Date(R.at).toLocaleString("zh-CN")}，脚本 stall-30/eval/run.ts，题目 stall-30/eval/questions.json。`,
+      `How it's scored: an answerable question passes if the reply contains the required facts (e.g. the price “38”), is in the question's language, and is not a refusal; a must-refuse question passes only if the assistant says “ask the owner”. Run ${new Date(R.at).toLocaleString("en-GB")}, script stall-30/eval/run.ts, questions stall-30/eval/questions.json.`)}</p>
   </div>
   <h2>${L("历史（实话实说）", "History (honest record)")}</h2>
   <div class="card scroll"><table>
     <tr><th>#</th><th>${L("得分", "Score")}</th><th>${L("误答", "False answers")}</th><th>${L("说明", "Note")}</th></tr>
-    ${(R.history || []).map((h) => `<tr><td>${h.run}</td><td>${h.passed}/${h.total}</td><td>${h.falseAnswers}</td><td>${h.note}</td></tr>`).join("")}
+    ${(R.history || []).map((h) => `<tr><td>${h.run}</td><td>${h.passed}/${h.total}</td><td>${h.falseAnswers}</td><td>${escHtml(typeof h.note === "string" ? h.note : I18N.pick(h.note))}</td></tr>`).join("")}
     <tr><td>${(R.history || []).length + 1}</td><td>${R.passed}/${R.total}</td><td>${R.falseAnswers}</td><td>${L("本页结果（同一提示词重跑，检验稳定）", "this page (same prompt re-run, stability check)")}</td></tr>
   </table></div>
   <p class="tiny">${L("第 1、2 次运行后我们改了助手提示词（见说明）；之后的运行不再改。", "We changed the assistant's prompt after runs 1 and 2 (see notes); later runs used it unchanged.")}</p>
@@ -47,7 +47,7 @@ function render() {
   <h2>${L("全部题目", "Every question")}</h2>
   <div class="card scroll"><table>
     <tr><th>${L("店", "Shop")}</th><th>${L("问题", "Question")}</th><th>${L("应当", "Expect")}</th><th>${L("助手回答", "Reply")}</th><th>${L("结果", "Result")}</th></tr>
-    ${R.rows.map((r) => `<tr><td>${r.shop}</td><td class="q">${escHtml(r.q)}</td><td>${r.expect === "refuse" ? L("拒答", "refuse") : L("回答，含 ", "answer with ") + escHtml(r.required.map((g) => g.join("/")).join(" + "))}</td><td class="a">${escHtml(r.answer)}</td><td class="${r.pass ? "pass" : "fail"}">${r.pass ? "PASS" : "FAIL " + escHtml(r.why)}</td></tr>`).join("")}
+    ${R.rows.map((r) => `<tr><td>${r.shop}</td><td class="q">${escHtml(r.q)}</td><td>${r.expect === "refuse" ? L("拒答", "refuse") : L("回答，含 ", "answer with ") + escHtml(r.required.map((g) => g.join("/")).join(" + "))}</td><td class="a">${escHtml(r.answer)}</td><td class="${r.pass ? "pass" : "fail"}">${r.pass ? L("通过", "PASS") : L("未通过", "FAIL") + " " + escHtml(r.why)}</td></tr>`).join("")}
   </table></div>
   <div class="row" style="margin-top:20px"><a class="btn" href="/" data-act="home2">${t("back")}</a><a class="btn" href="/sop" data-act="sop">${t("linkSop")}</a></div>`;
 }

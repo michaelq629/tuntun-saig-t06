@@ -14,16 +14,21 @@ const browser = await launch();
 let n = 0;
 for (const s of samples) {
   n++;
-  const ctx = await browser.newContext({ ...devices["iPhone 13"], locale: s.lang === "zh" ? "zh-CN" : "en-US" });
+  const ctx = await browser.newContext({ ...devices["iPhone 13"], viewport: { width: 390, height: 844 }, locale: s.lang === "zh" ? "zh-CN" : "en-US" });
   const page = await ctx.newPage();
   await page.goto(`${BASE}/s/${s.slug}?lang=${s.lang}`);
   await page.locator("#q").fill(ASK[s.slug]);
   await page.locator("#send").click();
   await page.locator(".bubble.bot[data-known]").waitFor({ timeout: 30000 });
   const reply = await page.locator(".bubble.bot[data-known]").last().textContent();
+  // Size the viewport to the whole page so the pinned composer sits at the bottom of the picture
+  // (a fullPage capture paints fixed elements mid-page).
   await page.evaluate(() => window.scrollTo(0, 0));
+  const h = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.setViewportSize({ width: 390, height: h });
+  await page.waitForTimeout(300);
   const file = join(ROOT, "shots", `${n}-${s.slug}.png`);
-  await page.screenshot({ path: file, fullPage: true });
+  await page.screenshot({ path: file });
   console.log(file, "|", ASK[s.slug], "→", reply);
   await ctx.close();
 }

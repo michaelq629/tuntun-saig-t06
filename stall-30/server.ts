@@ -21,12 +21,16 @@ const send = (res: ServerResponse, code: number, body: string | Buffer, type = "
 const json = (res: ServerResponse, code: number, v: unknown) => send(res, code, JSON.stringify(v));
 const err = (res: ServerResponse, code: number, zh: string, en: string) => json(res, code, { error: { zh, en } });
 
+// Reads a JSON body of at most 20 kB. An oversized body is drained (up to 1 MB) before the 413 is sent,
+// so the connection stays usable for the next request through the tunnel; beyond 1 MB it is cut.
 async function body(req: IncomingMessage): Promise<any> {
-  let raw = "";
+  let raw = "", size = 0;
   for await (const c of req) {
-    raw += c;
-    if (raw.length > 20000) throw Object.assign(new Error("too large"), { status: 413 });
+    size += c.length;
+    if (size > 1_000_000) { req.destroy(); break; }
+    if (size <= 20000) raw += c;
   }
+  if (size > 20000) throw Object.assign(new Error("too large"), { status: 413 });
   try {
     return raw ? JSON.parse(raw) : {};
   } catch {
@@ -40,7 +44,8 @@ const ownerOk = (s: Shop | undefined, k: unknown): s is Shop => {
   const a = Buffer.from(k), b = Buffer.from(s.ownerKey);
   return a.length === b.length && timingSafeEqual(a, b);
 };
-const publicShop = (s: Shop) => { const { ownerKey, ...rest } = s; return rest; };
+// What pages and the API may show: no owner key, no model id (that stays in the server log).
+const publicShop = (s: Shop) => { const { ownerKey, model, ...rest } = s; return rest; };
 const shopUrl = (id: string) => `${BASE}/s/${id}`;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
@@ -64,7 +69,9 @@ const server = createServer(async (req, res) => {
       }
       if (p === "/eval") {
         const f = join(ROOT, "eval", "results.json");
-        return send(res, 200, page("eval.html", existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : { none: true }), TYPES[".html"]);
+        const r = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : { none: true };
+        delete r.model;
+        return send(res, 200, page("eval.html", r), TYPES[".html"]);
       }
       let m = p.match(/^\/s\/([a-z0-9-]+)$/);
       if (m) {
@@ -111,7 +118,8 @@ const server = createServer(async (req, res) => {
         const id = randomBytes(4).toString("hex");
         const shop: Shop = { ...g, id, extraFacts: [], createdAt: new Date().toISOString(), liveMs: null, ownerKey: randomBytes(8).toString("hex") };
         saveShop(shop);
-        return json(res, 200, { id, url: shopUrl(id), path: `/s/${id}`, ownerKey: shop.ownerKey, genMs: shop.genMs, check: shop.check, model: shop.model });
+        console.log(`shop ${id} live, model ${shop.model}, ${shop.genMs} ms`);
+        return json(res, 200, { id, url: shopUrl(id), path: `/s/${id}`, ownerKey: shop.ownerKey, genMs: shop.genMs, check: shop.check });
       }
       let m = p.match(/^\/api\/shops\/([a-z0-9-]+)\/live$/);
       if (m) {

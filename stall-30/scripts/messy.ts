@@ -99,6 +99,23 @@ for (const lang of ["zh", "en"]) {
   check(true, `[${lang}] back online, the same tap creates the shop`);
   const shopPath = (await page.locator("a[data-act=open-shop]").getAttribute("href"))!;
 
+  // Regression (found on the public URL): a list refresh wiped an answer the owner was typing.
+  const ownerHref = (await page.locator("a[data-act=owner]").getAttribute("href"))!;
+  await page.goto(`${BASE}${ownerHref}&lang=${lang}`);
+  const UNK = ["Is there a public toilet nearby?", "Do you sell umbrellas?", "Can I bring my dog?"];
+  for (const [i, q] of UNK.slice(0, 2).entries()) { await page.locator("#q").fill(q); await page.locator("#send").click(); await page.waitForFunction((n) => document.querySelectorAll(".bubble.bot[data-known]").length >= n, i + 1, { timeout: 30000 }); }
+  await page.locator("#ownerRefresh").click();
+  await page.locator("#ownerList form").nth(1).waitFor({ timeout: 10000 });
+  await page.locator("#ownerList form").first().locator("input").fill("typed answer");
+  await page.locator("#q").fill(UNK[2]); await page.locator("#send").click(); // triggers another list load
+  await page.waitForFunction(() => document.querySelectorAll(".bubble.bot[data-known]").length >= 3, null, { timeout: 30000 });
+  await page.locator("#ownerRefresh").click();
+  await page.waitForTimeout(1500);
+  const kept = await page.locator("#ownerList form").first().locator("input").inputValue();
+  const forms = await page.locator("#ownerList form").allTextContents();
+  const replies = await page.locator(".bubble.bot[data-known]").evaluateAll((bs) => bs.map((b) => `${b.getAttribute("data-known")}:${b.textContent}`));
+  check(kept === "typed answer" && forms.length === 3, `[${lang}] owner: an answer being typed survives list refreshes and new questions arriving`, JSON.stringify({ kept, forms, replies }));
+
   // 7. Shop chat: double send, offline, hostile and very long questions.
   await go(shopPath);
   await page.locator("#q").fill(lang === "zh" ? "多少钱？" : "How much?");

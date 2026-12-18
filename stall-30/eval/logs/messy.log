@@ -1,0 +1,42 @@
+PASS [zh] double/triple tap on “create” makes exactly one shop
+PASS [zh] refresh mid-flow keeps sentences 1–2 and the timer (00:01)
+PASS [zh] Back to the form mid-flow keeps the sentences
+PASS [zh] language switch mid-flow changes labels and keeps the sentences
+PASS [zh] switching language while the shop is generating → result shown in the new language (“🎉 Your shop is live”)
+PASS [zh] whitespace-only sentences → clear error, nothing sent
+PASS [zh] very long input is capped at 400 characters per sentence
+PASS [zh] very long sentences → shop or a clear error, never a crash
+PASS [zh] offline submit → “no connection” error, sentences kept, button usable
+PASS [zh] back online, the same tap creates the shop
+PASS [zh] owner: an answer being typed survives list refreshes and new questions arriving
+PASS [zh] double tap on “send” sends the question once
+PASS [zh] offline question → “check your connection” bubble
+PASS [zh] HTML/script in a question is shown as text, never run
+PASS [zh] very long question capped at 500 characters
+PASS [en] double/triple tap on “create” makes exactly one shop
+PASS [en] refresh mid-flow keeps sentences 1–2 and the timer (00:01)
+PASS [en] Back to the form mid-flow keeps the sentences
+PASS [en] language switch mid-flow changes labels and keeps the sentences
+PASS [en] switching language while the shop is generating → result shown in the new language (“🎉 店铺已上线”)
+PASS [en] whitespace-only sentences → clear error, nothing sent
+PASS [en] very long input is capped at 400 characters per sentence
+PASS [en] very long sentences → shop or a clear error, never a crash
+PASS [en] offline submit → “no connection” error, sentences kept, button usable
+PASS [en] back online, the same tap creates the shop
+FAIL [en] owner: an answer being typed survives list refreshes and new questions arriving
+PASS [en] double tap on “send” sends the question once
+PASS [en] offline question → “check your connection” bubble
+PASS [en] HTML/script in a question is shown as text, never run
+PASS [en] very long question capped at 500 characters
+PASS API: oversized body → 413 with a zh+en message
+PASS API: malformed JSON → 400 with a zh+en message
+PASS API: fewer than three sentences → 400 with a zh+en message
+PASS API: adding an owner answer to a sample shop without a key → 403
+PASS API: owner key null → 403 (fails closed)
+PASS API: owner question list without a key → 403
+PASS API: changing a sample shop's timer without a key → 403
+PASS API: asking a shop that doesn't exist → 404
+PASS API: empty question → 400
+PASS API: QR PNG served
+
+FAILED: 39 passed, 1 failed (base https://stall-t06.besafr.app)

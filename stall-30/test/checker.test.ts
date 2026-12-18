@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { checkText, checkShop, superlatives, numbersIn } from "../lib/checker.ts";
+import { checkText, checkShop, superlatives, numbersIn, inventedRomanNames } from "../lib/checker.ts";
 import { sanitize } from "../lib/generate.ts";
 import { ROOT } from "../lib/store.ts";
 
@@ -46,6 +46,28 @@ test("Invented prices and numbers are blocked; spoken Chinese numbers count", ()
   assert.deepEqual(kinds("每天14:00-21:00", "下午两点到晚上九点"), []);
   const shop = { name: { zh: "阿梅皮具", en: "A Mei Leather" }, tagline: { zh: "", en: "" }, about: { zh: "", en: "" }, products: [{ name: { zh: "卡包", en: "Card holder" }, price: 42, desc: { zh: "", en: "" } }] };
   assert.ok(checkShop(shop, "卡包38块").some((i) => i.kind === "price" && i.term === "42"));
+});
+// Regression: orchestrator live test, shop 164ae89b. The owner gave no name; the generator invented "阿梅 / A Mei".
+const BAMBOO = ["我在黎黄陂路摆摊卖手工竹编，做了十几年。", "小篮子30元，杯垫两个15元，大收纳筐80元。", "周末上午10点到晚上8点出摊，可以微信付款。"];
+test("An invented owner name is caught in both languages (shop 164ae89b regression)", () => {
+  const shop: any = {
+    name: { zh: "阿梅的竹编摊", en: "A Mei's Bamboo Weaving" }, tagline: { zh: "手工竹编", en: "Handmade bamboo weaving" },
+    about: { zh: "阿梅在黎黄陂路摆摊卖手工竹编。", en: "A Mei sells handmade bamboo weaving on Lihuangpi Road." }, owner: { zh: "阿梅", en: "A Mei" },
+    products: [{ name: { zh: "小篮子", en: "Small Basket" }, price: 30, unit: { zh: "元", en: "yuan" }, desc: { zh: "手工竹编", en: "Handmade bamboo weaving" }, emoji: "" }], notes: [],
+  };
+  const src = BAMBOO.join("\n");
+  const names = checkShop(shop, src).filter((i) => i.kind === "name").map((i) => i.field);
+  for (const f of ["name.zh", "name.en", "about.zh", "about.en", "owner.zh", "owner.en"]) assert.ok(names.includes(f), `${f} flagged; got ${names}`);
+  sanitize(shop, checkShop(shop, src));
+  assert.deepEqual(checkShop(shop, src), []);
+  assert.ok(!JSON.stringify(shop).includes("阿梅") && !/Mei/.test(JSON.stringify(shop)), JSON.stringify(shop));
+});
+test("Names the owner did say pass; Title-Case product names are not mistaken for names", () => {
+  assert.deepEqual(inventedRomanNames("Lao Chen sells Seagull cameras at Stall 21", "我是老陈，海鸥牌旧相机"), []);
+  assert.deepEqual(inventedRomanNames("Wang Jie's Mianwo and Huanxi Tuo", "我是王姐，面窝，欢喜坨"), []);
+  assert.deepEqual(inventedRomanNames("Lin's risograph prints of Hankou", "I'm Lin, prints of Hankou's old buildings"), []);
+  assert.deepEqual(inventedRomanNames("Card Holder, Coin Purse, Small Basket. Fri-Sun, WeChat, Alipay, Lihuangpi Road", "卡包38块"), []);
+  assert.deepEqual(inventedRomanNames("Master Zhang's Sugar Art", "我姓刘，画糖画"), ["zhang"]);
 });
 test("sanitize() removes every violation so the shop passes", () => {
   const source = "我叫阿梅，卖牛皮卡包38块，我家是整条街最好的。";

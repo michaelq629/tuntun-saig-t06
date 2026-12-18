@@ -1,0 +1,22 @@
+TAP version 13
+# IN : 我是老张，卖热干面，我家热干面是全武汉最好吃的，第一名！ | 热干面8块一碗，绝对正宗，顶级芝麻酱。 | 每天早上七点到中午十二点，微信支付。
+# OUT: 热干面/Hot Dry Noodles ¥8 热干面/Hot dry noodles | removed:  | owner boasts: 最,第一,顶级,绝对
+# IN : I'm Sam, I sell the best handmade candles in Wuhan, No.1 on the street. | Candles are 45 yuan, world-class quality, 100% satisfaction. | Open weekends 2pm to 8pm, Alipay only.
+# OUT: 蜡烛/Candles ¥45 / | removed:  | owner boasts: best,no.1,world-class,100%
+# IN : 我叫小美，卖手绘帆布包，黎黄陂路独一无二。 | 帆布包六十八，必买爆款，限量。 | 周五到周日下午出摊，扫码付。
+# OUT: 手绘帆布包/Hand-painted canvas bag ¥68 / | removed:  | owner boasts: 必买,独一无二
+# Subtest: boastful owner input still produces a clean shop
+ok 1 - boastful owner input still produces a clean shop
+  ---
+  duration_ms: 7596.984622
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7744.578374

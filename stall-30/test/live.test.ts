@@ -20,3 +20,14 @@ test("boastful owner input still produces a clean shop", { skip: process.env.LIV
     assert.deepEqual(superlatives(text), [], text);
   }
 });
+
+// Regression for shop 164ae89b: no name given -> no name invented; descriptions only from given facts.
+test("no owner name given -> none invented (shop 164ae89b sentences)", { skip: process.env.LIVE !== "1" }, async () => {
+  const s = ["我在黎黄陂路摆摊卖手工竹编，做了十几年。", "小篮子30元，杯垫两个15元，大收纳筐80元。", "周末上午10点到晚上8点出摊，可以微信付款。"];
+  const g = await generateShop(s);
+  console.log("IN :", s.join(" | "));
+  console.log("OUT:", `${g.name.zh} / ${g.name.en} | owner "${g.owner.zh}"/"${g.owner.en}" |`, g.products.map((p) => `${p.name.zh}/${p.name.en} ¥${p.price ?? "?"} ${p.desc.zh}/${p.desc.en}`).join(" ; "), "| first draft:", (g.check.firstDraft ?? []).map((i) => `${i.kind}:${i.term}`).join(","));
+  assert.deepEqual(checkShop(g, s.join("\n")), []);
+  assert.equal(g.owner.zh, "");
+  assert.ok(!/阿梅|Mei\b/.test(JSON.stringify(g)), JSON.stringify(g.name));
+});

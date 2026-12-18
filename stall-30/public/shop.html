@@ -174,29 +174,45 @@ $("qrCopy").addEventListener("click", () => copyText(D.url));
 $("qrDialog").addEventListener("click", (e) => { if (e.target === $("qrDialog")) $("qrDialog").close(); });
 
 // Owner panel: questions the assistant could not answer, and a box to answer each.
+// New questions are appended and answered ones removed; a form someone is typing in is never re-rendered.
 async function loadOwner() {
   if (!D.owner) return;
   $("owner").classList.remove("hidden");
+  let qs;
   try {
     const r = await fetch(`/api/shops/${S.id}/unanswered?k=${encodeURIComponent(D.owner)}`);
-    const data = await r.json();
-    const qs = data.questions || [];
-    const typed = new Map([...$("ownerList").querySelectorAll("form[data-q]")].map((f) => [f.dataset.q, f.querySelector("input").value]));
-    $("ownerList").innerHTML = qs.length ? qs.map((x, i) => `
-      <form class="card stack" data-oq="${i}" data-q="${escHtml(x.q)}">
-        <b>${escHtml(x.q)}</b>
-        <input type="text" maxlength="300" placeholder="${escHtml(t("ownerAnsPh"))}" data-i-ph="ownerAnsPh">
-        <button type="submit" class="primary" data-act="owner-save" data-i="save">${t("save")}</button>
-      </form>`).join("") : `<p class="small" data-i="ownerNone">${t("ownerNone")}</p>`;
-    $("ownerList").querySelectorAll("form[data-q]").forEach((f) => { const v = typed.get(f.dataset.q); if (v) f.querySelector("input").value = v; });
-    $("ownerList").querySelectorAll("form").forEach((f, i) => f.addEventListener("submit", async (e) => {
+    qs = (await r.json()).questions || [];
+  } catch { toast(t("askErr")); return; }
+  const list = $("ownerList");
+  const want = new Set(qs.map((x) => x.q));
+  list.querySelectorAll("form[data-q]").forEach((f) => { if (!want.has(f.dataset.q) && !f.querySelector("input").value) f.remove(); });
+  const have = new Set([...list.querySelectorAll("form[data-q]")].map((f) => f.dataset.q));
+  for (const x of qs) {
+    if (have.has(x.q)) continue;
+    const f = document.createElement("form");
+    f.className = "card stack"; f.dataset.q = x.q;
+    f.innerHTML = `<b></b><input type="text" maxlength="300" data-i-ph="ownerAnsPh" placeholder="${escHtml(t("ownerAnsPh"))}"><button type="submit" class="primary" data-act="owner-save" data-i="save">${escHtml(t("save"))}</button>`;
+    f.querySelector("b").textContent = x.q;
+    f.addEventListener("submit", async (e) => {
       e.preventDefault();
       const a = f.querySelector("input").value.trim();
       if (!a) { toast(t("ownerAnsPh")); return; }
-      const res = await fetch(`/api/shops/${S.id}/facts`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ k: D.owner, q: qs[i].q, a }) });
-      if (res.ok) { toast(t("saved")); S.extraFacts = S.extraFacts || []; loadOwner(); } else toast(t("askErr"));
-    }));
-  } catch { toast(t("askErr")); }
+      try {
+        const res = await fetch(`/api/shops/${S.id}/facts`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ k: D.owner, q: f.dataset.q, a }) });
+        if (!res.ok) throw new Error();
+        toast(t("saved")); f.remove(); emptyState();
+      } catch { toast(t("askErr")); }
+    });
+    list.appendChild(f);
+  }
+  emptyState();
+}
+function emptyState() {
+  const list = $("ownerList");
+  const none = list.querySelector("[data-none]");
+  const forms = list.querySelectorAll("form[data-q]").length;
+  if (!forms && !none) list.insertAdjacentHTML("beforeend", `<p class="small" data-none data-i="ownerNone">${escHtml(t("ownerNone"))}</p>`);
+  if (forms && none) none.remove();
 }
 $("ownerRefresh").addEventListener("click", loadOwner);
 

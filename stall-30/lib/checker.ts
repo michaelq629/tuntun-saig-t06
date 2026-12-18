@@ -5,7 +5,10 @@
 // 3. Every price and every other number must appear in the owner's sentences.
 // checkShop() returns the list of violations; an empty list means the page may be published.
 
-export type Issue = { kind: "superlative" | "claim" | "price" | "number"; term: string; field: string; text: string };
+import { pinyin } from "pinyin-pro";
+import { readFileSync } from "node:fs";
+
+export type Issue = { kind: "superlative" | "claim" | "price" | "number" | "name"; term: string; field: string; text: string };
 export type Bi = { zh: string; en: string };
 
 // Chinese superlatives. "最近/最后" (recently/last) are time words, not boasts, and are removed before matching 最.
@@ -108,6 +111,65 @@ function inventedNumbers(text: string, allowed: Set<string>): string[] {
   return bad;
 }
 
+// ---- Invented names (people, brands, places): a name may only appear if the owner said it. ----
+// English side: a capitalised word sequence that is romanised Chinese (e.g. "A Mei", "Lao Chen") must be the
+// pinyin of Chinese the owner actually said, or a word from the owner's English sentences.
+// Chinese side: the owner field must be the owner's own words; and any Chinese text whose pinyin matches an
+// invented English name is flagged too.
+const SYL = new Set("a ai an ang ao ba bai ban bang bao bei ben beng bi bian biao bie bin bing bo bu ca cai can cang cao ce cen ceng cha chai chan chang chao che chen cheng chi chong chou chu chua chuai chuan chuang chui chun chuo ci cong cou cu cuan cui cun cuo da dai dan dang dao de dei den deng di dia dian diao die ding diu dong dou du duan dui dun duo e ei en eng er fa fan fang fei fen feng fo fou fu ga gai gan gang gao ge gei gen geng gong gou gu gua guai guan guang gui gun guo ha hai han hang hao he hei hen heng hong hou hu hua huai huan huang hui hun huo ji jia jian jiang jiao jie jin jing jiong jiu ju juan jue jun ka kai kan kang kao ke kei ken keng kong kou ku kua kuai kuan kuang kui kun kuo la lai lan lang lao le lei leng li lia lian liang liao lie lin ling liu lo long lou lu lv luan lve lun luo ma mai man mang mao me mei men meng mi mian miao mie min ming miu mo mou mu na nai nan nang nao ne nei nen neng ni nian niang niao nie nin ning niu nong nou nu nv nuan nve nuo o ou pa pai pan pang pao pei pen peng pi pian piao pie pin ping po pou pu qi qia qian qiang qiao qie qin qing qiong qiu qu quan que qun ran rang rao re ren reng ri rong rou ru rua ruan rui run ruo sa sai san sang sao se sen seng sha shai shan shang shao she shei shen sheng shi shou shu shua shuai shuan shuang shui shun shuo si song sou su suan sui sun suo ta tai tan tang tao te teng ti tian tiao tie ting tong tou tu tuan tui tun tuo wa wai wan wang wei wen weng wo wu xi xia xian xiang xiao xie xin xing xiong xiu xu xuan xue xun ya yan yang yao ye yi yin ying yo yong you yu yuan yue yun za zai zan zang zao ze zei zen zeng zha zhai zhan zhang zhao zhe zhei zhen zheng zhi zhong zhou zhu zhua zhuai zhuan zhuang zhui zhun zhuo zi zong zou zu zuan zui zun zuo".split(" "));
+// Capitalised English words that happen to spell pinyin, and well-known place names: never names to check.
+// lib/en-pinyin-words.json: ordinary English words that happen to spell pinyin ("made", "name", "open",
+// "chinese"…), from the system word list with common Chinese surnames and city names taken out.
+const EN_WORDS: Set<string> = new Set(JSON.parse(readFileSync(new URL("./en-pinyin-words.json", import.meta.url), "utf8")));
+const EN_OK = new Set("a an he she me man men can fan hang long sun tie die pie lie pin bin ping gong bang ban pan tan dan nan ran yo ye yen ma pa la hen pen bun gun run song dong zen gang ding wing yuan rmb lihuangpi hankou wuhan hubei jiangan huangpi i".split(" "));
+function isPinyin(w: string): boolean {
+  w = w.toLowerCase().replace(/[^a-z]/g, "");
+  if (!w) return false;
+  const ok = new Array(w.length + 1).fill(false);
+  ok[0] = true;
+  for (let i = 1; i <= w.length; i++) for (let j = Math.max(0, i - 6); j < i; j++) if (ok[j] && SYL.has(w.slice(j, i))) { ok[i] = true; break; }
+  return ok[w.length];
+}
+const py = (zh: string) => pinyin(zh, { toneType: "none", type: "array" }).join("").toLowerCase().replace(/[^a-z]/g, "");
+function cjkSubstrings(text: string, max = 6): string[] {
+  const out: string[] = [];
+  for (const run of text.match(/[\u3400-\u9fff]+/g) ?? []) for (let i = 0; i < run.length; i++) for (let l = 1; l <= max && i + l <= run.length; l++) out.push(run.slice(i, i + l));
+  return out;
+}
+const pinyinSetCache = new Map<string, Set<string>>();
+function sourcePinyin(source: string): Set<string> {
+  let s = pinyinSetCache.get(source);
+  if (!s) {
+    s = new Set(cjkSubstrings(source).flatMap((sub) => [py(sub), pinyin(sub, { toneType: "none", type: "array", surname: "head" }).join("").toLowerCase()]));
+    pinyinSetCache.set(source, s);
+    if (pinyinSetCache.size > 200) pinyinSetCache.delete(pinyinSetCache.keys().next().value!);
+  }
+  return s;
+}
+// Romanised names in English text that the owner never said. Returns normalised pinyin strings, e.g. "mei".
+export function inventedRomanNames(text: string, source: string): string[] {
+  const srcWords = new Set((source.toLowerCase().match(/[a-z]+/g) ?? []));
+  const pys = sourcePinyin(source);
+  const bad: string[] = [];
+  // Runs of capitalised words, possessive 's stripped: "A Mei's Bamboo" -> ["A", "Mei", "Bamboo"].
+  for (const run of text.replace(/'s\b/g, "").match(/\b[A-Z][a-zA-Z]*(?:[\s-]+[A-Z][a-zA-Z]*)*/g) ?? []) {
+    let group: string[] = [];
+    const flush = () => {
+      group = group.filter((w) => !EN_WORDS.has(w.toLowerCase()) || /^[A-Z]{2,}$/.test(w));
+      while (group.length && EN_OK.has(group[0].toLowerCase())) group.shift();
+      if (group.length) {
+        const joined = group.join("").toLowerCase();
+        const fine = pys.has(joined) || group.every((w) => srcWords.has(w.toLowerCase()) || EN_OK.has(w.toLowerCase()) || pys.has(w.toLowerCase()));
+        if (!fine) bad.push(joined);
+      }
+      group = [];
+    };
+    for (const w of run.split(/[\s-]+/)) { if (isPinyin(w)) group.push(w); else flush(); }
+    flush();
+  }
+  return [...new Set(bad)];
+}
+
 export type ShopText = {
   name: Bi; tagline: Bi; about: Bi; owner?: Bi; location?: Bi; hours?: Bi; payment?: Bi; contact?: Bi;
   products: { name: Bi; price: number | null; unit?: Bi; desc: Bi }[];
@@ -137,7 +199,16 @@ export function checkText(text: string, source: string, field = "text"): Issue[]
 // source = the owner's own sentences (plus any facts the owner added later).
 export function checkShop(shop: ShopText, source: string): Issue[] {
   const issues: Issue[] = [];
-  for (const [field, text] of fields(shop)) issues.push(...checkText(text, source, field));
+  const all = fields(shop);
+  for (const [field, text] of all) issues.push(...checkText(text, source, field));
+  // Invented names. English side first, then map each invented name to the Chinese text that spells it.
+  const badPy = new Set<string>();
+  for (const [field, text] of all) if (field.endsWith(".en")) for (const n of inventedRomanNames(text, source)) { badPy.add(n); issues.push({ kind: "name", term: n, field, text }); }
+  const badZh = new Set<string>();
+  const ownerZh = shop.owner?.zh?.trim();
+  if (ownerZh && /[\u3400-\u9fff]/.test(source) && !source.includes(ownerZh)) badZh.add(ownerZh);
+  for (const [, text] of all) for (const sub of cjkSubstrings(text, 4)) if (badPy.has(py(sub))) badZh.add(sub);
+  for (const [field, text] of all) if (field.endsWith(".zh")) for (const n of badZh) if (text.includes(n)) issues.push({ kind: "name", term: n, field, text });
   const said = numbersIn(source);
   shop.products.forEach((p, i) => {
     if (p.price != null && !said.has(String(Number(p.price)))) issues.push({ kind: "price", term: String(p.price), field: `products[${i}].price`, text: String(p.price) });

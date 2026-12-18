@@ -194,10 +194,10 @@ function renderResult() {
     <h2 style="margin-top:0">${t("liveTitle")}</h2>
     <p><b>${t("measured")}: <span id="liveTime">${clock(r.liveMs)}</span></b>
       <span class="pill ${r.liveMs <= 600000 ? "ok" : "bad"}">${r.liveMs <= 600000 ? t("within10") : t("over10")}</span><br>
-      <span class="small">${t("genTime")}: ${(r.genMs / 1000).toFixed(1)}${t("sec")} · ${escHtml(r.model)}</span></p>
+      <span class="small">${t("genTime")}: ${(r.genMs / 1000).toFixed(1)}${t("sec")}</span></p>
     <p class="tiny">${t("measuredExplain")}</p>
     <p><span class="pill ok">${t("checkPassed")}</span></p>
-    ${removed.length ? `<p class="small">${t("checkRemoved")}:</p><ul class="small" id="removed">${removed.map((i) => `<li>${escHtml(i.field)}: “${escHtml(i.term)}” (${escHtml(i.kind)})</li>`).join("")}</ul>` : `<p class="small">${t("checkNone")}</p>`}
+    ${removed.length ? `<p class="small">${t("checkRemoved")}:</p><ul class="small" id="removed">${removed.map((i) => `<li>${escHtml(i.field)}: “${escHtml(i.term)}” (${t("kind_" + i.kind)})</li>`).join("")}</ul>` : `<p class="small">${t("checkNone")}</p>`}
     ${(r.check.ownerBoasts || []).length ? `<p class="small" id="boasts">${t("boastsKept")}: ${r.check.ownerBoasts.map((w) => `“${escHtml(w)}”`).join(" ")}</p>` : ""}
     <p class="tiny">${t("ownerSaidDropped")}</p>
     <img class="qr" src="/qr/${r.id}.svg" alt="QR" id="qrimg">

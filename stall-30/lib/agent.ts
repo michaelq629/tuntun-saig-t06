@@ -1,7 +1,7 @@
 // The shop agent: answers a customer's question from the shop's facts only, in the customer's language.
 // Anything not in the facts -> "I don't know, please ask the owner."
 import { askJson } from "./llm.ts";
-import { numbersIn, superlatives } from "./checker.ts";
+import { numbersIn, superlatives, inventedRomanNames } from "./checker.ts";
 import type { Shop } from "./generate.ts";
 
 export type Lang = "zh" | "en";
@@ -64,7 +64,10 @@ export async function answer(shop: Shop, question: string, langHint?: Lang): Pro
     const cjk = (text.match(/[㐀-鿿]/g) ?? []).length;
     const latin = (text.match(/[a-z]/gi) ?? []).length;
     const wrongLang = lang === "zh" ? cjk < latin / 4 : cjk > latin / 3;
+    const factText = JSON.stringify(facts);
+    const badName = lang === "en" ? inventedRomanNames(text, factText + " " + question)[0] : undefined;
     if (badNum) guard = `number ${badNum} not in facts`;
+    else if (badName) guard = `name "${badName}" not in facts`;
     else if (badSup) guard = `superlative "${badSup}"`;
     else if (wrongLang) guard = "wrong language";
     if (guard) known = false;
