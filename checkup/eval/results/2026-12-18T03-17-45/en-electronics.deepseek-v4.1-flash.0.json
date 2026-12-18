@@ -1,0 +1,483 @@
+{
+  "id": "mspmuf3p",
+  "lang": "en",
+  "company": "Huaxin Electronics",
+  "createdAt": "2026-12-18T03:32:04.349Z",
+  "startedAt": null,
+  "answers": {
+    "business": "Huaxin Electronics, an 800-person contract manufacturer assembling circuit boards and small devices for European and Japanese brands.",
+    "team": "800: 650 on the production lines, 40 engineers, 30 in quality, 25 in supply chain, the rest in sales and admin.",
+    "customers": "About 20 brand customers who send purchase orders, engineering change notices and quality complaints by email.",
+    "timesink": "Quality engineers write 8D reports for customer complaints, and supply chain staff chase component shortages across hundreds of supplier emails.",
+    "volume": "About 25 customer complaints a month, each 8D report takes 2 to 3 days. Around 150 shortage emails a week.",
+    "tools": "SAP for ERP, an MES on the lines, Outlook email, a SharePoint with past 8D reports and test records.",
+    "tried": "IT ran a pilot with an internal chatbot over our document library last year. People liked it but it is not connected to anything.",
+    "limits": "Customer designs and BOMs are confidential under contract; nothing may go to a public cloud model.",
+    "budget": "¥100k–300k",
+    "people": "An IT team of 10, including 3 developers."
+  },
+  "stage": 2,
+  "budget": 300000,
+  "summary": "Huaxin runs SAP, an MES on the lines, Outlook email and a SharePoint library of past 8D reports and test records. IT's document chatbot pilot last year was liked but connects to nothing. 8D writing and component shortage chasing are still fully manual.",
+  "strengths": [
+    "IT team of 10, including 3 developers, can build and run a small in-house service.",
+    "SharePoint already holds past 8D reports and test records, a usable reference library.",
+    "Twenty stable brand customers send POs, ECNs and complaints through one channel, Outlook email."
+  ],
+  "gaps": [
+    "Last year's chatbot is not connected to email, SharePoint or any workflow, so it removes no steps.",
+    "About 25 complaints a month each take 2 to 3 days of quality engineer time to write up as 8D.",
+    "Supply chain staff read roughly 150 shortage emails a week by hand, with no consolidated shortage view."
+  ],
+  "agents": [
+    {
+      "name": "8D Draft Assistant",
+      "oneLiner": "Drafts a structured 8D report from a customer complaint email and similar past reports in SharePoint.",
+      "pain": "Quality engineers write each 8D report over 2 to 3 days, and about 25 customer complaints arrive every month.",
+      "users": "Quality engineers in the 30-person quality team;  the quality manager approves each report.",
+      "steps": [
+        "Engineer pastes or opens the complaint email from Outlook and confirms customer and part.",
+        "Agent searches the SharePoint 8D and test record library for the closest past failures.",
+        "Agent drafts team, problem description, containment actions and candidate root causes.",
+        "Engineer edits the draft, adds verification data, and the finished report is saved back to SharePoint."
+      ],
+      "connects": [
+        "Outlook email",
+        "SharePoint 8D report and test record library"
+      ],
+      "human": "A quality engineer reviews and signs every section before the 8D goes to the customer;  nothing is sent automatically.",
+      "mvp": "Reads one complaint email, retrieves the closest past 8D reports, and produces an editable draft of the first sections.",
+      "notNow": "Writing corrective and preventive action sections, pulling part data from SAP or MES, sending the report to the customer.",
+      "successCheck": "Run it on 20 closed complaints and count how many drafts an engineer finishes with minor edits only, root cause unchanged.",
+      "risks": [
+        "Confidential designs and BOMs must not reach a public model;  host the model on an in-house server and keep the index internal.",
+        "Past 8D reports may be incomplete or inconsistent;  have the quality manager mark 30 good reports as the reference set."
+      ],
+      "runsBasis": "About 25 customer complaints a month;  version 1 runs once per complaint plus a few re-drafts, so 30 runs.",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "Outlook email",
+            "access": "api"
+          },
+          {
+            "system": "SharePoint 8D report and test record lib",
+            "access": "api"
+          }
+        ],
+        "knowledgeDocs": "large",
+        "channels": [
+          "web"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 30
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "Workflow mapping and sample collection",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Agent logic and prompts (medium)",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "Connect Outlook email (has an API)",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Connect SharePoint 8D report and test record lib (has an API)",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Knowledge base setup (200+ pages)",
+            "days": [
+              3,
+              5
+            ]
+          },
+          {
+            "item": "Channel: web page",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Human approval step",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Test set and evaluation",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Pilot, staff training and handover",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          19,
+          31
+        ],
+        "dayRate": [
+          1400,
+          1800
+        ],
+        "build": [
+          27000,
+          56000
+        ],
+        "weeks": [
+          3,
+          5
+        ],
+        "monthly": [
+          201,
+          602
+        ],
+        "monthlyLines": [
+          {
+            "item": "Model use: 30 runs × 8,000 in + 1,000 out tokens",
+            "cost": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Hosting, logs and backups",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Shortage Email Triage",
+      "oneLiner": "Turns the daily flood of supplier shortage emails into one shortage list with draft replies.",
+      "pain": "Supply chain staff chase component shortages across hundreds of supplier emails, about 150 a week.",
+      "users": "The 25-person supply chain team;  the supply chain lead approves replies.",
+      "steps": [
+        "Agent reads new mail in the shared shortage mailbox and extracts part number, quantity, promised date and supplier.",
+        "It compares each item with the current shortage list and flags new shortages, changed dates and duplicates.",
+        "It drafts a short reply per supplier asking for a confirmed delivery date.",
+        "A planner reviews the list and drafts, corrects them, and sends the replies."
+      ],
+      "connects": [
+        "Outlook shared shortage mailbox"
+      ],
+      "human": "A supply chain planner checks every extracted part number and date and approves each supplier reply before it is sent.",
+      "mvp": "One shared mailbox, one daily digest: extracted shortage items, changed dates and a draft reply per supplier on an internal page.",
+      "notNow": "Writing dates back into SAP, automatic supplier reminders, and predicting which parts will run short.",
+      "successCheck": "Replay two past weeks of shortage emails and count how many part numbers and dates a planner has to correct.",
+      "risks": [
+        "Supplier emails use inconsistent part numbers and units;  keep a small staff-editable mapping table the agent reads.",
+        "Mailbox access is sensitive;  give the agent read-only access to that one shared mailbox only."
+      ],
+      "runsBasis": "About 150 shortage emails a week, roughly 650 a month;  the agent runs once per incoming email.",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "Outlook shared shortage mailbox",
+            "access": "api"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "web"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 650
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "Workflow mapping and sample collection",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Agent logic and prompts (medium)",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "Connect Outlook shared shortage mailbox (has an API)",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Knowledge base setup (under 200 pages)",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Channel: web page",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Human approval step",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Test set and evaluation",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Pilot, staff training and handover",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          15,
+          25
+        ],
+        "dayRate": [
+          1400,
+          1800
+        ],
+        "build": [
+          21000,
+          45000
+        ],
+        "weeks": [
+          3,
+          4
+        ],
+        "monthly": [
+          219,
+          637
+        ],
+        "monthlyLines": [
+          {
+            "item": "Model use: 650 runs × 8,000 in + 1,000 out tokens",
+            "cost": [
+              19,
+              37
+            ]
+          },
+          {
+            "item": "Hosting, logs and backups",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "PO and ECN Intake",
+      "oneLiner": "Classifies incoming customer email and logs purchase orders and engineering change notices as structured rows.",
+      "pain": "Purchase orders, engineering change notices and complaints all arrive in the same inbox with no structured record.",
+      "users": "Sales and admin staff, plus the engineers who receive engineering change notices.",
+      "steps": [
+        "Agent reads new customer email and classifies it as purchase order, change notice or complaint.",
+        "For an order it extracts customer, part, quantity and requested date;  for a change notice it extracts affected parts and the change.",
+        "It writes one row per document into a SharePoint list and notifies the owner.",
+        "A sales admin or the responsible engineer checks the row and approves or corrects it."
+      ],
+      "connects": [
+        "Outlook email",
+        "SharePoint"
+      ],
+      "human": "Sales admin approves each logged order and the responsible engineer approves each change notice before it goes to SAP or engineering.",
+      "mvp": "Classify incoming customer email and log orders and change notices into a SharePoint list with extracted fields;  no SAP write.",
+      "notNow": "Creating sales orders in SAP, checking prices or credit limits against contracts, and replying to customers.",
+      "successCheck": "Run it on 50 past customer emails and count how many were classified and logged correctly with no correction.",
+      "risks": [
+        "A misread quantity or date could reach SAP;  entries stay pending until a person approves them.",
+        "Customer document formats vary widely;  start with the five customers who send the most documents."
+      ],
+      "runsBasis": "Order and change notice email volume was not given;  assumed about 200 documents a month across 20 brand customers.",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "Outlook email",
+            "access": "api"
+          },
+          {
+            "system": "SharePoint",
+            "access": "api"
+          }
+        ],
+        "knowledgeDocs": "none",
+        "channels": [
+          "web"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 200
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "Workflow mapping and sample collection",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Agent logic and prompts (medium)",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "Connect Outlook email (has an API)",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Connect SharePoint (has an API)",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Channel: web page",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Human approval step",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Test set and evaluation",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Pilot, staff training and handover",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          16,
+          26
+        ],
+        "dayRate": [
+          1400,
+          1800
+        ],
+        "build": [
+          22000,
+          47000
+        ],
+        "weeks": [
+          3,
+          4
+        ],
+        "monthly": [
+          206,
+          612
+        ],
+        "monthlyLines": [
+          {
+            "item": "Model use: 200 runs × 8,000 in + 1,000 out tokens",
+            "cost": [
+              6,
+              12
+            ]
+          },
+          {
+            "item": "Hosting, logs and backups",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "first30Days": [
+    "Write a one-page data rule: which documents may go to a model, and confirm in-house hosting for the model server.",
+    "Have the quality manager select 30 complete past 8D reports on SharePoint as the reference set.",
+    "Build the 8D draft assistant with two IT developers and test it on 20 closed complaints.",
+    "Get read-only access to the shared shortage mailbox and replay two past weeks of supplier emails.",
+    "Choose the five customers with the highest order and change notice volume as the intake pilot group."
+  ],
+  "assumptions": [
+    "Quality engineers themselves write the 8D reports;  no separate report-writing role was described.",
+    "SharePoint is assumed reachable through Microsoft's API;  the library structure was not described.",
+    "Order and change notice email volume was not given, so the intake agent is sized on about 200 documents a month.",
+    "An in-house server or private model hosting is assumed available;  the answers do not name one.",
+    "No chat tool was named, so internal web pages are used as the channel for all three agents."
+  ],
+  "meta": {
+    "model": "deepseek-v4.1-flash",
+    "tokensIn": 1927,
+    "tokensOut": 7072,
+    "ms": 50988,
+    "attempts": [
+      "deepseek-v4.1-flash"
+    ],
+    "dropped": []
+  }
+}

@@ -15,7 +15,11 @@
     "start": "node --env-file-if-exists=.env --import tsx server/index.ts",
     "test": "node --import tsx --test server/*.test.ts",
     "eval": "node --env-file-if-exists=.env --import tsx eval/run.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "checkup": "node --import tsx checkup/server.ts",
+    "checkup:test": "node --import tsx --test checkup/checkup.test.ts",
+    "checkup:samples": "node --import tsx checkup/make-samples.ts",
+    "checkup:eval": "node --import tsx checkup/eval/run.ts"
   },
   "dependencies": {
     "@hono/node-server": "^1.13.0",

@@ -1,0 +1,494 @@
+{
+  "id": "7f1x4k87",
+  "lang": "en",
+  "company": "Brightline Studio",
+  "createdAt": "2026-12-18T03:26:24.365Z",
+  "startedAt": null,
+  "answers": {
+    "business": "Brightline Studio, a 12-person digital marketing agency in Wuhan that runs Chinese social media (WeChat, Xiaohongshu, Douyin) for foreign consumer brands entering China.",
+    "team": "12: 2 account managers, 5 content creators, 2 designers, 1 data analyst, the two founders.",
+    "customers": "About 15 foreign brands (cosmetics, wine, outdoor gear). Clients talk to us on email and WeChat, mostly in English.",
+    "timesink": "Monthly performance reports for every client, and translating and adapting content briefs between English and Chinese.",
+    "volume": "15 monthly reports, each takes the analyst about a day. Around 60 briefs a month, 1 hour each.",
+    "tools": "Feishu for docs and tasks, Excel, the platforms' own analytics dashboards (exported as CSV), Canva.",
+    "tried": "Everyone uses ChatGPT-style tools for drafts, but there is no shared way of doing it.",
+    "limits": "Client data is under NDA, and we must not mix one client's data with another's.",
+    "budget": "Under ¥30k",
+    "people": "Our data analyst can write Python scripts."
+  },
+  "stage": 1,
+  "budget": 30000,
+  "summary": "Brightline is a 12-person agency whose staff already use ChatGPT-style tools for drafts, but each person does it their own way. Monthly client reports and English-Chinese brief adaptation are still manual, and both have known, steady volumes. The data analyst can write Python, and client NDAs set firm limits on how data is handled.",
+  "strengths": [
+    "Staff already use AI drafting tools, so nobody needs convincing that the tools work.",
+    "Recurring work is well understood: 15 monthly reports and about 60 briefs a month.",
+    "A data analyst who can write Python is available for setup and upkeep."
+  ],
+  "gaps": [
+    "No shared AI workflow: each person uses chat tools differently, so output quality varies.",
+    "Reports and brief adaptation are done by hand even though they are predictable and repeated.",
+    "Client NDAs require keeping data separate, but nothing in the current tools enforces that."
+  ],
+  "agents": [
+    {
+      "name": "Monthly Report Drafter",
+      "oneLiner": "Turns a client's exported platform CSVs and last month's report into a first-draft monthly report in Feishu.",
+      "pain": "15 monthly reports, each taking the data analyst about a day, assembled by hand from CSV exports.",
+      "users": "The data analyst, with account managers reviewing before the report goes to the client.",
+      "steps": [
+        "Analyst uploads this month's platform CSV exports and the previous month's report.",
+        "Agent reads the files and lays out month-over-month figures for the metrics the team already tracks.",
+        "Agent drafts the usual report sections in English for the client, with internal notes in Chinese.",
+        "Analyst checks each figure against the CSVs, edits wording, and sends the report."
+      ],
+      "connects": [
+        "Platform analytics dashboard CSV exports",
+        "Excel",
+        "Feishu"
+      ],
+      "human": "The data analyst checks every figure against the source CSVs and approves the draft before it reaches the client.",
+      "mvp": "Version 1 covers one client's monthly report end to end: upload two months of CSVs, get a draft in Feishu for review.",
+      "notNow": "Automatic pulling from platform dashboards, generated charts, and sending reports to clients are left out;  staff still upload and send.",
+      "successCheck": "Run it on the last three months of one client's CSVs and count how many figures the analyst corrects and how many sections get rewritten.",
+      "risks": [
+        "Platform CSVs change column names between exports and the agent misreads a metric;  fix one column template per platform and have the analyst spot-check.",
+        "One client's data could mix with another's;  give each client its own upload folder and knowledge base, and never load two clients at once."
+      ],
+      "runsBasis": "They said 15 monthly client reports;  the agent runs once per report, so 15 runs a month.",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "Platform analytics dashboard CSV exports",
+            "access": "export"
+          },
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "feishu"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 15
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "Workflow mapping and sample collection",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "Configure the agent on a no-code platform: prompts and workflow (simple)",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Load Platform analytics dashboard CSV exports into the platform (file upload)",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "Load Excel into the platform (file upload)",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "Upload and tidy the knowledge documents",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "Publish to Feishu with the platform's built-in connector",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "Test on past cases",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Staff training and handover",
+            "days": [
+              0.5,
+              1
+            ]
+          }
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "dayRate": [
+          1400,
+          1800
+        ],
+        "build": [
+          7000,
+          18000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          301
+        ],
+        "monthlyLines": [
+          {
+            "item": "Model use: 15 runs × 3,000 in + 500 out tokens",
+            "cost": [
+              1,
+              1
+            ]
+          },
+          {
+            "item": "No-code platform plan",
+            "cost": [
+              0,
+              300
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Brief Translation and Adaptation Assistant",
+      "oneLiner": "Turns an English client brief into a Chinese brief adapted to the platform and the client's brand terms.",
+      "pain": "Around 60 briefs a month, one hour each, translated and adapted between English and Chinese by hand.",
+      "users": "The 2 account managers and the 5 content creators who receive the briefs.",
+      "steps": [
+        "Account manager pastes the English brief from email or Feishu into the agent and picks the client and platform.",
+        "Agent translates into Chinese and adapts the brief to WeChat, Xiaohongshu or Douyin conventions and the client's glossary.",
+        "Agent returns the Chinese brief beside the English source and flags terms it was unsure about.",
+        "Account manager resolves the flags and hands the brief to content creators."
+      ],
+      "connects": [
+        "Email",
+        "Feishu"
+      ],
+      "human": "The account manager reviews the Chinese brief and settles every flagged term before creators start work.",
+      "mvp": "Version 1 handles one client's briefs: English in, Chinese out, using a glossary the team supplies, reviewed in Feishu.",
+      "notNow": "Reading the client's inbox automatically, writing platform copy from the brief, and handling clients without a glossary are left out.",
+      "successCheck": "Run it on 50 past briefs that already have approved Chinese versions and count how many need no edits beyond the flagged terms.",
+      "risks": [
+        "Product names and brand terms get translated wrongly;  load each client's approved glossary and have the account manager confirm terms each time.",
+        "Briefs from different clients could reach the same knowledge base;  keep one workspace per client and check the client tag on every run."
+      ],
+      "runsBasis": "They said about 60 briefs a month, and the agent runs once per brief.",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "Email",
+            "access": "api"
+          },
+          {
+            "system": "Feishu",
+            "access": "api"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "feishu",
+          "email"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 60
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "Workflow mapping and sample collection",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Agent logic and prompts (medium)",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "Connect Email (has an API)",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Connect Feishu (has an API)",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Knowledge base setup (under 200 pages)",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Channel: Feishu",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Channel: email",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Human approval step",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Test set and evaluation",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Pilot, staff training and handover",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          19,
+          31
+        ],
+        "dayRate": [
+          1400,
+          1800
+        ],
+        "build": [
+          27000,
+          56000
+        ],
+        "weeks": [
+          3,
+          5
+        ],
+        "monthly": [
+          202,
+          603
+        ],
+        "monthlyLines": [
+          {
+            "item": "Model use: 60 runs × 8,000 in + 1,000 out tokens",
+            "cost": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Hosting, logs and backups",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Per-Client Content Draft Hub",
+      "oneLiner": "Gives content creators one shared place in Feishu to draft social posts using only that client's brand rules and past approved work.",
+      "pain": "Everyone uses ChatGPT-style tools for drafts, but there is no shared way of doing it, so quality and client separation vary.",
+      "users": "The 5 content creators, with account managers approving drafts.",
+      "steps": [
+        "Creator picks the client and platform in Feishu and pastes the Chinese brief or topic.",
+        "Agent drafts the post using only that client's brand rules and approved past examples.",
+        "Creator edits the draft, and the prompt and result are saved in Feishu for the team to reuse.",
+        "Account manager approves the draft before it goes to the client."
+      ],
+      "connects": [
+        "Feishu"
+      ],
+      "human": "The account manager approves every draft before it leaves the agency for a client.",
+      "mvp": "Version 1 covers two clients and one platform each, with their brand rules and a shared set of prompts loaded in Feishu.",
+      "notNow": "Publishing to WeChat, Xiaohongshu or Douyin, Canva design work, and all 15 clients are left out of version 1.",
+      "successCheck": "Have two creators draft 20 posts with the hub and 20 the old way, and let the account manager mark which needed fewer edits.",
+      "risks": [
+        "Creators go back to personal chat tools if the hub feels slower;  keep it inside Feishu where the brief already sits and keep prompts short.",
+        "Brand rules go stale;  assign one creator per client to update that client's rules each month."
+      ],
+      "runsBasis": "They gave no draft volume, so runs are set to the 60 briefs a month they mentioned, at one draft set per brief.",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "Feishu",
+            "access": "api"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "feishu"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 60
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "Workflow mapping and sample collection",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Agent logic and prompts (medium)",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "Connect Feishu (has an API)",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Knowledge base setup (under 200 pages)",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Channel: Feishu",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Human approval step",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Test set and evaluation",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Pilot, staff training and handover",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          16,
+          26
+        ],
+        "dayRate": [
+          1400,
+          1800
+        ],
+        "build": [
+          22000,
+          47000
+        ],
+        "weeks": [
+          3,
+          4
+        ],
+        "monthly": [
+          202,
+          603
+        ],
+        "monthlyLines": [
+          {
+            "item": "Model use: 60 runs × 8,000 in + 1,000 out tokens",
+            "cost": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Hosting, logs and backups",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "first30Days": [
+    "Agree one monthly report template and pick one client to pilot with;  collect that client's last three months of CSV exports.",
+    "Set up a no-code agent workspace on Coze or Dify and load the template and past reports.",
+    "Run the report agent on those past months and log every correction the analyst makes.",
+    "Have two account managers select ten past briefs with approved Chinese versions for a translation test.",
+    "Write the client-data rule as a one-page checklist: one workspace per client, no cross-client uploads, analyst checks figures."
+  ],
+  "assumptions": [
+    "Monthly reports are assembled by hand from CSV exports into a Feishu doc or Word file.",
+    "Client briefs arrive by email and Feishu, in English, as the answers describe.",
+    "Each client has brand guidelines and a terminology glossary stored in Feishu docs.",
+    "Feishu bots or webhooks can be enabled by the team without outside help.",
+    "No CRM or project system beyond Feishu and Excel is in use.",
+    "Draft volume for the third agent is assumed equal to brief volume, 60 a month.",
+    "The data analyst can spend part of the week on setup and upkeep."
+  ],
+  "meta": {
+    "model": "deepseek-v4.1-flash",
+    "tokensIn": 1923,
+    "tokensOut": 5214,
+    "ms": 35204,
+    "attempts": [
+      "deepseek-v4.1-flash"
+    ],
+    "dropped": []
+  }
+}

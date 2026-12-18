@@ -1,0 +1,521 @@
+{
+  "id": "zwy96vyd",
+  "lang": "en",
+  "company": "Huaxin Electronics",
+  "createdAt": "2026-12-18T03:34:55.986Z",
+  "startedAt": null,
+  "answers": {
+    "business": "Huaxin Electronics, an 800-person contract manufacturer assembling circuit boards and small devices for European and Japanese brands.",
+    "team": "800: 650 on the production lines, 40 engineers, 30 in quality, 25 in supply chain, the rest in sales and admin.",
+    "customers": "About 20 brand customers who send purchase orders, engineering change notices and quality complaints by email.",
+    "timesink": "Quality engineers write 8D reports for customer complaints, and supply chain staff chase component shortages across hundreds of supplier emails.",
+    "volume": "About 25 customer complaints a month, each 8D report takes 2 to 3 days. Around 150 shortage emails a week.",
+    "tools": "SAP for ERP, an MES on the lines, Outlook email, a SharePoint with past 8D reports and test records.",
+    "tried": "IT ran a pilot with an internal chatbot over our document library last year. People liked it but it is not connected to anything.",
+    "limits": "Customer designs and BOMs are confidential under contract; nothing may go to a public cloud model.",
+    "budget": "¥100k–300k",
+    "people": "An IT team of 10, including 3 developers."
+  },
+  "stage": 2,
+  "budget": 300000,
+  "summary": "Huaxin assembles circuit boards and small devices for about 20 European and Japanese brands, with 650 of 800 staff on production lines. Customer complaints, change notices and supplier shortages all arrive by email and are handled manually. IT ran an internal chatbot pilot over the document library last year, but it is connected to no system.",
+  "strengths": [
+    "IT already piloted a document chatbot that staff liked, so the idea is familiar internally.",
+    "A ten-person IT team with three developers can host, connect and maintain agents in-house.",
+    "Past 8D reports and test records are already gathered in SharePoint, and complaint and shortage volumes are counted."
+  ],
+  "gaps": [
+    "The chatbot reads documents only;  it reaches no email, SAP or MES data, so it cannot answer case questions.",
+    "Quality engineers spend 2 to 3 days per 8D report, and supply chain reads about 150 shortage emails weekly.",
+    "Contract rules bar public cloud models, so in-house hosting and redaction of designs and BOMs must be settled first."
+  ],
+  "agents": [
+    {
+      "name": "8D Report Drafter",
+      "oneLiner": "Turns a customer complaint email into a draft 8D report built from past 8Ds and test records in SharePoint.",
+      "pain": "Quality engineers write 8D reports for customer complaints, and each report takes 2 to 3 days.",
+      "users": "The quality engineers among the 30 quality staff who own each customer complaint.",
+      "steps": [
+        "Quality engineer forwards the brand customer's complaint email from Outlook to the agent mailbox.",
+        "Agent extracts part number, lot, defect and dates, then searches SharePoint for matching past 8Ds and test records.",
+        "It drafts the 8D sections in the format used by past reports, citing each source file and flagging missing evidence.",
+        "Engineer opens the draft on a review page, edits root cause and corrective actions, and approves it.",
+        "Approved report is saved to SharePoint;  the engineer still sends it to the customer from Outlook."
+      ],
+      "connects": [
+        "Outlook complaint emails",
+        "SharePoint past 8D reports",
+        "SharePoint test records"
+      ],
+      "human": "The quality engineer edits and approves every section before the report is saved or sent to the customer.",
+      "mvp": "One complaint type for one brand customer: draft from the complaint email plus SharePoint history, reviewed on a web page.",
+      "notNow": "No automatic sending to customers, no live SAP or MES pulls, no corrective-action tracking, no engineering change notice handling.",
+      "successCheck": "Run it on 20 past complaints that already have finished 8Ds;  count sections needing no edit and verify every citation exists.",
+      "risks": [
+        "In-house model writes weaker analysis than engineers expect;  keep root cause and corrective action as engineer-written fields.",
+        "Complaint attachments may carry confidential designs or BOMs;  redact attachments and index only 8Ds and test records, read-only."
+      ],
+      "runsBasis": "They report about 25 customer complaints a month, so one draft per complaint gives 25 runs monthly.",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "Outlook",
+            "access": "api"
+          },
+          {
+            "system": "SharePoint",
+            "access": "api"
+          }
+        ],
+        "knowledgeDocs": "large",
+        "channels": [
+          "web"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 25
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "Workflow mapping and sample collection",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Agent logic and prompts (medium)",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "Connect Outlook (has an API)",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Connect SharePoint (has an API)",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Knowledge base setup (200+ pages)",
+            "days": [
+              3,
+              5
+            ]
+          },
+          {
+            "item": "Channel: web page",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Human approval step",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Test set and evaluation",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Pilot, staff training and handover",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          19,
+          31
+        ],
+        "dayRate": [
+          1400,
+          1800
+        ],
+        "build": [
+          27000,
+          56000
+        ],
+        "weeks": [
+          3,
+          5
+        ],
+        "monthly": [
+          201,
+          601
+        ],
+        "monthlyLines": [
+          {
+            "item": "Model use: 25 runs × 8,000 in + 1,000 out tokens",
+            "cost": [
+              1,
+              1
+            ]
+          },
+          {
+            "item": "Hosting, logs and backups",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Shortage Email Triage",
+      "oneLiner": "Reads supplier shortage emails, extracts part, quantity and promised date, and publishes one daily shortage list matched to SAP.",
+      "pain": "Supply chain staff chase component shortages across hundreds of supplier emails, around 150 a week.",
+      "users": "The 25 supply chain staff who chase component shortages.",
+      "steps": [
+        "Agent reads the shared shortage mailbox in Outlook as supplier messages arrive.",
+        "It extracts part number, supplier, quantity, promised date and any question the supplier needs answered.",
+        "It matches each line against the open purchase order list exported daily from SAP.",
+        "It publishes one daily list: confirmed dates, unanswered parts, and mismatches against the SAP export.",
+        "Buyer checks the list against the original email and writes any supplier reply themselves in Outlook."
+      ],
+      "connects": [
+        "Outlook supplier shortage emails",
+        "SAP open purchase order export"
+      ],
+      "human": "A buyer verifies extracted part numbers and dates against the supplier email before acting or replying.",
+      "mvp": "One shared mailbox, a daily SAP CSV export, and one daily digest email plus a web list for buyers.",
+      "notNow": "No SAP write-back, no automatic supplier replies, no phone calls, no shortage or lead-time forecasting.",
+      "successCheck": "Replay 200 past shortage emails;  count correct part numbers and dates, and list any email the agent skipped.",
+      "risks": [
+        "Similar part codes get matched wrongly;  require exact match to the SAP list and flag everything else for buyers.",
+        "Emails contain confidential quantities and BOM detail;  run extraction on the in-house model with no public cloud calls."
+      ],
+      "runsBasis": "150 shortage emails a week times 52 weeks divided by 12 months is about 650 email runs monthly.",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "Outlook",
+            "access": "api"
+          },
+          {
+            "system": "SAP",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "web",
+          "email"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 650
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "Workflow mapping and sample collection",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Agent logic and prompts (medium)",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "Connect Outlook (has an API)",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Connect SAP (Excel/CSV export)",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Knowledge base setup (under 200 pages)",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Channel: web page",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Channel: email",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Human approval step",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Test set and evaluation",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Pilot, staff training and handover",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          17,
+          29
+        ],
+        "dayRate": [
+          1400,
+          1800
+        ],
+        "build": [
+          24000,
+          52000
+        ],
+        "weeks": [
+          3,
+          4
+        ],
+        "monthly": [
+          219,
+          637
+        ],
+        "monthlyLines": [
+          {
+            "item": "Model use: 650 runs × 8,000 in + 1,000 out tokens",
+            "cost": [
+              19,
+              37
+            ]
+          },
+          {
+            "item": "Hosting, logs and backups",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Connected Quality and Line Assistant",
+      "oneLiner": "Upgrades IT's existing internal chatbot so answers come from SharePoint records and MES exports, each with a source link.",
+      "pain": "People liked IT's internal chatbot over the document library, but it is not connected to anything.",
+      "users": "The 40 engineers, 30 quality staff and supply chain planners who look up records.",
+      "steps": [
+        "Staff ask a question in the internal chat window IT already runs.",
+        "Agent searches SharePoint 8Ds and test records plus a daily MES test-record export.",
+        "It answers with the lot, test result or report reference and links every source file.",
+        "It replies 'not found' when no record matches, instead of guessing.",
+        "Engineer opens the cited record to confirm before reusing anything in a customer reply."
+      ],
+      "connects": [
+        "Existing internal chatbot",
+        "SharePoint 8D reports and test records",
+        "MES test-record export"
+      ],
+      "human": "Staff check the cited record themselves;  the assistant sends nothing to customers or suppliers.",
+      "mvp": "Read-only question answering over SharePoint plus one daily MES test-record export, inside the existing chat window.",
+      "notNow": "No SAP data, no live MES queries, no engineering change notice workflow, no customer or supplier access.",
+      "successCheck": "Ask 50 questions engineers previously answered from records;  count correct answers with valid source links and any invented facts.",
+      "risks": [
+        "Stale exports give outdated test results;  timestamp each answer and refresh the MES export daily.",
+        "Design files could surface in answers;  index only 8Ds and test records and apply SharePoint permissions per user."
+      ],
+      "runsBasis": "No query count was given;  assuming 70 engineer and quality staff ask two questions weekly gives about 600 runs.",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "SharePoint",
+            "access": "api"
+          },
+          {
+            "system": "MES",
+            "access": "export"
+          },
+          {
+            "system": "Internal chatbot",
+            "access": "api"
+          }
+        ],
+        "knowledgeDocs": "large",
+        "channels": [
+          "web"
+        ],
+        "humanReview": false,
+        "runsPerMonth": 600
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "Workflow mapping and sample collection",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Agent logic and prompts (medium)",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "Connect SharePoint (has an API)",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Connect MES (Excel/CSV export)",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Connect Internal chatbot (has an API)",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Knowledge base setup (200+ pages)",
+            "days": [
+              3,
+              5
+            ]
+          },
+          {
+            "item": "Channel: web page",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Test set and evaluation",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Pilot, staff training and handover",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          19,
+          31
+        ],
+        "dayRate": [
+          1400,
+          1800
+        ],
+        "build": [
+          27000,
+          56000
+        ],
+        "weeks": [
+          3,
+          5
+        ],
+        "monthly": [
+          217,
+          635
+        ],
+        "monthlyLines": [
+          {
+            "item": "Model use: 600 runs × 8,000 in + 1,000 out tokens",
+            "cost": [
+              17,
+              35
+            ]
+          },
+          {
+            "item": "Hosting, logs and backups",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "first30Days": [
+    "IT confirms an existing in-house server that can run an open-weight model, with no public cloud model calls.",
+    "Choose one brand customer and one complaint type;  collect 20 finished 8Ds and their original complaint emails.",
+    "Agree redaction rules for customer designs and BOMs, and grant the agent read-only SharePoint and mailbox access.",
+    "Map each 8D section to its source documents, then build the drafter and test it on those 20 cases.",
+    "Pilot two weeks with two quality engineers, logging edits per section before deciding on wider rollout."
+  ],
+  "assumptions": [
+    "IT can host an open-weight model on servers it already owns;  no new hardware is included.",
+    "Outlook allows Microsoft Graph API access for reading mail and creating drafts.",
+    "SAP and MES can produce scheduled CSV or Excel exports;  no write access is used.",
+    "SharePoint holds more than 200 pages of past 8Ds and test records, so the knowledge base is sized large.",
+    "Drafts start in English;  Japanese-language output would be a later step.",
+    "The existing internal chatbot can accept a new retrieval backend through an API or configuration change.",
+    "Assistant query volume is estimated from engineer and quality headcount, not measured."
+  ],
+  "meta": {
+    "model": "qwen4-max",
+    "tokensIn": 2044,
+    "tokensOut": 6220,
+    "ms": 70593,
+    "attempts": [
+      "qwen4-max"
+    ],
+    "dropped": []
+  }
+}

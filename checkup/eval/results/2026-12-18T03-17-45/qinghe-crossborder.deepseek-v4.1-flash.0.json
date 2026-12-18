@@ -1,0 +1,476 @@
+{
+  "id": "b1x32m44",
+  "lang": "en",
+  "company": "Qinghe Home Goods",
+  "createdAt": "2026-12-18T03:24:22.852Z",
+  "startedAt": null,
+  "answers": {
+    "business": "Qinghe Home Goods, a cross-border e-commerce seller in Wuhan. We sell kitchen storage and small home organisers on Amazon US, Amazon EU and our own Shopify store.",
+    "team": "35 people: 6 in customer service, 8 running listings and ads, 5 in product sourcing, 10 in the warehouse, 6 in finance and admin.",
+    "customers": "Consumers in the US, Germany, France and Spain. They write to us through Amazon buyer messages, Shopify chat and email, in English, German, French and Spanish.",
+    "timesink": "Answering the same buyer questions (where is my order, sizes, returns) and writing product listings in four languages.",
+    "volume": "About 200 buyer messages a day, most take 3 to 5 minutes. We launch around 40 new products a month, and each listing takes half a day across the four languages.",
+    "tools": "Amazon Seller Central, Shopify, Feishu for internal chat and docs, a shared Excel product sheet with specs, and 店小秘 for order management.",
+    "tried": "Staff use ChatGPT-style chat on their own to translate. Quality varies a lot between people.",
+    "limits": "Nothing special, but we must follow Amazon's rules on messaging buyers.",
+    "budget": "¥30k–100k, ideally running before the Christmas returns peak next year.",
+    "people": "No tech staff. One operations lead is good with spreadsheets."
+  },
+  "stage": 1,
+  "budget": 100000,
+  "summary": "Staff already use ChatGPT-style chat on their own for translation, so AI use is individual and uneven. Buyer messages and listings are still handled by hand in four languages with no shared answer bank. There is budget and a named owner, but no technical staff.",
+  "strengths": [
+    "Steady, predictable volume: about 200 buyer messages a day makes a first agent easy to test.",
+    "Working tools are already in place: Amazon Seller Central, Shopify, 店小秘 and Feishu.",
+    "A shared Excel product sheet holds specs, and an operations lead is comfortable with spreadsheets."
+  ],
+  "gaps": [
+    "No technical staff, so any agent must run on tools the team already uses and be owned by the operations lead.",
+    "Translation quality varies between staff, and there is no shared glossary or brand tone guide.",
+    "Amazon messaging rules are known but not written down, so drafts have no checklist to pass."
+  ],
+  "agents": [
+    {
+      "name": "Buyer Message Reply Drafter",
+      "oneLiner": "Drafts replies to Amazon, Shopify and email buyer questions in English, German, French or Spanish for a service agent to review and send.",
+      "pain": "About 200 buyer messages a day, each taking 3 to 5 minutes, mostly the same questions about order status, sizes and returns.",
+      "users": "The 6 customer service staff.",
+      "steps": [
+        "A service agent pastes the buyer message and order details into a Feishu bot.",
+        "The agent detects the language and matches the question to the answer bank and product sheet.",
+        "The agent drafts a reply in the buyer's language using the approved answer and product specs.",
+        "The service agent edits if needed, then sends it through Amazon Buyer Messages, Shopify chat or email."
+      ],
+      "connects": [
+        "Shared Excel product sheet (uploaded export)",
+        "Feishu chat"
+      ],
+      "human": "A service agent reads, edits and sends every reply;  the agent never messages a buyer directly.",
+      "mvp": "Version 1 drafts answers to the three named question types (order status, sizes, returns) in four languages inside Feishu, from an uploaded answer bank and product sheet.",
+      "notNow": "No direct connection to Seller Central, Shopify or 店小秘, and no live order lookup;  staff paste order details by hand.",
+      "successCheck": "Run 50 past buyer messages through it and count how many drafts a service agent sends with no edit or one small edit.",
+      "risks": [
+        "Drafts may break Amazon's buyer messaging rules;  handle with a written rule sheet and a mandatory human send.",
+        "Wrong product specs could reach buyers;  handle by limiting the answer bank to the approved Excel sheet."
+      ],
+      "runsBasis": "About 200 buyer messages a day, counted across a 30-day month, gives roughly 6,000 drafts a month.",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "Shared Excel product sheet",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "feishu"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 6000
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "Workflow mapping and sample collection",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "Configure the agent on a no-code platform: prompts and workflow (simple)",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Load Shared Excel product sheet into the platform (file upload)",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "Upload and tidy the knowledge documents",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "Publish to Feishu with the platform's built-in connector",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "Test on past cases",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Staff training and handover",
+            "days": [
+              0.5,
+              1
+            ]
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          1400,
+          1800
+        ],
+        "build": [
+          6500,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          72,
+          444
+        ],
+        "monthlyLines": [
+          {
+            "item": "Model use: 6,000 runs × 3,000 in + 500 out tokens",
+            "cost": [
+              72,
+              144
+            ]
+          },
+          {
+            "item": "No-code platform plan",
+            "cost": [
+              0,
+              300
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Four-Language Listing Drafter",
+      "oneLiner": "Turns each product's specs from the Excel sheet into draft Amazon titles, bullets and descriptions in English, German, French and Spanish.",
+      "pain": "About 40 new products a month, with each listing taking half a day across the four languages.",
+      "users": "The 8 staff running listings and ads.",
+      "steps": [
+        "Listing staff export the product row from the shared Excel sheet and upload it.",
+        "The agent drafts title, bullet points, description and search terms for each language from the specs.",
+        "The agent checks each draft against a short brand and keyword checklist.",
+        "Listing staff review and paste the approved text into Amazon Seller Central."
+      ],
+      "connects": [
+        "Shared Excel product sheet",
+        "Feishu docs"
+      ],
+      "human": "A listing staff member reviews every language version and pastes it into Seller Central;  the agent publishes nothing.",
+      "mvp": "Version 1 handles one product at a time from an uploaded Excel row and produces four-language drafts in a Feishu doc.",
+      "notNow": "No bulk batch runs, no images or A+ content, no Shopify product pages, no direct publishing to Seller Central.",
+      "successCheck": "Run 10 already-published products through it and count how many drafts a listing staff member accepts with only minor edits.",
+      "risks": [
+        "Translations may miss local search terms;  handle with a short keyword list per marketplace that staff check.",
+        "Specs in the shared sheet may be incomplete;  handle by requiring one owner to clean the row before each run."
+      ],
+      "runsBasis": "About 40 new products a month, each run once across four languages, gives about 160 runs a month.",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "Shared Excel product sheet",
+            "access": "export"
+          },
+          {
+            "system": "Amazon Seller Central",
+            "access": "none"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "feishu"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 160
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "Workflow mapping and sample collection",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Agent logic and prompts (medium)",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "Connect Shared Excel product sheet (Excel/CSV export)",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Connect Amazon Seller Central (no API, screen or file automation)",
+            "days": [
+              3,
+              5
+            ]
+          },
+          {
+            "item": "Knowledge base setup (under 200 pages)",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Channel: Feishu",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Human approval step",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Test set and evaluation",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Pilot, staff training and handover",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          18,
+          30
+        ],
+        "dayRate": [
+          1400,
+          1800
+        ],
+        "build": [
+          25000,
+          54000
+        ],
+        "weeks": [
+          3,
+          4
+        ],
+        "monthly": [
+          205,
+          609
+        ],
+        "monthlyLines": [
+          {
+            "item": "Model use: 160 runs × 8,000 in + 1,000 out tokens",
+            "cost": [
+              5,
+              9
+            ]
+          },
+          {
+            "item": "Hosting, logs and backups",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Order Status and Returns Triage Assistant",
+      "oneLiner": "Reads the daily 店小秘 order export and drafts order-status and return replies with the right tracking and policy details.",
+      "pain": "Staff retype order status and return policy answers for 'where is my order' and returns questions every day.",
+      "users": "The 6 customer service staff.",
+      "steps": [
+        "The operations lead uploads the daily order export from 店小秘.",
+        "The agent matches the buyer's order number to the shipment status and tracking line.",
+        "The agent drafts a status or return reply in the buyer's language, citing the return policy.",
+        "The service agent checks the draft and sends it;  unclear cases are flagged for a supervisor."
+      ],
+      "connects": [
+        "店小秘 order export",
+        "Feishu chat"
+      ],
+      "human": "A service agent confirms the order match and sends the reply;  refund and escalation cases go to a supervisor.",
+      "mvp": "Version 1 answers order-status and simple return-policy questions from an uploaded 店小秘 export and flags anything else to a person.",
+      "notNow": "No live order lookup, no refunds or return labels, no Shopify chat or Amazon connection.",
+      "successCheck": "Run it on 50 past order-status messages with their order numbers and count how many drafts need no edit.",
+      "risks": [
+        "A wrong order match could quote another buyer's tracking;  handle by requiring the order number and a human check.",
+        "The export may be stale;  handle by uploading once each morning and stamping the file date on every draft."
+      ],
+      "runsBasis": "Order status is one of three named question types in about 200 daily messages;  assuming a third gives about 60 a day, roughly 1,800 a month.",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "店小秘 order export",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "feishu"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 1800
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "Workflow mapping and sample collection",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Agent logic and prompts (medium)",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "Connect 店小秘 order export (Excel/CSV export)",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Knowledge base setup (under 200 pages)",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Channel: Feishu",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Human approval step",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "Test set and evaluation",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "Pilot, staff training and handover",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          15,
+          25
+        ],
+        "dayRate": [
+          1400,
+          1800
+        ],
+        "build": [
+          21000,
+          45000
+        ],
+        "weeks": [
+          3,
+          4
+        ],
+        "monthly": [
+          252,
+          704
+        ],
+        "monthlyLines": [
+          {
+            "item": "Model use: 1,800 runs × 8,000 in + 1,000 out tokens",
+            "cost": [
+              52,
+              104
+            ]
+          },
+          {
+            "item": "Hosting, logs and backups",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "first30Days": [
+    "Name the operations lead as owner and agree which question types agent 1 answers first.",
+    "Export the shared product sheet and write a one-page answer bank for order status, sizes and returns.",
+    "Turn Amazon's buyer messaging rules into a short checklist reviewers apply to every draft.",
+    "Build agent 1 on Coze or Dify with Feishu as the channel, then test it on 50 past buyer messages.",
+    "Review the test results with the 6 service staff and decide whether to keep, change or stop."
+  ],
+  "assumptions": [
+    "Buyer messages arrive about 30 days a month;  a 30-day month is used for runsPerMonth.",
+    "About a third of the 200 daily buyer messages are order-status questions;  this drives agent 3's runs.",
+    "Each listing run covers one product in four languages, giving 160 runs for 40 products a month.",
+    "The shared Excel product sheet plus a short written answer bank are the only knowledge documents available.",
+    "Amazon Seller Central and 店小秘 are reached by export and screen only;  no API access is assumed."
+  ],
+  "meta": {
+    "model": "deepseek-v4.1-flash",
+    "tokensIn": 1971,
+    "tokensOut": 5904,
+    "ms": 97029,
+    "attempts": [
+      "deepseek-v4.1-flash",
+      "deepseek-v4.1-flash"
+    ],
+    "dropped": [
+      "Agent 1 is a no-code build because there is no technical staff, even though the budget is ¥30k–100k."
+    ]
+  }
+}

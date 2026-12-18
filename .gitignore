@@ -12,3 +12,7 @@ eval/grok-pull/
 .cache/
 scripts/demo/clips/
 scripts/demo/out/
+
+# check-up: keep the final eval run (JSON + rows), not the HTML copies or browser downloads
+checkup/eval/results/*/*.html
+checkup/shots/download-*.pdf
