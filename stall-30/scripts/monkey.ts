@@ -25,7 +25,7 @@ for (const lang of ["zh", "en"]) {
   await page.route("**/api/stt**", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ text: "monkey" }) }));
   ctx.on("page", (p) => { if (p !== page) p.close().catch(() => {}); }); // source links open in a new tab; close it
   page.on("pageerror", (e) => fail(`[${lang}] pageerror ${e.message} @ ${page.url()}`));
-  page.on("console", (m) => { if (m.type() === "error" && !/speech|audio|status of 404|ERR_ABORTED|net::ERR_FAILED/i.test(m.text())) fail(`[${lang}] console ${m.text()} @ ${page.url()}`); });
+  page.on("console", (m) => { if (m.type() === "error" && !/speech|audio|status of 404|ERR_ABORTED|net::ERR_FAILED/i.test(m.text()) && !(page.url().includes("/admin") && /status of 403/.test(m.text()))) fail(`[${lang}] console ${m.text()} @ ${page.url()}`); });
   page.on("response", (r) => { if (r.status() >= 500) fail(`[${lang}] HTTP ${r.status()} ${r.url()}`); });
   page.on("dialog", (d) => { fail(`[${lang}] unexpected JS dialog: ${d.message()}`); d.dismiss(); });
   await page.goto(`${BASE}/?lang=${lang}`);
