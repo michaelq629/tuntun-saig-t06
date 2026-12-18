@@ -7,24 +7,23 @@ import { chromium } from "playwright-core";
 import { QUESTIONS } from "./questions.ts";
 import { SAMPLES } from "./samples/companies.ts";
 
-const slug = process.argv[2] ?? "qinghe-crossborder";
-const base = process.argv[3] ?? "http://localhost:8731";
+const slug = process.argv[2] ?? "chuguang-parts";
+const base = process.argv[3] ?? "http://localhost:8733";
 const sample = SAMPLES.find((s) => s.slug === slug)!;
 const out = resolve(dirname(fileURLToPath(import.meta.url)), "shots");
 mkdirSync(out, { recursive: true });
-const tag = sample.lang;
+const tag = "zh";
 
-const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
-const page = await browser.newPage({ viewport: { width: 1280, height: 860 }, locale: sample.lang === "zh" ? "zh-CN" : "en-US", acceptDownloads: true });
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/home/michael/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell", args: ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 860 }, locale: "zh-CN", acceptDownloads: true });
 page.on("pageerror", (e) => console.log("PAGE ERROR:", e.message));
 await page.goto(base);
-await page.click(`#lang button[data-l="${sample.lang}"]`);
 await page.screenshot({ path: resolve(out, `1-start-${tag}.png`) });
 const t0 = Date.now();
 await page.click("#start");
 
 for (const [k, q] of QUESTIONS.entries()) {
-  await page.waitForSelector(`.msg.bot:has-text("${sample.lang === "zh" ? `问题 ${k + 1}/` : `Question ${k + 1} of`}")`);
+  await page.waitForSelector(`.msg.bot:has-text("第${k + 1}题，共10题")`);
   const v = sample.answers[q.id] ?? "";
   if (v) {
     await page.fill("#input", v);
@@ -34,7 +33,7 @@ for (const [k, q] of QUESTIONS.entries()) {
 }
 const interviewMs = Date.now() - t0;
 await page.waitForSelector("#writing h2");
-await page.waitForTimeout(16_000);
+await page.waitForTimeout(3_000);
 await page.screenshot({ path: resolve(out, `3-writing-${tag}.png`) });
 await page.waitForSelector("#result iframe", { timeout: 300_000 });
 const reportMs = Date.now() - t0 - interviewMs;

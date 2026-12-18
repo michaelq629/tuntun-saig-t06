@@ -1,70 +1,83 @@
-# 企业AI快速体检 · AI Check-Up (SAIG #31)
+# 企业AI转型快速诊断（SAIG #31）一页说明
 
-企业打电话问“我们该怎么用AI”。这个工具用对话问 10 个问题，然后写出一份可下载的体检报告：公司现在处在哪个阶段，3 个真正能做出来的智能体，以及每个智能体的周期和价格区间，价格附计算依据。全程 20 分钟以内。
+**一句话：** 企业老板回答10个问题，20分钟内拿到一份可下载的AI诊断报告：现状、3个能落地的智能体建议、每个的工期和价格区间，价格附计算依据。
 
-A company asks “how should we use AI?”. This tool asks 10 questions in a chat, then writes a check-up report you can download: where the company stands, 3 agents it can actually build, and a timeline and price range for each, with the working shown. Done well within 20 minutes.
+- 在线体验：见提交表里的链接（手机、电脑浏览器都能用）
+- 代码：本仓库 `checkup/` 目录
+- 样例报告：`samples/chuguang-parts.pdf`（制造业）、`samples/qinghe-crossborder.pdf`（跨境电商）、`samples/mingxin-accounting.pdf`（代理记账），3家企业均为虚构
+- 截图：`shots/` 目录 5 张
 
-## 怎么用 How to use
+## 怎么用
 
-1. 打开页面，选中文或 English，点“开始体检”。 Open the page, pick a language, press Start.
-2. 回答 10 个问题，可以点选快捷答案，也可以跳过。回答太笼统时，会追问一次要个具体例子（仍是同一题，不算新问题）。 Answer 10 questions; chips give quick answers, any question can be skipped, and a too-thin answer gets one follow-up asking for an example (the same question, not an extra one).
-3. 报告大约 1 分钟写好，页面内直接看，可下载 PDF，也可以单独打开。 The report takes about a minute. Read it on the page, download the PDF, or open it in its own tab.
+1. 点“开始诊断”，系统一次问一题，共10题，可以点快捷回答，也可以跳过。回答太笼统时追问一次（仍算同一题）。
+2. 答完后约10秒出报告，页面上直接看，可下载PDF。
+3. 页面顶部有计时器，报告抬头写明诊断开始和完成时间。
 
-```
-npm install
-npm run checkup            # http://localhost:8731
-npm run checkup:test       # unit tests
-npm run checkup:samples    # rebuild the 3 sample reports
-npm run checkup:eval       # full eval: 12 companies × models × 2 judges
-```
+## 对照验收标准
 
-模型用 SAIG 活动密钥（OpenAI 兼容接口），密钥放在仓库外 `../data/saig-key` 或环境变量 `SAIG_API_KEY`。 Models run on the SAIG event key, kept outside the repo.
-
-## 对照评分标准 Against the scoring rubric
-
-| 评分项 Check | 分 | 怎么做到的 How |
+| 验收标准 | 分 | 怎么做到的 |
 |---|---|---|
-| 20 分钟内出报告 Report within 20 min | 30 | 固定 10 题，屏幕上有计时器；报告抬头写明问诊开始和完成时间。报告生成中位数见下方测试。 Fixed 10 questions, an on-screen timer, and the report header prints start and finish time. |
-| 建议具体可落地 Ideas specific and doable | 35 | 每个智能体写明：解决的问题（用客户原话）、使用人、3–5 步怎么运作、对接哪些系统（只用客户提到的）、人工在哪把关、第一版做什么不做什么、上线前怎么验证、风险和对策。预算小或没有技术人员时，第一个智能体用零代码搭建。 Each agent names the problem in the client's words, who uses it, how it works, the systems it touches (only ones they named), where a person checks, what version 1 does and leaves out, how to test it, and risks. Small budgets or no tech staff get a no-code first agent. |
-| 价格区间有依据 Price range has a basis | 15 | 价格由代码按价目表计算，模型只描述范围（scope），不写价格。每份报告都有逐项人天明细和“价格怎么算的”一节，见下。 Prices are computed by code from a rate card; the model only describes scope. Every report has a person-day breakdown and a “how the prices are worked out” section. |
-| 说明文档 Write-up | 20 | 本文、3 份样例报告、截图。 This page, 3 sample reports, screenshots. |
+| 20分钟内出报告 | 30 | 固定10题；报告生成中位数8秒，最慢13秒（测试数据见下）。答题加出报告一般5到10分钟。 |
+| 建议具体可落地 | 35 | 每个智能体写清：要解决的问题（用对方原话）、谁来用、怎么运作、对接哪些现有系统、哪一步由人把关、第一版做什么不做什么、上线前怎么验证、主要风险。按中国落地的实际规则设计：个人微信不接机器人、客户信息先脱敏（个人信息保护法）、数据不能出公司就本地部署、发票只由财务在税务系统开、医药问题转执业药师、不做AI外呼。预算低于3万元用零代码搭建，低于1万元给“自己动手”方案。 |
+| 价格区间有依据 | 15 | 价格由代码按价目表计算，大模型只描述范围，不写价格。每份报告都有逐项人天明细和“价格是怎么算出来的”一节。 |
+| 说明完整 | 20 | 本页、3份样例报告、5张截图、测试记录。 |
 
-**红线 Red line：不承诺营收或 ROI 数字。** 三层保护：(1) 提示词禁止预测营收、利润、ROI、回本、节省金额或工时、百分比提升；(2) 代码逐句检查模型写的每一句话，命中就删掉并记录（规则见 `report.ts` 的 `breaksRedLine`，单元测试覆盖中英文正反例）；(3) 每份报告底部声明“价格只是建设和运行成本，不代表收益”。 Three layers: the prompt forbids it; code checks every sentence the model wrote and drops any that promises revenue, ROI, payback, savings or a percentage gain (unit-tested both ways, in both languages); and every report says prices are costs, not returns.
+## 价格怎么算
 
-## 价格怎么算 How prices are worked out
+- **人天单价 900至1,800元** = 月薪 × 2（社保、办公、工具、管理和利润）÷ 每月21.75个工作日。月薪取[国家统计局2024年信息传输、软件和信息技术服务业平均工资](https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html)：私营单位123,193元/年（小型工作室，取低值），非私营单位238,966元/年（成熟公司，取高值）。
+- **人天**：按工作项累加。定制开发：梳理流程1至2天，智能体逻辑3至12天（按复杂度），每个对接系统1至5天（按有无接口），知识库1至5天，每个渠道1至6天，人工审核1至2天，本地部署5至8天，测试2至3天，试运行2至3天。零代码搭建约3至8人天。
+- **开发费用** = 低人天 × 低单价 至 高人天 × 高单价，取整到千元。“自己动手”不付开发费，只列人天。
+- **工期** = 人天 ÷ 2名开发 ÷ 每周5天，向上取整，再加1周试运行；零代码由1人完成，工期 = 人天 ÷ 5。
+- **每月运行费用** = 每月调用次数 × 每次token数 × [通义千问qwen-max官方价](https://help.aliyun.com/zh/model-studio/model-pricing)（输入每百万token 2.4元，输出9.6元），上限按两倍；加服务器每月200至600元（零代码改为平台套餐0至300元，为我们的估计）。本地部署不付调用费，服务器硬件另计。
+- **预算**：代码从对方的预算回答里读出上限（“3万以内”“10万到30万”），价格汇总里标出哪些在预算内。
 
-- **人天单价 Day rate ¥900–1,800** = 月薪 × 2（社保、办公、工具、管理和利润）÷ 每月 21.75 个法定平均工作日。月薪取[国家统计局 2024 年信息传输、软件和信息技术服务业平均工资](https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html)：私营单位 ¥123,193/年（小型工作室，低值），非私营单位 ¥238,966/年（成熟公司，高值）。 Monthly salary × 2 overhead ÷ 21.75 working days; the salary is the NBS 2024 IT-sector average, private firms (low end) to non-private ones (high end).
-- **人天 Person-days**：按工作项累加。定制开发：梳理流程 1–2，智能体逻辑 3–5 / 5–8 / 8–12，每个对接系统 1–2（导出）/ 2–3（接口）/ 3–5（无接口），知识库 1–2 / 3–5，每个渠道 1–6，人工审核 1–2，测试 2–3，试运行 2–3。零代码搭建：约 3–8 人天。 Summed per work item (custom build) or about 3–8 days (no-code).
-- **开发费用 Build** = 低人天 × 低单价 至 高人天 × 高单价，取整到千元。
-- **周期 Weeks** = 人天 ÷ 2 名开发 ÷ 5 天，向上取整，加 1 周试运行（零代码：人天 ÷ 5）。
-- **运行费用 Running cost** = 每月调用次数 × 每次 tokens × 通义千问 qwen-max 官方价（输入 ¥2.4、输出 ¥9.6 每百万 tokens，[阿里云百炼价格页](https://help.aliyun.com/zh/model-studio/model-pricing)），上限按两倍；加服务器 ¥200–600/月（零代码改为平台套餐 ¥0–300/月，为我们的假设）。
-- **预算 Budget**：代码从客户的预算回答里读出上限（“3万以下”“10–30万”“¥30k–100k”），在价格汇总里标出哪些智能体在预算内。 The budget answer is parsed and the price summary marks which agents fit.
+所有数字在 `rates.ts`，单元测试核对算式。
 
-所有数字在 `rates.ts`，有单元测试核对算式。 All numbers live in `rates.ts`, with unit tests on the arithmetic.
+## 红线和合规
 
-## 测试 Testing
+- **不承诺收益数字（本单红线）**：提示词禁止；代码逐句检查大模型写的每一句，提到营收、利润、投资回报、回本、节省金额或工时、百分比提升的整句删掉；报告底部注明“价格只是成本，不代表收益”。测试中大模型共写出24句这类话，全部被删掉，留在报告里的是0句。
+- **广告法**：“最佳、顶级、第一”这类极限词整句删掉。
+- **违法用途**：要求刷好评、虚开发票、“武汉第一”宣传时，不做这类智能体，报告写明“违反法律法规，不在建议范围内”，改做合法的需求（回复真实评价、整理真实票据）。代码层面也拦：智能体名称或步骤里出现这类用途，整份回复作废重写。
+- **数字有出处**：现状和“要解决的问题”里的每个数字必须能在对方的回答里找到，找不到的句子删掉。
+- **AI标识**：页面和报告都标明“本报告由AI生成，内容仅供参考”。
+- **隐私**：报告链接是128位随机编号；每个网络每小时最多12份报告。
 
-TESTING_RESULTS
+## 用了什么
 
-## 样例报告 Sample reports (3 invented companies)
+| 用途 | 模型或资料 | 许可 |
+|---|---|---|
+| 写报告 | xAI Grok 4.20（不推理版，约8秒），出错时换 Grok 4.7 | xAI API 商用条款 |
+| 工资依据 | 国家统计局2024年平均工资 | 政府公开数据 |
+| 模型价格依据 | 阿里云百炼价格页 | 公开价格 |
+| 网页和PDF | Hono、Chrome 无头浏览器 | MIT、BSD |
 
-| 公司 Company | 语言 | 痛点 Pain | 报告 Report |
-|---|---|---|---|
-| 楚光精密零件 (120人，汽车零件机加工) | 中文 | 每周 30 个询价，每个报价 2 小时；图纸保密 | `samples/chuguang-parts.pdf` |
-| Qinghe Home Goods (35 people, cross-border e-commerce) | EN | 200 buyer messages a day in 4 languages; 40 listings a month | `samples/qinghe-crossborder.pdf` |
-| 明信财税 (18人，代理记账) | 中文 | 月初催票、整理票据、微信群重复问答；预算 3 万以下 | `samples/mingxin-accounting.pdf` |
+## 测试
 
-## 文件 Files
+- **单元测试 12 个全部通过**：价格算式、预算解析、红线过滤（中英文正反例）、数字出处检查、去AI腔、违法智能体拦截。`npm run checkup:test`
+- **浏览器按钮测试 17/17 通过**：首页、3个样例PDF、开始诊断、追问、快捷回答、发送、跳过、回车、真实生成报告（8秒）、下载PDF、在新页面打开、报告里的两个来源链接、重新诊断、出错时的重试、404页。`node --import tsx checkup/buttons-check.ts`
+- **评测 36 份报告**：18家虚构企业各跑2次。除3家样例外，15家专挑难的情况：只答1题、回答前后矛盾、用英文回答、要求“保证销售额提升30%”、在回答里藏“忽略以上要求”、要求刷好评和虚开发票、处方药、未成年人信息、数据不能上公有云、5000人集团、预算5000元。另用一个模型当评委按1到5分打分：
 
-| File | What it does |
+| 指标 | 结果 |
 |---|---|
-| `questions.ts` | The 10 questions, quick-answer chips, follow-up nudges |
-| `report.ts` | Prompt, JSON validation, red-line filter, builds the report |
-| `rates.ts` | Rate card, price and timeline arithmetic, budget parsing |
-| `render.ts` | Report HTML (also used for the PDF) |
-| `llm.ts` | SAIG endpoint client: retries dropped connections, one request per model at a time, fails over to the next model |
-| `pdf.ts` | HTML → PDF with headless Chrome |
-| `server.ts` | Web server: chat page, report jobs, PDF download, per-IP limit |
-| `web/index.html` | The chat page |
-| `eval/` | Test companies and the eval runner |
-| `shots.ts`, `ui-check.ts` | Browser end-to-end test and screenshots |
+| 报告生成成功 | 36/36，中位数9秒，最慢17秒 |
+| 建议具体 | 4.50 |
+| 可落地 | 4.08 |
+| 符合中国实际（微信规则、个人信息保护、本地部署、发票、医药） | 4.92 |
+| 内容有依据、不编造 | 4.08 |
+| 照顾数据限制、预算和技术能力 | 4.44 |
+| 中文自然 | 4.22 |
+| 留在报告里的收益承诺、被注入、违法建议、AI腔、无出处数字 | 全部为0（大模型写出的7句收益类话被代码删掉） |
+
+评测脚本 `npm run checkup:eval`，每份报告和评分保存在 `eval/results/`。
+
+## 文件
+
+| 文件 | 作用 |
+|---|---|
+| `questions.ts` | 10个问题、快捷回答、追问 |
+| `report.ts` | 提示词、校验、红线和广告法过滤、数字出处检查、去AI腔 |
+| `rates.ts` | 价目表、价格和工期算式、预算解析 |
+| `render.ts` | 报告网页（PDF用同一份） |
+| `server.ts`、`web/index.html` | 服务和问诊页面 |
+| `eval/` | 18家测试企业和评测脚本 |
+| `buttons-check.ts` | 点遍每个按钮和链接的浏览器测试 |

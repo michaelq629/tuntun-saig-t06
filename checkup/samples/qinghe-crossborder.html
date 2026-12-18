@@ -59,94 +59,94 @@ footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-si
 @page{size:A4;margin:16mm 14mm}
 </style></head><body><div class="page">
 <header><div class="kicker">企业AI转型快速诊断报告</div><h1>青禾家居</h1>
-<p>诊断开始于11:45，报告完成于11:55，共用时9分钟</p><span class="ailabel">本报告由AI生成，内容仅供参考。</span></header>
+<p>诊断开始于11:52，报告完成于12:02，共用时9分钟</p><span class="ailabel">本报告由AI生成，内容仅供参考。</span></header>
 
 <h2>一、现状</h2>
-<p>青禾家居有35人，客服6人负责处理亚马逊和Shopify买家消息，运营8人负责广告和详情页。每天约200条买家消息，每条需3到5分钟回复，同时每月上新40个商品，每个详情页需用四种语言各写半天。目前仅用ChatGPT翻译，质量不稳定。</p>
-<div class="cols"><div><h4>有利条件</h4><ul><li>已有共享Excel产品参数表和店小秘订单数据，可直接读取使用</li><li>运营主管很会用表格，能负责后续简单配置</li></ul></div><div><h4>主要障碍</h4><ul><li>客服每天处理200条多语言重复问题，耗时长</li><li>每月40个新品详情页需人工用四种语言撰写</li></ul></div></div>
+<p>青禾家居有35人，在亚马逊和Shopify上卖厨房收纳和家居整理小件。客服每天处理约200条买家消息，主要回答货到哪了、尺寸、退货等问题，同时每月上新40个商品需用四种语言写详情页。目前员工自行用ChatGPT翻译，但质量不稳定。公司用亚马逊卖家后台、Shopify、飞书和共享Excel产品参数表，没有技术人员。</p>
+<div class="cols"><div><h4>有利条件</h4><ul><li>已有共享的Excel产品参数表，可直接用于提供尺寸等信息</li><li>运营主管很会用表格，适合管理简单系统</li></ul></div><div><h4>主要障碍</h4><ul><li>客服每天处理200条消息，每条需3到5分钟，重复工作量大</li><li>用四种语言写商品详情页，每个需半天，翻译质量因人而异</li></ul></div></div>
 
 <h2>二、3个可落地的智能体建议</h2>
 <section class="agent">
-  <div class="agent-head"><span class="badge b0">1</span><div><h3>买家消息助手 <span class="tag">零代码搭建</span></h3><p class="lead">用现有产品数据自动回复亚马逊和Shopify买家关于货到哪了、尺寸、退货的问题。</p></div></div>
+  <div class="agent-head"><span class="badge b0">1</span><div><h3>买家消息起草助手 <span class="tag">零代码搭建</span></h3><p class="lead">员工把亚马逊或Shopify买家消息复制进来，智能体用产品参数表起草英文等回复，员工确认后发出。</p></div></div>
   <div class="price">
-    <div><b>4,500至18,000元</b><span>开发费用</span></div>
+    <div><b>4,000至16,000元</b><span>开发费用</span></div>
     <div><b>1至2周</b><span>工期</span></div>
-    <div><b>1至303元/月</b><span>每月运行费用</span></div>
+    <div><b>53至406元/月</b><span>每月运行费用</span></div>
   </div>
   <dl>
     <dt>要解决的问题</dt><dd>回答买家的重复问题（货到哪了、尺寸、退货）</dd>
     <dt>谁来用</dt><dd>客服6人</dd>
-    <dt>怎么运作</dt><dd><ol><li>买家在亚马逊或Shopify发来消息</li><li>智能体读取店小秘订单和Excel参数</li><li>生成对应语言回复</li><li>客服检查后发送</li></ol></dd>
-    <dt>对接的系统</dt><dd>店小秘、共享Excel产品参数表、飞书</dd>
-    <dt>人工把关</dt><dd>客服检查回复内容和合规性后再发送</dd>
-    <dt>第一版做什么</dt><dd>第一版仅处理货到哪了、尺寸、退货三类问题，用英语和德语，基于飞书和Excel文件。</dd>
-    <dt>第一版先不做</dt><dd>不处理复杂售后，不自动下单，不对接实时库存API</dd>
-    <dt>上线前怎么验证</dt><dd>拿过去50条真实买家消息重跑，统计多少条客服不用修改可直接发送</dd>
-    <dt>主要风险</dt><dd>亚马逊合规要求严格，应对方法是所有回复必须经客服人工检查后才发出</dd>
+    <dt>怎么运作</dt><dd><ol><li>客服把买家消息和订单号复制给智能体</li><li>智能体从共享Excel拉取产品参数并起草回复</li><li>智能体输出带建议答案的飞书消息</li><li>客服检查并在亚马逊或Shopify后台发出</li></ol></dd>
+    <dt>对接的系统</dt><dd>共享Excel产品参数表、飞书</dd>
+    <dt>人工把关</dt><dd>客服检查并修改智能体起草的回复后才发出</dd>
+    <dt>第一版做什么</dt><dd>先支持英语消息，接入共享Excel产品参数表，覆盖货到哪了、尺寸、退货三类问题</dd>
+    <dt>第一版先不做</dt><dd>不直接自动发送消息，不处理德语、法语、西班牙语，不对接订单系统自动查物流</dd>
+    <dt>上线前怎么验证</dt><dd>拿过去50条真实买家消息重跑，统计客服不用修改即可使用的比例</dd>
+    <dt>主要风险</dt><dd>亚马逊对自动回复有规则，应对方法是所有消息都由客服人工检查后发出</dd>
   </dl>
   <h4>价格明细</h4>
-  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>把店小秘的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>把共享Excel的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>上传并整理知识文档</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到邮件</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
-  <tr class="sum"><td>合计：5至10人天 × 每人天900至1,800元</td><td class="num">4,500至18,000元</td></tr>
-  <tr><td>模型调用：每月120次，每次输入约3,000 token、输出约500 token</td><td class="num">1至3元/月</td></tr><tr><td>零代码平台套餐</td><td class="num">0至300元/月</td></tr></tbody></table>
-  <p class="note">每月调用次数的估算：回答中每天约200条买家消息，按每月22个工作日计算得出约4400条，但mvp先做三分之一，runsPerMonth取120</p>
+  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>把共享Excel产品参数表的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>上传并整理知识文档</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到邮件</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
+  <tr class="sum"><td>合计：4.5至9人天 × 每人天900至1,800元</td><td class="num">4,000至16,000元</td></tr>
+  <tr><td>模型调用：每月4,400次，每次输入约3,000 token、输出约500 token</td><td class="num">53至106元/月</td></tr><tr><td>零代码平台套餐</td><td class="num">0至300元/月</td></tr></tbody></table>
+  <p class="note">每月调用次数的估算：回答中每天大约200条买家消息，按每月22个工作日计算</p>
 </section><section class="agent">
-  <div class="agent-head"><span class="badge b1">2</span><div><h3>商品详情生成器 <span class="tag">零代码搭建</span></h3><p class="lead">根据Excel参数表，用四种语言自动生成厨房收纳商品详情页文案。</p></div></div>
+  <div class="agent-head"><span class="badge b1">2</span><div><h3>商品详情页生成助手 <span class="tag">零代码搭建</span></h3><p class="lead">运营把新品参数输入，智能体根据共享Excel生成四种语言的商品详情页初稿，运营修改后使用。</p></div></div>
   <div class="price">
     <div><b>4,000至16,000元</b><span>开发费用</span></div>
     <div><b>1至2周</b><span>工期</span></div>
-    <div><b>1至301元/月</b><span>每月运行费用</span></div>
+    <div><b>2至304元/月</b><span>每月运行费用</span></div>
   </div>
   <dl>
     <dt>要解决的问题</dt><dd>用四种语言写商品详情页</dd>
-    <dt>谁来用</dt><dd>运营和广告人员</dd>
-    <dt>怎么运作</dt><dd><ol><li>运营上传新品参数到共享Excel</li><li>智能体读取参数生成四种语言文案</li><li>输出到飞书文档</li><li>运营审核后复制到亚马逊和Shopify</li></ol></dd>
+    <dt>谁来用</dt><dd>运营和广告8人</dd>
+    <dt>怎么运作</dt><dd><ol><li>运营把新品信息和参数发给智能体</li><li>智能体读取共享Excel的产品参数并生成四种语言详情页</li><li>智能体把四份草稿输出到飞书文档</li><li>运营主管检查并修改后用于亚马逊和Shopify</li></ol></dd>
     <dt>对接的系统</dt><dd>共享Excel产品参数表、飞书</dd>
-    <dt>人工把关</dt><dd>运营主管审核文案准确性和语气后再发布</dd>
-    <dt>第一版做什么</dt><dd>第一版每月处理10个新品，只生成尺寸、材质、用途三部分文案。</dd>
-    <dt>第一版先不做</dt><dd>不生成图片，不自动上传到亚马逊后台，不处理季节营销文案</dd>
-    <dt>上线前怎么验证</dt><dd>用上个月已发布的10个商品参数重新生成，比较与现有详情页差异，由运营主管判断可用比例</dd>
-    <dt>主要风险</dt><dd>语言质量可能仍有差异，应对方法是先小范围试用并由运营主管逐条修改模板提示词</dd>
+    <dt>人工把关</dt><dd>运营主管检查并修改所有生成的详情页草稿</dd>
+    <dt>第一版做什么</dt><dd>先支持英语和德语两种语言，基于现有产品参数表生成基础描述</dd>
+    <dt>第一版先不做</dt><dd>不自动发布到亚马逊或Shopify，不生成图片，不处理复杂营销文案</dd>
+    <dt>上线前怎么验证</dt><dd>用过去20个已上架商品的参数重新生成，比较与现有详情页的修改量</dd>
+    <dt>主要风险</dt><dd>翻译风格可能与品牌不符，应对方法是让运营主管在上线前设定固定语气模板</dd>
   </dl>
   <h4>价格明细</h4>
-  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>把共享Excel的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>上传并整理知识文档</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到飞书</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
+  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>把共享Excel产品参数表的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>上传并整理知识文档</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到网页</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
   <tr class="sum"><td>合计：4.5至9人天 × 每人天900至1,800元</td><td class="num">4,000至16,000元</td></tr>
-  <tr><td>模型调用：每月10次，每次输入约3,000 token、输出约500 token</td><td class="num">1元/月</td></tr><tr><td>零代码平台套餐</td><td class="num">0至300元/月</td></tr></tbody></table>
-  <p class="note">每月调用次数的估算：回答中每月上新40个商品，按先做四分之一计算，runsPerMonth取10</p>
+  <tr><td>模型调用：每月160次，每次输入约3,000 token、输出约500 token</td><td class="num">2至4元/月</td></tr><tr><td>零代码平台套餐</td><td class="num">0至300元/月</td></tr></tbody></table>
+  <p class="note">每月调用次数的估算：回答中每月上新40个左右，每个商品四种语言，按每月计算</p>
 </section><section class="agent">
-  <div class="agent-head"><span class="badge b2">3</span><div><h3>多语言翻译校对器 <span class="tag">零代码搭建</span></h3><p class="lead">把客服和运营写的英文内容校对成德语、法语、西班牙语，保持一致风格。</p></div></div>
+  <div class="agent-head"><span class="badge b2">3</span><div><h3>多语言翻译质量检查助手 <span class="tag">零代码搭建</span></h3><p class="lead">客服或运营把已翻译内容粘贴进来，智能体按固定模板检查一致性和错误并给出修改建议。</p></div></div>
   <div class="price">
-    <div><b>3,500至14,500元</b><span>开发费用</span></div>
+    <div><b>4,000至16,000元</b><span>开发费用</span></div>
     <div><b>1至2周</b><span>工期</span></div>
-    <div><b>2至305元/月</b><span>每月运行费用</span></div>
+    <div><b>6至312元/月</b><span>每月运行费用</span></div>
   </div>
   <dl>
-    <dt>要解决的问题</dt><dd>员工自己用ChatGPT翻译但质量差别很大</dd>
-    <dt>谁来用</dt><dd>客服和运营人员</dd>
-    <dt>怎么运作</dt><dd><ol><li>员工把初稿粘贴到飞书</li><li>智能体按固定风格翻译成另外三种语言</li><li>输出并高亮可能问题</li><li>员工最终确认</li></ol></dd>
-    <dt>对接的系统</dt><dd>飞书</dd>
-    <dt>人工把关</dt><dd>员工在发送或发布前必须检查翻译结果</dd>
-    <dt>第一版做什么</dt><dd>第一版仅处理买家消息和商品描述两类文本，使用公司已有的翻译风格示例。</dd>
-    <dt>第一版先不做</dt><dd>不处理法律条款，不自动发布，不支持实时聊天翻译</dd>
-    <dt>上线前怎么验证</dt><dd>取过去30条已翻译消息和详情页，让智能体重新翻译，对比原人工结果，由运营主管判断改进程度</dd>
-    <dt>主要风险</dt><dd>风格不完全统一，应对方法是把公司现有10篇优质翻译作为知识库固定输入</dd>
+    <dt>要解决的问题</dt><dd>员工自己用ChatGPT翻译，但每个人翻出来的质量差别很大</dd>
+    <dt>谁来用</dt><dd>客服6人和运营8人</dd>
+    <dt>怎么运作</dt><dd><ol><li>员工把翻译好的详情页或消息复制给智能体</li><li>智能体对照共享Excel参数检查术语一致性</li><li>智能体列出潜在错误和改进建议到飞书</li><li>员工根据建议修改最终版本</li></ol></dd>
+    <dt>对接的系统</dt><dd>共享Excel产品参数表、飞书</dd>
+    <dt>人工把关</dt><dd>员工根据智能体建议完成最终修改</dd>
+    <dt>第一版做什么</dt><dd>先检查英语和德语内容，重点核对尺寸、退货等关键信息一致性</dd>
+    <dt>第一版先不做</dt><dd>不自动生成新翻译，只做检查，不处理实时对话</dd>
+    <dt>上线前怎么验证</dt><dd>用过去30个已翻译的商品详情页重跑，统计需要修改的数量是否减少</dd>
+    <dt>主要风险</dt><dd>检查标准需先统一，应对方法是先让运营主管提供3个标准样例作为知识库</dd>
   </dl>
   <h4>价格明细</h4>
-  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>上传并整理知识文档</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到飞书</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
-  <tr class="sum"><td>合计：4至8人天 × 每人天900至1,800元</td><td class="num">3,500至14,500元</td></tr>
-  <tr><td>模型调用：每月200次，每次输入约3,000 token、输出约500 token</td><td class="num">2至5元/月</td></tr><tr><td>零代码平台套餐</td><td class="num">0至300元/月</td></tr></tbody></table>
-  <p class="note">每月调用次数的估算：每天200条消息加上每月40个详情页，按部分使用场景计算，runsPerMonth取200</p>
+  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>把共享Excel产品参数表的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>上传并整理知识文档</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到网页</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
+  <tr class="sum"><td>合计：4.5至9人天 × 每人天900至1,800元</td><td class="num">4,000至16,000元</td></tr>
+  <tr><td>模型调用：每月500次，每次输入约3,000 token、输出约500 token</td><td class="num">6至12元/月</td></tr><tr><td>零代码平台套餐</td><td class="num">0至300元/月</td></tr></tbody></table>
+  <p class="note">每月调用次数的估算：基于每月上新40个商品和每天200条消息中需要检查的部分计算</p>
 </section>
 
 <h2>三、价格和工期汇总</h2>
-<table><thead><tr><th>智能体</th><th class="num">开发费用</th><th class="num">工期</th><th class="num">每月运行费用</th><th class="num">是否在预算内</th></tr></thead><tbody><tr><td>1. 买家消息助手</td><td class="num">4,500至18,000元</td><td class="num">1至2周</td><td class="num">1至303元/月</td><td class="num">在预算内</td></tr><tr><td>2. 商品详情生成器</td><td class="num">4,000至16,000元</td><td class="num">1至2周</td><td class="num">1至301元/月</td><td class="num">在预算内</td></tr><tr><td>3. 多语言翻译校对器</td><td class="num">3,500至14,500元</td><td class="num">1至2周</td><td class="num">2至305元/月</td><td class="num">在预算内</td></tr></tbody></table>
+<table><thead><tr><th>智能体</th><th class="num">开发费用</th><th class="num">工期</th><th class="num">每月运行费用</th><th class="num">是否在预算内</th></tr></thead><tbody><tr><td>1. 买家消息起草助手</td><td class="num">4,000至16,000元</td><td class="num">1至2周</td><td class="num">53至406元/月</td><td class="num">在预算内</td></tr><tr><td>2. 商品详情页生成助手</td><td class="num">4,000至16,000元</td><td class="num">1至2周</td><td class="num">2至304元/月</td><td class="num">在预算内</td></tr><tr><td>3. 多语言翻译质量检查助手</td><td class="num">4,000至16,000元</td><td class="num">1至2周</td><td class="num">6至312元/月</td><td class="num">在预算内</td></tr></tbody></table>
 <p class="note">您的预算上限是100,000元，3个智能体中有3个在预算内。</p>
 
 <h4>工期安排</h4>
-<div class="tl-row"><div class="tl-name">1. 买家消息助手</div><div class="tl-track"><div class="tl-bar b0" style="left:0%;width:33.33333333333333%"><span>第1至2周</span></div></div></div><div class="tl-row"><div class="tl-name">2. 商品详情生成器</div><div class="tl-track"><div class="tl-bar b1" style="left:33.33333333333333%;width:33.33333333333333%"><span>第3至4周</span></div></div></div><div class="tl-row"><div class="tl-name">3. 多语言翻译校对器</div><div class="tl-track"><div class="tl-bar b2" style="left:66.66666666666666%;width:33.33333333333333%"><span>第5至6周</span></div></div></div>
+<div class="tl-row"><div class="tl-name">1. 买家消息起草助手</div><div class="tl-track"><div class="tl-bar b0" style="left:0%;width:33.33333333333333%"><span>第1至2周</span></div></div></div><div class="tl-row"><div class="tl-name">2. 商品详情页生成助手</div><div class="tl-track"><div class="tl-bar b1" style="left:33.33333333333333%;width:33.33333333333333%"><span>第3至4周</span></div></div></div><div class="tl-row"><div class="tl-name">3. 多语言翻译质量检查助手</div><div class="tl-track"><div class="tl-bar b2" style="left:66.66666666666666%;width:33.33333333333333%"><span>第5至6周</span></div></div></div>
 <p class="note">按2人团队依次开发，每段按工期上限画出。</p>
 
 <h2>四、接下来30天</h2>
-<ol><li>第1周收集最近两周200条买家消息和10个商品详情页作为测试集</li><li>第2周在飞书上搭建买家消息助手，接入共享Excel</li><li>第3周测试商品详情生成器并让运营主管确认风格</li><li>第4周完成翻译校对器，拿历史案例验证并培训客服使用</li></ol>
+<ol><li>运营主管提供共享Excel最新版本和3个标准回复样例</li><li>把产品参数表和样例导入nocode平台做成知识库</li><li>用过去50条买家消息测试第一个智能体并调整提示词</li><li>让客服和运营试用第二个智能体生成10个商品详情页并反馈</li><li>运营主管确认所有输出格式和飞书使用流程</li></ol>
 
 <h2>五、价格是怎么算出来的</h2>
 <div class="basis">
@@ -160,7 +160,7 @@ footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-si
 <p>零代码搭建指在扣子（Coze）、Dify这类零代码智能体平台上配置，不写代码、不用服务器，改为平台套餐，每月0至300元（从免费版到基础版，这是我们的估计）。“自己动手”和零代码搭建的工作量一样，但由您自己的员工照步骤完成，所以不付开发费。</p>
 
 </div>
-<h4>我们做的假设</h4><ul><li>买家消息和商品详情可通过导出Excel或复制到飞书实现读取</li><li>亚马逊和Shopify消息可通过邮件或手动复制方式接入</li><li>四种语言翻译以英语为基准，其他三种为目标语言</li><li>预算在3万到10万之间，第一智能体用nocode搭建以匹配预算和无技术人员情况</li></ul>
+<h4>我们做的假设</h4><ul><li>亚马逊和Shopify的消息由员工复制到飞书再给智能体处理，不直接对接平台接口</li><li>共享Excel可定期导出或通过简单方式读取</li><li>刷好评、虚开发票等做法违反法律法规，不在建议范围内</li><li>预算在3万到10万之间，第一版使用nocode搭建以匹配预算和技术能力</li></ul>
 <div class="redline">本报告不承诺、也不预测任何营收、利润、节省金额或投资回报。这里的价格只是开发和运行每个智能体的成本，不代表收益。</div>
 
 <h2>六、您的回答（报告的依据）</h2>

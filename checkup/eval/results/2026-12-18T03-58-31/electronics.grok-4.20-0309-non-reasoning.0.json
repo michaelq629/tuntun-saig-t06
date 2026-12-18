@@ -1,0 +1,511 @@
+{
+  "id": "QBQiuArB9kzC-2rhFj_hEg",
+  "company": "华芯电子",
+  "createdAt": "2026-12-18T03:58:47.209Z",
+  "startedAt": null,
+  "answers": {
+    "business": "华芯电子，800人的电子代工厂，给欧洲和日本品牌组装电路板和小家电。",
+    "team": "800人：产线650人，工程师40人，品质30人，供应链25人，其余是销售和行政。",
+    "customers": "大约20个品牌客户，订单、工程变更和质量投诉都用邮件发过来。",
+    "timesink": "品质工程师给客户投诉写8D报告；供应链每天在几百封供应商邮件里追缺料。",
+    "volume": "每月大约25个客户投诉，每份8D报告要2到3天。每周大约150封缺料邮件。",
+    "tools": "ERP用SAP，产线有MES，邮件用Outlook，SharePoint上有历年8D报告和测试记录。",
+    "tried": "去年IT试过一个连我们文档库的内部问答机器人，大家觉得好用，但没接任何系统。",
+    "limits": "客户的设计图和BOM有合同保密要求，不能上公有云的大模型。",
+    "budget": "10万到30万",
+    "people": "IT团队10个人，其中3个开发。"
+  },
+  "budget": 300000,
+  "summary": "华芯电子是800人的电子代工厂，为20个欧洲和日本品牌组装电路板和小家电。客户通过邮件发送订单、工程变更和质量投诉。目前每月处理25个客户投诉，每个8D报告需2到3天，供应链每周处理150封缺料邮件。已用过连SharePoint的内部问答机器人，但未对接系统。",
+  "strengths": [
+    "有SAP、MES、Outlook和SharePoint等现有系统可直接读取",
+    "IT团队有10人其中3个开发，可支持定制开发"
+  ],
+  "gaps": [
+    "客户设计图和BOM有保密要求不能上公有云",
+    "品质和供应链每天花大量时间手动写报告和追邮件"
+  ],
+  "agents": [
+    {
+      "name": "8D报告助手",
+      "oneLiner": "从邮件和SharePoint提取信息，起草8D报告初稿。",
+      "pain": "品质工程师给客户投诉写8D报告，每份要2到3天。",
+      "users": "品质工程师",
+      "steps": [
+        "从Outlook提取客户投诉邮件和附件",
+        "从SharePoint拉取历年8D报告和测试记录",
+        "大模型汇总问题、原因和纠正措施，生成Word初稿",
+        "品质工程师修改后发客户"
+      ],
+      "connects": [
+        "Outlook",
+        "SharePoint",
+        "SAP"
+      ],
+      "human": "品质工程师检查并修改报告内容和数据",
+      "mvp": "每月处理25个投诉，只处理文字和表格部分，生成8D Word初稿，不自动读图纸。",
+      "notNow": "自动从CAD图纸提取尺寸和自动计算工时，自动发送邮件",
+      "successCheck": "拿过去50个历史投诉重跑，数一数多少份初稿品质工程师不用大改就可发出",
+      "risks": [
+        "保密数据必须本地部署，应对方式是用onPrem模式把模型和知识库放在公司服务器"
+      ],
+      "runsBasis": "回答说每月大约25个客户投诉，所以runsPerMonth设为25",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "Outlook",
+            "access": "api"
+          },
+          {
+            "system": "SharePoint",
+            "access": "api"
+          },
+          {
+            "system": "SAP",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "email"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 25,
+        "onPrem": true
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "智能体逻辑和提示词（中等）",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "对接Outlook（有接口）",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "对接SharePoint（有接口）",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "对接SAP（可导出Excel或CSV）",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "搭建知识库（200页以内）",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "接入邮件",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "人工审核环节",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "在公司自己的服务器上部署开源大模型并做安全设置（服务器硬件不含在内）",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "测试集和效果评估",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "试运行、员工培训和交接",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          23,
+          38
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          21000,
+          68000
+        ],
+        "weeks": [
+          4,
+          5
+        ],
+        "monthly": [
+          200,
+          600
+        ],
+        "monthlyLines": [
+          {
+            "item": "模型在公司自己的服务器上运行，不另付调用费",
+            "cost": [
+              0,
+              0
+            ]
+          },
+          {
+            "item": "服务器、日志和备份",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "缺料邮件整理器",
+      "oneLiner": "扫描供应商邮件，提取缺料信息并生成汇总表。",
+      "pain": "供应链每天在几百封供应商邮件里追缺料，每周大约150封。",
+      "users": "供应链人员",
+      "steps": [
+        "从Outlook读取供应商邮件",
+        "提取缺料零件、数量和日期",
+        "生成Excel汇总表并按优先级排序",
+        "供应链人员根据表跟进"
+      ],
+      "connects": [
+        "Outlook",
+        "SAP"
+      ],
+      "human": "供应链主管每周检查汇总表准确性",
+      "mvp": "第一版只处理每周150封邮件，生成缺料Excel表，不自动下采购单。",
+      "notNow": "自动发送催料邮件和对接供应商门户",
+      "successCheck": "用过去4周150封邮件重跑，检查生成的Excel表和人工记录一致率",
+      "risks": [
+        "邮件格式多样，应对方式是先让人工审核前两周输出再扩大使用"
+      ],
+      "runsBasis": "回答说每周大约150封缺料邮件，按每月4周算runsPerMonth为600",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "Outlook",
+            "access": "api"
+          },
+          {
+            "system": "SAP",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "none",
+        "channels": [
+          "email"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 600,
+        "onPrem": true
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "智能体逻辑和提示词（中等）",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "对接Outlook（有接口）",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "对接SAP（可导出Excel或CSV）",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "接入邮件",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "人工审核环节",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "在公司自己的服务器上部署开源大模型并做安全设置（服务器硬件不含在内）",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "测试集和效果评估",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "试运行、员工培训和交接",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          20,
+          33
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          18000,
+          59000
+        ],
+        "weeks": [
+          3,
+          5
+        ],
+        "monthly": [
+          200,
+          600
+        ],
+        "monthlyLines": [
+          {
+            "item": "模型在公司自己的服务器上运行，不另付调用费",
+            "cost": [
+              0,
+              0
+            ]
+          },
+          {
+            "item": "服务器、日志和备份",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "8D知识查询器",
+      "oneLiner": "基于历年8D报告快速回答类似问题，辅助新投诉。",
+      "pain": "品质工程师写8D报告时需要反复查历史案例。",
+      "users": "品质工程师",
+      "steps": [
+        "输入当前投诉关键词",
+        "在SharePoint历年8D和测试记录里检索",
+        "列出相似案例和处理措施",
+        "工程师参考后写入新报告"
+      ],
+      "connects": [
+        "SharePoint"
+      ],
+      "human": "品质工程师确认查询结果是否适用当前投诉",
+      "mvp": "仅用现有SharePoint上的8D报告做知识库，支持每月25个投诉查询。",
+      "notNow": "对接MES实时数据和自动生成完整报告",
+      "successCheck": "拿过去30个8D报告，让智能体查询对应知识，工程师评估回复是否有用",
+      "risks": [
+        "知识库仅限历史8D，应对方式是定期让品质工程师补充新案例"
+      ],
+      "runsBasis": "每月25个客户投诉，每个投诉可能查2次，所以runsPerMonth设为50",
+      "scope": {
+        "platform": "custom",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "SharePoint",
+            "access": "api"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 50,
+        "onPrem": true
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "智能体逻辑和提示词（简单）",
+            "days": [
+              3,
+              5
+            ]
+          },
+          {
+            "item": "对接SharePoint（有接口）",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "搭建知识库（200页以内）",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "接入企业微信",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "人工审核环节",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "在公司自己的服务器上部署开源大模型并做安全设置（服务器硬件不含在内）",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "测试集和效果评估",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "试运行、员工培训和交接",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          19,
+          31
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          17000,
+          56000
+        ],
+        "weeks": [
+          3,
+          5
+        ],
+        "monthly": [
+          200,
+          600
+        ],
+        "monthlyLines": [
+          {
+            "item": "模型在公司自己的服务器上运行，不另付调用费",
+            "cost": [
+              0,
+              0
+            ]
+          },
+          {
+            "item": "服务器、日志和备份",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "first30Days": [
+    "梳理8D报告和缺料邮件的具体格式和字段，用2天",
+    "在公司服务器部署本地大模型和知识库，用5天",
+    "开发8D报告助手并连接Outlook和SharePoint，用8天",
+    "用历史50个案例测试8D助手，品质工程师确认准确性，用5天",
+    "上线8D知识查询器给品质团队试用，用5天"
+  ],
+  "assumptions": [
+    "IT团队3个开发人员可配合完成本地部署和简单集成",
+    "Outlook和SharePoint都有API或可导出数据用于集成",
+    "刷好评、虚开发票等做法违反法律法规，不在建议范围内"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 2609,
+    "tokensOut": 1371,
+    "ms": 8354,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [],
+    "tidied": 0
+  }
+}

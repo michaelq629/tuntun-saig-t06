@@ -1,0 +1,448 @@
+{
+  "id": "h59MB_LXX9etoOn13fe4LA",
+  "company": "Lakeside Coffee",
+  "createdAt": "2026-12-18T03:59:57.250Z",
+  "startedAt": null,
+  "answers": {
+    "business": "Lakeside Coffee, 8 specialty coffee shops in Wuhan.",
+    "team": "About 70 people, mostly baristas, 6 in the office.",
+    "customers": "Office workers and students, walk-in and Meituan delivery.",
+    "timesink": "Store managers spend hours on staff schedules and on daily inventory orders.",
+    "volume": "Schedules every week for 8 stores, about 3 hours each. Inventory orders every day, 30 minutes per store.",
+    "tools": "Excel for schedules, a POS system from 客如云, WeCom.",
+    "tried": "Not yet.",
+    "limits": "Nothing special.",
+    "budget": "¥30k–100k",
+    "people": "No tech staff."
+  },
+  "budget": 100000,
+  "summary": "Lakeside Coffee 在武汉有8家精品咖啡店，共有70名员工，其中大部分是门店barista，办公室6人。公司目前完全没有使用过AI工具，日常最耗时的重复工作是8家店的排班表和每日库存订货。",
+  "strengths": [
+    "门店经理已在用Excel做排班表，用客如云POS系统处理订单和库存数据，数据结构相对清晰",
+    "公司使用企业微信，便于把智能体做成内部工具让经理直接对话"
+  ],
+  "gaps": [
+    "排班和每日库存订货完全靠人工在Excel和POS里操作，每周和每天都要花大量时间",
+    "办公室没有技术人员，第一个AI项目必须用零代码方式搭建"
+  ],
+  "agents": [
+    {
+      "name": "排班助手",
+      "oneLiner": "根据历史排班和门店需求自动生成每周排班表，经理确认后直接导出。",
+      "pain": "Store managers spend hours on staff schedules",
+      "users": "8家店的店经理和办公室行政",
+      "steps": [
+        "经理把本周门店需求和上周排班Excel发给智能体",
+        "智能体读取历史数据后生成新排班表",
+        "经理在企业微信里检查并修改",
+        "确认后智能体导出最终Excel"
+      ],
+      "connects": [
+        "Excel",
+        "WeCom"
+      ],
+      "human": "店经理检查排班表是否符合实际需求后才最终确认",
+      "mvp": "先服务1家店，用过去4周排班数据生成下周表格",
+      "notNow": "不做跨店调班建议，不直接修改客如云系统",
+      "successCheck": "拿过去8周真实排班重跑，统计经理需要修改的比例",
+      "risks": [
+        "初始排班表可能不符合某些门店特殊要求，应对方式是让经理每次都检查并反馈调整规则"
+      ],
+      "runsBasis": "每周为8家店各生成1次排班，共约32次每月",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 32,
+        "onPrem": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "在零代码智能体平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "用平台自带的连接器发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ]
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          301
+        ],
+        "monthlyLines": [
+          {
+            "item": "模型调用：每月32次，每次输入约3,000 token、输出约500 token",
+            "cost": [
+              1,
+              1
+            ]
+          },
+          {
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              300
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "库存订货助手",
+      "oneLiner": "每天根据POS销售数据和当前库存生成次日订货建议，经理确认后整理成订单。",
+      "pain": "daily inventory orders",
+      "users": "8家店的店经理",
+      "steps": [
+        "每天晚上经理从客如云导出当日销售和库存Excel",
+        "智能体读取后生成次日订货清单",
+        "经理在企业微信检查数量是否合理",
+        "确认后智能体输出订货表格"
+      ],
+      "connects": [
+        "客如云POS",
+        "Excel",
+        "WeCom"
+      ],
+      "human": "店经理必须检查并调整订货数量后再确认",
+      "mvp": "先服务2家店，只处理最常用的5种原料",
+      "notNow": "不直接向供应商下单，不处理所有原料种类",
+      "successCheck": "用过去30天真实数据重跑，数出多少天经理无需大幅修改建议",
+      "risks": [
+        "客如云导出格式可能变化，应对方式是先做成可手动上传Excel的方案"
+      ],
+      "runsBasis": "每天为8家店各处理1次，共约240次每月",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "客如云POS",
+            "access": "export"
+          },
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "none",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 240,
+        "onPrem": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "在零代码智能体平台上配置提示词和流程（中等）",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "把客如云POS的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "用平台自带的连接器发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ]
+          }
+        ],
+        "days": [
+          5.5,
+          10
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          5000,
+          18000
+        ],
+        "weeks": [
+          2,
+          2
+        ],
+        "monthly": [
+          7,
+          314
+        ],
+        "monthlyLines": [
+          {
+            "item": "模型调用：每月240次，每次输入约8,000 token、输出约1,000 token",
+            "cost": [
+              7,
+              14
+            ]
+          },
+          {
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              300
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "排班优化助手",
+      "oneLiner": "在第一版排班助手基础上，增加员工偏好和销售预测，生成更合理的排班表。",
+      "pain": "Schedules every week for 8 stores",
+      "users": "8家店的店经理和办公室行政",
+      "steps": [
+        "经理提供员工偏好表格和历史销售数据",
+        "智能体结合上期排班生成优化版本",
+        "经理逐店审核并调整",
+        "确认后输出最终排班Excel"
+      ],
+      "connects": [
+        "Excel",
+        "WeCom"
+      ],
+      "human": "办公室行政和店经理共同审核最终排班表",
+      "mvp": "扩展到全部8家店，加入简单销售预测逻辑",
+      "notNow": "不接入实时POS数据做预测，不自动发布到员工群",
+      "successCheck": "对比过去12周人工排班与智能体生成结果，检查覆盖率和经理修改次数",
+      "risks": [
+        "员工偏好数据可能不完整，应对方式是先收集一周偏好再正式运行"
+      ],
+      "runsBasis": "每周为8家店各生成1次，共约32次每月",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 32,
+        "onPrem": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "在零代码智能体平台上配置提示词和流程（中等）",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "用平台自带的连接器发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ]
+          }
+        ],
+        "days": [
+          5.5,
+          10
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          5000,
+          18000
+        ],
+        "weeks": [
+          2,
+          2
+        ],
+        "monthly": [
+          1,
+          302
+        ],
+        "monthlyLines": [
+          {
+            "item": "模型调用：每月32次，每次输入约8,000 token、输出约1,000 token",
+            "cost": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              300
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "first30Days": [
+    "第1周收集8家店最近4周排班Excel和员工基本信息",
+    "第2周在nocode平台搭建排班助手原型并接入企业微信",
+    "第3周用历史数据测试排班助手，经理逐一验证结果",
+    "第4周根据反馈调整规则，同时开始准备库存订货助手数据接口"
+  ],
+  "assumptions": [
+    "客如云POS系统支持导出每日销售和库存的Excel文件",
+    "店经理愿意每周把排班相关Excel上传给智能体",
+    "预算30k到100k之间，第一版排班助手用nocode搭建可控制在预算内",
+    "公司没有技术人员，所有智能体都用零代码平台搭建"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 2954,
+    "tokensOut": 1375,
+    "ms": 8067,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [],
+    "tidied": 0
+  }
+}
