@@ -62,7 +62,8 @@ function drawMap(el, { cameras, alerts, selectedId, camFilter, onAlert, onCam })
     const x = c.x * MAP_W, y = c.y * MAP_H; const n = openByCam[c.id] || 0; const isSel = camFilter === c.id || (sel && sel.camera === c.id);
     const label = c.id.length > 6 ? c.id.slice(0, 6) : c.id; const w = Math.max(64, label.length * 16 + 16);
     s += `<g class="cam ${isSel ? 'sel' : ''}" data-cam="${esc(c.id)}" tabindex="0"><title>${esc(LANG === 'zh' ? c.zh : c.en)}</title><rect x="${x - w / 2}" y="${y - 18}" width="${w}" height="36" rx="8"/><text x="${x}" y="${y + 8}" text-anchor="middle">${esc(label)}</text>`;
-    if (n) s += `<circle class="cnt" cx="${x + w / 2}" cy="${y - 18}" r="16"/><text x="${x + w / 2}" y="${y - 11}" text-anchor="middle" fill="#000" style="font-size:20px;font-weight:700">${n}</text>`;
+    if (n) { const tot = alerts.filter((a) => a.camera === c.id).length; const zh = LANG === 'zh';
+      s += `<g class="cnt-g"${tipAttr(zh ? `${c.id} 待复核 ${n} 条` : `${c.id}: ${n} awaiting review`, zh ? `当前筛选下该摄像头共有 ${tot} 条提示，其中 ${n} 条还没人按过按钮（状态“待复核”）。随列表筛选变化。` : `Of the ${tot} alerts from this camera under the current filters, ${n} have had no button pressed yet ("awaiting review"). Changes with the list filters.`, zh ? '处置记录（audit.jsonl）回放出的当前状态' : 'current status replayed from the handling record (audit.jsonl)', false)}><circle class="cnt" cx="${x + w / 2}" cy="${y - 18}" r="16"/><text x="${x + w / 2}" y="${y - 11}" text-anchor="middle" fill="#000" style="font-size:20px;font-weight:700">${n}</text></g>`; }
     s += `</g>`;
   }
   s += dots + `</svg>`;

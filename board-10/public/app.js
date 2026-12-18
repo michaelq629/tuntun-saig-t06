@@ -44,8 +44,18 @@ function renderKpis() {
   const c = (s) => today.filter((a) => a.status === s).length;
   const resp = today.map((a) => { const e = a.history.find((h) => h.action !== 'received' && h.officer !== '系统'); return e ? (Date.parse(e.at) - Date.parse(a.receivedAt)) / 60000 : null; }).filter((x) => x !== null);
   const avg = resp.length ? (resp.reduce((s, x) => s + x, 0) / resp.length).toFixed(1) : '—';
-  const k = [['all', 'k_total', today.length, ''], ['open', 'k_open', c('open'), 'open'], ['confirmed', 'k_conf', c('confirmed'), 'conf'], ['handled', 'k_done', c('handled'), 'done'], ['false_alarm', 'k_fa', c('false_alarm'), 'fa'], [null, 'k_resp', avg, '']];
-  $('#kpis').innerHTML = k.map(([st, key, v, cls]) => `<button class="kpi ${cls} ${st && S.f.status === st && st !== 'all' ? 'active' : ''}" ${st ? `data-st="${st}"` : 'data-report="1"'} id="kpi-${key}"><div class="v">${v}</div><div class="k">${t(key)}</div><div class="e">${t(key + '_e')}</div></button>`).join('');
+  const zh = LANG === 'zh'; const N = today.length; const nSim = today.filter((a) => a.sim).length;
+  const SRC_A = zh ? '各子系统推送到看板的提示记录（alerts.jsonl）' : 'alerts pushed to the board by the sub-systems (alerts.jsonl)';
+  const SRC_S = zh ? '处置记录（audit.jsonl）：回放每条提示的全部按钮记录，最后一次的状态即当前状态' : 'handling record (audit.jsonl): the last status after replaying every button press on that alert';
+  const stTip = (st, v) => ({ w: `${stName(st)} = ${v}`, h: zh ? `本值班日 ${N} 条提示中，当前状态为“${stName(st)}”的有 ${v} 条。点此只看这些提示。` : `${v} of the ${N} alerts this duty day are currently "${stName(st)}". Click to list only these.`, s: SRC_S });
+  const rmin = resp.length ? Math.min(...resp).toFixed(1) : '—', rmax = resp.length ? Math.max(...resp).toFixed(1) : '—';
+  const TIPS = {
+    k_total: { w: `${t('k_total')} = ${N}`, h: zh ? `发生时间在本值班日（今天 08:30 起）之内的提示条数：${N} 条${nSim ? `，其中模拟数据 ${nSim} 条` : ''}。值班日 08:30 交接是假设，部署时可改。` : `Alerts that happened since this duty day began (08:30 today): ${N}${nSim ? `, of which ${nSim} simulated` : ''}. The 08:30 handover is an assumption, configurable at deployment.`, s: SRC_A },
+    k_open: stTip('open', c('open')), k_conf: stTip('confirmed', c('confirmed')), k_done: stTip('handled', c('handled')), k_fa: stTip('false_alarm', c('false_alarm')),
+    k_resp: { w: `${t('k_resp')} = ${avg}`, h: resp.length ? (zh ? `今天已有人工操作的 ${resp.length} 条提示，从看板收到到值班员第一次按按钮的分钟数取平均（最快 ${rmin}，最慢 ${rmax} 分钟）。还没人操作的 ${N - resp.length} 条不计入。点此打开值班日报。` : `Minutes from the board receiving an alert to an officer's first button press, averaged over the ${resp.length} alerts acted on today (fastest ${rmin}, slowest ${rmax}). The ${N - resp.length} not yet acted on are not counted. Click to open the duty report.`) : (zh ? '今天还没有人工操作，暂无数据。' : 'No officer action yet today.'), s: zh ? '两个文件的时间戳：提示的收到时间 + 第一次按钮记录的时间' : 'timestamps in both files: when the alert was received + the first button record' },
+  };
+  const k = [['all', 'k_total', N, ''], ['open', 'k_open', c('open'), 'open'], ['confirmed', 'k_conf', c('confirmed'), 'conf'], ['handled', 'k_done', c('handled'), 'done'], ['false_alarm', 'k_fa', c('false_alarm'), 'fa'], [null, 'k_resp', avg, '']];
+  $('#kpis').innerHTML = k.map(([st, key, v, cls]) => `<button class="kpi ${cls} ${st && S.f.status === st && st !== 'all' ? 'active' : ''}" ${st ? `data-st="${st}"` : 'data-report="1"'} id="kpi-${key}"><div class="v"><span class="num-tip"${tipAttr(TIPS[key].w, TIPS[key].h, TIPS[key].s, false)}>${v}</span></div><div class="k">${t(key)}</div><div class="e">${t(key + '_e')}</div></button>`).join('');
   $('#kpis').querySelectorAll('.kpi').forEach((b) => b.onclick = () => { if (b.dataset.report) { location.href = '/report.html'; return; } S.f.status = b.dataset.st; S.f.range = 'day'; renderAll(); if (isPhone()) setTab('listPanel'); });
 }
 function renderFilters() {
@@ -73,7 +83,7 @@ document.addEventListener('error', (e) => {
 }, true);
 function renderList() {
   const list = filtered();
-  $('#listCount').textContent = `(${list.length})`;
+  $('#listCount').innerHTML = `(<span class="num-tip"${tipAttr(LANG === 'zh' ? `列表中 ${list.length} 条提示` : `${list.length} alerts in the list`, LANG === 'zh' ? `按当前筛选（状态、类型、级别、点位、时间范围）留下的提示条数，最新在上。共 ${S.alerts.size} 条近 48 小时内或未结的提示。` : `Alerts left after the current filters (status, type, level, camera, time range), newest first, out of ${S.alerts.size} recent or still-open alerts.`, LANG === 'zh' ? '看板已收到的提示' : 'alerts received by the board')}>${list.length}</span>)`;
   $('#list').innerHTML = list.length ? list.map((a) => `<button class="item ${a.id === S.sel ? 'sel' : ''}" data-id="${esc(a.id)}" id="item-${esc(a.id)}">
       <span class="bar lv-${esc(a.level)}"></span>${snapImg(a, '', 'loading="lazy"')}
       <span><span class="t">${esc(titleOf(a))}</span><span class="m"><span class="st st-${a.status}">${stName(a.status)}</span><span class="tag">#${esc(a.source)} ${esc(typeName(a.source))}</span><span>${esc(a.camera)}</span><span>${fmtT(a.time, Date.parse(a.time) < dutyStart())}</span>${a.sim ? `<span class="tag">${t('sim')}</span>` : ''}</span></span></button>`).join('')
@@ -110,8 +120,8 @@ function renderDetail() {
       <dt>${t('d_level')}</dt><dd>${esc(lvName(a.level))}</dd>
       <dt>${t('d_time')}</dt><dd>${fmtFull(a.time)}</dd>
       <dt>${t('d_recv')}</dt><dd>${fmtFull(a.receivedAt)}</dd>
-      <dt>${t('d_conf')}</dt><dd>${a.confidence == null ? '—' : Math.round(a.confidence * 100) + '%'}</dd>
-      <dt>${t('d_count')}</dt><dd>${a.count == null ? '—' : esc(a.count)}</dd>
+      <dt>${t('d_conf')}</dt><dd><span class="num-tip" id="detailConf"${tipAttr(`${t('d_conf')} = ${a.confidence == null ? '—' : Math.round(a.confidence * 100) + '%'}`, a.confidence == null ? (LANG === 'zh' ? `子系统 #${a.source} 没有送置信度。` : `Sub-system #${a.source} sent no confidence.`) : (LANG === 'zh' ? `子系统 #${a.source} 自己算出的把握程度 ${a.confidence}（0–1），看板只按百分比显示，不改动、不据此自动处置。` : `Sub-system #${a.source}'s own certainty, ${a.confidence} on a 0–1 scale, shown as a percentage. The board does not change it or act on it automatically.`), LANG === 'zh' ? `子系统 #${a.source} 推送的 confidence 字段` : `the confidence field pushed by sub-system #${a.source}`)}>${a.confidence == null ? '—' : Math.round(a.confidence * 100) + '%'}</span></dd>
+      <dt>${t('d_count')}</dt><dd><span class="num-tip"${tipAttr(`${t('d_count')} = ${a.count == null ? '—' : a.count}`, a.count == null ? (LANG === 'zh' ? '这类提示不计人数（只有大客流、异常聚集等会送人数）。' : 'This kind of alert carries no headcount (only crowd / gathering alerts do).') : (LANG === 'zh' ? `子系统 #${a.source} 在画面中数出的人数 ${a.count}，看板原样显示。` : `Headcount ${a.count} counted in the frame by sub-system #${a.source}, shown as sent.`), LANG === 'zh' ? `子系统 #${a.source} 推送的 count 字段` : `the count field pushed by sub-system #${a.source}`)}>${a.count == null ? '—' : esc(a.count)}</span></dd>
     </dl>
     <div class="note-ai">${t('aiNote')}</div>
     <div class="review" id="reviewBtns">${ACT.map((x) => `<button class="rb ${x}" data-act="${x}" id="btn-${x}" ${S.meta.status && a.status === ({ confirm: 'confirmed', false_alarm: 'false_alarm', handled: 'handled' })[x] ? 'disabled' : ''}>${t('a_' + x)}</button>`).join('')}<button class="rb note" data-act="note" id="btn-note">${t('a_note')}</button></div>

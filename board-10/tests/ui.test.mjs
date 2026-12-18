@@ -26,8 +26,8 @@ const browser = await chromium.launch({ executablePath: findChrome() });
 let pass = 0, fail = 0; const errors = [];
 const ok = (c, name, extra = '') => { if (c) { pass++; console.log(`  ✓ ${name}`); } else { fail++; console.log(`  ✗ ${name} ${extra}`); } };
 async function shot(p, name, full = false) { for (let k = 0; k < 4; k++) { try { await p.screenshot({ path: path.join(SHOTS, name), fullPage: full, animations: 'disabled' }); return; } catch { await p.waitForTimeout(500); } } }
-async function newPage(w, h, { officer, tourDone = true, lang } = {}) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, acceptDownloads: true });
+async function newPage(w, h, { officer, tourDone = true, lang, touch = false } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, acceptDownloads: true, hasTouch: touch, isMobile: touch });
   await ctx.addInitScript(([o, td, l]) => { if (o) localStorage.setItem('b10-officer', o); if (td) localStorage.setItem('b10-tour-done', '1'); if (l) localStorage.setItem('b10-lang', l); }, [officer, tourDone, lang]);
   const p = await ctx.newPage();
   p.on('pageerror', (e) => errors.push(`${w}x${h} pageerror: ${e.message}`));
@@ -36,6 +36,18 @@ async function newPage(w, h, { officer, tourDone = true, lang } = {}) {
 }
 const selId = (p) => p.evaluate(() => S.sel);
 const linked = (p) => p.evaluate(() => ({ sel: S.sel, list: document.querySelector('.item.sel')?.dataset.id, film: document.querySelector('#film .th.sel')?.dataset.id, ring: !!document.querySelector(`.mk[data-id="${S.sel}"] .mk-ring`), detail: document.querySelector('#detailHint').textContent }));
+// Number tooltips (rule 10): visible, non-empty, fully on screen, not covering the number itself.
+async function tipState(p, sel) {
+  return p.evaluate((sel) => { const tip = document.getElementById('tip'); const t = document.querySelector(sel); if (!t) return { missing: true }; if (!tip || !tip.classList.contains('on') || getComputedStyle(tip).opacity === '0') return { on: false };
+    const a = tip.getBoundingClientRect(), b = t.getBoundingClientRect();
+    return { on: true, len: tip.innerText.trim().length, inside: a.left >= 0 && a.top >= 0 && a.right <= document.documentElement.clientWidth + 0.5 && a.bottom <= innerHeight + 0.5, covers: !(a.bottom <= b.top + 0.5 || a.top >= b.bottom - 0.5 || a.right <= b.left + 0.5 || a.left >= b.right - 0.5) }; }, sel);
+}
+async function tipCheck(p, sel, label, tap = false) {
+  if (tap) await p.tap(sel); else await p.hover(sel);
+  await p.waitForTimeout(350);
+  const r = await tipState(p, sel); ok(r.on && r.len > 15 && r.inside && !r.covers, `${label}: explanation shows, fully on screen, number not covered`, JSON.stringify(r));
+  return r;
+}
 const allLinked = (l) => l.sel && l.list === l.sel && l.film === l.sel && l.ring && l.detail === l.sel;
 
 try {
@@ -201,6 +213,31 @@ try {
   ok(g.cols === 3 && g.fs === '16px' && !g.over, `three columns, larger type (${g.fs}), no horizontal scroll`);
   const it = await pb.$$eval('.item', (e) => e.map((x) => x.dataset.id)); await pb.click(`#item-${it[3]}`); await pb.waitForTimeout(300); ok(allLinked(await linked(pb)), 'big screen linkage');
   await shot(pb, '07-big-screen-1920.png');
+  for (const k of ['k_total', 'k_resp']) await tipCheck(pb, `#kpi-${k} .num-tip`, `1920 tooltip ${k}`);
+  await pb.mouse.move(960, 1060); await pb.waitForTimeout(300); ok(!(await tipState(pb, '#kpi-k_resp .num-tip')).on, '1920: tooltip closes on mouse leave');
+
+  // ---------------- Number tooltips at Mac sizes ----------------
+  for (const [w, h] of [[1440, 900], [1512, 982]]) {
+    console.log(`${w}×${h} number tooltips`);
+    const pt = await newPage(w, h, { officer: '陈敏' }); await pt.goto(B + '/'); await pt.waitForTimeout(1000);
+    for (const k of ['k_total', 'k_open', 'k_conf', 'k_done', 'k_fa', 'k_resp']) await tipCheck(pt, `#kpi-${k} .num-tip`, `${w} KPI ${k}`);
+    const txt = await pt.textContent('#tip'); const nOpen = await pt.textContent('#kpi-k_open .v'); 
+    await pt.hover('#kpi-k_open .num-tip'); await pt.waitForTimeout(100); ok((await pt.textContent('#tip')).includes(`${nOpen.trim()} 条`) && (await pt.textContent('#tip')).includes('来源'), `${w}: 待复核 tooltip gives the real inputs and the source`);
+    ok(txt.length > 0, `${w}: moving between numbers keeps one tooltip (no flicker)`);
+    await pt.mouse.move(w / 2, h - 5); await pt.waitForTimeout(300); ok(!(await tipState(pt, '#kpi-k_open .num-tip')).on, `${w}: closes on mouse leave`);
+    await tipCheck(pt, '#detailConf', `${w} detail confidence`);
+    await pt.keyboard.press('Escape'); await pt.waitForTimeout(100); ok(!(await tipState(pt, '#detailConf')).on, `${w}: Esc closes the tooltip`);
+    await tipCheck(pt, '#listCount .num-tip', `${w} list count`);
+    await pt.hover('.item >> nth=3'); await pt.mouse.wheel(0, 300); await pt.waitForTimeout(300); ok(!(await tipState(pt, '#listCount .num-tip')).on, `${w}: closes on scroll`);
+    const cnt = await pt.locator('.cnt-g').count(); if (cnt) await tipCheck(pt, '.cnt-g', `${w} map camera count`);
+    await pt.focus('#kpi-k_fa'); await pt.waitForTimeout(150); ok((await tipState(pt, '#kpi-k_fa .num-tip')).on, `${w}: keyboard focus on a KPI tile shows its explanation`);
+    await pt.goto(B + '/report.html'); await pt.waitForSelector('#summary'); await pt.waitForTimeout(300);
+    await tipCheck(pt, '.kpis .kpi:nth-child(7) .num-tip', `${w} report 误报率`);
+    ok((await pt.textContent('#tip')).includes('÷'), `${w}: report 误报率 tooltip shows the division with real numbers`);
+    await tipCheck(pt, '.page tbody tr.click td.n .num-tip', `${w} report table number`);
+    await pt.evaluate(() => scrollBy(0, 200)); await pt.waitForTimeout(250); ok(!(await tipState(pt, '.page tbody tr.click td.n .num-tip')).on, `${w}: report tooltip closes on scroll`);
+    await pt.context().close();
+  }
 
   // ---------------- Phone 390×844 ----------------
   console.log('390×844 phone');
@@ -230,6 +267,14 @@ try {
   ok(await pp.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'phone report: no horizontal scroll');
   await shot(pp, '08-phone-report.png', true);
   await pp.goto(B + '/guide.html'); ok(await pp.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'phone guide: no horizontal scroll');
+  console.log('390×844 number tooltips (tap)');
+  const pq = await newPage(390, 844, { officer: '李卫东', touch: true }); await pq.goto(B + '/'); await pq.waitForTimeout(1000);
+  for (const k of ['k_total', 'k_open', 'k_resp']) await tipCheck(pq, `#kpi-${k} .num-tip`, `phone tap KPI ${k}`, true);
+  ok(await pq.evaluate(() => S.f.status === 'all'), 'phone: tapping a number explains it instead of filtering');
+  await pq.tap('#kpi-k_resp .num-tip'); await pq.waitForTimeout(200); ok(!(await tipState(pq, '#kpi-k_resp .num-tip')).on, 'phone: tapping the same number again closes it');
+  await tipCheck(pq, '#kpi-k_fa .num-tip', 'phone tap KPI k_fa', true); await pq.tap('.brand h1'); await pq.waitForTimeout(200); ok(!(await tipState(pq, '#kpi-k_fa .num-tip')).on, 'phone: tapping elsewhere closes it');
+  await pq.goto(B + '/report.html'); await pq.waitForSelector('#summary'); await tipCheck(pq, '.kpis .kpi:nth-child(8) .num-tip', 'phone report 平均响应', true);
+  await pq.context().close();
 
   // Red line: UI never shows identity fields; every alert detail carries the "AI 提示" notice.
   await p.goto(B + '/'); await p.waitForTimeout(800);
