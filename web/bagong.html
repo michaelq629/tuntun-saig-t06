@@ -83,7 +83,7 @@
   <form method="dialog">
     <h2 data-t="deskTitle"></h2>
     <p data-t="deskSub"></p>
-    <label><span data-t="deskRoom"></span><input name="room" maxlength="6" inputmode="numeric" autocomplete="off" pattern="[A-Za-z0-9 -]{0,6}"></label>
+    <label><span data-t="deskRoom"></span><input name="room" maxlength="6" inputmode="numeric" autocomplete="off" pattern="[A-Za-z0-9\- ]{0,6}"></label>
     <label><span data-t="deskNote"></span><textarea name="note" rows="3" maxlength="500"></textarea></label>
     <small class="noid" data-t="deskNoId"></small>
     <div class="row"><button type="button" class="ghost" data-cancel data-t="deskCancel"></button><button class="go" data-t="deskSend"></button></div>
