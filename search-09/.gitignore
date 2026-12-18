@@ -1,0 +1,13 @@
+# runtime deps, data and build outputs (models, images and the prebuilt index ship in the release package)
+node_modules/
+models/
+library/images/
+library/index.json
+library/vectors.bin
+library/cameras.json
+data/
+data-*/
+dist/
+VERSION
+*.log
+shots/_*

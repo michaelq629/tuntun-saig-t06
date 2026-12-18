@@ -1,0 +1,24 @@
+{
+  "name": "search-09",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SAIG #09 用一句话查抓拍图片 — Chinese sentence to snapshot search, fully local (Chinese-CLIP + YOLOX on ONNX Runtime)",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "index": "node scripts/build-index.mjs",
+    "eval": "node scripts/eval.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  },
+  "dependencies": {
+    "jpeg-js": "^0.4.4",
+    "onnxruntime-node": "^1.22.0",
+    "pngjs": "^7.0.0"
+  }
+}

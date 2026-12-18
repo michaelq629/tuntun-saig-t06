@@ -1,0 +1,25 @@
+{
+  "about": "20 test descriptions in the style a duty officer would type. Each has a ground-truth rule on the attributes that the snapshot generator wrote into library/manifest.json. A query counts as a hit when at least one of its top 5 results contains a person matching the rule (and the time / camera named in the sentence). The generator puts at least 4 matching people into the library for every query, plus look-alike distractors.",
+  "queries": [
+    { "id": "q01", "q": "下午3点后穿红外套、背黑色双肩包的人", "match": { "topColor": ["red"], "topKind": ["down jacket", "jacket", "long coat"], "bagKind": ["backpack"], "bagColor": ["black"] }, "time": ["15:00", "23:59"] },
+    { "id": "q02", "q": "穿白色羽绒服的女性", "match": { "who": ["woman", "elderly woman", "girl"], "topColor": ["white"], "topKind": ["down jacket"] } },
+    { "id": "q03", "q": "拉着行李箱的人", "match": { "bagKind": ["suitcase"] } },
+    { "id": "q04", "q": "骑电动车的外卖员", "match": { "role": ["delivery"] } },
+    { "id": "q05", "q": "推婴儿车的人", "match": { "extra": ["stroller"] } },
+    { "id": "q06", "q": "穿黄色上衣的人", "match": { "topColor": ["yellow"] } },
+    { "id": "q07", "q": "打红色雨伞的人", "match": { "extra": ["umbrella"], "extraColor": ["red"] } },
+    { "id": "q08", "q": "背红色书包的小孩", "match": { "who": ["child"], "bagKind": ["backpack"], "bagColor": ["red"] } },
+    { "id": "q09", "q": "穿蓝白校服的学生", "match": { "role": ["student"] } },
+    { "id": "q10", "q": "戴黑色帽子、穿灰色卫衣的人", "match": { "hatColor": ["black"], "topColor": ["gray"], "topKind": ["hoodie"] } },
+    { "id": "q11", "q": "遛狗的人", "match": { "extra": ["dog"] } },
+    { "id": "q12", "q": "穿绿色外套、黑色裤子的男子", "match": { "who": ["man", "elderly man", "boy"], "topColor": ["green"], "topKind": ["down jacket", "jacket", "long coat"], "bottomColor": ["black"], "bottomKind": ["trousers"] } },
+    { "id": "q13", "q": "拄拐杖的老人", "match": { "extra": ["cane"] } },
+    { "id": "q14", "q": "骑自行车的人", "match": { "extra": ["bicycle"] } },
+    { "id": "q15", "q": "穿粉色上衣的人", "match": { "topColor": ["pink"] } },
+    { "id": "q16", "q": "晚上8点以后穿白色衣服的人", "match": { "topColor": ["white"] }, "time": ["20:00", "23:59"] },
+    { "id": "q17", "q": "穿黑色长大衣、拎棕色手提包的女士", "match": { "who": ["woman", "elderly woman", "girl"], "topColor": ["black"], "topKind": ["long coat"], "bagKind": ["handbag"], "bagColor": ["brown"] } },
+    { "id": "q18", "q": "上午在地铁站口穿橙色外套、蓝色牛仔裤的人", "match": { "topColor": ["orange"], "topKind": ["down jacket", "jacket", "long coat"], "bottomKind": ["jeans"] }, "time": ["00:00", "11:59"], "camera": "C01" },
+    { "id": "q19", "q": "穿紫色衣服的人", "match": { "topColor": ["purple"] } },
+    { "id": "q20", "q": "提着购物袋的人", "match": { "extra": ["shopping bags"] } }
+  ]
+}

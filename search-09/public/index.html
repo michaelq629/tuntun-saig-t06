@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一句话查抓拍图片 · #09</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d4ed8'/><circle cx='14' cy='14' r='7' fill='none' stroke='white' stroke-width='3'/><path d='M19 19l7 7' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"></div>
+    <div>
+      <h1>一句话查抓拍图片</h1>
+      <p class="sub">江岸区公安分局 · 值班查图 · <span data-tip="所有模型都在本机运行（ONNX Runtime，CPU），不连任何云端接口；断网也能用。">本地离线</span></p>
+    </div>
+  </div>
+  <nav class="actions">
+    <button id="btnJudge" class="btn judge" type="button">评审演示 <small>Judge demo</small></button>
+    <button id="btnTour" class="btn ghost" type="button">演示教程</button>
+    <a class="btn ghost" href="/guide" target="_blank" rel="noopener" id="lnkGuide">说明</a>
+  </nav>
+</header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button role="tab" class="tab on" data-tab="search" id="tabSearch">查图</button>
+    <button role="tab" class="tab" data-tab="library" id="tabLibrary">图库与上传</button>
+    <button role="tab" class="tab" data-tab="selftest" id="tabSelftest">准确率自测</button>
+  </div>
+
+  <section id="paneSearch" class="pane on">
+    <form id="searchForm" class="searchbox" autocomplete="off">
+      <input id="q" name="q" type="search" placeholder="用一句话描述要找的人，例如：下午3点后穿红外套、背黑色双肩包的人" maxlength="200" aria-label="描述">
+      <button class="btn primary" id="btnSearch" type="submit">查询</button>
+    </form>
+    <div class="chips" id="examples" aria-label="示例描述"></div>
+
+    <div class="filters" id="filters">
+      <div class="f">
+        <span class="flabel">时间段</span>
+        <input type="time" id="fFrom" aria-label="开始时间"> <span class="dash">–</span> <input type="time" id="fTo" aria-label="结束时间">
+        <select id="fDate" aria-label="日期" hidden></select>
+      </div>
+      <div class="f">
+        <span class="flabel">摄像头</span>
+        <div class="camchips" id="fCams"></div>
+      </div>
+      <button type="button" class="btn link" id="btnClear">清除筛选</button>
+    </div>
+    <div class="understood" id="understood" hidden></div>
+
+    <div class="statusbar" id="statusbar" hidden>
+      <div class="stat" id="stat"></div>
+      <div class="exp">
+        <button type="button" class="btn" id="btnExportSel" disabled>导出已勾选 (<span id="selCount">0</span>)</button>
+        <button type="button" class="btn primary" id="btnExport">一键导出结果 (zip)</button>
+      </div>
+    </div>
+    <p class="hint redline">结果仅为<b>提示</b>，须人工复核后再判断 · 只比对衣着、携带物品等外观，<b>不做人脸识别、不识别身份</b></p>
+
+    <div class="grid" id="results"></div>
+    <div class="empty" id="emptyState">
+      <p>输入一句话，或点上面的示例。</p>
+      <p class="muted">图库：<span id="libCount">…</span> 张抓拍（4 个模拟摄像头，一天内），也可以在“图库与上传”里加入自己的图片。</p>
+    </div>
+  </section>
+
+  <section id="paneLibrary" class="pane">
+    <div class="two">
+      <div class="card">
+        <h2>上传抓拍图片</h2>
+        <p class="muted">JPG / PNG，可一次选多张。上传后立即在本机识别人员并建立索引，马上可以查。</p>
+        <label class="field">图片 <input type="file" id="upFiles" accept="image/jpeg,image/png" multiple></label>
+        <label class="field">摄像头
+          <span class="row"><select id="upCam"></select> <button type="button" class="btn small" id="btnNewCam">新建摄像头</button></span>
+        </label>
+        <label class="field">拍摄时间
+          <span class="row"><input type="datetime-local" id="upTime" step="1"></span>
+        </label>
+        <label class="check"><input type="checkbox" id="upUseFileTime" checked> 优先用图片自带的拍摄时间（EXIF），没有则用上面的时间，多张图每张依次加 1 分钟</label>
+        <button type="button" class="btn primary" id="btnUpload">上传并建立索引</button>
+        <ul class="uplog" id="upLog"></ul>
+      </div>
+      <div class="card">
+        <h2>已上传 <span class="muted" id="upCount"></span></h2>
+        <div class="thumbs" id="upList"><p class="muted">还没有上传的图片。</p></div>
+        <h2 class="mt">内置图库</h2>
+        <p class="muted" id="builtinInfo"></p>
+        <table class="cams" id="camTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="paneSelftest" class="pane">
+    <div class="card">
+      <div class="row between">
+        <div>
+          <h2>准确率自测</h2>
+          <p class="muted">20 条值班民警风格的描述，逐条查询内置图库；前 5 张结果里只要有一张确实含有符合描述的人，就算命中。验收要求：10 条中命中 ≥7 条。</p>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" id="btnRun10">跑前 10 条</button>
+          <button type="button" class="btn primary" id="btnRun20">跑全部 20 条</button>
+        </div>
+      </div>
+      <div class="kpis" id="stKpis"></div>
+      <div id="stRows"></div>
+    </div>
+  </section>
+</main>
+
+<div id="lightbox" class="lb" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+  <div class="lb-inner">
+    <div class="lb-img"><img id="lbImg" alt=""><div class="lb-box" id="lbBox"></div></div>
+    <aside class="lb-side">
+      <div class="lb-rank" id="lbRank"></div>
+      <dl id="lbMeta"></dl>
+      <p class="hint redline">仅作提示，请人工复核画面后再判断。</p>
+      <button type="button" class="btn primary" id="btnAlert">标记并推送到预警看板 (#10)</button>
+      <p class="muted small" id="alertMsg"></p>
+      <a class="btn" id="lbDownload" download>下载这张原图</a>
+      <div class="lb-nav">
+        <button type="button" class="btn" id="lbPrev" aria-label="上一张">‹ 上一张</button>
+        <button type="button" class="btn" id="lbNext" aria-label="下一张">下一张 ›</button>
+      </div>
+      <button type="button" class="btn ghost" id="lbClose">关闭 (Esc)</button>
+    </aside>
+  </div>
+</div>
+
+<div id="judge" class="drawer" hidden role="dialog" aria-label="评审演示">
+  <div class="drawer-head">
+    <h2>评审演示 <small>Judge demo</small></h2>
+    <button type="button" class="btn ghost" id="judgeClose" aria-label="关闭">✕</button>
+  </div>
+  <p class="muted">按验收标准逐条演示，每一步都在内置图库上真实运行。</p>
+  <ol id="judgeSteps" class="steps"></ol>
+</div>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<div id="tour" class="tour" hidden><div class="tour-card"><p id="tourText"></p><div class="row between"><button type="button" class="btn link" id="tourSkip">跳过</button><span class="muted" id="tourStep"></span><button type="button" class="btn primary" id="tourNext">下一步</button></div></div></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="/tip.js"></script>
+<script src="/app.js"></script>
+<script src="/demo.js"></script>
+</body>
+</html>
