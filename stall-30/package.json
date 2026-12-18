@@ -1,0 +1,9 @@
+{
+  "name": "stall-30",
+  "private": true,
+  "type": "module",
+  "description": "SAIG order #30: open a market-stall shop in three sentences",
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

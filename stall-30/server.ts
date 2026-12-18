@@ -1,0 +1,144 @@
+// SAIG order #30 — "open a shop in three sentences" for Lihuangpi Road (黎黄陂路) market stalls.
+// Plain node:http + static HTML. Run from app/:  PUBLIC_BASE_URL=https://stall-t06.besafr.app node --import tsx stall-30/server.ts
+import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { readFileSync, existsSync } from "node:fs";
+import { join, extname } from "node:path";
+import { randomBytes } from "node:crypto";
+import QRCode from "qrcode";
+import { generateShop, type Shop } from "./lib/generate.ts";
+import { answer, type Lang } from "./lib/agent.ts";
+import { getShop, saveShop, samples, logQuestion, questionsOf, ROOT } from "./lib/store.ts";
+
+const PORT = Number(process.env.PORT ?? 5730);
+const BASE = (process.env.PUBLIC_BASE_URL ?? `http://localhost:${PORT}`).replace(/\/$/, "");
+const PUB = join(ROOT, "public");
+const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml", ".json": "application/json; charset=utf-8", ".md": "text/markdown; charset=utf-8" };
+
+const send = (res: ServerResponse, code: number, body: string | Buffer, type = "application/json; charset=utf-8") => {
+  res.writeHead(code, { "content-type": type, "cache-control": "no-store" });
+  res.end(body);
+};
+const json = (res: ServerResponse, code: number, v: unknown) => send(res, code, JSON.stringify(v));
+const err = (res: ServerResponse, code: number, zh: string, en: string) => json(res, code, { error: { zh, en } });
+
+async function body(req: IncomingMessage): Promise<any> {
+  let raw = "";
+  for await (const c of req) {
+    raw += c;
+    if (raw.length > 20000) throw new Error("too large");
+  }
+  return raw ? JSON.parse(raw) : {};
+}
+
+const publicShop = (s: Shop) => { const { ownerKey, ...rest } = s; return rest; };
+const shopUrl = (id: string) => `${BASE}/s/${id}`;
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+function page(name: string, inject?: object, title?: string) {
+  let html = readFileSync(join(PUB, name), "utf8");
+  if (inject) html = html.replace("<!--DATA-->", `<script id="data" type="application/json">${JSON.stringify(inject).replace(/</g, "\\u003c")}</script>`);
+  if (title) html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
+  return html;
+}
+
+const server = createServer(async (req, res) => {
+  const url = new URL(req.url ?? "/", "http://x");
+  const p = url.pathname;
+  try {
+    if (req.method === "GET") {
+      if (p === "/") return send(res, 200, page("index.html", { samples: samples().map((s) => ({ id: s.id, name: s.name, tagline: s.tagline, emoji: s.emoji, liveMs: s.liveMs, genMs: s.genMs, products: s.products.length })) }), TYPES[".html"]);
+      if (p === "/new") return send(res, 200, page("new.html", { base: BASE }), TYPES[".html"]);
+      if (p === "/sop") return send(res, 200, page("sop.html"), TYPES[".html"]);
+      if (p === "/eval") {
+        const f = join(ROOT, "eval", "results.json");
+        return send(res, 200, page("eval.html", existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : { none: true }), TYPES[".html"]);
+      }
+      let m = p.match(/^\/s\/([a-z0-9-]+)$/);
+      if (m) {
+        const s = getShop(m[1]);
+        if (!s) return send(res, 404, page("404.html"), TYPES[".html"]);
+        const owner = url.searchParams.get("owner");
+        const isOwner = !!owner && owner === s.ownerKey;
+        return send(res, 200, page("shop.html", { shop: publicShop(s), url: shopUrl(s.id), owner: isOwner ? owner : null }, `${s.name.zh} · ${s.name.en}`), TYPES[".html"]);
+      }
+      m = p.match(/^\/qr\/([a-z0-9-]+)\.(png|svg)$/);
+      if (m) {
+        const s = getShop(m[1]);
+        if (!s) return err(res, 404, "没有这家店", "No such shop");
+        if (m[2] === "svg") return send(res, 200, await QRCode.toString(shopUrl(s.id), { type: "svg", margin: 2, errorCorrectionLevel: "M" }), TYPES[".svg"]);
+        return send(res, 200, await QRCode.toBuffer(shopUrl(s.id), { width: 600, margin: 2, errorCorrectionLevel: "M" }), TYPES[".png"]);
+      }
+      m = p.match(/^\/api\/shops\/([a-z0-9-]+)$/);
+      if (m) {
+        const s = getShop(m[1]);
+        return s ? json(res, 200, { shop: publicShop(s), url: shopUrl(s.id) }) : err(res, 404, "没有这家店", "No such shop");
+      }
+      m = p.match(/^\/api\/shops\/([a-z0-9-]+)\/unanswered$/);
+      if (m) {
+        const s = getShop(m[1]);
+        if (!s || url.searchParams.get("k") !== s.ownerKey) return err(res, 403, "只有摊主能看", "Owner only");
+        const done = new Set(s.extraFacts.map((f) => f.q));
+        const rows = questionsOf(s.id).filter((r) => !r.known && !done.has(r.q));
+        return json(res, 200, { questions: [...new Map(rows.map((r) => [r.q, r])).values()].slice(-30) });
+      }
+      if (p === "/healthz") return json(res, 200, { ok: true, base: BASE });
+      // Static files from public/ (and screenshots).
+      const file = p.startsWith("/shots/") ? join(ROOT, p) : join(PUB, p);
+      if (!file.startsWith(ROOT) || !existsSync(file) || !extname(file)) return send(res, 404, page("404.html"), TYPES[".html"]);
+      return send(res, 200, readFileSync(file), TYPES[extname(file)] ?? "application/octet-stream");
+    }
+
+    if (req.method === "POST") {
+      if (p === "/api/shops") {
+        const b = await body(req);
+        const sentences: string[] = Array.isArray(b.sentences) ? b.sentences.map((x: unknown) => String(x ?? "").trim().slice(0, 400)) : [];
+        if (sentences.length !== 3 || sentences.some((x) => x.length < 2)) return err(res, 400, "请把三句话都说完（每句至少两个字）。", "Please fill in all three sentences (at least two characters each).");
+        const g = await generateShop(sentences);
+        if (!g.products.length) return err(res, 422, "没听到具体商品，请在第二句说出卖什么、多少钱。", "No products heard — please say what you sell and the prices in sentence 2.");
+        const id = randomBytes(4).toString("hex");
+        const shop: Shop = { ...g, id, extraFacts: [], createdAt: new Date().toISOString(), liveMs: null, ownerKey: randomBytes(8).toString("hex") };
+        saveShop(shop);
+        return json(res, 200, { id, url: shopUrl(id), path: `/s/${id}`, ownerKey: shop.ownerKey, genMs: shop.genMs, check: shop.check, model: shop.model });
+      }
+      let m = p.match(/^\/api\/shops\/([a-z0-9-]+)\/live$/);
+      if (m) {
+        const s = getShop(m[1]);
+        const b = await body(req);
+        if (!s || b.k !== s.ownerKey) return err(res, 403, "只有摊主能提交", "Owner only");
+        const ms = Number(b.liveMs);
+        if (!(ms > 0 && ms < 3600_000)) return err(res, 400, "计时无效", "Invalid time");
+        s.liveMs = Math.round(ms);
+        saveShop(s);
+        return json(res, 200, { ok: true, liveMs: s.liveMs });
+      }
+      m = p.match(/^\/api\/shops\/([a-z0-9-]+)\/ask$/);
+      if (m) {
+        const s = getShop(m[1]);
+        if (!s) return err(res, 404, "没有这家店", "No such shop");
+        const b = await body(req);
+        const q = String(b.q ?? "").trim().slice(0, 500);
+        if (!q) return err(res, 400, "请先输入问题。", "Please type a question first.");
+        const r = await answer(s, q, b.lang === "en" ? "en" : ("zh" as Lang));
+        logQuestion(s.id, { q, ...r });
+        return json(res, 200, r);
+      }
+      m = p.match(/^\/api\/shops\/([a-z0-9-]+)\/facts$/);
+      if (m) {
+        const s = getShop(m[1]);
+        const b = await body(req);
+        if (!s || b.k !== s.ownerKey) return err(res, 403, "只有摊主能补充", "Owner only");
+        const q = String(b.q ?? "").trim().slice(0, 300), a = String(b.a ?? "").trim().slice(0, 300);
+        if (!q || !a) return err(res, 400, "请写下回答。", "Please write an answer.");
+        s.extraFacts.push({ q, a, at: new Date().toISOString() });
+        saveShop(s);
+        return json(res, 200, { ok: true, count: s.extraFacts.length });
+      }
+    }
+    return err(res, 404, "页面不存在", "Not found");
+  } catch (e) {
+    console.error(p, e);
+    return err(res, 500, "出错了，请再试一次。", "Something went wrong — please try again.");
+  }
+});
+
+server.listen(PORT, () => console.log(`stall-30 on :${PORT}, public base ${BASE}`));

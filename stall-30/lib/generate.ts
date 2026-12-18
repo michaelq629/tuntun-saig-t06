@@ -1,0 +1,92 @@
+// Three owner sentences -> a bilingual shop (JSON), checked against the red line before it is published.
+import { askJson } from "./llm.ts";
+import { checkShop, superlatives, type Issue, type ShopText, type Bi } from "./checker.ts";
+
+export type Product = { name: Bi; price: number | null; unit: Bi; desc: Bi; emoji: string };
+export type Shop = ShopText & {
+  id: string; emoji: string; category: string; owner: Bi; location: Bi; hours: Bi; payment: Bi; contact: Bi;
+  products: Product[]; notes: Bi[];
+  sentences: string[]; // the owner's three sentences, verbatim
+  extraFacts: { q: string; a: string; at: string }[]; // answers the owner added later
+  createdAt: string; genMs: number; liveMs: number | null; model: string;
+  check: { passed: boolean; attempts: number; removed: Issue[] };
+  ownerKey?: string; sample?: boolean;
+};
+
+const SYSTEM = `You turn a market-stall owner's three sentences into a small bilingual shop page for tourists at the Lihuangpi Road (黎黄陂路) market in Hankou, Wuhan.
+STRICT RULES (breaking any rule makes the page illegal to publish):
+- Use ONLY facts in the owner's sentences. Never invent products, prices, materials, origins, ages, awards, certifications, health effects, "handmade", "fresh", "authentic", or anything else the owner did not say.
+- NO superlatives or hype in either language: never write 最, 第一, 唯一, 独家, 顶级, 极品, 绝对, 完美, 必吃, 天花板, best, finest, No.1, #1, most, perfect, ultimate, must-try, premium, exclusive, amazing, guaranteed, 100%. If the owner boasts ("最好吃的"), drop the boast and keep only the plain fact.
+- price: a number in yuan ONLY if the owner said that product's price; otherwise null. Never guess.
+- Every field has "zh" (Simplified Chinese) and "en" (plain English); translate faithfully, no additions. Use "" when the owner said nothing about it.
+- Descriptions are short and plain: zh ≤ 30 characters, en ≤ 18 words. A description may restate the owner's facts about that product; if there are none, use "".
+- Do not add numbers the owner did not say (no years, sizes, counts, times).
+Return ONE JSON object:
+{"name":{"zh":"","en":""},"tagline":{"zh":"","en":""},"owner":{"zh":"","en":""},"category":"handmade|snack|vintage|print|artisan|other","emoji":"one emoji for the stall",
+ "location":{"zh":"","en":""},"hours":{"zh":"","en":""},"payment":{"zh":"","en":""},"contact":{"zh":"","en":""},"about":{"zh":"","en":""},
+ "products":[{"name":{"zh":"","en":""},"price":null,"unit":{"zh":"","en":""},"desc":{"zh":"","en":""},"emoji":"one emoji"}],
+ "notes":[{"zh":"","en":""}]}
+"name" = the stall's name (if the owner gave none, make a plain one from the owner's name/what they sell, e.g. "阿梅的皮具摊 / A Mei's Leather Stall"). "tagline" = one plain sentence saying what the stall sells. "about" = 1-2 plain sentences about the owner/stall from their words. "notes" = other facts the owner said (custom orders, lettering, how long it takes, etc.).`;
+
+const bi = (v: any): Bi => ({ zh: String(v?.zh ?? "").trim(), en: String(v?.en ?? "").trim() });
+
+function normalize(d: any): Omit<Shop, "id" | "sentences" | "extraFacts" | "createdAt" | "genMs" | "liveMs" | "model" | "check"> {
+  return {
+    name: bi(d.name), tagline: bi(d.tagline), owner: bi(d.owner), about: bi(d.about),
+    category: String(d.category ?? "other"), emoji: String(d.emoji ?? "🛍️").slice(0, 8),
+    location: bi(d.location), hours: bi(d.hours), payment: bi(d.payment), contact: bi(d.contact),
+    products: (Array.isArray(d.products) ? d.products : []).slice(0, 12).map((p: any) => ({
+      name: bi(p.name), price: p.price == null || p.price === "" || Number.isNaN(Number(p.price)) ? null : Number(p.price),
+      unit: bi(p.unit), desc: bi(p.desc), emoji: String(p.emoji ?? "").slice(0, 8),
+    })).filter((p: Product) => p.name.zh || p.name.en),
+    notes: (Array.isArray(d.notes) ? d.notes : []).map(bi).filter((n: Bi) => n.zh || n.en),
+  };
+}
+
+// Last line of defence: blank any field that still breaks the rule (price -> null, text -> "").
+// For a product name, keep the owner's wording only if it is clean; otherwise drop the product.
+function sanitize(shop: any, issues: Issue[]) {
+  for (const is of issues) {
+    const path = is.field.replace(/\[(\d+)\]/g, ".$1").split(".");
+    let o: any = shop;
+    for (const k of path.slice(0, -1)) o = o?.[k];
+    const last = path.at(-1)!;
+    if (o == null) continue;
+    if (is.kind === "price") o[last] = null;
+    else if (/^products\.\d+\.name/.test(path.join("."))) o[last] = "";
+    else if (path[0] === "name") o[last] = last === "zh" ? "摊位小店" : "Market stall";
+    else o[last] = "";
+  }
+  shop.products = shop.products.filter((p: Product) => p.name.zh || p.name.en);
+  shop.notes = shop.notes.filter((n: Bi) => n.zh || n.en);
+}
+
+export async function generateShop(sentences: string[]): Promise<Omit<Shop, "id" | "createdAt" | "liveMs" | "extraFacts">> {
+  const t0 = Date.now();
+  const source = sentences.join("\n");
+  const user = `The owner's three sentences:\n1. ${sentences[0]}\n2. ${sentences[1]}\n3. ${sentences[2]}`;
+  let { data, via } = await askJson(SYSTEM, user);
+  let shop = normalize(data);
+  let issues = checkShop(shop, source);
+  let attempts = 1;
+  if (issues.length) {
+    // One retry with the exact violations fed back.
+    attempts++;
+    const fix = `${user}\n\nYour previous JSON broke the rules:\n${issues.map((i) => `- ${i.field}: "${i.term}" (${i.kind}${i.kind === "claim" ? ": the owner never said this" : ""})`).join("\n")}\nPrevious JSON:\n${JSON.stringify(data)}\nReturn the corrected JSON.`;
+    try {
+      const r = await askJson(SYSTEM, fix);
+      const s2 = normalize(r.data);
+      const i2 = checkShop(s2, source);
+      if (i2.length <= issues.length) { shop = s2; issues = i2; via = r.via; }
+    } catch (e) {
+      console.error("retry failed:", (e as Error).message);
+    }
+  }
+  const removed = issues;
+  if (issues.length) sanitize(shop, issues);
+  const after = checkShop(shop, source);
+  if (after.length) throw new Error("checker still failing after sanitize: " + JSON.stringify(after));
+  return { ...shop, sentences, genMs: Date.now() - t0, model: via, check: { passed: true, attempts, removed } };
+}
+
+export { superlatives };
