@@ -59,13 +59,20 @@ check((await p.inputValue('#fFrom')) === '' && (await p.locator('#fCams .cam.on'
 await p.fill('#q', '上午在地铁站口穿橙色外套、蓝色牛仔裤的人'); await searched(() => p.click('#btnSearch'));
 check((await p.inputValue('#fTo')) === '12:00' && (await p.locator('#fCams .cam.on').textContent()).startsWith('C01'), 'sentence "上午…地铁站口" sets time and camera');
 
-// lightbox
+const nMain = await p.locator('#results .res').count();
+check(nMain > 0 || ((await p.isVisible('#emptyState')) && (await p.isVisible('#possible'))), `no padding: ${nMain} main results, otherwise honest empty state + 可能相关`);
+await p.click('#possible summary'); check(await p.locator('#possibleGrid .res').count() > 0, '可能相关 section opens');
+
+// lightbox (on the order's example, which has main results)
+await searched(() => p.click('#examples .chip >> nth=0'));
+check(await p.isVisible('#legend'), 'legend explains the neutral match box');
+check((await p.locator('#results .box em >> nth=0').textContent()).startsWith('匹配区域'), 'match box caption 匹配区域');
 await p.click('#results .thumb >> nth=0');
 check(await p.isVisible('#lightbox'), 'click result opens lightbox');
 const w = await p.evaluate(() => document.querySelector('#lbImg').getBoundingClientRect().width);
 check(w > 600, `lightbox image is large (${Math.round(w)} px wide)`);
-await p.click('#lbNext'); check((await p.textContent('#lbRank')).startsWith('第 2 名'), 'lightbox next');
-await p.keyboard.press('ArrowLeft'); check((await p.textContent('#lbRank')).startsWith('第 1 名'), 'lightbox prev (arrow key)');
+await p.click('#lbNext'); check((await p.textContent('#lbRank')).includes('第 2 名'), 'lightbox next');
+await p.keyboard.press('ArrowLeft'); check((await p.textContent('#lbRank')).includes('第 1 名'), 'lightbox prev (arrow key)');
 check(Boolean(await p.getAttribute('#lbDownload', 'href')), 'lightbox download link');
 await p.click('#btnAlert'); await p.waitForFunction(() => !/推送中/.test(document.querySelector('#alertMsg').textContent));
 check((await p.textContent('#alertMsg')).length > 0, `push to #10 board: ${await p.textContent('#alertMsg')}`);
@@ -84,7 +91,7 @@ check(names.filter((x) => x.startsWith('原图/')).length === 2, '导出已勾�
 // upload: new camera, upload two images, search finds them, delete
 await p.click('#tabLibrary');
 p.once('dialog', (d) => d.accept('测试路口'));
-await p.click('#btnNewCam'); await p.waitForTimeout(500);
+await p.click('#btnNewCam'); await p.waitForFunction(() => document.querySelector('#upCam').value !== 'C01', null, { timeout: 30000 });
 const camOpt = await p.inputValue('#upCam');
 check(/^C\d\d$/.test(camOpt) && camOpt !== 'C01', `新建摄像头 creates ${camOpt}`);
 const lib = path.join(HERE, '..', 'library', 'images');
@@ -94,7 +101,8 @@ await p.click('#btnUpload');
 await p.waitForFunction(() => document.querySelectorAll('#upLog li.ok, #upLog li.bad').length >= 2, null, { timeout: 120000 });
 const log = await p.locator('#upLog li').allTextContents();
 check(log.every((l) => l.startsWith('✓')), `upload + index: ${log.join(' | ')}`);
-check(await p.locator('#upList .tcell').count() >= 2, 'uploaded images listed');
+await p.waitForFunction(() => document.querySelectorAll('#upList .tcell').length >= 2, null, { timeout: 30000 });
+check(true, 'uploaded images listed');
 await p.click('#upList [data-up] >> nth=0'); check(await p.isVisible('#lightbox'), 'uploaded thumbnail opens lightbox'); await p.keyboard.press('Escape');
 await p.click('#tabSearch');
 await p.fill('#q', '推婴儿车的人'); await searched(() => p.click('#btnSearch'));

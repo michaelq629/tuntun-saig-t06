@@ -101,8 +101,9 @@ const routes = {
     if (!e) throw Object.assign(new Error('图片不存在'), { code: 404 });
     const cam = lib.cameras.find((c) => c.id === e.camera);
     const alert = {
-      source: '09', type: '一句话查图命中', level: 'info', camera: e.camera, time: e.time,
-      location: cam?.location || { x: 0.5, y: 0.5 }, title: `${camName(e.camera)}：疑似“${String(q || '').slice(0, 40)}”（提示，需人工复核）`,
+      // the board refuses times in the future; simulated snapshots run to 22:30 today, so send "now" for those
+      source: '09', type: '一句话查图命中', level: 'info', camera: e.camera, time: Date.parse(e.time) > Date.now() ? new Date().toISOString() : e.time,
+      location: cam?.location || { x: 0.5, y: 0.5 }, title: `${camName(e.camera)} 抓拍 ${e.time.slice(11, 16)}：疑似“${String(q || '').slice(0, 40)}”（提示，需人工复核）`,
       snapshot: snapshotForBoard(fs.readFileSync(lib.imagePath(e)), box), confidence: Math.max(0, Math.min(1, Math.round(((Number(score) - 0.25) / 0.2) * 100) / 100)), count: null,
     };
     try {

@@ -31,7 +31,7 @@ document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () 
 async function loadMeta() {
   S.meta = await api('/api/meta');
   $('#examples').innerHTML = S.meta.examples.map((q) => `<button type="button" class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join('');
-  $('#libCount').textContent = S.meta.counts.builtin + S.meta.counts.uploads;
+  const lc = $('#libCount'); if (lc) lc.textContent = S.meta.counts.builtin + S.meta.counts.uploads; // gone once a search replaced the welcome text
   renderCams();
   const dates = S.meta.dates;
   $('#fDate').hidden = dates.length < 2;
