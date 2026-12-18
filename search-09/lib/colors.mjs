@@ -11,6 +11,7 @@ export const COLORS = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pi
 export const ZH = { red: '红', orange: '橙', yellow: '黄', green: '绿', blue: '蓝', purple: '紫', pink: '粉', brown: '棕', black: '黑', white: '白', gray: '灰' };
 
 /** Grey-world gains for R, G, B from a sparse sample of the frame (clamped so a uniform scene is not distorted). */
+// 为什么做白平衡：夜间钠灯把整幅画面染成橙黄，不校正的话深色衣服会被量成黄色 / 棕色。
 export function frameGains(img) {
   const sum = [0, 0, 0]; let n = 0;
   const step = Math.max(1, Math.floor(Math.sqrt((img.w * img.h) / 6000)));
@@ -26,6 +27,8 @@ export function frameGains(img) {
 }
 
 /** Colour name of one white-balanced pixel, or -1 when it is genuinely ambiguous. */
+// 为什么先按饱和度 / 亮度把关再看色相：暗的、发灰的橙黄色在衣服上通常是棕色 / 卡其色，不能算“黄”；
+// 亮黄绿（荧光色）人和模型都容易争议，记为“不确定”，两边都不算，宁可不判也不判错。
 export function classify(r, g, b) {
   const max = Math.max(r, g, b), min = Math.min(r, g, b), c = max - min;
   const v = max / 255, s = max ? c / max : 0;
@@ -93,6 +96,8 @@ const LIGHT = new Set(['yellow', 'white', 'pink', 'orange']);
  *    (a dark jacket under yellow street light; a yellow top behind a black backpack still shows yellow);
  *  - black / white / gray are vetoed when the region is mostly a clear colour.
  */
+// 为什么“CLIP 排名 + 实测否决”而不是只用实测：实测单独判颜色只有约三分之一正确（背包、阴影、藏青都会量成黑），
+// 但它很擅长发现“明显是别的颜色”。所以由 CLIP 提名，实测只负责否决明显不符的人（黄↔绿、黄↔棕误收降为 0）。
 export function accepts(hist, color, clipRank) {
   if (clipRank > 1 || (clipRank === 1 && colorMatch(hist, color) < MATCH_MIN)) return false;
   const share = (c) => hist[COLORS.indexOf(c)];

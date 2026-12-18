@@ -38,6 +38,8 @@ export const CAMERA_ALIASES = { C01: ['地铁站', '地铁口', '站口', '地�
  * @param {{id:string,name:string}[]} cameras  known cameras
  * @returns {{text:string, from:string|null, to:string|null, camera:string|null, understood:string[]}}
  */
+// 为什么把时间 / 地点从句子里拿出来：图文模型看不懂“下午3点后”，硬塞进去只会干扰外观匹配。
+// 时间和摄像头变成筛选条件填进页面（民警可以改），剩下的外观描述才交给模型。
 export function parseQuery(sentence, cameras = []) {
   let s = sentence.trim();
   const understood = [];

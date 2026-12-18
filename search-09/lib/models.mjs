@@ -62,6 +62,7 @@ export async function embedRegions(img, boxes) {
 }
 
 /** Whole frame (padded to a square so nothing is cut off) plus every person, each as a square crop. */
+// 为什么裁成正方形：CLIP 输入是 224×224，直接拉伸细长的人像会把身材和衣服比例压变形；补边保留原比例。
 export const regionBoxes = (img, persons) => [squareBox([0, 0, img.w, img.h], 0), ...persons.map((p) => squareBox(p.box))];
 
 // ---- YOLOX-s person detection (input 640x640 BGR 0-255, letterboxed top-left, pad 114) ----

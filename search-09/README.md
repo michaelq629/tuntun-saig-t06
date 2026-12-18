@@ -1,99 +1,50 @@
-# #09 用一句话查抓拍图片 · Search camera snapshots with one Chinese sentence
+# 一句话查抓拍图片 · SAIG #09
 
-SAIG hackathon order #09 (江岸区公安分局, mentor desk T01, A · 80). A duty officer types
-**“下午3点后穿红外套、背黑色双肩包的人”** and gets the matching snapshots with camera and time,
-filters by time range and camera, and exports the results as a zip — **fully local and offline**.
+> **值班民警输一句话，几秒内找到“那个人”的抓拍图和时间点。**
+> 例：**“下午3点后穿红外套、背黑色双肩包的人”** → 按时间、摄像头筛好的抓拍图，最符合的人用白框标出，一键导出。全程在本机离线运行。
 
-![Search results](shots/01-search-results.jpg)
+**离线运行** · **不识别人脸** · **前 5 命中 20/20** · **一次查询约 0.1 秒** · **衣服颜色二次核对** · **只作提示，人工复核**
 
-| | |
-|---|---|
-| **Accuracy** (20 test descriptions, top-5) | **20/20** hit · first 10: **10/10** (target ≥ 7/10) |
-| **Main results precision** | 80/178 shown results truly match (45%); the rest go to a collapsed “可能相关” list |
-| **Colour check** | yellow↔green and yellow↔brown wrongly accepted: **0** (was 1/20 for yellow←brown) |
-| **Query time** | median **0.11 s**, slowest **0.56 s** (target ≤ 30 s) |
-| **Runs on** | any Mac (Apple Silicon) / Linux / Windows with 8 GB RAM, CPU only, no network |
-| **Live demo** | https://search-t01.besafr.app |
+**[在线演示](https://search-t01.besafr.app)** · **[评审演示（逐条验收）](https://search-t01.besafr.app/?judge)** · **[说明页](https://search-t01.besafr.app/guide)**
 
-## Acceptance criteria → where it is implemented
+![查询结果：白框为匹配区域，带“颜色核对”标签](shots/01-search-results.jpg)
 
-| 验收标准 | 分 | Implementation | Result |
+## 亮点
+
+- **逐人比对，不是整图比对**：每张抓拍里的每个人单独裁剪、单独编码，按“最像的那个人”给整张图打分；前 5 命中从整图方案的 16/20 提到 20/20。
+- **颜色二次核对**：描述里写了上衣 / 裤子颜色时，在白平衡校正后实测这个人躯干 / 腿部的颜色，否决明显不符的人。黄↔绿、黄↔棕误收降为 0。
+- **不凑数**：只有核对通过、且与最佳结果足够接近的才进主结果；其余放进折叠的“可能相关”，并写明原因（如“颜色不符：上衣更像黑色”）。
+- **一句话里的时间和地点自动变成筛选条件**：“下午3点后”“上午在地铁站口”会自动填进时间段、摄像头筛选，民警可以再改。
+- **白色匹配框**：中性颜色，不会被误读成“衣服是这个颜色”。
+- **导师现场换图**：上传 JPG / PNG 后几秒内建好索引，马上可查；拍摄时间优先读 EXIF。
+- **评审演示**：每条验收标准一个按钮，在内置图库上现场运行并给出证据（命中 10/10、用时、筛选、导出、说明）。
+
+## 验收标准 → 实现位置 → 实测结果
+
+| 验收标准 | 分 | 实现位置 | 实测 |
 |---|---|---|---|
-| 10 mentor descriptions, ≥7 with a hit in the top 5 | 40 | Person crops ([`lib/models.mjs`](lib/models.mjs) `detectPersons`) each embedded by Chinese-CLIP; sentence split into parts and scored per person ([`lib/rank.mjs`](lib/rank.mjs)) | 20/20 on 20 descriptions ([`eval/results.json`](eval/results.json)) |
-| One query ≤ 30 s | 20 | Images embedded once at index time ([`lib/library.mjs`](lib/library.mjs)); a query = 1 text encoding + dot products | median 0.11 s |
-| Time-range and camera filters | 15 | Filter bar ([`public/app.js`](public/app.js)) + time / camera understood from the sentence ([`lib/query.mjs`](lib/query.mjs), tested in [`tests/query.test.mjs`](tests/query.test.mjs)) | unit + e2e tests |
-| One-click image export | 15 | zip with originals, copies with the neutral white match box, `结果清单.csv`, “hint only” note ([`lib/export.mjs`](lib/export.mjs)) | e2e test opens the zip |
-| Documentation | 10 | this README + the in-app 说明 page ([`public/guide.html`](public/guide.html)) | — |
+| 10 条描述，前 5 命中 ≥7 条 | 40 | 逐人建索引 [`lib/library.mjs`](lib/library.mjs) `indexImage`；打分 [`lib/rank.mjs`](lib/rank.mjs)；颜色核对 [`lib/colors.mjs`](lib/colors.mjs) | 前 10 条 **10/10**，全部 20 条 **20/20** |
+| 查询一次 ≤30 秒 | 20 | 入库时预先算好向量，查询只编码一句话再做向量比对 | 中位数 **0.11 秒**，最慢 0.56 秒 |
+| 时间段、摄像头筛选可用 | 15 | 筛选栏 [`public/app.js`](public/app.js) + 句子识别 [`lib/query.mjs`](lib/query.mjs)（单元测试 [`tests/query.test.mjs`](tests/query.test.mjs)） | 单元测试 + 页面测试通过 |
+| 图片导出可用 | 15 | [`lib/export.mjs`](lib/export.mjs)：原图、带白框的标注图、`结果清单.csv`、“仅作提示”说明 | 页面测试下载并校验 zip |
+| 说明完整 | 10 | 本 README + 页面内 [说明页](public/guide.html) | — |
 
-Red lines: **no face recognition, no identity matching or output** (only whole-person boxes and clothing / carried items);
-every result is labelled **“仅作提示，需人工复核”** and the officer decides; **no cloud API at runtime** (the only
-outbound call is the officer-initiated post to the local #10 board).
+## 实测结果
 
-## How it works
+图库：320 张 AI 生成的模拟抓拍（4 个摄像头，2026-12-18 06:30–22:30，其中 100 张是 18 点后的夜间画面），检测到 2222 人。测试：20 条值班民警风格的描述（[`eval/queries.json`](eval/queries.json)），每条有按生成时记录的衣着写成的判定规则；前 5 张里有一张含符合的人（且时间、地点符合句子）即算命中。运行：`npm run eval`。
 
-```
- snapshot ──► YOLOX-s (person boxes) ──► square crop of each person ─┐
-          └──────────────────────────► whole frame ─────────────────┴─► Chinese-CLIP image encoder ─► 512-d vectors (index)
-
- "下午3点后在地铁站口穿红外套、背黑色双肩包的人"
-   └─► lib/query.mjs: time 15:00–, camera C01, description "穿红外套、背黑色双肩包的人"
-        └─► Chinese-CLIP text encoder: whole sentence + parts "穿红外套的人" / "背黑色双肩包的人"
-             └─► per snapshot: best person = 0.5·sim(sentence) + 0.5·mean sim(parts)
-                  └─► colour named ("红外套")? person must pass the colour check (lib/colors.mjs)
-                       └─► main results (verified, close to the best) + collapsed “可能相关” (the rest, with the reason)
-```
-
-* **Neutral match box.** The matched person is framed in white with dark edges and captioned “匹配区域 #N” — never in a
-  colour that could be read as a clothing-colour label (a yellow frame was read as “labelled yellow” in review).
-* **Colour check** ([`lib/colors.mjs`](lib/colors.mjs) `accepts`). CLIP confuses close colours (yellow / green / brown,
-  worst at night). When the sentence names a garment colour, each person is checked: grey-world white balance over the
-  frame, then the torso (or legs) pixels are named by HSV hue with saturation / brightness gates (dull or dark
-  orange-yellow = brown / khaki, dark yellow-green = olive, bright yellow-green = uncertain), and CLIP must also rank
-  that colour first (or second with the measurement confirming). Failing people go to “可能相关” with the reason.
-* **No padding.** The main grid only shows results close to the best match (and colour-verified); the page says
-  “只找到 N 张” when few match.
-
-* **Per-person crops.** A whole 1280×720 frame with several people is a weak match for a description of one of them; each
-  person is embedded on their own and a snapshot scores by its best person (the yellow box in the UI and the export).
-* **Split parts.** CLIP binds colours to objects loosely (“red coat + black bag” vs “black coat + red bag”).
-  Scoring each part on the same person and averaging forces one person to match all parts.
-* **Uploads** ([`server.mjs`](server.mjs) `POST /api/upload`): the mentor's own JPG/PNG files are detected, embedded and
-  searchable in seconds; camera and time come from the form or the photo's EXIF time.
-* **Alerts:** an officer can push a result to the #10 board (`POST localhost:5744/api/alerts`, level `info`, hint only).
-
-## Models and licences
-
-| Component | Use | Source | Licence |
-|---|---|---|---|
-| Chinese-CLIP ViT-B/16 | Chinese text + image embeddings | [OFA-Sys/chinese-clip-vit-base-patch16](https://huggingface.co/OFA-Sys/chinese-clip-vit-base-patch16); ONNX by [Xenova](https://huggingface.co/Xenova/chinese-clip-vit-base-patch16), split into text / vision graphs by [`scripts/split_clip.py`](scripts/split_clip.py) | Apache-2.0 |
-| YOLOX-s | person detection (COCO class 0) | [Megvii-BaseDetection/YOLOX](https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0) official ONNX | Apache-2.0 |
-| ONNX Runtime | CPU inference, no PyTorch | `onnxruntime-node` | MIT |
-| jpeg-js, pngjs | pure-JS image decoding | npm | BSD-3-Clause, MIT |
-| Test library | 320 snapshots, 4 simulated cameras, 2026-12-18 06:30–22:30 | generated at build time with xAI `grok-imagine-image` ([`scripts/gen-library.mjs`](scripts/gen-library.mjs)); **no real surveillance footage** | self-generated, test use |
-
-Model export (build time only): [`scripts/fetch-models.sh`](scripts/fetch-models.sh) downloads the ONNX files and cuts the
-combined CLIP graph into `clip-text.onnx` (input_ids, attention_mask → text_embeds) and `clip-vision.onnx`
-(pixel_values → image_embeds) with `onnx.utils.extract_model`. Models are not committed to git.
-
-## Accuracy self-test
-
-**Method.** The library was generated from structured descriptions: every person in every prompt has recorded
-attributes (top colour + kind, trousers, bag, hat, carried item, role), stored in
-[`library/manifest.json`](library/manifest.json). [`eval/queries.json`](eval/queries.json) holds 20 descriptions written
-the way a duty officer would type them, each with a ground-truth rule. The generator places at least 4 matching people
-per description (plus copies outside the named time / camera, and look-alikes with one colour swapped). A description
-is a **hit** when at least one of its top-5 results contains a person matching the rule, inside the time / camera the
-sentence names. Run it with `npm run eval`.
-
-| Ranking | top-5 hit | top-1 correct | main-grid precision | median query |
+| 方案 | 前 5 命中 | 第 1 名就对 | 主结果准确率 | 查询用时（中位数） |
 |---|---|---|---|---|
-| 整图 CLIP（基线） / whole image only | 16/20 | 12/20 | 56% | 119 ms |
-| + 逐人裁剪 / + per-person crops | 20/20 | 17/20 | 45% | 206 ms |
-| + 分句打分（采用） / + split parts (used) | 20/20 | 15/20 | 45% | 107 ms |
+| 整图 CLIP（基线） / whole image only | 16/20 | 12/20 | 56% | 119 毫秒 |
+| + 逐人裁剪 / + per-person crops | 20/20 | 17/20 | 45% | 206 毫秒 |
+| + 分句打分（采用） / + split parts (used) | 20/20 | 15/20 | 45% | 107 毫秒 |
 
-Per-person crops are what lift accuracy (top-5 16 → 20 of 20). Splitting the sentence into parts does not change top-5 on this set. Main-grid precision = share of results shown in the main grid that really contain a matching person (before the colour check and the no-padding rule: 104/330 = 32%%). Times are server compute on a shared x86 server at lowest priority, 6 threads.
+- **主结果准确率** = 主结果区显示的图片中，确实含有符合描述的人的比例（20 条合计 80/178）；加颜色核对和“不凑数”之前是 104/330（32%）。
+- 用时为服务器计算时间，在共享的 x86 服务器上以最低优先级、6 线程测得；Apple Silicon Mac 上会更快。
 
-| | Description | Sentence understood as | first correct result at rank | main grid: correct / shown | matching snapshots in library |
+<details><summary>20 条描述逐条结果</summary>
+
+| | 描述 | 系统理解为 | 第一张正确结果的名次 | 主结果：正确 / 显示 | 图库中符合的张数 |
 |---|---|---|---|---|---|
 | ✓ | 下午3点后穿红外套、背黑色双肩包的人 | “穿红外套、背黑色双肩包的人” · 15:00–23:59 | 1 | 5/11 | 6 |
 | ✓ | 穿白色羽绒服的女性 | “穿白色羽绒服的女性” | 1 | 6/21 | 13 |
@@ -116,65 +67,120 @@ Per-person crops are what lift accuracy (top-5 16 → 20 of 20). Splitting the s
 | ✓ | 穿紫色衣服的人 | “穿紫色衣服的人” | 1 | 11/22 | 15 |
 | ✓ | 提着购物袋的人 | “提着购物袋的人” | 1 | 3/6 | 5 |
 
-### Colour check
+</details>
 
-[`scripts/color-test.mjs`](scripts/color-test.mjs): 190 person crops (11 colours, 12–20 each, 61 at night) whose
-recorded top colour is unique in their snapshot; the crop is picked by CLIP with a colour-free description, so the
-choice does not depend on colour. “Wrongly accepted” = a description asking for colour A lets a person wearing B into
-the main results. Before = CLIP alone; after = CLIP + measured colour ([`eval/color-results.json`](eval/color-results.json)).
+## 颜色核对
 
-| Asked ← worn | before | after |
+CLIP 擅长整体相似度，但相近颜色（黄 / 绿 / 棕，尤其夜间路灯下）容易混。描述里写了上衣 / 外套 / 裤子颜色时，每个人要再核对一次：
+
+1. 整张图做灰度世界白平衡，去掉路灯偏色；
+2. 按色相、饱和度、亮度给躯干（含肩、臂）或腿部像素命名：暗或灰的橙黄算棕 / 卡其（不算黄），暗黄绿算军绿，亮黄绿记为“不确定”；
+3. CLIP 必须把这个颜色排第一（或排第二且实测确认）；实测发现明显是别的颜色就否决。
+
+测试集（[`scripts/color-test.mjs`](scripts/color-test.mjs)）：190 个人像裁剪，11 种颜色各 12–20 个，**其中 61 个是夜间**。“误收”= 问 A 色时把穿 B 色的人放进主结果。
+
+| 问的颜色 ← 实际穿的 | 以前（只用 CLIP） | 现在（CLIP + 颜色核对） |
 |---|---|---|
-| yellow ← green | 0/15 | **0/15** |
-| green ← yellow | 0/13 | **0/13** |
-| yellow ← brown | 1/20 | **0/20** |
-| brown ← yellow | 0/13 | **0/13** |
-| all colours: right colour accepted | 115/190 | 119/190 |
-| all colours: wrong colour accepted | 75/1900 | 123/1900 |
+| 问黄色，实际穿绿色 | 0/15 | **0/15** |
+| 问绿色，实际穿黄色 | 0/13 | **0/13** |
+| 问黄色，实际穿棕色 | 1/20 | **0/20** |
+| 问棕色，实际穿黄色 | 0/13 | **0/13** |
+| 所有颜色：穿对颜色的人被接受 | 115/190 | 119/190 |
+| 所有颜色：穿错颜色的人被接受 | 75/1900 | 123/1900 |
 
-The measured colour alone names the right colour for only 65/190 crops (backpacks, shadows and navy read
-as black), so it is used only to veto clearly different colours, never shown as a confident tag. The extra wrong
-accepts after are mostly among black / white / gray, which are checked loosely.
+实测单独判颜色只有 65/190 正确（背包、阴影、藏青都会量成黑色），所以只用它来**否决**，界面也从不显示没把握的颜色标签。新增的错误接受主要在黑 / 白 / 灰之间（核对较宽松）。黄、绿的召回有所下降（被否决的真实黄 / 绿衣服会落到“可能相关”里，不会消失）。
 
-## Run it
+## 边界测试（只用已有结果）
 
-**Mac, one command** (offline package, includes models, 320 images and the prebuilt index):
+| 条件 | 结果 | 来源 |
+|---|---|---|
+| 夜间 vs 白天（20 条描述） | 前 5 中的正确图片共 65 张，其中夜间 21 张（32%），图库中夜间占 31%：夜间画面没有明显被漏掉 | `eval/results.json` + 图库时间 |
+| 夜间人像的颜色 | 颜色测试的 190 个样本中有 61 个夜间样本，上表的误收数字已包含它们；**未单独拆分统计** | `eval/color-results.json` |
+| 雨、雾、模糊、低分辨率、强压缩（JPEG 质量 10） | **未测**（在共享机器上重建索引时内存不足，已放弃，留待在 Mac 上补测） | — |
+| 导师的真实图片 / 真实监控画质 | **未测**：现有图库是按描述生成的，命中率是上限；真实图片会更低 | — |
+| 极小的人（高度不到画面 12%） | 不单独建索引，只能靠整图匹配，容易漏 | [`lib/models.mjs`](lib/models.mjs) `detectPersons` |
 
-```bash
-tar xzf search-09-mac-<sha>.tar.gz && cd search-09 && ./run-mac.sh     # opens http://localhost:5743
+## 工作原理
+
+```
+入库（每张图一次）
+  抓拍图 ─► YOLOX-s 找人 ─► 整图 + 每个人裁成正方形 ─► Chinese-CLIP 图像编码（512 维）
+                        └─► 白平衡后测上身 / 腿部颜色 ─────────────────────┴─► 本机索引
+
+查询（每句话一次）
+  “下午3点后在地铁站口穿红外套、背黑色双肩包的人”
+  ─► lib/query.mjs：时间 15:00 起，摄像头 C01，外观“穿红外套、背黑色双肩包的人”
+  ─► Chinese-CLIP 文本编码：整句 + “穿红外套的人” / “背黑色双肩包的人”
+  ─► 每张图取最像的那个人；写了颜色的要过颜色核对
+  ─► 主结果（核对通过、接近最佳）+ 折叠的“可能相关”（附原因）
 ```
 
-Needs Node 18+ (`brew install node`). RAM in use ≈ 1.7 GB (measured RSS with the three models loaded); startup ≈ 5 s.
+## 代码地图
 
-**From source** (Linux / macOS):
+| 文件 | 作用 | 关键函数 |
+|---|---|---|
+| [`server.mjs`](https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/server.mjs#L52) | 网页服务与接口：查询、上传、导出、自测、推送看板 | `search()` |
+| [`lib/query.mjs`](https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/query.mjs#L41) | 从句子识别时间段、摄像头，剩下外观描述 | `parseQuery()` |
+| [`lib/models.mjs`](https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/models.mjs#L75) | YOLOX-s 找人；Chinese-CLIP 图像 / 文本编码 | `detectPersons()` |
+| [`lib/library.mjs`](https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/library.mjs#L35) | 逐人建索引（向量 + 颜色） | `indexImage()` |
+| [`lib/library.mjs`](https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/library.mjs#L137) | 筛选、排序、主结果 / 可能相关 | `search()` |
+| [`lib/rank.mjs`](https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/rank.mjs#L27) | 一张图的得分 = 最像描述的那个人 | `scoreImage()` |
+| [`lib/colors.mjs`](https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/colors.mjs#L96) | 衣服颜色核对（白平衡 + 色相 + CLIP 排名） | `accepts()` |
+| [`lib/export.mjs`](https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/export.mjs#L30) | 一键导出 zip | `exportZip()` |
+| [`lib/evaluate.mjs`](https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/evaluate.mjs#L11) | 准确率自测 | `evaluate()` |
+| [`scripts/color-test.mjs`](https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/scripts/color-test.mjs#L23) | 颜色测试集与混淆矩阵 | `crops` |
+| [`public/demo.js`](https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/public/demo.js#L10) | 评审演示、新手教程 | `STEPS` |
+
+关键逻辑处都有中文注释说明“为什么这样做”。
+
+## 一键运行
+
+**Mac（离线包，含模型、320 张图和预建索引）**：
+
+```bash
+tar xzf search-09-mac-<sha>.tar.gz && cd search-09 && ./run-mac.sh     # 自动打开 http://localhost:5743
+```
+
+需要 Node 18+（`brew install node`）。内存约 1.7 GB，启动约 5 秒，不需要 GPU，不联网。
+
+**从源码**：
 
 ```bash
 npm ci
-scripts/fetch-models.sh                         # ≈ 790 MB of ONNX models into models/
-node scripts/gen-library.mjs <xai-token-file>   # optional: regenerate the 320 test snapshots (build time only)
-ORT_THREADS=8 npm run index                     # detect + embed the built-in library
+scripts/fetch-models.sh                         # 下载并拆分 ONNX 模型（约 790 MB）到 models/
+node scripts/gen-library.mjs <xai-token-file>   # 可选：重新生成 320 张测试图（仅构建时）
+ORT_THREADS=8 npm run index                     # 为内置图库建索引
 npm start                                       # http://localhost:5743
-npm test                                        # unit tests (query parser, tokenizer, zip, image ops)
-npm run eval                                    # accuracy + speed self-test -> eval/results.json
-node tests/e2e.mjs http://localhost:5743        # clicks every button, checks the export zip, saves screenshots
+npm test                                        # 单元测试（句子解析、分词、颜色、zip、图像）
+npm run eval                                    # 准确率与速度自测 -> eval/results.json
+node scripts/color-test.mjs                     # 颜色测试 -> eval/color-results.json
+node tests/e2e.mjs http://localhost:5743        # 点遍每个按钮的页面测试，并截图
 ```
 
-## Tools
+## 红线保证
 
-Runtime: Node.js 18+, ONNX Runtime (CPU), Chinese-CLIP, YOLOX-s, jpeg-js, pngjs. Build time only: Python `onnx` (model split), xAI Grok Imagine (test images). Tests: `node:test`, Playwright. In-house: accuracy self-test, colour checker + colour test, zip export, judge demo. Built with AI coding assistance (Claude); all code is covered by unit tests and a click-every-button browser test.
+- **不做人脸识别、不做身份比对、不输出身份信息**：只检测“人”的整体位置，按衣着、颜色、携带物品检索；不裁人脸、不存人脸特征。
+- **只作提示**：每个结果都标“仅作提示，需人工复核”；导出包附说明；推送到 #10 看板的级别为“提示”，由值班人员确认 / 误报 / 处置。系统不自动定性、不自动处置。
+- **本地离线**：模型、索引、图片都在本机，运行时没有任何外网请求（推送 #10 看板也只发到本机端口）。测试图库为 AI 生成，**不含任何真实监控图片**。
 
-## Files
+## 技术栈
 
-| Path | What |
-|---|---|
-| [`server.mjs`](server.mjs) | HTTP server and API (search, upload, export, self-test, alert) |
-| [`lib/models.mjs`](lib/models.mjs) | ONNX sessions: CLIP text / image encoders, YOLOX person detector |
-| [`lib/tokenizer.mjs`](lib/tokenizer.mjs) | BERT WordPiece tokenizer for Chinese-CLIP (pure JS) |
-| [`lib/library.mjs`](lib/library.mjs) | snapshot index (built-in + uploads), filters, ranking |
-| [`lib/rank.mjs`](lib/rank.mjs) | scoring of a description against the regions of one snapshot |
-| [`lib/query.mjs`](lib/query.mjs) | time range / camera / description from a Chinese sentence |
-| [`lib/colors.mjs`](lib/colors.mjs) | clothing-colour check (white balance, hue naming, CLIP colour rank) |
-| [`lib/export.mjs`](lib/export.mjs) | zip export (originals, copies with the match box, CSV list, note) |
-| [`lib/groundtruth.mjs`](lib/groundtruth.mjs), [`lib/evaluate.mjs`](lib/evaluate.mjs) | test-only: ground truth and the top-5 self-test |
-| [`public/`](public) | web UI: search, lightbox, upload, self-test, judge demo, tutorial, 说明 |
-| [`scripts/`](scripts) | model fetch / split, library generation, index build, eval, Mac package, deploy |
+| 工具 | 用途 | 何时 | 许可证 |
+|---|---|---|---|
+| Chinese-CLIP ViT-B/16（[OFA-Sys](https://huggingface.co/OFA-Sys/chinese-clip-vit-base-patch16)，ONNX 版 [Xenova](https://huggingface.co/Xenova/chinese-clip-vit-base-patch16)） | 中文描述与图片相似度 | 运行时 | Apache-2.0 |
+| YOLOX-s（[Megvii](https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0)） | 找出画面中的人 | 运行时 | Apache-2.0 |
+| ONNX Runtime（onnxruntime-node） | 本机 CPU 推理，无需 PyTorch / GPU | 运行时 | MIT |
+| Node.js 18+、jpeg-js、pngjs | 网页服务、图片编解码（纯 JS，Mac / Linux 通用） | 运行时 | MIT / BSD-3-Clause / MIT |
+| Python `onnx` | 把 CLIP 拆成文本、图像两个模型（[`scripts/split_clip.py`](scripts/split_clip.py)） | 构建时 | Apache-2.0 |
+| xAI Grok Imagine（grok-imagine-image） | 生成 320 张模拟抓拍 | **仅构建时** | xAI 服务条款 |
+| Playwright、node:test | 页面测试、单元测试 | 测试 | Apache-2.0 / MIT |
+
+自研：准确率自测、颜色核对与颜色测试、一键导出、评审演示。本项目在 AI 编程助手（Claude）协助下编写，所有代码都经过单元测试和点遍每个按钮的页面测试。
+
+---
+
+## English summary
+
+**Search camera snapshots with one Chinese sentence**, fully offline. A duty officer types e.g. “下午3点后穿红外套、背黑色双肩包的人” and gets matching snapshots with camera and time, time / camera filters (also understood from the sentence) and a one-click zip export. Every person in every snapshot is detected (YOLOX-s, Apache-2.0) and embedded separately (Chinese-CLIP ViT-B/16, Apache-2.0) on ONNX Runtime (CPU, no PyTorch); a snapshot scores by its best-matching person. Garment colours named in the sentence are double-checked on the person's white-balanced torso / legs, so yellow↔green and yellow↔brown false accepts are 0. The main grid shows only verified, close matches; the rest are listed as “possibly related” with the reason.
+
+Measured on 320 generated snapshots and 20 test descriptions: top-5 hit **20/20** (first 10: 10/10), top-1 15/20, main-grid precision 45%, median query 0.11 s. Red lines: no face recognition or identity output, results are hints for human review only, no cloud API at runtime. Test images are AI-generated (xAI Grok Imagine, build time only); no real surveillance footage. Not yet tested: rain / fog / blur / heavy compression, and real camera footage (expect lower accuracy than on the generated set). Built with AI coding assistance (Claude); all code is covered by unit tests and a click-every-button browser test.

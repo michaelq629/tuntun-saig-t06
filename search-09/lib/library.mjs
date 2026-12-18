@@ -32,6 +32,8 @@ const minutes = (iso) => { const m = /T(\d{2}):(\d{2})/.exec(iso); return m ? +m
 const hm = (s) => (s ? +s.slice(0, 2) * 60 + +s.slice(3, 5) : null);
 
 /** Detect people and embed every region of one image. */
+// 为什么逐人建索引：一张抓拍里常有好几个人，整图向量会把他们“平均”掉；民警描述的是其中某一个人。
+// 所以每个人单独裁剪、单独编码，查询时按“最像的那个人”给整张图打分。颜色也在入库时按人测好，查询时不用再解码图片。
 export async function indexImage(buf) {
   const img = decode(buf);
   const persons = await detectPersons(img);
@@ -134,6 +136,8 @@ export class Library {
    * true for the results shown in the main grid (colour check passed, close to the best match), false for
    * "possibly related". `colors` reports the measured colour of the matched person per named garment.
    */
+  // 为什么分“主结果”和“可能相关”：凑满 24 张会把不符合的人混进来，民警会误判。只有颜色核对通过、
+  // 且与最佳结果足够接近的才进主结果（不凑数）；其余放进“可能相关”并写明原因，仍可人工查看。
   async search(text, filters, opts) {
     const parts = splitParts(text);
     const terms = colorTerms(text);

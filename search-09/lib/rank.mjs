@@ -24,6 +24,8 @@ export const DEFAULTS = { partWeight: 0.5, framePenalty: 0.03, frameOnly: false 
  * Score one snapshot. `vectors` holds its regions (region 0 = whole frame, then one per person), 512 floats each.
  * Returns { score, region } where region is the index of the best region.
  */
+// 为什么整句 + 拆分句一起打分：CLIP 对“红外套、黑书包”这类多条件描述容易张冠李戴，拆开后要求同一个人
+// 同时符合每一部分。为什么整图要减分：整图里人多，总能“大概像”，应优先具体的某个人。
 export function scoreImage(vectors, nRegions, full, parts, opts = DEFAULTS, colorCheck = null) {
   let best = -1, region = 0, bestOk = -Infinity, regionOk = -1;
   for (let r = 0; r < (opts.frameOnly ? 1 : nRegions); r++) {
