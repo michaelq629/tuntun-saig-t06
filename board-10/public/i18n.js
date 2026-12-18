@@ -25,7 +25,7 @@ const I18N = {
     th_seq: '序号', th_time: '时间', th_officer: '值班员', th_alert: '提示编号', th_action: '操作', th_change: '状态变化', th_note: '说明', th_hash: '指纹',
     login: '开始值班', logoutDone: '已退出值班', sim: '模拟', camLabel: '摄像头',
     tourSteps: [
-      ['① 选一条提示', '提示列表汇集了 #01–#09 的全部提示。点高亮的这一条（橙色圆点 = 待复核）。'],
+      ['① 选一条提示', '提示列表汇集了 #01–#09 的全部提示。点高亮的这一条（黄色“待复核”标签 = 还没人处理）。'],
       ['② 地图点位联动', '刚才那条提示在地图上闪烁定位。也可以直接点地图上的圆点选提示，点蓝色方块只看这个摄像头。'],
       ['③ 截图联动', '截图条和大图同步跳到这条提示。点任一缩略图，列表和地图也会跟着走。'],
       ['④ 人工复核', '看图后按“确认 / 误报 / 已处置”。误报和已处置必须写说明。系统从不自动确认或处置。'],
@@ -59,7 +59,7 @@ const I18N = {
     th_seq: '#', th_time: 'Time', th_officer: 'Officer', th_alert: 'Alert', th_action: 'Action', th_change: 'Status change', th_note: 'Note', th_hash: 'Fingerprint',
     login: 'Start duty', logoutDone: 'Duty ended', sim: 'sim', camLabel: 'Camera',
     tourSteps: [
-      ['1 · Pick an alert', 'The list gathers every alert from #01–#09. Tap the highlighted one (amber dot = awaiting review).'],
+      ['1 · Pick an alert', 'The list gathers every alert from #01–#09. Tap the highlighted one (yellow "Awaiting review" tag = nobody has handled it yet).'],
       ['2 · Map follows', 'That alert now pulses on the map. You can also tap a dot on the map, or a blue square to see one camera only.'],
       ['3 · Snapshots follow', 'The snapshot strip and the large photo jump to the same alert. Tap any thumbnail and the list and map follow.'],
       ['4 · Human review', 'After looking, press Confirm / False alarm / Handled. False alarm and Handled need a note. The system never confirms or acts by itself.'],

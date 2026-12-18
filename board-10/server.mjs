@@ -48,9 +48,9 @@ const IDENTITY_RE = /(\d{17}[\dXx])|(\b1[3-9]\d{9}\b)|身份证|姓名[:：]|人
 function validateAlert(b) {
   const errs = [];
   if (!/^0[1-9]$/.test(String(b.source))) errs.push('source 必须是 "01"–"09"');
-  if (typeof b.type !== 'string' || !b.type.trim() || b.type.length > 40) errs.push('type 必须是 1–40 字的字符串');
+  if (typeof b.type !== 'string' || !b.type.trim() || b.type.length > 40 || /[<>"'`]/.test(b.type)) errs.push('type 必须是 1–40 字的字符串');
   if (!LEVELS[b.level]) errs.push('level 必须是 blue|yellow|orange|red|info');
-  if (typeof b.camera !== 'string' || !b.camera.trim() || b.camera.length > 40) errs.push('camera 必须是 1–40 字的字符串');
+  if (typeof b.camera !== 'string' || !/^[\p{L}\p{N} _\-·.()（）]{1,40}$/u.test(b.camera.trim())) errs.push('camera 必须是 1–40 字的编号或名称（字母、数字、中文、空格、-_·.()）');
   const t = Date.parse(b.time);
   if (!b.time || Number.isNaN(t)) errs.push('time 必须是 ISO8601 时间'); else if (t > Date.now() + 10 * 60e3) errs.push('time 不能晚于当前时间 10 分钟以上');
   const loc = b.location;

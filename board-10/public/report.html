@@ -35,7 +35,7 @@
   .lv-red { background: var(--red); } .lv-orange { background: var(--orange); } .lv-yellow { background: var(--yellow); } .lv-blue { background: var(--blue); color: #fff; } .lv-info { background: var(--info); }
   .stack { display: flex; height: 10px; border-radius: 3px; overflow: hidden; min-width: 120px; background: #f1f5f9; }
   .stack i { display: block; height: 100%; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; } .two > div { min-width: 0; }
   .note { color: var(--mut); font-size: 0.8rem; margin: 4px 0 0; }
   .hours svg { width: 100%; height: auto; display: block; }
   .explain dt { font-weight: 600; } .explain dd { margin: 0 0 8px; color: #334155; }
@@ -44,7 +44,7 @@
   .hidden { display: none !important; }
   @media (max-width: 760px) {
     .page { padding: 16px; margin: 8px; border-radius: 10px; }
-    .kpis { grid-template-columns: repeat(2, 1fr); } .two { grid-template-columns: 1fr; }
+    .kpis { grid-template-columns: repeat(2, 1fr); } .two { grid-template-columns: minmax(0, 1fr); }
     .scroll { overflow-x: auto; } .scroll table { min-width: 560px; }
     .sig { grid-template-columns: 1fr; }
     h1 { font-size: 1.3rem; }

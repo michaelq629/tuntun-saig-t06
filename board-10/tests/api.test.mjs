@@ -36,7 +36,7 @@ try {
     ['future time', { time: new Date(Date.now() + 3600e3).toISOString() }, /time/], ['missing title', { title: '' }, /title/],
     ['non-JPEG snapshot', { snapshot: 'http://evil/x.jpg' }, /snapshot/], ['oversize snapshot', { snapshot: 'data:image/jpeg;base64,' + Buffer.alloc(700 * 1024, 1).toString('base64') }, /过大/],
     ['ID-card number in title (red line)', { title: '嫌疑人 420102199001011234' }, /身份/], ['phone in title (red line)', { title: '联系 13800138000' }, /身份/], ['"人脸比对" in title (red line)', { title: '人脸比对命中' }, /身份/],
-    ['confidence > 1', { confidence: 1.5 }, /confidence/],
+    ['confidence > 1', { confidence: 1.5 }, /confidence/], ['script in camera id (XSS)', { camera: "C02');alert(1)//" }, /camera/], ['HTML in type', { type: '<img src=x>' }, /type/],
   ]) { const r = await post('/api/alerts', { ...good, ...patch }); ok(r.s === 422 && re.test(r.b.errors.join()), `rejects ${name} → 422`, JSON.stringify(r.b).slice(0, 120)); }
   const arr = await post('/api/alerts', [good]); ok(arr.s === 400, 'rejects JSON array body');
   const big = await fetch(B + '/api/alerts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: 'x'.repeat(1.2e6) }).catch(() => ({ status: 413 }));

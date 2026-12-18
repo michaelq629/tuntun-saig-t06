@@ -40,6 +40,7 @@ const T = {
     notes: ['已转交查询民警核对', '结果已导出交办案组'], fan: ['外观不符'] },
 };
 
+const SUBTYPE = { '01': () => '区域密度预警', '05': (t) => (t.includes('突增') ? '人数突增' : '围聚滞留') };
 const pickW = (r, pairs) => { const tot = pairs.reduce((s, p) => s + p[1], 0); let x = r() * tot; for (const [v, w] of pairs) if ((x -= w) < 0) return v; return pairs[0][0]; };
 const pick = (r, a) => a[Math.floor(r() * a.length)];
 const LV_ZH = { red: '红', orange: '橙', yellow: '黄', blue: '蓝', info: '信息' };
@@ -87,7 +88,7 @@ export function seed(store, now = Date.now()) {
     const id = `S${new Date(t + 8 * 3600e3).toISOString().slice(2, 10).replace(/-/g, '')}-${sid(i)}`;
     const jitter = () => (r() - 0.5) * 0.06;
     const alert = {
-      id, source: src, type: tz.split(/[（(：:]/)[0].replace(/\{.*?\}/g, '').trim().slice(0, 16), level, camera: camId,
+      id, source: src, type: SUBTYPE[src]?.(tz) || tz.split(/[（(：:]/)[0].trim().slice(0, 16), level, camera: camId,
       time: new Date(t).toISOString(), location: { x: +(cam.x + jitter()).toFixed(3), y: +(cam.y + jitter()).toFixed(3) },
       title: fill(tz), titleEn: fill(te, true), snapshot: `/snaps/${src}-${r() < 0.5 ? 'a' : 'b'}.jpg`, confidence: conf, count, sim: true,
       receivedAt: new Date(t + 2000).toISOString(),
