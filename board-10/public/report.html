@@ -1,1 +1,83 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>值班日报</title></head><body><p>值班日报生成中… <a href="/api/report.xlsx">下载 Excel</a> · <a href="/">返回看板</a></p></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>值班日报 · Duty Report</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c4a6e'/%3E%3Cpath d='M16 6l10 18H6z' fill='%23fbbf24'/%3E%3C/svg%3E">
+<style>
+  :root { --ink: #0f172a; --mut: #64748b; --line: #e2e8f0; --band: #f8fafc; --acc: #0c4a6e; --red: #ef4444; --orange: #f97316; --yellow: #eab308; --blue: #3b82f6; --info: #94a3b8; --ok: #16a34a; }
+  * { box-sizing: border-box; }
+  html { font-size: 14px; } @media (min-width: 1800px) { html { font-size: 16px; } }
+  body { margin: 0; background: #eef2f7; color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; line-height: 1.5; }
+  .bar { position: sticky; top: 0; z-index: 5; background: #0d1628; color: #e2e8f0; display: flex; gap: 8px; align-items: center; padding: 8px 16px; flex-wrap: wrap; }
+  .bar a, .bar button, .bar input, .bar label.btn { font: inherit; color: #e2e8f0; background: #16213a; border: 1px solid #2b3b5c; border-radius: 8px; padding: 5px 12px; text-decoration: none; cursor: pointer; }
+  .bar button.primary { background: #0c4a6e; border-color: #0e7490; }
+  .bar .sp { flex: 1; }
+  .opts { max-width: 1180px; margin: 12px auto 0; padding: 0 16px; display: flex; gap: 6px 14px; flex-wrap: wrap; align-items: center; font-size: 0.9rem; color: var(--mut); }
+  .opts label { display: inline-flex; gap: 4px; align-items: center; color: var(--ink); }
+  .opts details { width: 100%; } .opts summary { cursor: pointer; color: var(--acc); }
+  .page { max-width: 1180px; margin: 12px auto 40px; background: #fff; border-radius: 12px; padding: 28px 32px; box-shadow: 0 2px 12px rgba(15,23,42,.06); }
+  h1 { margin: 0; font-size: 1.6rem; } h2 { font-size: 1.1rem; margin: 28px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); }
+  .meta { color: var(--mut); font-size: 0.86rem; margin-top: 4px; }
+  .summary { background: #f1f5f9; border-left: 4px solid var(--acc); padding: 10px 14px; border-radius: 6px; margin: 16px 0; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .kpi { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .kpi .v { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kpi .k { font-weight: 600; } .kpi .e { font-size: 0.78rem; color: var(--mut); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; white-space: nowrap; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr:nth-child(even) td { background: var(--band); }
+  tr.click { cursor: pointer; } tr.click:hover td { background: #e0f2fe; }
+  .lv { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; color: #000; }
+  .lv-red { background: var(--red); } .lv-orange { background: var(--orange); } .lv-yellow { background: var(--yellow); } .lv-blue { background: var(--blue); color: #fff; } .lv-info { background: var(--info); }
+  .stack { display: flex; height: 10px; border-radius: 3px; overflow: hidden; min-width: 120px; background: #f1f5f9; }
+  .stack i { display: block; height: 100%; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .note { color: var(--mut); font-size: 0.8rem; margin: 4px 0 0; }
+  .hours svg { width: 100%; height: auto; display: block; }
+  .explain dt { font-weight: 600; } .explain dd { margin: 0 0 8px; color: #334155; }
+  .sig { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; font-size: 0.9rem; }
+  .sig div { border-top: 1px solid var(--ink); padding-top: 4px; color: var(--mut); }
+  .hidden { display: none !important; }
+  @media (max-width: 760px) {
+    .page { padding: 16px; margin: 8px; border-radius: 10px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); } .two { grid-template-columns: 1fr; }
+    .scroll { overflow-x: auto; } .scroll table { min-width: 560px; }
+    .sig { grid-template-columns: 1fr; }
+    h1 { font-size: 1.3rem; }
+  }
+  @media print {
+    body { background: #fff; } .bar, .opts { display: none; } .page { box-shadow: none; margin: 0; max-width: none; padding: 0; }
+    h2 { break-after: avoid; } tr { break-inside: avoid; } a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="/" id="back">← <span data-k="back">返回看板</span></a>
+  <button id="prev">‹</button><input type="date" id="day" aria-label="day"><button id="next">›</button><button id="today" data-k="today">本值班日</button>
+  <span class="sp"></span>
+  <a class="primary" id="xlsx" href="#" data-k="xlsx">下载 Excel</a>
+  <button id="print" data-k="print">打印 / 存为 PDF</button>
+  <button id="lang">EN</button>
+</div>
+<div class="opts" id="opts">
+  <span data-k="include">日报包含：</span>
+  <label><input type="checkbox" data-sec="open" checked><span data-k="s_open">未结事项</span></label>
+  <label><input type="checkbox" data-sec="key" checked><span data-k="s_key">红/橙级事件</span></label>
+  <label><input type="checkbox" data-sec="cam" checked><span data-k="s_cam">按点位</span></label>
+  <details><summary data-k="more">更多选项</summary>
+    <label><input type="checkbox" data-sec="hours" checked><span data-k="s_hours">按时段</span></label>
+    <label><input type="checkbox" data-sec="officer" checked><span data-k="s_officer">值班员工作量</span></label>
+    <label><input type="checkbox" data-sec="audit"><span data-k="s_audit">处置记录明细</span></label>
+    <label><input type="checkbox" data-sec="explain" checked><span data-k="s_explain">数字说明</span></label>
+    <label><input type="checkbox" data-sec="sign" checked><span data-k="s_sign">交接班签字栏</span></label>
+  </details>
+</div>
+<div class="page" id="page"></div>
+<script src="/report.js"></script>
+</body>
+</html>

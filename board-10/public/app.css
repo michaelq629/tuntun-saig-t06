@@ -48,7 +48,7 @@ header.top { display: flex; align-items: center; gap: var(--s3); padding: var(--
 .kpi.open .v { color: var(--warn); } .kpi.conf .v { color: var(--orange); } .kpi.done .v { color: var(--ok); } .kpi.fa .v { color: var(--info); }
 
 /* main grid */
-main.grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--s3); padding: var(--s3) var(--s4) var(--s4); height: calc(100vh - 128px); min-height: 560px; }
+main.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--s3); padding: var(--s3) var(--s4) var(--s4); height: calc(100vh - 128px); min-height: 560px; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 .panel > h2 { margin: 0; font-size: 0.95rem; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: var(--s2); }
 .panel > h2 .hint { font-weight: 400; font-size: 0.78rem; color: var(--dim); margin-left: auto; }
@@ -58,20 +58,21 @@ main.grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1f
 .mapwrap svg { width: 100%; height: 100%; display: block; }
 .map-street { stroke: #2a3a5a; stroke-linecap: round; }
 .map-street-main { stroke: #3a4f78; }
-.map-label { fill: #6f83a6; font-size: 15px; }
-.map-label-main { fill: #9fb3d6; font-size: 17px; font-weight: 600; }
+.map-label { fill: #7488ab; font-size: 26px; }
+.map-note { font-size: 22px; }
+.map-label-main { fill: #b4c6e6; font-size: 28px; font-weight: 600; }
 .map-block { fill: #142038; stroke: #1c2b48; }
 .map-landmark { fill: #3b2a1e; stroke: #8a5a34; stroke-width: 2; }
-.map-landmark-label { fill: #e2b48a; font-size: 15px; font-weight: 600; }
+.map-landmark-label { fill: #f0c49a; font-size: 30px; font-weight: 700; }
 .cam { cursor: pointer; }
-.cam rect { fill: #0f2741; stroke: #38bdf8; stroke-width: 2; }
-.cam text { fill: #bae6fd; font-size: 12px; font-weight: 700; }
-.cam.sel rect { fill: #075985; stroke: #e0f2fe; stroke-width: 3; }
+.cam rect { fill: #0f2741; stroke: #38bdf8; stroke-width: 3; }
+.cam text { fill: #bae6fd; font-size: 21px; font-weight: 700; }
+.cam.sel rect { fill: #075985; stroke: #e0f2fe; stroke-width: 5; }
 .cam .cnt { fill: #f59e0b; }
 .mk { cursor: pointer; transition: r .2s; }
 .mk.dim { opacity: .25; }
-.mk-ring { fill: none; stroke: #fff; stroke-width: 3; pointer-events: none; }
-.mk-pulse { fill: none; stroke-width: 3; pointer-events: none; animation: mkp 1.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.mk-ring { fill: none; stroke: #fff; stroke-width: 5; pointer-events: none; }
+.mk-pulse { fill: none; stroke-width: 5; pointer-events: none; animation: mkp 1.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes mkp { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(3); } }
 .maplegend { position: absolute; left: var(--s2); bottom: var(--s2); background: rgba(10,17,32,.85); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; font-size: 0.75rem; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; max-width: calc(100% - 16px); }
 .maplegend span { display: inline-flex; align-items: center; gap: 4px; }

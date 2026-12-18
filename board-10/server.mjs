@@ -96,7 +96,9 @@ async function api(req, res, url) {
     return send(res, 200, { alerts: list.slice(0, 800).map(publicAlert), lastSeq: store.events.length });
   }
   if (p === '/api/alerts' && m === 'POST') {
+    if (process.env.INGEST_KEY && req.headers['x-ingest-key'] !== process.env.INGEST_KEY) return send(res, 401, { ok: false, errors: ['缺少或错误的 X-Ingest-Key'] });
     const b = await readBody(req);
+    if (!b || typeof b !== 'object' || Array.isArray(b)) return send(res, 400, { ok: false, errors: ['请求体必须是 JSON 对象'] });
     const { errs, snap } = validateAlert(b);
     if (errs.length) return send(res, 422, { ok: false, errors: errs });
     if (!rateOk(b.source)) return send(res, 429, { ok: false, errors: ['同一来源每分钟最多 60 条'] });
@@ -109,10 +111,11 @@ async function api(req, res, url) {
   }
   if ((mm = /^\/api\/alerts\/([\w-]+)\/review$/.exec(p)) && m === 'POST') {
     const a = store.alerts.get(mm[1]); if (!a) return send(res, 404, { ok: false, errors: ['提示不存在'] });
+    if (!String(req.headers['content-type'] || '').includes('application/json')) return send(res, 415, { ok: false, errors: ['需要 application/json'] });
     const officer = officerOf(req); if (!officer) return send(res, 401, { ok: false, errors: ['请先选择值班员身份'] });
     const b = await readBody(req);
     const action = b.action; const note = String(b.note || '').trim().slice(0, 300);
-    if (!(action in ACTIONS)) return send(res, 400, { ok: false, errors: ['action 必须是 confirm|false_alarm|handled|note'] });
+    if (typeof action !== 'string' || !Object.hasOwn(ACTIONS, action)) return send(res, 400, { ok: false, errors: ['action 必须是 confirm|false_alarm|handled|note'] });
     if (action !== 'confirm' && !note) return send(res, 400, { ok: false, errors: ['误报、已处置和补充记录必须填写说明'] });
     const to = ACTIONS[action];
     if (to && to === a.status) return send(res, 409, { ok: false, errors: [`该提示已是“${STATUS[to].zh}”`] });
@@ -164,8 +167,9 @@ function serveStatic(req, res, url) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
-  res.setHeader('access-control-allow-origin', '*');
-  res.setHeader('access-control-allow-headers', 'content-type, x-officer');
+  // CORS only for the ingest endpoint (sub-systems may post from their own pages). Review/session endpoints get no CORS,
+  // so a cross-site page cannot send the X-Officer header (preflight fails) — prevents forged reviews.
+  if (url.pathname === '/api/alerts') { res.setHeader('access-control-allow-origin', '*'); res.setHeader('access-control-allow-headers', 'content-type, x-ingest-key'); res.setHeader('access-control-allow-methods', 'GET, POST'); }
   if (req.method === 'OPTIONS') return send(res, 204, '');
   try {
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);

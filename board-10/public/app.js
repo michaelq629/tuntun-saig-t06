@@ -268,7 +268,7 @@ function tourSteps() {
     { el: () => (isPhone() ? $('#menuBtn') : $('#demoBtn')), before: () => { if (isPhone()) { setTab('mapPanel'); } } },
   ];
 }
-function maybeTour() { let done = false; try { done = localStorage.getItem('b10-tour-done') === '1'; } catch {} if (!done && !new URLSearchParams(location.search).has('notour')) Tour.start(tourSteps()); }
+function maybeTour() { let done = false; try { done = localStorage.getItem('b10-tour-done') === '1'; } catch {} if (!done && !location.search) Tour.start(tourSteps()); }
 
 // ---------- boot ----------
 async function boot() {
@@ -276,6 +276,8 @@ async function boot() {
   await load();
   $('#officerName').textContent = S.officer || '—';
   const hashId = decodeURIComponent(location.hash.slice(1));
+  const q = new URLSearchParams(location.search); // drill-down from the duty report
+  if (q.get('type')) S.f.type = q.get('type'); if (q.get('cam')) S.f.cam = q.get('cam'); if (q.get('level')) S.f.level = q.get('level'); if (q.get('status')) S.f.status = q.get('status');
   renderAll();
   if (hashId && S.alerts.has(hashId)) select(hashId, 'hash'); else if (!isPhone()) { const a = filtered().find((x) => x.status === 'open'); if (a) { S.sel = a.id; renderAll(); } }
   connectLive();

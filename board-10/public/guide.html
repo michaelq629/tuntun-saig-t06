@@ -1,1 +1,149 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>值班日报</title></head><body><p>值班日报生成中… <a href="/api/report.xlsx">下载 Excel</a> · <a href="/">返回看板</a></p></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>说明 · #10 统一预警看板 / About</title>
+<style>
+  :root { --ink: #0f172a; --mut: #64748b; --line: #e2e8f0; --acc: #0c4a6e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eef2f7; color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; line-height: 1.6; font-size: 15px; }
+  .bar { position: sticky; top: 0; background: #0d1628; display: flex; gap: 8px; padding: 8px 16px; z-index: 3; }
+  .bar a, .bar button { font: inherit; font-size: 14px; color: #e2e8f0; background: #16213a; border: 1px solid #2b3b5c; border-radius: 8px; padding: 5px 12px; text-decoration: none; cursor: pointer; }
+  .bar .sp { flex: 1; }
+  article { max-width: 1080px; margin: 16px auto 40px; background: #fff; border-radius: 12px; padding: 28px 36px; box-shadow: 0 2px 12px rgba(15,23,42,.06); }
+  h1 { margin: 0 0 4px; font-size: 1.6rem; } h2 { font-size: 1.15rem; margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); }
+  .lead { color: #334155; } .mut { color: var(--mut); font-size: .9rem; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 6px 0; }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; white-space: nowrap; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+  code, pre { font-family: ui-monospace, Menlo, monospace; font-size: .84rem; background: #f1f5f9; border-radius: 4px; }
+  code { padding: 1px 4px; } pre { padding: 10px 12px; overflow-x: auto; }
+  .red { background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 10px 14px; }
+  .ok { color: #15803d; font-weight: 600; }
+  ol, ul { padding-left: 22px; margin: 6px 0; }
+  [data-lang] { display: none; } html[lang="zh-CN"] [data-lang="zh"], html[lang="en"] [data-lang="en"] { display: block; }
+  @media (max-width: 760px) { article { padding: 16px; margin: 8px; } .grid2 { grid-template-columns: 1fr; } .scroll { overflow-x: auto; } .scroll table { min-width: 620px; } }
+  @media print { .bar { display: none; } body { background: #fff; } article { box-shadow: none; margin: 0; max-width: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="/" id="back">← 看板 / Board</a><a href="/report.html">值班日报 / Report</a><span class="sp"></span><button id="lang">EN</button></div>
+
+<article data-lang="zh">
+  <h1>#10 统一预警看板与人工复核闭环 · 一页说明</h1>
+  <div class="mut">发单方：江岸区公安分局 · 导师席 T01 · 难度 A · 选手队伍：豚豚 Tuntun</div>
+  <p class="lead">把 #01–#09 各子系统的提示汇到一个看板：<b>地图点位、提示列表、截图三者联动</b>；每条提示有<b>确认 / 误报 / 已处置</b>三个按钮和处置记录（谁、何时、改成什么、说明），记录只追加、带防篡改指纹；<b>值班日报</b>按存档记录由程序自动生成，可下载 Excel、可打印。电脑大屏和手机都能用，全部本地离线运行。</p>
+
+  <div class="red"><b>红线自查：</b>① 不做人脸识别、不做身份比对：看板不接收、不显示任何身份字段，接口只收白名单字段，标题或说明中出现身份证号、手机号、“姓名：”、“人脸比对”等字样直接拒收；② 所有结果只作“提示”：新提示一律为“待复核”，服务端没有任何自动确认或自动处置的代码路径，状态只能由已登记的值班员按按钮改变；③ 本地离线：服务端零依赖、无任何外呼；日报由代码按记录统计生成，不调用 AI；地图是内置示意图，不加载在线地图。</div>
+
+  <h2>5 分钟演示怎么走</h2>
+  <ol>
+    <li>打开看板，选值班员身份（演示无需密码）——首次访问自动播放 6 步教程，可跳过，右上“演示教程”随时重看。</li>
+    <li><b>联动</b>：点列表任一条 → 地图上对应圆点放大闪烁并连线到摄像头，截图条自动滚到这张图，右侧显示大图；反过来点地图圆点或截图缩略图，列表同步高亮滚动；点地图方块（摄像头）只看这个点位。</li>
+    <li><b>复核</b>：按“确认 / 误报 / 已处置”，弹窗里选常用说明或手写，提交后处置记录立即出现在时间线上；误报、已处置必须写说明；改已复核的结论必须写原因。</li>
+    <li><b>追溯</b>：点“处置台账”看全部记录，按值班员、操作筛选，“校验记录链”验证没有被改过或删过。</li>
+    <li><b>实时</b>：点“模拟一条新提示”，它和真实子系统一样走 <code>POST /api/alerts</code>，所有打开的看板（含手机）几秒内弹出。<b>日报</b>：点“值班日报”，可切换日期、选择包含哪些部分、下载 Excel、打印。</li>
+  </ol>
+
+  <h2>验收标准对照</h2>
+  <div class="scroll"><table><thead><tr><th>标准</th><th>分</th><th>怎么验</th></tr></thead><tbody>
+    <tr><td>地图点位、列表、截图三者联动</td><td>30</td><td>点三处任一处，另两处同步高亮并滚动到位；点摄像头方块三处同时按点位过滤；同点位其他截图可一键跳转。自动化测试逐项点击验证（见下方测试结果）。</td></tr>
+    <tr><td>复核和处置记录完整、可追溯</td><td>30</td><td>每次操作记下 值班员 / 时间 / 原状态 → 新状态 / 说明 / 序号 / SHA-256 指纹，写入只追加文件 <code>audit.jsonl</code>；当前状态由记录回放得出，不覆盖任何数据；登录退出也记录；台账可筛选、可校验、可在日报中导出。</td></tr>
+    <tr><td>日报自动生成</td><td>15</td><td>按值班日（08:30 起 24 小时）统计：按类型/级别/点位/时段/值班员、误报率、响应时间（平均/中位/90%）、未结事项（含往日遗留）、红橙级事件；网页可打印，Excel 汇总表在前、原始数据在最后、冻结表头、无公式。</td></tr>
+    <tr><td>大屏和手机都能用</td><td>15</td><td>1920×1080 大屏三栏、字号随屏放大；1440×900 笔记本三栏；390×844 手机底部标签切换 地图/列表/详情/日报。</td></tr>
+    <tr><td>说明完整</td><td>10</td><td>本页（中英文），另有 README（含 Mac 一条命令运行）。</td></tr>
+  </tbody></table></div>
+
+  <h2>子系统接入接口（#01–#09 推送提示）</h2>
+  <pre>POST http://localhost:5744/api/alerts    Content-Type: application/json
+{"source":"01".."09", "type":"驶入禁行区", "level":"blue|yellow|orange|red|info", "camera":"C02",
+ "time":"2026-12-18T14:03:00+08:00", "location":{"x":0.5,"y":0.27}, "title":"电动车驶入步行区",
+ "snapshot":"data:image/jpeg;base64,...", "confidence":0.83, "count":null}
+→ 201 {"ok":true,"id":"A261218-0065","status":"open"}    错误 → 422 {"ok":false,"errors":[...]}</pre>
+  <ul>
+    <li>校验：source 01–09、level 五选一、time 为 ISO 时间且不晚于现在 10 分钟、location 为 0–1 的地图坐标、标题 ≤120 字、截图解码后 ≤600KB、请求体 ≤1MB、同一来源每分钟 ≤60 条；只保存白名单字段，其余字段丢弃。</li>
+    <li>camera 用 C01–C10 时显示在对应摄像头点位；其他编号也接收，按 location 在地图上临时标出。可选环境变量 <code>INGEST_KEY</code> 要求请求头 <code>X-Ingest-Key</code>。</li>
+    <li>实时推送：Server-Sent Events <code>/api/stream</code>，并每 20 秒轮询兜底。其他接口：<code>GET /api/alerts</code>、<code>POST /api/alerts/:id/review</code>、<code>GET /api/audit</code>、<code>GET /api/audit/verify</code>、<code>GET /api/report?day=</code>、<code>GET /api/report.xlsx?day=</code>。</li>
+  </ul>
+
+  <h2>页面上的数字是怎么来的</h2>
+  <div class="scroll"><table><thead><tr><th>数字</th><th>含义与算法</th><th>来源</th></tr></thead><tbody>
+    <tr><td>本值班日提示</td><td>发生时间在今天 08:30 之后的提示条数</td><td>alerts.jsonl</td></tr>
+    <tr><td>待复核 / 确认待处置 / 已处置 / 误报</td><td>今天提示按当前状态计数；当前状态 = 回放该提示的全部处置记录后最后一次状态</td><td>audit.jsonl</td></tr>
+    <tr><td>平均响应（分钟）</td><td>看板收到提示 → 值班员第一次按按钮的时间差，对今天已响应的提示取平均</td><td>两个文件的时间戳</td></tr>
+    <tr><td>地图方块上的数字</td><td>该摄像头下当前“待复核”的提示数（随列表筛选变化）</td><td>同上</td></tr>
+    <tr><td>置信度、人数</td><td>子系统送来的原值，看板不改动</td><td>子系统</td></tr>
+    <tr><td>值班日 08:30 起算</td><td><b>假设</b>：公安 24 小时值班、早上交接班，08:30 为默认交接时间，部署时可改（<code>lib/common.mjs</code> 中 DUTY_START_MIN）</td><td>行业惯例，部署时与分局确认</td></tr>
+    <tr><td>模拟数据的数量和时段分布</td><td><b>假设</b>：每天约 45 条，按街区游客高峰加权（10–12 点、14–17 点、19–21 点高，凌晨低）；#08 只在值班员手动开启的 19:00–22:00 时段出现（#08 题要求默认关闭）</td><td>模拟数据，列表和日报中标“模拟”</td></tr>
+  </tbody></table></div>
+
+  <h2>素材与模型</h2>
+  <p>不使用任何真实监控图片。截图为构建时用 xAI Grok Imagine 生成的 18 张示意画面（远景、看不清面部），图上标“AI 生成·模拟画面”，符合《人工智能生成合成内容标识办法》；运行时不调用任何 AI 或云端接口。看板本身不做识别，只汇总子系统的提示并记录人工复核。</p>
+
+  <h2>实施 SOP（分局落地）</h2>
+  <div class="scroll"><table><thead><tr><th>阶段</th><th>步骤</th><th>分局负责</th><th>我方负责</th><th>交付物</th><th>验收</th><th>时长</th></tr></thead><tbody>
+    <tr><td>1 调研</td><td>确认值班制度、交接班时间、点位清单、现有提示来源</td><td>指挥中心值班长、科技信息科</td><td>需求访谈、整理点位</td><td>点位表、交接班规则</td><td>双方签字确认</td><td>2 个工作日</td></tr>
+    <tr><td>2 部署</td><td>内网一台电脑或服务器安装（Node 18+，一条命令启动），导入街区示意图和摄像头坐标</td><td>提供内网主机和网络策略</td><td>安装、配置、关闭外网</td><td>运行中的看板</td><td>断网可用、重启自动恢复</td><td>1 个工作日</td></tr>
+    <tr><td>3 接入</td><td>#01–#09 各子系统按接口推送；联调每类至少 3 条</td><td>各子系统负责人</td><td>接口支持、联调脚本</td><td>联调记录</td><td>9 类均能实时出现在看板</td><td>3 个工作日</td></tr>
+    <tr><td>4 培训</td><td>值班员 30 分钟上手培训（看板自带教程），值班长学会日报和台账校验</td><td>组织值班员参加</td><td>培训、操作手册</td><td>培训签到表</td><td>每人独立完成一条“确认→已处置”</td><td>1 个工作日</td></tr>
+    <tr><td>5 试运行</td><td>两周试运行，每日日报交接；收集误报原因用于调整子系统阈值</td><td>按日使用、反馈</td><td>每日巡检、问题修复</td><td>试运行报告</td><td>日报每天按时生成、记录链校验通过</td><td>10 个工作日</td></tr>
+    <tr><td>6 验收</td><td>按验收标准逐条测试，移交运维</td><td>验收组</td><td>验收材料、运维手册</td><td>验收报告</td><td>按本页“验收标准对照”通过</td><td>1 个工作日</td></tr>
+  </tbody></table></div>
+  <p class="mut">合计约 18 个工作日（约 4 周）。真实图片只在分局自己的内网环境里验证，不出内网。</p>
+
+  <h2>运行与测试</h2>
+  <p>Mac（Apple Silicon）：安装 Node 18 以上 → 在 <code>board-10</code> 目录运行 <code>./run-mac.sh</code> → 浏览器打开 <code>http://localhost:5744</code>。程序约 1MB（其中截图约 0.75MB），运行时零依赖、不联网；首次启动自动生成两天模拟数据，删除 <code>data/</code> 目录即可重置。</p>
+  <p>测试：<code>node tests/api.test.mjs</code>（接口校验、红线拒收、复核规则、记录链防篡改、日报与 Excel）和 <code>node tests/ui.test.mjs</code>（浏览器逐个点击每个按钮、链接、弹窗，中英文两种语言，三种屏幕尺寸）。最新结果见 README。</p>
+</article>
+
+<article data-lang="en">
+  <h1>#10 Unified Alert Board with Human Review · One-page overview</h1>
+  <div class="mut">Client: Jiang'an District Public Security Bureau · Mentor desk T01 · Level A · Team: Tuntun</div>
+  <p class="lead">One board that gathers the alerts from sub-systems #01–#09: <b>map points, alert list and snapshots are linked</b>; every alert has <b>Confirm / False alarm / Handled</b> buttons and a handling record (who, when, new status, note), stored append-only with a tamper-evident fingerprint; the <b>duty report</b> is generated by code from the stored records, downloadable as Excel and printable. Works on a big screen and on a phone, fully local and offline.</p>
+  <div class="red"><b>Red-line check:</b> ① No face recognition or identity matching: the board neither accepts nor shows identity fields; the API keeps a whitelist of fields and rejects titles or notes containing ID-card numbers, phone numbers, "姓名:" or "face matching". ② Everything is only a prompt: new alerts are always "awaiting review"; the server has no code path that confirms or acts automatically — only a named duty officer pressing a button changes a status. ③ Local and offline: zero-dependency server with no outbound calls; the report is computed by code, not AI; the map is a built-in schematic, no online tiles.</div>
+  <h2>5-minute demo path</h2>
+  <ol>
+    <li>Open the board and choose a duty officer (no password in the demo). A 6-step tour runs on first visit; skip it or replay it with "Show me how".</li>
+    <li><b>Linkage</b>: tap any alert in the list → its map dot grows, pulses and links to its camera, the snapshot strip scrolls to its photo and the large photo opens. Tap a map dot or a thumbnail and the list follows. Tap a camera square to filter all three by camera.</li>
+    <li><b>Review</b>: press Confirm / False alarm / Handled, pick a quick note or type one; the record appears in the timeline at once. False alarm and Handled need a note; changing an earlier outcome needs a reason.</li>
+    <li><b>Trace</b>: "Audit ledger" lists every record, filter by officer or action; "Verify chain" proves nothing was edited or deleted.</li>
+    <li><b>Live</b>: "Simulate a new alert" goes through the same <code>POST /api/alerts</code> as real sub-systems and pops up on every open board, phones included. <b>Report</b>: "Duty report" — switch day, choose sections, download Excel, print.</li>
+  </ol>
+  <h2>Acceptance criteria</h2>
+  <div class="scroll"><table><thead><tr><th>Criterion</th><th>Pts</th><th>How to check</th></tr></thead><tbody>
+    <tr><td>Map, list and snapshots linked</td><td>30</td><td>Tap any of the three and the other two highlight and scroll; a camera square filters all three; other snapshots from the same camera are one tap away. Verified by the browser test.</td></tr>
+    <tr><td>Complete, traceable review records</td><td>30</td><td>Each action stores officer / time / from → to / note / sequence / SHA-256 fingerprint in an append-only <code>audit.jsonl</code>; current status is replayed from it, nothing is overwritten; sign-in and sign-out are logged too; ledger can be filtered, verified and exported.</td></tr>
+    <tr><td>Daily report generated automatically</td><td>15</td><td>Per duty day (24 h from 08:30): by type / level / camera / hour / officer, false-alarm rate, response times (avg / median / 90%), open items incl. carry-overs, red/orange events; printable page and a clean Excel (summary first, raw data last, frozen header, no formulas).</td></tr>
+    <tr><td>Works on big screen and phone</td><td>15</td><td>1920×1080 three columns with larger type; 1440×900 three columns; 390×844 phone with bottom tabs Map / List / Detail / Report.</td></tr>
+    <tr><td>Documentation</td><td>10</td><td>This page (Chinese and English) plus the README (one-command Mac run).</td></tr>
+  </tbody></table></div>
+  <h2>Sub-system API</h2>
+  <pre>POST http://localhost:5744/api/alerts  (JSON)
+{"source":"01".."09","type":string,"level":"blue|yellow|orange|red|info","camera":"C02","time":ISO8601,
+ "location":{"x":0-1,"y":0-1},"title":"中文","snapshot":"data:image/jpeg;base64,...","confidence":0-1,"count":number|null}
+→ 201 {"ok":true,"id":"A261218-0065","status":"open"}   errors → 422 {"ok":false,"errors":[...]}</pre>
+  <p>Validated: source 01–09, one of five levels, ISO time no more than 10 min ahead, map coordinates 0–1, title ≤120 chars, snapshot ≤600 KB decoded, body ≤1 MB, ≤60 alerts per source per minute; only whitelisted fields are stored. Live push via Server-Sent Events <code>/api/stream</code> with a 20-second polling fallback. Optional <code>INGEST_KEY</code> env var requires an <code>X-Ingest-Key</code> header.</p>
+  <h2>Where the numbers come from</h2>
+  <ul>
+    <li><b>Alerts this duty day</b>: alerts whose time is after 08:30 today. <b>Status counts</b>: replay of each alert's handling records. <b>Average response</b>: board receipt → first button press, averaged over today's responded alerts. <b>Number on a camera square</b>: alerts awaiting review at that camera.</li>
+    <li><b>Assumption — duty day starts 08:30</b>: police run 24-hour duty with a morning handover; configurable at deployment.</li>
+    <li><b>Assumption — simulated volume</b>: about 45 alerts a day, weighted to the block's tourist peaks (10–12, 14–17, 19–21); #08 only fires in the 19:00–22:00 window an officer switched on (#08 is off by default). Simulated items are labelled "sim".</li>
+  </ul>
+  <h2>Images and models</h2>
+  <p>No real surveillance images. The 18 snapshots were generated at build time with xAI Grok Imagine (distant views, no readable faces) and are labelled "AI-generated · simulated". Nothing calls AI or the cloud at runtime. The board does no recognition itself; it gathers sub-system prompts and records human review.</p>
+  <h2>Implementation SOP</h2>
+  <p>1 Survey (2 working days: duty rules, handover time, camera list — bureau duty leader + IT; we interview and map) → 2 Install (1 day: intranet machine, Node 18+, one command, offline check) → 3 Connect #01–#09 (3 days: each sends ≥3 test alerts) → 4 Training (1 day: 30-minute session, built-in tour; each officer completes one Confirm → Handled) → 5 Pilot (10 days: daily report at every handover, chain verification passes) → 6 Acceptance (1 day: test against the criteria above). About 18 working days in total. Real images are only tested inside the bureau's own network.</p>
+  <h2>Run and test</h2>
+  <p>Mac (Apple Silicon): install Node 18+ → in <code>board-10</code> run <code>./run-mac.sh</code> → open <code>http://localhost:5744</code>. About 1 MB (snapshots ≈0.75 MB), zero runtime dependencies, offline. Two simulated days are seeded on first start; delete <code>data/</code> to reset. Tests: <code>node tests/api.test.mjs</code> and <code>node tests/ui.test.mjs</code>; latest results in the README.</p>
+</article>
+<script>
+  let L = (() => { try { return localStorage.getItem('b10-lang') || 'zh'; } catch { return 'zh'; } })();
+  const apply = () => { document.documentElement.lang = L === 'zh' ? 'zh-CN' : 'en'; document.getElementById('lang').textContent = L === 'zh' ? 'EN' : '中文'; document.title = L === 'zh' ? '说明 · #10 统一预警看板' : 'About · #10 Unified Alert Board'; };
+  apply();
+  document.getElementById('lang').onclick = () => { L = L === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('b10-lang', L); } catch {} apply(); };
+</script>
+</body>
+</html>
