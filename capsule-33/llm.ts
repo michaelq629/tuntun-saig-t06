@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import https from "node:https";
+import { execFile } from "node:child_process";
+import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -189,4 +191,32 @@ export function parseJson<T>(text: string): T {
   const end = raw.lastIndexOf("}");
   if (start < 0 || end < start) throw new Error("no JSON object in reply");
   return JSON.parse(raw.slice(start, end + 1)) as T;
+}
+
+// ---- Claude Opus via the local Claude CLI: the letter drafter (demo/test runs). Grok stays the fallback. ----
+export const DRAFTER = process.env.CAPSULE_DRAFTER === "grok" ? "grok" : "claude";
+export const CLAUDE_BIN = process.env.CAPSULE_CLAUDE_BIN ?? "/home/michael/.local/bin/claude";
+export const CLAUDE_MODEL = process.env.CAPSULE_CLAUDE_MODEL ?? "claude-opus-5-5";
+
+/** One-shot `claude -p` (no shell: the prompt is a single argv entry). Runs in a temp dir so no project context loads. */
+export function claudeCli(prompt: string, timeoutMs = 45_000): Promise<Reply> {
+  const start = Date.now();
+  return new Promise((ok, fail) => {
+    const child = execFile(
+      CLAUDE_BIN,
+      ["-p", "--model", CLAUDE_MODEL, "--output-format", "json", prompt],
+      { timeout: timeoutMs, killSignal: "SIGKILL", maxBuffer: 8_000_000, cwd: tmpdir() },
+      (err, stdout) => {
+        if (err) return fail(new Error(`claude cli: ${(err as { killed?: boolean }).killed ? `no reply in ${timeoutMs / 1000}s` : err.message.split("\n")[0]}`));
+        try {
+          const j = JSON.parse(stdout) as { result?: string; is_error?: boolean; subtype?: string };
+          if (j.is_error || typeof j.result !== "string" || !j.result.trim()) throw new Error(`claude cli: ${String(j.result ?? j.subtype).slice(0, 200)}`);
+          ok({ text: j.result, model: CLAUDE_MODEL, ms: Date.now() - start, tries: 1 });
+        } catch (e) {
+          fail(e);
+        }
+      },
+    );
+    child.stdin?.end(); // never wait on stdin
+  });
 }

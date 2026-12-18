@@ -1,4 +1,4 @@
-import { chat, parseJson, FAST, MAIN, type Msg } from "./llm.ts";
+import { chat, claudeCli, parseJson, DRAFTER, FAST, MAIN, type Msg } from "./llm.ts";
 
 // The interview (4 questions, ~3 minutes) and the letter drafter.
 // The letter has to say what the person means, in their own words: we ask the model to embed their exact phrases,
@@ -156,8 +156,8 @@ function drafterPrompt(lang: Lang, name: string, year: number, today: string): s
     return `你替一个人写一封给「十年后的自己」的信。下面是TA在时光胶囊现场 3 分钟的对话。用第一人称“我”，写给“${year}年的我”。
 
 硬性要求：
-1. 写成一封真正的信：现在的我对十年后的我说话（称对方为“你”）。不要把TA的回答按顺序原样堆在一起，要用你自己的短句把它们串起来、点出TA真正想说的意思。
-2. 但至少 4 处一字不改地使用TA的原话（直接嵌进句子里，不加引号），尤其是具体的人、地方、物件、数字和TA自己的说法。原话大约占全信的一半。
+1. 写成一封真正的信：现在的我对十年后的我说话（称对方为“你”）。开头先用一句话说出这封信最想说的事，再展开。重新组织TA的内容，把几件事之间的联系点出来（比如“等忙完这阵”和“想去新疆看雪”的关系），说出TA真正想说的意思。
+2. 引用TA的关键短语 4～6 处，一字不改，直接嵌进句子里，每处 4～15 个字（人、地方、物件、数字、TA自己的说法）。绝不整句照搬TA的回答，也不要按TA回答的顺序逐条复述。原话约占全信 40%～60%。
 3. 只写TA说过的内容。不编造任何TA没提到的事实、经历、人物、情绪，也不要加环境、氛围、天气之类的描写。你自己的连接句只做串联和点题，每句不超过 20 字。
 4. 禁止空话套话，例如：温柔以待、不忘初心、岁月静好、最好的自己、未来可期、星辰大海、时光荏苒、一切都会好起来。宁可朴素，也要具体。
 5. 语气像TA本人在说话：口语、真诚、不煽情。正文 150～260 字，3～4 段。
@@ -170,8 +170,8 @@ function drafterPrompt(lang: Lang, name: string, year: number, today: string): s
   return `Write a letter from this person to themselves in ten years, based on their 3-minute conversation at a time-capsule booth. First person ("I"), addressed to "me in ${year}".
 
 Hard rules:
-1. Make it a real letter: present-me talking to future-me ("you"). Do not just paste their answers in order; connect them with your own short sentences that bring out what they really mean.
-2. But reuse their exact words at least 4 times, woven into sentences without quotation marks: the concrete people, places, objects, numbers and their own phrasings. Roughly half the letter should be their own words.
+1. Make it a real letter: present-me talking to future-me ("you"). Open with one sentence that says what this letter is really about, then unfold it. Reorganise their material and point out how the things they said connect, so it says what they really mean.
+2. Quote 4–6 of their key phrases word for word, woven into your sentences, each 3–12 words (people, places, objects, numbers, their own phrasings). Never copy a whole answer and never retell the answers one by one in order. Their own words should be about 40–60% of the letter.
 3. Only what they said. Do not invent any fact, event, person or feeling they did not mention, and add no scenery, atmosphere or mood description. Your own connecting sentences only link and point out meaning, max 15 words each.
 4. No platitudes (e.g. "best version of yourself", "follow your dreams", "the best is yet to come"). Plain and specific beats pretty.
 5. Sound like them talking: casual, sincere, not sentimental. 110–200 words, 3–4 short paragraphs.
@@ -215,19 +215,36 @@ export async function draftLetter(history: Turn[], lang: Lang, name: string, now
   ];
   let tries = 0;
   let best: Draft | null = null;
+  const score = (x: Draft) => x.banned.length * 10 + Math.abs(x.ownRatio - 0.55);
+  const consider = (text: string, model: string): Draft => {
+    const j = parseJson<{ title?: string; letter?: string; image_prompt?: string }>(text);
+    const letter = (j.letter ?? "").replace(/\r/g, "").trim();
+    if (letter.length < 40) throw new Error("letter too short");
+    const { ownRatio } = highlight(letter, userText);
+    const d: Draft = { title: (j.title ?? "").trim().slice(0, 40), letter, imagePrompt: (j.image_prompt ?? "").trim().slice(0, 600), source: model, ownRatio, banned: bannedIn(letter), tries };
+    if (!best || score(d) < score(best)) best = d;
+    return d;
+  };
+  const good = (d: Draft) => d.banned.length === 0 && d.ownRatio >= 0.35 && d.ownRatio <= 0.85;
+  // 1) Claude Opus (local CLI), 45 s. 2) Grok, with one feedback round. 3) the template.
+  if (DRAFTER === "claude") {
+    tries++;
+    try {
+      const r = await claudeCli(`${msgs[0].content}\n\n${lang === "zh" ? "对话：" : "Conversation:"}\n${convo}`, Number(process.env.CAPSULE_DRAFT_MS ?? 45_000));
+      const d = consider(r.text, r.model);
+      console.log(`[draft] ${r.model} ${r.ms}ms own=${Math.round(d.ownRatio * 100)}%`);
+      if (good(d)) return d;
+    } catch (err) {
+      console.warn(`[draft] claude failed, falling back to Grok: ${(err as Error).message}`);
+    }
+  }
   for (const models of [[MAIN, FAST], [FAST, MAIN]]) {
     tries++;
     try {
-      const r = await chat(msgs, { models, maxTokens: 1200, timeoutMs: Number(process.env.CAPSULE_DRAFT_MS ?? 22_000), json: true });
-      const j = parseJson<{ title?: string; letter?: string; image_prompt?: string }>(r.text);
-      const letter = (j.letter ?? "").replace(/\r/g, "").trim();
-      if (letter.length < 40) throw new Error("letter too short");
-      const { ownRatio } = highlight(letter, userText);
-      const banned = bannedIn(letter);
-      const d: Draft = { title: (j.title ?? "").trim().slice(0, 40), letter, imagePrompt: (j.image_prompt ?? "").trim().slice(0, 600), source: r.model, ownRatio, banned, tries };
-      const score = (x: Draft) => x.banned.length * 10 + Math.abs(x.ownRatio - 0.55);
-      if (!best || score(d) < score(best)) best = d;
-      if (banned.length === 0 && ownRatio >= 0.35 && ownRatio <= 0.85) return d;
+      const r = await chat(msgs, { models, maxTokens: 1200, timeoutMs: 30_000, json: true });
+      const d = consider(r.text, r.model);
+      const { ownRatio, banned } = d;
+      if (good(d)) return d;
       // tell the second attempt exactly what was wrong
       msgs.push({ role: "assistant", content: r.text });
       msgs.push({
@@ -241,10 +258,11 @@ export async function draftLetter(history: Turn[], lang: Lang, name: string, now
       console.warn(`[draft] attempt ${tries} failed: ${(err as Error).message}`);
     }
   }
-  if (best && best.banned.length === 0 && best.ownRatio >= 0.2) return best; // a pasted-but-honest letter beats the template
+  const b = best as Draft | null;
+  if (b && b.banned.length === 0 && b.ownRatio >= 0.2) return b; // a pasted-but-honest letter beats the template
   const t = templateLetter(history, lang, year, today);
   const { ownRatio } = highlight(t.letter, userText);
-  return { ...t, imagePrompt: best?.imagePrompt ?? "", source: "template", ownRatio, banned: [], tries };
+  return { ...t, imagePrompt: b?.imagePrompt ?? "", source: "template", ownRatio, banned: [], tries };
 }
 
 export function imagePromptFor(p: string): string {

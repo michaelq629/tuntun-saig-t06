@@ -26,9 +26,18 @@
 
 The drafter must reuse your exact phrases, may only use what you said, and ends with your last answer. **We measure this ourselves rather than trusting the model:** the letter is compared word for word with your answers, your own words are underlined in red, and the page shows "63% your words". If the letter uses a platitude from the banned list, or is outside 35–85% your own words, it is redrafted once. If that also fails, a template built only from your answers is used instead.
 
-## Measured (Grok, through the public URL, phone viewport)
+## Measured (real models, through the public URL, phone viewport)
 
-Each chat turn took 0.4–0.6 s, the letter 3.3 s and the picture 3.9 s, for 14.2 s of system time end to end (plus about 2 minutes of human typing). A stranger could not read the letter and got a 403 on the picture. `node capsule-33/buttons.ts` clicks every button, link, toggle and dialog in zh and en: 128/128 checks pass (104 clicks plus 24 language audits). The screenshots are in `screenshots/` and the transcripts in `samples/`.
+| | zh sample | en sample |
+|---|---|---|
+| Chat turns (Grok `grok-4.20-0309-non-reasoning`) | 1.0 / 0.4 / 0.6 s | 0.4 / 0.4 / 0.5 s |
+| Letter (Claude Opus 5.5 via the local Claude CLI; Grok if it fails or takes over 45 s) | 44.6 s, 56% own words | 19.9 s, 43% own words |
+| Picture (Grok `grok-imagine-image`, loads while you read) | 3.9 s | 4.8 s |
+| Total system time (plus about 2 min of human typing) | 55.6 s | 31.2 s |
+| Stranger | no letter, picture 403 | same |
+| Every control | `node capsule-33/buttons.ts`: 128/128 checks in zh + en (104 clicks + 24 language audits) | |
+
+Before this change, a Grok letter was 93% pasted answers. Claude now restructures it ("可一忙起来，这一阵就没完过" / "once I'm busy, 'this stretch' never ends") and keeps only the key phrases word for word.
 
 ## Run
 
@@ -41,6 +50,6 @@ The token is read at runtime from `../data/xai-token` and is never committed. Th
 
 ## Limits
 
-- grok-4.7 and the reasoning model took 22–51 s to write a letter, so the fast non-reasoning model drafts it. That model leans towards quoting your answers verbatim.
+- Claude Opus 5.5 writes the letter through the local Claude CLI (demo and test runs only) in 18–45 s. If it fails or times out, Grok takes over (69% own words with the new prompt, about 1.5 s). Grok also handles the chat turns and the picture.
 - Writing NFC from the page needs HTTPS and Android Chrome; on an iPhone, use an NFC app.
 - There is no time lock: the owner can read the letter before 2036.
