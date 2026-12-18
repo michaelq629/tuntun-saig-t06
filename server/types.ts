@@ -59,6 +59,7 @@ export type Answer = {
   kbVersion: string;
   facts?: string[];
   handoff?: boolean;
+  booking?: boolean;
 };
 
 export type Turn = { role: "user" | "assistant"; content: string };

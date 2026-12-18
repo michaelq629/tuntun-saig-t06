@@ -15,7 +15,7 @@ Drafted by the team for the SAIG #32 demo, as the task allows ("自己拟的住�
 - Staff at the desk speak Chinese and English. [rules]
 
 ## Breakfast
-- Breakfast is served 07:00–10:00 on weekdays and 07:00–10:30 at weekends, as the hotel's Ctrip and Trip.com listings also say, in the ground-floor dining room. [rules]
+- Breakfast is served 07:00-10:00 on weekdays and 07:00-10:30 at weekends, as the hotel's Ctrip and Trip.com listings also say, in the ground-floor dining room. [rules]
 - Breakfast is ordered from a menu (à la carte), with Wuhan dishes such as hot dry noodles (热干面) and Western dishes. [rules]
 - Breakfast is included when the booking says so; otherwise it can be paid at the dining room door (the front desk gives the price). [rules]
 - Tell the front desk about allergies or halal/vegetarian needs the evening before; the kitchen will do what it can. [rules]
@@ -26,7 +26,7 @@ Drafted by the team for the SAIG #32 demo, as the task allows ("自己拟的住�
 - Bagong House is a protected historic building: no smoking anywhere inside, including rooms and balconies; no candles, incense or cooking appliances. Smoking is allowed only at the marked outdoor spot by the courtyard gate. [rules]
 - Please do not fix anything to the walls, and do not climb on old railings, window sills or the roof. [rules]
 - The old wooden staircases are steep; there is a lift for guests with heavy bags or limited mobility (ask the front desk). [rules]
-- Quiet hours are 22:00–08:00. [rules]
+- Quiet hours are 22:00-08:00. [rules]
 - Pets are not allowed. The hotel's Ctrip listing also says service animals are not accepted; a guest who needs a guide dog or other service animal should contact the front desk in advance, before booking or arriving. [rules]
 - Laundry service: hand in a bag at the front desk before 10:00 and it comes back the same evening; prices are on the list in the room. [rules]
 - Visitors who are not staying may meet guests in the lobby and courtyard; they cannot stay in rooms after 22:00. [rules]

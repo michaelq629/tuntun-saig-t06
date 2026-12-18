@@ -32,7 +32,7 @@ Run locally: `npm install && npm run build && npm start` → `http://localhost:8
 ## Materials
 
 - `data/bagong-facts.md`: the sourced history and hotel fact sheet (sources listed at the top; conflicts and "not found" listed at the bottom).
-- `data/bagong-house-rules.md`: the guest information sheet. The order allows "自己拟的住宿须知", so these are **sample rules we drafted**. They are labelled that way in every answer that uses them, and they match the hotel's public 携程 Ctrip listing (check-in 15:00, check-out 12:00, breakfast 07:00–10:00 on weekdays, 07:00–10:30 at weekends, no pets and no service animals, a lift, paid laundry).
+- `data/bagong-house-rules.md`: the guest information sheet. The order allows "自己拟的住宿须知", so these are **sample rules we drafted**. They are labelled that way in every answer that uses them, and they match the hotel's public 携程 Ctrip listing (check-in 15:00, check-out 12:00, breakfast 07:00-10:00 on weekdays, 07:00-10:30 at weekends, no pets and no service animals, a lift, paid laundry).
 - No real guest data and no copyrighted images were used.
 
 ## Models and licences
@@ -71,7 +71,7 @@ Run locally: `npm install && npm run build && npm start` → `http://localhost:8
 | Transfer to a person works | 20 | `scripts/bagong-shots.ts` drives the real pages in headless Chrome: guest asks → taps Front desk → request on the desk screen → staff reply → guest sees it **2.3 s** later. 6/6 checks pass |
 | Explanation complete | 20 | This page + 5 screenshots |
 
-Median answer time is 3.7–4.5 s across the last two full runs (both 20/20). The model costs about US$0.009 per answer. Handoff and ID-guard replies cost $0.
+Median answer time is 3.7-4.5 s across the last two full runs (both 20/20). The model costs about US$0.009 per answer. Handoff and ID-guard replies cost $0.
 
 ## Screenshots
 

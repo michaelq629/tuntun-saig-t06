@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { HANDOFF } from "./answer.ts";
+import { BOOKING, HANDOFF, guestPolish } from "./answer.ts";
 import { Handoffs, hasIdNumber, redactIds } from "./handoff.ts";
 
 test("ID numbers are found and removed; room numbers, times and years are kept", () => {
@@ -36,4 +36,18 @@ test("open requests stay on the desk ahead of closed ones; one guest is capped a
   assert.equal(h.openCount("busy"), 3);
   h.update(h.list().find((r) => r.person === "busy")!.id, { status: "done" });
   assert.equal(h.openCount("busy"), 2);
+});
+
+test("guest answers: no dashes, no blunt No, no stock AI openers or closers", () => {
+  assert.equal(guestPolish("No. I can't call it the best hotel — it opened in 2024.", "en"), "I can't call it the best hotel, it opened in 2024.");
+  assert.equal(guestPolish("No, it is not a buffet: breakfast is 07:00–10:30.", "en"), "It is not a buffet: breakfast is 07:00-10:30.");
+  assert.equal(guestPolish("Certainly! Check-in is from 15:00. I hope this helps!", "en"), "Check-in is from 15:00.");
+  assert.equal(guestPolish("不可以。酒店不接待宠物——服务犬也不行。", "zh"), "酒店不接待宠物，服务犬也不行。");
+  assert.equal(guestPolish("Nobody has room 305 listed.", "en"), "Nobody has room 305 listed.");
+  assert.equal(guestPolish("Notes on breakfast: 07:00 to 10:00.", "en"), "Notes on breakfast: 07:00 to 10:00.");
+});
+
+test("booking intent is caught without catching questions about an existing booking", () => {
+  for (const s of ["Can I book a room for tomorrow?", "I'd like to reserve a suite", "can we extend our stay", "one more night please", "我想订房", "帮我订一间房", "能续住吗"]) assert.ok(BOOKING.test(s), s);
+  for (const s of ["Is breakfast included in my booking?", "I booked through Ctrip, when is check-in?", "can you book me a taxi", "我的预订含早餐吗", "How do I book a tour?"]) assert.ok(!BOOKING.test(s), s);
 });

@@ -1,7 +1,7 @@
 // Front desk screen for the Bagong House guest assistant: lists "transfer to front desk" requests,
 // lets staff mark them on-it / done and reply to the guest's screen. Polls every 3 s.
 type Turn = { role: "user" | "assistant"; content: string };
-type Req = { id: string; ts: number; room: string; note: string; lang: string; turns: Turn[]; status: "waiting" | "on-it" | "done"; reply: string };
+type Req = { id: string; ts: number; room: string; note: string; lang: string; turns: Turn[]; status: "waiting" | "on-it" | "done"; reply: string; kind?: "desk" | "booking" };
 
 const key = new URLSearchParams(location.search).get("key") ?? "";
 const headers = { "content-type": "application/json", ...(key ? { "x-frontdesk-key": key } : {}) };
@@ -29,7 +29,8 @@ function card(r: Req): HTMLElement {
   const c = el("article", "req");
   c.dataset.s = r.status;
   const hd = el("div", "hd");
-  hd.append(el("span", "room", r.room ? `Room ${r.room}` : "Room not given"), el("span", "st", STATUS[r.status]), el("span", "when", `${new Date(r.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · ${r.lang === "zh" ? "中文" : "English"}`));
+  if (r.kind === "booking") c.classList.add("booking");
+  hd.append(el("span", "room", r.kind === "booking" ? `🛏️ Booking 订房${r.room ? ` · Room ${r.room}` : ""}` : r.room ? `Room ${r.room}` : "Room not given"), el("span", "st", STATUS[r.status]), el("span", "when", `${new Date(r.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · ${r.lang === "zh" ? "中文" : "English"}`));
   c.append(hd, el("p", "note", r.note || "(no note: guest tapped Front desk)"));
   if (r.turns.length) {
     const d = el("details");

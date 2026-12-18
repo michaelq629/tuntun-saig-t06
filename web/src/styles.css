@@ -183,3 +183,14 @@ dialog.desk .ghost{background:var(--bg);color:var(--ink)}
 dialog.desk .go{background:var(--navy);color:#fff}
 .ailabel{display:inline-block;margin-top:8px;font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;background:#fff}
 .aidisc{font-size:12px;color:var(--muted);text-align:center;padding:6px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.desk-row{display:flex;gap:10px;margin:12px 20px 0}
+.desk-row .desk-cta{flex:1;margin:0}
+.callacts{display:flex;gap:10px;justify-content:center;padding:4px 20px 0}
+.callact{border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:15px;font-weight:700;border-radius:999px;padding:11px 16px;cursor:pointer;transition:transform .12s}
+.callact:active{transform:scale(.96)}
+.callact.ping{background:#fff;color:#0A2354;border-color:#fff;animation:ping 1.2s ease-out 3}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+dialog.desk select{display:block;width:100%;margin-top:5px;border:1px solid var(--line);border-radius:14px;padding:11px 13px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg)}
+dialog.desk .row2{display:flex;gap:10px}dialog.desk .row2 label{flex:1}
+dialog.desk .ctrip{display:block;font-size:14px;font-weight:600;color:#2F7BF6;margin:0 0 14px;text-decoration:none}
+.bot .deskbtn+.deskbtn{margin-left:8px}

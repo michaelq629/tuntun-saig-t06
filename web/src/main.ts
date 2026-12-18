@@ -20,6 +20,7 @@ type Answer = {
   speech?: string;
   audio?: string[];
   handoff?: boolean;
+  booking?: boolean;
 };
 type Turn = { role: "user" | "assistant"; content: string };
 
@@ -218,11 +219,10 @@ function renderAnswer(q: string, a: Answer) {
     bubble.append(srcs);
   }
   bubble.append(metaLine(a));
-  if (MODE && (a.handoff || /"Front desk" button|Front desk button|“转前台”|转前台/i.test(a.text))) {
-    const b = el("button", "deskbtn", `🛎️ ${t("desk")}`);
-    b.type = "button";
-    b.onclick = () => openDesk();
-    bubble.append(b);
+  if (MODE) {
+    const { desk, book } = wants(a);
+    if (desk) bubble.append(actionButton("desk"));
+    if (book) bubble.append(actionButton("book"));
   }
   msgs.append(bubble);
   if (a.trip?.days.length) msgs.append(tripCard(a.trip));
@@ -282,6 +282,14 @@ const call: Call = new Call({
     if (LANG_LABEL[spokenLang]) $("#callLang").textContent = LANG_LABEL[spokenLang] ?? "";
     const a = await fetchAnswer(q, { voice: true, speakLang: spokenLang });
     renderAnswer(q, a);
+    if (MODE) {
+      const { desk, book } = wants(a);
+      for (const [sel, on] of [["[data-call-desk]", desk], ["[data-call-book]", book]] as const) {
+        const b = $(sel);
+        b.classList.remove("ping");
+        if (on) requestAnimationFrame(() => b.classList.add("ping"));
+      }
+    }
     caption("bot", a.speech ?? a.text.replace(/\[\d+\]/g, ""));
     return { audio: a.audio, speech: a.speech };
   },
@@ -354,6 +362,32 @@ for (const f of $$<HTMLFormElement>("[data-form]")) {
     void send(q);
   };
 }
+// Which buttons an answer points the guest to. Every button the assistant names must exist on screen.
+const DESK_HINT = /front desk["”]? button|“?转前台”?按钮|点.{0,3}转前台/i;
+const BOOK_HINT = /book a room["”]? button|"book a room"|“?订房”?按钮|点.{0,3}订房/i;
+function wants(a: Answer): { desk: boolean; book: boolean } {
+  return { desk: Boolean(a.handoff) || DESK_HINT.test(a.text), book: Boolean(a.booking) || BOOK_HINT.test(a.text) };
+}
+
+function actionButton(kind: "desk" | "book"): HTMLButtonElement {
+  const b = el("button", "deskbtn", kind === "desk" ? `🛎️ ${t("desk")}` : `🛏️ ${t("book")}`);
+  b.type = "button";
+  b.onclick = () => (kind === "desk" ? openDesk() : openBook());
+  return b;
+}
+
+function openBook() {
+  const dlg = $<HTMLDialogElement>("#book");
+  if (!dlg) return;
+  const form = $<HTMLFormElement>("form", dlg);
+  form.reset();
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
+  const date = $<HTMLInputElement>("input[name=date]", form);
+  date.min = today;
+  date.value = today;
+  dlg.showModal();
+}
+
 // Bagong House: "transfer to front desk". No name, ID or phone field, by design (red line).
 function openDesk() {
   const dlg = $<HTMLDialogElement>("#desk");
@@ -365,17 +399,23 @@ function openDesk() {
   dlg.showModal();
 }
 
-async function sendDesk(room: string, note: string) {
+async function sendDesk(room: string, note: string, booking?: Record<string, string>) {
   go("chat");
   for (const quick of $$(".quick", msgs)) quick.remove();
-  if (note) msgs.append(el("div", "me", note));
+  if (booking) {
+    const summary =
+      lang === "zh"
+        ? `订房：${booking.date} 入住，${booking.nights} 晚，${booking.guests} 位，${booking.roomType === "suite" ? "巴公套房" : "房型不限"}${note ? `。${note}` : ""}`
+        : `Book a room: ${booking.date}, ${booking.nights} night(s), ${booking.guests} guest(s), ${booking.roomType === "suite" ? "Bagong suite" : "any room"}${note ? `. ${note}` : ""}`;
+    msgs.append(el("div", "me", summary));
+  } else if (note) msgs.append(el("div", "me", note));
   const card = el("div", "bot desk-status");
   const line = el("div", "desk-line", t("deskSent").replace("{room}", room ? (lang === "zh" ? `（${room} 房）` : ` (room ${room})`) : ""));
   card.append(line);
   msgs.append(card);
   scrollDown();
   try {
-    const res = await fetch("/api/handoff", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ room, note, lang, turns: history.slice(-6) }) });
+    const res = await fetch("/api/handoff", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ room, note, lang, turns: history.slice(-6), ...(booking ? { kind: "booking", booking } : {}) }) });
     if (res.status === 429) {
       line.textContent = t("deskBusy");
       return;
@@ -408,6 +448,24 @@ async function sendDesk(room: string, note: string) {
 
 if (MODE) {
   for (const b of $$("[data-desk]")) b.onclick = () => openDesk();
+  for (const b of $$("[data-book]")) b.onclick = () => openBook();
+  // On the voice call: the same two buttons. Tapping one ends the call and opens the form.
+  const fromCall = (open: () => void) => () => {
+    go("chat");
+    open();
+  };
+  $("[data-call-desk]").onclick = fromCall(openDesk);
+  $("[data-call-book]").onclick = fromCall(openBook);
+  const bookDlg = $<HTMLDialogElement>("#book");
+  const bookForm = $<HTMLFormElement>("form", bookDlg);
+  $("[data-cancel]", bookDlg).onclick = () => bookDlg.close();
+  bookForm.onsubmit = (e) => {
+    e.preventDefault();
+    const d = new FormData(bookForm);
+    bookDlg.close();
+    const booking = { date: String(d.get("date") ?? ""), nights: String(d.get("nights") ?? "1"), guests: String(d.get("guests") ?? "1"), roomType: String(d.get("roomType") ?? "any") };
+    void sendDesk(String(d.get("room") ?? "").trim(), String(d.get("note") ?? "").trim(), booking);
+  };
   const dlg = $<HTMLDialogElement>("#desk");
   const form = $<HTMLFormElement>("form", dlg);
   $("[data-cancel]", dlg).onclick = () => dlg.close();

@@ -25,7 +25,7 @@
   </div>
   <button class="cta" data-go="call"><span class="dot"></span><span data-t="talk"></span></button>
   <div class="cta-sub" data-t="talkSub"></div>
-  <button class="cta desk-cta" type="button" data-desk>🛎️ <span data-t="desk"></span></button>
+  <div class="desk-row"><button class="cta desk-cta" type="button" data-desk>🛎️ <span data-t="desk"></span></button><button class="cta desk-cta" type="button" data-book>🛏️ <span data-t="book"></span></button></div>
   <div class="grid">
     <button class="tile" data-ask="f1q"><div class="ic" style="background:#FFF1E6">🛏️</div><b data-t="f1"></b><span data-t="f1s"></span></button>
     <button class="tile" data-ask="f2q"><div class="ic" style="background:#E8F1FF">🏛️</div><b data-t="f2"></b><span data-t="f2s"></span></button>
@@ -57,6 +57,7 @@
     <div class="hint" data-t="interrupt"></div>
   </div>
   <div class="caps" id="captions"></div>
+  <div class="callacts"><button type="button" class="callact" data-call-desk>🛎️ <span data-t="desk"></span></button><button type="button" class="callact" data-call-book>🛏️ <span data-t="book"></span></button></div>
   <div class="ctrls">
     <div class="c"><button id="mute" aria-label="Mute"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18"/></svg></button><span data-t="mute"></span></div>
     <div class="c"><button class="end" data-go="chat" aria-label="End"><svg viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M3 15c5-5 13-5 18 0l-2 3-4-1v-3a10 10 0 0 0-6 0v3l-4 1z" fill="currentColor" stroke="none"/></svg></button><span data-t="end"></span></div>
@@ -64,6 +65,20 @@
   </div>
 </section>
 
+<dialog id="book" class="desk">
+  <form method="dialog">
+    <h2 data-t="bookTitle"></h2>
+    <p data-t="bookSub"></p>
+    <label><span data-t="bookDate"></span><input name="date" type="date" required></label>
+    <div class="row2"><label><span data-t="bookNights"></span><input name="nights" type="number" min="1" max="30" value="1" inputmode="numeric"></label><label><span data-t="bookGuests"></span><input name="guests" type="number" min="1" max="8" value="1" inputmode="numeric"></label></div>
+    <label><span data-t="bookType"></span><select name="roomType"><option value="any" data-t="bookAny"></option><option value="suite" data-t="bookSuite"></option></select></label>
+    <label><span data-t="deskRoom"></span><input name="room" maxlength="6" inputmode="numeric" autocomplete="off"></label>
+    <label><span data-t="bookNote"></span><textarea name="note" rows="2" maxlength="300"></textarea></label>
+    <small class="noid" data-t="bookNoId"></small>
+    <a class="ctrip" href="https://hotels.ctrip.com/hotels/124576571.html" target="_blank" rel="noopener" data-t="bookCtrip"></a>
+    <div class="row"><button type="button" class="ghost" data-cancel data-t="deskCancel"></button><button class="go" data-t="bookSend"></button></div>
+  </form>
+</dialog>
 <dialog id="desk" class="desk">
   <form method="dialog">
     <h2 data-t="deskTitle"></h2>

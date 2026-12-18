@@ -187,7 +187,7 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
     deskByIp.set(ip, [...recent, now]);
     if (deskByIp.size > 5000) deskByIp.clear();
     const h = handoffs.create(body, p);
-    return c.json({ id: h.id, status: h.status, room: h.room });
+    return c.json({ id: h.id, status: h.status, room: h.room, kind: h.kind, note: h.note });
   });
   app.get("/api/handoff/:id", (c) => {
     const h = handoffs.get(c.req.param("id"));

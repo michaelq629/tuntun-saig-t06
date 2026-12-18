@@ -38,7 +38,7 @@ As of 2026-12-18. Chinese sources first; Baidu Baike is the main one. Source tag
 - It was once home to more than 200 tenant households. [src:baike] [src:jiemian]
 - The writer Nie Hualing (聂华苓) recalled a fashionable "Shanghai Barbershop" (上海理发厅) at the fork of Liangyi Street (today's Dongting Street) in 1928; the essay's author places it at Bagong House's sharp corner and remembers it still there in the late 20th century. [src:chinawriter]
 - 2016: residents were moved out. [src:baike] [src:jiemian]
-- It is an important surviving site of the China–Russia Tea Road (中俄万里茶道) and a witness to Wuhan's urban history. [src:baike] [src:jiemian]
+- It is an important surviving site of the China-Russia Tea Road (中俄万里茶道) and a witness to Wuhan's urban history. [src:baike] [src:jiemian]
 
 ## Heritage status
 - 1993: listed in Wuhan's first group of Grade I Excellent Historic Buildings (武汉市首批一级优秀历史建筑). [src:baike]
@@ -65,7 +65,7 @@ As of 2026-12-18. Chinese sources first; Baidu Baike is the main one. Source tag
 - Facilities on the listing: café, gym (健身室), lobby bar, restaurant, bar, lift, free Wi-Fi in public areas, free luggage storage, taxi booking, concierge, porters, wake-up calls, a valuables safe at the front desk, room service, halal food, and paid laundry, dry cleaning and ironing. [src:ctrip]
 - Public areas are non-smoking and the floors are smoke-free. [src:ctrip]
 - Check-in after 15:00, check-out before 12:00. [src:ctrip]
-- Breakfast: ordered from a menu (单点), Chinese and Western; Monday–Friday 07:00–10:00, Saturday–Sunday 07:00–10:30; the price depends on what is ordered. [src:ctrip]
+- Breakfast: ordered from a menu (单点), Chinese and Western; Monday-Friday 07:00-10:00, Saturday-Sunday 07:00-10:30; the price depends on what is ordered. [src:ctrip]
 - Front desk open 24 hours. The guest checking in must be 18 or older. Guests from any country are accepted. [src:ctrip]
 - Pets are not accepted, and the listing says service animals are not accepted either. [src:ctrip]
 - A deposit is taken (third-party payment, cash, credit or debit card) and refunded to the same method on check-out day. [src:ctrip]
@@ -89,7 +89,7 @@ As of 2026-12-18. Chinese sources first; Baidu Baike is the main one. Source tag
 ## Conflicts between sources
 - Start of construction: 1909 [src:wiki-zh] vs 1901 [src:163]. Completion: 1910 [src:baike] [src:xinhua] [src:jiemian] vs 1911 [src:163]. Use 1910.
 - Floors: four above ground plus a basement [src:baike] [src:xinhua] vs "five floors" [src:wiki-zh]. Probably the same building counted two ways; say "four floors plus a basement".
-- Street address: the hotel listing says 73 Dongting Street (洞庭街73号) [src:ctrip]; Baidu Baike says 86 Poyang Street (鄱阳街86号) [src:baike]; Chinese Wikipedia says 46–56 Poyang Street [src:wiki-zh]. The building fills the block where Poyang Street, Dongting Street, Lanling Road and Lihuangpi Road meet; give guests the hotel's 73 Dongting Street.
+- Street address: the hotel listing says 73 Dongting Street (洞庭街73号) [src:ctrip]; Baidu Baike says 86 Poyang Street (鄱阳街86号) [src:baike]; Chinese Wikipedia says 46-56 Poyang Street [src:wiki-zh]. The building fills the block where Poyang Street, Dongting Street, Lanling Road and Lihuangpi Road meet; give guests the hotel's 73 Dongting Street.
 - Restoration start: end of 2020 [src:xinhua] [src:baike] vs 2021 [src:cnr].
 - Floor area: close to 5,000 m² for the building [src:baike] [src:wiki-zh] vs about 12,330 m² for the whole project [src:xinhua].
 - Residents before restoration: 138 households / nearly 500 people in 2005 [src:wiki-zh] vs "more than 200 tenant households" [src:baike] [src:jiemian].

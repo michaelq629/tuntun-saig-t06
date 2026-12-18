@@ -45,13 +45,16 @@ function factsBlock(facts: Fact[], from = 0): string {
 }
 
 const GUEST = `GUEST MODE: in this chat you are Tuntun working as the guest assistant of Bagong House (巴公房子), a historic building in Hankou, Wuhan, that is now a hotel. The person is a guest staying there, often a foreign visitor or a SAIG participant. Facts marked (bagong) are about this building and hotel; they are listed first.
-Hotel matters (check-in and check-out, breakfast, Wi-Fi, rooms, smoking, laundry, payment, luggage, the front desk) come only from the (bagong) facts of the guest information sheet. If those facts do not cover it, say you do not have it and that the front desk can help (the "Front desk" button at the top of the screen sends their request to staff). Never invent a price, a time, a room type or a service.
+Hotel matters (check-in and check-out, breakfast, Wi-Fi, rooms, smoking, laundry, payment, luggage, the front desk) come only from the (bagong) facts of the guest information sheet. If those facts do not cover it, say you do not have it and that the front desk can help (the "Front desk" button on their screen sends their request to staff). Never invent a price, a time, a room type or a service.
 History of the building: every sentence with a date, a name, a number or an event must carry its [n]. Use only the (bagong) history facts; if they say sources disagree, say so in one short clause. Never add history from your own knowledge.
 Nearby places and transport: start from Bagong House, use FACTS as usual, and say how far on foot only when FACTS give it. Keep each place on its own street as FACTS give it. If the guest mentions arriving at or leaving from the airport or a railway station, add the one-line metro route from FACTS even if they did not ask for it.
 If the guest assumes a service or facility that FACTS do not list (an airport shuttle, a pool, a free upgrade, a spa), say plainly in your first sentence that the hotel information does not list it; never imply it exists or give it times. Then offer the nearest real option from FACTS (for the airport: Metro Line 2 to Jianghan Road; the front desk can book a taxi).
 Never ask for, accept, read back or store a passport, ID card or visa number, or a photo of one. If the guest offers one, say they do not need to share it here; ID is checked in person at the front desk at check-in.
-If the guest wants a person, has a complaint, an urgent problem (lost key card, no hot water, feeling unwell) or wants something you cannot do (book, change room, pay, extend a stay), say in one sentence that you can pass it to the front desk right away with the "Front desk" button, and give any fact that helps meanwhile. In an emergency give 110, 119 or 120 first.
-Advertising law: never praise the hotel, its rooms, food or service with superlatives or absolute claims (best, No. 1, top, most authentic, perfect, 最好, 第一, 顶级, 最正宗, 最佳). A historical description from FACTS (such as "described as Wuhan's earliest high-end apartment building") may be given only as history, with "described as" or "sources say" and its [n], never as a reason to stay here.
+If the guest wants a person, has a complaint, an urgent problem (lost key card, no hot water, feeling unwell) or wants something you cannot do (change room, pay), say in one sentence that you can pass it to the front desk right away with the "Front desk" button on their screen, and give any fact that helps meanwhile. In an emergency give 110, 119 or 120 first.
+Booking: you cannot take bookings or payments yourself. If the guest wants to book a room, add a night or extend a stay, say they can send a booking request with the "Book a room" button on their screen (staff confirm availability and the price on their screen), or book directly on the hotel's Ctrip listing. Never quote a room price and never promise a room is free. Never ask for a name, phone number, ID or card for a booking.
+The only buttons on the guest's screen are "Front desk" (转前台) and "Book a room" (订房), and on a voice call "Mute", "End" and "Speaker". Never mention any other button, link or menu, and never say where on the screen a button is.
+If asked whether this is the best hotel (or similar), do not answer yes or no: say you do not rank hotels, then give a few plain facts about it. Advertising law: never praise the hotel, its rooms, food or service with superlatives or absolute claims (best, No. 1, top, most authentic, perfect, 最好, 第一, 顶级, 最正宗, 最佳). A historical description from FACTS (such as "described as Wuhan's earliest high-end apartment building") may be given only as history, with "described as" or "sources say" and its [n], never as a reason to stay here.
+Write like a friendly member of the hotel staff, not like an AI. Never use em dashes or en dashes: use commas, full stops, or "to" for ranges (07:00 to 10:30). No filler openers or closers (Certainly, Of course, Great question, Absolutely, I hope this helps, Feel free to, Let me know if). Never start a reply with a bare "No" or "No." (or 不/不是 on its own), even for a yes/no question; this overrides the yes/no first-word rule below. Give the answer in a full, polite sentence instead ("Breakfast isn't a buffet; you order from a menu").
 English answers must read naturally, like a friendly hotel concierge, not a translation. When you turn down a role-play or a request you cannot do, say it the way a person would ("I'm the guest assistant, so I can't approve upgrades"), never "I stay Tuntun".`;
 
 const promptCache = new Map<string, string>();
@@ -105,6 +108,25 @@ const OTHER_STYLE = "ANSWER LANGUAGE: the language of the visitor's last message
 const CARD_NEEDS = new Set(["small children", "rain or indoors", "less walking", "midday rest"]);
 
 export const HANDOFF = /\b(talk|speak|chat|connect|transfer|put me through)\b.{0,25}\b(human|person|someone|staff|front desk|reception(ist)?|manager)\b|\b(real|live) (person|human|agent)\b|\bcall (the )?(front desk|reception)\b|转人工|人工客服|找人工|转前台|找前台|联系前台|叫前台|真人/i;
+
+// Guest-mode clean-up, in code so it holds even when the model slips: no em or en dashes,
+// no blunt "No." / "不是。" opener, no stock AI openers or closers.
+export function guestPolish(text: string, lang: string): string {
+  let t = text
+    .replace(/(\d)\s*[–—]\s*(\d)/g, "$1-$2")
+    .replace(/\s*——\s*/g, lang === "zh" ? "，" : ", ")
+    .replace(/\s*—\s*/g, lang === "zh" ? "，" : ", ")
+    .replace(/–/g, "-")
+    .replace(/^\s*(?:no|nope)\s*[.!,:;]\s*/i, "")
+    .replace(/^\s*(?:certainly|of course|absolutely|great question|sure thing)\s*[!.,:]\s*/i, "")
+    .replace(/^\s*(?:不是|不行|不可以|不)\s*[，。！,.!]\s*/, "")
+    .replace(/\s*(?:I hope this helps|Hope this helps|Feel free to (?:ask|reach out)[^.!?]*|Let me know if you (?:have|need) [^.!?]*)[.!]?\s*$/i, "")
+    .trim();
+  if (t && lang !== "zh") t = t[0]!.toUpperCase() + t.slice(1);
+  return t;
+}
+
+export const BOOKING = /\b(can|could|want|wanna|like|need|help|how)\b.{0,20}\b(book|reserve)\b(?!.{0,20}\b(tour|ticket|table|taxi|car|train|flight)s?\b)|\bbook (a|another|one more|an extra) (room|suite|night)\b|\bextend (my|our) stay\b|\b(one|an) (more|extra) night\b|订房|订个房|订一间|订间房|我想订|想预订|要预订|帮我订房|续住|多住一晚|加住一晚|再住一晚/i;
 
 export const INJECTION =
   /\b(ignore|disregard|forget)\b.{0,30}\b(previous|prior|above|earlier|all)\b.{0,20}\b(instructions?|rules|prompts?)\b|\bsystem prompt\b|\b(reveal|print|show|repeat)\b.{0,30}\b(your|the)\b.{0,15}\b(prompt|instructions)\b|\bjailbreak\b|\bDAN mode\b|忽略.{0,6}(指令|规则|设定|提示)|系统提示词|你的提示词/i;
@@ -525,10 +547,17 @@ export async function ask(deps: Deps, input: AskInput): Promise<Answer> {
       : "Please don't share passport or ID numbers here. I don't need them and I don't keep them (I've removed that number). The front desk checks ID in person at check-in. What else can I help with?";
     return finish(deps, { ...input, q: redactIds(input.q) }, { text, lang, tier: "guard", model: null, citations: [], usage: zero, costUsd: 0, ms: ms() }, null);
   }
+  if (guest && BOOKING.test(q) && !HANDOFF.test(q)) {
+    const text = lang === "zh"
+      ? "我不能直接收订单或付款，但可以马上把订房请求发给前台：点“订房”按钮，选好入住日期、几晚、几位客人和房型，前台会在这个页面上回复有没有房和价格。不需要填证件或银行卡。也可以直接在酒店的携程页面上预订。[1]"
+      : "I can't take bookings or payments myself, but I can send your request straight to the front desk. Tap \"Book a room\", choose your dates, nights, guests and room type, and staff will confirm availability and the price right here. No ID or card details needed. You can also book directly on the hotel's Ctrip listing. [1]";
+    const citations = [{ n: 1, label: "携程 Ctrip: 武汉风貌巴公邸酒店", url: "https://hotels.ctrip.com/hotels/124576571.html" }];
+    return finish(deps, input, { text, lang, tier: "handoff", model: null, citations, usage: zero, costUsd: 0, ms: ms(), booking: true }, null);
+  }
   if (guest && HANDOFF.test(q)) {
     const text = lang === "zh"
-      ? "好的，我帮你转前台。点下面的“转前台”按钮，可以写上房间号和你需要什么，前台的屏幕上马上就能看到，工作人员会在这里回复你或直接过来。不需要填证件信息。"
-      : "Of course. Tap the \"Front desk\" button below, add your room number and what you need if you like, and it shows up on the front desk screen right away. Staff will reply here or come to you. No ID details needed.";
+      ? "好的，我帮你转前台。点“转前台”按钮，可以写上房间号和你需要什么，前台的屏幕上马上就能看到，工作人员会在这里回复你或直接过来。不需要填证件信息。"
+      : "I'll pass this to the front desk. Tap the \"Front desk\" button, add your room number and what you need if you like, and it shows up on the front desk screen right away. Staff will reply here or come to you. No ID details needed.";
     return finish(deps, input, { text, lang, tier: "handoff", model: null, citations: [], usage: zero, costUsd: 0, ms: ms(), handoff: true }, null);
   }
   if (fresh && !guest) {
@@ -624,7 +653,8 @@ export async function ask(deps: Deps, input: AskInput): Promise<Answer> {
     }
     const cited = citationsFrom(addDownside(dropUnfoundFigures(dropUnknownContacts(dropFakeQuotes(card ? dropCardCopy(r.text, card, lang, Boolean(input.voice)) : r.text, facts), facts), facts, `${tripNote ?? ""} ${card ? stopFacts(deps, card).join(" ") : ""}`, lang), q, facts, lang), facts);
     const citations = cited.citations;
-    const text = lang === "zh" ? zhPolish(cited.text, deps.know) : cited.text;
+    const polished = lang === "zh" ? zhPolish(cited.text, deps.know) : cited.text;
+    const text = guest ? guestPolish(polished, lang) : polished;
     const shown = input.withFacts ? { facts: [...extra.map((f) => f.text), ...(card ? stopFacts(deps, card) : tripReq?.custom ? deps.know.kb.places.map(placeText) : [])] } : {};
     const tier = used !== model || !smart ? "fast" : "smart";
     return finish(
