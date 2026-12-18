@@ -17,11 +17,14 @@
   .doc td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .doc .ok { color: var(--ok); font-weight: 700; } .doc .bad { color: var(--bad); font-weight: 700; }
   .doc .scroll { overflow-x: auto; }
-  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-  .flow div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
-  .flow b { display: block; margin-bottom: 2px; }
   .back { display: inline-block; margin-bottom: 12px; }
-  @media (max-width: 700px) { .doc { padding: 16px; } .flow { grid-template-columns: 1fr 1fr; } }
+  .en-sum { background: var(--blue-soft); border-radius: 10px; padding: 10px 14px; font-size: 14px; margin: 12px 0; max-width: none; }
+  .lane { font-weight: 600; font-size: 14px; margin: 14px 0 6px; color: var(--muted); }
+  .pipe { display: flex; align-items: stretch; gap: 6px; }
+  .pipe div { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+  .pipe b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .pipe i { align-self: center; font-style: normal; color: var(--muted); }
+  @media (max-width: 700px) { .doc { padding: 16px; } .pipe { flex-direction: column; } .pipe i { transform: rotate(90deg); } }
 </style>
 </head>
 <body>
@@ -29,6 +32,61 @@
   <a class="back btn link" href="/">‹ 返回查图</a>
   <h1>一句话查抓拍图片 · 说明</h1>
   <p class="muted">SAIG 订单 #09 · 发单方：江岸区公安分局 · One-page summary: models, licences, accuracy self-test, hardware.</p>
+
+  <div class="en-sum"><b>In English:</b> type one Chinese sentence describing a person's clothing and carried items; the system finds matching snapshots with camera and time, fully offline. Each person in every snapshot is detected (YOLOX-s) and embedded (Chinese-CLIP); a query is one text embedding compared with every person. Garment colours named in the sentence are double-checked on the person's torso / legs. Results are hints for human review only; no face recognition, no identity output.</div>
+
+  <h2>工作原理 <small>How it works</small></h2>
+  <p class="lane">入库（每张图一次 / once per image）</p>
+  <div class="pipe">
+    <div><b>抓拍图片</b>内置 320 张或现场上传</div><i>→</i>
+    <div><b>YOLOX-s 找人</b>每个人一个框（只要“人”这一类）</div><i>→</i>
+    <div><b>Chinese-CLIP 图像编码</b>整图 + 每个人各一个 512 维向量</div><i>→</i>
+    <div><b>测衣服颜色</b>白平衡后测上身 / 腿部颜色占比</div><i>→</i>
+    <div><b>索引</b>向量 + 颜色存本机</div>
+  </div>
+  <p class="lane">查询（每句话一次 / once per query）</p>
+  <div class="pipe">
+    <div><b>一句话</b>“下午3点后穿红外套、背黑色双肩包的人”</div><i>→</i>
+    <div><b>理解句子</b>时间 15:00 起、摄像头；剩下外观描述</div><i>→</i>
+    <div><b>Chinese-CLIP 文本编码</b>整句 + 拆开的每一部分</div><i>→</i>
+    <div><b>逐人打分 + 颜色核对</b>每张图取最像的人；颜色不符的放进“可能相关”</div><i>→</i>
+    <div><b>结果</b>白框标出匹配区域，仅作提示，人工复核</div>
+  </div>
+
+  <h2>代码地图 <small>Code map (GitHub, branch t01-search)</small></h2>
+  <div class="scroll"><table>
+    <tr><th>文件 / File</th><th>作用 / Role</th><th>关键函数 / Key function</th></tr>
+    <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/server.mjs#L52" target="_blank" rel="noopener"><code>server.mjs</code></a></td><td>HTTP 服务与接口：查询、上传、导出、自测、推送看板 / web server + API</td><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/server.mjs#L52" target="_blank" rel="noopener"><code>search()</code></a></td></tr>
+    <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/query.mjs#L41" target="_blank" rel="noopener"><code>lib/query.mjs</code></a></td><td>从句子里识别时间段、摄像头，剩下外观描述 / time + camera from the sentence</td><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/query.mjs#L41" target="_blank" rel="noopener"><code>parseQuery()</code></a></td></tr>
+    <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/models.mjs#L75" target="_blank" rel="noopener"><code>lib/models.mjs</code></a></td><td>YOLOX-s 找人；Chinese-CLIP 图像 / 文本编码 / person detector + CLIP encoders</td><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/models.mjs#L75" target="_blank" rel="noopener"><code>detectPersons()</code></a></td></tr>
+    <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/tokenizer.mjs#L40" target="_blank" rel="noopener"><code>lib/tokenizer.mjs</code></a></td><td>Chinese-CLIP 的中文分词（纯 JS）/ BERT WordPiece tokenizer</td><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/tokenizer.mjs#L40" target="_blank" rel="noopener"><code>encode()</code></a></td></tr>
+    <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/library.mjs#L137" target="_blank" rel="noopener"><code>lib/library.mjs</code></a></td><td>图库索引（内置 + 上传）、筛选、排序、主结果与“可能相关” / index, filters, ranking</td><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/library.mjs#L137" target="_blank" rel="noopener"><code>search()</code></a></td></tr>
+    <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/rank.mjs#L27" target="_blank" rel="noopener"><code>lib/rank.mjs</code></a></td><td>一张图的得分：取最像描述的那个人 / per-person scoring</td><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/rank.mjs#L27" target="_blank" rel="noopener"><code>scoreImage()</code></a></td></tr>
+    <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/colors.mjs#L96" target="_blank" rel="noopener"><code>lib/colors.mjs</code></a></td><td>衣服颜色核对：白平衡 + 色相判别 + CLIP 颜色排名 / clothing-colour check</td><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/colors.mjs#L96" target="_blank" rel="noopener"><code>accepts()</code></a></td></tr>
+    <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/export.mjs#L30" target="_blank" rel="noopener"><code>lib/export.mjs</code></a></td><td>一键导出 zip：原图、标注图、清单、说明 / zip export</td><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/export.mjs#L30" target="_blank" rel="noopener"><code>exportZip()</code></a></td></tr>
+    <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/snapshot.mjs#L5" target="_blank" rel="noopener"><code>lib/snapshot.mjs</code></a></td><td>推送 #10 看板的截图（≤200 KB）/ alert snapshot</td><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/snapshot.mjs#L5" target="_blank" rel="noopener"><code>snapshotForBoard()</code></a></td></tr>
+    <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/evaluate.mjs#L11" target="_blank" rel="noopener"><code>lib/evaluate.mjs</code></a></td><td>准确率自测：前 5 命中、主结果准确率 / top-5 self-test</td><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/lib/evaluate.mjs#L11" target="_blank" rel="noopener"><code>evaluate()</code></a></td></tr>
+    <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/public/app.js#L60" target="_blank" rel="noopener"><code>public/app.js</code></a></td><td>网页：查询、筛选、结果、大图、上传、自测 / page logic</td><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/public/app.js#L60" target="_blank" rel="noopener"><code>run()</code></a></td></tr>
+    <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/public/demo.js#L10" target="_blank" rel="noopener"><code>public/demo.js</code></a></td><td>评审演示与新手教程 / judge demo + tutorial</td><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/public/demo.js#L10" target="_blank" rel="noopener"><code>STEPS</code></a></td></tr>
+    <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/scripts/color-test.mjs#L23" target="_blank" rel="noopener"><code>scripts/color-test.mjs</code></a></td><td>颜色测试集与混淆矩阵 / colour confusion test</td><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/scripts/color-test.mjs#L23" target="_blank" rel="noopener"><code>crops</code></a></td></tr>
+    <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/scripts/gen-library.mjs#L92" target="_blank" rel="noopener"><code>scripts/gen-library.mjs</code></a></td><td>构建时生成模拟抓拍图库与标注 / build-time test library</td><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/scripts/gen-library.mjs#L92" target="_blank" rel="noopener"><code>plan()</code></a></td></tr>
+    <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/scripts/split_clip.py#L5" target="_blank" rel="noopener"><code>scripts/split_clip.py</code></a></td><td>把 CLIP 拆成文本、图像两个 ONNX 模型 / model split</td><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-search/search-09/scripts/split_clip.py#L5" target="_blank" rel="noopener"><code>extract_model</code></a></td></tr>
+  </table></div>
+
+  <h2>技术栈与工具 <small>Tools &amp; stack</small></h2>
+  <div class="scroll"><table>
+    <tr><th>工具 / Tool</th><th>用途 / Purpose</th><th>何时 / When</th><th>许可证 / Licence</th></tr>
+    <tr><td>Chinese-CLIP ViT-B/16（OFA-Sys）</td><td>中文描述与图片的相似度</td><td>运行时</td><td>Apache-2.0</td></tr>
+    <tr><td>YOLOX-s（Megvii）</td><td>找出画面中的人</td><td>运行时</td><td>Apache-2.0</td></tr>
+    <tr><td>ONNX Runtime（onnxruntime-node）</td><td>本机 CPU 推理，无需 PyTorch / GPU</td><td>运行时</td><td>MIT</td></tr>
+    <tr><td>Node.js 18+</td><td>网页服务和全部业务逻辑（无框架）</td><td>运行时</td><td>MIT</td></tr>
+    <tr><td>jpeg-js / pngjs</td><td>图片解码与编码（纯 JS，Mac / Linux 通用）</td><td>运行时</td><td>BSD-3-Clause / MIT</td></tr>
+    <tr><td>onnx（Python）</td><td>把 CLIP 拆成文本、图像两个模型</td><td>构建时</td><td>Apache-2.0</td></tr>
+    <tr><td>xAI Grok Imagine（grok-imagine-image）</td><td>生成 320 张模拟抓拍图（非真实监控）</td><td><b>仅构建时</b>，运行时不调用</td><td>xAI 服务条款</td></tr>
+    <tr><td>Playwright（playwright-core）+ node:test</td><td>点遍每个按钮的页面测试、单元测试</td><td>测试</td><td>Apache-2.0 / MIT</td></tr>
+  </table></div>
+  <p><b>自研工具 / In-house tools：</b>准确率自测（20 条描述，前 5 命中、第 1 名、主结果准确率；<code>npm run eval</code>）· 衣服颜色核对与颜色测试（混淆矩阵；<code>scripts/color-test.mjs</code>）· 一键导出（zip：原图、标注图、清单、说明）· 评审演示（逐条验收、现场运行）。</p>
+  <p class="muted">本项目在 AI 编程助手（Claude）协助下编写；所有代码都经过单元测试和点遍每个按钮的页面测试。<br>Built with AI coding assistance (Claude); all code is covered by unit tests and a click-every-button browser test.</p>
 
   <h2>1. 做什么 <small>What it does</small></h2>
   <p>值班民警输入一句中文描述（例如“下午3点后穿红外套、背黑色双肩包的人”），系统在本机抓拍图库中找出最符合的图片，给出摄像头和时间点；支持按时间段、摄像头筛选，结果可一键导出为 zip。导师可现场上传自己的图片，上传后立即建立索引、马上可查。</p>
@@ -43,13 +101,10 @@
     <tr><td>说明完整</td><td class="n">10</td><td>本页 + GitHub README（模型、许可证、准确率、硬件、运行方法）</td><td>—</td></tr>
   </table></div>
 
-  <h2>3. 方法 <small>Method</small></h2>
-  <div class="flow">
-    <div><b>① 入库</b>每张图用 YOLOX-s 找出画面里的人（只要“人”这一类）</div>
-    <div><b>② 编码</b>整图 + 每个人的裁剪图，各自用 Chinese-CLIP 图像编码器变成 512 维向量</div>
-    <div><b>③ 理解句子</b>识别时间（“下午3点后”）和地点（“地铁站口”），剩下的外观描述交给 Chinese-CLIP 文本编码器</div>
-    <div><b>④ 排序</b>每张图取“最像的那个人”的得分；多条件描述拆开分别打分再合并，避免把“红外套黑包”和“黑外套红包”混淆</div>
-  </div>
+  <h2>3. 衣服颜色核对 <small>Colour check</small></h2>
+  <p>CLIP 擅长整体相似度，但相近颜色（黄 / 绿 / 棕，尤其夜间路灯下）容易混。描述里写了上衣 / 外套 / 裤子的颜色时，每个人还要再核对一次：先对整张图做灰度世界白平衡（去掉路灯偏色），再按色相、饱和度、亮度给上身 / 腿部的像素命名（暗或灰的橙黄算棕色 / 卡其，不算黄；暗黄绿算军绿；亮黄绿算“无法确定”），同时要求 CLIP 也把这个颜色排在前两位。核对不通过的放进“可能相关”，并写明原因。</p>
+  <div class="scroll"><table id="colorTable"><tr><th>问的颜色 ← 实际穿的</th><th>以前（只用 CLIP）</th><th>现在（CLIP + 颜色核对）</th></tr></table></div>
+  <p class="muted small" id="colorNote"></p>
   <p>所有计算都在本机 CPU 上用 ONNX Runtime 完成，运行时不需要 PyTorch，也不连网。只看衣着、颜色、携带物品等外观，<b>不做人脸识别、不做身份比对，不输出身份信息</b>。</p>
 
   <h2>4. 模型与许可证 <small>Models & licences</small></h2>

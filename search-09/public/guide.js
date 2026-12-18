@@ -3,6 +3,12 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const meta = await (await fetch('/api/meta')).json();
+  const c = meta.colorResults;
+  if (c) {
+    const ZH = { yellow: '黄', green: '绿', brown: '棕' };
+    $('#colorTable').insertAdjacentHTML('beforeend', Object.entries(c.gate).map(([k, v]) => { const [, a, w] = /ask (\w+), wear (\w+)/.exec(k); return `<tr><td>问${ZH[a]}色 ← 实际穿${ZH[w]}色</td><td class="n">误收 ${v.before.accepted}/${v.before.of}</td><td class="n ok">误收 ${v.after.accepted}/${v.after.of}</td></tr>`; }).join(''));
+    $('#colorNote').textContent = `测试集：${c.crops} 个人像裁剪（11 种颜色，每种 12–20 个，其中 ${c.night} 个是夜间），来自图库中按衣着标注生成的人。所有颜色合计：答对颜色的人被接受 ${Object.values(c.recall).reduce((s, v) => s + v.before.accepted, 0)} → ${Object.values(c.recall).reduce((s, v) => s + v.after.accepted, 0)} / ${c.crops}；错颜色被接受 ${c.falseAccepts.before} → ${c.falseAccepts.after} / ${c.falseAccepts.of}（多为黑 / 白 / 灰之间，核对较宽松）。`;
+  }
   const r = meta.results;
   if (meta.models?.loadMs) $('#loadS').textContent = (meta.models.loadMs / 1000).toFixed(1);
   if (meta.rssMb) $('#rss').textContent = (meta.rssMb / 1024).toFixed(1);

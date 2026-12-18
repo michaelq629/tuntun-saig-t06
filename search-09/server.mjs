@@ -20,7 +20,8 @@ const LIBRARY = process.env.LIBRARY_DIR || path.join(ROOT, 'library');
 const lib = new Library({ builtinDir: LIBRARY, dataDir: process.env.DATA_DIR || path.join(ROOT, 'data') }).init();
 const queries = JSON.parse(fs.readFileSync(path.join(ROOT, 'eval/queries.json'), 'utf8')).queries;
 const truth = new Map(JSON.parse(fs.readFileSync(path.join(LIBRARY, 'manifest.json'), 'utf8')).images.map((im) => [im.id, im]));
-const results = () => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'eval/results.json'), 'utf8')); } catch { return null; } };
+const readJson = (f) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')); } catch { return null; } };
+const results = () => readJson('eval/results.json');
 const models = await load();
 await lib.search('预热', {});
 
@@ -73,7 +74,7 @@ const routes = {
   'GET /api/meta': () => ({
     version: VERSION, cameras: lib.cameras.map((c) => ({ ...c, count: lib.images.filter((e) => e.camera === c.id).length })), dates: [...new Set(lib.images.map((e) => e.time.slice(0, 10)))].sort(),
     counts: { builtin: lib.builtin.length, uploads: lib.uploads.length, people: lib.images.reduce((s, e) => s + e.persons.length, 0) },
-    models: { text: models.textFile, loadMs: models.loadMs }, rssMb: Math.round(process.memoryUsage().rss / 1048576), examples: queries.slice(0, 6).map((q) => q.q), queries: queries.map((q) => ({ id: q.id, q: q.q })), results: results(), board: Boolean(BOARD_URL),
+    models: { text: models.textFile, loadMs: models.loadMs }, rssMb: Math.round(process.memoryUsage().rss / 1048576), examples: queries.slice(0, 6).map((q) => q.q), queries: queries.map((q) => ({ id: q.id, q: q.q })), results: results(), colorResults: readJson('eval/color-results.json'), board: Boolean(BOARD_URL),
   }),
   'POST /api/search': async (req) => search(await json(req)),
   'POST /api/selftest': async (req) => {
