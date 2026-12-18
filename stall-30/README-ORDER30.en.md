@@ -40,8 +40,8 @@ Source: `eval/seed-run.json`, from `scripts/seed.ts`, which opened each shop thr
   - Day questions are answered in code from the stated hours. If the owner named no days, the reply is "please ask the owner".
   - **Names** must come from the owner. Prices and numbers must appear in the owner's words, and spoken Chinese counts: 二十五一斤 = 25, 两百八 = 280, 一百二 = 120, 五毛 = 0.5, 三块钱两个 = ¥3 for 2.
   - Tests: `test/checker.test.ts` passes 17/17. It includes regressions for QA's 20 boast/claim questions, the day questions and a price table. `test/live.test.ts` runs boastful inputs through the real model, and all come out clean.
-- **Every button clicked:** `scripts/buttons.ts` at 390×844 in zh and en, BUTTONS_RESULT. **Messy users:** `scripts/messy.ts`, MESSY_RESULT, including the "your shop" card with the owner link surviving a refresh, and the speech-API errors. **Monkey test:** 300 taps per language, 0 failures.
-- **Independent QA's scripts re-run on the public URL:** QA_PUBLIC
+- **Every button clicked:** `scripts/buttons.ts` at 390×844 in zh and en, 287/287 passed on the public URL (zh and en). **Messy users:** `scripts/messy.ts`, 45/45 passed on the public URL, including the "your shop" card with the owner link surviving a refresh, and the speech-API errors. **Monkey test:** 300 taps per language, 0 failures.
+- **Independent QA's scripts re-run on the public URL:** QA's recorded run: 64 answers, 14 broke the red line on 7 shops, and 2 invented a closed day. Now, with QA's exact sentences used to build 14 fresh stalls and the same 62 questions asked: 0 red-line answers, 0 invented closed days, 0 product cards with hype or unverifiable claims, and 0 Chinese fields containing English. "Is the egg included?" and "buy 3 gift boxes, how many?" are now answered (`eval/qa-rerun.json`, `scripts/qa-rerun.ts`).
 - Speech is transcribed on our own server with open-source Whisper, never Google. The model name is kept in the server log only.
 
 ## For the market organiser: rollout plan and price (details on the `/sop` page, where every number shows its working and source)

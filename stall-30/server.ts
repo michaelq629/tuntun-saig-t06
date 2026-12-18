@@ -20,14 +20,20 @@ const clientIp = (req: IncomingMessage) => {
   const cf = req.headers["cf-connecting-ip"];
   return local && typeof cf === "string" && cf ? cf.trim() : peer;
 };
+// Reads an upload of at most `max` bytes within 10 s; a slow or stalled upload is cut off so it can't hold a
+// transcription slot.
 async function rawBody(req: IncomingMessage, max: number): Promise<Buffer> {
   const chunks: Buffer[] = [];
-  let size = 0;
-  for await (const c of req) {
-    size += c.length;
-    if (size > 4 * max) { req.destroy(); break; }
-    if (size <= max) chunks.push(c as Buffer);
-  }
+  let size = 0, late = false;
+  const deadline = setTimeout(() => { late = true; req.destroy(); }, 10000);
+  try {
+    for await (const c of req) {
+      size += c.length;
+      if (size > 4 * max) { req.destroy(); break; }
+      if (size <= max) chunks.push(c as Buffer);
+    }
+  } catch { /* destroyed */ } finally { clearTimeout(deadline); }
+  if (late) throw Object.assign(new Error("upload too slow"), { status: 408 });
   if (size > max) throw Object.assign(new Error("too large"), { status: 413 });
   return Buffer.concat(chunks);
 }
