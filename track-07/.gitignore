@@ -6,7 +6,7 @@ library/index.json
 library/vectors.bin
 library/colours.bin
 library/layouts.bin
-library/tight-*.json
+library/tight-*.json*
 library/cameras.json
 data/
 data-*/
@@ -14,3 +14,4 @@ dist/
 VERSION
 *.log
 shots/_*
+library/images-v1/

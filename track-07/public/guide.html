@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作原理 · #07</title>
+<link rel="stylesheet" href="/app.css">
+<style>
+  .doc { max-width: 1040px; margin: 0 auto; padding: 8px 32px 48px; display: grid; gap: 20px; }
+  .doc h2 { font-size: 18px; margin: 0 0 12px; }
+  .doc p, .doc li { color: var(--ink-2); font-size: 14px; }
+  .pipe { width: 100%; height: auto; display: block; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  code { background: #f0f1f6; border-radius: 6px; padding: 1px 6px; font-size: 12.5px; }
+  td code { white-space: nowrap; }
+  .weak { color: var(--warn); font-weight: 600; } .good { color: var(--good); font-weight: 600; }
+  @media (max-width: 760px) { .doc { padding: 8px 16px 40px; } .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18 L10 8 L14 14 L20 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div><h1 data-g="h">工作原理与技术说明</h1><p class="sub" data-g="sub">#07 人与物图片轨迹溯源（跨摄像头）</p></div></div>
+  <nav class="actions"><button class="ghost" id="langBtn">EN</button><a class="primary" style="border-radius:999px;padding:8px 16px;color:#fff" href="/" data-g="back">返回演示</a></nav>
+</header>
+<main class="doc">
+  <section class="card"><h2 data-g="howT">工作原理</h2>
+    <svg class="pipe" viewBox="0 0 980 190" role="img" aria-label="pipeline">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker></defs>
+      <g font-size="13" text-anchor="middle" fill="#14161f">
+        <rect x="10" y="50" width="150" height="80" rx="14" fill="#eef0ff"/><text x="85" y="84" font-weight="700" data-g="p1">4 个摄像头</text><text x="85" y="104" fill="#5a6072" data-g="p1b">360 张抓拍图</text>
+        <rect x="200" y="50" width="160" height="80" rx="14" fill="#eef0ff"/><text x="280" y="84" font-weight="700" data-g="p2">YOLOX-s 检测</text><text x="280" y="104" fill="#5a6072" data-g="p2b">人 / 行李箱 / 背包 / 电动车</text>
+        <rect x="400" y="20" width="170" height="64" rx="14" fill="#fff" stroke="#c7cbf7"/><text x="485" y="48" font-weight="700" data-g="p3">紧贴裁剪 → CLIP 向量</text><text x="485" y="68" fill="#5a6072" data-g="p3b">整体外观（512 维）</text>
+        <rect x="400" y="100" width="170" height="64" rx="14" fill="#fff" stroke="#c7cbf7"/><text x="485" y="128" font-weight="700" data-g="p4">颜色布局</text><text x="485" y="148" fill="#5a6072" data-g="p4b">从头到脚 3×8 格，白平衡</text>
+        <rect x="610" y="50" width="170" height="80" rx="14" fill="#eef0ff"/><text x="695" y="84" font-weight="700" data-g="p5">相对判定</text><text x="695" y="104" fill="#5a6072" data-g="p5b">z 分 + 每个摄像头最像一张</text>
+        <rect x="820" y="50" width="150" height="80" rx="14" fill="#4f46e5"/><text x="895" y="84" font-weight="700" fill="#fff" data-g="p6">时间排序 → 轨迹</text><text x="895" y="104" fill="#dfe1ff" data-g="p6b">提示，人工复核</text>
+      </g>
+      <g stroke="#4f46e5" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M160 90H196"/><path d="M360 80L396 56"/><path d="M360 100L396 128"/><path d="M570 52L606 80"/><path d="M570 132L606 102"/><path d="M780 90H816"/></g>
+    </svg>
+    <p data-g="howP">不检测人脸、不提取人脸特征：只比对整个人（或物品）的外观和衣着颜色的位置。每次检索只是向量比对，模型和图库在启动时载入。</p>
+  </section>
+  <section class="card"><h2 data-g="accT">实测结果</h2><div id="acc"></div></section>
+  <section class="card"><h2 data-g="edgeT">边界测试</h2><p data-g="edgeP">把每个目标的查询图人为加上一种干扰，再去干净的图库里检索（32 次检索 × 每种情况）。</p><div id="edge"></div></section>
+  <div class="two">
+    <section class="card"><h2 data-g="codeT">代码地图</h2><div class="tableWrap" style="max-height:none"><table id="code"></table></div></section>
+    <section class="card"><h2 data-g="stackT">技术栈与许可证</h2><div class="tableWrap" style="max-height:none"><table id="stack"></table></div><p data-g="ai">在 AI 编码助手（Claude）协助下完成，代码均经测试。自研工具：检索自测器、边界测试器、街区平面图轨迹绘制、评审演示侧栏。</p></section>
+  </div>
+</main>
+<script src="/guide.js"></script>
+</body>
+</html>

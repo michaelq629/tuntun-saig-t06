@@ -5,7 +5,7 @@ import path from 'node:path';
 import { CDIM, LDIM, family, similarity } from './track.mjs';
 
 export function loadLibrary(dir) {
-  const { images, builtAt, ms } = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
+  const { images, builtAt, ms, vectors: kind } = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
   const vb = fs.readFileSync(path.join(dir, 'vectors.bin')), cb = fs.readFileSync(path.join(dir, 'colours.bin'));
   const lb = fs.readFileSync(path.join(dir, 'layouts.bin'));
   const V = new Float32Array(vb.buffer, vb.byteOffset, vb.byteLength / 4), C = new Float32Array(cb.buffer, cb.byteOffset, cb.byteLength / 4), LY = new Float32Array(lb.buffer, lb.byteOffset, lb.byteLength / 4);
@@ -16,7 +16,7 @@ export function loadLibrary(dir) {
     e.url = `/library/${e.file}`;
   }
   const cameras = JSON.parse(fs.readFileSync(path.join(dir, 'cameras.json'), 'utf8')).cameras;
-  return { images, cameras, builtAt, buildMs: ms, byId: new Map(images.map((e) => [e.id, e])) };
+  return { images, cameras, builtAt, buildMs: ms, tight: kind === 'tight', byId: new Map(images.map((e) => [e.id, e])) };
 }
 
 /**

@@ -122,8 +122,9 @@
    "time": "2026-12-18T15:17:06+08:00",
    "target": "T1",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a busy commercial pedestrian street with shop fronts and signboards in Wuhan. Time of day: afternoon sun with long shadows. In the foreground: a young child about 8 years old wearing a bright red hoodie, blue jeans and a yellow backpack; a teenage boy in a gray hoodie. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T1-2.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a busy commercial pedestrian street with shop fronts and signboards in Wuhan. Time of day: afternoon sun with long shadows. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T1-2.jpg",
+   "editOf": "T1-1.jpg"
   },
   {
    "id": "T1-3",
@@ -131,8 +132,9 @@
    "time": "2026-12-18T15:24:03+08:00",
    "target": "T1",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: afternoon sun with long shadows. In the foreground: a young child about 8 years old wearing a bright red hoodie, blue jeans and a yellow backpack; an elderly woman in a brown jacket. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T1-3.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: afternoon sun with long shadows. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T1-3.jpg",
+   "editOf": "T1-1.jpg"
   },
   {
    "id": "T1-4",
@@ -140,16 +142,18 @@
    "time": "2026-12-18T15:38:56+08:00",
    "target": "T1",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: afternoon sun with long shadows. In the foreground: a young child about 8 years old wearing a bright red hoodie, blue jeans and a yellow backpack; a man in a navy jacket and black trousers looking at a phone. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T1-4.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: afternoon sun with long shadows. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T1-4.jpg",
+   "editOf": "T1-1.jpg"
   },
   {
    "id": "D1",
    "camera": "C03",
    "time": "2026-12-18T15:52:24+08:00",
    "lookalikeOf": "T1",
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: afternoon sun with long shadows. In the foreground: a young child about 8 years old wearing a bright green hoodie, blue jeans and a yellow backpack; a teenage boy in a gray hoodie. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/D1.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: afternoon sun with long shadows. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible. Change exactly one thing: a young child about 8 years old wearing a bright green hoodie, blue jeans and a yellow backpack — keep everything else identical.",
+   "file": "images/D1.jpg",
+   "editOf": "T1-1.jpg"
   },
   {
    "id": "T2-1",
@@ -166,8 +170,9 @@
    "time": "2026-12-18T09:48:22+08:00",
    "target": "T2",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a busy commercial pedestrian street with shop fronts and signboards in Wuhan. Time of day: morning daylight. In the foreground: a woman in a long beige coat and black trousers pulling a large pink hard-shell rolling suitcase; a man in a black down jacket and blue jeans. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T2-2.jpg"
+   "prompt": "Show this exact same person and their rolling suitcase (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a busy commercial pedestrian street with shop fronts and signboards in Wuhan. Time of day: morning daylight. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T2-2.jpg",
+   "editOf": "T2-1.jpg"
   },
   {
    "id": "T2-3",
@@ -175,8 +180,9 @@
    "time": "2026-12-18T10:02:16+08:00",
    "target": "T2",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at the open plaza outside a metro station exit in a Chinese city, glass entrance canopy, railings and planters. Time of day: morning daylight. In the foreground: a woman in a long beige coat and black trousers pulling a large pink hard-shell rolling suitcase; a woman in a beige sweater and black trousers. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T2-3.jpg"
+   "prompt": "Show this exact same person and their rolling suitcase (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at the open plaza outside a metro station exit in a Chinese city, glass entrance canopy, railings and planters. Time of day: morning daylight. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T2-3.jpg",
+   "editOf": "T2-1.jpg"
   },
   {
    "id": "T2-4",
@@ -184,16 +190,18 @@
    "time": "2026-12-18T10:11:00+08:00",
    "target": "T2",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: morning daylight. In the foreground: a woman in a long beige coat and black trousers pulling a large pink hard-shell rolling suitcase; a woman in a gray long coat with a black handbag. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T2-4.jpg"
+   "prompt": "Show this exact same person and their rolling suitcase (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: morning daylight. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T2-4.jpg",
+   "editOf": "T2-1.jpg"
   },
   {
    "id": "D2",
    "camera": "C04",
    "time": "2026-12-18T10:54:10+08:00",
    "lookalikeOf": "T2",
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: morning daylight. In the foreground: a woman in a long beige coat and black trousers pulling a large blue hard-shell rolling suitcase; a woman in a beige sweater and black trousers. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/D2.jpg"
+   "prompt": "Show this exact same person and their rolling suitcase (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: morning daylight. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible. Change exactly one thing: a woman in a long beige coat and black trousers pulling a large blue hard-shell rolling suitcase — keep everything else identical.",
+   "file": "images/D2.jpg",
+   "editOf": "T2-1.jpg"
   },
   {
    "id": "T3-1",
@@ -210,8 +218,9 @@
    "time": "2026-12-18T11:33:30+08:00",
    "target": "T3",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at the open plaza outside a metro station exit in a Chinese city, glass entrance canopy, railings and planters. Time of day: midday, bright overcast light. In the foreground: a man wearing a dark green jacket, gray trousers, a black baseball cap and a black backpack; an elderly woman in a brown jacket. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T3-2.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at the open plaza outside a metro station exit in a Chinese city, glass entrance canopy, railings and planters. Time of day: midday, bright overcast light. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T3-2.jpg",
+   "editOf": "T3-1.jpg"
   },
   {
    "id": "T3-3",
@@ -219,8 +228,9 @@
    "time": "2026-12-18T11:43:09+08:00",
    "target": "T3",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a busy commercial pedestrian street with shop fronts and signboards in Wuhan. Time of day: midday, bright overcast light. In the foreground: a man wearing a dark green jacket, gray trousers, a black baseball cap and a black backpack; a woman in a gray long coat with a black handbag. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T3-3.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a busy commercial pedestrian street with shop fronts and signboards in Wuhan. Time of day: midday, bright overcast light. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T3-3.jpg",
+   "editOf": "T3-1.jpg"
   },
   {
    "id": "T3-4",
@@ -228,16 +238,18 @@
    "time": "2026-12-18T11:56:54+08:00",
    "target": "T3",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: midday, bright overcast light. In the foreground: a man wearing a dark green jacket, gray trousers, a black baseball cap and a black backpack; a woman in a beige sweater and black trousers. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T3-4.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: midday, bright overcast light. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T3-4.jpg",
+   "editOf": "T3-1.jpg"
   },
   {
    "id": "D3",
    "camera": "C03",
    "time": "2026-12-18T12:21:22+08:00",
    "lookalikeOf": "T3",
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: midday, bright overcast light. In the foreground: a man wearing a dark red jacket, gray trousers, a black baseball cap and a black backpack; a woman in a gray long coat with a black handbag. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/D3.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: midday, bright overcast light. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible. Change exactly one thing: a man wearing a dark red jacket, gray trousers, a black baseball cap and a black backpack — keep everything else identical.",
+   "file": "images/D3.jpg",
+   "editOf": "T3-1.jpg"
   },
   {
    "id": "T4-1",
@@ -254,8 +266,9 @@
    "time": "2026-12-18T08:25:13+08:00",
    "target": "T4",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: early morning, soft cool light. In the foreground: an elderly man wearing a navy blue down jacket, brown trousers and a gray knit beanie, walking slowly with a walking cane; a woman in a beige sweater and black trousers. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T4-2.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: early morning, soft cool light. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T4-2.jpg",
+   "editOf": "T4-1.jpg"
   },
   {
    "id": "T4-3",
@@ -263,8 +276,9 @@
    "time": "2026-12-18T08:33:57+08:00",
    "target": "T4",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: early morning, soft cool light. In the foreground: an elderly man wearing a navy blue down jacket, brown trousers and a gray knit beanie, walking slowly with a walking cane; a teenage boy in a gray hoodie. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T4-3.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: early morning, soft cool light. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T4-3.jpg",
+   "editOf": "T4-1.jpg"
   },
   {
    "id": "T4-4",
@@ -272,16 +286,18 @@
    "time": "2026-12-18T08:39:51+08:00",
    "target": "T4",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at the open plaza outside a metro station exit in a Chinese city, glass entrance canopy, railings and planters. Time of day: early morning, soft cool light. In the foreground: an elderly man wearing a navy blue down jacket, brown trousers and a gray knit beanie, walking slowly with a walking cane; an elderly woman in a brown jacket. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T4-4.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at the open plaza outside a metro station exit in a Chinese city, glass entrance canopy, railings and planters. Time of day: early morning, soft cool light. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T4-4.jpg",
+   "editOf": "T4-1.jpg"
   },
   {
    "id": "D4",
    "camera": "C03",
    "time": "2026-12-18T09:45:23+08:00",
    "lookalikeOf": "T4",
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: morning daylight. In the foreground: an elderly man wearing a light gray down jacket, brown trousers and a gray knit beanie, walking slowly with a walking cane; a man in a black down jacket and blue jeans. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/D4.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: morning daylight. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible. Change exactly one thing: an elderly man wearing a light gray down jacket, brown trousers and a gray knit beanie, walking slowly with a walking cane — keep everything else identical.",
+   "file": "images/D4.jpg",
+   "editOf": "T4-1.jpg"
   },
   {
    "id": "T5-1",
@@ -298,8 +314,9 @@
    "time": "2026-12-18T13:21:57+08:00",
    "target": "T5",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: midday, bright overcast light. In the foreground: a teenage girl wearing a purple down jacket, a black skirt with black tights and a white crossbody bag; an elderly woman in a brown jacket. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T5-2.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: midday, bright overcast light. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T5-2.jpg",
+   "editOf": "T5-1.jpg"
   },
   {
    "id": "T5-3",
@@ -307,8 +324,9 @@
    "time": "2026-12-18T13:32:10+08:00",
    "target": "T5",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a busy commercial pedestrian street with shop fronts and signboards in Wuhan. Time of day: midday, bright overcast light. In the foreground: a teenage girl wearing a purple down jacket, a black skirt with black tights and a white crossbody bag; a man in a navy jacket and black trousers looking at a phone. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T5-3.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a busy commercial pedestrian street with shop fronts and signboards in Wuhan. Time of day: midday, bright overcast light. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T5-3.jpg",
+   "editOf": "T5-1.jpg"
   },
   {
    "id": "T5-4",
@@ -316,16 +334,18 @@
    "time": "2026-12-18T13:39:18+08:00",
    "target": "T5",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at the open plaza outside a metro station exit in a Chinese city, glass entrance canopy, railings and planters. Time of day: midday, bright overcast light. In the foreground: a teenage girl wearing a purple down jacket, a black skirt with black tights and a white crossbody bag; a man in a black down jacket and blue jeans. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T5-4.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at the open plaza outside a metro station exit in a Chinese city, glass entrance canopy, railings and planters. Time of day: midday, bright overcast light. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T5-4.jpg",
+   "editOf": "T5-1.jpg"
   },
   {
    "id": "D5",
    "camera": "C02",
    "time": "2026-12-18T13:54:48+08:00",
    "lookalikeOf": "T5",
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a busy commercial pedestrian street with shop fronts and signboards in Wuhan. Time of day: midday, bright overcast light. In the foreground: a teenage girl wearing an orange down jacket, a black skirt with black tights and a white crossbody bag; a woman in a gray long coat with a black handbag. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/D5.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a busy commercial pedestrian street with shop fronts and signboards in Wuhan. Time of day: midday, bright overcast light. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible. Change exactly one thing: a teenage girl wearing an orange down jacket, a black skirt with black tights and a white crossbody bag — keep everything else identical.",
+   "file": "images/D5.jpg",
+   "editOf": "T5-1.jpg"
   },
   {
    "id": "T6-1",
@@ -342,8 +362,9 @@
    "time": "2026-12-18T16:44:32+08:00",
    "target": "T6",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at the open plaza outside a metro station exit in a Chinese city, glass entrance canopy, railings and planters. Time of day: dusk, sunset glow, street lights just turned on. In the foreground: a man in an orange hoodie and blue jeans riding a white electric bike (e-bike) with a black basket at the front; a woman in a beige sweater and black trousers. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T6-2.jpg"
+   "prompt": "Show this exact same rider and the e-bike (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at the open plaza outside a metro station exit in a Chinese city, glass entrance canopy, railings and planters. Time of day: dusk, sunset glow, street lights just turned on. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T6-2.jpg",
+   "editOf": "T6-1.jpg"
   },
   {
    "id": "T6-3",
@@ -351,8 +372,9 @@
    "time": "2026-12-18T16:54:39+08:00",
    "target": "T6",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: dusk, sunset glow, street lights just turned on. In the foreground: a man in an orange hoodie and blue jeans riding a white electric bike (e-bike) with a black basket at the front; a woman in a gray long coat with a black handbag. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T6-3.jpg"
+   "prompt": "Show this exact same rider and the e-bike (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: dusk, sunset glow, street lights just turned on. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T6-3.jpg",
+   "editOf": "T6-1.jpg"
   },
   {
    "id": "T6-4",
@@ -360,16 +382,18 @@
    "time": "2026-12-18T17:02:09+08:00",
    "target": "T6",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: dusk, sunset glow, street lights just turned on. In the foreground: a man in an orange hoodie and blue jeans riding a white electric bike (e-bike) with a black basket at the front; a woman in a beige sweater and black trousers. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T6-4.jpg"
+   "prompt": "Show this exact same rider and the e-bike (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: dusk, sunset glow, street lights just turned on. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T6-4.jpg",
+   "editOf": "T6-1.jpg"
   },
   {
    "id": "D6",
    "camera": "C04",
    "time": "2026-12-18T17:24:32+08:00",
    "lookalikeOf": "T6",
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: dusk, sunset glow, street lights just turned on. In the foreground: a man in a blue hoodie and blue jeans riding a white electric bike (e-bike) with a black basket at the front; an elderly woman in a brown jacket. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/D6.jpg"
+   "prompt": "Show this exact same rider and the e-bike (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: dusk, sunset glow, street lights just turned on. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible. Change exactly one thing: a man in a blue hoodie and blue jeans riding a white electric bike (e-bike) with a black basket at the front — keep everything else identical.",
+   "file": "images/D6.jpg",
+   "editOf": "T6-1.jpg"
   },
   {
    "id": "T7-1",
@@ -386,8 +410,9 @@
    "time": "2026-12-18T18:47:17+08:00",
    "target": "T7",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: night, lit by street lamps and shop lights. In the foreground: a woman wearing a long white coat, black trousers and carrying a red leather handbag; a man in a navy jacket and black trousers looking at a phone. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T7-2.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: night, lit by street lamps and shop lights. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T7-2.jpg",
+   "editOf": "T7-1.jpg"
   },
   {
    "id": "T7-3",
@@ -395,8 +420,9 @@
    "time": "2026-12-18T18:56:28+08:00",
    "target": "T7",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: night, lit by street lamps and shop lights. In the foreground: a woman wearing a long white coat, black trousers and carrying a red leather handbag; an elderly woman in a brown jacket. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T7-3.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a city crosswalk at a road intersection with traffic lights, cars waiting, electric scooters in the bike lane. Time of day: night, lit by street lamps and shop lights. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T7-3.jpg",
+   "editOf": "T7-1.jpg"
   },
   {
    "id": "T7-4",
@@ -404,16 +430,18 @@
    "time": "2026-12-18T19:09:54+08:00",
    "target": "T7",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a busy commercial pedestrian street with shop fronts and signboards in Wuhan. Time of day: night, lit by street lamps and shop lights. In the foreground: a woman wearing a long white coat, black trousers and carrying a red leather handbag; a teenage boy in a gray hoodie. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T7-4.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a busy commercial pedestrian street with shop fronts and signboards in Wuhan. Time of day: night, lit by street lamps and shop lights. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T7-4.jpg",
+   "editOf": "T7-1.jpg"
   },
   {
    "id": "D7",
    "camera": "C04",
    "time": "2026-12-18T19:21:05+08:00",
    "lookalikeOf": "T7",
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: night, lit by street lamps and shop lights. In the foreground: a woman wearing a long black coat, black trousers and carrying a red leather handbag; a man in a black down jacket and blue jeans. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/D7.jpg"
+   "prompt": "Show this exact same person (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: night, lit by street lamps and shop lights. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible. Change exactly one thing: a woman wearing a long black coat, black trousers and carrying a red leather handbag — keep everything else identical.",
+   "file": "images/D7.jpg",
+   "editOf": "T7-1.jpg"
   },
   {
    "id": "T8-1",
@@ -430,8 +458,9 @@
    "time": "2026-12-18T10:44:38+08:00",
    "target": "T8",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a busy commercial pedestrian street with shop fronts and signboards in Wuhan. Time of day: morning daylight. In the foreground: a man in a black leather jacket and light beige trousers pulling a silver rolling suitcase; a woman in a gray long coat with a black handbag. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T8-2.jpg"
+   "prompt": "Show this exact same person and their rolling suitcase (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a busy commercial pedestrian street with shop fronts and signboards in Wuhan. Time of day: morning daylight. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T8-2.jpg",
+   "editOf": "T8-1.jpg"
   },
   {
    "id": "T8-3",
@@ -439,8 +468,9 @@
    "time": "2026-12-18T10:55:12+08:00",
    "target": "T8",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: morning daylight. In the foreground: a man in a black leather jacket and light beige trousers pulling a silver rolling suitcase; a woman in a gray long coat with a black handbag. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T8-3.jpg"
+   "prompt": "Show this exact same person and their rolling suitcase (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at a bus stop on a tree-lined city road, a bus shelter and a sidewalk with plane trees. Time of day: morning daylight. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T8-3.jpg",
+   "editOf": "T8-1.jpg"
   },
   {
    "id": "T8-4",
@@ -448,16 +478,20 @@
    "time": "2026-12-18T11:07:57+08:00",
    "target": "T8",
    "query": false,
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at the open plaza outside a metro station exit in a Chinese city, glass entrance canopy, railings and planters. Time of day: morning daylight. In the foreground: a man in a black leather jacket and light beige trousers pulling a silver rolling suitcase; a woman in a beige sweater and black trousers. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/T8-4.jpg"
+   "prompt": "Show this exact same person and their rolling suitcase (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at the open plaza outside a metro station exit in a Chinese city, glass entrance canopy, railings and planters. Time of day: morning daylight. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible.",
+   "file": "images/T8-4.jpg",
+   "editOf": "T8-1.jpg"
   },
   {
    "id": "D8",
    "camera": "C01",
    "time": "2026-12-18T11:54:39+08:00",
    "lookalikeOf": "T8",
-   "prompt": "Fixed security camera view from about 4 meters high, wide angle, looking down at the open plaza outside a metro station exit in a Chinese city, glass entrance canopy, railings and planters. Time of day: midday, bright overcast light. In the foreground: a man in a brown leather jacket and light beige trousers pulling a silver rolling suitcase; a woman in a beige sweater and black trousers. A few other pedestrians small in the background in dark neutral clothes. People seen at a distance, faces small and not clearly visible. Realistic CCTV-like photo, slightly grainy, no text, no timestamp overlay, no logos.",
-   "file": "images/D8.jpg"
+   "prompt": "Show this exact same person and their rolling suitcase (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at the open plaza outside a metro station exit in a Chinese city, glass entrance canopy, railings and planters. Time of day: midday, bright overcast light. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. No text overlay, no timestamp, no watermark, no logos added. Realistic CCTV-like photo, slightly grainy, faces small and not clearly visible. Change exactly one thing: a man in a brown leather jacket and light beige trousers pulling a silver rolling suitcase — keep everything else identical.",
+   "file": "images/D8.jpg",
+   "editOf": "T8-1.jpg"
   }
- ]
+ ],
+ "version": 2,
+ "note": "Sightings 2-4 and decoys are edits of each target's first sighting (consistent identity across cameras)."
 }

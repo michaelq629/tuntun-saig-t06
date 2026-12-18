@@ -16,7 +16,7 @@ const I18N = {
   step3: ['轨迹', 'Trajectory'], mapHint: ['街区平面图（示意）：圆点是摄像头，数字是被拍到的先后顺序，箭头是推断的去向。', 'Street plan (schematic): dots are cameras, numbers are the order of sightings, arrows the inferred route.'],
   timeline: ['时间线', 'Timeline'], timelineHint: ['按拍摄时间排序 · 点图片放大 · 每一条都需人工复核', 'Sorted by capture time · click to enlarge · every item needs human review'],
   noResult: ['选好目标后点“查轨迹”', 'Pick a target, then press “Track”'], accTitle: ['准确率自测', 'Accuracy self-test'],
-  skip: ['跳过', 'Skip'], next: ['下一步', 'Next'], readme: ['说明文档', 'README'],
+  guide: ['工作原理', 'How it works'], skip: ['跳过', 'Skip'], next: ['下一步', 'Next'], readme: ['说明文档', 'README'],
   thTip: ['严格度 z：一张抓拍图要比“图库里平均一张图”的相似度高出几个标准差，才算命中（每个摄像头只取最像的一张）。越高越严格：误报少，但可能漏掉。默认值来自自测。接近但没过线的收在“可能相关”里。', 'Strictness z: how many standard deviations above the average snapshot a match must score to count (best match per camera only). Higher = fewer false hits, may miss some. Default comes from the self-test. Near misses go to “Possibly related”.'],
 };
 function applyLang() {
@@ -77,8 +77,11 @@ function renderDemos() {
   for (const d of meta.demos) {
     const b = el('button', { class: 'demo', 'data-target': d.target, onclick: () => { document.querySelectorAll('.demo').forEach((x) => x.classList.remove('on')); b.classList.add('on'); selectImage({ id: d.image, url: d.url, w: d.w, h: d.h, regions: null }, d.region); } },
       crop(d.url, d.box, d.w, d.h, 96, 128), el('span', {}, `${d.target} · ${lang === 'en' ? kindName(d.kind === 'ebike' ? 'bicycle' : d.kind) : d.zh}`));
-    b.querySelector('.crop').style.width = '100%'; b.querySelector('.crop').style.height = 'auto';
+    if (target && target.image === d.image) b.classList.add('on');
     box.append(b);
+    // size the crop to the card's real width so the target stays centred at every screen size
+    const W = Math.max(60, b.clientWidth - 12), H = Math.round(W * 4 / 3);
+    b.replaceChild(crop(d.url, d.box, d.w, d.h, W, H), b.querySelector('.crop'));
   }
 }
 async function loadBrowse() {
@@ -250,8 +253,8 @@ function renderSheet() {
     L(`自测最慢一次：${s.maxMs.toFixed(0)} ms（服务器端，${meta.regions} 个区域）`, `Slowest self-test search: ${s.maxMs.toFixed(0)} ms (server, ${meta.regions} regions)`), L('演示这一步', 'Demo this step'), async () => { closeSheet(); await demoTarget('T6'); $('#stats').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   rub(L('4 · 只用外观特征，未用人脸', '4 · Appearance only, no face'), L('15 分', '15 pts'), L('特征 = 整个人（或物品）的裁剪图向量 + 上身/下身衣着颜色直方图。不检测人脸、不提取人脸特征、不做身份比对；抓拍图里人脸只有十几个像素。点“演示”：追踪的是背影与衣着，悬停相似度可看到拆分。', 'Features = whole-body (or object) crop embedding + upper/lower clothing colour histograms. No face detection, no face features, no identity matching. Hover a similarity to see the breakdown.'),
     L('模型：YOLOX-s（只用于框出行人/行李箱/背包/电动车）+ Chinese-CLIP ViT-B/16 图像编码器，均 Apache-2.0，ONNX Runtime 本地 CPU 运行', 'Models: YOLOX-s (boxes for person / suitcase / bag / e-bike only) + Chinese-CLIP ViT-B/16 image encoder, both Apache-2.0, ONNX Runtime on local CPU'), L('演示这一步', 'Demo this step'), async () => { closeSheet(); await demoTarget('T4'); const sc = document.querySelector('.tl:not(.q) .score'); if (sc) { sc.scrollIntoView({ behavior: 'smooth', block: 'center' }); sc.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })); } });
-  rub(L('5 · 说明完整', '5 · Documentation'), L('10 分', '10 pts'), L('一页说明：模型、许可证、数据来源（AI 生成）、准确率自测、硬件要求和运行方法。', 'One-page README: models, licences, data source (AI-generated), self-test accuracy, hardware and how to run.'),
-    null, L('打开说明', 'Open README'), () => window.open('/README.md', '_blank'));
+  rub(L('5 · 说明完整', '5 · Documentation'), L('10 分', '10 pts'), L('“工作原理”页：流程图、实测结果、边界测试、代码地图、技术栈与许可证；GitHub README 写明运行方法和硬件要求。', 'The “How it works” page: pipeline, measured results, edge cases, code map, stack and licences; the GitHub README covers running and hardware.'),
+    null, L('打开工作原理', 'Open How it works'), () => window.open('/guide', '_blank'));
 }
 
 // ---- tour ----
@@ -276,6 +279,7 @@ $('#tourBtn').onclick = () => { tourI = 0; tourStep(); };
 
 $('#langBtn').onclick = () => { lang = lang === 'en' ? 'zh' : 'en'; try { localStorage.setItem('t07lang', lang); } catch {} applyLang(); renderDemos(); renderAcc(); if (last) renderResult(); else drawMap([]); if ($('#browseGrid').children.length) loadBrowse(); if (target) setTarget(target); if ($('#sheet').classList.contains('open')) renderSheet(); };
 
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => meta && renderDemos(), 150); });
 (async () => {
   applyLang();
   meta = await api('/api/meta');

@@ -94,9 +94,10 @@ export function colourSim(a, ao, b, bo) {
 }
 
 /** Index one decoded image: regions, CLIP vectors (regions x 512) and colour signatures (regions x CDIM). */
-export async function indexRegions(img, regions) {
+export async function indexRegions(img, regions, { tight = false } = {}) {
   const gain = whiteBalance(img);
-  const vecs = await embedRegions(img, regions.map((r) => squareBox(r.box)));
+  // tight: the box only, letterboxed on grey (what the index uses after scripts/reindex.mjs); else #09's square crop
+  const vecs = tight ? await embedTight(img, regions.map((r) => r.box)) : await embedRegions(img, regions.map((r) => squareBox(r.box)));
   return { vectors: Float32Array.from(vecs.flatMap((v) => [...v])), colours: Float32Array.from(regions.flatMap((r) => [...colours(img, r.box, gain)])), layouts: Float32Array.from(regions.flatMap((r) => [...layout(img, r.box, gain)])) };
 }
 
@@ -151,4 +152,16 @@ export function layoutSim(a, ao, b, bo) {
     s += Math.exp(-best / 25);
   }
   return s / (LW * LH);
+}
+
+/** Tight-crop CLIP vectors for boxes (see tightTensor), batched. */
+export async function embedTight(img, boxes) {
+  const s = await load(), S = 224, out = [];
+  for (let b0 = 0; b0 < boxes.length; b0 += 8) {
+    const batch = boxes.slice(b0, b0 + 8), x = new Float32Array(batch.length * 3 * S * S);
+    batch.forEach((box, k) => x.set(tightTensor(img, box), k * 3 * S * S));
+    const res = await s.vision.run({ pixel_values: new ort.Tensor('float32', x, [batch.length, 3, S, S]) });
+    for (let k = 0; k < batch.length; k++) { const v = Float32Array.from(res.image_embeds.data.subarray(k * 512, (k + 1) * 512)); let q = 0; for (const a of v) q += a * a; q = Math.sqrt(q) || 1; out.push(v.map((a) => a / q)); }
+  }
+  return out;
 }

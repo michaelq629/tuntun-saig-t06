@@ -92,6 +92,7 @@ const routes = {
     const cam = url.searchParams.get('camera');
     return { images: lib.images.filter((e) => !cam || e.camera === cam).sort((a, b) => a.time.localeCompare(b.time)).map(pub) };
   },
+  'GET /api/edge': () => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'eval/edge.json'), 'utf8')); } catch { return { rows: [] }; } },
   'POST /api/track': async (req) => runTrack(await json(req)),
   'POST /api/upload': async (req) => {
     const buf = await readBody(req, 20e6);
@@ -99,7 +100,7 @@ const routes = {
     const img = decode(buf);
     const regions = await detect(img, { minHeight: 0.05 });
     if (!regions.length) throw Object.assign(new Error('图中没有检测到行人或行李箱 / 背包 / 电动车，请换一张'), { code: 422 });
-    const { vectors, colours, layouts } = await indexRegions(img, regions);
+    const { vectors, colours, layouts } = await indexRegions(img, regions, { tight: lib.tight });
     const id = crypto.randomBytes(6).toString('hex');
     const url = `data:${buf[0] === 0xff ? 'image/jpeg' : 'image/png'};base64,${buf.toString('base64')}`;
     uploads.set(id, { regions, vectors, colours, layouts, w: img.w, h: img.h, url });
@@ -121,7 +122,7 @@ const server = http.createServer(async (req, res) => {
     if (p.startsWith('/library/images/')) return file(res, inside(path.join(LIBRARY, 'images'), p.slice('/library/images/'.length)) || '', 'public, max-age=86400');
     if (p === '/README.md') return file(res, path.join(ROOT, 'README.md'));
     if (p.startsWith('/shots/')) return file(res, inside(path.join(ROOT, 'shots'), p.slice(7)) || '');
-    const f = inside(path.join(ROOT, 'public'), p === '/' ? 'index.html' : p.slice(1));
+    const f = inside(path.join(ROOT, 'public'), p === '/' ? 'index.html' : p === '/guide' ? 'guide.html' : p.slice(1));
     return file(res, f || '');
   } catch (err) {
     send(res, err.code || 500, { error: String(err.message || err) });

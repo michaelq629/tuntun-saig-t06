@@ -41,7 +41,7 @@ main { max-width: 1360px; margin: 0 auto; padding: 16px 32px 40px; display: grid
 .demos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .demo { background: #f7f8fc; border-radius: 14px; padding: 6px; text-align: left; color: var(--ink); border: 2px solid transparent; }
 .demo.on { border-color: var(--accent); background: var(--accent-soft); }
-.demo .crop { width: 100%; aspect-ratio: 3/4; border-radius: 10px; }
+.demo .crop { border-radius: 10px; }
 .demo span { display: block; font-size: 11.5px; line-height: 1.35; padding: 5px 2px 1px; color: var(--ink-2); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .crop { background-repeat: no-repeat; background-color: #e9ebf2; }
 
