@@ -1,0 +1,617 @@
+{
+  "id": "0EfomWkb6W59rSz2sO2-Mg",
+  "company": "Lakeside Coffee",
+  "createdAt": "2026-12-18T04:54:14.553Z",
+  "startedAt": null,
+  "answers": {
+    "business": "Lakeside Coffee, 8 specialty coffee shops in Wuhan.",
+    "team": "About 70 people, mostly baristas, 6 in the office.",
+    "customers": "Office workers and students, walk-in and Meituan delivery.",
+    "timesink": "Store managers spend hours on staff schedules and on daily inventory orders.",
+    "volume": "Schedules every week for 8 stores, about 3 hours each. Inventory orders every day, 30 minutes per store.",
+    "tools": "Excel for schedules, a POS system from 客如云, WeCom.",
+    "tried": "Not yet.",
+    "limits": "Nothing special.",
+    "budget": "¥30k–100k",
+    "people": "No tech staff."
+  },
+  "budget": 100000,
+  "answered": 10,
+  "schedule": {
+    "industry": "咖啡连锁店",
+    "daysPerMonth": 30,
+    "open": "07:00",
+    "close": "22:00",
+    "peak": "回答里没提到，请确认",
+    "fromAnswers": false,
+    "basis": "餐饮零售常见作息，按门店每天营业时间计算"
+  },
+  "summary": "Lakeside Coffee在武汉有8家门店，共70人左右，主要是一线baristas，办公室6人。目前完全没有用过AI工具。店长每周做排班表、每天做库存订单，这两件事占了最多时间。",
+  "strengths": [
+    "公司已用客如云POS系统和企业微信，数据有一定电子化基础",
+    "办公室人员少但门店分布集中，便于先在一个门店试点"
+  ],
+  "gaps": [
+    "店长每周花时间做8家门店排班表",
+    "店长每天花时间做8家门店库存订单"
+  ],
+  "agents": [
+    {
+      "name": "排班助手",
+      "oneLiner": "根据历史排班和门店需求，生成每周排班表初稿。",
+      "pain": "Store managers spend hours on staff schedules",
+      "users": "店长和办公室行政",
+      "steps": [
+        "店长把上周排班Excel和本周预计客流发给智能体",
+        "智能体按历史规律生成新排班表",
+        "智能体标出需要人工调整的缺口",
+        "店长检查后确认最终版"
+      ],
+      "connects": [
+        "Excel"
+      ],
+      "human": "店长检查排班表并确认最终版",
+      "mvp": "先处理一家门店的每周排班，用Excel文件输入输出",
+      "notNow": "不直接修改客如云系统里的排班，也不做跨门店自动调班",
+      "successCheck": "拿最近的真实案例重跑，数一数多少个不用改就能用，通过标准在需求说明里约定",
+      "risks": [
+        "排班规则每个门店略有不同，先让店长确认智能体生成的规则是否匹配"
+      ],
+      "load": {
+        "perDay": 1.1,
+        "days": 4,
+        "start": "09:00",
+        "end": "18:00",
+        "basis": "依据回答“Schedules every week for 8 stores”：每周8次 ÷ 每周7个工作日（每月30天 ÷ 4.33周）= 每天约1.1次。",
+        "fromAnswers": true
+      },
+      "sop": {
+        "owner": "办公室行政",
+        "prep": [
+          "最近8周的排班Excel",
+          "每家门店的固定规则如最小值班人数"
+        ],
+        "pilot": "先让一小部分员工在日常工作中试用"
+      },
+      "testSize": 20,
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "none",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 4,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "Excel",
+              "access": "export"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4,
+          8
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          3500,
+          14500
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          143
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              1,
+              1
+            ],
+            "how": "每月4次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.05元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "库存订单助手",
+      "oneLiner": "根据昨天销售和当前库存，生成今日补货订单初稿。",
+      "pain": "on daily inventory orders",
+      "users": "店长",
+      "steps": [
+        "店长把昨天POS销售记录和当前库存Excel发给智能体",
+        "智能体按安全库存规则算出建议订货量",
+        "智能体列出需要确认的异常商品",
+        "店长审核后发给供应商"
+      ],
+      "connects": [
+        "客如云POS",
+        "Excel"
+      ],
+      "human": "店长审核订单数量和异常项",
+      "mvp": "先处理一家门店的日常饮料和食品库存，用Excel和POS导出文件",
+      "notNow": "不直接对接供应商下单系统，也不处理设备耗材",
+      "successCheck": "用最近两周的历史销售和库存记录重跑，检查建议订单与实际订单的匹配度",
+      "risks": [
+        "不同门店的订货偏好不同，需先收集各店常用供应商清单"
+      ],
+      "load": {
+        "perDay": 8,
+        "days": 30,
+        "start": "06:00",
+        "end": "10:00",
+        "basis": "依据回答“Inventory orders every day, 30 minutes per store”：每天8次。",
+        "fromAnswers": true
+      },
+      "sop": {
+        "owner": "店长",
+        "prep": [
+          "最近30天的POS销售导出文件",
+          "各门店当前库存模板"
+        ],
+        "pilot": "先让一小部分员工在日常工作中试用"
+      },
+      "testSize": 80,
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "客如云",
+            "access": "export"
+          },
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 240,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把客如云的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "客如云",
+              "access": "export"
+            }
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "Excel",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4500,
+          18000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          3,
+          148
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              3,
+              6
+            ],
+            "how": "每月240次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 2.88元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "排班优化助手",
+      "oneLiner": "在排班助手基础上，汇总多门店反馈并优化下周模板。",
+      "pain": "Schedules every week for 8 stores, about 3 hours each",
+      "users": "办公室行政和店长",
+      "steps": [
+        "收集各店对本周排班的反馈",
+        "智能体汇总常见问题并提出下周调整建议",
+        "生成优化后的排班模板",
+        "行政审核后发给所有店长"
+      ],
+      "connects": [
+        "Excel"
+      ],
+      "human": "办公室行政审核优化建议",
+      "mvp": "仅处理排班反馈汇总和模板优化，不涉及实时调整",
+      "notNow": "不直接生成全8家门店同时排班，也不接入客如云排班模块",
+      "successCheck": "对比优化前后的店长修改次数，看修改量是否减少",
+      "risks": [
+        "反馈内容可能不规范，需先统一反馈表格格式"
+      ],
+      "load": {
+        "perDay": 1.1,
+        "days": 4,
+        "start": "14:00",
+        "end": "18:00",
+        "basis": "依据回答“Schedules every week for 8 stores”：每周8次 ÷ 每周7个工作日（每月30天 ÷ 4.33周）= 每天约1.1次。",
+        "fromAnswers": true
+      },
+      "sop": {
+        "owner": "办公室行政",
+        "prep": [
+          "排班反馈收集表格",
+          "历史排班Excel"
+        ],
+        "pilot": "让全部店长在第3周开始使用优化模板"
+      },
+      "testSize": 20,
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 4,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "Excel",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          143
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              1,
+              1
+            ],
+            "how": "每月4次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.05元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    "预算在3万到10万之间，第1个智能体用零代码搭建",
+    "公司没有技术人员，所有智能体都用零代码平台",
+    "客如云POS数据通过导出Excel使用，尚未确认是否有接口",
+    "门店作息按餐饮常见时间假设，需确认实际营业时间和最忙时段",
+    "排班和库存规则以历史Excel为准，需提供最近数据让智能体学习"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 3661,
+    "tokensOut": 1569,
+    "ms": 8385,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [
+      "[数字无出处] 先让2家门店的店长试用",
+      "[数字无出处] 拿最近4周历史排班重跑，数一数多少个班次不用改就能用",
+      "[数字无出处] 先在2家门店试运行每日订单"
+    ],
+    "tidied": 1
+  }
+}

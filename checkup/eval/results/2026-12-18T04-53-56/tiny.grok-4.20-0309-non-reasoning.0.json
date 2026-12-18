@@ -1,0 +1,536 @@
+{
+  "id": "gTEAgPA9YwFVcLdq4g7TCg",
+  "company": "一个3人的平面设计工作室",
+  "createdAt": "2026-12-18T04:54:13.929Z",
+  "startedAt": null,
+  "answers": {
+    "business": "一个3人的平面设计工作室，给餐饮店做菜单、海报和门头设计。",
+    "team": "3个人，我和两个设计师。",
+    "customers": "餐饮店老板，都是微信联系，靠熟人介绍。",
+    "timesink": "跟客户来回沟通改稿，还有写报价和合同。",
+    "volume": "每个月大概15个单子，每单沟通加改稿要来回十几次。",
+    "tools": "微信、Photoshop、WPS。",
+    "tried": "用过即梦和豆包做图找灵感。",
+    "limits": "没有。",
+    "budget": "5000块以内。",
+    "people": "没有技术人员，我自己会一点电脑。"
+  },
+  "budget": 5000,
+  "answered": 10,
+  "schedule": {
+    "industry": "平面设计服务",
+    "daysPerMonth": 22,
+    "open": "09:00",
+    "close": "18:00",
+    "peak": "回答里没提到，请确认",
+    "fromAnswers": false,
+    "basis": "设计工作室常见单班作息，回答里未说明"
+  },
+  "summary": "公司有3个人，您和两位设计师，主要为餐饮店老板提供菜单、海报和门头设计服务。客户全部通过微信联系，靠熟人介绍。目前每月处理约15个单子，每单需要来回沟通改稿十几次，同时还要写报价和合同，这些工作占用大量时间。公司已用即梦和豆包做图找灵感，但尚未用于沟通和合同环节。",
+  "strengths": [
+    "每月15个单子数量稳定，便于先做一个单据处理流程",
+    "已使用豆包等大模型，团队接受度较高"
+  ],
+  "gaps": [
+    "跟客户来回沟通改稿耗时多，每单十几次",
+    "写报价和合同属于重复工作，占用设计师时间"
+  ],
+  "agents": [
+    {
+      "name": "微信沟通助手",
+      "oneLiner": "把客户在微信里提的修改意见整理成清晰列表，供设计师快速处理。",
+      "pain": "跟客户来回沟通改稿",
+      "users": "您和两位设计师",
+      "steps": [
+        "员工把客户微信聊天记录复制到企业微信机器人",
+        "智能体用豆包提取修改意见并分类列出",
+        "生成修改要点表格并附原图提醒",
+        "设计师确认后按表修改设计稿"
+      ],
+      "connects": [
+        "微信"
+      ],
+      "human": "设计师在修改设计稿前检查整理后的修改列表",
+      "mvp": "先处理菜单和海报两类设计的修改意见，只用微信聊天记录",
+      "notNow": "不直接在客户微信里自动回复，不处理门头设计修改",
+      "successCheck": "拿最近的真实案例重跑，数一数多少个不用改就能用，通过标准在需求说明里约定",
+      "risks": [
+        "客户表述模糊导致提取不准，应对方法是让设计师补充说明后再跑"
+      ],
+      "load": {
+        "perDay": 0.7,
+        "days": 22,
+        "start": "09:00",
+        "end": "18:00",
+        "basis": "依据回答“每个月大概15个单子，每单沟通加改稿要来回十几次”：每月15次 ÷ 每月运行22天 = 每天约0.7次。",
+        "fromAnswers": true
+      },
+      "sop": {
+        "owner": "您",
+        "prep": [
+          "最近3个月的客户微信聊天记录示例",
+          "企业微信群或机器人配置权限"
+        ],
+        "pilot": "您和两位设计师先在内部群里试用处理新单子"
+      },
+      "testSize": 20,
+      "scope": {
+        "platform": "diy",
+        "complexity": "simple",
+        "integrations": [],
+        "knowledgeDocs": "none",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 15,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          3.5,
+          7
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          0,
+          0
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          50
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              1,
+              1
+            ],
+            "how": "每月15次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.18元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              49
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，不够用再升级个人进阶版49元/月。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "报价合同起草器",
+      "oneLiner": "根据客户需求和历史记录自动起草报价单和简单合同，供您审核后发给客户。",
+      "pain": "写报价和合同",
+      "users": "您",
+      "steps": [
+        "您把客户需求和单子类型输入到web界面",
+        "智能体从WPS模板里提取格式并填写具体内容",
+        "生成完整报价和合同草稿文档",
+        "您检查数字和条款后定稿"
+      ],
+      "connects": [
+        "WPS"
+      ],
+      "human": "您在发出前检查所有金额和条款",
+      "mvp": "只处理菜单和海报两类设计的报价和合同，使用现有WPS模板",
+      "notNow": "不自动发送给客户，不处理门头设计报价",
+      "successCheck": "用最近的历史单子重跑，检查生成的报价和合同与原来手动写的差异是否可接受",
+      "risks": [
+        "模板格式与实际需求不符，应对方法是先让您提供最新WPS模板"
+      ],
+      "load": {
+        "perDay": 0.7,
+        "days": 22,
+        "start": "09:00",
+        "end": "18:00",
+        "basis": "依据回答“每个月大概15个单子”：每月15次 ÷ 每月运行22天 = 每天约0.7次。",
+        "fromAnswers": true
+      },
+      "sop": {
+        "owner": "您",
+        "prep": [
+          "现有报价和合同的WPS模板文件",
+          "最近3个月的报价记录"
+        ],
+        "pilot": "您先在自己电脑上处理全部新单子的报价和合同"
+      },
+      "testSize": 20,
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [],
+        "knowledgeDocs": "small",
+        "channels": [
+          "web"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 15,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到网页",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "web"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4,
+          8
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          3500,
+          14500
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          143
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              1,
+              1
+            ],
+            "how": "每月15次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.18元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "修改意见追踪器",
+      "oneLiner": "把每单的多次修改意见汇总成一份记录，方便您查看历史和当前状态。",
+      "pain": "跟客户来回沟通改稿",
+      "users": "您和两位设计师",
+      "steps": [
+        "把本单所有微信聊天记录汇总后输入",
+        "智能体按时间顺序提取每次修改点并标记是否已完成",
+        "生成一份修改追踪表格",
+        "您或设计师更新完成状态后存档"
+      ],
+      "connects": [
+        "微信",
+        "WPS"
+      ],
+      "human": "设计师每次修改后更新表格完成状态",
+      "mvp": "仅覆盖一个门店的菜单和海报设计单子，生成WPS表格",
+      "notNow": "不自动生成设计稿，不扩展到所有历史单子",
+      "successCheck": "拿最近一个已完成的单子重跑，检查表格是否准确记录所有修改点和状态",
+      "risks": [
+        "多次沟通记录不全导致遗漏，应对方法是要求每次沟通后必须把聊天记录存档"
+      ],
+      "load": {
+        "perDay": 0.7,
+        "days": 22,
+        "start": "09:00",
+        "end": "18:00",
+        "basis": "依据回答“每个月大概15个单子，每单沟通加改稿要来回十几次”：每月15次 ÷ 每月运行22天 = 每天约0.7次。",
+        "fromAnswers": true
+      },
+      "sop": {
+        "owner": "您",
+        "prep": [
+          "最近一个单子的全部微信聊天记录",
+          "用于存档的WPS表格模板"
+        ],
+        "pilot": "两位设计师在处理一个真实客户单子时全程使用"
+      },
+      "testSize": 20,
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [],
+        "knowledgeDocs": "none",
+        "channels": [
+          "web"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 15,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "发布到网页",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "web"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          3.5,
+          7
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          3000,
+          12500
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          143
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              1,
+              1
+            ],
+            "how": "每月15次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.18元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    "预算5000元以内，因此3个智能体都采用零代码搭建方式搭建，由您自己或外部顾问在零代码平台完成",
+    "微信沟通只能通过员工复制内容到企业微信机器人处理，符合微信规则",
+    "WPS模板可以直接用于生成文档，无需额外开发",
+    "公司每月工作22天，按设计行业常见作息计算运行量"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 3655,
+    "tokensOut": 1593,
+    "ms": 8687,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [
+      "[数字无出处] 拿最近5个历史单子的聊天记录重跑，检查列表是否覆盖所有客户要求且条理清晰"
+    ],
+    "tidied": 1
+  }
+}

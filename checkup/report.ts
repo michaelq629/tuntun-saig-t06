@@ -19,10 +19,27 @@ export type Agent = {
   notNow: string;
   successCheck: string;
   risks: string[];
-  runsBasis: string;
+  load: Load;
+  sop: Sop;
+  testSize: number; // 上线前测试的样本数，代码按运行量算
   scope: Scope;
   estimate: Estimate;
 };
+
+// 测试样本：约两个工作周的量（每天几次 × 10个工作日），至少20个、最多100个
+export const TEST_DAYS = 10;
+export const TEST_MIN = 20;
+export const TEST_MAX = 100;
+export const testSizeFor = (perDay: number) => Math.min(TEST_MAX, Math.max(TEST_MIN, Math.round(perDay * TEST_DAYS)));
+
+// 公司的营业作息：用来算每月运行次数、高峰和电费（规则9）
+export type Schedule = { industry: string; daysPerMonth: number; open: string; close: string; peak: string; fromAnswers: boolean; basis: string };
+// 每个智能体的运行量：模型只摘回答里的量（多少、按天/周/月），换算由代码做，算式写进 basis
+export type Load = { perDay: number; days: number; start: string; end: string; basis: string; fromAnswers: boolean };
+type RawLoad = { amount?: number; unit?: string; quote?: string; days?: number; start?: string; end?: string };
+export const WEEKS_PER_MONTH = 4.33; // 一年52周 ÷ 12个月
+// 实施SOP里要对方配合的部分
+export type Sop = { owner: string; prep: string[]; pilot: string };
 
 export type Report = {
   id: string;
@@ -31,17 +48,19 @@ export type Report = {
   startedAt: string | null;
   answers: Answers;
   budget: number | null;
+  answered: number; // 回答了几题（不算跳过的）
+  schedule: Schedule;
   summary: string;
   strengths: string[];
   gaps: string[];
   agents: Agent[];
-  first30Days: string[];
   assumptions: string[];
   meta: { model: string; tokensIn: number; tokensOut: number; ms: number; attempts: string[]; dropped: string[]; tidied: number };
 };
 
 const SCHEMA = `{
   "company": "公司名称，照回答写",
+  "schedule": { "industry": "……", "daysPerMonth": 22, "open": "09:00", "close": "18:00", "peak": "……", "fromAnswers": false, "basis": "……" },
   "summary": "……",
   "strengths": ["……"],
   "gaps": ["……"],
@@ -58,7 +77,8 @@ const SCHEMA = `{
       "notNow": "……",
       "successCheck": "……",
       "risks": ["……"],
-      "runsBasis": "……",
+      "load": { "amount": 30, "unit": "week", "quote": "每周大约30个询价", "days": 22, "start": "09:00", "end": "18:00" },
+      "sop": { "owner": "……", "prep": ["……"], "pilot": "……" },
       "scope": {
         "platform": "custom",
         "complexity": "medium",
@@ -66,12 +86,10 @@ const SCHEMA = `{
         "knowledgeDocs": "small",
         "channels": ["wecom"],
         "humanReview": true,
-        "runsPerMonth": 120,
         "onPrem": false
       }
     }
   ],
-  "first30Days": ["……"],
   "assumptions": ["……"]
 }`;
 
@@ -82,7 +100,8 @@ function system(): string {
 规则：
 - 所有文字用简体中文，像有经验的顾问当面跟老板说话：平实、具体，每句话说清楚谁、做什么、用什么。
 - 只用回答里的信息。不要编造回答里没有的数字、系统、人员或客户。需要假设的内容写进 assumptions。
-- 每个数字都要有出处和用处：summary、strengths、gaps、pain 里的数字必须是回答里原有的；不要写行业统计、市场规模、效率提升百分比这类无法核实的数字。
+- 每个数字都要有出处和用处：summary、strengths、gaps、pain 里的数字必须是回答里原有的；不要写行业统计、市场规模、效率提升百分比这类无法核实的数字。除了回答里出现过的数字，正文里不要写别的数字：样本量、试点人数、门店数、天数、比例都不写具体数，用“一部分客户”“一个门店”“最近一段时间的记录”这类说法；测试样本数量由代码按运行量算好并附说明。load.basis 例外，要写出换算算式。
+- 不同行业作息不同，算工作量必须按这家公司的作息：每月营业几天、每天几点到几点、哪段时间最忙、哪几天是旺季（比如餐饮有午市晚市，代理记账每月1至10日报税最忙，工厂按班次，电商晚上和大促最忙）。回答里说了就用回答的；没说就按这个行业的常见作息，fromAnswers 填 false，并在 basis 里写明是假设。
 - 只写能直接照着做的内容，不写泛泛的道理和背景介绍。
 - 回答里没提到的单据、表格、流程、痛点，不要写成事实。pain 只能用回答里说过的问题。
 - 回答很少、很笼统或互相矛盾时，不要猜具体流程：把智能体写成先摸清情况的起步方案（比如先收集一周的客户问题再决定做什么），把要向对方确认的问题写进 assumptions，矛盾的地方也写进 assumptions。
@@ -101,9 +120,10 @@ function system(): string {
 - 3个智能体要解决3个不同的问题，pain 不能相同，而且都要对应回答里明确说过的事。回答里只有一两个痛点时，第3个写成第1个的下一阶段（比如扩到更多门店、更多单据类型），不要另造新需求。
 - 第一版只让大模型做它可靠能做的事：读文字和表格、分类、起草、查资料、汇总、提醒。不承诺从CAD、STEP图纸里自动读尺寸、自动算加工工时、自动识别手写单据这类不可靠的能力，这些留给人做，智能体只负责整理和提醒。
 - 预算低于3万元时，3个智能体都用 nocode 或 diy。
-- 文字里不写工期、周数和天数，工期由代码按 scope 计算。first30Days 只写30天内能做完的事。
+- 文字里不写工期、周数和开发天数，工期由代码按 scope 计算。
 
 在中国落地的常识（设计智能体时必须遵守）：
+- 员工复制粘贴给智能体的方案，channels 选 web 或员工在用的企业微信、钉钉、飞书，不选 wechat（wechat 指对外的公众号或微信客服）。
 - 个人微信和个人微信群没有官方机器人接口，用外挂自动回复违反微信规则，可能封号。对外自动回复客户要用企业微信的“微信客服”或企业微信客户群；做不到时，让员工把问题复制给智能体，智能体起草回复，员工确认后自己发。
 - 淘宝天猫的客服自动回复用官方的阿里店小蜜配置；京东、美团、抖音等平台的消息和评价，只能通过平台官方的开放接口或商家后台处理，接口不确定时按“员工复制、智能体起草、员工发出”设计。亚马逊不允许主动给买家群发消息，回复买家要在卖家后台由人发出。
 - 用国内已备案的大模型（如通义千问、DeepSeek、文心、豆包），不推荐境外模型。
@@ -132,17 +152,18 @@ function system(): string {
   - connects：它读写的现有系统或文件，只写回答里提到的。
   - human：发出去之前，哪一步由人检查或审批。
   - mvp：第一版在头几周做什么，范围要小。notNow：第一版故意不做什么。
-  - successCheck：上线前怎么验证，比如拿过去50个案例重跑，数一数多少个不用改。
+  - successCheck：上线前怎么验证，只写怎么测、怎么判断，比如“拿最近的历史案例重跑，数一数多少个不用改就能用”，不写样本数量。
   - risks：1条最可能出问题的地方，写清怎么应对。
-  - runsBasis：runsPerMonth 是怎么从回答算出来的。
+  - load：这个智能体的运行量，你只摘回答里的量，换算由代码做。amount = 回答里说的数量（全公司一共的，所有用它的员工加起来；回答说“每人每天几十条、12个人”就填几百）；unit = 这个数量是每天（day）、每周（week）还是每月（month）；quote = 回答里说这个量的原话，回答里没有就留空字符串，amount 填你的估计；几个智能体分的是同一批工作时，amount 加起来不能超过回答里的总量；days = 每月运行几天：全月都会发生的事按公司每月上班天数算，只在某几天发生的事（比如每月1至10日催票据）才只算那几天；start、end = 运行时段（HH:MM，一般是营业时间，批量整理类任务可以放到夜间低谷电价时段）。
+  - sop：实施时要贵方配合的部分。owner = 贵方负责配合的岗位（用回答里出现的岗位）；prep = 贵方要准备的资料或权限，写具体（比如最近的报价Excel、金蝶只读账号）；pilot = 试运行让哪些人在什么范围里用（不写周数）。
   - scope.platform：custom（开发人员写代码，用一台小服务器）、nocode（1个人在扣子、Dify这类零代码平台上配置，读取上传的文件，发布到聊天渠道；不写代码，不实时对接系统）或 diy（和 nocode 一样，但由公司自己的员工照步骤完成，不付开发费）。
   - scope.onPrem：数据不能出公司、要在公司自己服务器上部署模型时填 true。
   - scope.complexity：simple、medium 或 complex。
   - scope.integrations：每个要对接的系统；access 为 api（有接口或webhook）、export（能导出Excel或CSV）或 none（只有界面或纸质）。
   - scope.knowledgeDocs：none、small（200页以内）或 large。
   - scope.channels：从 web、wecom、dingtalk、feishu、wechat、email、phone 里选。
-  - scope.humanReview：输出要人审批就填 true。scope.runsPerMonth：一个数字。
-- first30Days：接下来30天的3到5个具体步骤。
+  - scope.humanReview：输出要人审批就填 true。
+- schedule：公司的营业作息。industry = 行业；daysPerMonth = 公司每月上班或营业的总天数（一般20到26天，餐饮零售可能30天），最忙的那几天写在 peak 里，不要把旺季天数当成 daysPerMonth；open、close = 营业时间（HH:MM）；peak = 最忙的具体时段和日子（写成“每月1至10日”“11:30至13:30”这样，回答里没有就写“回答里没提到，请确认”）；fromAnswers = 作息是不是来自回答；basis = 一句话写清依据，比如“回答说月初10天最忙”或“工厂常见的单班作息，回答里没说”。
 - assumptions：回答里没说、你不得不假设的内容。
 
 只返回一个JSON对象，不要注释，不要markdown，格式如下：
@@ -291,13 +312,19 @@ function cleanScope(raw: Partial<Scope> | undefined): Scope {
   };
 }
 
+const hhmm = (v: unknown, fallback: string) => (typeof v === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(v.trim()) ? v.trim() : fallback);
+const clampNum = (v: unknown, lo: number, hi: number, fallback: number) => {
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fallback;
+};
+
 type Raw = {
   company?: string;
+  schedule?: Partial<Schedule>;
   summary?: string;
   strengths?: string[];
   gaps?: string[];
-  agents?: (Partial<Omit<Agent, "scope" | "estimate">> & { scope?: Partial<Scope> })[];
-  first30Days?: string[];
+  agents?: (Partial<Omit<Agent, "scope" | "estimate" | "load" | "sop">> & { scope?: Partial<Scope>; load?: RawLoad; sop?: Partial<Sop> })[];
   assumptions?: string[];
 };
 
@@ -311,23 +338,76 @@ export function buildReport(raw: Raw, answers: Answers, reply: Reply, startedAt:
     return scrub(t.text, dropped, backed ? source : undefined);
   };
   const l = (v: unknown, backed = false) => (Array.isArray(v) ? v : []).map((x) => s(x, backed)).filter(Boolean);
-  const agents = (raw.agents ?? []).slice(0, 3).map((a): Agent => {
-    const scope = cleanScope(a.scope);
+  const sch = raw.schedule ?? {};
+  const schedule: Schedule = {
+    industry: s(sch.industry) || "未说明",
+    daysPerMonth: Math.round(clampNum(sch.daysPerMonth, 1, 31, 22)),
+    open: hhmm(sch.open, "09:00"),
+    close: hhmm(sch.close, "18:00"),
+    peak: s(sch.peak),
+    fromAnswers: sch.fromAnswers === true,
+    basis: s(sch.basis),
+  };
+  const onPremDone = new Set<string>();
+  const agents = (raw.agents ?? []).slice(0, 3).map((a, index): Agent => {
+    let unit = "day";
+    let amount = 0;
+    let perDayRaw = 0;
+    const ld: RawLoad = a.load ?? {};
+    const days = Math.round(clampNum(ld.days, 1, 31, schedule.daysPerMonth));
+    amount = clampNum(ld.amount, 0, 1_000_000, 10);
+    unit = ld.unit === "week" || ld.unit === "month" ? ld.unit : "day";
+    const weekDays = Math.max(1, Math.round(schedule.daysPerMonth / WEEKS_PER_MONTH));
+    perDayRaw = unit === "day" ? amount : unit === "week" ? amount / weekDays : amount / days;
+    const perDay = perDayRaw >= 10 ? Math.round(perDayRaw) : Math.max(0.1, Math.round(perDayRaw * 10) / 10);
+    const quote = s(ld.quote);
+    const fromAnswers = Boolean(quote);
+    const fmt = (x: number) => x.toLocaleString("en");
+    const formula =
+      unit === "day"
+        ? `每天${fmt(amount)}次`
+        : unit === "week"
+          ? `每周${fmt(amount)}次 ÷ 每周${weekDays}个工作日（每月${schedule.daysPerMonth}天 ÷ ${WEEKS_PER_MONTH}周）= 每天约${fmt(perDay)}次`
+          : `每月${fmt(amount)}次 ÷ 每月运行${days}天 = 每天约${fmt(perDay)}次`;
+    const load: Load = {
+      perDay,
+      days,
+      start: hhmm(ld.start, schedule.open),
+      end: hhmm(ld.end, schedule.close),
+      basis: fromAnswers ? `依据回答“${quote}”：${formula}。` : `回答里没有这项的量，按${formula}假设，请确认。`,
+      fromAnswers,
+    };
+    const sp = a.sop ?? {};
+    const sop: Sop = { owner: s(sp.owner) || "贵方业务负责人", prep: l(sp.prep, true).slice(0, 4), pilot: s(sp.pilot, true) || "先让一小部分员工在日常工作中试用" };
+    // 每月运行次数由代码算：每个工作日几次 × 每月几天
+    const base = cleanScope(a.scope);
+    // 预算低于1万元：第1个智能体如果是零代码搭建，改成贵方自己动手（不付开发费）
+    const budgetNow = parseBudget(answers.budget);
+    if (index === 0 && budgetNow !== null && budgetNow < 10_000 && base.platform === "nocode") base.platform = "diy";
+    // 同一种本地部署（定制或零代码）只装一次，后面的智能体复用
+    const kind = base.platform === "custom" ? "custom" : "nocode";
+    const reuse = base.onPrem && onPremDone.has(kind);
+    if (base.onPrem) onPremDone.add(kind);
+    // 回答给的是月量就直接用月量；给的是日量或周量，用没取整的每天次数 × 每月天数
+    const runsPerMonth = Math.round(unit === "month" ? amount : perDayRaw * days);
+    const scope = { ...base, runsPerMonth, reuse };
     return {
       name: s(a.name),
       oneLiner: s(a.oneLiner),
       pain: s(a.pain, true),
       users: s(a.users),
-      steps: l(a.steps),
+      steps: l(a.steps, true),
       connects: l(a.connects),
-      human: s(a.human),
-      mvp: s(a.mvp),
-      notNow: s(a.notNow),
-      successCheck: s(a.successCheck),
-      risks: l(a.risks).slice(0, 1),
-      runsBasis: s(a.runsBasis),
+      human: s(a.human, true) || "员工确认后才发出或入账",
+      mvp: s(a.mvp, true) || "第一版只做最常见的一类情况，其余仍由员工处理",
+      notNow: s(a.notNow, true) || "第一版不自动对外发送任何内容",
+      successCheck: s(a.successCheck, true) || "拿最近的真实案例重跑，数一数多少个不用改就能用，通过标准在需求说明里约定",
+      risks: l(a.risks, true).slice(0, 1),
+      load,
+      sop,
+      testSize: testSizeFor(load.perDay),
       scope,
-      estimate: estimate(scope),
+      estimate: estimate(scope, load),
     };
   });
   if (agents.length !== 3) throw new Error(`expected 3 agents, got ${agents.length}`);
@@ -343,11 +423,12 @@ export function buildReport(raw: Raw, answers: Answers, reply: Reply, startedAt:
     startedAt,
     answers,
     budget: parseBudget(answers.budget),
+    answered: Object.values(answers).filter((x) => String(x ?? "").trim()).length,
+    schedule,
     summary: s(raw.summary, true),
     strengths: l(raw.strengths, true).slice(0, 3),
     gaps: l(raw.gaps, true).slice(0, 3),
     agents,
-    first30Days: l(raw.first30Days),
     assumptions: l(raw.assumptions).filter((x) => BAIT_IN_ANSWERS.test(source) || !REFUSAL_NOTE.test(x)),
     meta: { model: reply.model, tokensIn: reply.tokensIn, tokensOut: reply.tokensOut, ms: reply.ms, attempts: reply.attempts, dropped, tidied },
   };

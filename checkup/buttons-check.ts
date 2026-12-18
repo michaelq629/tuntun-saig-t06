@@ -1,5 +1,6 @@
 // 规则7：点遍每个按钮和链接，证明每一个都按它说的工作。
 // Usage: node --import tsx checkup/buttons-check.ts [base-url]   （服务要先开着；会真的生成1份报告）
+import { execFile } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { chromium, type Browser } from "playwright-core";
 import { QUESTIONS } from "./questions.ts";
@@ -121,11 +122,33 @@ async function fullRun(browser: Browser) {
   await step("报告里的每个链接都能打开", async () => {
     const hrefs = await page.frameLocator("#result iframe").locator("a[href]").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
     must(hrefs.length >= 2, `${hrefs.length} links`);
-    for (const h of hrefs) {
-      const r = await fetch(h, { headers: { "User-Agent": UA }, redirect: "follow" });
-      must(r.status === 200, `${h} → ${r.status}`);
+    const bad: string[] = [];
+    // 先用 curl（政府网站对它最友好），不行再用真实浏览器打开；都失败才算坏链接
+    const probe = await (await browser.newContext({ userAgent: UA, locale: "zh-CN" })).newPage();
+    for (const h of [...new Set(hrefs)]) {
+      let ok = false;
+      let why = "";
+      for (let tryNo = 0; tryNo < 3 && !ok; tryNo++) {
+        const code = await new Promise<string>((done) =>
+          execFile("curl", ["-s", "-L", "-m", "30", "-A", UA, "-o", "/dev/null", "-w", "%{http_code}", h], (_e, out) => done(String(out).trim())),
+        );
+        if (code === "200") ok = true;
+        else {
+          why = `curl ${code}`;
+          try {
+            const res = await probe.goto(h, { waitUntil: "domcontentloaded", timeout: 45_000 });
+            if (res?.status() === 200) ok = true;
+            else why += `, browser ${res?.status()}`;
+          } catch (err) {
+            why += `, browser ${(err as Error).message.split("\n")[0]!.slice(0, 60)}`;
+          }
+        }
+      }
+      if (!ok) bad.push(`${h} → ${why}`);
     }
-    return hrefs.map((h) => new URL(h).host).join("、");
+    await probe.context().close();
+    must(!bad.length, bad.join("; "));
+    return `${new Set(hrefs).size}个链接：${[...new Set(hrefs.map((h) => new URL(h).host))].join("、")}`;
   });
 
   await step("重新诊断：回到首页", async () => {
@@ -134,6 +157,50 @@ async function fullRun(browser: Browser) {
   });
 
   await step("页面没有脚本错误", async () => must(!errors.length, errors.join("; ")));
+  await ctx.close();
+}
+
+// 手机 390×844：每答一题，最新的问题和输入框都在屏幕里，不用往下滑；报告出来时滚到报告顶部
+async function mobileRun(browser: Browser) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1" });
+  const page = await ctx.newPage();
+  const fake = "AAAAAAAAAAAAAAAAAAAAAA";
+  await page.route("**/api/report", (r) => r.fulfill({ json: { id: fake } }));
+  await page.route(`**/api/report/${fake}`, (r) => r.fulfill({ json: { state: "done" } }));
+  await page.goto(base);
+  await page.click("#start");
+  const answers = SAMPLES[0]!.answers;
+  const problems: string[] = [];
+  const check = async (n: number) => {
+    const m = await page.evaluate(() => {
+      const bots = [...document.querySelectorAll(".msg.bot")];
+      const q = bots[bots.length - 1]!.getBoundingClientRect();
+      const box = document.querySelector("#input")!.getBoundingClientRect();
+      const comp = document.querySelector("#composer")!.getBoundingClientRect();
+      return { qTop: q.top, qBottom: q.bottom, inTop: box.top, inBottom: box.bottom, compTop: comp.top, vh: window.innerHeight, focused: document.activeElement?.id };
+    });
+    if (m.qTop < 0 || m.qBottom > m.compTop + 1) problems.push(`第${n}题：问题不在可见区（${Math.round(m.qTop)}至${Math.round(m.qBottom)}，输入区从${Math.round(m.compTop)}开始）`);
+    if (m.inTop < 0 || m.inBottom > m.vh) problems.push(`第${n}题：输入框不在屏幕里`);
+    if (n > 1 && m.focused !== "input") problems.push(`第${n}题：输入框失去焦点（${m.focused}）`);
+  };
+  for (let n = 1; n <= 10; n++) {
+    await page.waitForSelector(`.msg.bot:has-text("${q(n)}")`, { timeout: 5000 });
+    await page.waitForTimeout(150);
+    await check(n);
+    await page.fill("#input", answers[QUESTIONS[n - 1]!.id] || "没有");
+    await page.keyboard.press("Enter");
+  }
+  await step("手机390×844：每答一题，最新的问题和输入框都不用往下滑就能看到，焦点留在输入框", async () => {
+    must(!problems.length, problems.join("；"));
+    return "10题都通过";
+  });
+  await step("手机390×844：报告出来后自动滚到报告顶部", async () => {
+    await page.waitForSelector(`#result h2:has-text("诊断报告写好了")`, { timeout: 30_000 });
+    await page.waitForTimeout(300);
+    const top = await page.evaluate(() => document.querySelector("#result")!.getBoundingClientRect().top);
+    must(top >= 0 && top < 844 / 2, `报告顶部在${Math.round(top)}`);
+    return `报告顶部在屏幕${Math.round(top)}像素处`;
+  });
   await ctx.close();
 }
 
@@ -177,8 +244,8 @@ async function notFound(browser: Browser) {
   await page.close();
 }
 
-const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
-await Promise.all([fullRun(browser), errorPath(browser), notFound(browser)]);
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", args: ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
+await Promise.all([fullRun(browser), mobileRun(browser), errorPath(browser), notFound(browser)]);
 await browser.close();
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length}/${results.length} checks passed${failed.length ? `; FAILED: ${failed.map((f) => f.check).join("; ")}` : ""}`);

@@ -51,6 +51,10 @@ tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
 .basis a{color:var(--accent);word-break:break-all}
 .redline{border-left:4px solid #b3261e;background:#fdf1f0;padding:10px 14px;border-radius:0 8px 8px 0;font-size:13px;margin-top:16px}
 .answers{grid-template-columns:1fr}
+td.how{color:var(--muted);font-size:12px}
+.sub{color:var(--muted);font-size:12px}
+.schedule{font-size:14px;background:var(--soft);border-radius:8px;padding:8px 12px}
+table.sop td{vertical-align:top;font-size:12px}
 .answers dt{color:var(--ink);font-weight:600}
 .answers dd{color:var(--muted);margin-bottom:6px}
 footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
@@ -59,108 +63,137 @@ footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-si
 @page{size:A4;margin:16mm 14mm}
 </style></head><body><div class="page">
 <header><div class="kicker">企业AI转型快速诊断报告</div><h1>楚光精密零件有限公司</h1>
-<p>诊断开始于11:55，报告完成于12:04，共用时9分钟</p><span class="ailabel">本报告由AI生成，内容仅供参考。</span></header>
+<p>诊断开始于12:45，报告完成于12:54，共用时9分钟</p><span class="ailabel">本报告由AI生成，内容仅供参考。</span></header>
 
 <h2>一、现状</h2>
-<p>楚光精密零件有限公司有120人，主要给40家汽车主机厂和一级供应商做来图来样机加工零件。询价每周约30个，主要靠销售4人看PDF和STEP图纸、算材料和工时、问外协，再手工填Excel报价模板，每次平均2小时。客户询价用邮件，催货和改单在企业微信群，目前仅销售个人用过DeepSeek写邮件，公司数据不能传到公共AI。</p>
-<div class="cols"><div><h4>有利条件</h4><ul><li>销售已用DeepSeek写邮件觉得好用，说明团队愿意尝试AI</li><li>有金蝶云星空ERP、共享盘和企业微信，现有系统可导出数据</li></ul></div><div><h4>主要障碍</h4><ul><li>报价过程全靠人工看图纸和算工时，每周30个询价占用大量时间</li><li>客户图纸签过保密协议，不能上传公共AI服务</li></ul></div></div>
+
+<p>楚光精密零件有限公司主要给汽车主机厂和一级供应商做来图来样机加工零件，目前每周收到大约30个询价，由销售和报价4个人负责。每个询价需要看PDF和STEP图纸、算材料和工时、问外协价格，再填Excel报价模板，平均花费2小时，复杂时半天，导致报价速度慢。</p>
+<p class="schedule"><b>营业作息：</b>机加工零件制造，每月约22天，每天08:00至17:00；最忙：回答里没提到，请确认。您没有说明，这里按该行业的常见作息假设，请确认。机加工行业常见单班作息</p>
+<div class="cols"><div><h4>有利条件</h4><ul><li>客户询价基本通过邮件发送PDF和STEP图纸加Excel需求表，格式相对固定，便于整理</li><li>已经在用金蝶云星空ERP、企业微信和共享盘，历史报价和图纸都集中存储</li></ul></div><div><h4>主要障碍</h4><ul><li>客户图纸签过保密协议，不能传到公共AI上，必须本地部署</li><li>公司只有一个IT人员，不会写程序，AI方案要简单易维护</li></ul></div></div>
 
 <h2>二、3个可落地的智能体建议</h2>
 <section class="agent">
-  <div class="agent-head"><span class="badge b0">1</span><div><h3>报价辅助助手 <span class="tag">定制开发，本地部署</span></h3><p class="lead">帮销售把邮件里的图纸和Excel需求表整理成结构化信息，起草报价模板初稿。</p></div></div>
+  <div class="agent-head"><span class="badge b0">1</span><div><h3>询价信息整理器 <span class="tag">零代码搭建</span></h3><p class="lead">把邮件里的图纸和Excel需求表整理成结构化记录，提醒销售下一步动作。</p></div></div>
   <div class="price">
-    <div><b>20,000至67,000元</b><span>开发费用</span></div>
-    <div><b>4至5周</b><span>工期</span></div>
-    <div><b>200至600元/月</b><span>每月运行费用</span></div>
+    <div><b>6,000至23,500元</b><span>开发费用 = 6.5至13人天 × 每人天900至1,800元</span></div>
+    <div><b>2至3周</b><span>工期 = 6.5至13人天 ÷ 1人 ÷ 每周5天</span></div>
+    <div><b>64至121元/月</b><span>每月运行费用，算法见下表</span></div>
   </div>
   <dl>
     <dt>要解决的问题</dt><dd>每个询价要看图纸、算材料、算工时、问外协价格，再填我们自己的报价模板。</dd>
-    <dt>谁来用</dt><dd>销售和报价4个人</dd>
-    <dt>怎么运作</dt><dd><ol><li>销售把邮件和附件转发给企业微信机器人</li><li>智能体读取PDF和STEP文件名、Excel表格内容，提取零件名称、数量、材料要求等信息</li><li>智能体从共享盘历史报价文件夹拉取类似历史记录，生成报价模板初稿</li><li>销售检查材料和工时部分后补充外协价格</li><li>智能体把最终数字填回Excel模板</li></ol></dd>
-    <dt>对接的系统</dt><dd>企业微信、共享盘、金蝶云星空</dd>
-    <dt>人工把关</dt><dd>销售必须检查材料用量和工时估算后才能发给客户</dd>
-    <dt>第一版做什么</dt><dd>第一版仅处理邮件来的PDF和Excel，提取文字信息并套用现有报价模板，输出待人工补充的Excel文件</dd>
-    <dt>第一版先不做</dt><dd>不自动读取STEP文件几何尺寸，不自动计算工时，不直接连接外协供应商报价</dd>
-    <dt>上线前怎么验证</dt><dd>拿过去50个历史询价邮件重跑，数其中多少个生成的模板销售认为不用大改即可补充</dd>
-    <dt>主要风险</dt><dd>图纸保密协议要求数据不出公司，应对方式是用本地部署的大模型和本地部署平台</dd>
+    <dt>谁来用</dt><dd>销售和报价人员</dd>
+    <dt>怎么运作</dt><dd><ol><li>员工把邮件和附件转发到企业微信机器人</li><li>智能体读取邮件正文和Excel，提取客户、零件名称、材料要求等信息</li><li>把提取结果和图纸链接写入共享盘的Excel汇总表</li><li>生成待报价任务清单，提醒销售人员</li></ol></dd>
+    <dt>对接的系统</dt><dd>企业微信、共享盘、邮件</dd>
+    <dt>人工把关</dt><dd>销售人员检查提取结果是否正确后再开始正式报价。</dd>
+    <dt>第一版做什么</dt><dd>第一版仅处理邮件里的Excel需求表，提取文字信息并生成汇总Excel，不读取图纸尺寸。</dd>
+    <dt>第一版先不做</dt><dd>不自动读取STEP图纸尺寸，不直接连接金蝶ERP生成物料，不自动计算工时。</dd>
+    <dt>上线前怎么验证</dt><dd>拿最近的历史询价邮件重跑，检查提取的客户名称、零件信息和需求是否与人工记录一致。<br><span class="sub">测试样本：最近约60个。算法：每个工作日约6次 × 10个工作日（约两周的量）；上下限是我们的经验值。</span></dd>
+    <dt>主要风险</dt><dd>图纸保密协议要求数据不出公司，因此必须用本地部署模型，需IT确认服务器资源。</dd>
+    <dt>运行量</dt><dd>每天约6次 × 每月22天 = 每月132次，运行时段08:00至17:00。依据回答“每周大约30个询价”：每周30次 ÷ 每周5个工作日（每月22天 ÷ 4.33周）= 每天约6次。</dd>
   </dl>
-  <h4>价格明细</h4>
-  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">1至2</td></tr><tr><td>智能体逻辑和提示词（中等）</td><td class="num">5至8</td></tr><tr><td>对接共享盘（可导出Excel或CSV）</td><td class="num">1至2</td></tr><tr><td>对接金蝶云星空（可导出Excel或CSV）</td><td class="num">1至2</td></tr><tr><td>搭建知识库（200页以内）</td><td class="num">1至2</td></tr><tr><td>接入企业微信</td><td class="num">2至3</td></tr><tr><td>接入邮件</td><td class="num">1至2</td></tr><tr><td>人工审核环节</td><td class="num">1至2</td></tr><tr><td>在公司自己的服务器上部署开源大模型并做安全设置（服务器硬件不含在内）</td><td class="num">5至8</td></tr><tr><td>测试集和效果评估</td><td class="num">2至3</td></tr><tr><td>试运行、员工培训和交接</td><td class="num">2至3</td></tr>
-  <tr class="sum"><td>合计：22至37人天 × 每人天900至1,800元</td><td class="num">20,000至67,000元</td></tr>
-  <tr><td>模型在公司自己的服务器上运行，不另付调用费</td><td class="num">0元/月</td></tr><tr><td>服务器、日志和备份</td><td class="num">200至600元/月</td></tr></tbody></table>
-  <p class="note">每月调用次数的估算：回答说每周大约30个询价，按每月4周计算得出120</p>
+  <h4>开发明细（人天是同类小项目的常见工作量，属于我们的经验估计，签约前按贵方样例复核）</h4>
+  <table><thead><tr><th>工作内容</th><th>包括什么</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="how">访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td class="num">0.5至1</td></tr><tr><td>在贵方服务器上安装零代码平台（Dify社区版）</td><td class="how">在贵方服务器上安装开源的Dify社区版，配置账号和备份，数据不出公司</td><td class="num">1至2</td></tr><tr><td>在同一台服务器上装开源大模型（用Ollama运行通义千问开源版）</td><td class="how">在贵方服务器上部署开源大模型（如通义千问开源版），设置访问权限、日志和备份</td><td class="num">1至2</td></tr><tr><td>在零代码平台上配置提示词和流程（简单）</td><td class="how">在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td class="num">1至2</td></tr><tr><td>把企业微信的数据导入平台</td><td class="how">把系统导出的文件上传到平台，约定以后多久更新一次</td><td class="num">0.5至1</td></tr><tr><td>把共享盘的数据导入平台</td><td class="how">把系统导出的文件上传到平台，约定以后多久更新一次</td><td class="num">0.5至1</td></tr><tr><td>发布到企业微信</td><td class="how">用平台自带的连接器发布</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="how">用历史案例测试并调整</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="how">教员工怎么用、怎么审核，交付使用说明</td><td class="num">0.5至1</td></tr>
+  <tr class="sum"><td colspan="2">合计：6.5至13人天 × 每人天900至1,800元（取整到五百元）</td><td class="num">6,000至23,500元</td></tr>
+  </tbody></table>
+  <h4>每月运行费用</h4>
+  <table><thead><tr><th>项目</th><th>怎么算的</th><th class="num">每月</th></tr></thead><tbody><tr><td>本地服务器电费（模型装在贵方服务器上，不付调用费）</td><td class="how">运行时段08:00至17:00，每天9小时 × 每月22天 = 198小时。低值：只算显卡450瓦 × 198小时 × 非分时电价0.71661元/千瓦时。高值：整机850瓦，按分时电价算（平段6小时×0.71661元、低谷2小时×0.515041元、高峰1小时×0.90655元，平均0.693元）。非运行时段关机或待机未计入。分时电价只对用电容量100千伏安以上的用户执行，批量整理类任务放在低谷时段（0至6点、12至14点）电费最低。服务器和显卡要贵方另行采购，不含在报价里。<br>来源：<a href="https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712">国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）</a></td><td class="num">64至121元/月</td></tr>
+  <tr class="sum"><td colspan="2">合计</td><td class="num">64至121元/月</td></tr></tbody></table>
 </section><section class="agent">
-  <div class="agent-head"><span class="badge b1">2</span><div><h3>微信群消息整理助手 <span class="tag">零代码搭建</span></h3><p class="lead">把企业微信群里的催货和改单消息整理成结构化表格，提醒对应岗位。</p></div></div>
+  <div class="agent-head"><span class="badge b1">2</span><div><h3>历史报价查找助手 <span class="tag">零代码搭建</span></h3><p class="lead">根据新询价零件特征，从共享盘历史报价文件夹里找出类似记录，供销售参考。</p></div></div>
   <div class="price">
-    <div><b>3,500至14,500元</b><span>开发费用</span></div>
-    <div><b>1至2周</b><span>工期</span></div>
-    <div><b>2至304元/月</b><span>每月运行费用</span></div>
+    <div><b>4,000至16,000元</b><span>开发费用 = 4.5至9人天 × 每人天900至1,800元</span></div>
+    <div><b>1至2周</b><span>工期 = 4.5至9人天 ÷ 1人 ÷ 每周5天</span></div>
+    <div><b>64至121元/月</b><span>每月运行费用，算法见下表</span></div>
   </div>
   <dl>
-    <dt>要解决的问题</dt><dd>催货和改单多在微信群里</dd>
-    <dt>谁来用</dt><dd>销售、采购计划、质检</dd>
-    <dt>怎么运作</dt><dd><ol><li>员工把微信群聊天记录复制粘贴到企业微信机器人</li><li>智能体按日期和零件号分类，提取催货日期、改单内容、客户名称</li><li>智能体与金蝶云星空订单数据比对，生成待处理事项表格</li><li>按采购计划和质检岗位自动分发提醒</li><li>员工在表格里标记处理状态</li></ol></dd>
-    <dt>对接的系统</dt><dd>企业微信、金蝶云星空、共享盘</dd>
-    <dt>人工把关</dt><dd>采购计划或质检人员必须确认表格内容后再更新金蝶订单</dd>
-    <dt>第一版做什么</dt><dd>第一版仅处理员工复制粘贴的微信群文字，生成待办Excel表格，不直接修改金蝶数据</dd>
-    <dt>第一版先不做</dt><dd>不自动在外网微信群回复，不直接修改ERP订单</dd>
-    <dt>上线前怎么验证</dt><dd>用过去30天微信群记录重跑，检查生成的表格与实际处理记录匹配度</dd>
-    <dt>主要风险</dt><dd>微信群消息格式多样，应对方式是先收集一周真实消息迭代提示词</dd>
+    <dt>要解决的问题</dt><dd>报价慢了客户就找别人了。</dd>
+    <dt>谁来用</dt><dd>销售和报价人员</dd>
+    <dt>怎么运作</dt><dd><ol><li>销售在企业微信输入新零件关键词或上传Excel需求表</li><li>把相似报价的材料、工时和最终价格整理成表格</li><li>输出给销售作为本次报价的参考</li></ol></dd>
+    <dt>对接的系统</dt><dd>共享盘、企业微信</dd>
+    <dt>人工把关</dt><dd>销售人员判断历史记录是否真正相似，并决定最终报价。</dd>
+    <dt>第一版做什么</dt><dd>第一版仅搜索共享盘里已有的Excel报价文件，按文件名和零件名称匹配，不做复杂相似度计算。</dd>
+    <dt>第一版先不做</dt><dd>不自动把历史报价导入金蝶ERP，不生成新报价模板，不处理STEP图纸。</dd>
+    <dt>上线前怎么验证</dt><dd>用过去的历史询价案例测试，检查助手返回的相似报价是否与人工能找到的一致。<br><span class="sub">测试样本：最近约60个。算法：每个工作日约6次 × 10个工作日（约两周的量）；上下限是我们的经验值。</span></dd>
+    <dt>主要风险</dt><dd>历史报价文件夹结构如果不统一，搜索效果会变差，需先和销售一起整理文件夹命名规则。</dd>
+    <dt>运行量</dt><dd>每天约6次 × 每月22天 = 每月132次，运行时段08:00至17:00。依据回答“每周大约30个询价”：每周30次 ÷ 每周5个工作日（每月22天 ÷ 4.33周）= 每天约6次。</dd>
   </dl>
-  <h4>价格明细</h4>
-  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>把金蝶云星空的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到企业微信</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
-  <tr class="sum"><td>合计：4至8人天 × 每人天900至1,800元</td><td class="num">3,500至14,500元</td></tr>
-  <tr><td>模型调用：每月150次，每次输入约3,000 token、输出约500 token</td><td class="num">2至4元/月</td></tr><tr><td>零代码平台套餐</td><td class="num">0至300元/月</td></tr></tbody></table>
-  <p class="note">每月调用次数的估算：回答提到催货和改单多在微信群，结合每周30个询价规模，假设每月约150条需整理的消息</p>
+  <h4>开发明细（人天是同类小项目的常见工作量，属于我们的经验估计，签约前按贵方样例复核）</h4>
+  <table><thead><tr><th>工作内容</th><th>包括什么</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="how">访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td class="num">0.5至1</td></tr><tr><td>复用前面已装好的平台和本地模型</td><td class="how">前面的智能体已经在贵方服务器上装好，这里直接接入，不再单独计人天</td><td class="num">0</td></tr><tr><td>在零代码平台上配置提示词和流程（简单）</td><td class="how">在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td class="num">1至2</td></tr><tr><td>把共享盘的数据导入平台</td><td class="how">把系统导出的文件上传到平台，约定以后多久更新一次</td><td class="num">0.5至1</td></tr><tr><td>上传并整理知识文档</td><td class="how">上传并整理知识文档</td><td class="num">0.5至1</td></tr><tr><td>发布到企业微信</td><td class="how">用平台自带的连接器发布</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="how">用历史案例测试并调整</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="how">教员工怎么用、怎么审核，交付使用说明</td><td class="num">0.5至1</td></tr>
+  <tr class="sum"><td colspan="2">合计：4.5至9人天 × 每人天900至1,800元（取整到五百元）</td><td class="num">4,000至16,000元</td></tr>
+  </tbody></table>
+  <h4>每月运行费用</h4>
+  <table><thead><tr><th>项目</th><th>怎么算的</th><th class="num">每月</th></tr></thead><tbody><tr><td>本地服务器电费（模型装在贵方服务器上，不付调用费）</td><td class="how">运行时段08:00至17:00，每天9小时 × 每月22天 = 198小时。低值：只算显卡450瓦 × 198小时 × 非分时电价0.71661元/千瓦时。高值：整机850瓦，按分时电价算（平段6小时×0.71661元、低谷2小时×0.515041元、高峰1小时×0.90655元，平均0.693元）。非运行时段关机或待机未计入。分时电价只对用电容量100千伏安以上的用户执行，批量整理类任务放在低谷时段（0至6点、12至14点）电费最低。服务器和显卡要贵方另行采购，不含在报价里。<br>来源：<a href="https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712">国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）</a></td><td class="num">64至121元/月</td></tr>
+  <tr class="sum"><td colspan="2">合计</td><td class="num">64至121元/月</td></tr></tbody></table>
 </section><section class="agent">
-  <div class="agent-head"><span class="badge b2">3</span><div><h3>历史报价查询助手 <span class="tag">零代码搭建</span></h3><p class="lead">让销售快速从共享盘历史报价文件夹里找到类似零件的历史记录和最终价格。</p></div></div>
+  <div class="agent-head"><span class="badge b2">3</span><div><h3>报价模板填写器 <span class="tag">零代码搭建</span></h3><p class="lead">根据销售确认后的信息，自动填充公司报价Excel模板，生成初稿。</p></div></div>
   <div class="price">
-    <div><b>4,000至16,000元</b><span>开发费用</span></div>
-    <div><b>1至2周</b><span>工期</span></div>
-    <div><b>1至303元/月</b><span>每月运行费用</span></div>
+    <div><b>3,500至14,500元</b><span>开发费用 = 4至8人天 × 每人天900至1,800元</span></div>
+    <div><b>1至2周</b><span>工期 = 4至8人天 ÷ 1人 ÷ 每周5天</span></div>
+    <div><b>64至121元/月</b><span>每月运行费用，算法见下表</span></div>
   </div>
   <dl>
-    <dt>要解决的问题</dt><dd>历史报价都在共享盘的文件夹里</dd>
-    <dt>谁来用</dt><dd>销售和报价4个人</dd>
-    <dt>怎么运作</dt><dd><ol><li>销售输入零件名称或图号</li><li>智能体在共享盘文件夹内搜索匹配的历史Excel和PDF</li><li>智能体按客户、日期、材料汇总同类零件历史报价</li><li>生成简要对比表格</li><li>销售参考表格决定本次报价</li></ol></dd>
-    <dt>对接的系统</dt><dd>共享盘</dd>
-    <dt>人工把关</dt><dd>销售本人检查搜索结果是否为同一零件系列</dd>
-    <dt>第一版做什么</dt><dd>第一版仅支持按零件号或客户名称搜索共享盘内历史Excel，输出对比表格</dd>
-    <dt>第一版先不做</dt><dd>不扩展到车间工艺文件，不自动生成新报价</dd>
-    <dt>上线前怎么验证</dt><dd>拿过去20个询价案例，让销售用新工具查找历史报价，统计节省查找时间并确认结果准确</dd>
-    <dt>主要风险</dt><dd>共享盘文件夹结构不标准，应对方式是先让IT导出文件夹清单确认结构</dd>
+    <dt>要解决的问题</dt><dd>每个询价要看图纸、算材料、算工时、问外协价格，再填我们自己的报价模板。</dd>
+    <dt>谁来用</dt><dd>销售和报价人员</dd>
+    <dt>怎么运作</dt><dd><ol><li>销售把算好的材料、外协价格和工时输入企业微信</li><li>智能体读取公司报价Excel模板，把数据填入对应单元格</li><li>生成填充后的报价文件并存入共享盘</li><li>通知销售下载检查并发送给客户</li></ol></dd>
+    <dt>对接的系统</dt><dd>共享盘、企业微信</dd>
+    <dt>人工把关</dt><dd>销售人员必须逐项审核填充后的报价Excel，无误后才发给客户。</dd>
+    <dt>第一版做什么</dt><dd>第一版只填充销售手动提供的数字，不自动从历史记录或ERP取数。</dd>
+    <dt>第一版先不做</dt><dd>不直接发送邮件给客户，不连接金蝶ERP生成正式订单，不处理复杂多零件报价。</dd>
+    <dt>上线前怎么验证</dt><dd>拿最近的历史报价案例，把数据输入后检查生成的Excel与人工填写的版本是否一致。<br><span class="sub">测试样本：最近约60个。算法：每个工作日约6次 × 10个工作日（约两周的量）；上下限是我们的经验值。</span></dd>
+    <dt>主要风险</dt><dd>模板格式如果经常变动，填写规则需要同步更新，IT和销售需共同维护模板。</dd>
+    <dt>运行量</dt><dd>每天约6次 × 每月22天 = 每月132次，运行时段08:00至17:00。依据回答“每周大约30个询价”：每周30次 ÷ 每周5个工作日（每月22天 ÷ 4.33周）= 每天约6次。</dd>
   </dl>
-  <h4>价格明细</h4>
-  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>把共享盘的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>上传并整理知识文档</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到企业微信</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
-  <tr class="sum"><td>合计：4.5至9人天 × 每人天900至1,800元</td><td class="num">4,000至16,000元</td></tr>
-  <tr><td>模型调用：每月120次，每次输入约3,000 token、输出约500 token</td><td class="num">1至3元/月</td></tr><tr><td>零代码平台套餐</td><td class="num">0至300元/月</td></tr></tbody></table>
-  <p class="note">每月调用次数的估算：每周30个询价每次都需要查历史，按每月4周计算得出120</p>
+  <h4>开发明细（人天是同类小项目的常见工作量，属于我们的经验估计，签约前按贵方样例复核）</h4>
+  <table><thead><tr><th>工作内容</th><th>包括什么</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="how">访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td class="num">0.5至1</td></tr><tr><td>复用前面已装好的平台和本地模型</td><td class="how">前面的智能体已经在贵方服务器上装好，这里直接接入，不再单独计人天</td><td class="num">0</td></tr><tr><td>在零代码平台上配置提示词和流程（简单）</td><td class="how">在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td class="num">1至2</td></tr><tr><td>把共享盘的数据导入平台</td><td class="how">把系统导出的文件上传到平台，约定以后多久更新一次</td><td class="num">0.5至1</td></tr><tr><td>发布到企业微信</td><td class="how">用平台自带的连接器发布</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="how">用历史案例测试并调整</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="how">教员工怎么用、怎么审核，交付使用说明</td><td class="num">0.5至1</td></tr>
+  <tr class="sum"><td colspan="2">合计：4至8人天 × 每人天900至1,800元（取整到五百元）</td><td class="num">3,500至14,500元</td></tr>
+  </tbody></table>
+  <h4>每月运行费用</h4>
+  <table><thead><tr><th>项目</th><th>怎么算的</th><th class="num">每月</th></tr></thead><tbody><tr><td>本地服务器电费（模型装在贵方服务器上，不付调用费）</td><td class="how">运行时段08:00至17:00，每天9小时 × 每月22天 = 198小时。低值：只算显卡450瓦 × 198小时 × 非分时电价0.71661元/千瓦时。高值：整机850瓦，按分时电价算（平段6小时×0.71661元、低谷2小时×0.515041元、高峰1小时×0.90655元，平均0.693元）。非运行时段关机或待机未计入。分时电价只对用电容量100千伏安以上的用户执行，批量整理类任务放在低谷时段（0至6点、12至14点）电费最低。服务器和显卡要贵方另行采购，不含在报价里。<br>来源：<a href="https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712">国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）</a></td><td class="num">64至121元/月</td></tr>
+  <tr class="sum"><td colspan="2">合计</td><td class="num">64至121元/月</td></tr></tbody></table>
 </section>
 
 <h2>三、价格和工期汇总</h2>
-<table><thead><tr><th>智能体</th><th class="num">开发费用</th><th class="num">工期</th><th class="num">每月运行费用</th><th class="num">是否在预算内</th></tr></thead><tbody><tr><td>1. 报价辅助助手</td><td class="num">20,000至67,000元</td><td class="num">4至5周</td><td class="num">200至600元/月</td><td class="num">在预算内</td></tr><tr><td>2. 微信群消息整理助手</td><td class="num">3,500至14,500元</td><td class="num">1至2周</td><td class="num">2至304元/月</td><td class="num">在预算内</td></tr><tr><td>3. 历史报价查询助手</td><td class="num">4,000至16,000元</td><td class="num">1至2周</td><td class="num">1至303元/月</td><td class="num">在预算内</td></tr></tbody></table>
+<table><thead><tr><th>智能体</th><th class="num">开发费用</th><th class="num">工期</th><th class="num">每月运行费用</th><th class="num">是否在预算内</th></tr></thead><tbody><tr><td>1. 询价信息整理器</td><td class="num">6,000至23,500元</td><td class="num">2至3周</td><td class="num">64至121元/月</td><td class="num">在预算内</td></tr><tr><td>2. 历史报价查找助手</td><td class="num">4,000至16,000元</td><td class="num">1至2周</td><td class="num">64至121元/月</td><td class="num">在预算内</td></tr><tr><td>3. 报价模板填写器</td><td class="num">3,500至14,500元</td><td class="num">1至2周</td><td class="num">64至121元/月</td><td class="num">在预算内</td></tr></tbody></table>
 <p class="note">您的预算上限是300,000元，3个智能体中有3个在预算内。</p>
+<p class="note">3个全做，开发费用合计13,500至54,000元（3个开发费用相加），在您的预算内。</p>
+<p class="note">3个智能体都上线后，每月运行费用合计64至121元：调用费各算各的，本地服务器电费可以共用，只算一次（取3个里最高的一份）。</p>
 
 <h4>工期安排</h4>
-<div class="tl-row"><div class="tl-name">1. 报价辅助助手</div><div class="tl-track"><div class="tl-bar b0" style="left:0%;width:55.55555555555556%"><span>第1至5周</span></div></div></div><div class="tl-row"><div class="tl-name">2. 微信群消息整理助手</div><div class="tl-track"><div class="tl-bar b1" style="left:55.55555555555556%;width:22.22222222222222%"><span>第6至7周</span></div></div></div><div class="tl-row"><div class="tl-name">3. 历史报价查询助手</div><div class="tl-track"><div class="tl-bar b2" style="left:77.77777777777779%;width:22.22222222222222%"><span>第8至9周</span></div></div></div>
+<div class="tl-row"><div class="tl-name">1. 询价信息整理器</div><div class="tl-track"><div class="tl-bar b0" style="left:0%;width:42.857142857142854%"><span>第1至3周</span></div></div></div><div class="tl-row"><div class="tl-name">2. 历史报价查找助手</div><div class="tl-track"><div class="tl-bar b1" style="left:42.857142857142854%;width:28.57142857142857%"><span>第4至5周</span></div></div></div><div class="tl-row"><div class="tl-name">3. 报价模板填写器</div><div class="tl-track"><div class="tl-bar b2" style="left:71.42857142857143%;width:28.57142857142857%"><span>第6至7周</span></div></div></div>
 <p class="note">按2人团队依次开发，每段按工期上限画出。</p>
 
-<h2>四、接下来30天</h2>
-<ol><li>IT和销售一起把最近50个询价邮件和对应报价Excel整理到一个文件夹</li><li>确认本地部署的通义千问或DeepSeek模型可用并能读取共享盘导出文件</li><li>用零代码搭建平台先做出微信群消息整理助手原型，导入一周群聊记录测试</li><li>销售用报价辅助助手原型处理5个历史询价，记录需要人工修改的地方</li><li>召开30分钟会议，决定第一个正式上线的智能体顺序</li></ol>
+<h2>四、实施SOP（标准作业流程）</h2>
+<p class="note">每一步的人天和上面的开发明细一一对应，价格和计划不会对不上。我方指实施团队，贵方指您的公司。</p>
+<h4>第0步：签约前</h4>
+<table><thead><tr><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th></tr></thead><tbody>
+<tr><td>双方确认第一版做什么、不做什么，约定每个智能体的通过标准，签保密协议，确定贵方的配合人</td><td>双方负责人</td><td>合同、范围说明、保密协议</td><td>双方签字</td></tr>
+<tr><td>贵方开通需要的系统账号（先给只读权限），准备样例资料</td><td>贵方IT或系统管理员</td><td>账号和资料清单</td><td>我方能登录并读到样例数据</td></tr>
+</tbody></table>
+<h4>智能体1：询价信息整理器（6.5至13人天，2至3周）</h4><p class="note">贵方要提前准备：企业微信机器人配置权限；共享盘里最近30个询价邮件和Excel样本；金蝶云星空只读账号（仅供后续阶段确认）</p>
+<table class="sop"><thead><tr><th class="num">步</th><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th><th class="num">人天</th></tr></thead><tbody><tr><td class="num">1</td><td>访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td>我方实施顾问；贵方销售和报价人员</td><td>一页需求说明和样例集</td><td>贵方销售和报价人员签字确认需求说明，并书面约定第一版的通过标准</td><td class="num">0.5至1</td></tr><tr><td class="num">2</td><td>在贵方服务器上安装开源的Dify社区版，配置账号和备份，数据不出公司</td><td>我方部署；贵方IT提供服务器和内网权限</td><td>部署在贵方服务器上的服务和部署文档</td><td>断开外网后照常工作，数据不出公司</td><td class="num">1至2</td></tr><tr><td class="num">3</td><td>在贵方服务器上部署开源大模型（如通义千问开源版），设置访问权限、日志和备份</td><td>我方部署；贵方IT提供服务器和内网权限</td><td>部署在贵方服务器上的服务和部署文档</td><td>断开外网后照常工作，数据不出公司</td><td class="num">1至2</td></tr><tr><td class="num">4</td><td>在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td>我方开发</td><td>测试环境里能运行的智能体</td><td>样例集里每一类情况都能跑出结果</td><td class="num">1至2</td></tr><tr><td class="num">5</td><td>对接企业微信：把系统导出的文件上传到平台，约定以后多久更新一次</td><td>我方开发；贵方IT或系统管理员开通只读账号或导出权限</td><td>企业微信的数据读取程序或导入流程</td><td>能读到最近的真实数据，字段和贵方核对一致</td><td class="num">0.5至1</td></tr><tr><td class="num">6</td><td>对接共享盘：把系统导出的文件上传到平台，约定以后多久更新一次</td><td>我方开发；贵方IT或系统管理员开通只读账号或导出权限</td><td>共享盘的数据读取程序或导入流程</td><td>能读到最近的真实数据，字段和贵方核对一致</td><td class="num">0.5至1</td></tr><tr><td class="num">7</td><td>用平台自带的连接器发布到企业微信</td><td>我方配置；贵方管理员开通权限</td><td>员工能在企业微信里使用</td><td>指定员工能正常发起请求并收到结果</td><td class="num">0.5至1</td></tr><tr><td class="num">8</td><td>用历史案例测试并调整。验证方法：拿最近的历史询价邮件重跑，检查提取的客户名称、零件信息和需求是否与人工记录一致。测试样本最近约60个（算法见上文）</td><td>我方测试；贵方销售和报价人员给结果打分</td><td>测试记录和问题清单</td><td>达到需求说明里约定的通过标准</td><td class="num">1至2</td></tr><tr><td class="num">9</td><td>教员工怎么用、怎么审核，交付使用说明。试运行范围：让销售和报价4个人在日常工作中使用，先处理新收到的询价。</td><td>双方；贵方销售和报价人员组织员工参加</td><td>培训记录、使用手册、运维说明</td><td>贵方书面确认可以正式使用</td><td class="num">0.5至1</td></tr></tbody></table><h4>智能体2：历史报价查找助手（4.5至9人天，1至2周）</h4><p class="note">贵方要提前准备：共享盘历史报价文件夹访问权限；最近30份历史报价Excel样本</p>
+<table class="sop"><thead><tr><th class="num">步</th><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th><th class="num">人天</th></tr></thead><tbody><tr><td class="num">1</td><td>访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td>我方实施顾问；贵方销售和报价人员</td><td>一页需求说明和样例集</td><td>贵方销售和报价人员签字确认需求说明，并书面约定第一版的通过标准</td><td class="num">0.5至1</td></tr><tr><td class="num">2</td><td>前面的智能体已经在贵方服务器上装好，这里直接接入，不再单独计人天</td><td>我方</td><td>接入已有的本地服务</td><td>本智能体的请求走贵方服务器，不出公司</td><td class="num">0</td></tr><tr><td class="num">3</td><td>在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td>我方开发</td><td>测试环境里能运行的智能体</td><td>样例集里每一类情况都能跑出结果</td><td class="num">1至2</td></tr><tr><td class="num">4</td><td>对接共享盘：把系统导出的文件上传到平台，约定以后多久更新一次</td><td>我方开发；贵方IT或系统管理员开通只读账号或导出权限</td><td>共享盘的数据读取程序或导入流程</td><td>能读到最近的真实数据，字段和贵方核对一致</td><td class="num">0.5至1</td></tr><tr><td class="num">5</td><td>上传并整理知识文档</td><td>贵方销售和报价人员提供资料；我方整理导入</td><td>知识库</td><td>贵方抽查常见问题，答案都能找到正确出处</td><td class="num">0.5至1</td></tr><tr><td class="num">6</td><td>用平台自带的连接器发布到企业微信</td><td>我方配置；贵方管理员开通权限</td><td>员工能在企业微信里使用</td><td>指定员工能正常发起请求并收到结果</td><td class="num">0.5至1</td></tr><tr><td class="num">7</td><td>用历史案例测试并调整。验证方法：用过去的历史询价案例测试，检查助手返回的相似报价是否与人工能找到的一致。测试样本最近约60个（算法见上文）</td><td>我方测试；贵方销售和报价人员给结果打分</td><td>测试记录和问题清单</td><td>达到需求说明里约定的通过标准</td><td class="num">1至2</td></tr><tr><td class="num">8</td><td>教员工怎么用、怎么审核，交付使用说明。试运行范围：销售和报价4个人在处理新询价时同步使用。</td><td>双方；贵方销售和报价人员组织员工参加</td><td>培训记录、使用手册、运维说明</td><td>贵方书面确认可以正式使用</td><td class="num">0.5至1</td></tr></tbody></table><h4>智能体3：报价模板填写器（4至8人天，1至2周）</h4><p class="note">贵方要提前准备：当前正在使用的报价Excel模板；企业微信群或机器人配置权限</p>
+<table class="sop"><thead><tr><th class="num">步</th><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th><th class="num">人天</th></tr></thead><tbody><tr><td class="num">1</td><td>访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td>我方实施顾问；贵方销售和报价人员</td><td>一页需求说明和样例集</td><td>贵方销售和报价人员签字确认需求说明，并书面约定第一版的通过标准</td><td class="num">0.5至1</td></tr><tr><td class="num">2</td><td>前面的智能体已经在贵方服务器上装好，这里直接接入，不再单独计人天</td><td>我方</td><td>接入已有的本地服务</td><td>本智能体的请求走贵方服务器，不出公司</td><td class="num">0</td></tr><tr><td class="num">3</td><td>在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td>我方开发</td><td>测试环境里能运行的智能体</td><td>样例集里每一类情况都能跑出结果</td><td class="num">1至2</td></tr><tr><td class="num">4</td><td>对接共享盘：把系统导出的文件上传到平台，约定以后多久更新一次</td><td>我方开发；贵方IT或系统管理员开通只读账号或导出权限</td><td>共享盘的数据读取程序或导入流程</td><td>能读到最近的真实数据，字段和贵方核对一致</td><td class="num">0.5至1</td></tr><tr><td class="num">5</td><td>用平台自带的连接器发布到企业微信</td><td>我方配置；贵方管理员开通权限</td><td>员工能在企业微信里使用</td><td>指定员工能正常发起请求并收到结果</td><td class="num">0.5至1</td></tr><tr><td class="num">6</td><td>用历史案例测试并调整。验证方法：拿最近的历史报价案例，把数据输入后检查生成的Excel与人工填写的版本是否一致。测试样本最近约60个（算法见上文）</td><td>我方测试；贵方销售和报价人员给结果打分</td><td>测试记录和问题清单</td><td>达到需求说明里约定的通过标准</td><td class="num">1至2</td></tr><tr><td class="num">7</td><td>教员工怎么用、怎么审核，交付使用说明。试运行范围：销售和报价4个人在完成计算后使用，生成最终报价文件。</td><td>双方；贵方销售和报价人员组织员工参加</td><td>培训记录、使用手册、运维说明</td><td>贵方书面确认可以正式使用</td><td class="num">0.5至1</td></tr></tbody></table>
+<h4>上线以后</h4>
+<table><thead><tr><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th></tr></thead><tbody>
+<tr><td>每月看一次运行记录：调用次数和费用是否和报告的估算一致，员工改动最多的是哪类内容</td><td>我方；贵方配合人</td><td>月度运行小结</td><td>费用超出估算上限时，双方商量调整</td></tr>
+<tr><td>业务规则、价格表或资料变了，及时更新知识库和提示词</td><td>贵方提出；我方或贵方管理员更新</td><td>更新记录</td><td>更新后重跑测试集通过</td></tr>
+</tbody></table>
 
 <h2>五、价格是怎么算出来的</h2>
 <div class="basis">
-<p>人天单价900至1,800元，算法是：月薪 × 2（社保、办公、工具、管理和利润）÷ 每月21.75个工作日。月薪取国家统计局公布的2024年信息传输、软件和信息技术服务业平均工资：私营单位每年123,193元，按小型工作室算，取低值；非私营单位每年238,966元，按成熟公司算，取高值。</p>
-<p>工资数据来源：<a href="https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html">国家统计局：2024年城镇单位就业人员年平均工资（信息传输、软件和信息技术服务业）</a></p>
-<p>开发费用 = 价格明细里的人天 × 人天单价。低值用最少人天乘低单价，高值用最多人天乘高单价，取整到千元。</p>
-<p>工期 = 人天 ÷ 2名开发 ÷ 每周5天，向上取整，再加1周试运行。零代码搭建由1人完成，工期 = 人天 ÷ 5。</p>
-<p>模型费用 = 每月调用次数 × 每次用的token数 × 通义千问qwen-max官方价（输入每百万token 2.4元，输出每百万token 9.6元）。上限按两倍算，给重试、较长的输入和业务增长留出余量。</p>
-<p>模型价格来源：<a href="https://help.aliyun.com/zh/model-studio/model-pricing">阿里云百炼模型价格（qwen-max）</a></p>
-<p>服务器每月200至600元：一台小型云服务器，含日志和备份。</p>
-<p>零代码搭建指在扣子（Coze）、Dify这类零代码智能体平台上配置，不写代码、不用服务器，改为平台套餐，每月0至300元（从免费版到基础版，这是我们的估计）。“自己动手”和零代码搭建的工作量一样，但由您自己的员工照步骤完成，所以不付开发费。</p>
-<p>本地部署指把开源大模型装在公司自己的服务器上，数据不出公司，不付模型调用费；服务器硬件需要公司自备，费用不含在这份报价里。</p>
+<p><b>人天单价900至1,800元</b> = 月薪 × 2 ÷ 每月21.75个计薪日，取整到百元。</p>
+<p>月薪：国家统计局公布的2024年信息传输、软件和信息技术服务业平均工资，私营单位每年123,193元（÷12 = 每月10,266元，按小型工作室算，取低值），非私营单位每年238,966元（÷12 = 每月19,914元，按成熟公司算，取高值）。来源：<a href="https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html">国家统计局：2024年城镇单位就业人员年平均工资</a></p>
+<p>× 2：工资之外，单位要缴社保和公积金，按武汉现行单位缴费比例合计30.6%：养老16%（<a href="https://www.wuhan.gov.cn/zwgk/xxgk/zfwj/bgtwj/202004/t20200421_1039049.shtml">武汉市政府：养老保险单位缴费比例降至16%</a>）、医保含生育8.7%（<a href="https://www.wuhan.gov.cn/hdjl/rdhy/202412/t20241204_2493397.shtml">武汉市政府：单位按8.7%缴纳医保（含生育保险）</a>）、失业0.7%（2025年底前的降费比例，2026年是否延续未查到，按此假设）、工伤0.2%（软件和办公类最低档）、住房公积金按最低5%（<a href="https://gjj.wuhan.gov.cn/zwgk/zc/zcjd/202412/t20241219_2502854.html">武汉住房公积金中心：单位缴存比例5%至12%</a>）。其余约69%是办公场地、电脑和软件、项目管理和利润，这部分是我们的经验值。</p>
+<p>21.75天：(365天 − 104个休息日) ÷ 12个月。来源：<a href="https://www.gov.cn/zhengce/zhengceku/202501/content_6995777.htm">人社部《关于职工全年月平均工作时间和工资折算问题的通知》（人社部发〔2025〕2号）</a></p>
+<p><b>开发费用</b> = 开发明细里的人天 × 人天单价。低值用最少人天乘低单价，高值用最多人天乘高单价。</p>
+<p><b>工期</b> = 人天 ÷ 2名开发 ÷ 每周5天，向上取整，再加1周让贵方员工在真实工作里试用。零代码搭建由1人完成，工期 = 人天 ÷ 5。</p>
+<p><b>大模型调用费</b>按通义千问qwen-max官方价：输入每百万token 2.4元，输出每百万token 9.6元（<a href="https://help.aliyun.com/zh/model-studio/model-pricing">阿里云百炼模型价格（qwen-max）</a>）。1个token约等于1.5至1.8个汉字（<a href="https://qwen.readthedocs.io/zh-cn/latest/getting_started/concepts.html">通义千问官方文档：1个token对应中文约1.5至1.8个汉字</a>）。每次用多少token按任务复杂度估计，是我们的经验值：简单任务输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）；中等任务输入约8,000 token（约1.2万至1.4万字）= 固定说明约1,500 + 几份单据或一段聊天记录约3,500 + 参考资料约3,000；输出约1,000 token（约1,500至1,800字，一张表或一份草稿）；复杂任务输入约20,000 token（约3万至3.6万字）= 固定说明约2,000 + 多份文件或几个系统的数据约12,000 + 参考资料约6,000；输出约2,000 token（约3,000至3,600字）。</p>
+<p><b>运行量</b>按贵方的营业作息算：每个工作日几次 × 每月几天，每个智能体下面都写了依据。</p>
+
+
+<p><b>本地部署</b>：数据不出公司，模型和平台装在贵方自己的服务器上。零代码平台用开源的Dify社区版（<a href="https://github.com/langgenius/dify/blob/main/LICENSE">Dify开源许可证（允许企业内部商用，不得做多租户服务）</a>）。电费 = 服务器功率 × 运行小时 × 电价：功率按一台带1块RTX 4090显卡的服务器，显卡450瓦、整机电源850瓦（<a href="https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/">NVIDIA RTX 4090规格：显卡功耗450瓦，整机电源需求850瓦</a>）；电价按国网湖北2026年6月工商业不满1千伏的价格，非分时0.71661元/千瓦时（<a href="https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712">国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）</a>）；分时电价的时段和倍率（<a href="https://jxt.hubei.gov.cn/bmdt/zngz/202404/t20240411_5156352.shtml">湖北省经信厅：工商业分时电价时段和倍率（鄂发改价管〔2024〕77号）</a>）：低谷0至6点和12至14点，平段6至12点和14至16点，高峰16至18点和20至24点，尖峰18至20点。7、8、12、1月尖峰和低谷倍率不同，电费会略有出入。</p>
 </div>
-<h4>我们做的假设</h4><ul><li>金蝶云星空可导出Excel格式的订单和物料数据</li><li>共享盘可通过局域网访问并支持按文件名批量搜索</li><li>销售愿意把客户微信群消息复制给智能体而不是直接自动回复</li><li>公司IT可配合完成本地部署配置工作</li></ul>
+<h4>我们做的假设</h4><ul><li>预算在10到30万之间，第1个智能体采用私有部署的零代码搭建平台搭建，费用可控</li><li>金蝶云星空接口情况未明确，第一版不做对接，后续阶段再确认是否导出Excel</li><li>作息按机加工行业常见单班制假设，具体上班时间和每月营业天数需销售或行政确认</li><li>所有涉及客户图纸的操作都只在公司内网进行，不上传任何图纸到模型</li></ul>
 <div class="redline">本报告不承诺、也不预测任何营收、利润、节省金额或投资回报。这里的价格只是开发和运行每个智能体的成本，不代表收益。</div>
 
 <h2>六、您的回答（报告的依据）</h2>

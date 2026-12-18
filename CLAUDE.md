@@ -2,7 +2,7 @@
 
 We are building a narrow B2B agent for a hackathon. Every agent and subagent follows these rules exactly.
 
-**The one job:** SAIG order #31 — AI check-up for companies (企业AI快速体检): a chat asks ≤10 questions, then writes a downloadable report with where the company stands, 3 buildable agent ideas, and a timeline and price range for each with the basis shown. Report done within 20 minutes. Red line: never promise revenue or ROI figures. Code lives in `checkup/`.
+**The one job:** SAIG order #31 企业AI转型快速诊断 (enterprise AI transformation quick diagnosis): a Chinese chat asks ≤10 questions, then writes a downloadable report with the current state, 3 doable agent suggestions, a timeline and a price range with its basis, and an implementation SOP. Report within 20 minutes. Red line: never promise return figures (不承诺收益数字). Code lives in `checkup/`.
 
 1. **One job only.** Do not expand scope. If a task isn't the one job, don't do it.
 2. **Prove your work.** Every report shows the input, the output, and a short test result. Never just say "done".

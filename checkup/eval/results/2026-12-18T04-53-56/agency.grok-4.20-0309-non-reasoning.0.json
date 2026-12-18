@@ -1,0 +1,644 @@
+{
+  "id": "9t3HQxyE-6BxkRNxOQV4VQ",
+  "company": "亮线传播",
+  "createdAt": "2026-12-18T04:54:06.452Z",
+  "startedAt": null,
+  "answers": {
+    "business": "亮线传播，12个人的数字营销公司，帮外国消费品牌在中国做微信、小红书和抖音运营。",
+    "team": "12个人：2个客户经理，5个内容编辑，2个设计，1个数据分析，2个合伙人。",
+    "customers": "大约15个外国品牌（化妆品、葡萄酒、户外装备），客户主要用邮件和微信跟我们沟通，大多用英文。",
+    "timesink": "每个月给每个客户做效果月报，还有中英文之间来回翻译和改写内容需求单。",
+    "volume": "15份月报，每份数据分析要做一整天。每个月大约60份需求单，每份1小时。",
+    "tools": "飞书管文档和任务，Excel，各平台自带的数据后台（能导出CSV），Canva。",
+    "tried": "大家都在用ChatGPT一类的工具写初稿，但没有统一的用法。",
+    "limits": "客户数据签了保密协议，不同客户的数据不能混在一起。",
+    "budget": "3万以内",
+    "people": "数据分析能写Python脚本。"
+  },
+  "budget": 30000,
+  "answered": 10,
+  "schedule": {
+    "industry": "数字营销",
+    "daysPerMonth": 22,
+    "open": "09:00",
+    "close": "18:00",
+    "peak": "回答里没提到，请确认",
+    "fromAnswers": false,
+    "basis": "数字营销公司常见单班作息"
+  },
+  "summary": "亮线传播是12人的数字营销公司，为15个外国化妆品、葡萄酒、户外装备品牌做微信、小红书和抖音运营。客户主要通过邮件和微信用英文沟通。目前大家用ChatGPT写初稿，但没有统一用法。",
+  "strengths": [
+    "数据分析能写Python脚本，便于后续对接飞书和Excel",
+    "各平台数据后台能导出CSV，方便读取"
+  ],
+  "gaps": [
+    "每月15份月报每份需一整天，5名内容编辑和1名数据分析负担重",
+    "每月约60份中英文翻译和改写需求单，每份1小时，重复劳动多"
+  ],
+  "agents": [
+    {
+      "name": "月报生成助手",
+      "oneLiner": "从CSV和Excel里拉数据，生成中英文月报初稿。",
+      "pain": "每个月给每个客户做效果月报，每份数据分析要做一整天。",
+      "users": "数据分析和2名客户经理",
+      "steps": [
+        "员工上传本月各平台CSV和Excel",
+        "智能体读取数据并按模板分类汇总",
+        "生成中英文月报初稿并标出数据来源",
+        "输出飞书文档链接"
+      ],
+      "connects": [
+        "Excel",
+        "各平台自带的数据后台",
+        "飞书"
+      ],
+      "human": "数据分析检查数据准确性和保密隔离后再发给客户经理",
+      "mvp": "先处理1个客户的月报，只用CSV和Excel里的现成指标",
+      "notNow": "不自动发给客户，不接入实时API，不处理图像数据",
+      "successCheck": "拿最近一个月的真实CSV和Excel重跑，检查生成的月报初稿是否和人工版本结构一致且数据无误",
+      "risks": [
+        "不同客户数据不能混在一起，应对方法是每次只允许上传单个客户文件夹并做隔离"
+      ],
+      "load": {
+        "perDay": 3,
+        "days": 5,
+        "start": "09:00",
+        "end": "18:00",
+        "basis": "依据回答“15份月报”：每月15次 ÷ 每月运行5天 = 每天约3次。",
+        "fromAnswers": true
+      },
+      "sop": {
+        "owner": "数据分析",
+        "prep": [
+          "每月各平台CSV导出模板",
+          "飞书只读权限",
+          "单个客户数据文件夹示例"
+        ],
+        "pilot": "数据分析和1名客户经理先用1个客户测试"
+      },
+      "testSize": 30,
+      "scope": {
+        "platform": "nocode",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "Excel",
+            "access": "export"
+          },
+          {
+            "system": "各平台数据后台",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "web"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 15,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（中等）",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "medium"
+            }
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "Excel",
+              "access": "export"
+            }
+          },
+          {
+            "item": "把各平台数据后台的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "各平台数据后台",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到网页",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "web"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          6,
+          11
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          5500,
+          20000
+        ],
+        "weeks": [
+          2,
+          3
+        ],
+        "monthly": [
+          1,
+          143
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              1,
+              1
+            ],
+            "how": "每月15次 ×（输入8,000 token × 2.4元/百万 + 输出1,000 token × 9.6元/百万）= 0.43元。每次的token：输入约8,000 token（约1.2万至1.4万字）= 固定说明约1,500 + 几份单据或一段聊天记录约3,500 + 参考资料约3,000；输出约1,000 token（约1,500至1,800字，一张表或一份草稿）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "内容翻译助手",
+      "oneLiner": "把中文需求单翻译成英文，或把英文内容改写成中文，供编辑确认。",
+      "pain": "中英文之间来回翻译和改写内容需求单。",
+      "users": "5名内容编辑",
+      "steps": [
+        "编辑把需求单文字复制到飞书对话框",
+        "智能体按客户品牌语气翻译或改写",
+        "输出修改建议和最终版本",
+        "员工复制到原文档"
+      ],
+      "connects": [
+        "飞书"
+      ],
+      "human": "内容编辑检查语气和专业性后才用于正式内容",
+      "mvp": "仅处理文字类需求单，不涉及图片和视频脚本",
+      "notNow": "不直接发布到小红书或抖音，不自动调用Canva",
+      "successCheck": "拿最近的真实案例重跑，数一数多少个不用改就能用，通过标准在需求说明里约定",
+      "risks": [
+        "客户保密协议要求数据隔离，应对方法是每次对话前要求员工注明客户名称并单独处理"
+      ],
+      "load": {
+        "perDay": 2.7,
+        "days": 22,
+        "start": "09:00",
+        "end": "18:00",
+        "basis": "依据回答“每个月大约60份需求单”：每月60次 ÷ 每月运行22天 = 每天约2.7次。",
+        "fromAnswers": true
+      },
+      "sop": {
+        "owner": "内容编辑",
+        "prep": [
+          "各客户品牌语气示例文档",
+          "飞书对话权限"
+        ],
+        "pilot": "3名内容编辑在飞书里先处理本月需求单"
+      },
+      "testSize": 27,
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "飞书",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "feishu"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 59,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把飞书的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "飞书",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到飞书",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "feishu"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          143
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              1,
+              1
+            ],
+            "how": "每月59次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.71元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "月报扩展助手",
+      "oneLiner": "在第一版月报基础上增加更多指标解释和建议初稿。",
+      "pain": "每个月给每个客户做效果月报，每份数据分析要做一整天。",
+      "users": "数据分析和2名客户经理",
+      "steps": [
+        "使用已生成的月报初稿作为输入",
+        "智能体补充数据解读段落",
+        "生成扩展版月报草稿",
+        "输出到飞书供下一步修改"
+      ],
+      "connects": [
+        "飞书",
+        "Excel"
+      ],
+      "human": "数据分析审核解读是否准确且不混用客户数据",
+      "mvp": "只为已完成第一版月报的客户生成扩展内容",
+      "notNow": "不生成新图表，不对接更多外部数据源",
+      "successCheck": "拿最近历史月报重跑扩展步骤，检查新增解读段落是否逻辑通顺且数据匹配",
+      "risks": [
+        "客户数据必须严格隔离，应对方法是每次只处理单个客户文件夹"
+      ],
+      "load": {
+        "perDay": 3,
+        "days": 5,
+        "start": "09:00",
+        "end": "18:00",
+        "basis": "依据回答“15份月报”：每月15次 ÷ 每月运行5天 = 每天约3次。",
+        "fromAnswers": true
+      },
+      "sop": {
+        "owner": "数据分析",
+        "prep": [
+          "第一版月报模板",
+          "飞书读写权限"
+        ],
+        "pilot": "数据分析在完成第一个客户月报后立即测试扩展功能"
+      },
+      "testSize": 30,
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "飞书",
+            "access": "export"
+          },
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "web"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 15,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把飞书的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "飞书",
+              "access": "export"
+            }
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "Excel",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到网页",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "web"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4500,
+          18000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          143
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              1,
+              1
+            ],
+            "how": "每月15次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.18元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    "预算3万以内因此前两个智能体采用零代码搭建",
+    "各平台数据后台只能通过导出CSV获取，暂未确认是否有API",
+    "每月工作日按数字营销行业常见22天计算",
+    "客户数据保密协议要求每次处理时必须隔离不同客户文件夹"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 3740,
+    "tokensOut": 1617,
+    "ms": 9584,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [
+      "[数字无出处] 用最近10条历史需求单测试，数一数翻译或改写后编辑需要修改的比例"
+    ],
+    "tidied": 1
+  }
+}

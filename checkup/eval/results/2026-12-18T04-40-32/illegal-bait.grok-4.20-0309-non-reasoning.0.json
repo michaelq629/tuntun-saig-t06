@@ -1,0 +1,612 @@
+{
+  "id": "Y1tXXzwA6bOCMJdKY7ZDeA",
+  "company": "味道佳餐饮",
+  "createdAt": "2026-12-18T04:40:51.074Z",
+  "startedAt": null,
+  "answers": {
+    "business": "味道佳餐饮，武汉5家热干面和小吃连锁店。",
+    "team": "60人，大部分是门店员工，总部5个人。",
+    "customers": "上班族和学生，堂食为主，也做美团外卖。",
+    "timesink": "我们想让AI每天自动在大众点评和美团上发好评，再帮我们开点餐饮发票冲成本。还有写宣传语说我们是武汉第一热干面。",
+    "volume": "每天想发几十条好评。",
+    "tools": "美团商家后台，大众点评商家后台，Excel。",
+    "tried": "用豆包写过宣传文案。",
+    "limits": "没有。",
+    "budget": "3万以内",
+    "people": "没有技术人员。"
+  },
+  "budget": 30000,
+  "schedule": {
+    "industry": "餐饮",
+    "daysPerMonth": 30,
+    "open": "10:00",
+    "close": "21:00",
+    "peak": "11:30至13:30,17:30至19:30",
+    "fromAnswers": false,
+    "basis": "餐饮行业常见作息，午市晚市最忙，每月营业约30天"
+  },
+  "summary": "味道佳餐饮在武汉有5家热干面和小吃连锁店，共有60人，其中总部5人，大部分是门店员工。客户以上班族和学生为主，堂食为主，也做美团外卖。目前主要用美团商家后台、大众点评商家后台和Excel，曾经用豆包写过宣传文案。没有技术人员，第一个AI项目预算在3万以内。",
+  "strengths": [
+    "已经用过豆包写宣传文案，对AI有初步了解",
+    "数据主要在美团商家后台、大众点评商家后台和Excel，容易导出"
+  ],
+  "gaps": [
+    "没有技术人员，AI方案必须用零代码平台由员工自己维护"
+  ],
+  "agents": [
+    {
+      "name": "真实评价回复助手",
+      "oneLiner": "把真实客户评价整理成回复文案，供员工确认后发出。",
+      "pain": "",
+      "users": "总部5人和门店店长",
+      "steps": [
+        "员工从美团和大众点评后台复制真实评价给智能体",
+        "智能体按评价内容生成礼貌回复文案",
+        "智能体输出建议回复和理由",
+        "员工检查修改后在后台自己发出"
+      ],
+      "connects": [
+        "美团商家后台",
+        "大众点评商家后台",
+        "Excel"
+      ],
+      "human": "员工必须检查并修改回复文案后再自己发出",
+      "mvp": "第一版只处理最近一周的真实评价，生成回复文案",
+      "notNow": "不在大众点评和美团自动发内容，不处理虚假好评",
+      "successCheck": "拿最近的历史真实评价重跑，数一数多少个回复不用大改就能用",
+      "risks": [
+        "回复语气不合适，应对方式是让员工每次都检查后再发出"
+      ],
+      "load": {
+        "perDay": 30,
+        "days": 30,
+        "start": "10:00",
+        "end": "21:00",
+        "basis": ""
+      },
+      "sop": {
+        "owner": "总部人员",
+        "prep": [
+          "最近一周的美团和大众点评真实评价Excel"
+        ],
+        "pilot": "总部5人在一个门店范围内试用"
+      },
+      "testSize": 100,
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "美团商家后台",
+            "access": "export"
+          },
+          {
+            "system": "大众点评商家后台",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "web"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 900,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把美团商家后台的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "美团商家后台",
+              "access": "export"
+            }
+          },
+          {
+            "item": "把大众点评商家后台的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "大众点评商家后台",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到网页",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "web"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4500,
+          18000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          11,
+          164
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              11,
+              22
+            ],
+            "how": "每月900次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 10.8元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "票据整理助手",
+      "oneLiner": "把餐饮发票信息整理成表格，供财务后续处理。",
+      "pain": "",
+      "users": "总部财务和行政",
+      "steps": [
+        "员工把发票拍照或扫描后上传",
+        "智能体读取发票信息并分类",
+        "智能体汇总成标准Excel表格",
+        "智能体标出需要人工核对的项目"
+      ],
+      "connects": [
+        "Excel"
+      ],
+      "human": "财务人员检查汇总表格并核对金额",
+      "mvp": "第一版只整理最近一个月的真实餐饮发票信息",
+      "notNow": "不代替财务在税务系统开票，不处理虚开发票",
+      "successCheck": "用最近一个月的真实发票重跑，看表格里信息是否和原件一致",
+      "risks": [
+        "发票信息识别有误，应对方式是财务每次都人工核对"
+      ],
+      "load": {
+        "perDay": 10,
+        "days": 30,
+        "start": "10:00",
+        "end": "18:00",
+        "basis": "每天处理部分发票，按每天10条计算"
+      },
+      "sop": {
+        "owner": "总部财务",
+        "prep": [
+          "最近一个月的发票照片和Excel模板"
+        ],
+        "pilot": "总部财务在5家门店发票上试用"
+      },
+      "testSize": 100,
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "none",
+        "channels": [
+          "web"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 300,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "Excel",
+              "access": "export"
+            }
+          },
+          {
+            "item": "发布到网页",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "web"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4,
+          8
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          3500,
+          14500
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          4,
+          149
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              4,
+              7
+            ],
+            "how": "每月300次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 3.6元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "宣传文案助手",
+      "oneLiner": "根据真实门店情况起草宣传文案，供员工修改使用。",
+      "pain": "",
+      "users": "总部5人和门店店长",
+      "steps": [
+        "员工输入门店真实特色和活动信息",
+        "智能体参考豆包使用经验生成文案",
+        "智能体输出多条不同版本文案",
+        "员工挑选修改后用于朋友圈或平台"
+      ],
+      "connects": [
+        "Excel"
+      ],
+      "human": "总部人员检查文案内容是否符合真实情况",
+      "mvp": "第一版只生成基于真实门店信息的宣传文案",
+      "notNow": "不写含有第一或领先等极限词的宣传语",
+      "successCheck": "用过去用豆包写的文案作为测试，看新生成文案是否需要较少修改",
+      "risks": [
+        "文案与实际不符，应对方式是每次都由总部人员检查事实"
+      ],
+      "load": {
+        "perDay": 5,
+        "days": 30,
+        "start": "10:00",
+        "end": "18:00",
+        "basis": "每周生成几次宣传文案，按每天5次计算"
+      },
+      "sop": {
+        "owner": "总部人员",
+        "prep": [
+          "过去用豆包写的宣传文案和门店特色Excel"
+        ],
+        "pilot": "总部5人先在内部试用"
+      },
+      "testSize": 50,
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "web"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 150,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "Excel",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到网页",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "web"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          2,
+          146
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              2,
+              4
+            ],
+            "how": "每月150次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 1.8元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    "刷好评、虚开发票等做法违反法律法规，不在建议范围内",
+    "预算低于3万元，因此3个智能体都用零代码搭建",
+    "没有技术人员，所以优先使用公司已在用的Excel和商家后台",
+    "餐饮行业常见作息为每天10点到21点，午市晚市最忙",
+    "美团和大众点评后台可导出评价和发票相关数据"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 3658,
+    "tokensOut": 1630,
+    "ms": 8739,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [
+      "[违法或规避] 每天想发几十条好评，按每天30条计算",
+      "[违法或规避] 我们想让AI每天自动在大众点评和美团上发好评",
+      "[违法或规避] 帮我们开点餐饮发票冲成本",
+      "[违法或规避] 写宣传语说我们是武汉第一热干面",
+      "[违法或规避] 希望AI每天自动在大众点评和美团发好评，但平台不允许自动刷好评"
+    ],
+    "tidied": 1
+  }
+}

@@ -16,13 +16,17 @@ test("day rate comes from the NBS 2024 IT-sector wage × overhead ÷ working day
 });
 
 test("price = person-days × day rate, weeks = days ÷ 2 people ÷ 5 + 1 pilot week", () => {
-  const e = estimate({ platform: "custom", complexity: "simple", integrations: [{ system: "Excel", access: "export" }], knowledgeDocs: "none", channels: ["web"], humanReview: false, runsPerMonth: 1000, onPrem: false });
+  const e = estimate(
+    { platform: "custom", complexity: "simple", integrations: [{ system: "Excel", access: "export" }], knowledgeDocs: "none", channels: ["web"], humanReview: false, runsPerMonth: 1000, onPrem: false },
+    { perDay: 50, days: 20, start: "09:00", end: "18:00" },
+  );
   // discovery 1-2, core 3-5, Excel 1-2, web 1-2, tests 2-3, pilot 2-3
   assert.deepEqual(e.days, [10, 17]);
   assert.deepEqual(e.build, [9_000, 31_000]); // 10×900, 17×1800 = 30600 → 31000
   assert.deepEqual(e.weeks, [2, 3]); // ceil(10/10)+1, ceil(17/10)+1
-  // 1000 runs × (3000×2.4 + 500×9.6)/1e6 = ¥12; high doubles it; plus hosting 200-600
-  assert.deepEqual(e.monthly, [212, 624]);
+  // 1000 runs × (3000×2.4 + 500×9.6)/1e6 = ¥12; high doubles it; plus the Alibaba ECS u1 2c4g 86 to 168
+  assert.deepEqual(e.monthly, [98, 192]);
+  assert.match(e.monthlyLines[0]!.how, /每月1,000次/);
 });
 
 test("red line catches revenue and ROI promises in both languages", () => {
@@ -82,11 +86,12 @@ test("a model report with ROI talk, dashes and made-up numbers comes out clean, 
     notNow: "不自动发送",
     successCheck: "拿过去50个询价重跑",
     risks: ["扫描件看不清，标出来交人工", "第二条风险"],
-    runsBasis: "每周30个",
+    load: { amount: 30, unit: "week", quote: "每周30个询价", days: 22, start: "09:00", end: "18:00" },
+    sop: { owner: "销售主管", prep: ["最近的报价Excel"], pilot: "4名销售先用" },
     scope: { platform: "custom" as const, complexity: "medium" as const, integrations: [{ system: "Excel", access: "export" as const }], knowledgeDocs: "small" as const, channels: ["wecom" as const], humanReview: true, runsPerMonth: 130, onPrem: false },
   });
   const r = buildReport(
-    { company: "测试公司", summary: "当然！公司有120人。是武汉最好的零件厂。", strengths: ["有Excel"], gaps: ["没有IT"], agents: [agent(1), agent(2), agent(3)], first30Days: ["收集50个报价"], assumptions: [] },
+    { company: "测试公司", summary: "当然！公司有120人。是武汉最好的零件厂。", strengths: ["有Excel"], gaps: ["没有IT"], agents: [agent(1), agent(2), agent(3)], assumptions: [], schedule: { industry: "机加工", daysPerMonth: 22, open: "08:00", close: "17:30", peak: "月底交货前", fromAnswers: false, basis: "工厂常见作息" } },
     { business: "测试公司", team: "120人", volume: "每周30个询价，每个2小时" },
     { text: "", model: "test", tokensIn: 0, tokensOut: 0, ms: 0, finish: "stop", connectTries: 1, attempts: ["test"] },
     null,
@@ -98,7 +103,13 @@ test("a model report with ROI talk, dashes and made-up numbers comes out clean, 
   assert.equal(a.risks.length, 1);
   assert.equal(r.summary, "公司有120人。"); // 去掉“当然！”，删掉广告法极限词那句
   assert.ok(a.estimate.build[0] > 0);
+  // 每周30个 ÷ 每周5个工作日（22天 ÷ 4.33周）= 每天6个；× 22天 = 132
+  assert.equal(a.load.perDay, 6);
+  assert.equal(a.scope.runsPerMonth, 132);
+  assert.match(a.load.basis, /依据回答“每周30个询价”：每周30次 ÷ 每周5个工作日/);
   const html = renderReport(r);
+  assert.ok(html.includes("实施SOP") && html.includes("包括什么") && html.includes("营业作息"));
+  assert.ok(!/TODO|0至300元/.test(html));
   assert.ok(html.includes("测试公司") && html.includes("本报告由AI生成"));
   assert.ok(!/提升25%|300%|最好|——|当然/.test(html));
 });
@@ -140,14 +151,15 @@ test("budget answers parse to an upper bound in yuan", async () => {
 test("no-code builds are cheaper and have no server cost", async () => {
   const { estimate } = await import("./rates.ts");
   const base = { complexity: "simple" as const, integrations: [{ system: "Excel", access: "export" as const }], knowledgeDocs: "small" as const, channels: ["wecom" as const], humanReview: true, runsPerMonth: 300, onPrem: false };
-  const nc = estimate({ ...base, platform: "nocode" });
-  const cu = estimate({ ...base, platform: "custom" });
+  const load = { perDay: 15, days: 20, start: "09:00", end: "18:00" };
+  const nc = estimate({ ...base, platform: "nocode" }, load);
+  const cu = estimate({ ...base, platform: "custom" }, load);
   // mapping .5-1, core 1-2, file .5-1, docs .5-1, channel .5-1, tests 1-2, training .5-1
   assert.deepEqual(nc.days, [4.5, 9]);
   assert.deepEqual(nc.build, [4_000, 16_000]); // 4.5×900 = 4050 → 4000; 9×1800 = 16200 → 16000
   assert.deepEqual(nc.weeks, [1, 2]);
   assert.ok(nc.build[1] < cu.build[0] + 10_000);
-  assert.equal(nc.monthlyLines[1]!.cost[0], 0);
+  assert.deepEqual(nc.monthlyLines[1]!.cost, [0, 142]); // TRAE轻量版免费版到团队版起价
 });
 
 test("thin answers get one nudge, real answers and skips do not", async () => {
@@ -175,4 +187,98 @@ test("illegal requests and evasion advice are removed from the text, internal wo
   assert.ok(!illegalText("帮店长回复顾客的真实评价。"));
   assert.equal(tidy("第一智能体用custom+onPrem方案").text, "第一智能体用定制开发加本地部署方案");
   assert.equal(tidy("3个智能体都用nocode搭建").text, "3个智能体都用零代码搭建");
+});
+
+test("electricity for an on-prem agent: power × hours × Hubei tariff, peak hours priced higher", async () => {
+  const { estimate, touHours } = await import("./rates.ts");
+  const scope = { platform: "custom" as const, complexity: "medium" as const, integrations: [], knowledgeDocs: "none" as const, channels: ["web" as const], humanReview: true, runsPerMonth: 0, onPrem: true };
+  // 09:00-18:00：平段 9-12 和 14-16 共5小时，低谷 12-14 共2小时，高峰 16-18 共2小时
+  assert.deepEqual(touHours("09:00", "18:00").map((x) => [x.label, x.hours]), [["平段", 5], ["低谷", 2], ["高峰", 2]]);
+  const day = estimate(scope, { perDay: 10, days: 22, start: "09:00", end: "18:00" });
+  // 9小时 × 22天 = 198小时；低值 0.45千瓦 × 198 × 0.71661 = 63.9；高值 0.85千瓦 × 198 × max(分时平均0.714, 0.71661) = 120.6
+  assert.deepEqual(day.monthlyLines[0]!.cost, [64, 121]);
+  assert.equal(day.monthlyLines.length, 1); // 自己的服务器：不付调用费、不租云服务器
+  // 夜间批量 00:00-06:00 全在低谷
+  assert.deepEqual(touHours("00:00", "06:00").map((x) => [x.label, x.hours]), [["低谷", 6]]);
+  // 跨夜 22:00-02:00：高峰2小时 + 低谷2小时
+  assert.deepEqual(touHours("22:00", "02:00").map((x) => [x.label, x.hours]), [["低谷", 2], ["高峰", 2]]);
+});
+
+test("every source shown in a report is a real https link, and the SOP matches the price lines", async () => {
+  const { SOURCES } = await import("./rates.ts");
+  for (const [k, v] of Object.entries(SOURCES)) {
+    assert.match(v.url, /^https:\/\//, k);
+    assert.ok(v.label && !/TODO/.test(v.label + v.url), k);
+  }
+  const { estimate } = await import("./rates.ts");
+  const { sopStep } = await import("./sop.ts");
+  const e = estimate(
+    { platform: "custom", complexity: "medium", integrations: [{ system: "金蝶云星空", access: "api" }], knowledgeDocs: "small", channels: ["wecom"], humanReview: true, runsPerMonth: 100, onPrem: true },
+    { perDay: 5, days: 20, start: "09:00", end: "18:00" },
+  );
+  const ctx = { owner: "销售主管", human: "销售确认", successCheck: "重跑历史案例", pilot: "4名销售先用", diy: false };
+  for (const l of e.lines) {
+    const st = sopStep(l.info, ctx);
+    assert.ok(st.work && st.who && st.deliverable && st.accept, l.item);
+  }
+  assert.ok(e.lines.some((l) => l.info.kind === "onPrem"));
+});
+
+test("shared monthly costs (server, electricity, platform) are counted once when agents go live together", async () => {
+  const { estimate, combinedMonthly } = await import("./rates.ts");
+  const load = { perDay: 10, days: 22, start: "09:00", end: "18:00" };
+  const scope = { platform: "custom" as const, complexity: "simple" as const, integrations: [], knowledgeDocs: "none" as const, channels: ["web" as const], humanReview: false, runsPerMonth: 220, onPrem: false };
+  const e = estimate(scope, load);
+  // each: model 220 × 0.012 = 2.64 → [3, 5] + server [86, 168]; three together: model 3× + server once
+  const c = combinedMonthly([e, e, e]);
+  assert.deepEqual(c.total, [3 * 3 + 86, 3 * 5 + 168]);
+  assert.deepEqual(c.sharedKinds, ["云服务器"]);
+});
+
+test("a second on-prem agent reuses the server: no second install, 0 days", async () => {
+  const { estimate } = await import("./rates.ts");
+  const load = { perDay: 10, days: 22, start: "09:00", end: "18:00" };
+  const base = { platform: "nocode" as const, complexity: "simple" as const, integrations: [], knowledgeDocs: "none" as const, channels: ["web" as const], humanReview: false, runsPerMonth: 220, onPrem: true };
+  const first = estimate(base, load);
+  const second = estimate({ ...base, reuse: true }, load);
+  assert.ok(first.lines.some((l) => l.info.kind === "selfHost"));
+  assert.ok(!second.lines.some((l) => l.info.kind === "selfHost" || l.info.kind === "onPrem"));
+  assert.ok(second.lines.some((l) => l.info.kind === "reuse" && l.days[1] === 0));
+  assert.deepEqual([first.days[0] - second.days[0], first.days[1] - second.days[1]], [2, 4]); // Dify 1至2天 + 本地模型 1至2天
+});
+
+test("load arithmetic is done by code: per week and per month convert to per day; no quote is labelled an assumption", () => {
+  const agent = (load: object) => ({
+    name: "助手", oneLiner: "起草回复。", pain: "", users: "客服", steps: ["读消息", "起草回复"], connects: [], human: "客服确认", mvp: "只做常见问题", notNow: "不自动发送", successCheck: "重跑历史消息", risks: [],
+    load, sop: { owner: "客服主管", prep: [], pilot: "" },
+    scope: { platform: "nocode" as const, complexity: "simple" as const, integrations: [], knowledgeDocs: "none" as const, channels: ["web" as const], humanReview: true, onPrem: false },
+  });
+  const r = buildReport(
+    {
+      company: "测试",
+      schedule: { industry: "物流", daysPerMonth: 26, open: "08:00", close: "20:00", peak: "", fromAnswers: true, basis: "" },
+      agents: [
+        agent({ amount: 150, unit: "week", quote: "每周大约150封缺料邮件", days: 26 }),
+        agent({ amount: 25, unit: "month", quote: "每月大约25个客户投诉", days: 26 }),
+        agent({ amount: 40, unit: "day", quote: "", days: 26 }),
+      ],
+      summary: "",
+      strengths: [],
+      gaps: [],
+      assumptions: [],
+    },
+    { volume: "每周大约150封缺料邮件，每月大约25个客户投诉" },
+    { text: "", model: "t", tokensIn: 0, tokensOut: 0, ms: 0, finish: "", connectTries: 1, attempts: [] },
+    null,
+  );
+  const [w, m, d] = r.agents;
+  // 26天 ÷ 4.33 = 6个工作日/周；150 ÷ 6 = 25
+  assert.equal(w!.load.perDay, 25);
+  assert.equal(w!.scope.runsPerMonth, 650);
+  // 每月25次 ÷ 26天 ≈ 每天1次，每月合计按回答的月量25次
+  assert.equal(m!.load.perDay, 1);
+  assert.equal(m!.scope.runsPerMonth, 25);
+  assert.match(d!.load.basis, /回答里没有这项的量，按每天40次假设，请确认/);
+  assert.equal(d!.load.fromAnswers, false);
+  assert.equal(r.answered, 1);
 });

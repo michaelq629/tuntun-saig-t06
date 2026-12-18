@@ -1,0 +1,577 @@
+{
+  "id": "qC_6eFKyZ61OSx07WY73ZA",
+  "company": "恒信物业",
+  "createdAt": "2026-12-18T04:39:00.254Z",
+  "startedAt": null,
+  "answers": {
+    "business": "恒信物业，管理武汉的8个住宅小区。",
+    "team": "",
+    "customers": "",
+    "timesink": "",
+    "volume": "",
+    "tools": "",
+    "tried": "",
+    "limits": "",
+    "budget": "",
+    "people": ""
+  },
+  "budget": null,
+  "schedule": {
+    "industry": "物业管理",
+    "daysPerMonth": 30,
+    "open": "08:00",
+    "close": "18:00",
+    "peak": "回答里没提到，请确认",
+    "fromAnswers": false,
+    "basis": "物业管理行业常见作息，按每天8点到18点、每月30天计算"
+  },
+  "summary": "恒信物业目前管理武汉的8个住宅小区。",
+  "strengths": [
+    "公司业务范围明确，仅管理8个住宅小区，便于后续小范围试点。"
+  ],
+  "gaps": [],
+  "agents": [
+    {
+      "name": "业主咨询起草助手",
+      "oneLiner": "员工把业主问题复制进来，智能体起草回复，员工确认后发出。",
+      "pain": "缺少具体重复工作描述，暂按物业常见业主咨询设计起步方案。",
+      "users": "客服和物业管理员",
+      "steps": [
+        "员工把业主微信或电话问题复制给智能体。",
+        "智能体按物业规定起草回复。",
+        "员工检查并修改。",
+        "员工在企业微信或电话中发出。"
+      ],
+      "connects": [
+        "企业微信"
+      ],
+      "human": "每条回复发出前由客服员工检查和修改。",
+      "mvp": "第一版仅处理8个小区内常见咨询，如停车、报修、缴费时间。",
+      "notNow": "不处理复杂投诉，不自动发送消息，不对接任何财务系统。",
+      "successCheck": "拿过去30个业主咨询记录重跑，数一数多少条起草内容员工不用修改即可使用。",
+      "risks": [
+        "回复内容可能不符合物业实际规定，应对方式是把最新管理手册放入知识库并让员工每次检查。"
+      ],
+      "load": {
+        "perDay": 20,
+        "days": 30,
+        "start": "08:00",
+        "end": "18:00",
+        "basis": "按物业管理行业常见每日咨询量估算，每个小区约2到3条，8个小区共约20条"
+      },
+      "sop": {
+        "owner": "客服主管",
+        "prep": [
+          "最近30条业主咨询记录",
+          "物业管理规定文档"
+        ],
+        "pilot": "先在其中1个小区让2名客服使用"
+      },
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 600,
+        "onPrem": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4,
+          8
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          3500,
+          14500
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          7,
+          156
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              7,
+              14
+            ],
+            "how": "每月600次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 7.2元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "报修单整理助手",
+      "oneLiner": "把纸质或微信报修信息录入后，智能体分类并生成维修提醒表格。",
+      "pain": "缺少具体重复工作描述，暂按物业常见报修记录整理设计起步方案。",
+      "users": "物业管理员和维修协调员",
+      "steps": [
+        "员工把报修消息或照片上传。",
+        "智能体按问题类型分类并汇总。",
+        "生成每日维修任务表格。",
+        "员工确认后分配给维修人员。"
+      ],
+      "connects": [
+        "Excel"
+      ],
+      "human": "维修任务表格发出前由物业管理员检查。",
+      "mvp": "第一版仅处理8个小区的报修，按类型分为水电、绿化、公共设施三类。",
+      "notNow": "不自动派单给维修工人，不读取任何外部系统，不生成工时统计。",
+      "successCheck": "拿过去30个报修记录重跑，检查分类和表格是否与人工结果一致。",
+      "risks": [
+        "报修描述模糊导致分类错误，应对方式是让员工在上传时补充关键信息并人工复核前10条。"
+      ],
+      "load": {
+        "perDay": 15,
+        "days": 30,
+        "start": "08:00",
+        "end": "18:00",
+        "basis": "按物业管理行业常见每日报修量估算，8个小区合计约15条"
+      },
+      "sop": {
+        "owner": "物业经理",
+        "prep": [
+          "最近30条报修记录",
+          "维修分类标准"
+        ],
+        "pilot": "在1个小区内由物业管理员试用"
+      },
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 450,
+        "onPrem": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "Excel",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          5,
+          153
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              5,
+              11
+            ],
+            "how": "每月450次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 5.4元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "缴费提醒整理助手",
+      "oneLiner": "汇总业主缴费情况，生成提醒列表供员工跟进。",
+      "pain": "缺少具体重复工作描述，暂按物业常见缴费催缴设计下一阶段方案。",
+      "users": "财务和客服",
+      "steps": [
+        "员工上传当月缴费Excel。",
+        "智能体标记未缴费业主并按小区排序。",
+        "生成提醒跟进列表。",
+        "员工检查后用于电话或微信跟进。"
+      ],
+      "connects": [
+        "Excel"
+      ],
+      "human": "提醒列表发出前由财务员工检查。",
+      "mvp": "第一版仅处理8个小区的物业费提醒，不涉及其他费用。",
+      "notNow": "不自动发送催缴消息，不开具发票，不对接银行系统。",
+      "successCheck": "拿过去30条缴费记录重跑，检查列表是否与人工结果一致。",
+      "risks": [
+        "数据脱敏不彻底可能泄露业主信息，应对方式是所有姓名和房号在上传前由员工脱敏处理。"
+      ],
+      "load": {
+        "perDay": 8,
+        "days": 10,
+        "start": "09:00",
+        "end": "17:00",
+        "basis": "物业缴费催缴主要集中在每月前10天，按此计算每日约8次"
+      },
+      "sop": {
+        "owner": "财务主管",
+        "prep": [
+          "最近两个月缴费Excel",
+          "业主信息脱敏要求"
+        ],
+        "pilot": "在2个小区内由财务和客服共同使用"
+      },
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 80,
+        "onPrem": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "Excel",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          144
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              1,
+              2
+            ],
+            "how": "每月80次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.96元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    "9个问题被跳过，因此所有工作量、系统、流程、作息、隐私要求均按物业管理行业常见情况假设，需对方确认。",
+    "假设公司使用企业微信与业主联系，数据可通过Excel导出。",
+    "假设有客服、物业管理员、财务等岗位，需对方确认实际分工。"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 3399,
+    "tokensOut": 1597,
+    "ms": 10502,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [
+      "[数字无出处] 回答中仅提供了公司名称和核心业务，其他9个问题均被跳过，因此暂时无法判断现有AI使用程度和具体工作流程。",
+      "[数字无出处] 9个关键问题均被跳过，包括人员分工、重复工作、现有软件、数据位置、隐私规定、预算和技术人员情况。"
+    ],
+    "tidied": 0
+  }
+}

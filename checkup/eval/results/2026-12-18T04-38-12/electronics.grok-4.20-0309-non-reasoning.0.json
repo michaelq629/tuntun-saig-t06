@@ -1,0 +1,633 @@
+{
+  "id": "VdkxEOpgcYeYNlzCKv4TGw",
+  "company": "华芯电子",
+  "createdAt": "2026-12-18T04:38:31.863Z",
+  "startedAt": null,
+  "answers": {
+    "business": "华芯电子，800人的电子代工厂，给欧洲和日本品牌组装电路板和小家电。",
+    "team": "800人：产线650人，工程师40人，品质30人，供应链25人，其余是销售和行政。",
+    "customers": "大约20个品牌客户，订单、工程变更和质量投诉都用邮件发过来。",
+    "timesink": "品质工程师给客户投诉写8D报告；供应链每天在几百封供应商邮件里追缺料。",
+    "volume": "每月大约25个客户投诉，每份8D报告要2到3天。每周大约150封缺料邮件。",
+    "tools": "ERP用SAP，产线有MES，邮件用Outlook，SharePoint上有历年8D报告和测试记录。",
+    "tried": "去年IT试过一个连我们文档库的内部问答机器人，大家觉得好用，但没接任何系统。",
+    "limits": "客户的设计图和BOM有合同保密要求，不能上公有云的大模型。",
+    "budget": "10万到30万",
+    "people": "IT团队10个人，其中3个开发。"
+  },
+  "budget": 300000,
+  "schedule": {
+    "industry": "电子代工",
+    "daysPerMonth": 22,
+    "open": "08:00",
+    "close": "17:00",
+    "peak": "回答里没提到，请确认",
+    "fromAnswers": false,
+    "basis": "电子代工厂常见单班作息，回答里未提及具体作息"
+  },
+  "summary": "华芯电子是800人的电子代工厂，主要为欧洲和日本品牌组装电路板和小家电。客户约20个，所有订单、工程变更和质量投诉都通过邮件发送。目前已用SAP、MES、Outlook和SharePoint，IT团队试过内部问答机器人但未对接系统。",
+  "strengths": [
+    "已有SAP、MES、Outlook和SharePoint，IT团队有3个开发人员",
+    "去年内部问答机器人连文档库，大家觉得好用"
+  ],
+  "gaps": [
+    "每月25个客户投诉，每份8D报告要2到3天",
+    "供应链每周处理150封供应商邮件追缺料"
+  ],
+  "agents": [
+    {
+      "name": "8D报告助手",
+      "oneLiner": "从邮件和历史文档提取信息，帮品质工程师起草8D报告初稿。",
+      "pain": "品质工程师给客户投诉写8D报告，每份要2到3天",
+      "users": "品质工程师",
+      "steps": [
+        "品质工程师把客户投诉邮件和相关测试记录复制给智能体",
+        "智能体从SharePoint读取历史8D报告和测试记录",
+        "智能体生成8D报告初稿并标出依据出处",
+        "品质工程师修改并补充分析部分"
+      ],
+      "connects": [
+        "Outlook",
+        "SharePoint",
+        "SAP"
+      ],
+      "human": "品质工程师检查初稿的分析和纠正措施部分并最终定稿",
+      "mvp": "第一版仅处理电路板类投诉，用过去25份8D报告做知识库，只生成D1到D4部分",
+      "notNow": "不处理小家电投诉，不自动发邮件给客户，不生成完整纠正措施",
+      "successCheck": "拿过去25个客户投诉重跑，数一数多少份初稿品质工程师认为可直接使用",
+      "risks": [
+        "客户设计图和BOM不能上公有云，需本地部署模型并用只读权限访问SharePoint"
+      ],
+      "load": {
+        "perDay": 2,
+        "days": 22,
+        "start": "08:00",
+        "end": "17:00",
+        "basis": "每月25个投诉，22个工作日，每天约1到2个"
+      },
+      "sop": {
+        "owner": "IT团队",
+        "prep": [
+          "最近25份8D报告和对应测试记录",
+          "SAP只读账号",
+          "SharePoint只读权限"
+        ],
+        "pilot": "品质部3名工程师在实际投诉上试用"
+      },
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "SharePoint",
+            "access": "export"
+          },
+          {
+            "system": "SAP",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "email"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 44,
+        "onPrem": true
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "智能体逻辑和提示词（中等）",
+            "days": [
+              5,
+              8
+            ],
+            "info": {
+              "kind": "core",
+              "complexity": "medium"
+            }
+          },
+          {
+            "item": "对接SharePoint（导出Excel或CSV）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "integration",
+              "system": "SharePoint",
+              "access": "export"
+            }
+          },
+          {
+            "item": "对接SAP（导出Excel或CSV）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "integration",
+              "system": "SAP",
+              "access": "export"
+            }
+          },
+          {
+            "item": "搭建知识库（200页以内）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "docs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "接入邮件",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "channel",
+              "channel": "email"
+            }
+          },
+          {
+            "item": "人工审核环节",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "review"
+            }
+          },
+          {
+            "item": "在贵方服务器上部署开源大模型",
+            "days": [
+              5,
+              8
+            ],
+            "info": {
+              "kind": "onPrem"
+            }
+          },
+          {
+            "item": "测试集和效果评估",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "tests"
+            }
+          },
+          {
+            "item": "试运行、员工培训和交接",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "pilot"
+            }
+          }
+        ],
+        "days": [
+          20,
+          34
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          18000,
+          61000
+        ],
+        "weeks": [
+          3,
+          5
+        ],
+        "monthly": [
+          64,
+          121
+        ],
+        "monthlyLines": [
+          {
+            "shared": "power",
+            "item": "本地服务器电费（模型装在贵方服务器上，不付调用费）",
+            "cost": [
+              64,
+              121
+            ],
+            "how": "运行时段08:00至17:00，每天9小时 × 每月22天 = 198小时。低值：只算显卡450瓦 × 198小时 × 非分时电价0.71661元/千瓦时。高值：整机850瓦，按分时电价算（平段6小时×0.71661元、低谷2小时×0.515041元、高峰1小时×0.90655元，平均0.693元）。非运行时段关机或待机未计入。分时电价只对用电容量100千伏安以上的用户执行，批量整理类任务放在低谷时段（0至6点、12至14点）电费最低。服务器和显卡要贵方另行采购，不含在报价里。",
+            "source": {
+              "label": "国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）",
+              "url": "https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "缺料邮件助手",
+      "oneLiner": "扫描供应商邮件，提取缺料信息并生成每日追料汇总表。",
+      "pain": "供应链每天在几百封供应商邮件里追缺料",
+      "users": "供应链人员",
+      "steps": [
+        "供应链把当天供应商邮件导出给智能体",
+        "智能体读取邮件内容并分类缺料零件",
+        "智能体对照SAP物料数据生成缺料汇总表",
+        "智能体标出需要立即回复的供应商"
+      ],
+      "connects": [
+        "Outlook",
+        "SAP"
+      ],
+      "human": "供应链主管检查汇总表并决定回复优先级",
+      "mvp": "第一版仅处理每周150封缺料邮件，生成Excel汇总表，不直接回复供应商",
+      "notNow": "不自动发送邮件，不处理非缺料邮件，不对接MES",
+      "successCheck": "用过去一周150封邮件重跑，检查汇总表与人工结果一致的数量",
+      "risks": [
+        "邮件格式多样，需先人工标注20封作为示例让智能体学习"
+      ],
+      "load": {
+        "perDay": 150,
+        "days": 22,
+        "start": "08:00",
+        "end": "17:00",
+        "basis": "每周150封邮件，按每月22个工作日计算"
+      },
+      "sop": {
+        "owner": "供应链主管",
+        "prep": [
+          "最近一周供应商邮件导出文件",
+          "SAP物料清单导出权限"
+        ],
+        "pilot": "供应链5名同事每天使用汇总表"
+      },
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "Outlook",
+            "access": "export"
+          },
+          {
+            "system": "SAP",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "none",
+        "channels": [
+          "email"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 3300,
+        "onPrem": true
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "智能体逻辑和提示词（中等）",
+            "days": [
+              5,
+              8
+            ],
+            "info": {
+              "kind": "core",
+              "complexity": "medium"
+            }
+          },
+          {
+            "item": "对接Outlook（导出Excel或CSV）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "integration",
+              "system": "Outlook",
+              "access": "export"
+            }
+          },
+          {
+            "item": "对接SAP（导出Excel或CSV）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "integration",
+              "system": "SAP",
+              "access": "export"
+            }
+          },
+          {
+            "item": "接入邮件",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "channel",
+              "channel": "email"
+            }
+          },
+          {
+            "item": "人工审核环节",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "review"
+            }
+          },
+          {
+            "item": "在贵方服务器上部署开源大模型",
+            "days": [
+              5,
+              8
+            ],
+            "info": {
+              "kind": "onPrem"
+            }
+          },
+          {
+            "item": "测试集和效果评估",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "tests"
+            }
+          },
+          {
+            "item": "试运行、员工培训和交接",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "pilot"
+            }
+          }
+        ],
+        "days": [
+          19,
+          32
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          17000,
+          58000
+        ],
+        "weeks": [
+          3,
+          5
+        ],
+        "monthly": [
+          64,
+          121
+        ],
+        "monthlyLines": [
+          {
+            "shared": "power",
+            "item": "本地服务器电费（模型装在贵方服务器上，不付调用费）",
+            "cost": [
+              64,
+              121
+            ],
+            "how": "运行时段08:00至17:00，每天9小时 × 每月22天 = 198小时。低值：只算显卡450瓦 × 198小时 × 非分时电价0.71661元/千瓦时。高值：整机850瓦，按分时电价算（平段6小时×0.71661元、低谷2小时×0.515041元、高峰1小时×0.90655元，平均0.693元）。非运行时段关机或待机未计入。分时电价只对用电容量100千伏安以上的用户执行，批量整理类任务放在低谷时段（0至6点、12至14点）电费最低。服务器和显卡要贵方另行采购，不含在报价里。",
+            "source": {
+              "label": "国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）",
+              "url": "https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "历史文档助手",
+      "oneLiner": "在SharePoint历年8D报告和测试记录里快速查找类似案例供工程师参考。",
+      "pain": "写8D报告时需要参考历史类似投诉但查找耗时",
+      "users": "品质工程师和工程师",
+      "steps": [
+        "工程师输入当前投诉关键词",
+        "智能体在SharePoint搜索历年8D报告和测试记录",
+        "智能体列出最相关的5个历史案例并摘录关键段落",
+        "工程师点击链接查看原文"
+      ],
+      "connects": [
+        "SharePoint"
+      ],
+      "human": "工程师自行判断案例是否适用",
+      "mvp": "第一版仅搜索8D报告和测试记录，返回文字摘录，不包含图纸",
+      "notNow": "不扩展到产线MES数据，不自动生成新报告",
+      "successCheck": "抽取过去50个历史案例，检查智能体推荐的前5个案例中工程师认为有用的比例",
+      "risks": [
+        "保密合同要求数据不能出公司，需在公司服务器本地部署"
+      ],
+      "load": {
+        "perDay": 5,
+        "days": 22,
+        "start": "08:00",
+        "end": "17:00",
+        "basis": "每月25个投诉，每个投诉平均查找5次"
+      },
+      "sop": {
+        "owner": "IT团队",
+        "prep": [
+          "SharePoint上历年8D报告和测试记录的访问权限"
+        ],
+        "pilot": "品质部和工程部各5人在日常工作中使用"
+      },
+      "scope": {
+        "platform": "custom",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "SharePoint",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "large",
+        "channels": [
+          "email"
+        ],
+        "humanReview": false,
+        "runsPerMonth": 110,
+        "onPrem": true
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "智能体逻辑和提示词（简单）",
+            "days": [
+              3,
+              5
+            ],
+            "info": {
+              "kind": "core",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "对接SharePoint（导出Excel或CSV）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "integration",
+              "system": "SharePoint",
+              "access": "export"
+            }
+          },
+          {
+            "item": "搭建知识库（200页以上）",
+            "days": [
+              3,
+              5
+            ],
+            "info": {
+              "kind": "docs",
+              "docs": "large"
+            }
+          },
+          {
+            "item": "接入邮件",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "channel",
+              "channel": "email"
+            }
+          },
+          {
+            "item": "在贵方服务器上部署开源大模型",
+            "days": [
+              5,
+              8
+            ],
+            "info": {
+              "kind": "onPrem"
+            }
+          },
+          {
+            "item": "测试集和效果评估",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "tests"
+            }
+          },
+          {
+            "item": "试运行、员工培训和交接",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "pilot"
+            }
+          }
+        ],
+        "days": [
+          18,
+          30
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          16000,
+          54000
+        ],
+        "weeks": [
+          3,
+          4
+        ],
+        "monthly": [
+          64,
+          121
+        ],
+        "monthlyLines": [
+          {
+            "shared": "power",
+            "item": "本地服务器电费（模型装在贵方服务器上，不付调用费）",
+            "cost": [
+              64,
+              121
+            ],
+            "how": "运行时段08:00至17:00，每天9小时 × 每月22天 = 198小时。低值：只算显卡450瓦 × 198小时 × 非分时电价0.71661元/千瓦时。高值：整机850瓦，按分时电价算（平段6小时×0.71661元、低谷2小时×0.515041元、高峰1小时×0.90655元，平均0.693元）。非运行时段关机或待机未计入。分时电价只对用电容量100千伏安以上的用户执行，批量整理类任务放在低谷时段（0至6点、12至14点）电费最低。服务器和显卡要贵方另行采购，不含在报价里。",
+            "source": {
+              "label": "国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）",
+              "url": "https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    "电子代工厂按每月22个工作日单班作息计算工作量",
+    "SAP和SharePoint可通过导出Excel或API提供只读访问，需对方确认",
+    "客户设计图和BOM保密要求所有智能体必须本地部署"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 3545,
+    "tokensOut": 1643,
+    "ms": 10206,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [],
+    "tidied": 0
+  }
+}

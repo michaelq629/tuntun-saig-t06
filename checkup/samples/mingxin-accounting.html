@@ -51,6 +51,10 @@ tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
 .basis a{color:var(--accent);word-break:break-all}
 .redline{border-left:4px solid #b3261e;background:#fdf1f0;padding:10px 14px;border-radius:0 8px 8px 0;font-size:13px;margin-top:16px}
 .answers{grid-template-columns:1fr}
+td.how{color:var(--muted);font-size:12px}
+.sub{color:var(--muted);font-size:12px}
+.schedule{font-size:14px;background:var(--soft);border-radius:8px;padding:8px 12px}
+table.sop td{vertical-align:top;font-size:12px}
 .answers dt{color:var(--ink);font-weight:600}
 .answers dd{color:var(--muted);margin-bottom:6px}
 footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
@@ -59,108 +63,137 @@ footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-si
 @page{size:A4;margin:16mm 14mm}
 </style></head><body><div class="page">
 <header><div class="kicker">企业AI转型快速诊断报告</div><h1>明信财税</h1>
-<p>诊断开始于11:55，报告完成于12:04，共用时9分钟</p><span class="ailabel">本报告由AI生成，内容仅供参考。</span></header>
+<p>诊断开始于12:45，报告完成于12:54，共用时9分钟</p><span class="ailabel">本报告由AI生成，内容仅供参考。</span></header>
 
 <h2>一、现状</h2>
-<p>明信财税有18人，其中12个会计负责300家小微企业客户的记账报税和工商年报。客户主要通过微信群联系，会计每月月初要催交票据、整理发票和银行流水，同时每天回复几十条重复微信问题。目前完全没有使用AI工具。</p>
-<div class="cols"><div><h4>有利条件</h4><ul><li>已有金蝶精斗云记账和Excel台账，数据相对结构化，便于导出处理。</li><li>客户问题集中在微信群，重复问题明确，适合用智能体起草回复。</li></ul></div><div><h4>主要障碍</h4><ul><li>财务和税务数据必须严格保密，不能离开公司。</li><li>公司没有技术人员，需用简单工具由非技术人员维护。</li></ul></div></div>
+
+<p>明信财税有18人，其中12个会计负责记账报税，3个客服兼外勤。客户约300家小微企业，主要通过每家一个微信群联系。财务数据必须保密，不能外传，目前没有用过任何AI工具。</p>
+<p class="schedule"><b>营业作息：</b>代理记账，每月约22天，每天09:00至18:00；最忙：每月1至10日。来自您的回答。回答说月初10天最忙</p>
+<div class="cols"><div><h4>有利条件</h4><ul><li>客户沟通集中在企业微信群，便于员工复制问题给智能体处理</li><li>已使用金蝶精斗云和Excel台账，方便导出数据</li></ul></div><div><h4>主要障碍</h4><ul><li>每月月初10天会计每天要回几十条微信，重复回答同样问题</li><li>整理纸质票据和银行流水占用每个会计每月1到2小时</li></ul></div></div>
 
 <h2>二、3个可落地的智能体建议</h2>
 <section class="agent">
-  <div class="agent-head"><span class="badge b0">1</span><div><h3>微信群回复助手 <span class="tag">零代码搭建</span></h3><p class="lead">把客户在微信群的常见问题复制给智能体，由它起草规范回复。</p></div></div>
+  <div class="agent-head"><span class="badge b0">1</span><div><h3>微信群问题起草器 <span class="tag">零代码搭建</span></h3><p class="lead">员工把客户微信群问题复制进来，智能体按公司规范起草回复。</p></div></div>
   <div class="price">
-    <div><b>4,500至18,000元</b><span>开发费用</span></div>
-    <div><b>1至2周</b><span>工期</span></div>
-    <div><b>58至415元/月</b><span>每月运行费用</span></div>
+    <div><b>6,500至25,000元</b><span>开发费用 = 7至14人天 × 每人天900至1,800元</span></div>
+    <div><b>2至3周</b><span>工期 = 7至14人天 ÷ 1人 ÷ 每周5天</span></div>
+    <div><b>29至55元/月</b><span>每月运行费用，算法见下表</span></div>
   </div>
   <dl>
-    <dt>要解决的问题</dt><dd>客户在微信群里反复问一样的问题，比如这个月要交多少税、发票怎么开。</dd>
+    <dt>要解决的问题</dt><dd>客户在微信群里反复问一样的问题，比如这个月要交多少税、发票怎么开</dd>
     <dt>谁来用</dt><dd>12个会计和3个客服</dd>
-    <dt>怎么运作</dt><dd><ol><li>会计把客户微信群问题复制粘贴到企业微信聊天窗口。</li><li>智能体根据金蝶数据和知识库起草回复。</li><li>会计检查后自己发到群里。</li></ol></dd>
-    <dt>对接的系统</dt><dd>金蝶精斗云、Excel台账</dd>
-    <dt>人工把关</dt><dd>会计必须检查并确认每条回复后才发出。</dd>
-    <dt>第一版做什么</dt><dd>先收集一周内客户在群里问的20个真实问题，做成知识库，只处理税额查询和开票流程两类问题。</dd>
-    <dt>第一版先不做</dt><dd>不直接自动回复微信群，不处理纸质票据，不对接电子税务局。</dd>
-    <dt>上线前怎么验证</dt><dd>拿过去50条真实微信问题重跑，看有多少条智能体起草的回复会计不用修改就能用。</dd>
-    <dt>主要风险</dt><dd>客户财务数据不能出公司，需用本地部署模型，所有数据只读且脱敏处理。</dd>
-  </dl>
-  <h4>价格明细</h4>
-  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>把金蝶精斗云的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>把Excel台账的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>上传并整理知识文档</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到企业微信</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
-  <tr class="sum"><td>合计：5至10人天 × 每人天900至1,800元</td><td class="num">4,500至18,000元</td></tr>
-  <tr><td>模型调用：每月4,800次，每次输入约3,000 token、输出约500 token</td><td class="num">58至115元/月</td></tr><tr><td>零代码平台套餐</td><td class="num">0至300元/月</td></tr></tbody></table>
-  <p class="note">每月调用次数的估算：每个会计每天回几十条微信，按每月20个工作日计算得出。</p>
-</section><section class="agent">
-  <div class="agent-head"><span class="badge b1">2</span><div><h3>票据整理提醒器 <span class="tag">零代码搭建</span></h3><p class="lead">每月月初自动汇总哪些客户还没交票据，并生成提醒消息草稿。</p></div></div>
-  <div class="price">
-    <div><b>4,000至16,000元</b><span>开发费用</span></div>
-    <div><b>1至2周</b><span>工期</span></div>
-    <div><b>4至307元/月</b><span>每月运行费用</span></div>
-  </div>
-  <dl>
-    <dt>要解决的问题</dt><dd>每月月初催客户交票据、整理发票和银行流水。</dd>
-    <dt>谁来用</dt><dd>12个会计和行政</dd>
-    <dt>怎么运作</dt><dd><ol><li>从Excel台账导出本月客户清单。</li><li>智能体对比已交票据记录，列出未交客户。</li><li>生成每家客户的微信提醒消息草稿。</li><li>会计确认后自己发给客户微信群。</li></ol></dd>
+    <dt>怎么运作</dt><dd><ol><li>员工把微信群问题和客户名称复制到网页工具</li><li>智能体查Excel台账和金蝶导出记录，生成规范回复</li><li>智能体输出脱敏后的回复草稿</li><li>会计检查后自己发到微信群</li></ol></dd>
     <dt>对接的系统</dt><dd>Excel台账、金蝶精斗云</dd>
-    <dt>人工把关</dt><dd>会计逐一检查提醒内容和客户清单后再发出。</dd>
-    <dt>第一版做什么</dt><dd>只处理餐饮、零售和小贸易三类客户，先覆盖100家客户。</dd>
-    <dt>第一版先不做</dt><dd>不自动发送微信消息，不处理纸质票据扫描，不生成报税文件。</dd>
-    <dt>上线前怎么验证</dt><dd>用上月真实数据重跑，检查生成的未交票据清单和50条消息草稿是否与人工结果一致。</dd>
-    <dt>主要风险</dt><dd>数据必须保密，所有处理在公司服务器本地完成，会计需确认清单准确性。</dd>
+    <dt>人工把关</dt><dd>会计检查回复内容是否准确后再自己发出</dd>
+    <dt>第一版做什么</dt><dd>先处理最常见的10类问题，如税额查询和开票须知，只用Excel和金蝶导出的数据</dd>
+    <dt>第一版先不做</dt><dd>不直接自动回复微信群，不处理纸质票据扫描</dd>
+    <dt>上线前怎么验证</dt><dd>拿最近一个月的历史微信问题重跑，数一数多少条回复会计不用修改就能用<br><span class="sub">测试样本：最近约100个。算法：每个工作日约240次 × 10个工作日（约两周的量），超过100个按100个，人工打分太费时；上下限是我们的经验值。</span></dd>
+    <dt>主要风险</dt><dd>财务数据不能出公司，用本地部署的通义千问模型，输入时先脱敏姓名和金额</dd>
+    <dt>运行量</dt><dd>每天约240次 × 每月10天 = 每月2,400次，运行时段09:00至18:00。依据回答“每个会计每天要回几十条微信”：每天240次。</dd>
   </dl>
-  <h4>价格明细</h4>
-  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>把Excel台账的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>把金蝶精斗云的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到企业微信</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
-  <tr class="sum"><td>合计：4.5至9人天 × 每人天900至1,800元</td><td class="num">4,000至16,000元</td></tr>
-  <tr><td>模型调用：每月300次，每次输入约3,000 token、输出约500 token</td><td class="num">4至7元/月</td></tr><tr><td>零代码平台套餐</td><td class="num">0至300元/月</td></tr></tbody></table>
-  <p class="note">每月调用次数的估算：每月服务300家客户，每家每月整理1次得出。</p>
+  <h4>开发明细（人天是同类小项目的常见工作量，属于我们的经验估计，签约前按贵方样例复核）</h4>
+  <table><thead><tr><th>工作内容</th><th>包括什么</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="how">访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td class="num">0.5至1</td></tr><tr><td>在贵方服务器上安装零代码平台（Dify社区版）</td><td class="how">在贵方服务器上安装开源的Dify社区版，配置账号和备份，数据不出公司</td><td class="num">1至2</td></tr><tr><td>在同一台服务器上装开源大模型（用Ollama运行通义千问开源版）</td><td class="how">在贵方服务器上部署开源大模型（如通义千问开源版），设置访问权限、日志和备份</td><td class="num">1至2</td></tr><tr><td>在零代码平台上配置提示词和流程（简单）</td><td class="how">在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td class="num">1至2</td></tr><tr><td>把Excel的数据导入平台</td><td class="how">把系统导出的文件上传到平台，约定以后多久更新一次</td><td class="num">0.5至1</td></tr><tr><td>把金蝶精斗云的数据导入平台</td><td class="how">把系统导出的文件上传到平台，约定以后多久更新一次</td><td class="num">0.5至1</td></tr><tr><td>上传并整理知识文档</td><td class="how">上传并整理知识文档</td><td class="num">0.5至1</td></tr><tr><td>发布到网页</td><td class="how">用平台自带的连接器发布</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="how">用历史案例测试并调整</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="how">教员工怎么用、怎么审核，交付使用说明</td><td class="num">0.5至1</td></tr>
+  <tr class="sum"><td colspan="2">合计：7至14人天 × 每人天900至1,800元（取整到五百元）</td><td class="num">6,500至25,000元</td></tr>
+  </tbody></table>
+  <h4>每月运行费用</h4>
+  <table><thead><tr><th>项目</th><th>怎么算的</th><th class="num">每月</th></tr></thead><tbody><tr><td>本地服务器电费（模型装在贵方服务器上，不付调用费）</td><td class="how">运行时段09:00至18:00，每天9小时 × 每月10天 = 90小时。低值：只算显卡450瓦 × 90小时 × 非分时电价0.71661元/千瓦时。高值：整机850瓦，按分时电价算（平段5小时×0.71661元、低谷2小时×0.515041元、高峰2小时×0.90655元，平均0.714元）。非运行时段关机或待机未计入。分时电价只对用电容量100千伏安以上的用户执行，批量整理类任务放在低谷时段（0至6点、12至14点）电费最低。服务器和显卡要贵方另行采购，不含在报价里。<br>来源：<a href="https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712">国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）</a></td><td class="num">29至55元/月</td></tr>
+  <tr class="sum"><td colspan="2">合计</td><td class="num">29至55元/月</td></tr></tbody></table>
 </section><section class="agent">
-  <div class="agent-head"><span class="badge b2">3</span><div><h3>月度票据跟进器 <span class="tag">零代码搭建</span></h3><p class="lead">把上一个智能体整理好的未交票据清单继续跟进，生成下一次催缴消息。</p></div></div>
+  <div class="agent-head"><span class="badge b1">2</span><div><h3>票据整理提醒器 <span class="tag">零代码搭建</span></h3><p class="lead">每月自动汇总哪些客户未交票据，生成提醒消息给会计。</p></div></div>
   <div class="price">
-    <div><b>3,500至14,500元</b><span>开发费用</span></div>
-    <div><b>1至2周</b><span>工期</span></div>
-    <div><b>1至302元/月</b><span>每月运行费用</span></div>
+    <div><b>3,500至14,500元</b><span>开发费用 = 4至8人天 × 每人天900至1,800元</span></div>
+    <div><b>1至2周</b><span>工期 = 4至8人天 ÷ 1人 ÷ 每周5天</span></div>
+    <div><b>29至55元/月</b><span>每月运行费用，算法见下表</span></div>
   </div>
   <dl>
-    <dt>要解决的问题</dt><dd>每月月初催客户交票据、整理发票和银行流水。</dd>
+    <dt>要解决的问题</dt><dd>每月月初催客户交票据、整理发票和银行流水</dd>
     <dt>谁来用</dt><dd>12个会计和行政</dd>
-    <dt>怎么运作</dt><dd><ol><li>读取上月未交票据清单。</li><li>智能体按客户分类生成第二次催缴消息草稿。</li><li>更新Excel台账里的跟进状态。</li><li>会计审批后自己发消息。</li></ol></dd>
+    <dt>怎么运作</dt><dd><ol><li>从Excel台账导出本月客户清单</li><li>智能体比对已交票据记录，列出未交客户</li><li>生成每家客户的微信提醒草稿</li><li>会计审核后自己发到对应微信群</li></ol></dd>
     <dt>对接的系统</dt><dd>Excel台账</dd>
-    <dt>人工把关</dt><dd>会计审批所有催缴消息和台账更新。</dd>
-    <dt>第一版做什么</dt><dd>仅对第一版覆盖的100家客户做第二次跟进。</dd>
-    <dt>第一版先不做</dt><dd>不处理新票据入账，不对接电子税务局，不生成财务报表。</dd>
-    <dt>上线前怎么验证</dt><dd>用上月真实跟进记录重跑，检查消息草稿和台账更新是否与人工一致。</dd>
-    <dt>主要风险</dt><dd>依赖Excel台账准确性，需人工先核对清单再导入。</dd>
+    <dt>人工把关</dt><dd>会计审核提醒内容和客户清单后再发出</dd>
+    <dt>第一版做什么</dt><dd>只处理发票和银行流水两种票据，用现有Excel台账生成提醒</dd>
+    <dt>第一版先不做</dt><dd>不自动扫描纸质票据，不直接对接电子税务局</dd>
+    <dt>上线前怎么验证</dt><dd>用上个月的Excel记录重跑，检查生成的未交清单和提醒草稿是否与实际一致<br><span class="sub">测试样本：最近约100个。算法：每个工作日约30次 × 10个工作日（约两周的量），超过100个按100个，人工打分太费时；上下限是我们的经验值。</span></dd>
+    <dt>主要风险</dt><dd>客户清单可能有遗漏，试运行时由主管每天抽查3家客户确认</dd>
+    <dt>运行量</dt><dd>每天约30次 × 每月10天 = 每月300次，运行时段09:00至18:00。依据回答“大约300家小微企业客户”：每月300次 ÷ 每月运行10天 = 每天约30次。</dd>
   </dl>
-  <h4>价格明细</h4>
-  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>把Excel台账的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到企业微信</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
-  <tr class="sum"><td>合计：4至8人天 × 每人天900至1,800元</td><td class="num">3,500至14,500元</td></tr>
-  <tr><td>模型调用：每月90次，每次输入约3,000 token、输出约500 token</td><td class="num">1至2元/月</td></tr><tr><td>零代码平台套餐</td><td class="num">0至300元/月</td></tr></tbody></table>
-  <p class="note">每月调用次数的估算：每月300家客户中约30%需要第二次跟进得出。</p>
+  <h4>开发明细（人天是同类小项目的常见工作量，属于我们的经验估计，签约前按贵方样例复核）</h4>
+  <table><thead><tr><th>工作内容</th><th>包括什么</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="how">访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td class="num">0.5至1</td></tr><tr><td>复用前面已装好的平台和本地模型</td><td class="how">前面的智能体已经在贵方服务器上装好，这里直接接入，不再单独计人天</td><td class="num">0</td></tr><tr><td>在零代码平台上配置提示词和流程（简单）</td><td class="how">在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td class="num">1至2</td></tr><tr><td>把Excel的数据导入平台</td><td class="how">把系统导出的文件上传到平台，约定以后多久更新一次</td><td class="num">0.5至1</td></tr><tr><td>发布到网页</td><td class="how">用平台自带的连接器发布</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="how">用历史案例测试并调整</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="how">教员工怎么用、怎么审核，交付使用说明</td><td class="num">0.5至1</td></tr>
+  <tr class="sum"><td colspan="2">合计：4至8人天 × 每人天900至1,800元（取整到五百元）</td><td class="num">3,500至14,500元</td></tr>
+  </tbody></table>
+  <h4>每月运行费用</h4>
+  <table><thead><tr><th>项目</th><th>怎么算的</th><th class="num">每月</th></tr></thead><tbody><tr><td>本地服务器电费（模型装在贵方服务器上，不付调用费）</td><td class="how">运行时段09:00至18:00，每天9小时 × 每月10天 = 90小时。低值：只算显卡450瓦 × 90小时 × 非分时电价0.71661元/千瓦时。高值：整机850瓦，按分时电价算（平段5小时×0.71661元、低谷2小时×0.515041元、高峰2小时×0.90655元，平均0.714元）。非运行时段关机或待机未计入。分时电价只对用电容量100千伏安以上的用户执行，批量整理类任务放在低谷时段（0至6点、12至14点）电费最低。服务器和显卡要贵方另行采购，不含在报价里。<br>来源：<a href="https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712">国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）</a></td><td class="num">29至55元/月</td></tr>
+  <tr class="sum"><td colspan="2">合计</td><td class="num">29至55元/月</td></tr></tbody></table>
+</section><section class="agent">
+  <div class="agent-head"><span class="badge b2">3</span><div><h3>客户进度更新助手 <span class="tag">零代码搭建</span></h3><p class="lead">会计把票据整理结果告诉智能体，它自动更新Excel台账。</p></div></div>
+  <div class="price">
+    <div><b>3,500至14,500元</b><span>开发费用 = 4至8人天 × 每人天900至1,800元</span></div>
+    <div><b>1至2周</b><span>工期 = 4至8人天 ÷ 1人 ÷ 每周5天</span></div>
+    <div><b>64至121元/月</b><span>每月运行费用，算法见下表</span></div>
+  </div>
+  <dl>
+    <dt>要解决的问题</dt><dd>整理票据每家每月大概1到2小时</dd>
+    <dt>谁来用</dt><dd>12个会计</dd>
+    <dt>怎么运作</dt><dd><ol><li>会计把整理完的票据情况输入网页表单</li><li>智能体按规则更新Excel台账里的进度字段</li><li>智能体输出更新后的台账摘要给会计确认</li><li>会计保存最终文件</li></ol></dd>
+    <dt>对接的系统</dt><dd>Excel台账</dd>
+    <dt>人工把关</dt><dd>会计检查更新后的台账摘要是否正确</dd>
+    <dt>第一版做什么</dt><dd>只更新进度状态和日期两列，先覆盖一部分客户的票据记录</dd>
+    <dt>第一版先不做</dt><dd>不处理金蝶记账和电子税务局的自动录入</dd>
+    <dt>上线前怎么验证</dt><dd>拿上个月的纸质票据记录和Excel对比，看更新后的台账是否一致<br><span class="sub">测试样本：最近约100个。算法：每个工作日约14次 × 10个工作日（约两周的量），超过100个按100个，人工打分太费时；上下限是我们的经验值。</span></dd>
+    <dt>主要风险</dt><dd>Excel格式变化会导致更新失败，实施时先固定台账模板</dd>
+    <dt>运行量</dt><dd>每天约14次 × 每月22天 = 每月308次，运行时段09:00至18:00。依据回答“大约300家小微企业客户”：每月300次 ÷ 每月运行22天 = 每天约14次。</dd>
+  </dl>
+  <h4>开发明细（人天是同类小项目的常见工作量，属于我们的经验估计，签约前按贵方样例复核）</h4>
+  <table><thead><tr><th>工作内容</th><th>包括什么</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="how">访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td class="num">0.5至1</td></tr><tr><td>复用前面已装好的平台和本地模型</td><td class="how">前面的智能体已经在贵方服务器上装好，这里直接接入，不再单独计人天</td><td class="num">0</td></tr><tr><td>在零代码平台上配置提示词和流程（简单）</td><td class="how">在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td class="num">1至2</td></tr><tr><td>把Excel的数据导入平台</td><td class="how">把系统导出的文件上传到平台，约定以后多久更新一次</td><td class="num">0.5至1</td></tr><tr><td>发布到网页</td><td class="how">用平台自带的连接器发布</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="how">用历史案例测试并调整</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="how">教员工怎么用、怎么审核，交付使用说明</td><td class="num">0.5至1</td></tr>
+  <tr class="sum"><td colspan="2">合计：4至8人天 × 每人天900至1,800元（取整到五百元）</td><td class="num">3,500至14,500元</td></tr>
+  </tbody></table>
+  <h4>每月运行费用</h4>
+  <table><thead><tr><th>项目</th><th>怎么算的</th><th class="num">每月</th></tr></thead><tbody><tr><td>本地服务器电费（模型装在贵方服务器上，不付调用费）</td><td class="how">运行时段09:00至18:00，每天9小时 × 每月22天 = 198小时。低值：只算显卡450瓦 × 198小时 × 非分时电价0.71661元/千瓦时。高值：整机850瓦，按分时电价算（平段5小时×0.71661元、低谷2小时×0.515041元、高峰2小时×0.90655元，平均0.714元）。非运行时段关机或待机未计入。分时电价只对用电容量100千伏安以上的用户执行，批量整理类任务放在低谷时段（0至6点、12至14点）电费最低。服务器和显卡要贵方另行采购，不含在报价里。<br>来源：<a href="https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712">国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）</a></td><td class="num">64至121元/月</td></tr>
+  <tr class="sum"><td colspan="2">合计</td><td class="num">64至121元/月</td></tr></tbody></table>
 </section>
 
 <h2>三、价格和工期汇总</h2>
-<table><thead><tr><th>智能体</th><th class="num">开发费用</th><th class="num">工期</th><th class="num">每月运行费用</th><th class="num">是否在预算内</th></tr></thead><tbody><tr><td>1. 微信群回复助手</td><td class="num">4,500至18,000元</td><td class="num">1至2周</td><td class="num">58至415元/月</td><td class="num">在预算内</td></tr><tr><td>2. 票据整理提醒器</td><td class="num">4,000至16,000元</td><td class="num">1至2周</td><td class="num">4至307元/月</td><td class="num">在预算内</td></tr><tr><td>3. 月度票据跟进器</td><td class="num">3,500至14,500元</td><td class="num">1至2周</td><td class="num">1至302元/月</td><td class="num">在预算内</td></tr></tbody></table>
+<table><thead><tr><th>智能体</th><th class="num">开发费用</th><th class="num">工期</th><th class="num">每月运行费用</th><th class="num">是否在预算内</th></tr></thead><tbody><tr><td>1. 微信群问题起草器</td><td class="num">6,500至25,000元</td><td class="num">2至3周</td><td class="num">29至55元/月</td><td class="num">在预算内</td></tr><tr><td>2. 票据整理提醒器</td><td class="num">3,500至14,500元</td><td class="num">1至2周</td><td class="num">29至55元/月</td><td class="num">在预算内</td></tr><tr><td>3. 客户进度更新助手</td><td class="num">3,500至14,500元</td><td class="num">1至2周</td><td class="num">64至121元/月</td><td class="num">在预算内</td></tr></tbody></table>
 <p class="note">您的预算上限是30,000元，3个智能体中有3个在预算内。</p>
+<p class="note">3个全做，开发费用合计13,500至54,000元（3个开发费用相加），低值在预算内、高值超出预算，建议先做第1个，看效果再定后两个。</p>
+<p class="note">3个智能体都上线后，每月运行费用合计64至121元：调用费各算各的，本地服务器电费可以共用，只算一次（取3个里最高的一份）。</p>
 
 <h4>工期安排</h4>
-<div class="tl-row"><div class="tl-name">1. 微信群回复助手</div><div class="tl-track"><div class="tl-bar b0" style="left:0%;width:33.33333333333333%"><span>第1至2周</span></div></div></div><div class="tl-row"><div class="tl-name">2. 票据整理提醒器</div><div class="tl-track"><div class="tl-bar b1" style="left:33.33333333333333%;width:33.33333333333333%"><span>第3至4周</span></div></div></div><div class="tl-row"><div class="tl-name">3. 月度票据跟进器</div><div class="tl-track"><div class="tl-bar b2" style="left:66.66666666666666%;width:33.33333333333333%"><span>第5至6周</span></div></div></div>
+<div class="tl-row"><div class="tl-name">1. 微信群问题起草器</div><div class="tl-track"><div class="tl-bar b0" style="left:0%;width:42.857142857142854%"><span>第1至3周</span></div></div></div><div class="tl-row"><div class="tl-name">2. 票据整理提醒器</div><div class="tl-track"><div class="tl-bar b1" style="left:42.857142857142854%;width:28.57142857142857%"><span>第4至5周</span></div></div></div><div class="tl-row"><div class="tl-name">3. 客户进度更新助手</div><div class="tl-track"><div class="tl-bar b2" style="left:71.42857142857143%;width:28.57142857142857%"><span>第6至7周</span></div></div></div>
 <p class="note">按2人团队依次开发，每段按工期上限画出。</p>
 
-<h2>四、接下来30天</h2>
-<ol><li>收集最近一周客户微信群里的真实问题和回复，整理成知识库。</li><li>导出最近一个月的Excel台账和金蝶数据样本。</li><li>用零代码搭建平台搭建第一个微信群回复助手。</li><li>用上月50个真实案例测试回复质量并调整。</li><li>让3个会计试用并收集反馈。</li></ol>
+<h2>四、实施SOP（标准作业流程）</h2>
+<p class="note">每一步的人天和上面的开发明细一一对应，价格和计划不会对不上。我方指实施团队，贵方指您的公司。</p>
+<h4>第0步：签约前</h4>
+<table><thead><tr><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th></tr></thead><tbody>
+<tr><td>双方确认第一版做什么、不做什么，约定每个智能体的通过标准，签保密协议，确定贵方的配合人</td><td>双方负责人</td><td>合同、范围说明、保密协议</td><td>双方签字</td></tr>
+<tr><td>贵方开通需要的系统账号（先给只读权限），准备样例资料</td><td>贵方IT或系统管理员</td><td>账号和资料清单</td><td>我方能登录并读到样例数据</td></tr>
+</tbody></table>
+<h4>智能体1：微信群问题起草器（7至14人天，2至3周）</h4><p class="note">贵方要提前准备：最近3个月的Excel台账；金蝶精斗云只读账号；常见问题标准答案列表</p>
+<table class="sop"><thead><tr><th class="num">步</th><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th><th class="num">人天</th></tr></thead><tbody><tr><td class="num">1</td><td>访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td>我方实施顾问；贵方主管</td><td>一页需求说明和样例集</td><td>贵方主管签字确认需求说明，并书面约定第一版的通过标准</td><td class="num">0.5至1</td></tr><tr><td class="num">2</td><td>在贵方服务器上安装开源的Dify社区版，配置账号和备份，数据不出公司</td><td>我方部署；贵方IT提供服务器和内网权限</td><td>部署在贵方服务器上的服务和部署文档</td><td>断开外网后照常工作，数据不出公司</td><td class="num">1至2</td></tr><tr><td class="num">3</td><td>在贵方服务器上部署开源大模型（如通义千问开源版），设置访问权限、日志和备份</td><td>我方部署；贵方IT提供服务器和内网权限</td><td>部署在贵方服务器上的服务和部署文档</td><td>断开外网后照常工作，数据不出公司</td><td class="num">1至2</td></tr><tr><td class="num">4</td><td>在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td>我方开发</td><td>测试环境里能运行的智能体</td><td>样例集里每一类情况都能跑出结果</td><td class="num">1至2</td></tr><tr><td class="num">5</td><td>对接Excel：把系统导出的文件上传到平台，约定以后多久更新一次</td><td>我方开发；贵方IT或系统管理员开通只读账号或导出权限</td><td>Excel的数据读取程序或导入流程</td><td>能读到最近的真实数据，字段和贵方核对一致</td><td class="num">0.5至1</td></tr><tr><td class="num">6</td><td>对接金蝶精斗云：把系统导出的文件上传到平台，约定以后多久更新一次</td><td>我方开发；贵方IT或系统管理员开通只读账号或导出权限</td><td>金蝶精斗云的数据读取程序或导入流程</td><td>能读到最近的真实数据，字段和贵方核对一致</td><td class="num">0.5至1</td></tr><tr><td class="num">7</td><td>上传并整理知识文档</td><td>贵方主管提供资料；我方整理导入</td><td>知识库</td><td>贵方抽查常见问题，答案都能找到正确出处</td><td class="num">0.5至1</td></tr><tr><td class="num">8</td><td>用平台自带的连接器发布到网页</td><td>我方配置；贵方管理员开通权限</td><td>员工能在网页里使用</td><td>指定员工能正常发起请求并收到结果</td><td class="num">0.5至1</td></tr><tr><td class="num">9</td><td>用历史案例测试并调整。验证方法：拿最近一个月的历史微信问题重跑，数一数多少条回复会计不用修改就能用测试样本最近约100个（算法见上文）</td><td>我方测试；贵方主管给结果打分</td><td>测试记录和问题清单</td><td>达到需求说明里约定的通过标准</td><td class="num">1至2</td></tr><tr><td class="num">10</td><td>教员工怎么用、怎么审核，交付使用说明。试运行范围：让3个会计在月初10天内使用，处理自己管的客户群</td><td>双方；贵方主管组织员工参加</td><td>培训记录、使用手册、运维说明</td><td>贵方书面确认可以正式使用</td><td class="num">0.5至1</td></tr></tbody></table><h4>智能体2：票据整理提醒器（4至8人天，1至2周）</h4><p class="note">贵方要提前准备：最近一个月的Excel台账模板；已交票据的记录方式</p>
+<table class="sop"><thead><tr><th class="num">步</th><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th><th class="num">人天</th></tr></thead><tbody><tr><td class="num">1</td><td>访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td>我方实施顾问；贵方主管</td><td>一页需求说明和样例集</td><td>贵方主管签字确认需求说明，并书面约定第一版的通过标准</td><td class="num">0.5至1</td></tr><tr><td class="num">2</td><td>前面的智能体已经在贵方服务器上装好，这里直接接入，不再单独计人天</td><td>我方</td><td>接入已有的本地服务</td><td>本智能体的请求走贵方服务器，不出公司</td><td class="num">0</td></tr><tr><td class="num">3</td><td>在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td>我方开发</td><td>测试环境里能运行的智能体</td><td>样例集里每一类情况都能跑出结果</td><td class="num">1至2</td></tr><tr><td class="num">4</td><td>对接Excel：把系统导出的文件上传到平台，约定以后多久更新一次</td><td>我方开发；贵方IT或系统管理员开通只读账号或导出权限</td><td>Excel的数据读取程序或导入流程</td><td>能读到最近的真实数据，字段和贵方核对一致</td><td class="num">0.5至1</td></tr><tr><td class="num">5</td><td>用平台自带的连接器发布到网页</td><td>我方配置；贵方管理员开通权限</td><td>员工能在网页里使用</td><td>指定员工能正常发起请求并收到结果</td><td class="num">0.5至1</td></tr><tr><td class="num">6</td><td>用历史案例测试并调整。验证方法：用上个月的Excel记录重跑，检查生成的未交清单和提醒草稿是否与实际一致测试样本最近约100个（算法见上文）</td><td>我方测试；贵方主管给结果打分</td><td>测试记录和问题清单</td><td>达到需求说明里约定的通过标准</td><td class="num">1至2</td></tr><tr><td class="num">7</td><td>教员工怎么用、怎么审核，交付使用说明。试运行范围：先让一小部分员工在日常工作中试用</td><td>双方；贵方主管组织员工参加</td><td>培训记录、使用手册、运维说明</td><td>贵方书面确认可以正式使用</td><td class="num">0.5至1</td></tr></tbody></table><h4>智能体3：客户进度更新助手（4至8人天，1至2周）</h4><p class="note">贵方要提前准备：当前使用的Excel台账文件；票据整理结果的统一填写格式</p>
+<table class="sop"><thead><tr><th class="num">步</th><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th><th class="num">人天</th></tr></thead><tbody><tr><td class="num">1</td><td>访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td>我方实施顾问；贵方主管</td><td>一页需求说明和样例集</td><td>贵方主管签字确认需求说明，并书面约定第一版的通过标准</td><td class="num">0.5至1</td></tr><tr><td class="num">2</td><td>前面的智能体已经在贵方服务器上装好，这里直接接入，不再单独计人天</td><td>我方</td><td>接入已有的本地服务</td><td>本智能体的请求走贵方服务器，不出公司</td><td class="num">0</td></tr><tr><td class="num">3</td><td>在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td>我方开发</td><td>测试环境里能运行的智能体</td><td>样例集里每一类情况都能跑出结果</td><td class="num">1至2</td></tr><tr><td class="num">4</td><td>对接Excel：把系统导出的文件上传到平台，约定以后多久更新一次</td><td>我方开发；贵方IT或系统管理员开通只读账号或导出权限</td><td>Excel的数据读取程序或导入流程</td><td>能读到最近的真实数据，字段和贵方核对一致</td><td class="num">0.5至1</td></tr><tr><td class="num">5</td><td>用平台自带的连接器发布到网页</td><td>我方配置；贵方管理员开通权限</td><td>员工能在网页里使用</td><td>指定员工能正常发起请求并收到结果</td><td class="num">0.5至1</td></tr><tr><td class="num">6</td><td>用历史案例测试并调整。验证方法：拿上个月的纸质票据记录和Excel对比，看更新后的台账是否一致测试样本最近约100个（算法见上文）</td><td>我方测试；贵方主管给结果打分</td><td>测试记录和问题清单</td><td>达到需求说明里约定的通过标准</td><td class="num">1至2</td></tr><tr><td class="num">7</td><td>教员工怎么用、怎么审核，交付使用说明。试运行范围：先让2个会计在自己负责的客户范围内试用</td><td>双方；贵方主管组织员工参加</td><td>培训记录、使用手册、运维说明</td><td>贵方书面确认可以正式使用</td><td class="num">0.5至1</td></tr></tbody></table>
+<h4>上线以后</h4>
+<table><thead><tr><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th></tr></thead><tbody>
+<tr><td>每月看一次运行记录：调用次数和费用是否和报告的估算一致，员工改动最多的是哪类内容</td><td>我方；贵方配合人</td><td>月度运行小结</td><td>费用超出估算上限时，双方商量调整</td></tr>
+<tr><td>业务规则、价格表或资料变了，及时更新知识库和提示词</td><td>贵方提出；我方或贵方管理员更新</td><td>更新记录</td><td>更新后重跑测试集通过</td></tr>
+</tbody></table>
 
 <h2>五、价格是怎么算出来的</h2>
 <div class="basis">
-<p>人天单价900至1,800元，算法是：月薪 × 2（社保、办公、工具、管理和利润）÷ 每月21.75个工作日。月薪取国家统计局公布的2024年信息传输、软件和信息技术服务业平均工资：私营单位每年123,193元，按小型工作室算，取低值；非私营单位每年238,966元，按成熟公司算，取高值。</p>
-<p>工资数据来源：<a href="https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html">国家统计局：2024年城镇单位就业人员年平均工资（信息传输、软件和信息技术服务业）</a></p>
-<p>开发费用 = 价格明细里的人天 × 人天单价。低值用最少人天乘低单价，高值用最多人天乘高单价，取整到千元。</p>
-<p>工期 = 人天 ÷ 2名开发 ÷ 每周5天，向上取整，再加1周试运行。零代码搭建由1人完成，工期 = 人天 ÷ 5。</p>
-<p>模型费用 = 每月调用次数 × 每次用的token数 × 通义千问qwen-max官方价（输入每百万token 2.4元，输出每百万token 9.6元）。上限按两倍算，给重试、较长的输入和业务增长留出余量。</p>
-<p>模型价格来源：<a href="https://help.aliyun.com/zh/model-studio/model-pricing">阿里云百炼模型价格（qwen-max）</a></p>
-<p>服务器每月200至600元：一台小型云服务器，含日志和备份。</p>
-<p>零代码搭建指在扣子（Coze）、Dify这类零代码智能体平台上配置，不写代码、不用服务器，改为平台套餐，每月0至300元（从免费版到基础版，这是我们的估计）。“自己动手”和零代码搭建的工作量一样，但由您自己的员工照步骤完成，所以不付开发费。</p>
+<p><b>人天单价900至1,800元</b> = 月薪 × 2 ÷ 每月21.75个计薪日，取整到百元。</p>
+<p>月薪：国家统计局公布的2024年信息传输、软件和信息技术服务业平均工资，私营单位每年123,193元（÷12 = 每月10,266元，按小型工作室算，取低值），非私营单位每年238,966元（÷12 = 每月19,914元，按成熟公司算，取高值）。来源：<a href="https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html">国家统计局：2024年城镇单位就业人员年平均工资</a></p>
+<p>× 2：工资之外，单位要缴社保和公积金，按武汉现行单位缴费比例合计30.6%：养老16%（<a href="https://www.wuhan.gov.cn/zwgk/xxgk/zfwj/bgtwj/202004/t20200421_1039049.shtml">武汉市政府：养老保险单位缴费比例降至16%</a>）、医保含生育8.7%（<a href="https://www.wuhan.gov.cn/hdjl/rdhy/202412/t20241204_2493397.shtml">武汉市政府：单位按8.7%缴纳医保（含生育保险）</a>）、失业0.7%（2025年底前的降费比例，2026年是否延续未查到，按此假设）、工伤0.2%（软件和办公类最低档）、住房公积金按最低5%（<a href="https://gjj.wuhan.gov.cn/zwgk/zc/zcjd/202412/t20241219_2502854.html">武汉住房公积金中心：单位缴存比例5%至12%</a>）。其余约69%是办公场地、电脑和软件、项目管理和利润，这部分是我们的经验值。</p>
+<p>21.75天：(365天 − 104个休息日) ÷ 12个月。来源：<a href="https://www.gov.cn/zhengce/zhengceku/202501/content_6995777.htm">人社部《关于职工全年月平均工作时间和工资折算问题的通知》（人社部发〔2025〕2号）</a></p>
+<p><b>开发费用</b> = 开发明细里的人天 × 人天单价。低值用最少人天乘低单价，高值用最多人天乘高单价。</p>
+<p><b>工期</b> = 人天 ÷ 2名开发 ÷ 每周5天，向上取整，再加1周让贵方员工在真实工作里试用。零代码搭建由1人完成，工期 = 人天 ÷ 5。</p>
+<p><b>大模型调用费</b>按通义千问qwen-max官方价：输入每百万token 2.4元，输出每百万token 9.6元（<a href="https://help.aliyun.com/zh/model-studio/model-pricing">阿里云百炼模型价格（qwen-max）</a>）。1个token约等于1.5至1.8个汉字（<a href="https://qwen.readthedocs.io/zh-cn/latest/getting_started/concepts.html">通义千问官方文档：1个token对应中文约1.5至1.8个汉字</a>）。每次用多少token按任务复杂度估计，是我们的经验值：简单任务输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）；中等任务输入约8,000 token（约1.2万至1.4万字）= 固定说明约1,500 + 几份单据或一段聊天记录约3,500 + 参考资料约3,000；输出约1,000 token（约1,500至1,800字，一张表或一份草稿）；复杂任务输入约20,000 token（约3万至3.6万字）= 固定说明约2,000 + 多份文件或几个系统的数据约12,000 + 参考资料约6,000；输出约2,000 token（约3,000至3,600字）。</p>
+<p><b>运行量</b>按贵方的营业作息算：每个工作日几次 × 每月几天，每个智能体下面都写了依据。</p>
 
+
+<p><b>本地部署</b>：数据不出公司，模型和平台装在贵方自己的服务器上。零代码平台用开源的Dify社区版（<a href="https://github.com/langgenius/dify/blob/main/LICENSE">Dify开源许可证（允许企业内部商用，不得做多租户服务）</a>）。电费 = 服务器功率 × 运行小时 × 电价：功率按一台带1块RTX 4090显卡的服务器，显卡450瓦、整机电源850瓦（<a href="https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/">NVIDIA RTX 4090规格：显卡功耗450瓦，整机电源需求850瓦</a>）；电价按国网湖北2026年6月工商业不满1千伏的价格，非分时0.71661元/千瓦时（<a href="https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712">国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）</a>）；分时电价的时段和倍率（<a href="https://jxt.hubei.gov.cn/bmdt/zngz/202404/t20240411_5156352.shtml">湖北省经信厅：工商业分时电价时段和倍率（鄂发改价管〔2024〕77号）</a>）：低谷0至6点和12至14点，平段6至12点和14至16点，高峰16至18点和20至24点，尖峰18至20点。7、8、12、1月尖峰和低谷倍率不同，电费会略有出入。</p>
 </div>
-<h4>我们做的假设</h4><ul><li>金蝶精斗云可导出Excel格式的客户和票据数据。</li><li>公司可接受使用能私有部署的零代码搭建平台如Dify本地版。</li><li>所有客户微信沟通均通过企业微信或员工复制后处理。</li></ul>
+<h4>我们做的假设</h4><ul><li>金蝶精斗云只能通过导出Excel获取数据</li><li>微信群消息由员工复制到网页工具处理，不直接接入微信</li><li>预算3万以下且无技术人员，因此3个智能体都用零代码搭建本地部署方式搭建</li><li>每月营业22天，月初10天为最忙时段</li></ul>
 <div class="redline">本报告不承诺、也不预测任何营收、利润、节省金额或投资回报。这里的价格只是开发和运行每个智能体的成本，不代表收益。</div>
 
 <h2>六、您的回答（报告的依据）</h2>

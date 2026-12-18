@@ -1,6 +1,7 @@
 import { QUESTIONS } from "./questions.ts";
-import { RATE_BASIS, dayRate } from "./rates.ts";
-import type { Report } from "./report.ts";
+import { POWER, RATE_BASIS, SOURCES, TOKENS, combinedMonthly, dayRate, socialShare, type Src } from "./rates.ts";
+import { TEST_DAYS, TEST_MAX, TEST_MIN, type Report } from "./report.ts";
+import { includes, sopStep } from "./sop.ts";
 
 const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -10,6 +11,7 @@ const yuan = (n: number) => `${num(n)}元`;
 const range = (r: readonly [number, number], unit = "") => (r[0] === r[1] ? `${num(r[0])}${unit}` : `${num(r[0])}至${num(r[1])}${unit}`);
 
 export const AI_LABEL = "本报告由AI生成，内容仅供参考。";
+const link = (s: Src) => `<a href="${esc(s.url)}">${esc(s.label)}</a>`;
 
 const time = (iso: string) => new Date(iso).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Shanghai" });
 const date = (iso: string) => new Date(iso).toLocaleString("zh-CN", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Shanghai" });
@@ -34,14 +36,16 @@ export function renderReport(r: Report): string {
   const agents = r.agents
     .map((a, i) => {
       const e = a.estimate;
-      const rows = e.lines.map((l) => `<tr><td>${esc(l.item)}</td><td class="num">${range(l.days)}</td></tr>`).join("");
-      const monthRows = e.monthlyLines.map((l) => `<tr><td>${esc(l.item)}</td><td class="num">${range(l.cost, "元")}/月</td></tr>`).join("");
+      const rows = e.lines.map((l) => `<tr><td>${esc(l.item)}</td><td class="how">${esc(includes(l.info, a.scope.platform === "diy"))}</td><td class="num">${range(l.days)}</td></tr>`).join("");
+      const monthRows = e.monthlyLines
+        .map((l) => `<tr><td>${esc(l.item)}</td><td class="how">${esc(l.how)}${l.source ? `<br>来源：${link(l.source)}` : ""}</td><td class="num">${range(l.cost, "元")}/月</td></tr>`)
+        .join("");
       return `<section class="agent">
   <div class="agent-head"><span class="badge b${i}">${i + 1}</span><div><h3>${esc(a.name)} <span class="tag">${{ nocode: "零代码搭建", diy: "自己动手", custom: "定制开发" }[a.scope.platform]}${a.scope.onPrem && a.scope.platform === "custom" ? "，本地部署" : ""}</span></h3><p class="lead">${esc(a.oneLiner)}</p></div></div>
   <div class="price">
-    <div><b>${a.scope.platform === "diy" ? "不付开发费" : range(e.build, "元")}</b><span>${a.scope.platform === "diy" ? `自己的员工约${range(e.days)}人天` : "开发费用"}</span></div>
-    <div><b>${range(e.weeks, "周")}</b><span>工期</span></div>
-    <div><b>${range(e.monthly, "元")}/月</b><span>每月运行费用</span></div>
+    <div><b>${a.scope.platform === "diy" ? "不付开发费" : range(e.build, "元")}</b><span>${a.scope.platform === "diy" ? `贵方员工约${range(e.days)}人天` : `开发费用 = ${range(e.days)}人天 × 每人天${range(e.dayRate, "元")}`}</span></div>
+    <div><b>${range(e.weeks, "周")}</b><span>${a.scope.platform === "custom" ? `工期 = ${range(e.days)}人天 ÷ ${RATE_BASIS.teamSize}人 ÷ 每周5天，加1周试运行` : `工期 = ${range(e.days)}人天 ÷ 1人 ÷ 每周5天`}</span></div>
+    <div><b>${range(e.monthly, "元")}/月</b><span>每月运行费用，算法见下表</span></div>
   </div>
   <dl>
     ${a.pain ? `<dt>要解决的问题</dt><dd>${esc(a.pain)}</dd>` : ""}
@@ -51,14 +55,17 @@ export function renderReport(r: Report): string {
     <dt>人工把关</dt><dd>${esc(a.human)}</dd>
     <dt>第一版做什么</dt><dd>${esc(a.mvp)}</dd>
     <dt>第一版先不做</dt><dd>${esc(a.notNow)}</dd>
-    <dt>上线前怎么验证</dt><dd>${esc(a.successCheck)}</dd>
+    <dt>上线前怎么验证</dt><dd>${esc(a.successCheck)}<br><span class="sub">测试样本：最近约${a.testSize}个。算法：每个工作日约${num(a.load.perDay)}次 × ${TEST_DAYS}个工作日（约两周的量）${a.testSize === TEST_MIN ? `，不足${TEST_MIN}个按${TEST_MIN}个，太少看不出问题` : a.testSize === TEST_MAX ? `，超过${TEST_MAX}个按${TEST_MAX}个，人工打分太费时` : ""}；上下限是我们的经验值。</span></dd>
     ${a.risks.length ? `<dt>主要风险</dt><dd>${esc(a.risks[0])}</dd>` : ""}
+    <dt>运行量</dt><dd>每天约${num(a.load.perDay)}次 × 每月${a.load.days}天 = 每月${num(a.scope.runsPerMonth)}次，运行时段${a.load.start}至${a.load.end}。${esc(a.load.basis)}</dd>
   </dl>
-  <h4>价格明细</h4>
-  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody>${rows}
-  <tr class="sum">${a.scope.platform === "diy" ? `<td>合计：${range(e.days)}人天，由您自己的员工完成</td><td class="num">不付开发费</td>` : `<td>合计：${range(e.days)}人天 × 每人天${range(e.dayRate, "元")}</td><td class="num">${range(e.build, "元")}</td>`}</tr>
-  ${monthRows}</tbody></table>
-  ${a.runsBasis ? `<p class="note">每月调用次数的估算：${esc(a.runsBasis)}</p>` : ""}
+  <h4>开发明细（人天是同类小项目的常见工作量，属于我们的经验估计，签约前按贵方样例复核）</h4>
+  <table><thead><tr><th>工作内容</th><th>包括什么</th><th class="num">人天</th></tr></thead><tbody>${rows}
+  <tr class="sum">${a.scope.platform === "diy" ? `<td colspan="2">合计：${range(e.days)}人天，由贵方员工完成</td><td class="num">不付开发费</td>` : `<td colspan="2">合计：${range(e.days)}人天 × 每人天${range(e.dayRate, "元")}（取整到${a.scope.platform === "custom" ? "千" : "五百"}元）</td><td class="num">${range(e.build, "元")}</td>`}</tr>
+  </tbody></table>
+  <h4>每月运行费用</h4>
+  <table><thead><tr><th>项目</th><th>怎么算的</th><th class="num">每月</th></tr></thead><tbody>${monthRows}
+  <tr class="sum"><td colspan="2">合计</td><td class="num">${range(e.monthly, "元")}/月</td></tr></tbody></table>
 </section>`;
     })
     .join("");
@@ -74,10 +81,33 @@ export function renderReport(r: Report): string {
     )
     .join("");
   const nFit = r.agents.filter(fits).length;
+  const together = combinedMonthly(r.agents.map((a) => a.estimate));
+  const buildTotal: [number, number] = [r.agents.reduce((x, a) => x + a.estimate.build[0], 0), r.agents.reduce((x, a) => x + a.estimate.build[1], 0)];
+  const totalLine = `<p class="note">3个全做，开发费用合计${range(buildTotal, "元")}（3个开发费用相加）${budget !== null ? (buildTotal[1] <= budget ? "，在您的预算内" : buildTotal[0] <= budget ? "，低值在预算内、高值超出预算，建议先做第1个，看效果再定后两个" : "，超出您的预算，建议先做第1个，后两个放到下一期") : ""}。</p>`;
+  const togetherLine = together.sharedKinds.length
+    ? `<p class="note">3个智能体都上线后，每月运行费用合计${range(together.total, "元")}：调用费各算各的，${together.sharedKinds.join("、")}可以共用，只算一次（取3个里最高的一份）。</p>`
+    : "";
   const budgetLine =
     budget === null
       ? ""
       : `<p class="note">${nFit ? `您的预算上限是${yuan(budget)}，3个智能体中有${nFit}个在预算内。` : `您的预算上限是${yuan(budget)}，按这里的价格3个都超出预算，建议先做第1个智能体的最小版本。`}</p>`;
+
+  // 实施SOP：每个智能体一张表，步骤来自开发明细
+  const sop = r.agents
+    .map((a, i) => {
+      const diy = a.scope.platform === "diy";
+      const ctx = { owner: a.sop.owner, human: a.human, successCheck: a.successCheck, pilot: a.sop.pilot, diy, testSize: a.testSize };
+      const rows = a.estimate.lines
+        .map((l, k) => {
+          const st = sopStep(l.info, ctx);
+          return `<tr><td class="num">${k + 1}</td><td>${esc(st.work)}</td><td>${esc(st.who)}</td><td>${esc(st.deliverable)}</td><td>${esc(st.accept)}</td><td class="num">${range(l.days)}</td></tr>`;
+        })
+        .join("");
+      const prep = a.sop.prep.length ? `<p class="note">贵方要提前准备：${esc(a.sop.prep.join("；"))}</p>` : "";
+      return `<h4>智能体${i + 1}：${esc(a.name)}（${range(a.estimate.days)}人天，${range(a.estimate.weeks, "周")}）</h4>${prep}
+<table class="sop"><thead><tr><th class="num">步</th><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th><th class="num">人天</th></tr></thead><tbody>${rows}</tbody></table>`;
+    })
+    .join("");
 
   const answers = QUESTIONS.map((q) => `<dt>${esc(q.text)}</dt><dd>${esc(r.answers[q.id]?.trim() || "（跳过）")}</dd>`).join("");
   const nocodeUsed = r.agents.some((a) => a.scope.platform !== "custom");
@@ -135,6 +165,10 @@ tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
 .basis a{color:var(--accent);word-break:break-all}
 .redline{border-left:4px solid #b3261e;background:#fdf1f0;padding:10px 14px;border-radius:0 8px 8px 0;font-size:13px;margin-top:16px}
 .answers{grid-template-columns:1fr}
+td.how{color:var(--muted);font-size:12px}
+.sub{color:var(--muted);font-size:12px}
+.schedule{font-size:14px;background:var(--soft);border-radius:8px;padding:8px 12px}
+table.sop td{vertical-align:top;font-size:12px}
 .answers dt{color:var(--ink);font-weight:600}
 .answers dd{color:var(--muted);margin-bottom:6px}
 footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
@@ -146,7 +180,9 @@ footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-si
 <p>${esc(when)}</p><span class="ailabel">${AI_LABEL}</span></header>
 
 <h2>一、现状</h2>
+${r.answered < 5 ? `<div class="redline">您只回答了${r.answered}个问题（共${QUESTIONS.length}个）。下面的建议很多是按这个行业的常见情况假设的，假设都列在第五节，请先补充信息、确认假设，再决定做不做。</div>` : ""}
 <p>${esc(r.summary)}</p>
+<p class="schedule"><b>营业作息：</b>${esc(r.schedule.industry)}，每月约${r.schedule.daysPerMonth}天，每天${r.schedule.open}至${r.schedule.close}${r.schedule.peak ? `；最忙：${esc(r.schedule.peak)}` : ""}。${r.schedule.fromAnswers ? "来自您的回答。" : "您没有说明，这里按该行业的常见作息假设，请确认。"}${esc(r.schedule.basis)}</p>
 <div class="cols"><div><h4>有利条件</h4>${list(r.strengths)}</div><div><h4>主要障碍</h4>${list(r.gaps)}</div></div>
 
 <h2>二、3个可落地的智能体建议</h2>
@@ -155,25 +191,40 @@ ${agents}
 <h2>三、价格和工期汇总</h2>
 <table><thead><tr><th>智能体</th><th class="num">开发费用</th><th class="num">工期</th><th class="num">每月运行费用</th>${budget !== null ? `<th class="num">是否在预算内</th>` : ""}</tr></thead><tbody>${summaryRows}</tbody></table>
 ${budgetLine}
+${totalLine}
+${togetherLine}
 
 <h4>工期安排</h4>
 ${bars}
 <p class="note">按2人团队依次开发，每段按工期上限画出。</p>
 
-<h2>四、接下来30天</h2>
-<ol>${r.first30Days.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+<h2>四、实施SOP（标准作业流程）</h2>
+<p class="note">每一步的人天和上面的开发明细一一对应，价格和计划不会对不上。我方指实施团队，贵方指您的公司。</p>
+<h4>第0步：签约前</h4>
+<table><thead><tr><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th></tr></thead><tbody>
+<tr><td>双方确认第一版做什么、不做什么，约定每个智能体的通过标准，签保密协议，确定贵方的配合人</td><td>双方负责人</td><td>合同、范围说明、保密协议</td><td>双方签字</td></tr>
+<tr><td>贵方开通需要的系统账号（先给只读权限），准备样例资料</td><td>贵方IT或系统管理员</td><td>账号和资料清单</td><td>我方能登录并读到样例数据</td></tr>
+</tbody></table>
+${sop}
+<h4>上线以后</h4>
+<table><thead><tr><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th></tr></thead><tbody>
+<tr><td>每月看一次运行记录：调用次数和费用是否和报告的估算一致，员工改动最多的是哪类内容</td><td>我方；贵方配合人</td><td>月度运行小结</td><td>费用超出估算上限时，双方商量调整</td></tr>
+<tr><td>业务规则、价格表或资料变了，及时更新知识库和提示词</td><td>贵方提出；我方或贵方管理员更新</td><td>更新记录</td><td>更新后重跑测试集通过</td></tr>
+</tbody></table>
 
 <h2>五、价格是怎么算出来的</h2>
 <div class="basis">
-<p>人天单价${range([lo, hi], "元")}，算法是：月薪 × ${RATE_BASIS.overhead}（社保、办公、工具、管理和利润）÷ 每月${RATE_BASIS.workdaysPerMonth}个工作日。月薪取国家统计局公布的2024年信息传输、软件和信息技术服务业平均工资：私营单位每年${yuan(RATE_BASIS.salaryYearly[0])}，按小型工作室算，取低值；非私营单位每年${yuan(RATE_BASIS.salaryYearly[1])}，按成熟公司算，取高值。</p>
-<p>工资数据来源：<a href="${esc(RATE_BASIS.salarySource.url)}">${esc(RATE_BASIS.salarySource.label)}</a></p>
-<p>开发费用 = 价格明细里的人天 × 人天单价。低值用最少人天乘低单价，高值用最多人天乘高单价，取整到千元。</p>
-<p>工期 = 人天 ÷ ${RATE_BASIS.teamSize}名开发 ÷ 每周5天，向上取整，再加1周试运行。${nocodeUsed ? "零代码搭建由1人完成，工期 = 人天 ÷ 5。" : ""}</p>
-<p>模型费用 = 每月调用次数 × 每次用的token数 × 通义千问qwen-max官方价（输入每百万token ${RATE_BASIS.modelPrice.in}元，输出每百万token ${RATE_BASIS.modelPrice.out}元）。上限按两倍算，给重试、较长的输入和业务增长留出余量。</p>
-<p>模型价格来源：<a href="${esc(RATE_BASIS.modelSource.url)}">${esc(RATE_BASIS.modelSource.label)}</a></p>
-<p>服务器每月${range(RATE_BASIS.hostingMonthly, "元")}：一台小型云服务器，含日志和备份。</p>
-${nocodeUsed ? `<p>零代码搭建指在扣子（Coze）、Dify这类零代码智能体平台上配置，不写代码、不用服务器，改为平台套餐，每月${range(RATE_BASIS.platformMonthly, "元")}（从免费版到基础版，这是我们的估计）。“自己动手”和零代码搭建的工作量一样，但由您自己的员工照步骤完成，所以不付开发费。</p>` : ""}
-${r.agents.some((a) => a.scope.onPrem && a.scope.platform === "custom") ? `<p>本地部署指把开源大模型装在公司自己的服务器上，数据不出公司，不付模型调用费；服务器硬件需要公司自备，费用不含在这份报价里。</p>` : ""}
+<p><b>人天单价${range([lo, hi], "元")}</b> = 月薪 × ${RATE_BASIS.overhead} ÷ 每月${RATE_BASIS.workdaysPerMonth}个计薪日，取整到百元。</p>
+<p>月薪：国家统计局公布的2024年信息传输、软件和信息技术服务业平均工资，私营单位每年${yuan(RATE_BASIS.salaryYearly[0])}（÷12 = 每月${yuan(RATE_BASIS.salaryMonthly[0])}，按小型工作室算，取低值），非私营单位每年${yuan(RATE_BASIS.salaryYearly[1])}（÷12 = 每月${yuan(RATE_BASIS.salaryMonthly[1])}，按成熟公司算，取高值）。来源：${link(SOURCES.salary)}</p>
+<p>× ${RATE_BASIS.overhead}：工资之外，单位要缴社保和公积金，按武汉现行单位缴费比例合计${socialShare()}%：养老${RATE_BASIS.social.pension}%（${link(SOURCES.pension)}）、医保含生育${RATE_BASIS.social.medical}%（${link(SOURCES.medical)}）、失业${RATE_BASIS.social.unemployment}%（2025年底前的降费比例，2026年是否延续未查到，按此假设）、工伤${RATE_BASIS.social.injury}%（软件和办公类最低档）、住房公积金按最低${RATE_BASIS.social.housingFund}%（${link(SOURCES.housingFund)}）。其余约${Math.round((RATE_BASIS.overhead - 1) * 100 - socialShare())}%是办公场地、电脑和软件、项目管理和利润，这部分是我们的经验值。</p>
+<p>${RATE_BASIS.workdaysPerMonth}天：(365天 − 104个休息日) ÷ 12个月。来源：${link(SOURCES.workdays)}</p>
+<p><b>开发费用</b> = 开发明细里的人天 × 人天单价。低值用最少人天乘低单价，高值用最多人天乘高单价。</p>
+<p><b>工期</b> = 人天 ÷ ${RATE_BASIS.teamSize}名开发 ÷ 每周5天，向上取整，再加1周让贵方员工在真实工作里试用。${nocodeUsed ? "零代码搭建由1人完成，工期 = 人天 ÷ 5。" : ""}</p>
+<p><b>大模型调用费</b>按通义千问qwen-max官方价：输入每百万token ${RATE_BASIS.modelPrice.in}元，输出每百万token ${RATE_BASIS.modelPrice.out}元（${link(SOURCES.model)}）。1个token约等于${RATE_BASIS.charsPerToken}个汉字（${link(SOURCES.tokens)}）。每次用多少token按任务复杂度估计，是我们的经验值：简单任务${TOKENS.simple.parts}；中等任务${TOKENS.medium.parts}；复杂任务${TOKENS.complex.parts}。</p>
+<p><b>运行量</b>按贵方的营业作息算：每个工作日几次 × 每月几天，每个智能体下面都写了依据。</p>
+${r.agents.some((a) => a.scope.platform === "custom" && !a.scope.onPrem) ? `<p><b>云服务器</b>按阿里云官方价格，ecs.u1-c1m2.large（2核4GiB）按年付折合${RATE_BASIS.serverMonthly[0]}元/月，按月付${RATE_BASIS.serverMonthly[1]}元/月，不含系统盘和公网带宽（${link(SOURCES.server)}）。</p>` : ""}
+${r.agents.some((a) => a.scope.platform !== "custom" && !a.scope.onPrem) ? `<p><b>零代码平台</b>按TRAE轻量版（原扣子）官方套餐：免费版0元，个人进阶版${RATE_BASIS.diyPlatformMonthly[1]}元/月，团队版${RATE_BASIS.platformMonthly[1]}元/月起（${link(SOURCES.platform)}）。</p>` : ""}
+${r.agents.some((a) => a.scope.onPrem) ? `<p><b>本地部署</b>：数据不出公司，模型和平台装在贵方自己的服务器上。零代码平台用开源的Dify社区版（${link(SOURCES.dify)}）。电费 = 服务器功率 × 运行小时 × 电价：功率按一台带1块RTX 4090显卡的服务器，显卡${POWER.busyKw[0] * 1000}瓦、整机电源${POWER.busyKw[1] * 1000}瓦（${link(SOURCES.gpu)}）；电价按国网湖北2026年6月工商业不满1千伏的价格，非分时${POWER.flatPrice}元/千瓦时（${link(SOURCES.electricity)}）；分时电价的时段和倍率（${link(SOURCES.tou)}）：低谷0至6点和12至14点，平段6至12点和14至16点，高峰16至18点和20至24点，尖峰18至20点。7、8、12、1月尖峰和低谷倍率不同，电费会略有出入。</p>` : ""}
 </div>
 ${r.assumptions.length ? `<h4>我们做的假设</h4>${list(r.assumptions)}` : ""}
 <div class="redline">本报告不承诺、也不预测任何营收、利润、节省金额或投资回报。这里的价格只是开发和运行每个智能体的成本，不代表收益。</div>

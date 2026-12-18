@@ -1,0 +1,597 @@
+{
+  "id": "AkGIBJREzXO1r-W8au6AgQ",
+  "company": "仁和大药房",
+  "createdAt": "2026-12-18T04:41:12.588Z",
+  "startedAt": null,
+  "answers": {
+    "business": "仁和大药房，武汉的连锁药店，22家门店，也做美团和饿了么的送药。",
+    "team": "150人，店员和执业药师120人，采购和仓库15人，总部15人。",
+    "customers": "附近居民，到店买药或者在外卖平台下单，也有人打门店电话问有没有某种药。",
+    "timesink": "门店回答“有没有这个药、多少钱”的电话和外卖平台的咨询，还有每天对各店库存做补货单。",
+    "volume": "22家店每天合计大约300个问药电话和平台咨询，补货单每天要2个人做一上午。",
+    "tools": "海典的门店ERP管库存和销售，美团和饿了么商家后台，钉钉。",
+    "tried": "还没有。",
+    "limits": "处方药不能随便卖，用药建议必须由执业药师给，顾客的购药记录要保密。",
+    "budget": "10万到30万",
+    "people": "总部有2个IT。"
+  },
+  "budget": 300000,
+  "schedule": {
+    "industry": "连锁药店",
+    "daysPerMonth": 30,
+    "open": "08:00",
+    "close": "20:00",
+    "peak": "回答里没提到，请确认",
+    "fromAnswers": false,
+    "basis": "药店常见早8点到晚8点营业，每月基本全月开门"
+  },
+  "summary": "仁和大药房有22家门店加美团饿了么外卖业务，150人里120人是店员和执业药师。每天22家店合计约300个问药电话和平台咨询，补货单由2个人每天做一上午。目前完全没用过AI，数据在海典ERP、美团饿了么商家后台和钉钉里。",
+  "strengths": [
+    "已有海典ERP管理库存和销售，数据相对集中",
+    "总部有2名IT人员可配合日常管理"
+  ],
+  "gaps": [
+    "每天300个问药咨询让店员和执业药师重复回答",
+    "补货单每天要2个人花一上午手动处理"
+  ],
+  "agents": [
+    {
+      "name": "问药咨询助手",
+      "oneLiner": "把顾客问有没有药和多少钱的问题转成事实回复，由执业药师最终确认。",
+      "pain": "门店回答有没有这个药、多少钱的电话和外卖平台咨询",
+      "users": "店员和执业药师",
+      "steps": [
+        "员工把脱敏后的问题和门店号复制到钉钉",
+        "智能体查海典库存和价格后给出回复草稿",
+        "执业药师检查是否涉及处方药",
+        "确认后员工复制回复发给顾客"
+      ],
+      "connects": [
+        "海典ERP",
+        "钉钉"
+      ],
+      "human": "执业药师检查回复是否涉及处方药建议",
+      "mvp": "",
+      "notNow": "不处理处方药相关咨询，不自动外呼",
+      "successCheck": "拿最近一周的历史咨询记录重跑，数一数多少条回复不用改就能用",
+      "risks": [
+        "回复涉及用药建议时必须由执业药师把关，系统会强制转给药师审核"
+      ],
+      "load": {
+        "perDay": 300,
+        "days": 30,
+        "start": "08:00",
+        "end": "20:00",
+        "basis": "回答说22家店每天合计300个问药电话和平台咨询"
+      },
+      "sop": {
+        "owner": "总部IT",
+        "prep": [
+          "海典只读账号",
+          "最近一周的咨询记录用于测试"
+        ],
+        "pilot": ""
+      },
+      "testSize": 100,
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "海典ERP",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "dingtalk"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 9000,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把海典ERP的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "海典ERP",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到钉钉",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "dingtalk"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          108,
+          358
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              108,
+              216
+            ],
+            "how": "每月9,000次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 108元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "补货单整理助手",
+      "oneLiner": "每天把各店库存数据汇总成补货建议表格，供采购审核。",
+      "pain": "每天对各店库存做补货单",
+      "users": "采购和仓库人员",
+      "steps": [
+        "每天早上从海典导出全部门店库存表",
+        "智能体按安全库存规则生成补货建议",
+        "生成Excel表格",
+        "采购检查并调整后提交"
+      ],
+      "connects": [
+        "海典ERP"
+      ],
+      "human": "采购检查并调整补货建议",
+      "mvp": "只生成非处方药的补货建议，先覆盖所有22家门店",
+      "notNow": "不自动下采购订单，不处理处方药库存",
+      "successCheck": "",
+      "risks": [
+        "库存数据必须每天早上导出，需总部IT确认导出格式稳定"
+      ],
+      "load": {
+        "perDay": 1,
+        "days": 30,
+        "start": "08:00",
+        "end": "12:00",
+        "basis": "回答说补货单每天要2个人做一上午，按1次/天计算"
+      },
+      "sop": {
+        "owner": "采购",
+        "prep": [
+          "海典库存导出模板",
+          "现有补货安全库存规则文档"
+        ],
+        "pilot": "采购和仓库全部人员"
+      },
+      "testSize": 20,
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "海典ERP",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "dingtalk"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 30,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把海典ERP的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "海典ERP",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到钉钉",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "dingtalk"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          143
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              1,
+              1
+            ],
+            "how": "每月30次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.36元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "购药记录整理助手",
+      "oneLiner": "把每天的购药记录脱敏后整理归档，方便以后查询。",
+      "pain": "顾客的购药记录要保密",
+      "users": "总部IT和执业药师",
+      "steps": [
+        "从海典导出当天销售记录",
+        "智能体按规则脱敏姓名和联系方式",
+        "生成合规的脱敏汇总表",
+        "存入公司内部文件夹"
+      ],
+      "connects": [
+        "海典ERP"
+      ],
+      "human": "执业药师抽查脱敏结果是否合规",
+      "mvp": "仅处理非处方药销售记录的脱敏和汇总",
+      "notNow": "不处理处方药记录，不做任何自动外发",
+      "successCheck": "",
+      "risks": [
+        "脱敏规则需严格遵守个人信息保护法，由执业药师确认最终输出"
+      ],
+      "load": {
+        "perDay": 1,
+        "days": 30,
+        "start": "20:00",
+        "end": "22:00",
+        "basis": "每天1次夜间批量处理，按回答中购药记录保密需求计算"
+      },
+      "sop": {
+        "owner": "总部IT",
+        "prep": [
+          "海典销售记录导出权限",
+          "现有购药记录保密规则"
+        ],
+        "pilot": ""
+      },
+      "testSize": 20,
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "海典ERP",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "none",
+        "channels": [
+          "dingtalk"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 30,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把海典ERP的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "海典ERP",
+              "access": "export"
+            }
+          },
+          {
+            "item": "发布到钉钉",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "dingtalk"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4,
+          8
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          3500,
+          14500
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          143
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              1,
+              1
+            ],
+            "how": "每月30次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.36元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    "预算10万到30万，第1个智能体用零代码搭建控制在预算内",
+    "海典ERP支持导出Excel，具体权限需确认",
+    "处方药相关咨询全部转给执业药师处理"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 3724,
+    "tokensOut": 1578,
+    "ms": 10595,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [
+      "[数字无出处] 3家门店的店员和执业药师",
+      "[数字无出处] 只处理非处方药库存和价格查询，先在3家门店试用",
+      "[数字无出处] 用最近5天的历史库存数据重跑，检查生成的补货单与实际使用的差异",
+      "[数字无出处] 总部IT和1名执业药师",
+      "[数字无出处] 拿最近3天的历史销售记录重跑，检查脱敏后表格是否符合保密要求"
+    ],
+    "tidied": 1
+  }
+}
