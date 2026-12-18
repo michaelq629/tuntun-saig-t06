@@ -1,0 +1,23 @@
+{
+  "name": "track-07",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SAIG #07 人与物图片轨迹溯源（跨摄像头） — appearance-only cross-camera tracking, fully local (YOLOX + Chinese-CLIP on ONNX Runtime)",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "index": "node scripts/build-index.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  },
+  "dependencies": {
+    "jpeg-js": "^0.4.4",
+    "onnxruntime-node": "^1.22.0",
+    "pngjs": "^7.0.0"
+  }
+}

@@ -1,0 +1,550 @@
+{
+ "at": "2026-12-18T09:36:32.706Z",
+ "th": {
+  "z": 2,
+  "zPossible": 1.25,
+  "minHeight": 0.15
+ },
+ "recall": 0.5520833333333334,
+ "precision": 0.5578947368421052,
+ "found": 53,
+ "want": 96,
+ "hits": 95,
+ "orderOk": 32,
+ "queries": 32,
+ "slowestMs": 63.41035300000112,
+ "sweep": [
+  {
+   "th": 1.5,
+   "recall": 0.625,
+   "precision": 0.496,
+   "hits": 121,
+   "orderOk": 32
+  },
+  {
+   "th": 1.75,
+   "recall": 0.573,
+   "precision": 0.509,
+   "hits": 108,
+   "orderOk": 32
+  },
+  {
+   "th": 2,
+   "recall": 0.552,
+   "precision": 0.558,
+   "hits": 95,
+   "orderOk": 32
+  },
+  {
+   "th": 2.25,
+   "recall": 0.479,
+   "precision": 0.59,
+   "hits": 78,
+   "orderOk": 32
+  },
+  {
+   "th": 2.5,
+   "recall": 0.427,
+   "precision": 0.594,
+   "hits": 69,
+   "orderOk": 32
+  },
+  {
+   "th": 2.75,
+   "recall": 0.313,
+   "precision": 0.6,
+   "hits": 50,
+   "orderOk": 32
+  },
+  {
+   "th": 3,
+   "recall": 0.25,
+   "precision": 0.706,
+   "hits": 34,
+   "orderOk": 32
+  },
+  {
+   "th": 3.25,
+   "recall": 0.198,
+   "precision": 0.731,
+   "hits": 26,
+   "orderOk": 32
+  },
+  {
+   "th": 3.5,
+   "recall": 0.167,
+   "precision": 0.762,
+   "hits": 21,
+   "orderOk": 32
+  },
+  {
+   "th": 3.75,
+   "recall": 0.125,
+   "precision": 0.706,
+   "hits": 17,
+   "orderOk": 32
+  },
+  {
+   "th": 4,
+   "recall": 0.073,
+   "precision": 0.7,
+   "hits": 10,
+   "orderOk": 32
+  }
+ ],
+ "rows": [
+  {
+   "target": "T1",
+   "zh": "走失儿童：红色连帽衫、蓝牛仔裤、黄色双肩包",
+   "query": "T1-1",
+   "found": 3,
+   "want": 3,
+   "hits": 4,
+   "wrong": [
+    "C01-021"
+   ],
+   "order": true,
+   "ms": 48.67623100000128,
+   "possible": 0
+  },
+  {
+   "target": "T1",
+   "zh": "走失儿童：红色连帽衫、蓝牛仔裤、黄色双肩包",
+   "query": "T1-2",
+   "found": 3,
+   "want": 3,
+   "hits": 4,
+   "wrong": [
+    "D5"
+   ],
+   "order": true,
+   "ms": 49.22239500000069,
+   "possible": 0
+  },
+  {
+   "target": "T1",
+   "zh": "走失儿童：红色连帽衫、蓝牛仔裤、黄色双肩包",
+   "query": "T1-3",
+   "found": 2,
+   "want": 3,
+   "hits": 4,
+   "wrong": [
+    "C01-021",
+    "C03-045"
+   ],
+   "order": true,
+   "ms": 50.090024000000994,
+   "possible": 1
+  },
+  {
+   "target": "T1",
+   "zh": "走失儿童：红色连帽衫、蓝牛仔裤、黄色双肩包",
+   "query": "T1-4",
+   "found": 3,
+   "want": 3,
+   "hits": 4,
+   "wrong": [
+    "C04-047"
+   ],
+   "order": true,
+   "ms": 50.3737770000007,
+   "possible": 0
+  },
+  {
+   "target": "T2",
+   "zh": "粉色拉杆箱（米色长大衣女子拖行）",
+   "query": "T2-1",
+   "found": 2,
+   "want": 3,
+   "hits": 3,
+   "wrong": [
+    "C02-027"
+   ],
+   "order": true,
+   "ms": 11.385985000000801,
+   "possible": 0
+  },
+  {
+   "target": "T2",
+   "zh": "粉色拉杆箱（米色长大衣女子拖行）",
+   "query": "T2-2",
+   "found": 3,
+   "want": 3,
+   "hits": 4,
+   "wrong": [
+    "C02-017"
+   ],
+   "order": true,
+   "ms": 11.266454000000522,
+   "possible": 0
+  },
+  {
+   "target": "T2",
+   "zh": "粉色拉杆箱（米色长大衣女子拖行）",
+   "query": "T2-3",
+   "found": 2,
+   "want": 3,
+   "hits": 4,
+   "wrong": [
+    "C01-002",
+    "C02-017"
+   ],
+   "order": true,
+   "ms": 13.142330000000584,
+   "possible": 1
+  },
+  {
+   "target": "T2",
+   "zh": "粉色拉杆箱（米色长大衣女子拖行）",
+   "query": "T2-4",
+   "found": 2,
+   "want": 3,
+   "hits": 3,
+   "wrong": [
+    "C02-047"
+   ],
+   "order": true,
+   "ms": 10.697748999999021,
+   "possible": 1
+  },
+  {
+   "target": "T3",
+   "zh": "绿夹克、灰裤、黑色棒球帽、黑双肩包男子",
+   "query": "T3-1",
+   "found": 2,
+   "want": 3,
+   "hits": 3,
+   "wrong": [
+    "D1"
+   ],
+   "order": true,
+   "ms": 50.374674999999115,
+   "possible": 0
+  },
+  {
+   "target": "T3",
+   "zh": "绿夹克、灰裤、黑色棒球帽、黑双肩包男子",
+   "query": "T3-2",
+   "found": 2,
+   "want": 3,
+   "hits": 3,
+   "wrong": [
+    "C01-033"
+   ],
+   "order": true,
+   "ms": 50.976268999998865,
+   "possible": 0
+  },
+  {
+   "target": "T3",
+   "zh": "绿夹克、灰裤、黑色棒球帽、黑双肩包男子",
+   "query": "T3-3",
+   "found": 0,
+   "want": 3,
+   "hits": 1,
+   "wrong": [
+    "C01-051"
+   ],
+   "order": true,
+   "ms": 51.746580000000904,
+   "possible": 1
+  },
+  {
+   "target": "T3",
+   "zh": "绿夹克、灰裤、黑色棒球帽、黑双肩包男子",
+   "query": "T3-4",
+   "found": 1,
+   "want": 3,
+   "hits": 1,
+   "wrong": [],
+   "order": true,
+   "ms": 55.91546300000118,
+   "possible": 0
+  },
+  {
+   "target": "T4",
+   "zh": "藏青羽绒服、棕裤、灰毛线帽、拄拐杖老人",
+   "query": "T4-1",
+   "found": 3,
+   "want": 3,
+   "hits": 3,
+   "wrong": [],
+   "order": true,
+   "ms": 53.695707999999286,
+   "possible": 0
+  },
+  {
+   "target": "T4",
+   "zh": "藏青羽绒服、棕裤、灰毛线帽、拄拐杖老人",
+   "query": "T4-2",
+   "found": 1,
+   "want": 3,
+   "hits": 3,
+   "wrong": [
+    "T1-3",
+    "D6"
+   ],
+   "order": true,
+   "ms": 53.63900400000057,
+   "possible": 1
+  },
+  {
+   "target": "T4",
+   "zh": "藏青羽绒服、棕裤、灰毛线帽、拄拐杖老人",
+   "query": "T4-3",
+   "found": 3,
+   "want": 3,
+   "hits": 4,
+   "wrong": [
+    "C04-022"
+   ],
+   "order": true,
+   "ms": 54.11287799999991,
+   "possible": 0
+  },
+  {
+   "target": "T4",
+   "zh": "藏青羽绒服、棕裤、灰毛线帽、拄拐杖老人",
+   "query": "T4-4",
+   "found": 2,
+   "want": 3,
+   "hits": 3,
+   "wrong": [
+    "C01-031"
+   ],
+   "order": true,
+   "ms": 63.31347300000016,
+   "possible": 1
+  },
+  {
+   "target": "T5",
+   "zh": "紫色羽绒服、黑短裙、白色斜挎包女孩",
+   "query": "T5-1",
+   "found": 2,
+   "want": 3,
+   "hits": 4,
+   "wrong": [
+    "C04-002",
+    "C02-037"
+   ],
+   "order": true,
+   "ms": 49.3173139999999,
+   "possible": 1
+  },
+  {
+   "target": "T5",
+   "zh": "紫色羽绒服、黑短裙、白色斜挎包女孩",
+   "query": "T5-2",
+   "found": 3,
+   "want": 3,
+   "hits": 4,
+   "wrong": [
+    "C03-032"
+   ],
+   "order": true,
+   "ms": 63.41035300000112,
+   "possible": 0
+  },
+  {
+   "target": "T5",
+   "zh": "紫色羽绒服、黑短裙、白色斜挎包女孩",
+   "query": "T5-3",
+   "found": 3,
+   "want": 3,
+   "hits": 4,
+   "wrong": [
+    "C02-009"
+   ],
+   "order": true,
+   "ms": 50.10538400000041,
+   "possible": 0
+  },
+  {
+   "target": "T5",
+   "zh": "紫色羽绒服、黑短裙、白色斜挎包女孩",
+   "query": "T5-4",
+   "found": 1,
+   "want": 3,
+   "hits": 3,
+   "wrong": [
+    "C01-001",
+    "C02-009"
+   ],
+   "order": true,
+   "ms": 47.989338999999745,
+   "possible": 1
+  },
+  {
+   "target": "T6",
+   "zh": "橙色卫衣骑白色电动车男子",
+   "query": "T6-1",
+   "found": 0,
+   "want": 3,
+   "hits": 1,
+   "wrong": [
+    "D6"
+   ],
+   "order": true,
+   "ms": 4.0907010000009905,
+   "possible": 3
+  },
+  {
+   "target": "T6",
+   "zh": "橙色卫衣骑白色电动车男子",
+   "query": "T6-2",
+   "found": 0,
+   "want": 3,
+   "hits": 1,
+   "wrong": [
+    "D6"
+   ],
+   "order": true,
+   "ms": 2.4932609999996203,
+   "possible": 2
+  },
+  {
+   "target": "T6",
+   "zh": "橙色卫衣骑白色电动车男子",
+   "query": "T6-3",
+   "found": 1,
+   "want": 3,
+   "hits": 1,
+   "wrong": [],
+   "order": true,
+   "ms": 2.530953999999838,
+   "possible": 1
+  },
+  {
+   "target": "T6",
+   "zh": "橙色卫衣骑白色电动车男子",
+   "query": "T6-4",
+   "found": 1,
+   "want": 3,
+   "hits": 1,
+   "wrong": [],
+   "order": true,
+   "ms": 3.1663789999984147,
+   "possible": 2
+  },
+  {
+   "target": "T7",
+   "zh": "白色长大衣、黑裤、红色手提包女子",
+   "query": "T7-1",
+   "found": 1,
+   "want": 3,
+   "hits": 4,
+   "wrong": [
+    "C03-017",
+    "C04-068",
+    "C01-073"
+   ],
+   "order": true,
+   "ms": 50.68947399999888,
+   "possible": 1
+  },
+  {
+   "target": "T7",
+   "zh": "白色长大衣、黑裤、红色手提包女子",
+   "query": "T7-2",
+   "found": 3,
+   "want": 3,
+   "hits": 4,
+   "wrong": [
+    "C04-060"
+   ],
+   "order": true,
+   "ms": 44.79186200000004,
+   "possible": 0
+  },
+  {
+   "target": "T7",
+   "zh": "白色长大衣、黑裤、红色手提包女子",
+   "query": "T7-3",
+   "found": 2,
+   "want": 3,
+   "hits": 4,
+   "wrong": [
+    "T2-4",
+    "C01-067"
+   ],
+   "order": true,
+   "ms": 50.347287000000506,
+   "possible": 0
+  },
+  {
+   "target": "T7",
+   "zh": "白色长大衣、黑裤、红色手提包女子",
+   "query": "T7-4",
+   "found": 0,
+   "want": 3,
+   "hits": 2,
+   "wrong": [
+    "C01-067",
+    "C03-071"
+   ],
+   "order": true,
+   "ms": 51.07342499999868,
+   "possible": 1
+  },
+  {
+   "target": "T8",
+   "zh": "银色拉杆箱（黑色皮夹克男子拖行）",
+   "query": "T8-1",
+   "found": 2,
+   "want": 3,
+   "hits": 2,
+   "wrong": [],
+   "order": true,
+   "ms": 9.939033000000563,
+   "possible": 0
+  },
+  {
+   "target": "T8",
+   "zh": "银色拉杆箱（黑色皮夹克男子拖行）",
+   "query": "T8-2",
+   "found": 0,
+   "want": 3,
+   "hits": 4,
+   "wrong": [
+    "C02-021",
+    "D8",
+    "C03-029",
+    "C04-065"
+   ],
+   "order": true,
+   "ms": 10.189800999998624,
+   "possible": 2
+  },
+  {
+   "target": "T8",
+   "zh": "银色拉杆箱（黑色皮夹克男子拖行）",
+   "query": "T8-3",
+   "found": 0,
+   "want": 3,
+   "hits": 2,
+   "wrong": [
+    "C02-021",
+    "D8"
+   ],
+   "order": true,
+   "ms": 12.361581000001024,
+   "possible": 2
+  },
+  {
+   "target": "T8",
+   "zh": "银色拉杆箱（黑色皮夹克男子拖行）",
+   "query": "T8-4",
+   "found": 0,
+   "want": 3,
+   "hits": 3,
+   "wrong": [
+    "C02-021",
+    "D8",
+    "C03-029"
+   ],
+   "order": true,
+   "ms": 9.472643000000971,
+   "possible": 2
+  }
+ ]
+}

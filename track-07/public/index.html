@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨摄像头轨迹溯源 · #07</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18 L10 8 L14 14 L20 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="18" r="2.2" fill="currentColor"/><circle cx="20" cy="5" r="2.2" fill="currentColor"/></svg></div>
+    <div><h1 data-i18n="title">跨摄像头轨迹溯源</h1><p class="sub" data-i18n="subtitle">给一个人或一件物品，在 4 个摄像头的抓拍图里找出它，按时间画出去向</p></div>
+  </div>
+  <nav class="actions">
+    <button class="ghost" id="tourBtn" data-i18n="tour">演示教程</button>
+    <button class="ghost" id="langBtn">EN</button>
+    <button class="primary" id="judgeBtn" data-i18n="judge">评审演示</button>
+  </nav>
+</header>
+
+<div class="redline" data-i18n="redline">只看外观（衣着颜色、背包、行李箱、电动车），不用人脸、不做身份比对、不输出身份信息 · 结果只是“提示”，须人工复核 · 全部本地离线运行</div>
+
+<main>
+  <section class="hero">
+    <div class="card pick" id="pickCard">
+      <div class="step"><span class="num">1</span><h2 data-i18n="step1">选目标</h2></div>
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-tab="demo" data-i18n="tabDemo">示例目标</button>
+        <button class="tab" data-tab="browse" data-i18n="tabBrowse">从抓拍图里点选</button>
+        <button class="tab" data-tab="upload" data-i18n="tabUpload">上传图片</button>
+      </div>
+      <div class="pane" id="pane-demo"><div class="demos" id="demos"></div><p class="hint" data-i18n="demoHint">每个示例是该目标第一次被拍到的画面。点一个，再点“查轨迹”。</p></div>
+      <div class="pane hidden" id="pane-browse">
+        <div class="camfilter" id="camFilter"></div>
+        <div class="grid" id="browseGrid"></div>
+      </div>
+      <div class="pane hidden" id="pane-upload">
+        <label class="drop" id="drop"><input type="file" id="file" accept="image/jpeg,image/png" hidden><span data-i18n="uploadHint">拖入或点击上传一张含目标的图片（JPG / PNG）。图片只在本机内存里处理，不保存、不上传任何云端。</span></label>
+      </div>
+      <div class="chosen" id="chosen">
+        <div class="stage" id="stage"><p class="empty" data-i18n="noTarget">还没有选目标</p></div>
+        <div class="chosenSide">
+          <div id="chosenLabel" class="chosenLabel"></div>
+          <div class="field">
+            <label for="th" data-i18n="strict">严格度</label>
+            <input type="range" id="th" min="1.5" max="4" step="0.25">
+            <span id="thVal" class="tip" data-tip-key="thTip"></span>
+          </div>
+          <button class="primary big" id="goBtn" disabled><span class="num inv">2</span><span data-i18n="go">查轨迹</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mapCard" id="mapCard">
+      <div class="step"><span class="num">3</span><h2 data-i18n="step3">轨迹</h2><span class="stats" id="stats"></span></div>
+      <svg id="map" viewBox="0 0 600 420" role="img" aria-label="街区平面图"></svg>
+      <p class="hint" data-i18n="mapHint">街区平面图（示意）：圆点是摄像头，数字是被拍到的先后顺序，箭头是推断的去向。</p>
+    </div>
+  </section>
+
+  <section class="card timelineCard" id="timelineCard">
+    <div class="step"><h2 data-i18n="timeline">时间线</h2><span class="hint" data-i18n="timelineHint">按拍摄时间排序 · 点图片放大 · 每一条都需人工复核</span></div>
+    <ol class="timeline" id="timeline"><li class="empty" data-i18n="noResult">选好目标后点“查轨迹”</li></ol>
+    <details class="possible" id="possible" hidden><summary></summary><div class="grid" id="possibleGrid"></div></details>
+  </section>
+
+  <section class="card accCard">
+    <div class="step"><h2 data-i18n="accTitle">准确率自测</h2></div>
+    <div id="acc"></div>
+  </section>
+</main>
+
+<aside class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheetHead"><h2 data-i18n="judge">评审演示</h2><button class="ghost" id="sheetClose">✕</button></div>
+  <div id="sheetBody"></div>
+</aside>
+<div class="lightbox hidden" id="lightbox"><div class="lbInner"><canvas id="lbCanvas"></canvas><p id="lbCap"></p></div></div>
+<div class="tipbox hidden" id="tipbox"></div>
+<div class="tour hidden" id="tour"><div class="tourCard"><p id="tourText"></p><div class="tourBtns"><button class="ghost" id="tourSkip" data-i18n="skip">跳过</button><button class="primary" id="tourNext" data-i18n="next">下一步</button></div></div></div>
+<footer><span id="ver"></span> · <a href="https://github.com/" id="gh" target="_blank" rel="noopener" data-i18n="readme">说明文档</a></footer>
+<script src="/app.js"></script>
+</body>
+</html>
