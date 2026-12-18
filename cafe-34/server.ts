@@ -56,7 +56,7 @@ async function transcribe(audio: Buffer): Promise<string> {
   const dir = mkdtempSync(`${tmpdir()}/cafe34-stt-`);
   try {
     writeFileSync(`${dir}/in`, audio);
-    await new Promise<void>((ok, bad) => execFile("/usr/bin/ffmpeg", ["-loglevel", "error", "-y", "-i", `${dir}/in`, "-t", "20", "-ar", "16000", "-ac", "1", "-f", "wav", `${dir}/x.wav`], { timeout: 15_000 }, (e) => (e ? bad(e) : ok())));
+    await new Promise<void>((ok, bad) => execFile("/usr/bin/ffmpeg", ["-loglevel", "error", "-y", "-i", `${dir}/in`, "-t", "10", "-ar", "16000", "-ac", "1", "-f", "wav", `${dir}/x.wav`], { timeout: 15_000 }, (e) => (e ? bad(e) : ok())));
     const form = new FormData();
     form.append("file", new Blob([readFileSync(`${dir}/x.wav`)], { type: "audio/wav" }), "x.wav");
     form.append("response_format", "json");

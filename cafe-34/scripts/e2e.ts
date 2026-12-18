@@ -364,7 +364,7 @@ async function everyControl(lang: "zh" | "en") {
   await p.locator("#mic-btn").click();
   await p.waitForFunction(() => document.getElementById("mic-btn")!.getAttribute("aria-pressed") === "true");
   const listeningText = await p.locator("#status").innerText();
-  ok(listeningText === T("正在听……（再按一次结束，最长 15 秒）", "Listening… (press again to stop, 15 s at most)") && (await p.locator("#mic-label").innerText()) === T("停止听", "Stop listening"), "mic button: recording starts, shows listening and the stop label", listeningText);
+  ok(listeningText === T("正在听……（再按一次结束，最长 10 秒）", "Listening… (press again to stop, 10 s at most)") && (await p.locator("#mic-label").innerText()) === T("停止听", "Stop listening"), "mic button: recording starts, shows listening and the stop label", listeningText);
   await p.waitForTimeout(400);
   await p.locator("#mic-btn").click();
   const sawTranscribing = await p.waitForFunction((t) => document.getElementById("status")!.textContent === t, T("正在识别……", "Transcribing…"), { timeout: 3000 }).then(() => true, () => false);

@@ -526,7 +526,7 @@ async function toggleVoice() {
   updateMic();
   thinking(true, "listening");
   earcon(); // a short tone, not a spoken message, so the screen reader is not picked up by the microphone
-  stopTimer = setTimeout(() => { if (recorder?.state === "recording") recorder.stop(); }, 15_000); // 15 s at most
+  stopTimer = setTimeout(() => { if (recorder?.state === "recording") recorder.stop(); }, 10_000); // 10 s at most (the speech server reads a 10-second window)
 }
 async function sendClip(blob) {
   if (!blob.size) return voiceFailed("voiceNoSpeech");
