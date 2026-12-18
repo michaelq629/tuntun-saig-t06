@@ -153,7 +153,18 @@ function packDensity(d) {
 }
 
 // boxes: also return person boxes for display (timed separately; they only enter the count in sparse scenes).
-async function analyzeNow(buf, { mode = 'auto', boxes: wantBoxes = true, maxSide = CFG.densityMaxSide, queuedAt } = {}) {
+// Crop of an RGBA image; roi = [x0, y0, x1, y1] in 0-1 image coordinates.
+function crop(img, roi) {
+  const x0 = Math.max(0, Math.floor(roi[0] * img.w)), y0 = Math.max(0, Math.floor(roi[1] * img.h));
+  const x1 = Math.min(img.w, Math.ceil(roi[2] * img.w)), y1 = Math.min(img.h, Math.ceil(roi[3] * img.h));
+  const w = Math.max(1, x1 - x0), h = Math.max(1, y1 - y0); const rgba = new Uint8Array(w * h * 4);
+  for (let y = 0; y < h; y++) rgba.set(img.rgba.subarray(((y0 + y) * img.w + x0) * 4, ((y0 + y) * img.w + x0 + w) * 4), y * w * 4);
+  return { w, h, rgba, x0, y0 };
+}
+
+// roi: optional region around an entrance line; the detector runs again on that crop, where people appear 2-3x
+// larger than in the 640-px whole-frame pass, so far fewer small people are missed for in/out counting.
+async function analyzeNow(buf, { mode = 'auto', boxes: wantBoxes = true, maxSide = CFG.densityMaxSide, roi = null, queuedAt } = {}) {
   const s = await load();
   const t0 = performance.now();
   const queue = queuedAt ? Math.round(t0 - queuedAt) : 0;
@@ -169,6 +180,8 @@ async function analyzeNow(buf, { mode = 'auto', boxes: wantBoxes = true, maxSide
   const t2 = performance.now();
   const sparse = dens.sum < CFG.sparseUseDetector;
   const boxes = wantBoxes || sparse ? await detect(s.det, img) : [];
+  let roiBoxes = null;
+  if (roi) { const c = crop(img, roi); roiBoxes = (await detect(s.det, c)).map(([x, y, w, h, sc]) => [x + c.x0, y + c.y0, w, h, sc]); }
   const t3 = performance.now();
   const useDet = sparse && boxes.length > 0;
   const ms = { queue, decode: Math.round(t1 - t0), density: Math.round(t2 - t1), detect: Math.round(t3 - t2) };
@@ -180,7 +193,7 @@ async function analyzeNow(buf, { mode = 'auto', boxes: wantBoxes = true, maxSide
     detCount: boxes.length,
     method: useDet ? 'detector' : 'density', model, size: maxSide,
     density: packDensity(dens),
-    boxes,
+    boxes, roiBoxes,
     ms,
     load: Math.round(os.loadavg()[0] * 10) / 10, cores: os.cpus().length,
   };

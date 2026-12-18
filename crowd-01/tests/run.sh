@@ -8,5 +8,5 @@ PORT=$PORT DATA_DIR="$DATA" BOARD_URL= node server.mjs > "$DATA/server.log" 2>&1
 trap 'kill $PID 2>/dev/null; rm -rf "$DATA"' EXIT
 for i in $(seq 1 60); do curl -sf "localhost:$PORT/api/health" >/dev/null && break; sleep 1; done
 fail=0
-for t in ui01 ui05 lang slow3g; do echo "== tests/$t.mjs"; node "tests/$t.mjs" "http://localhost:$PORT" | tail -4 || fail=1; done
+for t in ui01 ui05 gate lang slow3g; do echo "== tests/$t.mjs"; node "tests/$t.mjs" "http://localhost:$PORT" | tail -4 || fail=1; done
 exit $fail

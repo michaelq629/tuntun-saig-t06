@@ -50,10 +50,11 @@ export function analyze(input, opts = {}, onStage = () => {}) {
   if (input.sample) q.set('sample', input.sample);
   if (input.set) q.set('set', input.set);
   if (opts.nocache) q.set('nocache', '1');
+  if (opts.roi) q.set('roi', opts.roi.join(','));
   return new Promise((resolve, reject) => {
     const x = new XMLHttpRequest(); const t = performance.now();
     const get = !!(input.sample || input.set);
-    x.open(get ? 'GET' : 'POST', `/api/analyze?${q}`); x.timeout = opts.timeout || 20000; x.responseType = 'json';
+    x.open(get ? 'GET' : 'POST', `/api/analyze?${q}`); x.timeout = opts.timeout || (input.set ? 90000 : 20000); x.responseType = 'json'; // a whole sequence may need computing once
     x.onprogress = (e) => e.lengthComputable && e.total > 50000 && onStage(`接收结果 ${Math.round((e.loaded / e.total) * 100)}%`);
     if (!get) { x.setRequestHeader('content-type', 'image/jpeg'); x.upload.onprogress = (e) => e.lengthComputable && onStage(`上传中 ${Math.round((e.loaded / e.total) * 100)}%`); x.upload.onload = () => onStage('分析中…'); }
     else onStage('分析中…');
@@ -227,27 +228,13 @@ export function lineChart(el, series, { forecast, thresholds = [], yLabel = '人
   el.innerHTML = s;
 }
 
-// ---------- entrance counting: match detections between consecutive frames, count foot points crossing the line ----------
-function side(p, [[x1, y1], [x2, y2]]) { return Math.sign((x2 - x1) * (p[1] - y1) - (y2 - y1) * (p[0] - x1)); }
-function segCross(a, b, c, d) {
-  const o = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
-  return o(a, b, c) !== o(a, b, d) && o(c, d, a) !== o(c, d, b);
+// ---------- entrance counting ----------
+// Region around an entrance line where the server runs the detector a second time (people appear larger there).
+export function lineRoi(line) {
+  const xs = line.map((p) => p[0]), ys = line.map((p) => p[1]); const c = (v) => Math.round(Math.max(0, Math.min(1, v)) * 1000) / 1000;
+  return [c(Math.min(...xs) - 0.1), c(Math.min(...ys) - 0.26), c(Math.max(...xs) + 0.1), c(Math.max(...ys) + 0.27)];
 }
-// prev/cur: analysis results with boxes; line in 0-1 coords. Returns {in, out}. No identity: only box positions are compared.
-export function crossings(prev, cur, line) {
-  if (!prev || !cur || !line) return { in: 0, out: 0 };
-  const feet = (r) => r.boxes.map((b) => ({ p: [(b[0] + b[2] / 2) / r.w, (b[1] + b[3]) / r.h], h: b[3] / r.h }));
-  const A = feet(prev), B = feet(cur); const used = new Set(); let inn = 0, out = 0;
-  const pairs = [];
-  A.forEach((a, i) => B.forEach((b, j) => { const d = Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]); if (d < Math.max(a.h, b.h) * 0.9) pairs.push([d, i, j]); }));
-  pairs.sort((x, y) => x[0] - y[0]); const ua = new Set();
-  for (const [, i, j] of pairs) {
-    if (ua.has(i) || used.has(j)) continue; ua.add(i); used.add(j);
-    const a = A[i].p, b = B[j].p;
-    if (segCross(a, b, line[0], line[1])) { if (side(b, line) > 0) inn++; else out++; }
-  }
-  return { in: inn, out };
-}
+export { lineCounts } from '/geometry.js';
 
 // ---------- alert forwarding ----------
 export async function postAlert(a) {

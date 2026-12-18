@@ -60,7 +60,7 @@ const DICT = [
   ['只是趋势提示，需人工判断。', 'A trend prompt only; a person decides.'],
   ['需要同一摄像头至少 3 张连续画面（多选上传或点“用示例连续画面”）。', 'Needs at least 3 consecutive frames from one camera (upload several, or use the sample sequence).'],
   ['先在“区域与出入口”里点“画出入口线”，再放连续画面（至少 2 张）。', 'First draw an entrance line under “Zones & entrance”, then run a sequence (2+ frames).'],
-  ['相邻两张图里的人框按位置就近配对（距离小于 0.9 个人框高），脚点从线的一侧跨到另一侧算一次；黄色箭头一侧为“进”。', 'Person boxes in consecutive frames are paired by nearest position (under 0.9 box heights); a foot point crossing the line counts once; the yellow arrow side is “in”.'],
+  ['相邻图里的人框按位置就近连成短轨迹（距离小于 0.9 个人框高，允许漏检一张），脚点从线的一侧明确走到另一侧（离线超过 0.15 个人框高）算一次；黄色箭头一侧为“进”。线附近的区域会再单独检测一遍，小人不容易漏。', 'Person boxes in consecutive frames are linked into short tracks by nearest position (under 0.9 box heights, one missed frame allowed); a foot point moving clearly from one side of the line to the other (more than 0.15 box heights away) counts once; the yellow arrow side is “in”. The area around the line is detected a second time so small people are not missed.'],
   ['只比较框的位置，不识别是谁。', 'Only box positions are compared; nobody is identified.'],
   ['取所有区域中最高的等级。只是提示，需人工复核。', 'The highest level of all zones. A prompt only; needs human review.'],
   ['阈值：蓝 ≥', 'Thresholds: blue ≥'], ['、黄 ≥', ', yellow ≥'], ['、橙 ≥', ', orange ≥'], ['、红 ≥', ', red ≥'], ['（在“预警阈值”里可改）', '(editable in Alert settings)'],
@@ -189,6 +189,7 @@ const DICT = [
   ['段正常人流 AI 连续画面（含排队区、表演区白名单场景），共', 'normal-flow AI sequences (incl. queue and stage whitelist scenes), total'], ['张，按每张间隔 90 秒折合', 'frames; at 90 s per frame that is'],
   ['小时，用默认规则跑一遍；这些画面里没有异常聚集，所以任何提示都算误报。', 'hours, run with the default rules; there is no abnormal gathering in this footage, so any prompt is a false alarm.'],
   ['相邻两张实际只隔约 0.8 秒，人走动得比真实 90 秒间隔少，静止度偏高，这个测法偏严。', 'Consecutive frames are really only ~0.8 s apart, so people move less than in 90 s and stillness reads high: this test is on the strict side.'],
+  ['画面间隔不到 10 秒，不做 10 分钟预测', 'frames under 10 s apart: no 10-minute forecast'],
   // ---- cameras
   ['黎黄陂路·中山大道口', 'Li Huangpi Rd / Zhongshan Ave'], ['黎黄陂路·胜利街口', 'Li Huangpi Rd / Shengli St'], ['巴公房子正门', 'Bagong House main gate'], ['黎黄陂路·鄱阳街口', 'Li Huangpi Rd / Poyang St'],
   ['鄱阳街东段', 'Poyang St east'], ['黎黄陂路·洞庭街口', 'Li Huangpi Rd / Dongting St'], ['黎黄陂路·沿江大道口', 'Li Huangpi Rd / Riverside Ave'], ['洞庭街西段', 'Dongting St west'], ['胜利街西段', 'Shengli St west'], ['巴公房子后巷', 'Bagong House back lane'],

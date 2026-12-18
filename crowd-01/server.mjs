@@ -73,7 +73,11 @@ const CACHE_FILE = path.join(DATA, `sample-cache-${CFG.denseSwitch}-${CFG.probeS
 const sampleCache = new Map((() => { try { return JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')); } catch { return []; } })());
 const saveCache = () => fs.writeFile(CACHE_FILE, JSON.stringify([...sampleCache]), () => {});
 const fresh = (r) => r && r.measuredOn === HOST_ID;
-const sampleKey = (name, opts) => `${name}|${opts.mode}|${opts.maxSide || ''}|${opts.boxes}`;
+// the key includes the file's size and mtime, so a replaced sample image never gets an old result
+const sampleKey = (name, opts) => {
+  let v = ''; try { const st = fs.statSync(path.join(here, 'samples', name)); v = `${st.size}-${Math.round(st.mtimeMs / 1000)}`; } catch { /* missing */ }
+  return `${name}@${v}|${opts.mode}|${opts.maxSide || ''}|${opts.boxes}${opts.roi ? `|${opts.roi}` : ''}`;
+};
 async function analyzeSample(name, opts, { nocache = false, allowStale = false } = {}) {
   if (!/^[a-z0-9_]+\/[a-z0-9_]+\.jpg$/.test(name)) throw Object.assign(new Error('unknown sample'), { code: 404 });
   const file = path.join(here, 'samples', name);
@@ -145,7 +149,9 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/analyze') {
       const mode = ['auto', 'dense', 'street'].includes(url.searchParams.get('mode')) ? url.searchParams.get('mode') : 'auto';
       const maxSide = [768, 1024].includes(Number(url.searchParams.get('size'))) ? Number(url.searchParams.get('size')) : CFG.densityMaxSide;
-      const opts = { mode, maxSide, boxes: url.searchParams.get('boxes') !== '0' };
+      const roiQ = (url.searchParams.get('roi') || '').split(',').map(Number);
+      const roi = roiQ.length === 4 && roiQ.every((v) => v >= 0 && v <= 1) && roiQ[2] > roiQ[0] && roiQ[3] > roiQ[1] ? roiQ.map((v) => Math.round(v * 1000) / 1000) : null;
+      const opts = { mode, maxSide, boxes: url.searchParams.get('boxes') !== '0', roi };
       const set = url.searchParams.get('set');
       if (set) { // a whole built-in sequence in one request (cached; the page then fetches only the pictures it shows)
         if (!/^[a-z0-9_]+$/.test(set) || !fs.existsSync(path.join(here, 'samples', set, 'index.json'))) return send(res, 404, { error: 'unknown set' });
@@ -201,13 +207,18 @@ const idle = async () => { while (pending() > 0) await new Promise((r) => setTim
   try { await load(); } catch { return; }
   if (!fs.existsSync(dir)) return;
   const sets = fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, 'index.json'))).sort((a, b) => (a === 'ds' ? -1 : b === 'ds' ? 1 : a.localeCompare(b)));
-  const opts = { mode: 'auto', maxSide: CFG.densityMaxSide, boxes: true };
+  const opts = { mode: 'auto', maxSide: CFG.densityMaxSide, boxes: true, roi: null };
   let n = 0;
   for (const set of sets) {
     for (const f of fs.readdirSync(path.join(dir, set)).filter((x) => x.endsWith('.jpg')).sort()) {
-      const name = `${set}/${f}`; if (fresh(sampleCache.get(sampleKey(name, opts)))) continue;
-      await idle();
-      try { await analyzeSample(name, opts, { nocache: true }); n++; } catch { /* skip */ }
+      const name = `${set}/${f}`;
+      // sequences with an entrance line are also prepared with the detector pass around that line
+      const roi = JSON.parse(fs.readFileSync(path.join(dir, set, 'index.json'), 'utf8')).roi || null;
+      for (const o of roi ? [opts, { ...opts, roi }] : [opts]) {
+        if (fresh(sampleCache.get(sampleKey(name, o)))) continue;
+        await idle();
+        try { await analyzeSample(name, o, { nocache: true }); n++; } catch { /* skip */ }
+      }
     }
   }
   console.log(`样例缓存已就绪 ${sampleCache.size} 张（本机重新计时 ${n} 张）/ sample cache ready: ${sampleCache.size} (${n} re-timed here)`);

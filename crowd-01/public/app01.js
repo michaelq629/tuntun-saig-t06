@@ -1,4 +1,4 @@
-import { $, $$, LV, ZONE_COLORS, heatCanvas, inPoly, CAMERAS, esc, fmt, store, toast, loadImage, fileToJpeg, analyze, zoneCount, FULL, drawScene, snapshot, canvasPoint, holt, lineChart, crossings, postAlert, tour, initTips, initLightbox, imgTag, judgePanel, flash } from '/common.js';
+import { lineRoi, $, $$, LV, ZONE_COLORS, heatCanvas, inPoly, CAMERAS, esc, fmt, store, toast, loadImage, fileToJpeg, analyze, zoneCount, FULL, drawScene, snapshot, canvasPoint, holt, lineChart, lineCounts, postAlert, tour, initTips, initLightbox, imgTag, judgePanel, flash } from '/common.js';
 import { initLang, tr } from '/i18n.js';
 
 const DEF_THR = { unit: 'density', density: { blue: 1, yellow: 2, orange: 3, red: 4 }, count: { blue: 50, yellow: 100, orange: 200, red: 300 } };
@@ -35,6 +35,7 @@ async function loadSamples() {
   $$('#samples button').forEach((b) => b.addEventListener('click', () => runSample(Number(b.dataset.i))));
   for (const k of ['seq01', 'gate']) if (boot.sets[k]) S.seqs[k] = boot.sets[k];
   $('#btnGate').hidden = !S.seqs.gate;
+  if (S.seqs.gate) $('#btnGate').textContent = `示例：院门出入口（${S.seqs.gate.frames.length} 张）`;
   if (S.seqs.seq01) $('#btnSeq').textContent = `用示例连续画面（${S.seqs.seq01.frames.length} 张）`; else $('#btnSeq').hidden = true;
 }
 
@@ -51,13 +52,14 @@ async function addFrames(items, { zones, line = S.line } = {}) {
   $('#viewErr').hidden = true; $('#viewer').classList.add('loading'); $('#empty').hidden = true;
   const o = opt(); const now = Date.now() / 1000; const base = now - (items.length - 1) * o.interval;
   try {
-    const batch = items.set ? (await analyze({ set: items.set }, { mode: o.mode, size: o.size }, busyText)).frames : null;
+    const roi = S.line ? lineRoi(S.line) : null; // entrance line: extra detector pass around it
+    const batch = items.set ? (await analyze({ set: items.set }, { mode: o.mode, size: o.size, roi }, busyText)).frames : null;
     for (let i = 0; i < items.length; i++) {
       const it = items[i]; const pre = items.length > 1 ? `第 ${i + 1} / ${items.length} 张：` : '';
       let input, imgUrl;
       if (it.file) { busyText(`${pre}压缩图片…`); const jp = await fileToJpeg(it.file, o.size); input = { blob: jp.blob }; imgUrl = jp.url; }
       else { input = { sample: it.sample }; imgUrl = `/samples/${it.sample}`; }
-      const res = batch ? batch[i] : await analyze(input, { mode: o.mode, size: o.size, nocache: S.nocache }, (t) => busyText(pre + t));
+      const res = batch ? batch[i] : await analyze(input, { mode: o.mode, size: o.size, nocache: S.nocache, roi }, (t) => busyText(pre + t));
       S.frames.push({ name: it.name, gt: it.gt, src: it.src, sample: it.sample, set: items.set, file: it.file, input, imgUrl, img: null, res, t: base + i * o.interval });
       S.cur = S.frames.length - 1; compute();
       if (items.length === 1 || i === items.length - 1) { busyText('加载画面…'); await ensureImg(S.frames[S.cur]); }
@@ -100,16 +102,18 @@ function levelOf(z, count) {
   return lv;
 }
 function compute() {
-  let cumIn = 0, cumOut = 0;
+  const io = S.line ? lineCounts(S.frames.map((f) => f.res), S.line) : null;
   S.frames.forEach((f, k) => {
     f.zc = S.zones.map((z) => zoneCount(f.res, z.pts));
     f.zl = S.zones.map((z, i) => levelOf(z, f.zc[i]));
     f.level = f.zl.reduce((a, l) => (LV[l].rank > LV[a].rank ? l : a), 'none');
-    const c = k && S.line ? crossings(S.frames[k - 1].res, f.res, S.line) : { in: 0, out: 0 };
-    cumIn += c.in; cumOut += c.out; f.inout = { in: cumIn, out: cumOut, dIn: c.in, dOut: c.out };
+    f.inout = io ? io[k] : { in: 0, out: 0, dIn: 0, dOut: 0 };
   });
 }
+// frames closer than 10 s apart (e.g. an entrance clip) are too short a history to project 10 minutes ahead
+const tooDense = () => S.frames.length > 1 && opt().interval < 10;
 function forecastFor(k, zi = null) {
+  if (tooDense()) return null;
   const pts = S.frames.slice(0, k + 1).map((f) => ({ t: f.t, v: zi == null ? f.res.count : f.zc[zi] }));
   return holt(pts, 600);
 }
@@ -154,13 +158,14 @@ function render() {
   const fc = forecastFor(S.cur);
   $('#kFore').textContent = fc ? fmt(fc.end.v) : '—';
   if (fc) $('#kForeX').textContent = `±${fmt(fc.end.band)} 人 · 每分钟 ${fc.slopePerMin >= 0 ? '+' : ''}${fmt(fc.slopePerMin, 1)}`;
+  else if (tooDense()) $('#kForeX').textContent = '画面间隔不到 10 秒，不做 10 分钟预测';
   else $('#kForeX').innerHTML = '需连续 3 张以上 <button class="mini-btn" data-act="seq">用示例连续画面生成预测</button>';
   $('#kpiFore').setAttribute('data-tip', fc
     ? `<b>10 分钟后预计 ${fmt(fc.end.v)} 人</b>（全画面）<br>用前 ${S.cur + 1} 张（每张间隔 ${opt().interval} 秒）做 Holt 双指数平滑（α=0.5、β=0.3）：趋势 ${fc.slopePerMin >= 0 ? '+' : ''}${fmt(fc.slopePerMin, 2)} 人/分钟，外推 10 分钟。<br>95% 区间 ±${fmt(fc.end.band, 1)} 人 = 1.96 × 拟合误差 ${fmt(fc.sigma, 1)} × √${fc.path.length}（步数）。<span class="src">只是趋势提示，需人工判断。</span>`
     : '需要同一摄像头至少 3 张连续画面（多选上传或点“用示例连续画面”）。');
   $('#kInOut').textContent = S.line ? `${f.inout.in} / ${f.inout.out}` : '—';
   $('#kInOutX').textContent = S.line ? (S.frames.length > 1 ? `前 ${S.cur + 1} 张累计` : '需要连续两张以上') : '在“区域与出入口”里画线';
-  $('#kpiInOut').setAttribute('data-tip', S.line ? `<b>进 ${f.inout.in} / 出 ${f.inout.out}</b>（前 ${S.cur + 1} 张累计，本张 +${f.inout.dIn} / +${f.inout.dOut}）<br>相邻两张图里的人框按位置就近配对（距离小于 0.9 个人框高），脚点从线的一侧跨到另一侧算一次；黄色箭头一侧为“进”。<span class="src">只比较框的位置，不识别是谁。</span>` : '先在“区域与出入口”里点“画出入口线”，再放连续画面（至少 2 张）。');
+  $('#kpiInOut').setAttribute('data-tip', S.line ? `<b>进 ${f.inout.in} / 出 ${f.inout.out}</b>（前 ${S.cur + 1} 张累计，本张 +${f.inout.dIn} / +${f.inout.dOut}）<br>相邻图里的人框按位置就近连成短轨迹（距离小于 0.9 个人框高，允许漏检一张），脚点从线的一侧明确走到另一侧（离线超过 0.15 个人框高）算一次；黄色箭头一侧为“进”。线附近的区域会再单独检测一遍，小人不容易漏。<span class="src">只比较框的位置，不识别是谁。</span>` : '先在“区域与出入口”里点“画出入口线”，再放连续画面（至少 2 张）。');
   const lv = f.level; const big = $('#bigLevel'); big.className = `level lv ${lv}`; big.textContent = lv === 'none' ? '正常' : `${LV[lv].zh}预警`;
   const worst = lv === 'none' ? 0 : f.zl.indexOf(lv);
   big.setAttribute('data-tip', levelWhy(S.zones[worst], f.zc[worst], f.zl[worst]) + '<span class="src">取所有区域中最高的等级。只是提示，需人工复核。</span>');
