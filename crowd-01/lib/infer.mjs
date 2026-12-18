@@ -16,6 +16,8 @@ const MEAN = [0.485, 0.456, 0.406];
 const STD = [0.229, 0.224, 0.225];
 
 // Thresholds of the automatic model choice (see docs: measured on ShanghaiTech A/B test sets).
+// 中文：自动选模型的依据——超密集权重在人挤人的照片上准，街道权重在一般街景上准；
+// 用 197 张测试图比过，“先用超密集模型 512 像素快速估一次，>170 人就用它”两类误差都最低（12.5%）。
 export const CFG = {
   // Model choice (fitted on 197 ShanghaiTech A+B test images): the dense-crowd model at 512 px is a cheap probe;
   // above this count the scene is a dense crowd and the probe is the answer, otherwise the street model runs at full size.
@@ -32,6 +34,7 @@ let provider = 'cpu';
 async function makeSession(file) {
   const p = path.join(MODELS, file);
   // 8 threads: steadier than all 20 logical cores on the shared Linux demo host (E-cores + other users); macOS uses the default.
+// 中文：演示服务器与别的项目共用 CPU，线程开满反而互相抢；固定 8 线程时间更稳。Mac 用默认值。
   const threads = Number(process.env.ORT_THREADS) || (process.platform === 'darwin' ? 0 : 8);
   const opts = { graphOptimizationLevel: 'all', intraOpNumThreads: threads };
   if (process.platform === 'darwin' && process.env.CROWD_COREML !== '0' && file.startsWith('yolo')) {
@@ -90,6 +93,8 @@ function toTensor(src, W, H, { norm, box }) {
   return out;
 }
 
+// 中文：DM-Count 输出 1/8 分辨率的密度图，每个格子是“这里有几个人”的小数，全部加起来就是人数。
+// 输入边长取 32 的倍数（VGG 下采样要求）；浏览器已缩到 768，这里通常不用再缩放。
 async function density(sess, img, maxSide) {
   const sc = Math.min(1, maxSide / Math.max(img.w, img.h));
   const W = Math.max(64, Math.round((img.w * sc) / 32) * 32);
@@ -145,6 +150,7 @@ export function analyze(buf, opts = {}) {
 }
 
 // Density map as uint8 + base64 (≈10 KB instead of ≈40 KB of JSON floats): value = byte / 255 × scale.
+// 中文：密度图按 0–255 量化再 base64，网络传输从约 40 KB 降到约 10 KB（慢网速也能快速出结果）。
 function packDensity(d) {
   let max = 0; for (const v of d.data) if (v > max) max = v;
   const q = Buffer.alloc(d.data.length); const k = max > 0 ? 255 / max : 0;
@@ -178,9 +184,11 @@ async function analyzeNow(buf, { mode = 'auto', boxes: wantBoxes = true, maxSide
     if (probe.sum > CFG.denseSwitch) { dens = probe; model = 'SHA'; } else { dens = await density(s.shb, img, maxSide); model = 'SHB'; }
   }
   const t2 = performance.now();
+// 中文：人很少时密度图容易把背景当人，逐个数人框更准；人多时人框会互相遮挡漏检，用密度图。
   const sparse = dens.sum < CFG.sparseUseDetector;
   const boxes = wantBoxes || sparse ? await detect(s.det, img) : [];
   let roiBoxes = null;
+// 中文：出入口线附近裁出来再检测一遍——整张图缩到 640 像素时远处的人太小，单独放大后漏检少一半左右。
   if (roi) { const c = crop(img, roi); roiBoxes = (await detect(s.det, c)).map(([x, y, w, h, sc]) => [x + c.x0, y + c.y0, w, h, sc]); }
   const t3 = performance.now();
   const useDet = sparse && boxes.length > 0;

@@ -77,6 +77,7 @@ function runSeq(k) {
 function recompute() {
   const ts = frameTimes(S.frames.length);
   // ordinary zones leave out whitelisted areas, so a queue inside "全画面" does not trigger through the back door
+// 中文：普通区域（例如“全画面”）要扣掉白名单区域，否则排队区里的人会通过“全画面”触发提示。
   const wlPolys = S.zones.filter((z) => z.wl !== 'none').map((z) => z.pts);
   const excl = (z) => (z.wl === 'none' ? wlPolys : []);
   S.frames.forEach((f, k) => {
@@ -100,6 +101,7 @@ async function sendNewAlerts() {
   }
 }
 // snapshot = the frame with zones/heatmap + an inset people-count curve up to that moment (the 提示 must carry both)
+// 中文：验收要求提示带截图和人数曲线——直接把曲线画进截图右下角，这样推送到 #10 看板的一张图里两样都有。
 function alertSnapshot(e) {
   const keep = S.cur; S.cur = e.k; render(); S.cur = keep;
   const W = 640, sc = W / cv.width, H = Math.round(cv.height * sc);

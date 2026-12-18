@@ -96,6 +96,7 @@ function runSeq(key = 'seq01') {
 }
 
 // ---------- derived numbers ----------
+// 中文：按密度时用“区域人数 ÷ 现场面积”，所以不同大小的区域能用同一套阈值；面积是现场量的，示例面积是估算值。
 function levelOf(z, count) {
   const u = S.thr.unit; const v = u === 'density' ? count / Math.max(1, z.area) : count; let lv = 'none';
   for (const l of LEVELS) if (v >= S.thr[u][l]) lv = l;
@@ -111,6 +112,7 @@ function compute() {
   });
 }
 // frames closer than 10 s apart (e.g. an entrance clip) are too short a history to project 10 minutes ahead
+// 中文：画面间隔太短（如出入口 1 秒一张）时，往后推 10 分钟会放大噪声，宁可不给预测。
 const tooDense = () => S.frames.length > 1 && opt().interval < 10;
 function forecastFor(k, zi = null) {
   if (tooDense()) return null;
@@ -177,6 +179,8 @@ function render() {
 // The picture overlay IS the alert map: each spot is coloured by the level it would have if its whole zone were as
 // crowded as that spot (people per cell × the zone's cells, ÷ zone area in 密度 mode), using the current thresholds.
 const LRGB = { blue: [59, 130, 246], yellow: [250, 204, 21], orange: [251, 146, 60], red: [239, 68, 68] };
+// 中文：画面颜色就是预警等级——每一处的局部密度换算成“整个区域都这么挤时的人数或人/㎡”，再与同一套阈值比较，
+// 所以改阈值颜色立刻跟着变；低于蓝色阈值不上色，避免把“相对拥挤”误读成预警。
 function levelHeat(f) {
   const { gw, gh } = f.res.density; const n = gw * gh; const zoneOf = new Int16Array(n); const cells = S.zones.map(() => 0);
   for (let i = 0; i < n; i++) {
@@ -240,6 +244,7 @@ async function checkAlerts(k) {
   const jobs = [];
   S.zones.forEach((z, i) => {
     const r = LV[f.zl[i]].rank; const prev = S.lastRank[z.name] || 0;
+// 中文：只在等级升高时发提示（降级不发），避免同一等级每张图都提示一次。
     if (r > prev) jobs.push({ z, i, level: f.zl[i], kind: 'now' });
     S.lastRank[z.name] = r;
     if (o.foreAlert && k >= 2) {
