@@ -1,0 +1,125 @@
+{
+  "name": {
+    "zh": "刘师傅糖画",
+    "en": "Liu's Sugar Painting"
+  },
+  "tagline": {
+    "zh": "现场画糖画",
+    "en": "Live sugar painting"
+  },
+  "owner": {
+    "zh": "刘",
+    "en": "Liu"
+  },
+  "about": {
+    "zh": "刘在黎黄陂路市集2号摊位现场画糖画，画了二十多年了。",
+    "en": "Liu paints sugar pictures live at Stall 2 in Lihuangpi Road Market and has done so for over twenty years."
+  },
+  "category": "artisan",
+  "emoji": "🎨",
+  "location": {
+    "zh": "黎黄陂路市集2号摊位",
+    "en": "Stall 2, Lihuangpi Road Market"
+  },
+  "hours": {
+    "zh": "周五至周日 下午三点至晚上九点（夏季下午五点开始）",
+    "en": "Fri-Sun 3pm-9pm (5pm start in summer)"
+  },
+  "payment": {
+    "zh": "扫码付款",
+    "en": "Scan to pay"
+  },
+  "contact": {
+    "zh": "",
+    "en": ""
+  },
+  "products": [
+    {
+      "name": {
+        "zh": "十二生肖",
+        "en": "Chinese zodiac"
+      },
+      "price": 15,
+      "unit": {
+        "zh": "元",
+        "en": "yuan"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🐭"
+    },
+    {
+      "name": {
+        "zh": "龙",
+        "en": "Dragon"
+      },
+      "price": 25,
+      "unit": {
+        "zh": "元",
+        "en": "yuan"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🐉"
+    },
+    {
+      "name": {
+        "zh": "凤凰",
+        "en": "Phoenix"
+      },
+      "price": 25,
+      "unit": {
+        "zh": "元",
+        "en": "yuan"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🦅"
+    },
+    {
+      "name": {
+        "zh": "名字",
+        "en": "Name"
+      },
+      "price": 20,
+      "unit": {
+        "zh": "元",
+        "en": "yuan"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🔤"
+    }
+  ],
+  "notes": [
+    {
+      "zh": "小朋友可以自己转转盘选图案",
+      "en": "Children can spin the wheel to choose a pattern"
+    }
+  ],
+  "sentences": [
+    "我姓刘，在黎黄陂路市集2号摊位现场画糖画，画了二十多年了。",
+    "十二生肖每个15元，龙和凤凰每个25元，也可以画名字，20元一个。",
+    "每周五到周日下午三点到晚上九点，夏天太热就改成下午五点开始，扫码付款，小朋友可以自己转转盘选图案。"
+  ],
+  "genMs": 3108,
+  "model": "grok-4.20-0309-non-reasoning",
+  "check": {
+    "passed": true,
+    "attempts": 1,
+    "removed": []
+  },
+  "id": "liu-sugar-painting",
+  "extraFacts": [],
+  "createdAt": "2026-12-18T04:28:02.512Z",
+  "liveMs": 7857,
+  "sample": true
+}

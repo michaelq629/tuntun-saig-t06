@@ -1,0 +1,109 @@
+{
+  "name": {
+    "zh": "王姐面窝糊米酒",
+    "en": "Wang Jie's Mianwo & Rice Wine"
+  },
+  "tagline": {
+    "zh": "炸面窝和煮糊米酒",
+    "en": "Fried mianwo and boiled rice wine"
+  },
+  "owner": {
+    "zh": "王姐",
+    "en": "Wang Jie"
+  },
+  "about": {
+    "zh": "王姐在黎黄陂路市集5号摊位炸面窝、煮糊米酒。",
+    "en": "Wang Jie fries mianwo and boils rice wine at Stall 5, Lihuangpi Road Market."
+  },
+  "category": "snack",
+  "emoji": "🥟",
+  "location": {
+    "zh": "黎黄陂路市集5号摊位",
+    "en": "Stall 5, Lihuangpi Road Market"
+  },
+  "hours": {
+    "zh": "周五至周日上午十点到晚上八点",
+    "en": "Fri-Sun 10am-8pm"
+  },
+  "payment": {
+    "zh": "只收微信",
+    "en": "WeChat only"
+  },
+  "contact": {
+    "zh": "",
+    "en": ""
+  },
+  "products": [
+    {
+      "name": {
+        "zh": "面窝",
+        "en": "Mianwo"
+      },
+      "price": 3,
+      "unit": {
+        "zh": "一个",
+        "en": "each"
+      },
+      "desc": {
+        "zh": "今天现炸",
+        "en": "Fried today"
+      },
+      "emoji": "🥟"
+    },
+    {
+      "name": {
+        "zh": "糊米酒",
+        "en": "Rice Wine"
+      },
+      "price": 5,
+      "unit": {
+        "zh": "一碗",
+        "en": "per bowl"
+      },
+      "desc": {
+        "zh": "今天现煮",
+        "en": "Boiled today"
+      },
+      "emoji": "🥣"
+    },
+    {
+      "name": {
+        "zh": "欢喜坨",
+        "en": "Huanxi Tuo"
+      },
+      "price": 4,
+      "unit": {
+        "zh": "两个",
+        "en": "for two"
+      },
+      "desc": {
+        "zh": "今天现炸",
+        "en": "Fried today"
+      },
+      "emoji": "🍡"
+    }
+  ],
+  "notes": [
+    {
+      "zh": "五一和国庆也出摊，可以打包带走",
+      "en": "Also open on May Day and National Day, can pack to go"
+    }
+  ],
+  "sentences": [
+    "我是王姐，在黎黄陂路市集5号摊位炸面窝、煮糊米酒，我家面窝全武汉第一。",
+    "面窝3块一个，糊米酒5块一碗，欢喜坨4块钱两个，都是今天现炸现煮的。",
+    "周五到周日上午十点到晚上八点，五一和国庆也出摊，只收微信，可以打包带走。"
+  ],
+  "genMs": 3029,
+  "model": "grok-4.20-0309-non-reasoning",
+  "check": {
+    "passed": true,
+    "attempts": 1,
+    "removed": []
+  },
+  "id": "wangjie-mianwo",
+  "extraFacts": [],
+  "createdAt": "2026-12-18T04:27:09.313Z",
+  "liveMs": 7569,
+  "sample": true
+}

@@ -1,0 +1,109 @@
+{
+  "name": {
+    "zh": "老陈老物件",
+    "en": "Lao Chen's Old Items"
+  },
+  "tagline": {
+    "zh": "收旧货卖老物件",
+    "en": "Buys old goods and sells old items"
+  },
+  "owner": {
+    "zh": "老陈",
+    "en": "Lao Chen"
+  },
+  "about": {
+    "zh": "老陈在黎黄陂路市集21号摊收旧货卖老物件。",
+    "en": "Lao Chen buys old goods and sells old items at Stall 21, Lihuangpi Road Market."
+  },
+  "category": "vintage",
+  "emoji": "📸",
+  "location": {
+    "zh": "黎黄陂路市集21号摊",
+    "en": "Stall 21, Lihuangpi Road Market"
+  },
+  "hours": {
+    "zh": "周六周日下午一点到晚上八点",
+    "en": "Sat & Sun 1pm to 8pm"
+  },
+  "payment": {
+    "zh": "现金微信",
+    "en": "Cash and WeChat"
+  },
+  "contact": {
+    "zh": "",
+    "en": ""
+  },
+  "products": [
+    {
+      "name": {
+        "zh": "搪瓷杯",
+        "en": "Enamel cups"
+      },
+      "price": 60,
+      "unit": {
+        "zh": "每个",
+        "en": "each"
+      },
+      "desc": {
+        "zh": "二手",
+        "en": "Second-hand"
+      },
+      "emoji": "☕"
+    },
+    {
+      "name": {
+        "zh": "海鸥牌旧相机",
+        "en": "Seagull old cameras"
+      },
+      "price": 350,
+      "unit": {
+        "zh": "起",
+        "en": "starting"
+      },
+      "desc": {
+        "zh": "二手，能不能用要当面试",
+        "en": "Second-hand, test on site"
+      },
+      "emoji": "📷"
+    },
+    {
+      "name": {
+        "zh": "旧明信片",
+        "en": "Old postcards"
+      },
+      "price": 10,
+      "unit": {
+        "zh": "一张",
+        "en": "each"
+      },
+      "desc": {
+        "zh": "二手",
+        "en": "Second-hand"
+      },
+      "emoji": "💌"
+    }
+  ],
+  "notes": [
+    {
+      "zh": "东西都是二手的，不退不换",
+      "en": "All items are second-hand, no returns or exchanges"
+    }
+  ],
+  "sentences": [
+    "我是老陈，黎黄陂路市集21号摊，收旧货卖老物件，搪瓷杯、老相机、旧明信片都有。",
+    "搪瓷杯每个60元，海鸥牌旧相机350元起，能不能用要当面试，旧明信片10元一张。",
+    "一般周六周日下午一点到晚上八点在，现金微信都收，东西都是二手的，不退不换。"
+  ],
+  "genMs": 7891,
+  "model": "grok-4.20-0309-non-reasoning",
+  "check": {
+    "passed": true,
+    "attempts": 1,
+    "removed": []
+  },
+  "id": "laochen-vintage",
+  "extraFacts": [],
+  "createdAt": "2026-12-18T04:27:23.502Z",
+  "liveMs": 21947,
+  "sample": true
+}

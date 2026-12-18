@@ -3,7 +3,7 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { readFileSync, existsSync } from "node:fs";
 import { join, extname } from "node:path";
-import { randomBytes } from "node:crypto";
+import { randomBytes, timingSafeEqual } from "node:crypto";
 import QRCode from "qrcode";
 import { generateShop, type Shop } from "./lib/generate.ts";
 import { answer, type Lang } from "./lib/agent.ts";
@@ -30,6 +30,12 @@ async function body(req: IncomingMessage): Promise<any> {
   return raw ? JSON.parse(raw) : {};
 }
 
+// Owner-only actions: fail closed unless the shop has a key and the request carries the same key.
+const ownerOk = (s: Shop | undefined, k: unknown): s is Shop => {
+  if (!s || typeof s.ownerKey !== "string" || !s.ownerKey || typeof k !== "string") return false;
+  const a = Buffer.from(k), b = Buffer.from(s.ownerKey);
+  return a.length === b.length && timingSafeEqual(a, b);
+};
 const publicShop = (s: Shop) => { const { ownerKey, ...rest } = s; return rest; };
 const shopUrl = (id: string) => `${BASE}/s/${id}`;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -58,7 +64,7 @@ const server = createServer(async (req, res) => {
         const s = getShop(m[1]);
         if (!s) return send(res, 404, page("404.html"), TYPES[".html"]);
         const owner = url.searchParams.get("owner");
-        const isOwner = !!owner && owner === s.ownerKey;
+        const isOwner = ownerOk(s, owner);
         return send(res, 200, page("shop.html", { shop: publicShop(s), url: shopUrl(s.id), owner: isOwner ? owner : null }, `${s.name.zh} · ${s.name.en}`), TYPES[".html"]);
       }
       m = p.match(/^\/qr\/([a-z0-9-]+)\.(png|svg)$/);
@@ -76,7 +82,7 @@ const server = createServer(async (req, res) => {
       m = p.match(/^\/api\/shops\/([a-z0-9-]+)\/unanswered$/);
       if (m) {
         const s = getShop(m[1]);
-        if (!s || url.searchParams.get("k") !== s.ownerKey) return err(res, 403, "只有摊主能看", "Owner only");
+        if (!ownerOk(s, url.searchParams.get("k"))) return err(res, 403, "只有摊主能看", "Owner only");
         const done = new Set(s.extraFacts.map((f) => f.q));
         const rows = questionsOf(s.id).filter((r) => !r.known && !done.has(r.q));
         return json(res, 200, { questions: [...new Map(rows.map((r) => [r.q, r])).values()].slice(-30) });
@@ -104,7 +110,7 @@ const server = createServer(async (req, res) => {
       if (m) {
         const s = getShop(m[1]);
         const b = await body(req);
-        if (!s || b.k !== s.ownerKey) return err(res, 403, "只有摊主能提交", "Owner only");
+        if (!ownerOk(s, b.k)) return err(res, 403, "只有摊主能提交", "Owner only");
         const ms = Number(b.liveMs);
         if (!(ms > 0 && ms < 3600_000)) return err(res, 400, "计时无效", "Invalid time");
         s.liveMs = Math.round(ms);
@@ -126,7 +132,7 @@ const server = createServer(async (req, res) => {
       if (m) {
         const s = getShop(m[1]);
         const b = await body(req);
-        if (!s || b.k !== s.ownerKey) return err(res, 403, "只有摊主能补充", "Owner only");
+        if (!ownerOk(s, b.k)) return err(res, 403, "只有摊主能补充", "Owner only");
         const q = String(b.q ?? "").trim().slice(0, 300), a = String(b.a ?? "").trim().slice(0, 300);
         if (!q || !a) return err(res, 400, "请写下回答。", "Please write an answer.");
         s.extraFacts.push({ q, a, at: new Date().toISOString() });

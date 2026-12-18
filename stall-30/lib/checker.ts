@@ -35,7 +35,7 @@ const CLAIMS: [string, string[], RegExp][] = [
   ["gold", ["金"], /\bgold(en)?\b/i],
   ["silk", ["丝绸", "真丝", "蚕丝"], /\bsilk\b/i],
   ["solid wood", ["实木", "红木", "紫檀", "黄花梨"], /\b(solid wood|rosewood|sandalwood|mahogany)\b/i],
-  ["fresh today", ["现做", "现炸", "现烤", "现煮", "新鲜", "当天"], /\b(fresh\w*|made to order|same[- ]day|today)\b/i],
+  ["fresh today", ["现做", "现炸", "现烤", "现煮", "新鲜", "当天", "今天"], /\b(fresh\w*|made to order|same[- ]day|today)\b/i],
   ["limited", ["限量", "限定", "绝版"], /\b(limited|rare|one[- ]of[- ]a[- ]kind|out of print)\b/i],
 ];
 // Claim words in Chinese that are part of harmless words and must not count (e.g. 皮 in 调皮; 金 in 金额).
@@ -63,7 +63,10 @@ function cnToInt(s: string): number {
 export function normalizeNumerals(s: string): string {
   return s
     .replace(/星期[一二三四五六日天]|周[一二三四五六日天]|礼拜[一二三四五六日天]/g, "") // weekdays are not quantities
-    .replace(/[零〇一二两三四五六七八九十百千万]+/g, (m) => (/^[一二两三四五六七八九十]$/.test(m) || /[十百千万]/.test(m) || m.length > 1 ? String(cnToInt(m)) : m));
+    .replace(/[零〇一二两三四五六七八九十百千万]+/g, (m) => {
+      if (/[十百千万]/.test(m)) return ` ${cnToInt(m)} `;
+      return " " + [...m].map((c) => CN_DIGIT[c] ?? c).join(" ") + " "; // "五一个" = 5 and 1, not 51
+    });
 }
 
 export function numbersIn(raw: string): Set<string> {
@@ -72,7 +75,8 @@ export function numbersIn(raw: string): Set<string> {
   for (const m of s.matchAll(/\d+(?:\.\d+)?/g)) {
     out.add(String(Number(m[0])));
   }
-  for (const m of s.matchAll(/(\d+)\s*(?:块|元)\s*(\d)(?!\d)/g)) out.add(String(Number(`${m[1]}.${m[2]}`)));
+  // "3块5" = 3.5, but "5块1碗" = 5 yuan for 1 bowl.
+  for (const m of s.matchAll(/(\d+)\s*(?:块|元)\s*(\d)(?!\d)(?!\s*[个碗张只件杯份串盒包本支条对套])/g)) out.add(String(Number(`${m[1]}.${m[2]}`)));
   for (const m of s.matchAll(/(\d+)\s*(?:块|元)半/g)) out.add(String(Number(m[1]) + 0.5));
   return out;
 }

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏮%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<!--DATA-->
+<header class="top"><div class="wrap">
+  <a class="brand" href="/" data-act="home"><span class="dot">店</span><span data-i="brand"></span></a>
+  <button id="share" data-i="share"></button>
+  <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
+</div></header>
+<main class="wrap">
+  <section class="card hero" style="margin-top:14px">
+    <div class="em" id="emoji"></div>
+    <h1 id="name"></h1>
+    <p id="tagline"></p>
+    <p class="small" id="about"></p>
+  </section>
+
+  <section class="card" style="margin-top:10px">
+    <ul class="info" id="info"></ul>
+    <p class="tiny" data-i="ownerStated" style="margin-bottom:0"></p>
+  </section>
+
+  <h2 data-i="productsTitle"></h2>
+  <div class="products" id="products"></div>
+
+  <section id="notesWrap" class="hidden">
+    <h2 data-i="notesTitle"></h2>
+    <ul class="card" id="notes" style="padding-left:30px"></ul>
+  </section>
+
+  <section class="card chat" id="chat" style="margin-top:22px">
+    <h2 style="margin-top:0" data-i="chatTitle"></h2>
+    <p class="tiny" data-i="chatNote"></p>
+    <div class="chips" id="chips"></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <form class="ask" id="askForm" autocomplete="off">
+      <input type="text" id="q" maxlength="500" data-i-ph="askPh" enterkeyhint="send">
+      <button type="submit" class="primary" id="send" data-i="send"></button>
+    </form>
+  </section>
+
+  <section class="card hidden stack" id="owner" style="margin-top:22px">
+    <h2 style="margin-top:0" data-i="ownerTitle"></h2>
+    <p class="tiny" data-i="ownerNote"></p>
+    <div id="ownerList" class="stack"></div>
+    <button type="button" id="ownerRefresh" data-i="refresh"></button>
+  </section>
+
+  <footer class="stack">
+    <p class="tiny" id="liveLine"></p>
+    <p class="tiny" data-i="hypeFooter"></p>
+    <div class="row">
+      <a class="btn" href="/new" data-act="open-own" data-i="openOwn"></a>
+    </div>
+  </footer>
+</main>
+
+<dialog id="qrDialog" aria-labelledby="qrTitle">
+  <h2 id="qrTitle" style="margin-top:0" data-i="qrTitle"></h2>
+  <img class="qr" id="qrImg" alt="QR">
+  <p class="small" style="text-align:center;word-break:break-all" id="qrUrl"></p>
+  <div class="row" style="justify-content:center">
+    <button type="button" id="qrCopy" data-i="copyLink"></button>
+    <a class="btn" id="qrDownload" data-act="download" data-i="downloadQr"></a>
+    <button type="button" id="qrClose" class="ghost" data-i="close"></button>
+  </div>
+</dialog>
+
+<script src="/i18n.js"></script>
+<script>
+const D = pageData();
+const S = D.shop;
+const $ = (id) => document.getElementById(id);
+const TINTS = ["#f3dfcf", "#dbe8df", "#e8e0f0", "#f6e7bf", "#dde7f1", "#f2d9d9"];
+
+function render() {
+  const p = (bi) => escHtml(I18N.pick(bi));
+  $("emoji").textContent = S.emoji || "🛍️";
+  $("name").textContent = I18N.pick(S.name);
+  $("tagline").textContent = I18N.pick(S.tagline);
+  $("about").textContent = I18N.pick(S.about);
+  document.title = `${I18N.pick(S.name)}`;
+  const rows = [["📍", "loc", S.location], ["🕑", "hours", S.hours], ["💳", "pay", S.payment], ["☎️", "contact", S.contact]]
+    .filter(([, , v]) => I18N.pick(v));
+  $("info").innerHTML = rows.map(([ic, k, v]) => `<li><span>${ic}</span><span><b>${t(k)}</b>　${p(v)}</span></li>`).join("");
+  $("products").innerHTML = S.products.map((x, i) => `
+    <article class="card prod">
+      <div class="art" style="background:${TINTS[i % TINTS.length]}" aria-hidden="true">${escHtml(x.emoji || S.emoji || "🛍️")}</div>
+      <div class="body">
+        <h3>${p(x.name)}</h3>
+        ${x.price != null
+          ? `<span class="price">¥${x.price}${I18N.pick(x.unit) && !/^(元|yuan|rmb|¥)$/i.test(I18N.pick(x.unit)) ? `<span class="small"> / ${p(x.unit)}</span>` : ""}</span><span class="tiny">${t("priceBy")}</span>`
+          : `<span class="price none">${t("priceAsk")}</span>`}
+        ${I18N.pick(x.desc) ? `<span class="small">${p(x.desc)}</span>` : ""}
+      </div>
+    </article>`).join("");
+  const notes = (S.notes || []).filter((n) => I18N.pick(n));
+  $("notesWrap").classList.toggle("hidden", !notes.length);
+  $("notes").innerHTML = notes.map((n) => `<li>${p(n)}</li>`).join("");
+  const first = S.products[0];
+  const sug = [
+    first ? (I18N.lang === "zh" ? `${first.name.zh}多少钱？` : `How much is the ${first.name.en}?`) : t("sugPrice"),
+    t("sugHours"), t("sugPay"), t("sugShip"),
+  ];
+  $("chips").innerHTML = sug.map((s) => `<button type="button" data-ask="${escHtml(s)}">${escHtml(s)}</button>`).join("");
+  $("liveLine").textContent = S.liveMs ? `${t("liveFooter")} ${fmtMs(S.liveMs)} ${t("liveFooterExplain")}` : "";
+  $("qrUrl").textContent = D.url;
+}
+
+// Chat
+let asking = false;
+async function ask(q) {
+  q = (q || "").trim();
+  if (!q) { bubble(t("emptyQ"), "bot no"); return; }
+  if (asking) return;
+  asking = true; $("send").disabled = true;
+  bubble(q, "me");
+  const wait = bubble(t("thinking"), "bot");
+  try {
+    const r = await fetch(`/api/shops/${S.id}/ask`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q, lang: I18N.lang }) });
+    const data = await r.json();
+    if (!r.ok) throw new Error(I18N.pick(data.error));
+    wait.textContent = data.answer;
+    wait.className = "bubble bot" + (data.known ? "" : " no");
+    wait.dataset.known = String(data.known);
+    if (data.known === false && D.owner) loadOwner();
+  } catch (e) {
+    wait.textContent = t("askErr"); wait.className = "bubble bot no"; wait.dataset.known = "error";
+  } finally {
+    asking = false; $("send").disabled = false;
+  }
+}
+function bubble(text, cls) {
+  const b = document.createElement("div");
+  b.className = "bubble " + cls; b.textContent = text;
+  $("log").appendChild(b); b.scrollIntoView({ block: "nearest" });
+  return b;
+}
+$("askForm").addEventListener("submit", (e) => { e.preventDefault(); const v = $("q").value; $("q").value = ""; ask(v); });
+$("chips").addEventListener("click", (e) => { const b = e.target.closest("[data-ask]"); if (b) ask(b.dataset.ask); });
+
+// Share / QR dialog
+$("qrImg").src = `/qr/${S.id}.svg`;
+$("qrDownload").href = `/qr/${S.id}.png`;
+$("qrDownload").setAttribute("download", `shop-${S.id}-qr.png`);
+$("share").addEventListener("click", () => $("qrDialog").showModal());
+$("qrClose").addEventListener("click", () => $("qrDialog").close());
+$("qrCopy").addEventListener("click", () => copyText(D.url));
+$("qrDialog").addEventListener("click", (e) => { if (e.target === $("qrDialog")) $("qrDialog").close(); });
+
+// Owner panel: questions the assistant could not answer, and a box to answer each.
+async function loadOwner() {
+  if (!D.owner) return;
+  $("owner").classList.remove("hidden");
+  try {
+    const r = await fetch(`/api/shops/${S.id}/unanswered?k=${encodeURIComponent(D.owner)}`);
+    const data = await r.json();
+    const qs = data.questions || [];
+    $("ownerList").innerHTML = qs.length ? qs.map((x, i) => `
+      <form class="card stack" data-oq="${i}">
+        <b>${escHtml(x.q)}</b>
+        <input type="text" maxlength="300" placeholder="${escHtml(t("ownerAnsPh"))}" data-i-ph="ownerAnsPh">
+        <button type="submit" class="primary" data-i="save">${t("save")}</button>
+      </form>`).join("") : `<p class="small" data-i="ownerNone">${t("ownerNone")}</p>`;
+    $("ownerList").querySelectorAll("form").forEach((f, i) => f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const a = f.querySelector("input").value.trim();
+      if (!a) { toast(t("ownerAnsPh")); return; }
+      const res = await fetch(`/api/shops/${S.id}/facts`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ k: D.owner, q: qs[i].q, a }) });
+      if (res.ok) { toast(t("saved")); S.extraFacts = S.extraFacts || []; loadOwner(); } else toast(t("askErr"));
+    }));
+  } catch { toast(t("askErr")); }
+}
+$("ownerRefresh").addEventListener("click", loadOwner);
+
+I18N.init();
+render();
+loadOwner();
+document.addEventListener("langchange", render);
+</script>
+</body>
+</html>

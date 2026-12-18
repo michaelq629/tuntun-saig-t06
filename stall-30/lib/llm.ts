@@ -2,6 +2,7 @@
 // The token is read at call time from a file outside the repo and never logged.
 import { readFileSync } from "node:fs";
 import { execFile } from "node:child_process";
+import { tmpdir } from "node:os";
 
 const TOKEN_FILE = process.env.XAI_TOKEN_FILE ?? "/home/michael/tuntun-public/data/xai-token";
 export const FAST = "grok-4.20-0309-non-reasoning";
@@ -43,7 +44,8 @@ export async function grok(messages: Msg[], opts: { model?: string; json?: boole
 
 export function claude(prompt: string, timeoutMs = 60000): Promise<string> {
   return new Promise((resolve, reject) => {
-    execFile(CLAUDE, ["-p", "--model", "claude-opus-5-5", "--output-format", "json", prompt], { timeout: timeoutMs, maxBuffer: 8 << 20 }, (err, stdout) => {
+    // Customer/owner text is untrusted: run the CLI with no tools and no MCP servers, from an empty temp dir.
+    execFile(CLAUDE, ["-p", "--model", "claude-opus-5-5", "--output-format", "json", "--tools", "", "--strict-mcp-config", prompt], { timeout: timeoutMs, maxBuffer: 8 << 20, cwd: tmpdir() }, (err, stdout) => {
       if (err) return reject(err);
       try {
         resolve(String(JSON.parse(stdout).result ?? ""));

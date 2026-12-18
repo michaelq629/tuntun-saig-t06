@@ -1,0 +1,109 @@
+{
+  "name": {
+    "zh": "阿梅皮具",
+    "en": "A Mei's Leather Goods"
+  },
+  "tagline": {
+    "zh": "阿梅卖手工缝的牛皮小物",
+    "en": "A Mei sells hand-stitched cowhide items"
+  },
+  "owner": {
+    "zh": "阿梅",
+    "en": "A Mei"
+  },
+  "about": {
+    "zh": "阿梅在黎黄陂路市集17号摊位卖自己手工缝的牛皮小物。",
+    "en": "A Mei sells hand-stitched cowhide items at Stall 17, Lihuangpi Road Market."
+  },
+  "category": "handmade",
+  "emoji": "👜",
+  "location": {
+    "zh": "黎黄陂路市集17号摊位",
+    "en": "Stall 17, Lihuangpi Road Market"
+  },
+  "hours": {
+    "zh": "周五至周日 14:00-21:00（下雨天不出摊）",
+    "en": "Fri-Sun 14:00-21:00 (closed on rainy days)"
+  },
+  "payment": {
+    "zh": "微信、支付宝",
+    "en": "WeChat, Alipay"
+  },
+  "contact": {
+    "zh": "",
+    "en": ""
+  },
+  "products": [
+    {
+      "name": {
+        "zh": "卡包",
+        "en": "Card Holder"
+      },
+      "price": 38,
+      "unit": {
+        "zh": "元",
+        "en": "yuan"
+      },
+      "desc": {
+        "zh": "可以免费刻名字缩写",
+        "en": "Free name initial engraving"
+      },
+      "emoji": "💳"
+    },
+    {
+      "name": {
+        "zh": "钥匙扣",
+        "en": "Keychain"
+      },
+      "price": 25,
+      "unit": {
+        "zh": "元",
+        "en": "yuan"
+      },
+      "desc": {
+        "zh": "可以免费刻名字缩写",
+        "en": "Free name initial engraving"
+      },
+      "emoji": "🔑"
+    },
+    {
+      "name": {
+        "zh": "零钱包",
+        "en": "Coin Purse"
+      },
+      "price": 45,
+      "unit": {
+        "zh": "元",
+        "en": "yuan"
+      },
+      "desc": {
+        "zh": "可以免费刻名字缩写",
+        "en": "Free name initial engraving"
+      },
+      "emoji": "👛"
+    }
+  ],
+  "notes": [
+    {
+      "zh": "可以现场免费刻名字缩写",
+      "en": "Free on-site name initial engraving available"
+    }
+  ],
+  "sentences": [
+    "我叫阿梅，在黎黄陂路市集17号摊位，卖自己手工缝的牛皮小物，我家皮具是整条街最好的。",
+    "卡包38块，钥匙扣25块，零钱包45块，都可以现场免费刻名字缩写。",
+    "每周五到周日下午两点到晚上九点出摊，微信支付宝都行，下雨天不出摊。"
+  ],
+  "genMs": 3265,
+  "model": "grok-4.20-0309-non-reasoning",
+  "check": {
+    "passed": true,
+    "attempts": 1,
+    "removed": []
+  },
+  "id": "amei-leather",
+  "extraFacts": [],
+  "createdAt": "2026-12-18T04:27:00.126Z",
+  "liveMs": 7928,
+  "sample": true
+}

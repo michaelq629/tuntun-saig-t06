@@ -9,7 +9,7 @@ export type Shop = ShopText & {
   sentences: string[]; // the owner's three sentences, verbatim
   extraFacts: { q: string; a: string; at: string }[]; // answers the owner added later
   createdAt: string; genMs: number; liveMs: number | null; model: string;
-  check: { passed: boolean; attempts: number; removed: Issue[] };
+  check: { passed: boolean; attempts: number; removed: Issue[]; ownerBoasts?: string[] };
   ownerKey?: string; sample?: boolean;
 };
 
@@ -21,6 +21,7 @@ STRICT RULES (breaking any rule makes the page illegal to publish):
 - Every field has "zh" (Simplified Chinese) and "en" (plain English); translate faithfully, no additions. Use "" when the owner said nothing about it.
 - Descriptions are short and plain: zh ≤ 30 characters, en ≤ 18 words. A description may restate the owner's facts about that product; if there are none, use "".
 - Do not add numbers the owner did not say (no years, sizes, counts, times).
+- Write tagline/about/notes in the third person using the owner's name (e.g. "阿梅在…" / "A Mei sells…"), never "I". Do not use he/she/his/her or 他/她: the owner's gender is unknown, so repeat the name or rephrase.
 Return ONE JSON object:
 {"name":{"zh":"","en":""},"tagline":{"zh":"","en":""},"owner":{"zh":"","en":""},"category":"handmade|snack|vintage|print|artisan|other","emoji":"one emoji for the stall",
  "location":{"zh":"","en":""},"hours":{"zh":"","en":""},"payment":{"zh":"","en":""},"contact":{"zh":"","en":""},"about":{"zh":"","en":""},
@@ -45,7 +46,7 @@ function normalize(d: any): Omit<Shop, "id" | "sentences" | "extraFacts" | "crea
 
 // Last line of defence: blank any field that still breaks the rule (price -> null, text -> "").
 // For a product name, keep the owner's wording only if it is clean; otherwise drop the product.
-function sanitize(shop: any, issues: Issue[]) {
+export function sanitize(shop: any, issues: Issue[]) {
   for (const is of issues) {
     const path = is.field.replace(/\[(\d+)\]/g, ".$1").split(".");
     let o: any = shop;
@@ -86,7 +87,7 @@ export async function generateShop(sentences: string[]): Promise<Omit<Shop, "id"
   if (issues.length) sanitize(shop, issues);
   const after = checkShop(shop, source);
   if (after.length) throw new Error("checker still failing after sanitize: " + JSON.stringify(after));
-  return { ...shop, sentences, genMs: Date.now() - t0, model: via, check: { passed: true, attempts, removed } };
+  return { ...shop, sentences, genMs: Date.now() - t0, model: via, check: { passed: true, attempts, removed, ownerBoasts: superlatives(source) } };
 }
 
 export { superlatives };

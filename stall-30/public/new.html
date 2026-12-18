@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>开店 · Open a shop</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏮%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<!--DATA-->
+<header class="top"><div class="wrap">
+  <a class="brand" href="/" data-act="home"><span class="dot">店</span><span data-i="brand"></span></a>
+  <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
+</div></header>
+<main class="wrap">
+  <h1 data-i="newTitle"></h1>
+  <div class="card timer" id="timer">
+    <span class="clock" id="clock">00:00</span>
+    <span><span class="pill" id="tstate" data-i="timerIdle"></span><br><span class="tiny" data-i="timerLabel"></span></span>
+  </div>
+
+  <form id="form" class="stack" autocomplete="off" novalidate>
+    <div class="card q">
+      <label for="s1" data-i="q1"></label>
+      <textarea id="s1" maxlength="400" data-i-ph="q1ph"></textarea>
+      <div class="row"><button type="button" class="mic" data-mic="s1" data-i="mic"></button><span class="tiny micmsg" id="m-s1" role="status"></span></div>
+    </div>
+    <div class="card q">
+      <label for="s2" data-i="q2"></label>
+      <textarea id="s2" maxlength="400" data-i-ph="q2ph"></textarea>
+      <div class="row"><button type="button" class="mic" data-mic="s2" data-i="mic"></button><span class="tiny micmsg" id="m-s2" role="status"></span></div>
+    </div>
+    <div class="card q">
+      <label for="s3" data-i="q3"></label>
+      <textarea id="s3" maxlength="400" data-i-ph="q3ph"></textarea>
+      <div class="row"><button type="button" class="mic" data-mic="s3" data-i="mic"></button><span class="tiny micmsg" id="m-s3" role="status"></span></div>
+    </div>
+    <div class="row">
+      <button type="button" id="example" data-i="fillExample"></button>
+      <button type="button" id="clear" class="ghost" data-i="clear"></button>
+    </div>
+    <div class="err hidden" id="err" role="alert"></div>
+    <button type="submit" class="primary big" id="create" data-i="create"></button>
+  </form>
+
+  <div class="card hidden" id="progress" aria-live="polite">
+    <ol class="progress">
+      <li data-step="1" data-i="pg1"></li>
+      <li data-step="2" data-i="pg2"></li>
+      <li data-step="3" data-i="pg3"></li>
+      <li data-step="4" data-i="pg4"></li>
+    </ol>
+  </div>
+
+  <section class="card hidden stack" id="result" aria-live="polite"></section>
+</main>
+<script src="/i18n.js"></script>
+<script>
+const EXAMPLES = [
+  ["我叫阿梅，在黎黄陂路市集17号摊位，卖自己手工缝的牛皮小物，我家皮具是整条街最好的。", "卡包38块，钥匙扣25块，零钱包45块，都可以现场免费刻名字缩写。", "每周五到周日下午两点到晚上九点出摊，微信支付宝都行，下雨天不出摊。"],
+  ["I'm Lin, a printmaker at stall 32 of the Lihuangpi Road market; I sell my own risograph prints of Hankou's old buildings.", "A5 prints are 30 yuan, A3 prints 80 yuan, postcards 10 yuan each or 3 for 25.", "Open Friday to Sunday 3pm to 9pm, WeChat Pay or Alipay, and I can roll prints in a tube for travel."],
+];
+const ids = ["s1", "s2", "s3"];
+const $ = (id) => document.getElementById(id);
+let startedAt = null, tick = null, busy = false, exampleIdx = 0, result = null, lastServerErr = null;
+
+// Draft survives a refresh or Back: sentences and the timer start are kept in sessionStorage.
+const store = {
+  get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch {} },
+};
+function saveDraft() { store.set("draft", JSON.stringify(ids.map((i) => $(i).value))); }
+function restore() {
+  try { const d = JSON.parse(store.get("draft") || "null"); if (Array.isArray(d)) d.forEach((v, i) => ($(ids[i]).value = v || "")); } catch {}
+  const s = Number(store.get("startedAt"));
+  if (s && ids.some((i) => $(i).value.trim())) { startedAt = s; runTimer(); }
+}
+
+function setState(key) { const el = $("tstate"); el.dataset.i = key; el.textContent = t(key); el.className = "pill" + (key === "timerDone" ? " ok" : ""); }
+function runTimer() {
+  setState("timerRunning");
+  clearInterval(tick);
+  tick = setInterval(() => ($("clock").textContent = clock(Date.now() - startedAt)), 250);
+  $("clock").textContent = clock(Date.now() - startedAt);
+}
+function startTimer() {
+  if (startedAt) return;
+  startedAt = Date.now();
+  store.set("startedAt", String(startedAt));
+  runTimer();
+}
+function resetTimer() {
+  clearInterval(tick); startedAt = null; store.set("startedAt", null);
+  $("clock").textContent = "00:00"; $("timer").classList.remove("done"); setState("timerIdle");
+}
+
+ids.forEach((i) => $(i).addEventListener("input", () => { startTimer(); saveDraft(); }));
+
+$("example").addEventListener("click", () => {
+  const order = I18N.lang === "en" ? [1, 0] : [0, 1];
+  const ex = EXAMPLES[order[exampleIdx++ % EXAMPLES.length]];
+  ex.forEach((v, i) => ($(ids[i]).value = v));
+  startTimer(); saveDraft(); hideErr();
+});
+$("clear").addEventListener("click", () => {
+  ids.forEach((i) => ($(i).value = "")); store.set("draft", null); resetTimer(); hideErr();
+  $("result").classList.add("hidden"); $("progress").classList.add("hidden"); $("form").classList.remove("hidden");
+});
+
+// Voice: the browser's own speech recognition (Chrome/Safari). If missing, point to the keyboard mic key.
+let rec = null, recBtn = null;
+document.querySelectorAll("[data-mic]").forEach((btn) => btn.addEventListener("click", () => {
+  const target = btn.dataset.mic, msg = $("m-" + target);
+  if (rec) { rec.stop(); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { msg.dataset.i = "micNo"; msg.textContent = t("micNo"); return; }
+  startTimer();
+  rec = new SR(); recBtn = btn;
+  rec.lang = I18N.lang === "zh" ? "zh-CN" : "en-US";
+  rec.interimResults = true; rec.continuous = false;
+  const before = $(target).value;
+  rec.onresult = (e) => { $(target).value = (before ? before + " " : "") + [...e.results].map((r) => r[0].transcript).join(""); saveDraft(); };
+  rec.onerror = (e) => { const k = ["not-allowed", "service-not-allowed", "network", "audio-capture"].includes(e.error) ? "micNo" : "micErr"; msg.dataset.i = k; msg.textContent = t(k); };
+  rec.onend = () => { btn.classList.remove("on"); btn.dataset.i = "mic"; btn.textContent = t("mic"); if (msg.dataset.i === "micListening") { msg.textContent = ""; msg.dataset.i = ""; } rec = null; };
+  btn.classList.add("on"); btn.dataset.i = "micStop"; btn.textContent = t("micStop");
+  msg.dataset.i = "micListening"; msg.textContent = t("micListening");
+  try { rec.start(); } catch { msg.dataset.i = "micNo"; msg.textContent = t("micNo"); rec = null; btn.classList.remove("on"); btn.dataset.i = "mic"; btn.textContent = t("mic"); }
+}));
+
+function showErr(text, key) { const e = $("err"); e.textContent = text; e.dataset.key = key || ""; e.classList.remove("hidden"); }
+function hideErr() { $("err").classList.add("hidden"); $("err").textContent = ""; }
+
+let stepTimer = [];
+function progress(on) {
+  stepTimer.forEach(clearTimeout); stepTimer = [];
+  const lis = [...document.querySelectorAll("#progress li")];
+  lis.forEach((li) => (li.className = ""));
+  if (!on) { $("progress").classList.add("hidden"); return; }
+  $("progress").classList.remove("hidden");
+  const mark = (n) => lis.forEach((li, i) => (li.className = i < n - 1 ? "done" : i === n - 1 ? "on" : ""));
+  mark(1);
+  stepTimer.push(setTimeout(() => mark(2), 1200), setTimeout(() => mark(3), 2600));
+  return mark;
+}
+
+$("form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  if (busy) return; // double-tap guard
+  hideErr();
+  const sentences = ids.map((i) => $(i).value.trim());
+  if (sentences.some((s) => s.length < 2)) { showErr(t("needThree"), "needThree"); return; }
+  startTimer();
+  busy = true;
+  const btn = $("create"); btn.disabled = true; btn.dataset.i = "creating"; btn.textContent = t("creating");
+  const mark = progress(true);
+  try {
+    const r = await fetch("/api/shops", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sentences }) });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error("server"), { server: data.error });
+    mark(4);
+    // The shop counts as live only once its page actually loads.
+    const page = await fetch(data.path, { cache: "no-store" });
+    if (!page.ok) throw new Error("page " + page.status);
+    const liveMs = Date.now() - startedAt;
+    clearInterval(tick);
+    $("clock").textContent = clock(liveMs); $("timer").classList.add("done"); setState("timerDone");
+    fetch(`/api/shops/${data.id}/live`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ k: data.ownerKey, liveMs }) }).catch(() => {});
+    result = { ...data, liveMs };
+    store.set("draft", null); store.set("startedAt", null);
+    progress(false);
+    $("form").classList.add("hidden");
+    renderResult();
+  } catch (e) {
+    progress(false);
+    if (e.server) { lastServerErr = e.server; showErr(I18N.pick(e.server), "server"); }
+    else showErr(t("netErr"), "netErr");
+  } finally {
+    busy = false; btn.disabled = false; btn.dataset.i = "create"; btn.textContent = t("create");
+  }
+});
+
+function renderResult() {
+  if (!result) return;
+  const r = result, el = $("result");
+  const removed = r.check.removed || [];
+  el.innerHTML = `
+    <h2 style="margin-top:0">${t("liveTitle")}</h2>
+    <p><b>${t("measured")}: <span id="liveTime">${clock(r.liveMs)}</span></b>
+      <span class="pill ${r.liveMs <= 600000 ? "ok" : "bad"}">${r.liveMs <= 600000 ? t("within10") : t("over10")}</span><br>
+      <span class="small">${t("genTime")}: ${(r.genMs / 1000).toFixed(1)}${t("sec")} · ${escHtml(r.model)}</span></p>
+    <p class="tiny">${t("measuredExplain")}</p>
+    <p><span class="pill ok">${t("checkPassed")}</span></p>
+    ${removed.length ? `<p class="small">${t("checkRemoved")}:</p><ul class="small" id="removed">${removed.map((i) => `<li>${escHtml(i.field)}: “${escHtml(i.term)}” (${escHtml(i.kind)})</li>`).join("")}</ul>` : `<p class="small">${t("checkNone")}</p>`}
+    ${(r.check.ownerBoasts || []).length ? `<p class="small" id="boasts">${t("boastsKept")}: ${r.check.ownerBoasts.map((w) => `“${escHtml(w)}”`).join(" ")}</p>` : ""}
+    <p class="tiny">${t("ownerSaidDropped")}</p>
+    <img class="qr" src="/qr/${r.id}.svg" alt="QR" id="qrimg">
+    <p class="small" style="text-align:center;word-break:break-all" id="shopUrl">${escHtml(r.url)}</p>
+    <p class="tiny" style="text-align:center">${t("printHint")}</p>
+    <a class="btn primary big" href="${r.path}" data-act="open-shop">${t("openShop")}</a>
+    <div class="row">
+      <button type="button" id="copy">${t("copyLink")}</button>
+      <a class="btn" href="/qr/${r.id}.png" download="shop-${r.id}-qr.png" data-act="download">${t("downloadQr")}</a>
+    </div>
+    <a class="btn" href="${r.path}?owner=${r.ownerKey}" data-act="owner">${t("ownerPage")}</a>
+    <button type="button" class="ghost" id="another">${t("another")}</button>`;
+  el.classList.remove("hidden");
+  $("copy").onclick = () => copyText(r.url);
+  $("another").onclick = () => { result = null; $("clear").click(); window.scrollTo(0, 0); };
+}
+
+I18N.init();
+restore();
+document.addEventListener("langchange", () => { renderResult(); const e = $("err"); if (e.dataset.key === "server" && lastServerErr) e.textContent = I18N.pick(lastServerErr); else if (e.dataset.key) e.textContent = t(e.dataset.key); });
+</script>
+</body>
+</html>
