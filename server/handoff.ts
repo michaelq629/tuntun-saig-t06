@@ -11,17 +11,27 @@ export type Handoff = { id: string; ts: number; room: string; note: string; lang
 
 // A booking request is checked field by field and written out as plain text for the desk.
 // No name, phone, ID or card field exists; staff confirm availability and price on the guest's screen.
+// Room types as named on the hotel's Ctrip listing.
+export const ROOM_TYPES: Record<string, { en: string; zh: string }> = {
+  any: { en: "any room type", zh: "房型不限" },
+  double: { en: "Superior double room (高级大床房, one large bed)", zh: "高级大床房" },
+  twin: { en: "Superior twin room (高级双床房, two beds)", zh: "高级双床房" },
+  boutique: { en: "Boutique suite (精品套房)", zh: "精品套房" },
+  deluxe: { en: "Deluxe suite (豪华套房)", zh: "豪华套房" },
+  suite: { en: "Bagong suite (巴公套房)", zh: "巴公套房" },
+};
+
 export function bookingNote(b: unknown, lang: string): string | null {
   if (!b || typeof b !== "object") return null;
   const r = b as Record<string, unknown>;
   const date = typeof r.date === "string" && /^20\d\d-[01]\d-[0-3]\d$/.test(r.date) ? r.date : "";
   const nights = Math.min(30, Math.max(1, Math.floor(Number(r.nights) || 1)));
   const guests = Math.min(8, Math.max(1, Math.floor(Number(r.guests) || 1)));
-  const suite = r.roomType === "suite";
+  const type = ROOM_TYPES[typeof r.roomType === "string" && r.roomType in ROOM_TYPES ? r.roomType : "any"]!;
   if (!date) return null;
   return lang === "zh"
-    ? `订房请求：${date} 入住，${nights} 晚，${guests} 位客人，${suite ? "巴公套房" : "房型不限"}。`
-    : `Booking request: check-in ${date}, ${nights} night${nights > 1 ? "s" : ""}, ${guests} guest${guests > 1 ? "s" : ""}, ${suite ? "Bagong suite" : "any room type"}.`;
+    ? `订房请求：${date} 入住，${nights} 晚，${guests} 位客人，${type.zh}。`
+    : `Booking request: check-in ${date}, ${nights} night${nights > 1 ? "s" : ""}, ${guests} guest${guests > 1 ? "s" : ""}, ${type.en}.`;
 }
 
 // Passport numbers (1–2 letters + 7–9 digits), Chinese ID numbers (17 digits + digit/X),

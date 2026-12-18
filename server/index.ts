@@ -1,4 +1,4 @@
-import { randomUUID, timingSafeEqual } from "node:crypto";
+import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { existsSync, readFileSync, unlinkSync } from "node:fs";
 import { createAdaptorServer, serve } from "@hono/node-server";
 import { getConnInfo } from "@hono/node-server/conninfo";
@@ -51,6 +51,30 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
     return id;
   };
 
+  // Presenter unlock: the form at /unlock sets a cookie, and that browser skips every usage cap
+  // (text and voice). Everyone else keeps the normal caps. The cookie holds a hash, never the key.
+  // A separate presenter secret (PRESENTER_KEY or the file named by PRESENTER_KEY_FILE): it only lifts
+  // usage caps and opens nothing else. It is typed into a form, never put in a URL.
+  const presenterKey = () => {
+    if (process.env.PRESENTER_KEY) return process.env.PRESENTER_KEY;
+    try {
+      return process.env.PRESENTER_KEY_FILE ? readFileSync(process.env.PRESENTER_KEY_FILE, "utf8").trim() : "";
+    } catch {
+      return "";
+    }
+  };
+  const unlockToken = () => {
+    const k = presenterKey();
+    return k.length >= 16 ? createHash("sha256").update(`${k}:unlimited`).digest("hex") : "";
+  };
+  const unlimited = (c: Context) => {
+    const want = unlockToken();
+    const got = getCookie(c, "tt_un") ?? "";
+    return Boolean(want) && got.length === want.length && timingSafeEqual(Buffer.from(got), Buffer.from(want));
+  };
+  const free = { check: () => ({ ok: true, left: 9999 }), consume: () => {}, voiceLeft: () => 1e9, voiceTurn: () => true, consumeVoice: () => {}, config: deps.caps.config } as unknown as Caps;
+  const capsFor = (c: Context) => (unlimited(c) ? free : deps.caps);
+
   const ipOf = (c: Context) => {
     let peer = "";
     try {
@@ -99,8 +123,9 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
     );
     const p = person(c);
     const ip = ipOf(c);
-    const answer = await ask(deps, { q, lang: body.lang, history, person: p, ip, voice: body.voice === true, ...(mode ? { mode } : {}) });
-    if (body.voice !== true || !voice) return c.json({ ...answer, left: deps.caps.check(p, ip).left });
+    const caps = capsFor(c);
+    const answer = await ask({ ...deps, caps }, { q, lang: body.lang, history, person: p, ip, voice: body.voice === true, ...(mode ? { mode } : {}) });
+    if (body.voice !== true || !voice) return c.json({ ...answer, left: caps.check(p, ip).left });
     const lang = baseLang(answer.tier === "planner" || answer.tier === "faq" ? answer.lang : (body.speakLang ?? answer.lang)) || answer.lang;
     const say = answer.trip?.days.length
       ? answer.tier === "planner"
@@ -108,18 +133,19 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
         : [spoken(answer.text, lang), tripSpeech(answer.trip, lang)].filter(Boolean).join(baseLang(lang) === "zh" ? "" : " ")
       : spoken(answer.text, lang);
     const cost = speechSeconds(say);
-    const canSpeak = cost <= deps.caps.voiceLeft(p, ip) && deps.caps.voiceTurn(p, ip);
-    if (canSpeak) deps.caps.consumeVoice(p, cost, ip);
+    const canSpeak = cost <= caps.voiceLeft(p, ip) && caps.voiceTurn(p, ip);
+    if (canSpeak) caps.consumeVoice(p, cost, ip);
     const audio = canSpeak ? remember(answer.id, say, lang, p) : [];
-    return c.json({ ...answer, left: deps.caps.check(p, ip).left, speech: say, audio });
+    return c.json({ ...answer, left: caps.check(p, ip).left, speech: say, audio });
   });
 
   app.post("/api/stt", async (c) => {
     if (!voice) return c.json({ error: "voice off" }, 503);
     const p = person(c);
     const ip = ipOf(c);
-    if (deps.caps.voiceLeft(p, ip) <= 0) return c.json({ error: "voice cap" }, 429);
-    if (!deps.caps.voiceTurn(p, ip)) return c.json({ error: "slow down" }, 429);
+    const caps = capsFor(c);
+    if (caps.voiceLeft(p, ip) <= 0) return c.json({ error: "voice cap" }, 429);
+    if (!caps.voiceTurn(p, ip)) return c.json({ error: "slow down" }, 429);
     if (Number(c.req.header("content-length") ?? 0) > 700_000) return c.json({ error: "too long" }, 413);
     const buf = new Uint8Array(await c.req.arrayBuffer());
     if (buf.length > 700_000) return c.json({ error: "too long" }, 413);
@@ -127,11 +153,11 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
     if (seconds === null) return c.json({ error: "send 16 kHz mono 16-bit wav" }, 415);
     if (seconds < 0.3) return c.json({ text: "", lang: "" });
     const reserved = Math.ceil(seconds);
-    if (reserved > deps.caps.voiceLeft(p, ip)) return c.json({ error: "voice cap" }, 429);
-    deps.caps.consumeVoice(p, reserved, ip);
+    if (reserved > caps.voiceLeft(p, ip)) return c.json({ error: "voice cap" }, 429);
+    caps.consumeVoice(p, reserved, ip);
     try {
       const heard = await voice.stt(buf, "audio/wav");
-      if (heard.seconds > reserved) deps.caps.consumeVoice(p, heard.seconds - reserved, ip);
+      if (heard.seconds > reserved) caps.consumeVoice(p, heard.seconds - reserved, ip);
       return c.json({ text: heard.text.slice(0, 600), lang: baseLang(heard.language) });
     } catch (e) {
       console.warn(String(e).slice(0, 200));
@@ -151,8 +177,9 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
     if (!item || item.person !== p || !text) return c.json({ error: "not found" }, 404);
     if (greet) {
       const cost = speechSeconds(text);
-      if (cost > deps.caps.voiceLeft(p, ip) || !deps.caps.voiceTurn(p, ip)) return c.json({ error: "voice cap" }, 429);
-      deps.caps.consumeVoice(p, cost, ip);
+      const caps = capsFor(c);
+      if (cost > caps.voiceLeft(p, ip) || !caps.voiceTurn(p, ip)) return c.json({ error: "voice cap" }, 429);
+      caps.consumeVoice(p, cost, ip);
     }
     try {
       const audio = await audioFor(greet ? `greet/${greet[1]}` : `${id}/${part}`, text, item.lang);
@@ -209,6 +236,20 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
     const got = c.req.header("x-frontdesk-key") ?? "";
     return k.length >= 8 && got.length === k.length && timingSafeEqual(Buffer.from(got), Buffer.from(k));
   };
+  const unlockPage = (msg = "") =>
+    `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Presenter Unlock</title><style>body{font:16px/1.5 system-ui,sans-serif;background:#F6F7F9;color:#0B1B33;margin:0}main{max-width:360px;margin:15vh auto;padding:0 16px}input,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #E7EAF0;margin-top:10px}button{background:#081A3A;color:#fff;border:0;font-weight:700}p{color:#5E6B80;font-size:14px}</style></head><body><main><h1>Presenter unlock</h1><p>Lifts the usage limits for this browser only.</p>${msg ? `<p style="color:#B42318">${msg}</p>` : ""}<form method="post" action="/unlock"><input name="key" type="password" autocomplete="current-password" placeholder="Presenter key" required><button>Unlock</button></form></main></body></html>`;
+  app.get("/unlock", (c) => c.html(unlockPage()));
+  app.post("/unlock", bodyLimit({ maxSize: 2_000, onError: tooLong }), async (c) => {
+    const form = await c.req.parseBody().catch(() => ({}) as Record<string, unknown>);
+    const key = typeof form.key === "string" ? form.key.trim() : "";
+    const k = presenterKey();
+    const ok = k.length >= 16 && key.length === k.length && timingSafeEqual(Buffer.from(key), Buffer.from(k));
+    if (!ok) return c.html(unlockPage("Wrong key."), 401);
+    setCookie(c, "tt_un", unlockToken(), { httpOnly: true, sameSite: "Lax", secure: c.req.url.startsWith("https") || c.req.header("x-forwarded-proto") === "https", maxAge: 60 * 60 * 24 * 30, path: "/" });
+    return c.redirect("/bagong.html", 303);
+  });
+  app.get("/api/unlocked", (c) => c.json({ unlimited: unlimited(c) }));
+
   app.get("/api/frontdesk", (c) => {
     if (!staff(c)) return c.json({ error: "staff only" }, 401);
     return c.json({ requests: handoffs.list().map(({ person: _p, ...h }) => h) });

@@ -376,6 +376,9 @@ function actionButton(kind: "desk" | "book"): HTMLButtonElement {
   return b;
 }
 
+const ROOM_KEYS: Record<string, keyof (typeof T)["en"]> = { any: "bookAny", double: "bookDouble", twin: "bookTwin", boutique: "bookBoutique", deluxe: "bookDeluxe", suite: "bookSuite" };
+const roomLabel = (v: string | undefined) => t(ROOM_KEYS[v ?? "any"] ?? "bookAny");
+
 function openBook() {
   const dlg = $<HTMLDialogElement>("#book");
   if (!dlg) return;
@@ -405,8 +408,8 @@ async function sendDesk(room: string, note: string, booking?: Record<string, str
   if (booking) {
     const summary =
       lang === "zh"
-        ? `订房：${booking.date} 入住，${booking.nights} 晚，${booking.guests} 位，${booking.roomType === "suite" ? "巴公套房" : "房型不限"}${note ? `。${note}` : ""}`
-        : `Book a room: ${booking.date}, ${booking.nights} night(s), ${booking.guests} guest(s), ${booking.roomType === "suite" ? "Bagong suite" : "any room"}${note ? `. ${note}` : ""}`;
+        ? `订房：${booking.date} 入住，${booking.nights} 晚，${booking.guests} 位，${roomLabel(booking.roomType)}${note ? `。${note}` : ""}`
+        : `Book a room: ${booking.date}, ${booking.nights} night(s), ${booking.guests} guest(s), ${roomLabel(booking.roomType)}${note ? `. ${note}` : ""}`;
     msgs.append(el("div", "me", summary));
   } else if (note) msgs.append(el("div", "me", note));
   const card = el("div", "bot desk-status");
