@@ -14,7 +14,7 @@ const wanted = process.argv.slice(2);
 
 for (const s of SAMPLES.filter((x) => !wanted.length || wanted.includes(x.slug))) {
   const started = Date.now();
-  const report = await checkUp(s.answers, s.lang, new Date(started - 9 * 60_000).toISOString()); // a 9-minute interview before the report
+  const report = await checkUp(s.answers, new Date(started - 9 * 60_000).toISOString()); // 报告前有约9分钟的问诊
   const html = renderReport(report);
   const pdf = await toPdf(html);
   writeFileSync(resolve(out, `${s.slug}.json`), JSON.stringify(report, null, 2));

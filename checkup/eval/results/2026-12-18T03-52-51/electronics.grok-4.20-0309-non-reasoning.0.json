@@ -1,0 +1,468 @@
+{
+  "id": "p3AE5EfITrTOrZjQJmqOIQ",
+  "company": "华芯电子",
+  "createdAt": "2026-12-18T03:53:08.646Z",
+  "startedAt": null,
+  "answers": {
+    "business": "华芯电子，800人的电子代工厂，给欧洲和日本品牌组装电路板和小家电。",
+    "team": "800人：产线650人，工程师40人，品质30人，供应链25人，其余是销售和行政。",
+    "customers": "大约20个品牌客户，订单、工程变更和质量投诉都用邮件发过来。",
+    "timesink": "品质工程师给客户投诉写8D报告；供应链每天在几百封供应商邮件里追缺料。",
+    "volume": "每月大约25个客户投诉，每份8D报告要2到3天。每周大约150封缺料邮件。",
+    "tools": "ERP用SAP，产线有MES，邮件用Outlook，SharePoint上有历年8D报告和测试记录。",
+    "tried": "去年IT试过一个连我们文档库的内部问答机器人，大家觉得好用，但没接任何系统。",
+    "limits": "客户的设计图和BOM有合同保密要求，不能上公有云的大模型。",
+    "budget": "10万到30万",
+    "people": "IT团队10个人，其中3个开发。"
+  },
+  "budget": 300000,
+  "summary": "华芯电子是800人的电子代工厂，为20个欧洲和日本品牌客户组装电路板和小家电。客户通过邮件发送订单、工程变更和质量投诉。公司已在SharePoint上积累历年8D报告和测试记录，并用过连接文档库的内部问答机器人，但未对接任何系统。",
+  "strengths": [
+    "IT团队有10人，其中3个开发，可支持本地部署和简单集成",
+    "SharePoint已有历年8D报告和测试记录，可直接用于知识库"
+  ],
+  "gaps": [
+    "每月25个客户投诉，每份8D报告需品质工程师花2到3天",
+    "供应链每周处理150封供应商邮件追缺料"
+  ],
+  "agents": [
+    {
+      "name": "8D报告助手",
+      "oneLiner": "读取客户邮件和历史8D，帮品质工程师生成8D报告初稿。",
+      "pain": "品质工程师给客户投诉写8D报告",
+      "users": "品质工程师",
+      "steps": [
+        "从Outlook拉取客户投诉邮件",
+        "智能体读取SharePoint历史8D和测试记录",
+        "生成8D报告初稿",
+        "输出Word文件"
+      ],
+      "connects": [
+        "Outlook",
+        "SharePoint",
+        "SAP"
+      ],
+      "human": "品质工程师检查初稿，补充缺失原因分析后再发客户。",
+      "mvp": "第一版仅处理电路板类投诉，用SharePoint里过去50份8D做知识库，生成报告前3个部分。",
+      "notNow": "不处理小家电投诉，不自动更新SAP，不直接回复客户邮件。",
+      "successCheck": "拿过去25个客户投诉重跑，数一数多少份初稿品质工程师不用大改就可发出。",
+      "risks": [
+        "客户设计图不能出公司，用本地部署大模型，所有文件只读权限处理。"
+      ],
+      "runsBasis": "回答说每月大约25个客户投诉，按此计算每月25次。",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "Outlook",
+            "access": "api"
+          },
+          {
+            "system": "SharePoint",
+            "access": "api"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "email"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 25
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "智能体逻辑和提示词（中等）",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "对接Outlook（有接口）",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "对接SharePoint（有接口）",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "搭建知识库（200页以内）",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "接入邮件",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "人工审核环节",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "测试集和效果评估",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "试运行、员工培训和交接",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          17,
+          28
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          15000,
+          50000
+        ],
+        "weeks": [
+          3,
+          4
+        ],
+        "monthly": [
+          201,
+          601
+        ],
+        "monthlyLines": [
+          {
+            "item": "模型调用：每月25次，每次输入约8,000 token、输出约1,000 token",
+            "cost": [
+              1,
+              1
+            ]
+          },
+          {
+            "item": "服务器、日志和备份",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "缺料邮件助手",
+      "oneLiner": "扫描供应商邮件，提取缺料信息并生成跟进清单给供应链。",
+      "pain": "供应链每天在几百封供应商邮件里追缺料",
+      "users": "供应链",
+      "steps": [
+        "读取Outlook里供应商邮件",
+        "提取缺料料号和数量",
+        "比对SAP当前库存",
+        "生成每日跟进清单Excel"
+      ],
+      "connects": [
+        "Outlook",
+        "SAP"
+      ],
+      "human": "供应链主管每周一检查清单是否遗漏关键料件。",
+      "mvp": "第一版只处理每周150封缺料邮件，生成Excel清单，不自动发邮件。",
+      "notNow": "不直接回复供应商，不接入MES，不做自动采购建议。",
+      "successCheck": "用过去4周150封邮件重跑，检查生成的清单和人工记录一致率。",
+      "risks": [
+        "邮件格式不统一，用本地部署模型，先人工标注20封做提示词调优。"
+      ],
+      "runsBasis": "回答说每周大约150封缺料邮件，按每月4周计算每月600次。",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "Outlook",
+            "access": "api"
+          },
+          {
+            "system": "SAP",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "none",
+        "channels": [
+          "email"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 600
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "智能体逻辑和提示词（中等）",
+            "days": [
+              5,
+              8
+            ]
+          },
+          {
+            "item": "对接Outlook（有接口）",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "对接SAP（可导出Excel或CSV）",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "接入邮件",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "人工审核环节",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "测试集和效果评估",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "试运行、员工培训和交接",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          15,
+          25
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          14000,
+          45000
+        ],
+        "weeks": [
+          3,
+          4
+        ],
+        "monthly": [
+          217,
+          635
+        ],
+        "monthlyLines": [
+          {
+            "item": "模型调用：每月600次，每次输入约8,000 token、输出约1,000 token",
+            "cost": [
+              17,
+              35
+            ]
+          },
+          {
+            "item": "服务器、日志和备份",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "文档问答助手",
+      "oneLiner": "基于SharePoint已有文档，回答工程师关于历史8D和测试记录的问题。",
+      "pain": "工程师需要快速查找历年8D报告和测试记录",
+      "users": "工程师",
+      "steps": [
+        "工程师在企业微信输入问题",
+        "智能体检索SharePoint文档",
+        "返回带出处链接的答案"
+      ],
+      "connects": [
+        "SharePoint"
+      ],
+      "human": "工程师自行判断答案是否准确，无需审批。",
+      "mvp": "第一版仅覆盖SharePoint上电路板相关的8D和测试记录，不处理其他部门文档。",
+      "notNow": "不接入SAP和MES，不支持语音输入，不自动生成新报告。",
+      "successCheck": "用过去30个工程师提过的真实问题重跑，数一数多少个答案可直接使用。",
+      "risks": [
+        "保密合同要求，用本地部署模型，所有查询只读访问SharePoint。"
+      ],
+      "runsBasis": "回答未给出具体次数，按工程师40人、每人每月约10次查询估算每月400次。",
+      "scope": {
+        "platform": "custom",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "SharePoint",
+            "access": "api"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": false,
+        "runsPerMonth": 400
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "智能体逻辑和提示词（简单）",
+            "days": [
+              3,
+              5
+            ]
+          },
+          {
+            "item": "对接SharePoint（有接口）",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "搭建知识库（200页以内）",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "接入企业微信",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "测试集和效果评估",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "试运行、员工培训和交接",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          13,
+          21
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          12000,
+          38000
+        ],
+        "weeks": [
+          3,
+          4
+        ],
+        "monthly": [
+          205,
+          610
+        ],
+        "monthlyLines": [
+          {
+            "item": "模型调用：每月400次，每次输入约3,000 token、输出约500 token",
+            "cost": [
+              5,
+              10
+            ]
+          },
+          {
+            "item": "服务器、日志和备份",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "first30Days": [
+    "第1周梳理8D报告和缺料邮件的现有流程，确认数据字段",
+    "第2周在本地服务器部署大模型，连接Outlook和SharePoint",
+    "第3周用过去25个投诉和150封邮件训练提示词，完成8D助手",
+    "第4周测试缺料助手和文档问答助手，邀请品质和供应链各2人试用"
+  ],
+  "assumptions": [
+    "公司已有本地服务器可部署大模型",
+    "IT的3个开发人员可配合完成本地部署和简单API对接",
+    "Outlook和SharePoint可通过API或导出方式读取数据",
+    "企业微信已在公司内部使用"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 2082,
+    "tokensOut": 1313,
+    "ms": 8284,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [],
+    "tidied": 0
+  }
+}

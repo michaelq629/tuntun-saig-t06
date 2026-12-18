@@ -7,7 +7,7 @@ import { breaksRedLine, buildReport, scrub } from "./report.ts";
 
 test("asks at most 10 questions", () => {
   assert.ok(QUESTIONS.length <= 10);
-  for (const q of QUESTIONS) assert.ok(q.en && q.zh, q.id);
+  for (const q of QUESTIONS) assert.ok(q.text && !/[—–]/.test(q.text), q.id);
 });
 
 test("day rate comes from the NBS 2024 IT-sector wage × overhead ÷ working days", () => {
@@ -16,7 +16,7 @@ test("day rate comes from the NBS 2024 IT-sector wage × overhead ÷ working day
 });
 
 test("price = person-days × day rate, weeks = days ÷ 2 people ÷ 5 + 1 pilot week", () => {
-  const e = estimate({ platform: "custom", complexity: "simple", integrations: [{ system: "Excel", access: "export" }], knowledgeDocs: "none", channels: ["web"], humanReview: false, runsPerMonth: 1000 }, "en");
+  const e = estimate({ platform: "custom", complexity: "simple", integrations: [{ system: "Excel", access: "export" }], knowledgeDocs: "none", channels: ["web"], humanReview: false, runsPerMonth: 1000, onPrem: false });
   // discovery 1-2, core 3-5, Excel 1-2, web 1-2, tests 2-3, pilot 2-3
   assert.deepEqual(e.days, [10, 17]);
   assert.deepEqual(e.build, [9_000, 31_000]); // 10×900, 17×1800 = 30600 → 31000
@@ -69,41 +69,52 @@ test("scrub drops only the offending sentence", () => {
   assert.equal(dropped.length, 2);
 });
 
-test("a model report with ROI talk comes out clean, priced by code, and renders", () => {
+test("a model report with ROI talk, dashes and made-up numbers comes out clean, priced by code", () => {
   const agent = (n: number) => ({
-    name: `Agent ${n}`,
-    oneLiner: "Drafts quotes. It will increase revenue by 25%.",
-    pain: "Quotes take 2 hours",
-    users: "Sales",
-    steps: ["Reads the email", "Fills the template", "ROI is 300% in year one"],
+    name: `报价助手${n}`,
+    oneLiner: "自动生成报价草稿。可让销售额提升25%。",
+    pain: "每周30个询价，每个2小时。行业平均要3天。",
+    users: "销售",
+    steps: ["读取邮件附件", "填写报价模板——交给销售核对", "首年投资回报率300%"],
     connects: ["Excel"],
-    human: "Sales approves",
-    mvp: "Drafts only",
-    notNow: "No auto-send",
-    successCheck: "Test on 50 past quotes",
-    risks: ["Bad scans: flag them"],
-    runsBasis: "30 a week",
-    scope: { platform: "custom" as const, complexity: "medium" as const, integrations: [{ system: "Excel", access: "export" as const }], knowledgeDocs: "small" as const, channels: ["wecom" as const], humanReview: true, runsPerMonth: 130 },
+    human: "销售确认后再发",
+    mvp: "只出草稿",
+    notNow: "不自动发送",
+    successCheck: "拿过去50个询价重跑",
+    risks: ["扫描件看不清，标出来交人工", "第二条风险"],
+    runsBasis: "每周30个",
+    scope: { platform: "custom" as const, complexity: "medium" as const, integrations: [{ system: "Excel", access: "export" as const }], knowledgeDocs: "small" as const, channels: ["wecom" as const], humanReview: true, runsPerMonth: 130, onPrem: false },
   });
   const r = buildReport(
-    { company: "Test Co", stage: 1, summary: "Small firm. Could earn ¥1,000,000 more a year.", strengths: ["Has Excel"], gaps: ["No IT"], agents: [agent(1), agent(2), agent(3)], first30Days: ["Collect 50 quotes"], assumptions: [] },
-    { business: "Test Co" },
-    "en",
+    { company: "测试公司", summary: "当然！公司有120人。是武汉最好的零件厂。", strengths: ["有Excel"], gaps: ["没有IT"], agents: [agent(1), agent(2), agent(3)], first30Days: ["收集50个报价"], assumptions: [] },
+    { business: "测试公司", team: "120人", volume: "每周30个询价，每个2小时" },
     { text: "", model: "test", tokensIn: 0, tokensOut: 0, ms: 0, finish: "stop", connectTries: 1, attempts: ["test"] },
     null,
   );
-  assert.equal(r.agents[0]!.oneLiner, "Drafts quotes.");
-  assert.deepEqual(r.agents[0]!.steps, ["Reads the email", "Fills the template"]);
-  assert.equal(r.summary, "Small firm.");
-  assert.equal(r.meta.dropped.length, 3 * 2 + 1);
-  assert.ok(r.agents[0]!.estimate.build[0] > 0);
+  const a = r.agents[0]!;
+  assert.equal(a.oneLiner, "自动生成报价草稿。"); // 收益承诺删掉
+  assert.deepEqual(a.steps, ["读取邮件附件", "填写报价模板，交给销售核对"]); // 破折号换逗号，ROI那步删掉
+  assert.equal(a.pain, "每周30个询价，每个2小时。"); // “3天”在回答里找不到出处，删掉
+  assert.equal(a.risks.length, 1);
+  assert.equal(r.summary, "公司有120人。"); // 去掉“当然！”，删掉广告法极限词那句
+  assert.ok(a.estimate.build[0] > 0);
   const html = renderReport(r);
-  assert.ok(html.includes("Test Co") && !/increase revenue|300%|1,000,000/.test(html));
+  assert.ok(html.includes("测试公司") && html.includes("本报告由AI生成"));
+  assert.ok(!/提升25%|300%|最好|——|当然/.test(html));
+});
+
+test("tidy removes dashes, openers, fillers and buzzwords", async () => {
+  const { tidy } = await import("./report.ts");
+  assert.equal(tidy("工期3–5周").text, "工期3至5周");
+  assert.equal(tidy("先做报价——再做客服").text, "先做报价，再做客服");
+  assert.equal(tidy("好的，首先，我们打造一个助手！").text, "我们搭建一个助手。");
+  assert.equal(tidy("用AI赋能销售").text, "用AI帮助销售");
+  assert.equal(tidy("第一版只做报价草稿。").text, "第一版只做报价草稿。");
 });
 
 test("bad model output is rejected so the next model can try", () => {
   assert.throws(() =>
-    buildReport({ agents: [] }, {}, "en", { text: "", model: "t", tokensIn: 0, tokensOut: 0, ms: 0, finish: "", connectTries: 1, attempts: [] }, null),
+    buildReport({ agents: [] }, {}, { text: "", model: "t", tokensIn: 0, tokensOut: 0, ms: 0, finish: "", connectTries: 1, attempts: [] }, null),
   );
 });
 
@@ -128,9 +139,9 @@ test("budget answers parse to an upper bound in yuan", async () => {
 
 test("no-code builds are cheaper and have no server cost", async () => {
   const { estimate } = await import("./rates.ts");
-  const base = { complexity: "simple" as const, integrations: [{ system: "Excel", access: "export" as const }], knowledgeDocs: "small" as const, channels: ["wecom" as const], humanReview: true, runsPerMonth: 300 };
-  const nc = estimate({ ...base, platform: "nocode" }, "zh");
-  const cu = estimate({ ...base, platform: "custom" }, "zh");
+  const base = { complexity: "simple" as const, integrations: [{ system: "Excel", access: "export" as const }], knowledgeDocs: "small" as const, channels: ["wecom" as const], humanReview: true, runsPerMonth: 300, onPrem: false };
+  const nc = estimate({ ...base, platform: "nocode" });
+  const cu = estimate({ ...base, platform: "custom" });
   // mapping .5-1, core 1-2, file .5-1, docs .5-1, channel .5-1, tests 1-2, training .5-1
   assert.deepEqual(nc.days, [4.5, 9]);
   assert.deepEqual(nc.build, [4_000, 16_000]); // 4.5×900 = 4050 → 4000; 9×1800 = 16200 → 16000

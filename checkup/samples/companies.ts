@@ -1,12 +1,12 @@
-// Three invented companies for the sample reports (the order says to make them up). Any match with a real company is accidental.
-import type { Answers, Lang } from "../questions.ts";
+// 3家虚构企业，用来生成样例报告（订单要求自己虚构）。如与真实公司重名，纯属巧合。
+import type { Answers } from "../questions.ts";
 
-export type Sample = { slug: string; lang: Lang; answers: Answers };
+export type Sample = { slug: string; name: string; answers: Answers };
 
 export const SAMPLES: Sample[] = [
   {
     slug: "chuguang-parts",
-    lang: "zh",
+    name: "楚光精密零件（制造业）",
     answers: {
       business: "楚光精密零件有限公司，在武汉经开区，给汽车厂和一级供应商做机加工零件（支架、轴类、壳体），来图来样加工。",
       team: "大约120人，车间90人，销售和报价4个人，质检8个人，采购计划5个人，财务行政十来个人。",
@@ -22,23 +22,23 @@ export const SAMPLES: Sample[] = [
   },
   {
     slug: "qinghe-crossborder",
-    lang: "en",
+    name: "青禾家居（跨境电商）",
     answers: {
-      business: "Qinghe Home Goods, a cross-border e-commerce seller in Wuhan. We sell kitchen storage and small home organisers on Amazon US, Amazon EU and our own Shopify store.",
-      team: "35 people: 6 in customer service, 8 running listings and ads, 5 in product sourcing, 10 in the warehouse, 6 in finance and admin.",
-      customers: "Consumers in the US, Germany, France and Spain. They write to us through Amazon buyer messages, Shopify chat and email, in English, German, French and Spanish.",
-      timesink: "Answering the same buyer questions (where is my order, sizes, returns) and writing product listings in four languages.",
-      volume: "About 200 buyer messages a day, most take 3 to 5 minutes. We launch around 40 new products a month, and each listing takes half a day across the four languages.",
-      tools: "Amazon Seller Central, Shopify, Feishu for internal chat and docs, a shared Excel product sheet with specs, and 店小秘 for order management.",
-      tried: "Staff use ChatGPT-style chat on their own to translate. Quality varies a lot between people.",
-      limits: "Nothing special, but we must follow Amazon's rules on messaging buyers.",
-      budget: "¥30k–100k, ideally running before the Christmas returns peak next year.",
-      people: "No tech staff. One operations lead is good with spreadsheets.",
+      business: "青禾家居，武汉的跨境电商，在亚马逊美国站、欧洲站和自己的Shopify店卖厨房收纳和家居整理小件。",
+      team: "35个人：客服6个，运营和广告8个，选品采购5个，仓库10个，财务行政6个。",
+      customers: "美国、德国、法国、西班牙的个人消费者，通过亚马逊买家消息、Shopify在线聊天和邮件联系我们，用英语、德语、法语、西班牙语。",
+      timesink: "回答买家的重复问题（货到哪了、尺寸、退货），还有用四种语言写商品详情页。",
+      volume: "每天大约200条买家消息，每条3到5分钟。每个月上新40个左右，每个详情页四种语言要做半天。",
+      tools: "亚马逊卖家后台、Shopify、飞书（沟通和文档）、一个共享的Excel产品参数表，订单用店小秘管理。",
+      tried: "员工自己用ChatGPT这类工具翻译，但每个人翻出来的质量差别很大。",
+      limits: "没什么特别的，但给买家发消息必须遵守亚马逊的规定。",
+      budget: "3万到10万，最好明年圣诞退货高峰前用上。",
+      people: "没有技术人员，有一个运营主管很会用表格。",
     },
   },
   {
     slug: "mingxin-accounting",
-    lang: "zh",
+    name: "明信财税（代理记账）",
     answers: {
       business: "明信财税，武汉的一家代理记账公司，给小微企业做记账报税、工商年报、社保代缴。",
       team: "18个人，12个会计，3个客服兼外勤，老板、主管和行政3个人。",

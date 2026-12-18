@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AI 快速体检 · AI Check-Up</title>
+<title>企业AI转型快速诊断</title>
 <style>
 :root{--ink:#1d2433;--muted:#5d6678;--line:#e3e6ec;--soft:#f5f6f9;--accent:#2f5bd3;--accent-soft:#e9effc;--ok:#0f8a6a;--bg:#fbfbfd}
 *{box-sizing:border-box}
@@ -16,9 +16,6 @@ header{position:sticky;top:0;z-index:2;background:rgba(251,251,253,.92);backdrop
 .spacer{flex:1}
 .timer{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);display:none}
 .timer b{color:var(--ink)}
-.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.lang button{border:0;background:#fff;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;color:var(--muted)}
-.lang button.on{background:var(--ink);color:#fff}
 main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:16px 16px 0}
 .intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:12px}
 .intro h1{font-size:26px;line-height:1.25;margin:0 0 8px}
@@ -71,7 +68,6 @@ iframe{width:100%;height:78vh;border:1px solid var(--line);border-radius:14px;ba
   <div class="brand" id="brand"></div>
   <div class="spacer"></div>
   <div class="timer" id="timer"></div>
-  <div class="lang" id="lang"><button data-l="zh">中文</button><button data-l="en">EN</button></div>
 </div></header>
 
 <main>
@@ -91,67 +87,36 @@ iframe{width:100%;height:78vh;border:1px solid var(--line);border-radius:14px;ba
 </div></div>
 
 <script>
-const T = {
-  zh: {
-    brand: "AI 快速体检<small>企业 AI 落地诊断</small>",
-    title: "20 分钟，看清你的公司怎么用 AI",
-    lead: "回答 10 个关于业务的问题，马上拿到一份可下载的体检报告：",
-    points: ["你的公司现在处在哪个阶段、有什么有利条件和障碍", "3 个能真正做出来的 AI 智能体，写清楚怎么运作、对接哪些系统、谁来把关", "每个智能体的开发周期和价格区间，并列出计算依据"],
-    note: "报告只算建设和运行成本，不承诺任何营收或投资回报数字。",
-    start: "开始体检",
-    samples: "看样例报告：",
-    send: "发送",
-    skip: "跳过这题",
-    skipped: "（跳过）",
-    ph: "输入你的回答…（Enter 发送）",
-    step: (i, n) => `问题 ${i}/${n}`,
-    you: "你说：",
-    acks: ["明白了。", "好的。", "收到。", "了解。"],
-    done: "谢谢！10 个问题都答完了。我现在开始写报告。",
-    writing: "正在写你的体检报告",
-    writingP: (s) => `通常需要 40–90 秒。已用 ${s} 秒。`,
-    steps: ["读你的回答", "评估现状", "设计 3 个智能体", "按价目表算价格和周期", "排版报告"],
-    ready: "报告写好了",
-    readyP: (m, s) => `从第一个问题到报告完成共 ${m} 分钟（写报告用了 ${s} 秒）。`,
-    pdf: "下载 PDF",
-    open: "在新页面打开",
-    again: "重新体检",
-    fail: "报告生成失败，请再试一次。",
-    retry: "重试",
-    elapsed: "用时",
-  },
-  en: {
-    brand: "AI Check-Up<small>Where AI fits in your company</small>",
-    title: "In 20 minutes, see where AI fits in your company",
-    lead: "Answer 10 questions about your business and get a check-up report you can download:",
-    points: ["Where your company stands today, and what helps or holds you back", "3 AI agents you can actually build: how each works, what it connects to, and where a person checks", "A timeline and price range for each, with the working shown"],
-    note: "The report prices what it costs to build and run each agent. It never promises revenue or ROI figures.",
-    start: "Start the check-up",
-    samples: "Sample reports:",
-    send: "Send",
-    skip: "Skip this one",
-    skipped: "(skipped)",
-    ph: "Type your answer… (Enter to send)",
-    step: (i, n) => `Question ${i} of ${n}`,
-    you: "You said:",
-    acks: ["Got it.", "Thanks.", "Noted.", "OK."],
-    done: "Thanks, that's all 10 questions. I'm writing your report now.",
-    writing: "Writing your check-up report",
-    writingP: (s) => `This usually takes 40–90 seconds. ${s} s so far.`,
-    steps: ["Reading your answers", "Assessing where you stand", "Designing 3 agents", "Pricing each from the rate card", "Laying out the report"],
-    ready: "Your report is ready",
-    readyP: (m, s) => `${m} min from the first question to the finished report (the report itself took ${s} s).`,
-    pdf: "Download PDF",
-    open: "Open in a new tab",
-    again: "New check-up",
-    fail: "The report could not be written. Please try again.",
-    retry: "Try again",
-    elapsed: "Time",
-  },
+const t = {
+  brand: "企业AI转型快速诊断<small>20分钟内出诊断报告</small>",
+  title: "回答10个问题，20分钟内拿到AI诊断报告",
+  lead: "我会按顺序问您10个关于业务的问题。答完后，系统会写一份可以下载的诊断报告，包括：",
+  points: ["公司现在用AI的情况，有哪些有利条件和障碍", "3个能落地的智能体建议：怎么运作、接哪些系统、哪一步由人把关", "每个智能体的工期和价格区间，并写明价格是怎么算出来的"],
+  note: "报告只估算开发和运行成本，不承诺任何收益数字。报告内容由AI生成，仅供参考。",
+  start: "开始诊断",
+  samples: "样例报告：",
+  send: "发送",
+  skip: "跳过这题",
+  skipped: "（跳过）",
+  ph: "在这里输入回答，按回车发送",
+  step: (i, n) => `第${i}题，共${n}题`,
+  you: "您刚才说：",
+  acks: ["好的，记下了。", "明白了。", "收到。", "了解。"],
+  done: "10个问题都答完了，谢谢您。我现在开始写诊断报告。",
+  writing: "正在写诊断报告",
+  writingP: (s) => `一般需要10到30秒，已经过了${s}秒。`,
+  steps: ["读取您的回答", "评估现状", "设计3个智能体", "按价目表计算价格和工期", "排版报告"],
+  ready: "诊断报告写好了",
+  readyP: (m, s) => `从第一个问题到报告完成，共用时${m}分钟，其中写报告用了${s}秒。`,
+  pdf: "下载PDF",
+  open: "在新页面打开",
+  again: "重新诊断",
+  fail: "报告没有生成成功，请再试一次。",
+  retry: "重试",
+  elapsed: "用时",
 };
 
 const $ = (id) => document.getElementById(id);
-let lang = localStorageGet("lang") || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
 let QS = [], SAMPLES = [], i = 0, answers = {}, nudged = {}, startedAt = null, tick = null, busy = false;
 
 // same rule as thin() in questions.ts: an answer too thin to build on gets one nudge (the same question, not an extra one)
@@ -163,18 +128,13 @@ function thin(answer) {
   return cjk ? cjk < 5 : a.split(/\s+/).filter(Boolean).length < 3;
 }
 
-function localStorageGet(k) { try { return localStorage.getItem("checkup." + k); } catch { return null; } }
-function localStorageSet(k, v) { try { localStorage.setItem("checkup." + k, v); } catch {} }
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 function paint() {
-  const t = T[lang];
-  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   $("brand").innerHTML = t.brand;
-  for (const b of $("lang").children) b.classList.toggle("on", b.dataset.l === lang);
   $("intro").innerHTML = `<h1>${t.title}</h1><p>${t.lead}</p><ul>${t.points.map((p) => `<li>${p}</li>`).join("")}</ul>
     <button class="primary" id="start">${t.start}</button><p style="margin-top:14px;font-size:13px">${t.note}</p>
-    <div class="samples">${t.samples} ${SAMPLES.map((s) => `<a href="/samples/${s.slug}.pdf" target="_blank" rel="noopener">${esc(s.name)} (${s.lang === "zh" ? "中文" : "EN"})</a>`).join("")}</div>`;
+    <div class="samples">${t.samples} ${SAMPLES.map((s) => `<a href="/samples/${s.slug}.pdf" target="_blank" rel="noopener">${esc(s.name)}</a>`).join("")}</div>`;
   $("start").onclick = start;
   $("send").textContent = t.send;
   $("skip").textContent = t.skip;
@@ -193,22 +153,21 @@ function bubble(cls, html) {
 
 function chips() {
   const q = QS[i];
-  const list = (lang === "zh" ? q.chipsZh : q.chipsEn) || [];
+  const list = q.chips || [];
   $("chips").innerHTML = list.map((c) => `<button type="button">${esc(c)}</button>`).join("");
   [...$("chips").children].forEach((b, k) => (b.onclick = () => {
     const box = $("input");
-    box.value = box.value.trim() ? `${box.value.trim()}${lang === "zh" ? "，" : ", "}${list[k]}` : list[k];
+    box.value = box.value.trim() ? `${box.value.trim()}，${list[k]}` : list[k];
     box.focus();
     grow();
   }));
 }
 
 function ask() {
-  const t = T[lang];
   const q = QS[i];
   let quote = "";
   if (q.id === "volume" && answers.timesink) quote = `<span class="quote">${t.you} “${esc(answers.timesink.slice(0, 80))}”</span>`;
-  bubble("bot", `<span class="step">${t.step(i + 1, QS.length)}</span>${quote}${esc(lang === "zh" ? q.zh : q.en)}`);
+  bubble("bot", `<span class="step">${t.step(i + 1, QS.length)}</span>${quote}${esc(q.text)}`);
   chips();
   $("input").value = "";
   grow();
@@ -227,24 +186,23 @@ function start() {
 
 function clock() {
   const s = Math.floor((Date.now() - Date.parse(startedAt)) / 1000);
-  $("timer").innerHTML = `${T[lang].elapsed} <b>${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}</b>`;
+  $("timer").innerHTML = `${t.elapsed} <b>${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}</b>`;
 }
 
 function answer(skip) {
   if (busy || i >= QS.length) return;
-  const t = T[lang];
   const v = skip ? "" : $("input").value.trim();
   if (!skip && !v) return $("input").focus();
   const q = QS[i];
   bubble(v ? "me" : "me skip", esc(v || t.skipped));
   if (nudged[q.id] !== undefined) {
     // answer to the nudge: keep both parts
-    answers[q.id] = [nudged[q.id], v].filter(Boolean).join(lang === "zh" ? "；" : "; ");
-  } else if (thin(v) && (lang === "zh" ? q.nudgeZh : q.nudgeEn)) {
+    answers[q.id] = [nudged[q.id], v].filter(Boolean).join("；");
+  } else if (thin(v) && q.nudge) {
     nudged[q.id] = v;
     answers[q.id] = v;
     setTimeout(() => {
-      bubble("bot", esc(lang === "zh" ? q.nudgeZh : q.nudgeEn));
+      bubble("bot", esc(q.nudge));
       $("input").value = "";
       grow();
       $("input").focus();
@@ -265,7 +223,6 @@ function answer(skip) {
 }
 
 async function finish() {
-  const t = T[lang];
   busy = true;
   $("composer").style.display = "none";
   bubble("bot", esc(t.done));
@@ -275,7 +232,7 @@ async function finish() {
   w.scrollIntoView({ behavior: "smooth" });
   const t0 = Date.now();
   const steps = [...w.querySelectorAll("li")];
-  const pace = [0, 4, 15, 40, 60]; // seconds at which each step lights up
+  const pace = [0, 2, 5, 10, 15]; // seconds at which each step lights up
   const anim = setInterval(() => {
     const s = Math.floor((Date.now() - t0) / 1000);
     $("wp").textContent = t.writingP(s);
@@ -285,7 +242,7 @@ async function finish() {
     });
   }, 500);
   try {
-    const res = await fetch("/api/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang, answers, startedAt }) });
+    const res = await fetch("/api/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ answers, startedAt }) });
     const body = await res.json();
     if (!res.ok) throw new Error(body.error || t.fail);
     let status;
@@ -299,13 +256,13 @@ async function finish() {
     show(body.id, Math.max(1, Math.round((Date.now() - Date.parse(startedAt)) / 60000)), Math.round((Date.now() - t0) / 1000));
   } catch (err) {
     clearInterval(anim);
-    w.innerHTML = `<h2>${t.fail}</h2><p class="error">${esc(err.message)}</p><button class="primary" id="retry">${t.retry}</button>`;
+    const msg = /[\u4e00-\u9fff]/.test(err.message || "") ? err.message : "网络连接出了问题。";
+    w.innerHTML = `<h2>${t.fail}</h2><p class="error">${esc(msg)}</p><button class="primary" id="retry">${t.retry}</button>`;
     $("retry").onclick = () => { w.style.display = "none"; finish(); };
   }
 }
 
 function show(id, minutes, seconds) {
-  const t = T[lang];
   $("writing").style.display = "none";
   const r = $("result");
   r.style.display = "block";
@@ -330,7 +287,6 @@ $("input").addEventListener("keydown", (e) => {
 });
 $("send").onclick = () => answer(false);
 $("skip").onclick = () => answer(true);
-for (const b of $("lang").children) b.onclick = () => { lang = b.dataset.l; localStorageSet("lang", lang); paint(); };
 
 fetch("/api/questions").then((r) => r.json()).then((d) => { QS = d.questions; SAMPLES = d.samples; paint(); });
 paint();

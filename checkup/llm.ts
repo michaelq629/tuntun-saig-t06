@@ -16,7 +16,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const SAIG = new URL(process.env.SAIG_BASE_URL ?? "https://llm.markyin.com/v1/");
 const XAI = new URL(process.env.XAI_BASE_URL ?? "https://api.x.ai/v1/");
 export const USE_SAIG = process.env.CHECKUP_USE_SAIG === "1";
-const DEFAULT_MODELS = USE_SAIG ? "deepseek-v4.1-flash,grok-4.7,qwen4-max" : "grok-4.7,grok-4.20-0309-reasoning";
+// grok-4.20 non-reasoning writes a report in about 10 s (grok-4.7: about 80 s); grok-4.7 is the fallback
+const DEFAULT_MODELS = USE_SAIG ? "deepseek-v4.1-flash,grok-4.7,qwen4-max" : "grok-4.20-0309-non-reasoning,grok-4.7";
 export const MODELS = (process.env.CHECKUP_MODELS ?? DEFAULT_MODELS).split(",").map((s) => s.trim()).filter(Boolean);
 const isXai = (model: string) => model.startsWith("grok-");
 const PER_TRY_MS = Number(process.env.CHECKUP_TRY_MS ?? 150_000);
@@ -100,10 +101,10 @@ const sleep = (ms: number, signal?: AbortSignal) =>
     signal?.addEventListener("abort", () => (clearTimeout(t), fail(new Error("aborted"))), { once: true });
   });
 
-export async function call(model: string, messages: Msg[], maxTokens = 8000, timeoutMs = 180_000, signal?: AbortSignal): Promise<Reply> {
+export async function call(model: string, messages: Msg[], maxTokens = 8000, timeoutMs = 180_000, signal?: AbortSignal, json = false): Promise<Reply> {
   if (!isXai(model) && !USE_SAIG) throw new Error(`${model} is on the SAIG endpoint, which is off (set CHECKUP_USE_SAIG=1 to use it)`);
   const start = Date.now();
-  const payload = JSON.stringify({ model, messages, max_tokens: maxTokens, temperature: 0.4, ...(/^grok-4\.[3-9]\b/.test(model) ? { reasoning_effort: "low" } : {}) });
+  const payload = JSON.stringify({ model, messages, max_tokens: maxTokens, temperature: 0.4, ...(/^grok-4\.[3-9]\b/.test(model) ? { reasoning_effort: "low" } : {}), ...(json && isXai(model) ? { response_format: { type: "json_object" } } : {}) });
   let res: { status: number; text: string } | null = null;
   let tries = 0;
   while (!res) {
@@ -140,7 +141,7 @@ export async function call(model: string, messages: Msg[], maxTokens = 8000, tim
 // is busy, wait a little when all are busy, and drop a model after 2 real failures (timeout, error, or a reply `accept` rejects).
 export async function chat(
   messages: Msg[],
-  opts: { models?: string[]; accept?: (text: string) => void; maxTokens?: number; budgetMs?: number } = {},
+  opts: { models?: string[]; accept?: (text: string) => void; maxTokens?: number; budgetMs?: number; json?: boolean } = {},
 ): Promise<Reply> {
   const models = opts.models ?? MODELS;
   const started = Date.now();
@@ -156,7 +157,7 @@ export async function chat(
       if (Date.now() >= deadline) break;
       attempts.push(model);
       try {
-        const reply = await call(model, messages, opts.maxTokens, Math.min(PER_TRY_MS, deadline - Date.now()));
+        const reply = await call(model, messages, opts.maxTokens, Math.min(PER_TRY_MS, deadline - Date.now()), undefined, opts.json);
         opts.accept?.(reply.text);
         return { ...reply, ms: Date.now() - started, attempts };
       } catch (err) {

@@ -1,0 +1,401 @@
+{
+  "id": "LV-0gXEfVt7_18XtfKT-6A",
+  "company": "Lakeside Coffee",
+  "createdAt": "2026-12-18T03:55:06.015Z",
+  "startedAt": null,
+  "answers": {
+    "business": "Lakeside Coffee, 8 specialty coffee shops in Wuhan.",
+    "team": "About 70 people, mostly baristas, 6 in the office.",
+    "customers": "Office workers and students, walk-in and Meituan delivery.",
+    "timesink": "Store managers spend hours on staff schedules and on daily inventory orders.",
+    "volume": "Schedules every week for 8 stores, about 3 hours each. Inventory orders every day, 30 minutes per store.",
+    "tools": "Excel for schedules, a POS system from 客如云, WeCom.",
+    "tried": "Not yet.",
+    "limits": "Nothing special.",
+    "budget": "¥30k–100k",
+    "people": "No tech staff."
+  },
+  "budget": 100000,
+  "summary": "Lakeside Coffee在武汉有8家精品咖啡店，约70人，办公室6人。门店经理每周为8家店排班，每家约3小时，每天每家订货约30分钟。排班在Excel，销售在客如云，沟通在企业微信，还没用过AI。",
+  "strengths": [
+    "排班已记在Excel，可以上传文件做草稿",
+    "已用企业微信和客如云，不必另建沟通和收银系统"
+  ],
+  "gaps": [
+    "没有技术人员，第一版不能做实时对接",
+    "还没用过AI，8家店排班和订货仍由经理手工做"
+  ],
+  "agents": [
+    {
+      "name": "排班草稿",
+      "oneLiner": "根据上传的Excel，起草1家店下周班表。",
+      "pain": "门店经理每周为8家店排班，每家大约3小时。",
+      "users": "门店经理",
+      "steps": [
+        "经理上传上周排班Excel，并写上本周请假。",
+        "智能体按人整理可上班时间和空班。",
+        "输出下周班表草稿，标出还没人的班次。",
+        "经理改完后，自己把班表发给店员。"
+      ],
+      "connects": [
+        "Excel排班表"
+      ],
+      "human": "班表发给店员前，由该店经理逐班确认。",
+      "mvp": "头几周只做1家店，只用上传的Excel。",
+      "notNow": "不做8家店一起排，不读客如云，不自动通知店员。",
+      "successCheck": "用这家店过去的周排班重跑，数经理不用改的班次。",
+      "risks": [
+        "请假没写进表就会排错人，经理须先补请假再生成。"
+      ],
+      "runsBasis": "第一版每周1家店1次，按每月4周计为4次。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [],
+        "knowledgeDocs": "none",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 4
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "在零代码智能体平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "用平台自带的连接器发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ]
+          }
+        ],
+        "days": [
+          3.5,
+          7
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          3000,
+          12500
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          301
+        ],
+        "monthlyLines": [
+          {
+            "item": "模型调用：每月4次，每次输入约3,000 token、输出约500 token",
+            "cost": [
+              1,
+              1
+            ]
+          },
+          {
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              300
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "订货草稿",
+      "oneLiner": "按客如云导出的销量，起草1家店当日订货单。",
+      "pain": "每家店每天做库存订货，大约30分钟。",
+      "users": "门店经理",
+      "steps": [
+        "经理从客如云导出昨日各品销量。",
+        "智能体按销量列出建议订货行。",
+        "数量先留空，旁边写上昨日销量。",
+        "经理填写数量并确认后，自己去下单。"
+      ],
+      "connects": [
+        "客如云"
+      ],
+      "human": "订货提交前，由该店经理改数量并确认。",
+      "mvp": "先做1家店每日草稿，只读导出的销量表。",
+      "notNow": "不在客如云里下单，不覆盖8家店，不写库存规则。",
+      "successCheck": "用这家店过去的订货单重跑，核对草稿品项是否齐全。",
+      "risks": [
+        "导出表若没有现存量，数量不能直接用，必须由经理填写。"
+      ],
+      "runsBasis": "回答是每天每店1次。第一版1家店，按30天计为30次。",
+      "scope": {
+        "platform": "custom",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "客如云",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "none",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 30
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "智能体逻辑和提示词（简单）",
+            "days": [
+              3,
+              5
+            ]
+          },
+          {
+            "item": "对接客如云（可导出Excel或CSV）",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "接入企业微信",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "人工审核环节",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "测试集和效果评估",
+            "days": [
+              2,
+              3
+            ]
+          },
+          {
+            "item": "试运行、员工培训和交接",
+            "days": [
+              2,
+              3
+            ]
+          }
+        ],
+        "days": [
+          12,
+          20
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          11000,
+          36000
+        ],
+        "weeks": [
+          3,
+          3
+        ],
+        "monthly": [
+          201,
+          601
+        ],
+        "monthlyLines": [
+          {
+            "item": "模型调用：每月30次，每次输入约3,000 token、输出约500 token",
+            "cost": [
+              1,
+              1
+            ]
+          },
+          {
+            "item": "服务器、日志和备份",
+            "cost": [
+              200,
+              600
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "外卖备注清单",
+      "oneLiner": "把美团订单里的备注收成当班短清单。",
+      "pain": "顾客除到店外，也通过美团外卖下单。",
+      "users": "门店咖啡师和门店经理",
+      "steps": [
+        "经理上传当天美团订单表。",
+        "智能体只抽出写了备注的订单。",
+        "按取餐时间输出短清单。",
+        "经理看过后，再发给当班咖啡师。"
+      ],
+      "connects": [
+        "美团订单导出文件"
+      ],
+      "human": "清单给咖啡师前，由当班经理看一遍备注。",
+      "mvp": "先做1家店当天有备注的订单。",
+      "notNow": "不接单，不回复顾客，不处理没有备注的订单。",
+      "successCheck": "拿1家店过去20笔有备注的订单重跑，看有没有漏项。",
+      "risks": [
+        "导出表若没有备注列，清单会是空的，要先核对字段。"
+      ],
+      "runsBasis": "回答没给外卖单量。第一版1家店每天1次，按30天计为30次。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [],
+        "knowledgeDocs": "none",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 30
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "在零代码智能体平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "用平台自带的连接器发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ]
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ]
+          }
+        ],
+        "days": [
+          3.5,
+          7
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          3000,
+          12500
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          301
+        ],
+        "monthlyLines": [
+          {
+            "item": "模型调用：每月30次，每次输入约3,000 token、输出约500 token",
+            "cost": [
+              1,
+              1
+            ]
+          },
+          {
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              300
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "first30Days": [
+    "选定1家店，收集最近几周的Excel排班表。",
+    "在企业微信开试用对话，只加该店经理和1名办公室同事。",
+    "用零代码工具上传排班表，生成下一周草稿。",
+    "经理修改草稿，记下改过的班次。",
+    "试跑几周后，再导出该店客如云销量表试订货草稿。"
+  ],
+  "assumptions": [
+    "每月次数按4周、30天估算，回答没给自然月天数。",
+    "假设客如云和美团能导出表格，回答没说有没有接口。",
+    "外卖备注是否费时，回答没说，第三项只作后续试做。",
+    "没有库存上下限，订货数量必须由经理填写。",
+    "回答说数据没有特别限制，仍只让该店经理看本店文件。"
+  ],
+  "meta": {
+    "model": "grok-4.7",
+    "tokensIn": 3233,
+    "tokensOut": 1509,
+    "ms": 63534,
+    "attempts": [
+      "grok-4.7"
+    ],
+    "dropped": [],
+    "tidied": 0
+  }
+}

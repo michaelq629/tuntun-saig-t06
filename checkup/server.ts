@@ -1,4 +1,4 @@
-// AI check-up server. Usage: node --import tsx checkup/server.ts  (PORT, default 8731)
+// 企业AI转型快速诊断 服务端。Usage: node --import tsx checkup/server.ts  (PORT, default 8731)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,7 +7,7 @@ import { getConnInfo } from "@hono/node-server/conninfo";
 import { Hono, type Context } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { toPdf } from "./pdf.ts";
-import { QUESTIONS, type Answers, type Lang } from "./questions.ts";
+import { QUESTIONS, type Answers } from "./questions.ts";
 import { renderReport } from "./render.ts";
 import { checkUp, ID_RE, newId, type Report } from "./report.ts";
 import { SAMPLES } from "./samples/companies.ts";
@@ -17,24 +17,22 @@ const store = resolve(process.env.CHECKUP_DATA ?? resolve(here, "../../data/chec
 mkdirSync(store, { recursive: true });
 const page = () => readFileSync(resolve(here, "web/index.html"), "utf8");
 
-// every message a visitor can see exists in both languages
 const MSG = {
-  noAnswers: { zh: "没有收到任何回答，请至少回答一个问题。", en: "No answers came through. Please answer at least one question." },
-  tooMany: { zh: "这一小时生成的报告太多了，请稍后再试。", en: "Too many reports this hour. Please try again later." },
-  failed: { zh: "报告生成失败，请再试一次。", en: "The report could not be written. Please try again." },
-  notFound: { zh: "找不到这份报告。", en: "Report not found." },
-  pdfFailed: { zh: "PDF 生成失败，请再试一次。", en: "The PDF could not be made. Please try again." },
+  noAnswers: "没有收到任何回答，请至少回答一个问题。",
+  tooMany: "这一小时生成的报告太多了，请稍后再试。",
+  failed: "报告没有生成成功，请再试一次。",
+  notFound: "找不到这份报告。",
+  pdfFailed: "PDF没有生成成功，请再试一次。",
 };
-const both = (m: { zh: string; en: string }) => `${m.zh} · ${m.en}`;
 const notFoundPage = (c: Context) =>
   c.html(
-    `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${both(MSG.notFound)}</title></head>` +
-      `<body style="font:16px/1.6 sans-serif;padding:40px 16px;max-width:640px;margin:auto;background:#fff;color:#1d2433"><h1 style="font-size:20px">${MSG.notFound.zh}</h1><p>${MSG.notFound.en}</p>` +
-      `<p><a href="/">返回首页</a> · <a href="/">Back to the check-up</a></p></body></html>`,
+    `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${MSG.notFound}</title></head>` +
+      `<body style="font:16px/1.7 sans-serif;padding:40px 16px;max-width:640px;margin:auto;background:#fff;color:#1d2433"><h1 style="font-size:20px">${MSG.notFound}</h1>` +
+      `<p>链接可能输错了，或者报告已经过期。</p><p><a href="/">返回首页</a></p></body></html>`,
     404,
   );
 
-type Job = { state: "writing" | "done" | "error"; started: number; lang: Lang; report?: Report };
+type Job = { state: "writing" | "done" | "error"; started: number; report?: Report };
 const jobs = new Map<string, Job>();
 const perIp = new Map<string, number[]>();
 const LIMIT = Number(process.env.CHECKUP_PER_HOUR ?? 12);
@@ -62,21 +60,20 @@ function allowed(c: Context): boolean {
 export const app = new Hono();
 
 app.get("/", (c) => c.html(page()));
-app.get("/api/questions", (c) => c.json({ questions: QUESTIONS, samples: SAMPLES.map((s) => ({ slug: s.slug, lang: s.lang, name: s.answers.business?.split(/[，,]/)[0] })) }));
+app.get("/api/questions", (c) => c.json({ questions: QUESTIONS, samples: SAMPLES.map((s) => ({ slug: s.slug, name: s.name })) }));
 
 app.post("/api/report", bodyLimit({ maxSize: 32 * 1024 }), async (c) => {
-  const body = (await c.req.json().catch(() => null)) as { lang?: string; answers?: Record<string, unknown>; startedAt?: string } | null;
-  const lang: Lang = body?.lang === "en" ? "en" : "zh";
+  const body = (await c.req.json().catch(() => null)) as { answers?: Record<string, unknown>; startedAt?: string } | null;
   const answers: Answers = {};
   for (const q of QUESTIONS) answers[q.id] = String(body?.answers?.[q.id] ?? "").slice(0, 1000);
-  if (!Object.values(answers).some((a) => a.trim())) return c.json({ error: MSG.noAnswers[lang] }, 400);
+  if (!Object.values(answers).some((a) => a.trim())) return c.json({ error: MSG.noAnswers }, 400);
   const startedAt = body?.startedAt && !Number.isNaN(Date.parse(body.startedAt)) && Date.now() - Date.parse(body.startedAt) < 3 * 3600_000 ? body.startedAt : null;
-  if (!allowed(c)) return c.json({ error: MSG.tooMany[lang] }, 429);
+  if (!allowed(c)) return c.json({ error: MSG.tooMany }, 429);
 
   const id = newId();
-  const job: Job = { state: "writing", started: Date.now(), lang };
+  const job: Job = { state: "writing", started: Date.now() };
   jobs.set(id, job);
-  checkUp(answers, lang, startedAt)
+  checkUp(answers, startedAt)
     .then((report) => {
       report.id = id;
       save(report);
@@ -95,10 +92,10 @@ app.get("/api/report/:id", (c) => {
   const job = ID_RE.test(id) ? jobs.get(id) : undefined;
   if (job) {
     const seconds = Math.round((Date.now() - job.started) / 1000);
-    if (job.state === "error") return c.json({ state: "error", seconds, error: MSG.failed[job.lang] });
+    if (job.state === "error") return c.json({ state: "error", seconds, error: MSG.failed });
     return c.json({ state: job.state, seconds });
   }
-  return load(id) ? c.json({ state: "done" }) : c.json({ error: both(MSG.notFound) }, 404);
+  return load(id) ? c.json({ state: "done" }) : c.json({ error: MSG.notFound }, 404);
 });
 
 app.get("/r/:id", (c) => {
@@ -115,10 +112,9 @@ app.get("/r/:id/pdf", async (c) => {
     pdf = await toPdf(renderReport(report));
   } catch (err) {
     console.error("[checkup] pdf failed:", (err as Error).message);
-    return c.text(both(MSG.pdfFailed), 500);
+    return c.text(MSG.pdfFailed, 500);
   }
-  const tag = report.lang === "zh" ? "AI体检报告" : "AI-checkup";
-  const name = `${tag}-${report.company.replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 40) || report.id}.pdf`;
+  const name = `AI转型诊断报告-${report.company.replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 40) || report.id}.pdf`;
   return c.body(new Uint8Array(pdf), 200, {
     "Content-Type": "application/pdf",
     "Content-Disposition": `attachment; filename="report.pdf"; filename*=UTF-8''${encodeURIComponent(name)}`,

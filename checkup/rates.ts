@@ -8,15 +8,14 @@ export const RATE_BASIS = {
   salaryYearly: SALARY_YEARLY,
   salaryMonthly: [Math.round(SALARY_YEARLY[0] / 12), Math.round(SALARY_YEARLY[1] / 12)] as const,
   salarySource: {
-    en: "National Bureau of Statistics: 2024 average wages, IT and software sector",
-    zh: "国家统计局：2024年城镇单位就业人员年平均工资（信息传输、软件和信息技术服务业）",
+    label: "国家统计局：2024年城镇单位就业人员年平均工资（信息传输、软件和信息技术服务业）",
     url: "https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html",
   },
   overhead: 2.0, // social insurance, office, tools, project management and margin on top of salary
   workdaysPerMonth: 21.75, // China's statutory monthly average of working days
   // qwen-max list price on Alibaba Cloud Model Studio (mainland China), yuan per million tokens
   modelPrice: { in: 2.4, out: 9.6 },
-  modelSource: { en: "Alibaba Cloud Model Studio price list (qwen-max)", zh: "阿里云百炼模型价格（qwen-max）", url: "https://help.aliyun.com/zh/model-studio/model-pricing" },
+  modelSource: { label: "阿里云百炼模型价格（qwen-max）", url: "https://help.aliyun.com/zh/model-studio/model-pricing" },
   hostingMonthly: [200, 600] as const, // a small cloud server plus logs and backups, yuan per month
   platformMonthly: [0, 300] as const, // no-code agent platform: free tier up to a basic paid plan (our assumption)
   teamSize: 2, // developers working on one custom agent at the same time
@@ -28,7 +27,7 @@ export function dayRate(): [number, number] {
   return [per(r.salaryMonthly[0]), per(r.salaryMonthly[1])];
 }
 
-export type Platform = "custom" | "nocode";
+export type Platform = "custom" | "nocode" | "diy";
 export type Access = "api" | "export" | "none";
 export type Complexity = "simple" | "medium" | "complex";
 export type Docs = "none" | "small" | "large";
@@ -42,6 +41,7 @@ export type Scope = {
   channels: Channel[];
   humanReview: boolean;
   runsPerMonth: number;
+  onPrem: boolean; // 数据不能出公司：在公司自己的服务器上部署开源模型
 };
 
 type Range = [number, number];
@@ -73,60 +73,39 @@ const TOKENS: Record<Complexity, { in: number; out: number }> = {
   complex: { in: 20_000, out: 2_000 },
 };
 
-const CH_EN: Record<Channel, string> = { web: "web page", wecom: "WeCom", dingtalk: "DingTalk", feishu: "Feishu", wechat: "WeChat official account", email: "email", phone: "phone line" };
-const CH_ZH: Record<Channel, string> = { web: "网页", wecom: "企业微信", dingtalk: "钉钉", feishu: "飞书", wechat: "微信公众号", email: "邮件", phone: "电话" };
-const CX_ZH: Record<Complexity, string> = { simple: "简单", medium: "中等", complex: "复杂" };
+const CH: Record<Channel, string> = { web: "网页", wecom: "企业微信", dingtalk: "钉钉", feishu: "飞书", wechat: "微信公众号", email: "邮件", phone: "电话" };
+const CX: Record<Complexity, string> = { simple: "简单", medium: "中等", complex: "复杂" };
 
 export const LABEL = {
-  en: {
-    discovery: "Workflow mapping and sample collection",
-    core: (c: Complexity) => `Agent logic and prompts (${c})`,
-    integration: (s: string, a: Access) => `Connect ${s} (${a === "api" ? "has an API" : a === "export" ? "Excel/CSV export" : "no API, screen or file automation"})`,
-    docs: (d: Docs) => `Knowledge base setup (${d === "small" ? "under 200 pages" : "200+ pages"})`,
-    channel: (c: Channel) => `Channel: ${CH_EN[c]}`,
-    review: "Human approval step",
-    tests: "Test set and evaluation",
-    pilot: "Pilot, staff training and handover",
-    ncMapping: "Workflow mapping and sample collection",
-    ncCore: (c: Complexity) => `Configure the agent on a no-code platform: prompts and workflow (${c})`,
-    ncFile: (s: string) => `Load ${s} into the platform (file upload)`,
-    ncDocs: "Upload and tidy the knowledge documents",
-    ncChannel: (c: Channel) => `Publish to ${CH_EN[c]} with the platform's built-in connector`,
-    ncTests: "Test on past cases",
-    ncTraining: "Staff training and handover",
-    model: (runs: number, c: Complexity) => `Model use: ${runs.toLocaleString("en")} runs × ${TOKENS[c].in.toLocaleString("en")} in + ${TOKENS[c].out.toLocaleString("en")} out tokens`,
-    hosting: "Hosting, logs and backups",
-    platform: "No-code platform plan",
-  },
-  zh: {
-    discovery: "梳理流程、收集样例",
-    core: (c: Complexity) => `智能体逻辑与提示词（${CX_ZH[c]}）`,
-    integration: (s: string, a: Access) => `对接${s}（${a === "api" ? "有接口" : a === "export" ? "Excel/CSV 导出" : "无接口，需界面或文件自动化"}）`,
-    docs: (d: Docs) => `知识库搭建（${d === "small" ? "200页以内" : "200页以上"}）`,
-    channel: (c: Channel) => `接入渠道：${CH_ZH[c]}`,
-    review: "人工审核环节",
-    tests: "测试集与效果评估",
-    pilot: "试运行、员工培训与交接",
-    ncMapping: "梳理流程、收集样例",
-    ncCore: (c: Complexity) => `在零代码智能体平台上配置提示词和流程（${CX_ZH[c]}）`,
-    ncFile: (s: string) => `把${s}导入平台（上传文件）`,
-    ncDocs: "上传并整理知识文档",
-    ncChannel: (c: Channel) => `用平台自带连接器发布到${CH_ZH[c]}`,
-    ncTests: "用历史案例测试",
-    ncTraining: "员工培训与交接",
-    model: (runs: number, c: Complexity) => `模型调用：每月 ${runs.toLocaleString("zh")} 次 × 输入 ${TOKENS[c].in.toLocaleString("zh")} + 输出 ${TOKENS[c].out.toLocaleString("zh")} tokens`,
-    hosting: "服务器、日志与备份",
-    platform: "零代码平台套餐",
-  },
+  discovery: "梳理业务流程、收集样例",
+  core: (c: Complexity) => `智能体逻辑和提示词（${CX[c]}）`,
+  integration: (s: string, a: Access) => `对接${s}（${a === "api" ? "有接口" : a === "export" ? "可导出Excel或CSV" : "没有接口，需要按界面或文件自动处理"}）`,
+  docs: (d: Docs) => `搭建知识库（${d === "small" ? "200页以内" : "200页以上"}）`,
+  channel: (c: Channel) => `接入${CH[c]}`,
+  review: "人工审核环节",
+  tests: "测试集和效果评估",
+  pilot: "试运行、员工培训和交接",
+  ncMapping: "梳理业务流程、收集样例",
+  ncCore: (c: Complexity) => `在零代码智能体平台上配置提示词和流程（${CX[c]}）`,
+  ncFile: (s: string) => `把${s}的数据导入平台`,
+  ncDocs: "上传并整理知识文档",
+  ncChannel: (c: Channel) => `用平台自带的连接器发布到${CH[c]}`,
+  ncTests: "用历史案例测试",
+  ncTraining: "员工培训和交接",
+  model: (runs: number, c: Complexity) => `模型调用：每月${runs.toLocaleString("en")}次，每次输入约${TOKENS[c].in.toLocaleString("en")} token、输出约${TOKENS[c].out.toLocaleString("en")} token`,
+  hosting: "服务器、日志和备份",
+  platform: "零代码平台套餐",
+  onPrem: "在公司自己的服务器上部署开源大模型并做安全设置（服务器硬件不含在内）",
+  onPremMonthly: "模型在公司自己的服务器上运行，不另付调用费",
 };
 
 const add = (a: Range, b: Range): Range => [a[0] + b[0], a[1] + b[1]];
 const round = (n: number, step: number) => Math.round(n / step) * step;
 
-function buildLines(scope: Scope, lang: "en" | "zh"): Line[] {
-  const L = LABEL[lang];
+function buildLines(scope: Scope): Line[] {
+  const L = LABEL;
   const channels = [...new Set(scope.channels)].slice(0, 3);
-  if (scope.platform === "nocode") {
+  if (scope.platform === "nocode" || scope.platform === "diy") {
     const lines: Line[] = [{ item: L.ncMapping, days: [0.5, 1] }, { item: L.ncCore(scope.complexity), days: NC_CORE[scope.complexity] }];
     for (const i of scope.integrations.slice(0, 4)) lines.push({ item: L.ncFile(i.system), days: NC_FILE });
     if (scope.knowledgeDocs !== "none") lines.push({ item: L.ncDocs, days: NC_DOCS[scope.knowledgeDocs] });
@@ -139,18 +118,22 @@ function buildLines(scope: Scope, lang: "en" | "zh"): Line[] {
   if (scope.knowledgeDocs !== "none") lines.push({ item: L.docs(scope.knowledgeDocs), days: DOCS[scope.knowledgeDocs] });
   for (const c of channels) lines.push({ item: L.channel(c), days: CHANNEL[c] });
   if (scope.humanReview) lines.push({ item: L.review, days: [1, 2] });
+  if (scope.onPrem) lines.push({ item: L.onPrem, days: [5, 8] });
   lines.push({ item: L.tests, days: [2, 3] }, { item: L.pilot, days: [2, 3] });
   return lines;
 }
 
-export function estimate(scope: Scope, lang: "en" | "zh"): Estimate {
-  const L = LABEL[lang];
-  const nocode = scope.platform === "nocode";
-  const lines = buildLines(scope, lang);
+export function estimate(scope: Scope): Estimate {
+  const L = LABEL;
+  const nocode = scope.platform !== "custom";
+  const diy = scope.platform === "diy";
+  const onPrem = scope.onPrem && !nocode;
+  const lines = buildLines({ ...scope, onPrem });
   const days = lines.reduce<Range>((sum, l) => add(sum, l.days), [0, 0]);
   const rate = dayRate();
   const step = nocode ? 500 : 1000;
-  const build: Range = [round(days[0] * rate[0], step), round(days[1] * rate[1], step)];
+  // 自己动手：公司自己的员工照步骤搭，不付开发费，人天照样列出来
+  const build: Range = diy ? [0, 0] : [round(days[0] * rate[0], step), round(days[1] * rate[1], step)];
   // custom: 2 developers in parallel, plus 1 pilot week; no-code: 1 person, the test period is in the days already
   const weeks: Range = nocode
     ? [Math.max(1, Math.ceil(days[0] / 5)), Math.max(1, Math.ceil(days[1] / 5))]
@@ -161,7 +144,7 @@ export function estimate(scope: Scope, lang: "en" | "zh"): Estimate {
   const p = RATE_BASIS.modelPrice;
   const modelCost = (runs * (t.in * p.in + t.out * p.out)) / 1_000_000;
   // low: the run count given; high: twice that, for retries, longer inputs and growth
-  const model: Range = [Math.max(1, Math.round(modelCost)), Math.max(1, Math.round(modelCost * 2))];
+  const model: Range = onPrem ? [0, 0] : [Math.max(1, Math.round(modelCost)), Math.max(1, Math.round(modelCost * 2))];
   const host: Range = nocode ? [...RATE_BASIS.platformMonthly] : [...RATE_BASIS.hostingMonthly];
   return {
     lines,
@@ -171,13 +154,13 @@ export function estimate(scope: Scope, lang: "en" | "zh"): Estimate {
     weeks,
     monthly: add(model, host),
     monthlyLines: [
-      { item: L.model(runs, scope.complexity), cost: model },
+      { item: onPrem ? L.onPremMonthly : L.model(runs, scope.complexity), cost: model },
       { item: nocode ? L.platform : L.hosting, cost: host },
     ],
   };
 }
 
-// The budget answer as an upper bound in yuan: "3万以下" → 30000, "¥30k–100k" → 100000, "5000块以内" → 5000, "还没想好" → null.
+// 预算回答里的上限（元）："3万以内" → 30000，"10万到30万" → 300000，"5000块以内" → 5000，"还没想好" → null
 export function parseBudget(text: string | undefined): number | null {
   if (!text) return null;
   const t = text.replace(/,/g, "").replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xfee0));
