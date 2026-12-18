@@ -2,7 +2,9 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { randomUUID } from "node:crypto";
+import { createCipheriv, createDecipheriv, randomBytes, randomUUID } from "node:crypto";
+import { readdirSync, rmSync, statSync } from "node:fs";
+import { numbers, renderSop } from "./sop.ts";
 import { ILLUSTRATION, sealSvg } from "./art.ts";
 import { renderCard, renderGone, renderSealed } from "./card.ts";
 import { image } from "./llm.ts";
@@ -14,19 +16,73 @@ const here = dirname(fileURLToPath(import.meta.url));
 const PUBLIC = join(here, "public");
 const TEN_YEARS_S = 10 * 365 * 24 * 3600;
 
-type Draft = { id: string; at: number; lang: Lang; name: string; userText: string; title: string; letter: string; imagePrompt: string; img?: { bytes: Buffer; mime: string }; imgJob?: Promise<boolean> };
+type Draft = { id: string; key: Buffer; at: number; lang: Lang; name: string; userText: string; title: string; letter: string; imagePrompt: string; img?: { bytes: Buffer; mime: string }; imgJob?: Promise<boolean> };
+const DRAFT_TTL_MS = 2 * 3600_000; // unsealed drafts are deleted after 2 hours
+
+// Drafts survive a server restart (the tunnel or the process can drop mid-letter), but stay unreadable on disk:
+// each draft is AES-256-GCM encrypted with its own random key, and that key lives only in the person's browser.
+function seal(key: Buffer, data: Buffer): Buffer {
+  const iv = randomBytes(12);
+  const c = createCipheriv("aes-256-gcm", key, iv);
+  const enc = Buffer.concat([c.update(data), c.final()]);
+  return Buffer.concat([iv, c.getAuthTag(), enc]);
+}
+function unseal(key: Buffer, blob: Buffer): Buffer | null {
+  try {
+    const d = createDecipheriv("aes-256-gcm", key, blob.subarray(0, 12));
+    d.setAuthTag(blob.subarray(12, 28));
+    return Buffer.concat([d.update(blob.subarray(28)), d.final()]);
+  } catch {
+    return null;
+  }
+}
 
 export function start(opts: { port: number; dataDir: string; offline?: boolean; maxImages?: number; quiet?: boolean }) {
   const store = new Store(opts.dataDir);
-  const drafts = new Map<string, Draft>(); // in memory only: nothing is written before the owner confirms
+  const drafts = new Map<string, Draft>();
+  const draftDir = join(opts.dataDir, "drafts");
+  mkdirSync(draftDir, { recursive: true });
+  const dpath = (id: string, kind: "json" | "img") => join(draftDir, `${id}.${kind}.enc`);
+  const persist = (d: Draft) => {
+    const { key, img, imgJob, ...rest } = d;
+    writeFileSync(dpath(d.id, "json"), seal(key, Buffer.from(JSON.stringify({ ...rest, imgMime: img?.mime }))), { mode: 0o600 });
+    if (img) writeFileSync(dpath(d.id, "img"), seal(key, img.bytes), { mode: 0o600 });
+  };
+  const forget = (id: string) => {
+    drafts.delete(id);
+    rmSync(dpath(id, "json"), { force: true });
+    rmSync(dpath(id, "img"), { force: true });
+  };
+  /** The draft for this id, only with the browser's key. Falls back to the encrypted copy on disk after a restart. */
+  const getDraft = (id: unknown, k: unknown): Draft | null => {
+    if (typeof id !== "string" || !/^[0-9a-f-]{36}$/.test(id) || typeof k !== "string") return null;
+    const key = Buffer.from(k, "base64url");
+    if (key.length !== 32) return null;
+    const mem = drafts.get(id);
+    if (mem) return mem.key.equals(key) ? mem : null;
+    if (!existsSync(dpath(id, "json"))) return null;
+    const plain = unseal(key, readFileSync(dpath(id, "json")));
+    if (!plain) return null;
+    const j = JSON.parse(plain.toString("utf8")) as Omit<Draft, "key" | "img" | "imgJob"> & { imgMime?: string };
+    if (Date.now() - j.at > DRAFT_TTL_MS) return forget(id), null;
+    const imgBytes = j.imgMime && existsSync(dpath(id, "img")) ? unseal(key, readFileSync(dpath(id, "img"))) : null;
+    const d: Draft = { ...j, key, img: imgBytes && j.imgMime ? { bytes: imgBytes, mime: j.imgMime } : undefined };
+    drafts.set(id, d);
+    return d;
+  };
   const countFile = join(opts.dataDir, "ai-images.json");
-  const maxImages = opts.maxImages ?? 30;
+  const maxImages = opts.maxImages ?? 600; // ≈ one event day at full use: see "Event load & cost" in the README
   const imagesUsed = () => (existsSync(countFile) ? (JSON.parse(readFileSync(countFile, "utf8")) as { count: number }).count : 0);
   mkdirSync(opts.dataDir, { recursive: true });
 
   setInterval(() => {
-    for (const [k, v] of drafts) if (Date.now() - v.at > 2 * 3600_000) drafts.delete(k);
+    sweep();
   }, 600_000).unref();
+  function sweep() {
+    for (const [k, v] of drafts) if (Date.now() - v.at > DRAFT_TTL_MS) forget(k);
+    for (const f of readdirSync(draftDir)) if (Date.now() - statSync(join(draftDir, f)).mtimeMs > DRAFT_TTL_MS) rmSync(join(draftDir, f), { force: true });
+  }
+  sweep();
 
   const server = createServer(async (req, res) => {
     const t0 = Date.now();
@@ -36,7 +92,7 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
       console.error("[capsule] error:", (err as Error).message);
       if (!res.headersSent) send(res, 500, { error: "server_error" });
     } finally {
-      if (!opts.quiet) console.log(`${req.method} ${(req.url ?? "").replace(/\/c\/[A-Za-z0-9_-]{22}/, "/c/<card>").replace(/\/api\/draft-image\/[^/?]+/, "/api/draft-image/<d>")} ${res.statusCode} ${Date.now() - t0}ms`);
+      if (!opts.quiet) console.log(`${req.method} ${(req.url ?? "").split("?")[0].replace(/\/c\/[A-Za-z0-9_-]{22}/, "/c/<card>").replace(/\/api\/draft-image\/[^/?]+/, "/api/draft-image/<d>")} ${res.statusCode} ${Date.now() - t0}ms`);
     }
   });
 
@@ -49,6 +105,8 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
     if (m === "GET" && p === "/mark.css") return file(res, "mark.css", "text/css; charset=utf-8");
     if (m === "GET" && p === "/favicon.svg") return raw(res, 200, "image/svg+xml", sealSvg(64, "i").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '));
     if (m === "GET" && p === "/art.svg") return raw(res, 200, "image/svg+xml", ILLUSTRATION.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '));
+    if (m === "GET" && (p === "/sop" || p === "/numbers")) return raw(res, 200, "text/html; charset=utf-8", renderSop(pickLang(url.searchParams.get("lang"), acceptLang(req)), p), { "Cache-Control": "no-cache" });
+    if (m === "GET" && p === "/api/numbers") return send(res, 200, numbers(pickLang(url.searchParams.get("lang"), "zh")));
     if (m === "GET" && p === "/healthz") return send(res, 200, { ok: true, imagesUsed: imagesUsed(), maxImages });
 
     // ---- chat ----
@@ -57,13 +115,7 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
       const history = cleanHistory(b.history);
       const name = cleanName(b.name);
       const lang = detectLang(userTextOf(history), b.lang === "en" ? "en" : "zh");
-      if (opts.offline) {
-        // tests: no model calls
-        const n = history.filter((t) => t.role === "user").length;
-        const reply = n === 0 ? openingQuestion(lang, name) : n >= 4 ? (lang === "zh" ? "好，收到。我这就用你自己的话起草这封信……" : "Got it. Drafting your letter in your own words…") : scriptedQuestion(lang, n);
-        return send(res, 200, { reply, done: n >= 4, lang, source: "offline" });
-      }
-      const t = await nextTurn(history, lang, name);
+      const t = await nextTurn(history, lang, name, b.skip === true, !!opts.offline);
       return send(res, 200, { ...t, lang });
     }
 
@@ -78,16 +130,20 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
         ? { ...templateLetter(history, lang, new Date().getFullYear() + YEARS, fmtDate(new Date())), source: "template" }
         : await draftLetter(history, lang, name);
       const id = randomUUID();
-      const prev = drafts.get(String(b.prevDraftId ?? ""));
+      const prev = getDraft(b.prevDraftId, b.prevDraftKey);
       // "another version" keeps the picture already made for this person: no second image from the quota
-      drafts.set(id, { id, at: Date.now(), lang, name, userText, title: d.title, letter: d.letter, imagePrompt: d.imagePrompt, img: prev?.img, imgJob: prev?.img ? undefined : prev?.imgJob?.then((ok) => { const n = drafts.get(id); if (n && prev?.img) n.img = prev.img; return ok; }) });
+      const key = randomBytes(32);
+      const nd: Draft = { id, key, at: Date.now(), lang, name, userText, title: d.title, letter: d.letter, imagePrompt: d.imagePrompt, img: prev?.img };
+      if (!prev?.img && prev?.imgJob) nd.imgJob = prev.imgJob.then((ok) => { if (prev.img) { nd.img = prev.img; persist(nd); } return ok; });
+      drafts.set(id, nd);
+      persist(nd);
       const h = highlight(d.letter, userText);
-      return send(res, 200, { draftId: id, title: d.title, letter: d.letter, segments: h.segments, ownRatio: h.ownRatio, source: d.source, lang, imagesLeft: Math.max(0, maxImages - imagesUsed()) });
+      return send(res, 200, { draftId: id, draftKey: key.toString("base64url"), title: d.title, letter: d.letter, segments: h.segments, ownRatio: h.ownRatio, source: d.source, lang, imagesLeft: Math.max(0, maxImages - imagesUsed()) });
     }
 
     if (m === "POST" && p === "/api/highlight") {
       const b = await json(req);
-      const d = drafts.get(String(b.draftId ?? ""));
+      const d = getDraft(b.draftId, b.draftKey);
       if (!d) return send(res, 410, { error: "draft_expired" });
       const h = highlight(String(b.letter ?? "").slice(0, 4000), d.userText);
       return send(res, 200, h);
@@ -95,20 +151,23 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
 
     if (m === "POST" && p === "/api/image") {
       const b = await json(req);
-      const d = drafts.get(String(b.draftId ?? ""));
+      const d = getDraft(b.draftId, b.draftKey);
       if (!d) return send(res, 410, { error: "draft_expired" });
-      if (d.img) return send(res, 200, { ok: true, url: `/api/draft-image/${d.id}` });
+      const imgUrl = `/api/draft-image/${d.id}?k=${d.key.toString("base64url")}`;
+      if (d.img) return send(res, 200, { ok: true, url: imgUrl });
       if (!d.imgJob) {
         if (opts.offline) {
           // tests: a stand-in "AI" picture (the built-in art with a cinnabar wash), no quota spent
           d.img = { bytes: Buffer.from(ILLUSTRATION.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace("</svg>", '<rect width="400" height="300" fill="#b8322a" opacity=".18"/></svg>')), mime: "image/svg+xml" };
-          return send(res, 200, { ok: true, url: `/api/draft-image/${d.id}` });
+          persist(d);
+          return send(res, 200, { ok: true, url: imgUrl });
         }
         if (imagesUsed() >= maxImages) return send(res, 200, { ok: false, reason: "quota" });
         writeFileSync(countFile, JSON.stringify({ count: imagesUsed() + 1 }));
         d.imgJob = image(imagePromptFor(d.imagePrompt))
           .then((r) => {
             d.img = { bytes: r.bytes, mime: r.mime };
+            persist(d);
             console.log(`[capsule] image ${r.model} ${r.ms}ms ${r.bytes.length}B`);
             return true;
           })
@@ -118,12 +177,12 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
           });
       }
       const ok = await d.imgJob;
-      return send(res, 200, ok ? { ok: true, url: `/api/draft-image/${d.id}` } : { ok: false, reason: "failed" });
+      return send(res, 200, ok ? { ok: true, url: imgUrl } : { ok: false, reason: "failed" });
     }
 
     let mm: RegExpMatchArray | null = p.match(/^\/api\/draft-image\/([0-9a-f-]{36})$/);
     if (m === "GET" && mm) {
-      const d = drafts.get(mm[1]);
+      const d = getDraft(mm[1], url.searchParams.get("k"));
       if (!d?.img) return send(res, 404, { error: "not_found" });
       return raw(res, 200, d.img.mime, d.img.bytes, { "Cache-Control": "private, max-age=3600" });
     }
@@ -132,7 +191,7 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
     if (m === "POST" && p === "/api/save") {
       const b = await json(req);
       if (b.confirm !== true) return send(res, 400, { error: "confirm_required" });
-      const d = drafts.get(String(b.draftId ?? ""));
+      const d = getDraft(b.draftId, b.draftKey);
       if (!d) return send(res, 410, { error: "draft_expired" });
       const pin = String(b.pin ?? "");
       if (!/^\d{4,8}$/.test(pin)) return send(res, 400, { error: "pin_invalid" });
@@ -164,25 +223,28 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
       };
       store.put(card);
       store.putImage(id, card.image!.ext, useAi ? d.img!.bytes : Buffer.from(ILLUSTRATION.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')));
-      drafts.delete(d.id); // the conversation is gone once the letter is sealed
+      forget(d.id); // the conversation and the encrypted draft are gone once the letter is sealed
       setOwnerCookie(req, res, id, ownerKey);
       return send(res, 200, { id, url: `/c/${id}` });
     }
 
     // ---- the card ----
-    mm = p.match(/^\/c\/([A-Za-z0-9_-]{22})(\/(img|unlock|lock|visibility|delete))?$/);
+    mm = p.match(/^\/c\/([A-Za-z0-9_-]{22})(\/(img|unlock|visibility|delete))?$/);
     if (mm) {
       const [, id, , action] = mm;
       const card = store.get(id);
       // display language: ?lang= (the switch on every page) > the form's lang > the language the letter was written in
-      const form = m === "POST" && (action === "unlock" || action === "lock") ? new URLSearchParams(await body(req)) : null;
+      const form = m === "POST" && action === "unlock" ? new URLSearchParams(await body(req)) : null;
       const lang: Lang = pickLang(url.searchParams.get("lang") ?? form?.get("lang"), card?.lang ?? acceptLang(req));
       if (!card) return raw(res, 404, "text/html; charset=utf-8", renderGone(lang, `/c/${id}`), privateHeaders());
       const ownerKey = cookies(req)[`mk_${id}`];
       const owner = checkOwnerKey(card, ownerKey);
 
       if (m === "GET" && !action) {
-        const html = owner || card.public ? renderCard(card, { owner, url: absUrl(req, `/c/${id}`), lang }) : renderSealed(card, { lang });
+        const e = url.searchParams.get("e"); // wrong PIN / locked, passed by the unlock redirect (Post/Redirect/Get)
+        const locked = pinLocked(id);
+        const sealedOpts = e === "locked" && locked ? { lang, error: "locked" as const, minutes: locked } : e === "pin" ? { lang, error: "pin" as const } : { lang };
+        const html = owner || card.public ? renderCard(card, { owner, url: absUrl(req, `/c/${id}`), lang, fresh: url.searchParams.get("new") === "1" }) : renderSealed(card, sealedOpts);
         return raw(res, 200, "text/html; charset=utf-8", html, privateHeaders());
       }
       if (m === "GET" && action === "img") {
@@ -195,25 +257,18 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
         const pin = form?.get("pin") ?? "";
         // no await between the lock check, the PIN check and counting the failure: parallel requests can't slip past the lock
         const locked = pinLocked(id);
-        if (locked) return raw(res, 429, "text/html; charset=utf-8", renderSealed(card, { error: "locked", minutes: locked, lang }), privateHeaders());
+        // every outcome redirects to a GET, so Back/Forward never hit "confirm form resubmission"
+        if (locked) return redirect(res, `/c/${id}?lang=${lang}&e=locked`);
         if (!/^\d{4,8}$/.test(pin) || !checkPin(card, pin)) {
           pinFailed(id);
           const l = pinLocked(id);
-          return raw(res, l ? 429 : 401, "text/html; charset=utf-8", renderSealed(card, l ? { error: "locked", minutes: l, lang } : { error: "pin", lang }), privateHeaders());
+          return redirect(res, `/c/${id}?lang=${lang}&e=${l ? "locked" : "pin"}`);
         }
         pinOk(id);
         const key = newToken(32);
         card.ownerHashes = [...card.ownerHashes, sha256(key)].slice(-20);
         store.put(card);
         setOwnerCookie(req, res, id, key);
-        return redirect(res, `/c/${id}?lang=${lang}`);
-      }
-      if (m === "POST" && action === "lock") {
-        if (owner) {
-          card.ownerHashes = card.ownerHashes.filter((h) => h !== sha256(ownerKey!));
-          store.put(card);
-        }
-        res.setHeader("Set-Cookie", `mk_${id}=; Path=/c/${id}; Max-Age=0; HttpOnly; SameSite=Lax`);
         return redirect(res, `/c/${id}?lang=${lang}`);
       }
       if (m === "POST" && action === "visibility") {
@@ -259,7 +314,7 @@ function cleanHistory(h: unknown): Turn[] {
   return h
     .filter((t) => t && (t.role === "user" || t.role === "assistant") && typeof t.content === "string")
     .slice(-12)
-    .map((t) => ({ role: t.role, content: String(t.content).slice(0, 1000) }));
+    .map((t) => ({ role: t.role, content: String(t.content).slice(0, 1000), ...(t.role === "assistant" && t.nudge === true ? { nudge: true } : {}) }));
 }
 function cleanName(n: unknown): string {
   return typeof n === "string" ? n.replace(/[<>\n\r]/g, "").trim().slice(0, 24) : "";
@@ -332,6 +387,6 @@ function file(res: ServerResponse, name: string, type: string) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT ?? 5733);
   const dataDir = process.env.CAPSULE_DATA ?? join(here, "data");
-  const s = await start({ port, dataDir, offline: process.env.CAPSULE_OFFLINE === "1", maxImages: Number(process.env.CAPSULE_MAX_IMAGES ?? 30) });
+  const s = await start({ port, dataDir, offline: process.env.CAPSULE_OFFLINE === "1", maxImages: process.env.CAPSULE_MAX_IMAGES ? Number(process.env.CAPSULE_MAX_IMAGES) : undefined });
   console.log(`Mark印 time capsule on http://localhost:${s.port}  (data: ${dataDir})`);
 }

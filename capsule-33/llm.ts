@@ -195,7 +195,7 @@ export function parseJson<T>(text: string): T {
 
 // ---- Claude Opus via the local Claude CLI: the letter drafter (demo/test runs). Grok stays the fallback. ----
 export const DRAFTER = process.env.CAPSULE_DRAFTER === "grok" ? "grok" : "claude";
-export const CLAUDE_BIN = process.env.CAPSULE_CLAUDE_BIN ?? "/home/michael/.local/bin/claude";
+const claudeBin = () => process.env.CAPSULE_CLAUDE_BIN ?? "/home/michael/.local/bin/claude"; // read per call (tests swap it)
 export const CLAUDE_MODEL = process.env.CAPSULE_CLAUDE_MODEL ?? "claude-opus-5-5";
 
 /** One-shot `claude -p` (no shell: the prompt is a single argv entry). Runs in a temp dir so no project context loads. */
@@ -203,14 +203,16 @@ export function claudeCli(prompt: string, timeoutMs = 75_000): Promise<Reply> {
   const start = Date.now();
   return new Promise((ok, fail) => {
     const child = execFile(
-      CLAUDE_BIN,
+      claudeBin(),
       ["-p", "--model", CLAUDE_MODEL, "--output-format", "json", prompt],
       { timeout: timeoutMs, killSignal: "SIGKILL", maxBuffer: 8_000_000, cwd: tmpdir() },
       (err, stdout) => {
         if (err) return fail(new Error(`claude cli: ${(err as { killed?: boolean }).killed ? `no reply in ${timeoutMs / 1000}s` : err.message.split("\n")[0]}`));
         try {
-          const j = JSON.parse(stdout) as { result?: string; is_error?: boolean; subtype?: string };
+          const j = JSON.parse(stdout) as { result?: string; is_error?: boolean; subtype?: string; total_cost_usd?: number; usage?: { input_tokens?: number; output_tokens?: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number } };
           if (j.is_error || typeof j.result !== "string" || !j.result.trim()) throw new Error(`claude cli: ${String(j.result ?? j.subtype).slice(0, 200)}`);
+          const u = j.usage ?? {};
+          console.log(`[claude] cost $${j.total_cost_usd ?? "?"} in=${u.input_tokens ?? "?"} cache_read=${u.cache_read_input_tokens ?? 0} cache_write=${u.cache_creation_input_tokens ?? 0} out=${u.output_tokens ?? "?"}`);
           ok({ text: j.result, model: CLAUDE_MODEL, ms: Date.now() - start, tries: 1 });
         } catch (e) {
           fail(e);

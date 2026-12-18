@@ -1,5 +1,6 @@
 import { sealSvg } from "./art.ts";
 import { sha256, type Card } from "./store.ts";
+import { numbers } from "./sop.ts";
 
 // Server-rendered card page: what opens when someone taps the NFC card. Works without JavaScript;
 // JS is only used for the owner's controls (public toggle, write to NFC, copy, delete).
@@ -15,12 +16,14 @@ const T = {
     opens: "开启",
     no: "No.",
     lockedTitle: "一封写给十年后的信",
-    privateNote: "这封信只有它的主人能看。",
-    pinLabel: "主人请输入开启密码",
+    numsTitle: "这些数字是什么意思？",
+    numsAll: "全部数字说明、成本测算和活动 SOP →",
+    privateNote: "这封信已封存",
+    pinLabel: "开启密码：4–8 位数字（连续输错 5 次会锁定 15 分钟）",
     open: "开启",
     wrongPin: "密码不对，再试一次。",
     lockedOut: (m: number) => `错误次数太多，请 ${m} 分钟后再试。`,
-    notMine: "不是你的卡？请把它还给主人。",
+    notMine: "是你写的？输入开启密码打开",
     daysLeft: (d: number) => (d > 0 ? `距开启还有 ${d} 天` : "已到开启的日子"),
     ownWords: (p: number) => `${p}% 是当时的原话`,
     took: (s: number) => `用时 ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`,
@@ -32,13 +35,17 @@ const T = {
     makePublicHint: "打开后，任何拿到链接或碰到这张卡的人都能看到全文。随时可以关掉。",
     confirmPublic: "公开后，任何拿到链接或碰到卡片的人都能看到全文。确定公开吗？",
     nfc: "写入 NFC 卡",
-    nfcHint: "安卓 Chrome 可直接写入；iPhone 请用「NFC Tools」等 App 写入下面的链接。",
+    nfcSimple: "复制这个链接，用任意 NFC App 写入卡片。",
+    nfcHint: "把 NFC 卡贴近手机背面，再点「写入 NFC 卡」。",
     nfcReady: "请把 NFC 卡贴近手机背面…",
     nfcDone: "已写入 NFC 卡 ✓",
     nfcNo: "此浏览器不支持网页写入 NFC，请复制链接用 NFC App 写入。",
-    copy: "复制卡片链接",
+    copy: "复制链接",
     copied: "已复制",
-    lock: "在这台手机上锁上",
+    ready: "你的卡片做好了",
+    p1: "这个链接就是你的卡片，碰一下 NFC 卡就会打开它。",
+    p2: "只有你能读。别人打开只会看到封存的封面。",
+    p3: "换了手机？打开链接，输入你的开启密码。",
     del: "删除这封信",
     confirmDel: "删除后无法恢复，卡片链接也会失效。确定删除？",
     aiArt: "AI 插画",
@@ -50,7 +57,7 @@ const T = {
     writeOwn: "写一封自己的信 →",
     switchTo: "EN",
     switchLabel: "切换到英文",
-    failed: "没成功，请检查网络后重试",
+    failed: "连接断了，没有改动。请再点一次重试。",
     nfcFail: "写入失败：请把卡贴紧手机背面再试一次",
     copyManual: "长按复制这个链接",
   },
@@ -60,12 +67,14 @@ const T = {
     opens: "Opens",
     no: "No.",
     lockedTitle: "A letter to ten years from now",
-    privateNote: "Only the owner of this card can read it.",
-    pinLabel: "Owner: enter your PIN",
+    numsTitle: "What do these numbers mean?",
+    numsAll: "All numbers, cost estimate and the event SOP →",
+    privateNote: "This letter is sealed",
+    pinLabel: "PIN: 4–8 digits (5 wrong tries lock it for 15 minutes)",
     open: "Open",
     wrongPin: "Wrong PIN, try again.",
     lockedOut: (m: number) => `Too many tries. Try again in ${m} min.`,
-    notMine: "Not your card? Please give it back to its owner.",
+    notMine: "Wrote this? Enter your PIN to open it",
     daysLeft: (d: number) => (d > 0 ? `${d} days until it opens` : "Today is the day"),
     ownWords: (p: number) => `${p}% my own words`,
     took: (s: number) => `written in ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`,
@@ -77,13 +86,17 @@ const T = {
     makePublicHint: "Anyone with the link or the card can then read it. You can turn it off any time.",
     confirmPublic: "Anyone with the link or the card will be able to read the full letter. Make it public?",
     nfc: "Write to NFC card",
-    nfcHint: "Android Chrome can write directly; on iPhone use an app like “NFC Tools” with the link below.",
+    nfcSimple: "Copy this link to write it to a card with any NFC app.",
+    nfcHint: "Hold the NFC card to the back of the phone, then tap “Write to NFC card”.",
     nfcReady: "Hold the NFC card to the back of your phone…",
     nfcDone: "Written to the NFC card ✓",
     nfcNo: "This browser can't write NFC. Copy the link and use an NFC app.",
-    copy: "Copy card link",
+    copy: "Copy link",
     copied: "Copied",
-    lock: "Lock on this phone",
+    ready: "Your card is ready",
+    p1: "This link is your card. Tapping the NFC card opens it.",
+    p2: "Only you can read it. Others see a sealed cover.",
+    p3: "On another phone, open the link and enter your PIN.",
     del: "Delete this letter",
     confirmDel: "This can't be undone and the card link will stop working. Delete?",
     aiArt: "AI illustration",
@@ -95,7 +108,7 @@ const T = {
     writeOwn: "Write your own letter →",
     switchTo: "中文",
     switchLabel: "Switch to Chinese",
-    failed: "That didn't work. Check the network and try again.",
+    failed: "Connection dropped, nothing changed. Tap again to retry.",
     nfcFail: "Couldn't write. Hold the card flat against the back of the phone and try again.",
     copyManual: "Copy this link",
   },
@@ -126,16 +139,16 @@ function face(card: Card, title: string, lang: L): string {
 }
 
 /** Language switch shown at the top of every server-rendered page. */
-function langBar(lang: L, here: string): string {
+export function langBar(lang: L, here: string): string {
   const other = lang === "zh" ? "en" : "zh";
   return `<nav class="row" style="justify-content:flex-end"><a class="lang" id="langSwitch" href="${esc(here)}?lang=${other}" hreflang="${other}" aria-label="${T[lang].switchLabel}">${T[lang].switchTo}</a></nav>`;
 }
 
-function footer(lang: L): string {
-  return `<footer class="small"><a href="/?lang=${lang}" id="writeOwn">${T[lang].writeOwn}</a><br>${T[lang].footer}</footer>`;
+export function footer(lang: L): string {
+  return `<footer class="small"><a href="/?lang=${lang}" id="writeOwn">${T[lang].writeOwn}</a> · <a href="/sop?lang=${lang}" id="sopLink">${lang === "zh" ? "活动执行 SOP" : "Event SOP"}</a><br>${T[lang].footer}</footer>`;
 }
 
-function page(lang: L, title: string, body: string): string {
+export function page(lang: L, title: string, body: string): string {
   return `<!doctype html><html lang="${lang === "zh" ? "zh-CN" : "en"}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
@@ -143,7 +156,14 @@ function page(lang: L, title: string, body: string): string {
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/mark.css"></head><body>${body}</body></html>`;
 }
 
-export function renderCard(card: Card, o: { owner: boolean; url: string; lang: L }): string {
+/** Rule 10: the numbers on this page, explained on the page. */
+function numsBox(lang: L, keys: string[]): string {
+  const t = T[lang];
+  const items = numbers(lang).filter((x) => keys.some((k) => x.n.includes(k)));
+  return `<details class="panel" id="nums"><summary style="cursor:pointer;font-weight:600">${t.numsTitle}</summary><ul class="hint" style="padding-left:18px;margin:8px 0">${items.map((x) => `<li><b>${esc(x.n)}</b>：${esc(x.what)}</li>`).join("")}</ul><a href="/sop?lang=${lang}#numbers" id="numsAll">${t.numsAll}</a></details>`;
+}
+
+export function renderCard(card: Card, o: { owner: boolean; url: string; lang: L; fresh?: boolean }): string {
   const lang = o.lang;
   const t = T[lang];
   const days = Math.ceil((new Date(card.openAt).getTime() - Date.now()) / 86_400_000);
@@ -156,13 +176,16 @@ export function renderCard(card: Card, o: { owner: boolean; url: string; lang: L
     : "";
   const owner = o.owner
     ? `<section class="panel stack" id="owner" data-id="${card.id}" data-url="${esc(o.url)}">
-  <div class="row" style="justify-content:space-between"><b>${t.yourCard}</b><span class="pill ${card.public ? "pub" : ""}" id="vis">${card.public ? t.publicOn : t.privateOn}</span></div>
+  <div class="row" style="justify-content:space-between"><b style="font-family:var(--serif);font-size:18px" id="ownerTitle">${o.fresh ? t.ready : t.yourCard}</b><span class="pill ${card.public ? "pub" : ""}" id="vis">${card.public ? t.publicOn : t.privateOn}</span></div>
+  <ol class="steps" id="steps">
+    <li>${t.p1}<div class="row" style="margin-top:8px"><button class="btn red small" id="nfc" hidden>${NFC_ICON.replace('class="nfc"', "")} ${t.nfc}</button><button class="btn ghost small" id="copy">${t.copy}</button></div>
+      <div class="hint" id="nfcHow">${t.nfcSimple}</div><div class="hint" id="nfcmsg" hidden>${t.nfcHint}</div></li>
+    <li>${t.p2}</li>
+    <li>${t.p3}</li>
+  </ol>
   <label class="row" style="justify-content:space-between;cursor:pointer;flex-wrap:nowrap"><span><b style="font-weight:600">${t.makePublic}</b><br><span class="hint">${t.makePublicHint}</span></span>
     <span class="switch"><input type="checkbox" id="pub" ${card.public ? "checked" : ""} aria-label="${t.makePublic}"><span></span></span></label>
-  <div class="row"><button class="btn red small" id="nfc">${NFC_ICON.replace('class="nfc"', "")} ${t.nfc}</button><button class="btn ghost small" id="copy">${t.copy}</button></div>
-  <div class="hint" id="nfcmsg">${t.nfcHint}</div>
-  <div class="hint" style="word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:12px">${esc(o.url)}</div>
-  <div class="row" style="justify-content:space-between"><form method="post" action="/c/${card.id}/lock"><input type="hidden" name="lang" value="${lang}"><button class="btn ghost small" id="lock">${t.lock}</button></form><button class="btn ghost small" id="del" style="color:var(--cinnabar-dk)">${t.del}</button></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn ghost small" id="del" style="color:var(--cinnabar-dk)">${t.del}</button></div>
 </section>
 <div class="toast" id="toast"></div>
 <script>
@@ -173,20 +196,26 @@ export function renderCard(card: Card, o: { owner: boolean; url: string; lang: L
   const pub = document.getElementById("pub"), vis = document.getElementById("vis");
   pub.addEventListener("change", async () => {
     if (pub.checked && !confirm(T.confirmPublic)) { pub.checked = false; return; }
-    const r = await fetch("/c/" + id + "/visibility", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ public: pub.checked }) });
+    pub.disabled = true;
+    const r = await fetch("/c/" + id + "/visibility", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ public: pub.checked }) }).catch(() => ({ ok: false }));
+    pub.disabled = false;
     if (!r.ok) { pub.checked = !pub.checked; toast(T.failed); return; }
-    const j = await r.json(); vis.textContent = j.public ? T.publicOn : T.privateOn; vis.classList.toggle("pub", j.public);
+    const j = await r.json().catch(() => ({ public: pub.checked })); vis.textContent = j.public ? T.publicOn : T.privateOn; vis.classList.toggle("pub", j.public);
   });
   document.getElementById("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(url); toast(T.copied); } catch { prompt(T.copyManual, url); } });
+  // Web NFC exists only on Android Chrome over HTTPS: show the write button there, the copy-link line everywhere else
+  if ("NDEFReader" in window) { document.getElementById("nfc").hidden = false; document.getElementById("nfcmsg").hidden = false; document.getElementById("nfcHow").hidden = true; }
   document.getElementById("nfc").addEventListener("click", async () => {
     const msg = document.getElementById("nfcmsg");
     if (!("NDEFReader" in window)) { msg.textContent = T.nfcNo; return; }
     try { msg.textContent = T.nfcReady; await new NDEFReader().write({ records: [{ recordType: "url", data: url }] }); msg.textContent = T.nfcDone; } catch (e) { msg.textContent = T.nfcFail; console.warn(e); }
   });
+  let deleting = false;
   document.getElementById("del").addEventListener("click", async () => {
-    if (!confirm(T.confirmDel)) return;
-    const r = await fetch("/c/" + id + "/delete", { method: "POST" });
-    if (r.ok) location.href = "/?deleted=1&lang=${lang}"; else toast(T.failed);
+    if (deleting || !confirm(T.confirmDel)) return;
+    deleting = true;
+    const r = await fetch("/c/" + id + "/delete", { method: "POST" }).catch(() => ({ ok: false }));
+    if (r.ok) location.replace("/?deleted=1&lang=${lang}"); else { deleting = false; toast(T.failed); }
   });
 })();
 </script>`
@@ -198,6 +227,7 @@ ${art}
 <article class="paper"><div class="letter" lang="${card.lang === "zh" ? "zh-CN" : "en"}">${paras}</div>
 <div class="sign">${esc(card.name || "")}${card.name ? "<br>" : ""}<small>${d(card.createdAt)} · ${t.writtenAt}</small><small>${t.daysLeft(days)}</small><small>${[card.ownRatio ? t.ownWords(Math.round(card.ownRatio * 100)) : "", card.durationSec ? t.took(card.durationSec) : ""].filter(Boolean).join(" · ")}</small>${sealSvg(60, "g")}</div></article>
 ${owner}
+${numsBox(lang, ["10", "%", "No.", "PIN", "3:00", "600"])}
 ${footer(lang)}
 </main>`;
   return page(lang, `${card.title} · Mark印`, body);
@@ -212,8 +242,8 @@ ${langBar(lang, `/c/${card.id}`)}
 ${face(card, t.lockedTitle, lang)}
 <section class="paper" style="text-align:center">
   <div style="display:flex;justify-content:center;margin:4px 0 10px">${sealSvg(84, "p")}</div>
-  <p style="font-family:var(--serif);font-size:19px;margin:0 0 4px">${t.privateNote}</p>
-  <p class="hint" style="margin:0 0 18px">${t.notMine}</p>
+  <h1 style="font-family:var(--serif);font-size:22px;margin:0 0 4px">${t.privateNote}</h1>
+  <p style="margin:0 0 14px;color:var(--ink-2)">${t.notMine}</p>
   <form method="post" action="/c/${card.id}/unlock" class="stack" style="text-align:left"><input type="hidden" name="lang" value="${lang}">
     <label class="hint" for="pin">${t.pinLabel}</label>
     <input class="field" id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" minlength="4" maxlength="8" required style="letter-spacing:.4em;text-align:center;font-size:20px">
@@ -221,6 +251,7 @@ ${face(card, t.lockedTitle, lang)}
     <button class="btn block" id="unlock">${t.open}</button>
   </form>
 </section>
+${numsBox(lang, ["10", "PIN", "No."])}
 ${footer(lang)}
 </main>`;
   return page(lang, `Mark印 · ${t.lockedTitle}`, body);

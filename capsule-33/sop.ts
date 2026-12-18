@@ -1,0 +1,166 @@
+import { esc, footer, langBar, page } from "./card.ts";
+
+// /sop (and /numbers): the B2B implementation SOP for the event (rule 11), the event load and per-letter cost
+// worked from the event's real schedule (rule 9), and what every number on the pages means (rule 10). zh + en.
+type L = "zh" | "en";
+type Bi = { zh: string; en: string };
+
+// ---- event model: every figure below is an assumption or a measurement, labelled as such ----
+export const EVENT = {
+  hours: 8, // 10:00–18:00, one event day (assumption; organiser confirms)
+  stations: 8, // phones/tablets at the booth (assumption)
+  minutesPerPerson: 5, // 3 min chat + ~1 min letter wait + ~1 min confirm & NFC
+  peakHours: 2, // opening hour + record-count hour at full use
+  offPeakUse: 0.5, // other hours at half use (assumption)
+};
+const perStationHour = 60 / EVENT.minutesPerPerson; // 12
+const peakPerHour = EVENT.stations * perStationHour; // 96
+const perDay = Math.round(EVENT.peakHours * peakPerHour + (EVENT.hours - EVENT.peakHours) * peakPerHour * EVENT.offPeakUse); // 480
+export const COST = {
+  claude: 0.2016, // measured: total_cost_usd of one real `claude -p` draft (in 2 + cache read 26,779 + cache write 19,390 + out 2,036 tokens)
+  grokChat: 3 * ((300 * 1.25 + 30 * 2.5) / 1_000_000), // 3 echo turns × (~300 in + ~30 out tokens) at $1.25 / $2.50 per M (published, app/server/llm.ts)
+  image: 0.07, // ASSUMPTION: xAI's published per-image price for its earlier image model; confirm grok-imagine-image on console.x.ai
+  usdCny: 7.2, // ASSUMPTION: exchange rate
+};
+const perLetter = COST.claude + COST.grokChat + COST.image;
+const perLetterWorst = 2 * COST.claude + COST.grokChat + COST.image; // a corrective redraft doubles the Claude part
+const money = (usd: number) => `$${usd.toFixed(usd < 0.01 ? 4 : 2)} ≈ ¥${(usd * COST.usdCny).toFixed(usd * COST.usdCny < 1 ? 2 : 0)}`;
+
+const SOP: { phase: Bi; when: Bi; org: Bi; us: Bi; vol: Bi; deliver: Bi; accept: Bi; dur: Bi }[] = [
+  {
+    phase: { zh: "1 启动", en: "1 Kick-off" },
+    when: { zh: "活动前 14 天", en: "D-14" },
+    org: { zh: "确认日期、时段、预计人数、工位数、品牌素材", en: "Confirm date, hours, expected people, stations, brand assets" },
+    us: { zh: "发本 SOP 和费用估算；按人数定 AI 插画上限", en: "Send this SOP and the cost estimate; set the AI-picture cap from the head count" },
+    vol: { zh: "—", en: "—" },
+    deliver: { zh: "签字的范围单", en: "Signed scope sheet" },
+    accept: { zh: "人数、时段、工位三项写进范围单", en: "Head count, hours and stations written into the scope sheet" },
+    dur: { zh: "0.5 天", en: "0.5 day" },
+  },
+  {
+    phase: { zh: "2 部署", en: "2 Set-up" },
+    when: { zh: "D-10 → D-5", en: "D-10 → D-5" },
+    org: { zh: `订购 NFC 空白卡（NTAG215，${Math.ceil(perDay * 1.1)} 张 = ${perDay} 人 + 10% 备用）并印 Mark印 卡面`, en: `Order blank NFC cards (NTAG215, ${Math.ceil(perDay * 1.1)} = ${perDay} people + 10% spare) and print the Mark印 face` },
+    us: { zh: "部署到活动 HTTPS 域名，设 PUBLIC_BASE_URL；跑单元测试 8/8、全按钮检查 128+ 项", en: "Deploy to the event HTTPS domain, set PUBLIC_BASE_URL; unit tests 8/8, every-button check all pass" },
+    vol: { zh: "—", en: "—" },
+    deliver: { zh: "线上地址 + 测试报告", en: "Live URL + test report" },
+    accept: { zh: "中英文各走一遍完整流程，均 ≤ 3 分钟", en: "One full run in zh and one in en, each ≤ 3 min" },
+    dur: { zh: "2 天", en: "2 days" },
+  },
+  {
+    phase: { zh: "3 NFC 试卡", en: "3 NFC card test" },
+    when: { zh: "D-5 → D-2", en: "D-5 → D-2" },
+    org: { zh: "确认卡面样品", en: "Approve the printed card sample" },
+    us: { zh: "写 20 张样卡：安卓 Chrome 一键写入；iPhone 用 NFC Tools 写入", en: "Write 20 sample cards: one tap on Android Chrome; NFC Tools on iPhone" },
+    vol: { zh: "两人协助碰卡测试", en: "Two volunteers help tap-test" },
+    deliver: { zh: "20 张已测样卡", en: "20 tested sample cards" },
+    accept: { zh: "20/20 张在 iPhone 和安卓上碰一下都直接打开对应卡片页", en: "20/20 cards open the right card page natively on iPhone and Android" },
+    dur: { zh: "0.5 天", en: "0.5 day" },
+  },
+  {
+    phase: { zh: "4 志愿者培训", en: "4 Volunteer briefing" },
+    when: { zh: "D-1", en: "D-1" },
+    org: { zh: `召集志愿者（每 2 个工位 1 人，共 ${EVENT.stations / 2} 人）`, en: `Recruit volunteers (1 per 2 stations, ${EVENT.stations / 2} in total)` },
+    us: { zh: "30 分钟讲解：流程、隐私话术（只有你能看）、PIN、写卡、断网时点「重试」", en: "30-min briefing: flow, privacy script (only you can read it), PIN, writing cards, tap Retry if the network drops" },
+    vol: { zh: "每人自己完整写一封", en: "Each writes one full letter" },
+    deliver: { zh: "培训签到表", en: "Briefing sign-in sheet" },
+    accept: { zh: "每位志愿者 3 分钟内完成一封并写好卡", en: "Every volunteer finishes a letter and writes a card within 3 min" },
+    dur: { zh: "0.5 天", en: "0.5 day" },
+  },
+  {
+    phase: { zh: "5 活动当天", en: "5 Event day" },
+    when: { zh: "D，10:00–18:00", en: "D, 10:00–18:00" },
+    org: { zh: "现场计数与吉尼斯见证", en: "Counting and the Guinness witness" },
+    us: { zh: "值守：每小时看 /healthz 和日志（封存数、Claude 回退率、插画用量）", en: "On call: check /healthz and the log hourly (letters sealed, Claude fallback rate, pictures used)" },
+    vol: { zh: "引导参与者、盖印后帮忙写卡", en: "Guide people, write the card after sealing" },
+    deliver: { zh: "每小时封存数记录", en: "Hourly sealed-letter log" },
+    accept: { zh: "没有一封信丢失；断网后草稿可恢复", en: "No letter lost; drafts recover after a network drop" },
+    dur: { zh: "1 天", en: "1 day" },
+  },
+  {
+    phase: { zh: "6 交接", en: "6 Handover" },
+    when: { zh: "D+1 → D+3", en: "D+1 → D+3" },
+    org: { zh: "确定十年托管方案（域名续费、数据备份保管人）", en: "Decide the 10-year hosting plan (domain renewal, who keeps the backup)" },
+    us: { zh: "只导出数量（不含信的内容）；加密备份数据目录；随机抽 10 张卡碰卡复测", en: "Export counts only (no letter contents); encrypted backup of the data dir; tap-test 10 random cards" },
+    vol: { zh: "—", en: "—" },
+    deliver: { zh: "交接单 + 加密备份", en: "Handover sheet + encrypted backup" },
+    accept: { zh: "10/10 张卡能打开；交接单签字", en: "10/10 cards open; handover sheet signed" },
+    dur: { zh: "1 天", en: "1 day" },
+  },
+];
+
+export function numbers(lang: L): { n: string; what: string }[] {
+  const zh = lang === "zh";
+  return [
+    { n: "3:00", what: zh ? "每人的目标时长（活动评分要求）。= 4 个问题 × 约 30 秒打字 + 约 1 分钟写信和确认。从点「开始写信」起算。" : "Target time per person (the event's scoring rule). = 4 questions × ~30 s typing + ~1 min for the letter and confirming. Counted from tapping Start." },
+    { n: zh ? "4 个问题" : "4 questions", what: zh ? "此刻 / 最在意 / 想问 / 最想看到的一句话。4 问是 3 分钟内答得完的上限（实测每问约 30 秒）。" : "Now / what matters / a question / one sentence. Four is the most that fits in 3 minutes (~30 s each, measured)." },
+    { n: zh ? "原话占比 %" : "own-words %", what: zh ? "信里与你回答逐字相同的片段（至少 4 个汉字或 12 个字母）的字数 ÷ 正文字数。程序逐字比对得出，不是模型自报。" : "Characters of the letter that match your answers word for word (runs of at least 4 Chinese characters or 12 letters) ÷ letter length. Measured by the program, not reported by the model." },
+    { n: "40%–75%", what: zh ? "原话占比的合格区间（我们的设定）：低于 40% 像代写，高于 75% 像照抄。超出就带着实测值重写一次。" : "Accepted own-words range (our setting): under 40% reads like a ghost-writer, over 75% like pasted answers. Outside it, the letter is redrafted once with the measured value." },
+    { n: zh ? "10 年" : "10 years", what: zh ? "开启日期 = 封存日 + 10 年（订单主题：给十年后的自己）。距开启天数 = 开启日 − 今天。" : "Opening date = sealing date + 10 years (the brief: a letter to yourself in 10 years). Days left = opening date − today." },
+    { n: zh ? "4–8 位 PIN" : "4–8 digit PIN", what: zh ? "4 位好记，8 位封顶。连续输错 5 次锁 15 分钟（我们的设定）；配合 128 位随机链接，被猜中的概率可忽略。" : "4 digits is easy to remember, 8 is the cap. 5 wrong tries lock it for 15 minutes (our setting); behind a 128-bit random link, guessing is negligible." },
+    { n: "No. 00000", what: zh ? "卡片编号 = 链接令牌 SHA-256 的前 8 位十六进制 mod 100000。只用来区分卡片，看不出链接。" : "Card number = first 8 hex digits of SHA-256(link token) mod 100000. Tells cards apart without revealing the link." },
+    { n: zh ? "20–75 秒" : "20–75 s", what: zh ? "写信时间：Claude Opus 5.5 实测 19.9–44.6 秒；超过 75 秒自动改用 Grok（约 2 秒）。" : "Letter time: Claude Opus 5.5 measured 19.9–44.6 s; after 75 s it switches to Grok (~2 s)." },
+    { n: zh ? "约 4–5 秒 / 600 张" : "~4–5 s / 600", what: zh ? `AI 插画：Grok grok-imagine-image 实测 3.9–4.8 秒。每台服务器上限 600 张（= 一天约 ${perDay} 人 + 余量，见下方测算），用完改用 Mark印 插画。` : `AI picture: Grok grok-imagine-image measured 3.9–4.8 s. Cap of 600 per server (≈ ${perDay} people a day + margin, see the estimate below); after that the Mark印 illustration is used.` },
+    { n: zh ? "2 小时" : "2 hours", what: zh ? "未封存的草稿加密暂存最多 2 小时（钥匙只在你的浏览器里），用于断线恢复，到期自动删除。" : "An unsealed draft is kept encrypted for up to 2 hours (the key is only in your browser) so a dropped connection doesn't lose it, then deleted." },
+  ];
+}
+
+export function renderSop(lang: L, here: string): string {
+  const zh = lang === "zh";
+  const T = (b: Bi) => esc(b[lang]);
+  const rows = SOP.map(
+    (s) => `<section class="panel stack" style="margin-top:12px"><div class="row" style="justify-content:space-between"><b style="font-family:var(--serif);font-size:18px">${T(s.phase)}</b><span class="pill">${T(s.when)} · ${T(s.dur)}</span></div>
+<div class="hint"><b>${zh ? "组织方" : "Organiser"}</b>：${T(s.org)}</div>
+<div class="hint"><b>${zh ? "我方" : "Our team"}</b>：${T(s.us)}</div>
+<div class="hint"><b>${zh ? "志愿者" : "Volunteers"}</b>：${T(s.vol)}</div>
+<div class="hint"><b>${zh ? "交付" : "Deliverable"}</b>：${T(s.deliver)}</div>
+<div class="hint"><b>${zh ? "验收" : "Acceptance"}</b>：${T(s.accept)}</div></section>`,
+  ).join("");
+  const load = zh
+    ? [
+        `活动时段：${EVENT.hours} 小时（10:00–18:00，一天）〔假设，组织方确认〕`,
+        `工位：${EVENT.stations} 台手机/平板〔假设〕；每人约 ${EVENT.minutesPerPerson} 分钟（对话 3 + 等信 1 + 确认与写卡 1）→ 每台每小时 ${perStationHour} 人`,
+        `高峰：开场和吉尼斯计数各 1 小时满负荷 = ${peakPerHour} 人/小时；其余 ${EVENT.hours - EVENT.peakHours} 小时按 ${EVENT.offPeakUse * 100}% 〔假设〕`,
+        `一天 ≈ ${EVENT.peakHours} × ${peakPerHour} + ${EVENT.hours - EVENT.peakHours} × ${peakPerHour * EVENT.offPeakUse} = ${perDay} 封`,
+        `高峰负载：${peakPerHour} 封/小时 ≈ ${(peakPerHour / 60).toFixed(1)} 封/分钟；Claude 写信约 25 秒 → 平均同时 ${((peakPerHour / 60) * 25 / 60).toFixed(1)} 个，按 4 个并发准备`,
+      ]
+    : [
+        `Event hours: ${EVENT.hours} (10:00–18:00, one day) [assumption; organiser confirms]`,
+        `Stations: ${EVENT.stations} phones/tablets [assumption]; ~${EVENT.minutesPerPerson} min per person (3 chat + 1 letter wait + 1 confirm & card) → ${perStationHour} people per station per hour`,
+        `Peaks: the opening hour and the Guinness count hour at full use = ${peakPerHour}/hour; the other ${EVENT.hours - EVENT.peakHours} hours at ${EVENT.offPeakUse * 100}% [assumption]`,
+        `Per day ≈ ${EVENT.peakHours} × ${peakPerHour} + ${EVENT.hours - EVENT.peakHours} × ${peakPerHour * EVENT.offPeakUse} = ${perDay} letters`,
+        `Peak load: ${peakPerHour} letters/hour ≈ ${(peakPerHour / 60).toFixed(1)}/min; a Claude draft takes ~25 s → ${((peakPerHour / 60) * 25 / 60).toFixed(1)} running on average; provision 4 in parallel`,
+      ];
+  const cost = zh
+    ? [
+        `Claude Opus 5.5 写信：${money(COST.claude)}〔实测：一次真实 claude -p 的 total_cost_usd；输入 2 + 缓存读 26,779 + 缓存写 19,390 + 输出 2,036 token，大头是 CLI 自带的上下文〕`,
+        `Grok 追问：3 次 × (约 300 输入 + 30 输出 token) × $1.25/$2.50 每百万 = ${money(COST.grokChat)}〔官方价，见 app/server/llm.ts〕`,
+        `Grok 插画：${money(COST.image)}〔假设：按 xAI 早先公布的单张价格估；grok-imagine-image 的价格需在 console.x.ai 确认〕`,
+        `每封合计 ≈ ${money(perLetter)}；若触发一次重写，最多 ${money(perLetterWorst)}〔汇率 ${COST.usdCny} 为假设〕`,
+        `一天 ${perDay} 封 ≈ ${money(perDay * perLetter)}，最坏 ${money(perDay * perLetterWorst)}`,
+        "电费：不适用。模型全部走云端 API，服务器只是一台笔记本级的 Node 进程，没有自建 GPU。",
+      ]
+    : [
+        `Claude Opus 5.5 letter: ${money(COST.claude)} [measured: total_cost_usd of one real claude -p draft; 2 in + 26,779 cache-read + 19,390 cache-write + 2,036 out tokens, mostly the CLI's own context]`,
+        `Grok chat turns: 3 × (~300 in + 30 out tokens) × $1.25/$2.50 per M = ${money(COST.grokChat)} [published price, app/server/llm.ts]`,
+        `Grok picture: ${money(COST.image)} [ASSUMPTION: xAI's earlier published per-image price; confirm grok-imagine-image on console.x.ai]`,
+        `Per letter ≈ ${money(perLetter)}; with one redraft at most ${money(perLetterWorst)} [exchange rate ${COST.usdCny} is an assumption]`,
+        `A ${perDay}-letter day ≈ ${money(perDay * perLetter)}, worst case ${money(perDay * perLetterWorst)}`,
+        "Electricity: not applicable. All models are cloud APIs and the server is one laptop-class Node process, with no self-hosted GPU.",
+      ];
+  const list = (xs: string[]) => `<ul class="hint" style="padding-left:18px;margin:6px 0">${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const nums = numbers(lang)
+    .map((x) => `<li><b>${esc(x.n)}</b>：${esc(x.what)}</li>`)
+    .join("");
+  const body = `<main class="wrap stack">
+${langBar(lang, here)}
+<h1 style="font-family:var(--serif);font-size:24px;margin:4px 0">${zh ? "Mark印 时光胶囊 · 活动执行 SOP" : "Mark印 Time Capsule · Event SOP"}</h1>
+<p class="hint">${zh ? "客户：数命SPU社区 / Mark印 活动方。角色：组织方、我方（技术）、志愿者。" : "Client: 数命SPU Community / the Mark印 event organiser. Roles: organiser, our team (tech), volunteers."}</p>
+${rows}
+<h2 style="font-family:var(--serif);font-size:20px;margin:22px 0 4px">${zh ? "活动负载测算" : "Event load"}</h2>${list(load)}
+<h2 style="font-family:var(--serif);font-size:20px;margin:22px 0 4px">${zh ? "每封信成本" : "Cost per letter"}</h2>${list(cost)}
+<h2 id="numbers" style="font-family:var(--serif);font-size:20px;margin:22px 0 4px">${zh ? "页面上每个数字的含义" : "What every number on the pages means"}</h2><ul class="hint" style="padding-left:18px;margin:6px 0">${nums}</ul>
+${footer(lang)}
+</main>`;
+  return page(lang, zh ? "Mark印 · 活动执行 SOP" : "Mark印 · Event SOP", body);
+}

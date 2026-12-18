@@ -5,7 +5,7 @@ import { chat, claudeCli, parseJson, DRAFTER, FAST, MAIN, type Msg } from "./llm
 // then measure it ourselves (highlight()) and retry or fall back to a template built only from their answers.
 
 export type Lang = "zh" | "en";
-export type Turn = { role: "user" | "assistant"; content: string };
+export type Turn = { role: "user" | "assistant"; content: string; nudge?: boolean };
 
 export const QUESTIONS = 4;
 export const YEARS = 10;
@@ -64,15 +64,82 @@ export function balanceQuotes(s: string): string {
   return s;
 }
 
-/** Next interviewer line: a short echo of one detail they just said (model) + the next scripted question.
- *  The questions are fixed so the 4-step, 3-minute plan never drifts; only the echo is generated. */
-export async function nextTurn(history: Turn[], lang: Lang, name: string): Promise<{ reply: string; done: boolean; source: string }> {
-  const answers = history.filter((t) => t.role === "user").length;
-  if (answers === 0) return { reply: openingQuestion(lang, name), done: false, source: "fixed" };
-  if (answers >= QUESTIONS)
-    return { reply: lang === "zh" ? "好，收到。我这就用你自己的话起草这封信……" : "Got it. Drafting your letter in your own words…", done: true, source: "fixed" };
+// ---------- thin answers ----------
+const GENERIC = {
+  zh: ["还好", "还行", "不知道", "没什么", "没啥", "一般", "都行", "随便", "挺好", "不清楚", "没有", "工作", "学习", "开心", "快乐", "上班", "家人", "健康", "赚钱", "好好的", "嗯", "哈哈"],
+  en: ["fine", "ok", "okay", "good", "great", "happy", "work", "working", "idk", "i don't know", "dunno", "nothing", "not sure", "school", "family", "money", "health", "yes", "no", "nah", "busy"],
+};
+const CONCRETE = {
+  zh: /\d|[一二两三四五六七八九十百千几]+[个年月天次岁点号块元斤公里]|妈|爸|爷|奶|外婆|外公|哥|姐|弟|妹|朋友|同学|同事|老师|孩子|女儿|儿子|老婆|老公|对象|男朋友|女朋友|猫|狗|在[\u4e00-\u9fff]|和[\u4e00-\u9fff]|跟[\u4e00-\u9fff]|今天|昨天|明天|早上|晚上|中午|凌晨|那天|周末|楼|家里|公司|学校|城|市|省|路|店|车|咖啡|面|饭|书|代码|手机|电脑/,
+  en: /\d|\b(mom|mum|dad|mother|father|sister|brother|wife|husband|son|daughter|kid|friend|grandma|grandpa|boss|teacher|dog|cat|today|yesterday|tonight|morning|evening|night|weekend|coffee|desk|office|home|city|street|car|train|book|phone|laptop|code)s?\b|\b(in|at|from|with) (the |my |a )?[a-z]+|[a-z] [A-Z][a-z]+/,
+};
+/** A thin answer: very short, generic, or with nothing concrete (person, place, object, number, moment).
+ *  Question 4 asks for one sentence, so only "very short or generic" counts there. */
+export function isThin(text: string, lang: Lang, question = 1): boolean {
+  const t = text.trim();
+  const bare = t.toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, " ").trim();
+  const cjk = (t.match(/[\u4e00-\u9fff]/g) ?? []).length;
+  const words = bare ? bare.split(" ").length : 0;
+  const L: Lang = cjk >= words ? "zh" : "en";
+  if (GENERIC.zh.concat(GENERIC.en).includes(bare.replace(/ /g, L === "zh" ? "" : " "))) return true;
+  const short = L === "zh" ? cjk < (question >= QUESTIONS ? 4 : 10) : words < (question >= QUESTIONS ? 3 : 6);
+  if (short) return true;
+  if (question >= QUESTIONS) return false;
+  const long = L === "zh" ? cjk >= 25 : words >= 14;
+  return !long && !CONCRETE[L].test(t);
+}
+
+export const MAX_NUDGES = 2; // per session; at most 1 per question, so the 3-minute limit holds
+
+/** What the interviewer does next. Pure: the same rules for the live server and the offline tests. */
+export function plan(history: Turn[], skip: boolean, lang: Lang): { kind: "open" | "nudge" | "next" | "done"; q: number; answered: number } {
+  const asked = history.filter((t) => t.role === "assistant" && !t.nudge).length; // the question in play (1..4)
+  if (asked === 0) return { kind: "open", q: 1, answered: 0 };
+  const q = Math.min(asked, QUESTIONS);
+  const nudges = history.filter((t) => t.role === "assistant" && t.nudge).length;
+  const last = history[history.length - 1];
+  const lastAssistant = [...history].reverse().find((t) => t.role === "assistant");
+  const moveOn = () => (q >= QUESTIONS ? { kind: "done" as const, q, answered: QUESTIONS } : { kind: "next" as const, q: q + 1, answered: q });
+  if (skip || !last || last.role !== "user" || lastAssistant?.nudge) return moveOn(); // skipped, or answered the nudge: never nag twice
+  if (nudges < MAX_NUDGES && isThin(last.content, lang, q)) return { kind: "nudge", q, answered: q - 1 };
+  return moveOn();
+}
+
+const NUDGE: Record<Lang, { any: string; last: string }> = {
+  zh: { any: "能说一个具体的画面吗？比如那天在哪、和谁、手边有什么？", last: "这句话能再具体一点吗？比如想提醒自己哪件事、哪个人？" },
+  en: { any: "Can you give me one concrete moment? Where were you, who was there?", last: "Could that sentence be a little more specific? Which thing or person do you want to remember?" },
+};
+
+function nudgePrompt(lang: Lang): string {
+  return lang === "zh"
+    ? "你是时光胶囊现场的引导员。对方的回答比较笼统。用一句温暖、简短（不超过 30 个字）的话，请TA补充一个具体画面：在哪、和谁、什么东西、哪个时刻。可以带一个很小的例子。只问一个问题，不评价，不说教。只输出这句话。"
+    : "You are the guide at a time-capsule booth. Their answer was vague. In one warm, short sentence (max 22 words), ask for one concrete detail: where, who, what object, which moment. You may give a tiny example. One question only, no judging. Output only that sentence.";
+}
+
+export type TurnResult = { reply: string; done: boolean; source: string; nudge: boolean; answered: number };
+
+/** Next interviewer line: a nudge for a thin answer, or a short echo of one detail (model) + the next scripted question.
+ *  The questions are fixed so the 4-step, 3-minute plan never drifts; only the echo / nudge wording is generated. */
+export async function nextTurn(history: Turn[], lang: Lang, name: string, skip = false, offline = false): Promise<TurnResult> {
+  const pl = plan(history, skip, lang);
+  if (pl.kind === "open") return { reply: openingQuestion(lang, name), done: false, source: "fixed", nudge: false, answered: 0 };
+  if (pl.kind === "done")
+    return { reply: lang === "zh" ? "好，收到。我这就用你自己的话起草这封信……" : "Got it. Drafting your letter in your own words…", done: true, source: "fixed", nudge: false, answered: QUESTIONS };
   const last = [...history].reverse().find((t) => t.role === "user")?.content ?? "";
-  const question = SCRIPTED[lang][answers];
+  if (pl.kind === "nudge") {
+    const fixed = pl.q >= QUESTIONS ? NUDGE[lang].last : NUDGE[lang].any;
+    if (offline) return { reply: fixed, done: false, source: "fixed", nudge: true, answered: pl.answered };
+    try {
+      const r = await chat([{ role: "system", content: nudgePrompt(lang) }, { role: "user", content: last.slice(0, 600) }], { models: [FAST, MAIN], maxTokens: 80, timeoutMs: 8_000 });
+      const line = balanceQuotes(r.text.trim().split("\n")[0].trim());
+      const ok = line && line.length <= 90 && /[?？]$/.test(line);
+      return { reply: ok ? line : fixed, done: false, source: ok ? r.model : "fixed", nudge: true, answered: pl.answered };
+    } catch {
+      return { reply: fixed, done: false, source: "fixed", nudge: true, answered: pl.answered };
+    }
+  }
+  const question = SCRIPTED[lang][pl.q - 1];
+  if (offline || skip) return { reply: question, done: false, source: offline ? "offline" : "scripted", nudge: false, answered: pl.answered };
   try {
     const r = await chat(
       [
@@ -83,9 +150,9 @@ export async function nextTurn(history: Turn[], lang: Lang, name: string): Promi
     );
     let echo = balanceQuotes(r.text.trim().split("\n")[0].replace(/^["“「]|["”」]$/g, "").trim());
     if (/[?？]$/.test(echo) || echo.length > 60) echo = ""; // the echo must not be a second question or an essay
-    return { reply: echo ? `${echo}\n${question}` : question, done: false, source: echo ? r.model : "scripted" };
+    return { reply: echo ? `${echo}\n${question}` : question, done: false, source: echo ? r.model : "scripted", nudge: false, answered: pl.answered };
   } catch {
-    return { reply: question, done: false, source: "scripted" };
+    return { reply: question, done: false, source: "scripted", nudge: false, answered: pl.answered };
   }
 }
 
@@ -94,12 +161,41 @@ export async function nextTurn(history: Turn[], lang: Lang, name: string): Promi
 const BANNED = [
   "被这个世界温柔以待", "温柔以待", "不忘初心", "勿忘初心", "初心不改", "岁月静好", "最好的自己", "未来可期", "星辰大海", "时光荏苒", "光阴似箭",
   "愿你出走半生", "归来仍是少年", "加油哦", "前程似锦", "一切都会好起来", "人生没有白走的路", "做自己的光",
+  "不负韶华", "感恩遇见", "诗和远方", "愿你历经千帆", "历经千帆", "所有的美好", "勇敢追梦", "追逐梦想", "永远年轻", "永远热泪盈眶", "保持热爱", "奔赴山海", "山海可平", "未来的你一定", "相信自己", "你值得", "做更好的自己", "人间值得", "万事胜意", "平安喜乐",
   "best version of yourself", "follow your dreams", "the best is yet to come", "everything happens for a reason", "stay true to yourself", "reach for the stars",
+  "the journey", "chase your dreams", "you've got this", "never give up", "believe in yourself", "stay strong", "the sky's the limit", "cherish every moment",
+  "life is a journey", "make every day count", "be kind to yourself", "you deserve", "all the best", "keep shining", "dream big",
 ];
 
-export function bannedIn(text: string): string[] {
+/** Greeting-card phrases in the letter, unless the person used the phrase themselves. */
+export function bannedIn(text: string, userText = ""): string[] {
   const low = text.toLowerCase();
-  return BANNED.filter((b) => low.includes(b.toLowerCase()));
+  const said = userText.toLowerCase();
+  return BANNED.filter((b) => low.includes(b.toLowerCase()) && !said.includes(b.toLowerCase()));
+}
+
+// ---------- invented details ----------
+const PEOPLE: string[][] = [
+  ["妈", "妈妈", "母亲", "老妈", "mom", "mum", "mother"], ["爸", "爸爸", "父亲", "老爸", "dad", "father"], ["奶奶", "grandma", "grandmother"], ["爷爷", "grandpa", "grandfather"],
+  ["外婆", "姥姥"], ["外公", "姥爷"], ["哥", "哥哥", "brother"], ["姐", "姐姐", "sister"], ["弟", "弟弟"], ["妹", "妹妹"], ["女儿", "daughter"], ["儿子", "son"],
+  ["老婆", "妻子", "wife"], ["老公", "丈夫", "husband"], ["男朋友", "boyfriend"], ["女朋友", "girlfriend"], ["孩子", "kid", "kids", "child", "children"],
+  ["同事", "colleague", "coworker"], ["老师", "teacher"], ["朋友", "friend", "friends"], ["猫", "cat"], ["狗", "dog"],
+];
+const PLACE_ZH = /[\u4e00-\u9fff]{2,6}?(?:市|省|县|区|路|街|大学|中学|小学|公园|机场|车站|医院|咖啡馆|餐厅|海边|山|湖|岛|村|镇)/g;
+
+/** Concrete details in the letter that the person never gave: people, places, names, numbers. Heuristic, no NLP. */
+export function inventedIn(letter: string, userText: string, lang: Lang, now = new Date()): string[] {
+  const out = new Set<string>();
+  const said = userText.toLowerCase();
+  const body = letter.replace(/^(致|To|Dear)[^\n]*\n/, "");
+  const hasWord = (s: string, w: string) => (/^[a-z]+$/.test(w) ? new RegExp(`\\b${w}\\b`, "i").test(s) : s.includes(w));
+  for (const g of PEOPLE) if (g.some((w) => hasWord(body, w)) && !g.some((w) => hasWord(said, w))) out.add(g.find((w) => hasWord(body, w))!);
+  const okNums = new Set([String(now.getFullYear()), String(now.getFullYear() + YEARS), String(YEARS), String(now.getMonth() + 1), String(now.getDate())]);
+  for (const n of body.match(/\d+/g) ?? []) if (!okNums.has(n) && !said.includes(n)) out.add(n);
+  for (const m of body.match(PLACE_ZH) ?? []) if (!said.includes(m.slice(-4)) && !said.includes(m.slice(-3)) && !said.includes(m.slice(-2))) out.add(m);
+  // capitalised names / places in the middle of a sentence (Lily, Wuhan): must be in the answers
+  for (const m of body.matchAll(/(?<=[a-z,] )([A-Z][a-z]{2,})/g)) if (!said.includes(m[1].toLowerCase()) && !["I", "Mark"].includes(m[1])) out.add(m[1]);
+  return [...out];
 }
 
 export type Segment = { text: string; own: boolean };
@@ -125,6 +221,8 @@ export function highlight(letter: string, userText: string): { segments: Segment
     }
     let len = 0;
     while (len < MAX && i + len < letter.length && letter[i + len] !== "\n" && corpus.includes(letter.slice(i, i + len + 1))) len++;
+    const hi = (k: number) => { const c = letter.charCodeAt(k); return c >= 0xd800 && c <= 0xdbff; };
+    if (len > 0 && hi(i + len - 1)) len--; // don't end inside an emoji
     const piece = letter.slice(i, i + len);
     const cjk = (piece.match(/[一-鿿]/g) ?? []).length;
     const ok = !PUNCT.test(piece) && (CJK.test(piece) ? cjk >= 4 : piece.trim().length >= 12);
@@ -135,7 +233,7 @@ export function highlight(letter: string, userText: string): { segments: Segment
       own += piece.replace(/\s/g, "").length;
       i += len;
     } else {
-      const step = Math.max(1, len);
+      const step = Math.max(hi(i) ? 2 : 1, len);
       plain += letter.slice(i, i + step);
       i += step;
     }
@@ -145,7 +243,7 @@ export function highlight(letter: string, userText: string): { segments: Segment
   return { segments: segs, ownRatio: Math.min(1, own / body) };
 }
 
-export type Draft = { title: string; letter: string; imagePrompt: string; source: string; ownRatio: number; banned: string[]; tries: number };
+export type Draft = { title: string; letter: string; imagePrompt: string; source: string; ownRatio: number; banned: string[]; invented: string[]; tries: number };
 
 export function fmtDate(d: Date): string {
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
@@ -215,45 +313,56 @@ export async function draftLetter(history: Turn[], lang: Lang, name: string, now
   ];
   let tries = 0;
   let best: Draft | null = null;
-  const score = (x: Draft) => x.banned.length * 10 + Math.abs(x.ownRatio - 0.55);
+  const score = (x: Draft) => (x.banned.length + x.invented.length) * 10 + Math.abs(x.ownRatio - 0.55);
   const consider = (text: string, model: string): Draft => {
     const j = parseJson<{ title?: string; letter?: string; image_prompt?: string }>(text);
     const letter = (j.letter ?? "").replace(/\r/g, "").trim();
     if (letter.length < 40) throw new Error("letter too short");
     const { ownRatio } = highlight(letter, userText);
-    const d: Draft = { title: (j.title ?? "").trim().slice(0, 40), letter, imagePrompt: (j.image_prompt ?? "").trim().slice(0, 600), source: model, ownRatio, banned: bannedIn(letter), tries };
+    const d: Draft = { title: (j.title ?? "").trim().slice(0, 40), letter, imagePrompt: (j.image_prompt ?? "").trim().slice(0, 600), source: model, ownRatio, banned: bannedIn(letter, userText), invented: inventedIn(letter, userText, lang, now), tries };
     if (!best || score(d) < score(best)) best = d;
     return d;
   };
-  const good = (d: Draft) => d.banned.length === 0 && d.ownRatio >= 0.35 && d.ownRatio <= 0.85;
-  // 1) Claude Opus (local CLI), 45 s. 2) Grok, with one feedback round. 3) the template.
+  // target band for "their own words": 40–75% (below reads like a ghost-writer, above like pasted answers)
+  const good = (d: Draft) => d.banned.length === 0 && d.invented.length === 0 && d.ownRatio >= 0.4 && d.ownRatio <= 0.75;
+  const fix = (d: Draft) => {
+    const pct = Math.round(d.ownRatio * 100);
+    return lang === "zh"
+      ? `\n\n你上一版信如下：\n${d.letter}\n\n不合格：程序逐字比对，原话占比 ${pct}%，要求 40%～75%。${d.banned.length ? `还出现了套话「${d.banned.join("、")}」。` : ""}${d.invented.length ? `信里出现了TA没说过的细节「${d.invented.join("、")}」，删掉或换成TA说过的。` : ""}${d.ownRatio < 0.4 ? "你改写得太多了：请把TA的关键短语一字不改地放回信里（每处 4～15 字，至少 6 处）。" : d.ownRatio > 0.75 ? "你照抄得太多了：请用你自己的短句串起来，只保留关键短语。" : ""}保持信的结构，重写，同样只输出 JSON。`
+      : `\n\nYour previous letter:\n${d.letter}\n\nRejected: measured word for word, ${pct}% is their exact words; required 40–75%.${d.banned.length ? ` Platitudes: "${d.banned.join('", "')}".` : ""}${d.invented.length ? ` Details they never gave: "${d.invented.join('", "')}"; remove them or use what they said.` : ""} ${d.ownRatio < 0.4 ? "You paraphrased too much: put their key phrases back word for word (3–12 words each, at least 6)." : d.ownRatio > 0.75 ? "You copied too much: connect with your own short sentences and keep only key phrases." : ""} Keep the letter structure, rewrite, JSON only.`;
+  };
+  // 1) Claude Opus (local CLI) + one corrective redraft that states the measured %. 2) Grok, same. 3) the template.
+  // Everything fits in 85 s: the public URL goes through a Cloudflare tunnel that cuts requests at 100 s.
+  const deadline = Date.now() + Number(process.env.CAPSULE_DRAFT_TOTAL_MS ?? 85_000);
+  const left = () => deadline - Date.now();
   if (DRAFTER === "claude") {
-    tries++;
-    try {
-      const r = await claudeCli(`${msgs[0].content}\n\n${lang === "zh" ? "对话：" : "Conversation:"}\n${convo}`, Number(process.env.CAPSULE_DRAFT_MS ?? 75_000));
-      const d = consider(r.text, r.model);
-      console.log(`[draft] ${r.model} ${r.ms}ms own=${Math.round(d.ownRatio * 100)}%`);
-      if (good(d)) return d;
-    } catch (err) {
-      console.warn(`[draft] claude failed, falling back to Grok: ${(err as Error).message}`);
+    const base = `${msgs[0].content}\n\n${lang === "zh" ? "对话：" : "Conversation:"}\n${convo}`;
+    let prev: Draft | null = null;
+    for (let round = 0; round < 2; round++) {
+      tries++;
+      try {
+        if (prev && left() < 25_000) break; // no time for a redraft; Grok gets the rest
+        const r = await claudeCli(prev ? base + fix(prev) : base, Math.min(Number(process.env.CAPSULE_DRAFT_MS ?? 75_000), left() - 8_000));
+        const d = consider(r.text, r.model);
+        console.log(`[draft] ${r.model} round ${round + 1} ${r.ms}ms own=${Math.round(d.ownRatio * 100)}%`);
+        if (good(d)) return d;
+        prev = d;
+      } catch (err) {
+        console.warn(`[draft] claude failed, falling back to Grok: ${(err as Error).message}`);
+        break;
+      }
     }
   }
   for (const models of [[MAIN, FAST], [FAST, MAIN]]) {
     tries++;
     try {
-      const r = await chat(msgs, { models, maxTokens: 1200, timeoutMs: 30_000, json: true });
+      if (left() < 3_000) break;
+      const r = await chat(msgs, { models, maxTokens: 1200, timeoutMs: Math.min(30_000, left() - 1_000), json: true });
       const d = consider(r.text, r.model);
-      const { ownRatio, banned } = d;
-      if (good(d)) return d;
+            if (good(d)) return d;
       // tell the second attempt exactly what was wrong
       msgs.push({ role: "assistant", content: r.text });
-      msgs.push({
-        role: "user",
-        content:
-          lang === "zh"
-            ? `不合格：${banned.length ? `出现了套话「${banned.join("、")}」；` : ""}原话占比 ${Math.round(ownRatio * 100)}%（要在 40%～75%）。${ownRatio > 0.85 ? "你只是把回答堆在一起了，请写成一封对“你”说话的信，用自己的短句串起来。" : "请更多地一字不改地用TA的原话。"}重写，同样只输出 JSON。`
-            : `Not good enough: ${banned.length ? `platitudes "${banned.join('", "')}"; ` : ""}${Math.round(ownRatio * 100)}% is their exact words (need 40–75%). ${ownRatio > 0.85 ? "You just pasted their answers; write a letter that talks to \"you\" and connects them with your own short sentences." : "Use more of their exact words."} Rewrite. JSON only.`,
-      });
+      msgs.push({ role: "user", content: fix(d).trim() });
     } catch (err) {
       console.warn(`[draft] attempt ${tries} failed: ${(err as Error).message}`);
     }
@@ -262,7 +371,7 @@ export async function draftLetter(history: Turn[], lang: Lang, name: string, now
   if (b && b.banned.length === 0 && b.ownRatio >= 0.2) return b; // a pasted-but-honest letter beats the template
   const t = templateLetter(history, lang, year, today);
   const { ownRatio } = highlight(t.letter, userText);
-  return { ...t, imagePrompt: b?.imagePrompt ?? "", source: "template", ownRatio, banned: [], tries };
+  return { ...t, imagePrompt: b?.imagePrompt ?? "", source: "template", ownRatio, banned: [], invented: [], tries };
 }
 
 export function imagePromptFor(p: string): string {
