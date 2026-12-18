@@ -9,6 +9,27 @@ import { generateShop, type Shop } from "./lib/generate.ts";
 import { answer, type Lang } from "./lib/agent.ts";
 import { getShop, saveShop, samples, logQuestion, questionsOf, ROOT } from "./lib/store.ts";
 import { transcribe, SttError, STT_MAX_BYTES } from "./lib/stt.ts";
+import { dashboard, exportXlsx, type Filters } from "./lib/admin.ts";
+import { readOptions } from "./lib/generate.ts";
+
+// The market organiser's PIN for /admin. Set ADMIN_PIN in the environment; the demo default is 2026.
+const ADMIN_PIN = process.env.ADMIN_PIN ?? "2026";
+const pinFails = new Map<string, number[]>();
+function pinOk(req: IncomingMessage, pin: unknown): "ok" | "bad" | "locked" {
+  const ip = clientIp(req), now = Date.now();
+  const fails = (pinFails.get(ip) ?? []).filter((t) => now - t < 60_000);
+  if (fails.length >= 5) return "locked";
+  const a = Buffer.from(String(pin ?? "")), b = Buffer.from(ADMIN_PIN);
+  if (a.length === b.length && timingSafeEqual(a, b)) return "ok";
+  fails.push(now); pinFails.set(ip, fails);
+  if (pinFails.size > 5000) pinFails.delete(pinFails.keys().next().value!);
+  return "bad";
+}
+const readFilters = (b: any): Filters => ({
+  from: /^\d{4}-\d{2}-\d{2}$/.test(b.from ?? "") ? b.from : undefined, to: /^\d{4}-\d{2}-\d{2}$/.test(b.to ?? "") ? b.to : undefined,
+  category: typeof b.category === "string" && b.category ? b.category.slice(0, 20) : undefined,
+  status: ["needs-owner", "ok", "quiet"].includes(b.status) ? b.status : undefined, includeTest: b.includeTest === true,
+});
 
 // Speech-to-text limits: per visitor IP at most 8 recordings a minute, and at most 2 transcriptions at once.
 const sttHits = new Map<string, number[]>();
@@ -91,6 +112,7 @@ const server = createServer(async (req, res) => {
   try {
     if (req.method === "GET") {
       if (p === "/") return send(res, 200, page("index.html", { samples: samples().map((s) => ({ id: s.id, name: s.name, tagline: s.tagline, emoji: s.emoji, liveMs: s.liveMs, genMs: s.genMs, products: s.products.length })) }), TYPES[".html"]);
+      if (p === "/admin") return send(res, 200, page("admin.html"), TYPES[".html"]);
       if (p === "/new") return send(res, 200, page("new.html", { base: BASE }), TYPES[".html"]);
       if (p === "/sop") {
         const f = join(ROOT, "eval", "results.json");
@@ -145,10 +167,11 @@ const server = createServer(async (req, res) => {
         const g = await generateShop(sentences);
         if (!g.products.length) return err(res, 422, "没听到具体商品，请在第二句说出卖什么、多少钱。", "No products heard — please say what you sell and the prices in sentence 2.");
         const id = randomBytes(4).toString("hex");
-        const shop: Shop = { ...g, id, extraFacts: [], createdAt: new Date().toISOString(), liveMs: null, ownerKey: randomBytes(8).toString("hex") };
+        const test = b.test === true || req.headers["x-stall-test"] === "1";
+        const shop: Shop = { ...g, id, extraFacts: [], createdAt: new Date().toISOString(), liveMs: null, ownerKey: randomBytes(8).toString("hex"), options: readOptions(b.options), ...(test ? { test: true } : {}) };
         saveShop(shop);
         console.log(`shop ${id} live, model ${shop.model}, ${shop.genMs} ms`);
-        return json(res, 200, { id, url: shopUrl(id), path: `/s/${id}`, ownerKey: shop.ownerKey, name: shop.name, genMs: shop.genMs, check: shop.check });
+        return json(res, 200, { id, url: shopUrl(id), path: `/s/${id}`, ownerKey: shop.ownerKey, name: shop.name, genMs: shop.genMs, check: shop.check, options: shop.options });
       }
       if (p === "/api/stt") {
         const ip = clientIp(req), now = Date.now();
@@ -173,7 +196,30 @@ const server = createServer(async (req, res) => {
           throw e;
         } finally { sttBusy--; }
       }
-      let m = p.match(/^\/api\/shops\/([a-z0-9-]+)\/live$/);
+      // Change a choice and rebuild from the same three sentences: same link, same QR code, owner key required.
+      let m = p.match(/^\/api\/shops\/([a-z0-9-]+)\/regenerate$/);
+      if (m) {
+        const s = getShop(m[1]);
+        const b = await body(req);
+        if (!ownerOk(s, b.k)) return err(res, 403, "只有摊主能重新生成", "Owner only");
+        const g = await generateShop(s.sentences);
+        if (!g.products.length) return err(res, 422, "没听到具体商品，请重新说第二句。", "No products heard — please redo sentence 2.");
+        const next: Shop = { ...s, ...g, options: readOptions(b.options), extraFacts: s.extraFacts, id: s.id, ownerKey: s.ownerKey, createdAt: s.createdAt, liveMs: s.liveMs };
+        saveShop(next);
+        console.log(`shop ${s.id} rebuilt, model ${next.model}, ${next.genMs} ms`);
+        return json(res, 200, { id: s.id, url: shopUrl(s.id), path: `/s/${s.id}`, ownerKey: s.ownerKey, name: next.name, genMs: next.genMs, check: next.check, options: next.options, liveMs: s.liveMs });
+      }
+      if (p === "/api/admin/stats" || p === "/api/admin/export") {
+        const b = await body(req);
+        const ok = pinOk(req, b.pin);
+        if (ok === "locked") return err(res, 429, "PIN 错误次数太多，请一分钟后再试。", "Too many wrong PINs — try again in a minute.");
+        if (ok === "bad") return err(res, 403, "PIN 不对。", "Wrong PIN.");
+        const f = readFilters(b);
+        if (p === "/api/admin/stats") return json(res, 200, dashboard(f));
+        res.writeHead(200, { "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "content-disposition": `attachment; filename="stalls-${new Date().toISOString().slice(0, 10)}.xlsx"`, "cache-control": "no-store" });
+        return res.end(await exportXlsx(f));
+      }
+      m = p.match(/^\/api\/shops\/([a-z0-9-]+)\/live$/);
       if (m) {
         const s = getShop(m[1]);
         const b = await body(req);
@@ -192,7 +238,7 @@ const server = createServer(async (req, res) => {
         const q = String(b.q ?? "").trim().slice(0, 500);
         if (!q) return err(res, 400, "请先输入问题。", "Please type a question first.");
         const r = await answer(s, q, b.lang === "en" ? "en" : ("zh" as Lang));
-        logQuestion(s.id, { q, ...r });
+        logQuestion(s.id, { q, ...r, ...(req.headers["x-stall-test"] === "1" ? { test: true } : {}) });
         return json(res, 200, r);
       }
       m = p.match(/^\/api\/shops\/([a-z0-9-]+)\/facts$/);

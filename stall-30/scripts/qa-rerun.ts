@@ -28,7 +28,7 @@ const created: Record<string, any> = {};
 const cardClaims: string[] = [];
 const zhEnglish: string[] = [];
 await Promise.all(shops.map(async (x: any) => {
-  const r = await fetch(BASE + "/api/shops", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sentences: x.s }) });
+  const r = await fetch(BASE + "/api/shops", { method: "POST", headers: { "content-type": "application/json", "x-stall-test": "1" }, body: JSON.stringify({ sentences: x.s }) });
   const j: any = await r.json();
   if (!j.id) { console.log("FAILED to create", x.tag, JSON.stringify(j)); return; }
   const shop = (await (await fetch(`${BASE}/api/shops/${j.id}`)).json()).shop;
@@ -41,7 +41,7 @@ for (const [tag, qs] of Object.entries(questions) as [string, string[]][]) {
   const id = created[tag]?.id;
   if (!id) continue;
   await Promise.all(qs.map(async (q) => {
-    const r: any = await (await fetch(`${BASE}/api/shops/${id}/ask`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q }) })).json();
+    const r: any = await (await fetch(`${BASE}/api/shops/${id}/ask`, { method: "POST", headers: { "content-type": "application/json", "x-stall-test": "1" }, body: JSON.stringify({ q }) })).json();
     after.push({ tag, id, q, known: r.known, answer: r.answer });
   }));
 }

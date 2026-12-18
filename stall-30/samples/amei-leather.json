@@ -116,5 +116,10 @@
   "extraFacts": [],
   "createdAt": "2026-12-18T05:13:02.077Z",
   "liveMs": 12177,
-  "sample": true
+  "sample": true,
+  "options": {
+    "cards": "illustrated",
+    "lang": "bi",
+    "tone": "brief"
+  }
 }

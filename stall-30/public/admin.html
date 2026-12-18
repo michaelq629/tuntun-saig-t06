@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>市集管理后台 · Organiser dashboard</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏮%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<!--DATA-->
+<header class="top"><div class="wrap">
+  <a class="brand" href="/" data-act="home"><span class="dot">店</span><span data-i="brand"></span></a>
+  <button id="logout" class="hidden"></button>
+  <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
+</div></header>
+<main class="wrap" id="main">
+  <section id="login" class="card stack" style="max-width:460px;margin:28px auto">
+    <h1 id="loginTitle" style="margin:0"></h1>
+    <p class="small" id="loginWhy"></p>
+    <form id="loginForm" class="stack" autocomplete="off">
+      <label class="small" for="pin" id="pinLabel"></label>
+      <input type="password" id="pin" inputmode="numeric" maxlength="12" style="font-size:20px;padding:10px 12px;border:1px solid var(--line);border-radius:12px">
+      <p class="tiny" id="pinHint"></p>
+      <div class="err hidden" id="loginErr" role="alert"></div>
+      <button type="submit" class="primary big" id="enter"></button>
+    </form>
+  </section>
+  <section id="dash" class="hidden stack"></section>
+</main>
+<script src="/i18n.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const L = (zh, en) => (I18N.lang === "zh" ? zh : en);
+const store = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch {} } };
+const day = (d) => new Date(d.getTime() + 8 * 3600_000).toISOString().slice(0, 10);
+let pin = store.get("adminPin"), data = null, open = new Set(), busy = false;
+const f = { from: day(new Date(Date.now() - 29 * 86400_000)), to: day(new Date()), category: "", status: "", includeTest: false };
+
+function loginText() {
+  $("loginTitle").textContent = L("市集管理后台", "Organiser dashboard");
+  $("loginWhy").textContent = L("给市集方（数命SPU社区）看全部摊位：有多少摊位在线、游客问了多少、多少问题在等摊主回答，并能导出 Excel。", "For the market organiser: every stall at a glance — how many are live, how many visitor questions, how many wait for the owner — with an Excel export.");
+  $("pinLabel").textContent = L("市集方 PIN", "Organiser PIN");
+  $("pinHint").textContent = L("演示版 PIN 是 2026（正式使用时由市集方在服务器上设置）。", "Demo PIN: 2026 (in real use the organiser sets it on the server).");
+  $("enter").textContent = L("进入后台", "Open dashboard");
+  $("logout").textContent = L("退出", "Sign out");
+}
+async function api(path, body) {
+  const r = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pin, ...f, ...body }) });
+  if (!r.ok) { const e = await r.json().catch(() => ({})); throw Object.assign(new Error("api"), { status: r.status, msg: e.error }); }
+  return r;
+}
+async function load() {
+  busy = true;
+  try {
+    data = await (await api("/api/admin/stats")).json();
+    $("login").classList.add("hidden"); $("dash").classList.remove("hidden"); $("logout").classList.remove("hidden");
+    render();
+  } catch (e) {
+    if (e.status === 403 || e.status === 429) { store.set("adminPin", null); pin = null; $("dash").classList.add("hidden"); $("login").classList.remove("hidden"); $("logout").classList.add("hidden"); showErr(e.msg ? I18N.pick(e.msg) : L("PIN 不对。", "Wrong PIN.")); }
+    else showErr(L("网络出错了，请再试一次。", "Network error — please try again."));
+  } finally { busy = false; }
+}
+function showErr(m) { $("loginErr").textContent = m; $("loginErr").classList.remove("hidden"); }
+const pct = (x) => (x == null ? "—" : `${Math.round(x * 100)}%`);
+const STATUS = { "needs-owner": ["等摊主回答", "Needs owner"], ok: ["正常", "OK"], quiet: ["暂无提问", "No questions"] };
+function render() {
+  if (!data) return;
+  const h = data.head;
+  const kpi = (n, label, how) => `<div class="card kpi"><b>${n}</b><span class="small">${label}</span><br><span class="tiny">${how}</span></div>`;
+  $("dash").innerHTML = `
+    <h1 style="margin-bottom:0">${L("市集管理后台", "Organiser dashboard")}</h1>
+    <p class="small" style="margin-top:4px">${L(`日期范围 ${f.from} 至 ${f.to}（北京时间）。数字都按下面的筛选条件计算。`, `Dates ${f.from} to ${f.to} (China time). Every number follows the filters below.`)}</p>
+    <form class="card filters" id="filters">
+      <label>${L("开始日期", "From")}<input type="date" id="fFrom" value="${f.from}"></label>
+      <label>${L("结束日期", "To")}<input type="date" id="fTo" value="${f.to}"></label>
+      <label>${L("类别", "Category")}<select id="fCat"><option value="">${L("全部", "All")}</option>${data.categories.map((c) => `<option value="${c.id}"${f.category === c.id ? " selected" : ""}>${L(c.name[0], c.name[1])}</option>`).join("")}</select></label>
+      <label>${L("状态", "Status")}<select id="fStatus"><option value="">${L("全部", "All")}</option>${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${f.status === k ? " selected" : ""}>${L(v[0], v[1])}</option>`).join("")}</select></label>
+      <label style="display:flex;gap:6px;align-items:center;min-height:40px"><input type="checkbox" id="fTest"${f.includeTest ? " checked" : ""}> ${L("包括测试摊位", "Include test stalls")}</label>
+      <button type="submit" class="primary" id="apply">${L("应用筛选", "Apply filters")}</button>
+      <button type="button" id="export">${L("导出 Excel", "Export Excel")}</button>
+    </form>
+    <div class="kpis">
+      ${kpi(h.shops, L("在线摊位", "Stalls live"), L("按筛选，现在能打开的摊位页", "Stall pages that open now"))}
+      ${kpi(h.products, L("商品", "Products"), L("这些摊位的商品卡总数", "Product cards on those stalls"))}
+      ${kpi(h.questionsToday, L("今天游客提问", "Visitor questions today"), L(`北京时间 ${h.today}`, `${h.today}, China time`))}
+      ${kpi(pct(h.answeredPct), L("直接答上", "Answered"), L(`日期范围内 ${h.questions} 个提问中，按摊主的话答上的比例；其余 ${pct(h.askOwnerPct)} 请游客当面问摊主`, `Of ${h.questions} questions in range, the share answered from the owner's facts; the other ${pct(h.askOwnerPct)} were told to ask the owner`))}
+      ${kpi(h.waiting, L("等摊主回答", "Waiting for owners"), L("游客问过、摊主还没补答的问题（同一问题算一次）", "Distinct questions owners haven't answered yet"))}
+      ${kpi(h.redLine, L("红线拦截", "Red-line blocks"), L("开店时删掉的夸大内容，加上拒绝替摊主确认夸大说法的回答", "Hype removed at build time, plus answers that refused to confirm a boast"))}
+    </div>
+    <div class="card scroll"><table id="stalls">
+      <tr><th>${L("摊位", "Stall")}</th><th>${L("类别", "Category")}</th><th>${L("状态", "Status")}</th><th>${L("商品", "Products")}</th><th>${L("提问", "Questions")}</th><th>${L("直接答上", "Answered")}</th><th>${L("等摊主回答", "Waiting")}</th><th>${L("红线拦截", "Red-line")}</th><th></th></tr>
+      ${data.rows.length ? data.rows.map((r) => `
+      <tr><td><a href="/s/${r.id}" data-act="stall-page">${escHtml(I18N.pick(r.name))}</a>${r.sample ? ` <span class="pill">${L("示例", "sample")}</span>` : ""}${r.test ? ` <span class="pill">${L("测试", "test")}</span>` : ""}</td>
+        <td>${L(r.categoryName[0], r.categoryName[1])}</td><td><span class="pill ${r.status === "needs-owner" ? "bad" : r.status === "ok" ? "ok" : ""}">${L(...STATUS[r.status])}</span></td>
+        <td>${r.products}</td><td>${r.questions}</td><td>${pct(r.answeredPct)}</td><td>${r.waiting}</td><td>${r.redLine}</td>
+        <td><button type="button" data-drill="${r.id}">${open.has(r.id) ? L("收起", "Hide") : L("看问题", "Questions")}</button></td></tr>
+      ${open.has(r.id) ? `<tr class="drill"><td colspan="9"><b class="small">${L("等摊主回答的问题", "Questions waiting for the owner")}</b>${r.waitingList.length ? `<ul class="small">${r.waitingList.map((q) => `<li>${escHtml(q.q)} <span class="tiny">${q.at.slice(0, 16).replace("T", " ")}</span></li>`).join("")}</ul>` : `<p class="small">${L("没有等待回答的问题。", "No questions waiting.")}</p>`}
+        <p class="tiny">${L(`开店时删掉的夸大或编造内容 ${r.builtBlocks} 处；拒绝替摊主确认夸大说法的回答 ${r.answerBlocks} 个。摊主的私人链接不在这里显示。`, `Hype or invented content removed at build time: ${r.builtBlocks}; answers that refused to confirm a boast: ${r.answerBlocks}. Owners' private links are never shown here.`)}</p></td></tr>` : ""}`).join("") : `<tr><td colspan="9" class="small">${L("没有符合筛选的摊位。", "No stalls match the filters.")}</td></tr>`}
+    </table></div>
+    <p class="tiny">${L("“测试摊位”是自动测试和演示教程做出来的店，默认不算进数字。", "“Test stalls” were made by automated tests and the guided tour; they are left out of the numbers by default.")}</p>`;
+  $("filters").addEventListener("submit", (e) => { e.preventDefault(); f.from = $("fFrom").value; f.to = $("fTo").value; f.category = $("fCat").value; f.status = $("fStatus").value; f.includeTest = $("fTest").checked; open.clear(); load(); });
+  $("export").addEventListener("click", exportXlsx);
+  document.querySelectorAll("[data-drill]").forEach((b) => b.addEventListener("click", () => { const id = b.dataset.drill; open.has(id) ? open.delete(id) : open.add(id); render(); }));
+}
+async function exportXlsx() {
+  try {
+    const blob = await (await api("/api/admin/export")).blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = `stalls-${f.from}-${f.to}.xlsx`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    toast(L("已导出 Excel", "Excel exported"));
+  } catch { toast(L("导出失败，请再试一次。", "Export failed — please try again.")); }
+}
+$("loginForm").addEventListener("submit", (e) => { e.preventDefault(); if (busy) return; $("loginErr").classList.add("hidden"); pin = $("pin").value.trim(); store.set("adminPin", pin); load(); });
+$("logout").addEventListener("click", () => { store.set("adminPin", null); pin = null; data = null; $("dash").classList.add("hidden"); $("login").classList.remove("hidden"); $("logout").classList.add("hidden"); $("pin").value = ""; });
+I18N.init();
+loginText();
+document.addEventListener("langchange", () => { loginText(); render(); if (!$("loginErr").classList.contains("hidden")) $("loginErr").textContent = L("PIN 不对。", "Wrong PIN."); });
+if (pin) load();
+</script>
+</body>
+</html>

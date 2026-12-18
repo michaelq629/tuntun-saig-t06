@@ -3,7 +3,7 @@
 // with nothing left to tap (dead end), or leaving the site.
 //   BASE=https://stall-t06.besafr.app CLICKS=300 SEED=7 node --import tsx stall-30/scripts/monkey.ts
 import { devices, type Page } from "playwright-core";
-import { launch } from "./browser.ts";
+import { launch, testContext } from "./browser.ts";
 
 const BASE = process.env.BASE ?? "http://localhost:5730";
 const CLICKS = Number(process.env.CLICKS ?? 300);
@@ -18,7 +18,7 @@ const fail = (s: string) => { failed++; fails.push(s); };
 const browser = await launch();
 const summary: string[] = [];
 for (const lang of ["zh", "en"]) {
-  const ctx = await browser.newContext({ ...devices["iPhone 13"], viewport: { width: 390, height: 844 }, locale: lang === "zh" ? "zh-CN" : "en-US", acceptDownloads: true });
+  const ctx = await testContext(browser, { ...devices["iPhone 13"], viewport: { width: 390, height: 844 }, locale: lang === "zh" ? "zh-CN" : "en-US", acceptDownloads: true });
   await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
   const page: Page = await ctx.newPage();
   // Stub speech-to-text so random mic taps don't queue work on the shared Whisper server.

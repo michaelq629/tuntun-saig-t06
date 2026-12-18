@@ -137,3 +137,48 @@ body.has-composer main { padding-bottom: calc(var(--composer-h, 76px) + 24px); }
 .shophead + h2 { margin-top: 16px; }
 .foot { padding-bottom: 28px; }
 .foot a { display: flex; align-items: center; min-height: 44px; padding: 4px 0; } /* tap targets that never overlap */
+
+/* Guided tour */
+.tour-ring { position: fixed; z-index: 60; border: 3px solid #f6c453; border-radius: 16px; box-shadow: 0 0 0 9999px rgba(20, 12, 4, .45); pointer-events: none; transition: all .15s ease; }
+.tour-tip { position: fixed; z-index: 61; box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+.tour-tip .row button { min-height: 38px; }
+
+/* Choices before building */
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button { min-height: 38px; padding: 6px 14px; }
+.seg button[aria-pressed=true] { background: var(--brick); color: #fff; border-color: var(--brick); }
+.choice { display: grid; gap: 4px; }
+details summary { cursor: pointer; color: var(--brick); min-height: 32px; display: flex; align-items: center; }
+
+/* Simple (text-only) product cards */
+.prod.simple .body { padding-top: 12px; }
+.art .ill { position: absolute; right: 8px; bottom: 6px; font-size: 11px; color: var(--muted); background: rgba(255,255,255,.75); padding: 1px 6px; border-radius: 999px; }
+.prod .art { position: relative; }
+
+/* Admin */
+.kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.kpi b { display: block; font-size: 26px; line-height: 1.1; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.filters label { display: grid; gap: 2px; font-size: 13px; color: var(--muted); }
+.filters input, .filters select { font: inherit; font-size: 15px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; min-height: 40px; }
+tr.drill td { background: #fbf3e4; }
+
+/* Mac / wide screens: use the width, two columns where it helps (rule 16) */
+@media (min-width: 1024px) {
+  .wrap { max-width: 1120px; padding-left: 24px; padding-right: 24px; }
+  .wrap.narrow { max-width: 760px; }
+  h1 { font-size: 34px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 32px; align-items: start; }
+  .cols.home { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+  .col-side.sticky { position: sticky; top: 84px; }
+  .products { grid-template-columns: repeat(3, 1fr); }
+  .kpis { grid-template-columns: repeat(6, 1fr); }
+  .ready-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .ready-grid > #qrCard { grid-column: 2; grid-row: 1 / span 4; }
+  .ready-grid > * + * { margin-top: 0 !important; }
+  /* On a wide screen the question box sits inside the chat panel (moved there by shop.html). */
+  body.shop .chat .composer { position: static; transform: none !important; border: 0; border-top: 1px solid var(--line); box-shadow: none; padding: 10px 0 0; background: transparent; backdrop-filter: none; }
+  body.shop .chat .composer > * { max-width: none; }
+  body.shop.has-composer main { padding-bottom: 40px; }
+  body.shop .chat .log { max-height: calc(100vh - 420px); min-height: 120px; overflow-y: auto; }
+}

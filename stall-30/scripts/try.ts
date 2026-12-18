@@ -3,14 +3,14 @@
 //   BASE=https://stall-t06.besafr.app node --import tsx stall-30/scripts/try.ts "句1" "句2" "句3"
 import { devices } from "playwright-core";
 import { join } from "node:path";
-import { launch } from "./browser.ts";
+import { launch, testContext } from "./browser.ts";
 import { ROOT } from "../lib/store.ts";
 
 const BASE = process.env.BASE ?? "http://localhost:5730";
 const s = process.argv.slice(2, 5);
 const lang = /[㐀-鿿]/.test(s.join("")) ? "zh" : "en";
 const browser = await launch();
-const ctx = await browser.newContext({ ...devices["iPhone 13"], viewport: { width: 390, height: 844 }, locale: lang === "zh" ? "zh-CN" : "en-US" });
+const ctx = await testContext(browser, { ...devices["iPhone 13"], viewport: { width: 390, height: 844 }, locale: lang === "zh" ? "zh-CN" : "en-US" });
 const page = await ctx.newPage();
 let apiBody = "";
 page.on("response", async (r) => { if (r.url().endsWith("/api/shops") && r.request().method() === "POST") apiBody = await r.text(); });

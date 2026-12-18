@@ -15,6 +15,8 @@
   <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
 </div></header>
 <main class="wrap">
+  <div class="cols">
+  <div class="col-main">
   <section class="shophead">
     <div class="em" id="emoji" aria-hidden="true"></div>
     <div><h1 id="name"></h1><p class="small" id="tagline"></p></div>
@@ -35,6 +37,8 @@
     <ul class="card" id="notes" style="padding-left:30px"></ul>
   </section>
 
+  </div>
+  <div class="col-side sticky">
   <section class="card chat" id="chat" style="margin-top:22px">
     <h2 style="margin-top:0" data-i="chatTitle"></h2>
     <p class="tiny" data-i="chatNote"></p>
@@ -48,6 +52,8 @@
     <div id="ownerList" class="stack"></div>
     <button type="button" id="ownerRefresh" data-i="refresh"></button>
   </section>
+  </div>
+  </div>
 
   <footer class="stack">
     <p class="tiny"><span id="liveLine"></span> <span data-i="hypeFooter"></span></p>
@@ -77,6 +83,7 @@
 </dialog>
 
 <script src="/i18n.js"></script>
+<script src="/tour.js"></script>
 <script>
 const D = pageData();
 const S = D.shop;
@@ -97,9 +104,10 @@ function render() {
   const rows = [["📍", "loc", S.location], ["🕑", "hours", S.hours], ["💳", "pay", S.payment], ["☎️", "contact", S.contact]]
     .filter(([, , v]) => I18N.pick(v));
   $("info").innerHTML = rows.map(([ic, k, v]) => `<li><span>${ic}</span><span><b>${t(k)}</b>　${p(v)}</span></li>`).join("");
+  const ill = (S.options?.cards ?? "illustrated") === "illustrated";
   $("products").innerHTML = S.products.map((x, i) => `
-    <article class="card prod">
-      <div class="art" style="background:${TINTS[i % TINTS.length]}" aria-hidden="true">${escHtml(x.emoji || S.emoji || "🛍️")}</div>
+    <article class="card prod${ill ? "" : " simple"}">
+      ${ill ? `<div class="art" style="background:${TINTS[i % TINTS.length]}"><span aria-hidden="true">${escHtml(x.emoji || S.emoji || "🛍️")}</span><span class="ill">${t("ill")}</span></div>` : ""}
       <div class="body">
         <h3>${p(x.name)}</h3>
         ${x.price != null
@@ -123,6 +131,11 @@ function render() {
 let asking = false, follow = true, lastY = window.scrollY;
 const composer = $("composer");
 pinToKeyboard(composer);
+// Wide screens: the question box goes inside the chat panel, next to the products; phones keep it pinned at the bottom.
+const wide = window.matchMedia("(min-width: 1024px)");
+const placeComposer = () => { if (wide.matches) $("chat").appendChild(composer); else if (composer.parentElement !== document.body) document.body.insertBefore(composer, $("qrDialog")); };
+placeComposer();
+wide.addEventListener("change", placeComposer);
 window.addEventListener("scroll", () => {
   if (programmaticScroll) { programmaticScroll = false; lastY = window.scrollY; return; }
   if (window.scrollY < lastY - 4) follow = false;
@@ -146,6 +159,8 @@ async function ask(q, fromInput) {
     wait.textContent = data.answer;
     wait.className = "bubble bot" + (data.known ? "" : " no");
     wait.dataset.known = String(data.known);
+    if (window.matchMedia("(min-width: 1024px)").matches) $("log").scrollTop = $("log").scrollHeight;
+    if (TOUR.get() === 5) setTimeout(() => TOUR.show(6), 100);
     if (data.known === false && D.owner) loadOwner();
   } catch (e) {
     wait.textContent = t("askErr"); wait.className = "bubble bot no"; wait.dataset.known = "error";
@@ -177,7 +192,7 @@ $("qrDialog").addEventListener("click", (e) => { if (e.target === $("qrDialog"))
 // New questions are appended and answered ones removed; a form someone is typing in is never re-rendered.
 async function loadOwner() {
   if (!D.owner) return;
-  if (!$("owner").dataset.moved) { document.querySelector("main").prepend($("owner")); $("owner").dataset.moved = "1"; }
+  if (!$("owner").dataset.moved) { document.querySelector(".col-side").prepend($("owner")); $("owner").dataset.moved = "1"; }
   $("owner").classList.remove("hidden");
   let qs;
   try {
@@ -217,7 +232,12 @@ function emptyState() {
 }
 $("ownerRefresh").addEventListener("click", loadOwner);
 
+document.body.classList.add("shop");
+// The owner chose "Chinese only": the page stays in Chinese and has no language switch.
+if (S.options?.lang === "zh") { document.querySelectorAll("[data-act=lang]").forEach((b) => b.remove()); try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])lang=en/, "$1lang=zh")); } catch {} }
+window.tourHooks = { prefill() { if (!$("q").value) $("q").value = document.querySelector("#chips [data-ask]")?.dataset.ask || (I18N.lang === "zh" ? "都多少钱？" : "Prices?"); } };
 I18N.init();
+if (S.options?.lang === "zh" && I18N.lang !== "zh") { I18N.lang = "zh"; I18N.apply(); }
 render();
 loadOwner();
 if (new URLSearchParams(location.search).get("ask")) {
@@ -226,6 +246,7 @@ if (new URLSearchParams(location.search).get("ask")) {
   $("q").focus();
 }
 document.addEventListener("langchange", render);
+TOUR.init();
 </script>
 </body>
 </html>

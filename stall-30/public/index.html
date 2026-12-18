@@ -11,25 +11,34 @@
 <!--DATA-->
 <header class="top"><div class="wrap">
   <a class="brand" href="/" data-act="home"><span class="dot">店</span><span data-i="brand"></span></a>
+  <button data-act="tour" data-i="tourBtn"></button>
   <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
 </div></header>
 <main class="wrap">
+  <div class="cols home">
+  <div>
   <h1 class="hero-h" data-i="heroTitle"></h1>
   <p data-i="heroSub"></p>
   <a class="btn primary big" href="/new" data-act="start" data-i="startCta"></a>
   <p class="small how" data-i="how"></p>
+  </div>
+  <div>
 
   <h2 data-i="samplesTitle"></h2>
   <p class="small" data-i="samplesNote"></p>
   <div class="shoplist" id="samples"></div>
   <p class="tiny" data-i="liveExplain"></p>
+  </div>
+  </div>
 
   <footer class="foot">
     <a href="/sop" data-act="sop" data-i="linkSop"></a>
     <a href="/eval" data-act="eval" data-i="linkEval"></a>
+    <a href="/admin" data-act="admin" data-i="linkAdmin"></a>
   </footer>
 </main>
 <script src="/i18n.js"></script>
+<script src="/tour.js"></script>
 <script>
 const D = pageData();
 function render() {
@@ -48,6 +57,7 @@ function render() {
 I18N.init();
 render();
 document.addEventListener("langchange", render);
+TOUR.init();
 </script>
 </body>
 </html>

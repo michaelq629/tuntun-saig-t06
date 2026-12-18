@@ -4,7 +4,7 @@
 import { devices } from "playwright-core";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { launch } from "./browser.ts";
+import { launch, testContext } from "./browser.ts";
 import { ROOT } from "../lib/store.ts";
 
 const BASE = process.env.BASE ?? "http://localhost:5730";
@@ -14,7 +14,7 @@ const browser = await launch();
 let n = 0;
 for (const s of samples) {
   n++;
-  const ctx = await browser.newContext({ ...devices["iPhone 13"], viewport: { width: 390, height: 844 }, locale: s.lang === "zh" ? "zh-CN" : "en-US" });
+  const ctx = await testContext(browser, { ...devices["iPhone 13"], viewport: { width: 390, height: 844 }, locale: s.lang === "zh" ? "zh-CN" : "en-US" });
   const page = await ctx.newPage();
   await page.goto(`${BASE}/s/${s.slug}?lang=${s.lang}`);
   await page.locator("#q").fill(ASK[s.slug]);
@@ -27,8 +27,8 @@ for (const s of samples) {
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
   await page.setViewportSize({ width: 390, height: h });
   await page.waitForTimeout(300);
-  const file = join(ROOT, "shots", `${n}-${s.slug}.png`);
-  await page.screenshot({ path: file });
+  const file = join(ROOT, "shots", `${n}-${s.slug}.jpg`);
+  await page.screenshot({ path: file, type: "jpeg", quality: 75 });
   console.log(file, "|", ASK[s.slug], "→", reply);
   await ctx.close();
 }

@@ -11,9 +11,10 @@
 <!--DATA-->
 <header class="top"><div class="wrap">
   <a class="brand" href="/" data-act="home"><span class="dot">店</span><span data-i="brand"></span></a>
+  <button data-act="tour" data-i="tourBtn"></button>
   <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
 </div></header>
-<main class="wrap">
+<main class="wrap narrow">
   <h1 data-i="newTitle"></h1>
   <p class="small" data-i="newIntro"></p>
   <section class="card stack hidden" id="lastShop" aria-live="polite"></section>
@@ -23,6 +24,7 @@
   </div>
 
   <form id="form" class="stack" autocomplete="off" novalidate>
+    <div class="stack" id="boxes">
     <div class="card q">
       <label for="s1" data-i="q1"></label>
       <textarea id="s1" maxlength="400" data-i-ph="q1ph"></textarea>
@@ -38,10 +40,12 @@
       <textarea id="s3" maxlength="400" data-i-ph="q3ph"></textarea>
       <div class="row"><button type="button" class="mic" data-mic="s3" data-i="mic"></button><span class="tiny micmsg" id="m-s3" role="status"></span></div>
     </div>
+    </div>
     <div class="row">
       <button type="button" id="example" data-i="fillExample"></button>
       <button type="button" id="clear" class="ghost" data-i="clear"></button>
     </div>
+    <section class="card stack" id="choices"></section>
     <div class="composer" id="composer">
       <div class="err hidden" id="err" role="alert"></div>
       <div class="hidden" id="progress" aria-live="polite">
@@ -59,12 +63,37 @@
   <section class="hidden stack" id="result" aria-live="polite"></section>
 </main>
 <script src="/i18n.js"></script>
+<script src="/tour.js"></script>
 <script>
 const EXAMPLES = [
   ["我叫阿梅，在黎黄陂路市集17号摊位，卖自己手工缝的牛皮小物，我家皮具是整条街最好的。", "卡包38块，钥匙扣25块，零钱包45块，都可以现场免费刻名字缩写。", "每周五到周日下午两点到晚上九点出摊，微信支付宝都行，下雨天不出摊。"],
   ["I'm Lin, a printmaker at stall 32 of the Lihuangpi Road market; I sell my own risograph prints of Hankou's old buildings.", "A5 prints are 30 yuan, A3 prints 80 yuan, postcards 10 yuan each or 3 for 25.", "Open Friday to Sunday 3pm to 9pm, WeChat Pay or Alipay, and I can roll prints in a tube for travel."],
 ];
 const ids = ["s1", "s2", "s3"];
+// Choices that shape the shop (rule 13): defaults picked; tone sits behind "More options".
+const OPTS = [
+  { key: "cards", label: "optCards", vals: [["simple", "optCardsSimple", "optCardsSimpleHelp"], ["illustrated", "optCardsIll", "optCardsIllHelp"]] },
+  { key: "lang", label: "optLang", vals: [["bi", "optLangBi", "optLangBiHelp"], ["zh", "optLangZh", "optLangZhHelp"]] },
+  { key: "tone", label: "optTone", more: true, vals: [["brief", "optToneBrief", "optToneBriefHelp"], ["friendly", "optToneFriendly", "optToneFriendlyHelp"]] },
+];
+let opts = { cards: "simple", lang: "bi", tone: "brief" };
+function choicesHtml(prefix, o, open) {
+  const one = (c) => `<div class="choice"><span class="small"><b>${t(c.label)}</b></span>
+    <div class="seg" role="group" aria-label="${escHtml(t(c.label))}">${c.vals.map(([v, k]) => `<button type="button" data-opt="${c.key}" data-val="${v}" data-scope="${prefix}" aria-pressed="${o[c.key] === v}">${t(k)}</button>`).join("")}</div>
+    <span class="tiny">${t(c.vals.find(([v]) => v === o[c.key])[2])}</span></div>`;
+  return OPTS.filter((c) => !c.more).map(one).join("") + `<details${open ? " open" : ""} data-more="${prefix}"><summary data-act="more-${prefix}">${t("moreOpts")}</summary>${OPTS.filter((c) => c.more).map(one).join("")}</details>`;
+}
+function renderChoices() {
+  const open = document.querySelector("details[data-more=build]")?.open;
+  $("choices").innerHTML = `<p class="small" style="margin:0"><b>${t("getTitle")}</b> ${t("getWhat")}</p>` + choicesHtml("build", opts, open);
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-opt]");
+  if (!b) return;
+  if (b.dataset.scope === "build") { opts[b.dataset.opt] = b.dataset.val; renderChoices(); }
+  else { regenOpts[b.dataset.opt] = b.dataset.val; renderRegen(); }
+});
+let regenOpts = null;
 const $ = (id) => document.getElementById(id);
 let startedAt = null, tick = null, busy = false, exampleIdx = 0, result = null, lastServerErr = null;
 
@@ -100,6 +129,10 @@ function resetTimer() {
 
 ids.forEach((i) => $(i).addEventListener("input", () => { startTimer(); saveDraft(); }));
 
+window.tourHooks = {
+  fillSample() { if (ids.every((i) => $(i).value.trim())) return; EXAMPLES[I18N.lang === "en" ? 1 : 0].forEach((v, i) => ($(ids[i]).value = v)); startTimer(); saveDraft(); },
+  toShop() { if (result) { TOUR.set(5); location.href = `${result.path}?ask=1&lang=${I18N.lang}`; } },
+};
 $("example").addEventListener("click", () => {
   const order = I18N.lang === "en" ? [1, 0] : [0, 1];
   const ex = EXAMPLES[order[exampleIdx++ % EXAMPLES.length]];
@@ -180,7 +213,7 @@ $("form").addEventListener("submit", async (ev) => {
   const btn = $("create"); btn.disabled = true; btn.dataset.i = "creating"; btn.textContent = t("creating");
   const mark = progress(true);
   try {
-    const r = await fetch("/api/shops", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sentences }) });
+    const r = await fetch("/api/shops", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sentences, options: opts, test: TOUR.get() > 0 }) });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw Object.assign(new Error("server"), { server: data.error });
     mark(4);
@@ -200,6 +233,7 @@ $("form").addEventListener("submit", async (ev) => {
     document.querySelectorAll("[data-i=newTitle], [data-i=newIntro]").forEach((e) => e.classList.add("hidden"));
     document.body.classList.remove("has-composer");
     renderResult();
+    if (TOUR.get() === 4) setTimeout(() => TOUR.show(4), 50);
     // The result starts at the top of the screen: title, measured time and QR without scrolling.
     programmaticScroll = true;
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -217,44 +251,70 @@ function renderResult() {
   const r = result, el = $("result");
   const removed = r.check.removed || [];
   const boasts = r.check.ownerBoasts || [];
+  if (!regenOpts) regenOpts = { ...(r.options || opts) };
   el.innerHTML = `
     <h1 style="margin-bottom:0">🎉 ${t("readyTitle")}</h1>
     <p class="small" style="margin-top:4px"><b>${t("measured")} <span id="liveTime">${clock(r.liveMs)}</span></b>
       <span class="pill ${r.liveMs <= 600000 ? "ok" : "bad"}">${r.liveMs <= 600000 ? t("within10") : t("over10")}</span><br>
       <span class="tiny">${t("measuredExplain")} ${(r.genMs / 1000).toFixed(1)} ${t("sec")}${I18N.lang === "zh" ? "。" : "."}</span></p>
-
-    <div class="card stack">
-      <h2 style="margin:0">${t("step1")}</h2>
-      <a class="btn primary big" href="${r.path}" data-act="open-shop">${t("step1btn")}</a>
+    <div class="ready-grid stack">
+      <div class="card stack">
+        <h2 style="margin:0">${t("step1")}</h2>
+        <a class="btn primary big" href="${r.path}" data-act="open-shop">${t("step1btn")}</a>
+      </div>
+      <div class="card stack" id="qrCard">
+        <h2 style="margin:0">${t("step2")}</h2>
+        <p class="small">${t("qrWhy")}</p>
+        <img class="qr big" src="/qr/${r.id}.svg" alt="QR" id="qrimg">
+        <p class="tiny" style="text-align:center;word-break:break-all" id="shopUrl">${escHtml(r.url)}</p>
+        <a class="btn primary big" href="/qr/${r.id}.png" download="shop-${r.id}-qr.png" data-act="download">${t("downloadQr")}</a>
+        <button type="button" id="copy">${t("copyLink")}</button>
+      </div>
+      <div class="card stack">
+        <h2 style="margin:0">${t("step3")}</h2>
+        <p class="small">${t("step3why")}</p>
+        <a class="btn big" href="${r.path}?ask=1" data-act="try-ask">${t("step3btn")}</a>
+      </div>
+      <div class="card stack note" id="ownerCard">
+        <p class="small">${t("ownerWhy")}</p>
+        <a class="btn" href="${r.path}?owner=${r.ownerKey}" data-act="owner">${t("ownerPage")}</a>
+      </div>
+      <div class="card stack" id="regen"></div>
     </div>
-
-    <div class="card stack">
-      <h2 style="margin:0">${t("step2")}</h2>
-      <p class="small">${t("qrWhy")}</p>
-      <img class="qr big" src="/qr/${r.id}.svg" alt="QR" id="qrimg">
-      <p class="tiny" style="text-align:center;word-break:break-all" id="shopUrl">${escHtml(r.url)}</p>
-      <a class="btn primary big" href="/qr/${r.id}.png" download="shop-${r.id}-qr.png" data-act="download">${t("downloadQr")}</a>
-      <button type="button" id="copy">${t("copyLink")}</button>
-    </div>
-
-    <div class="card stack">
-      <h2 style="margin:0">${t("step3")}</h2>
-      <p class="small">${t("step3why")}</p>
-      <a class="btn big" href="${r.path}?ask=1" data-act="try-ask">${t("step3btn")}</a>
-    </div>
-
-    <div class="card stack note">
-      <p class="small">${t("ownerWhy")}</p>
-      <a class="btn" href="${r.path}?owner=${r.ownerKey}" data-act="owner">${t("ownerPage")}</a>
-    </div>
-
     <p class="tiny">${t("checkNone")}</p>
     ${boasts.length ? `<p class="tiny" id="boasts">${t("boastsKept")} ${boasts.map((w) => `“${escHtml(w)}”`).join(" ")}</p>` : ""}
     ${removed.length ? `<p class="tiny" id="removed">${t("checkRemoved")} ${removed.map((i) => `“${escHtml(i.term)}”（${t("kind_" + i.kind)}）`).join(" ")}</p>` : ""}
     <button type="button" class="ghost" id="another">${t("another")}</button>`;
   el.classList.remove("hidden");
+  renderRegen();
   $("copy").onclick = () => copyText(r.url);
-  $("another").onclick = () => { result = null; $("clear").click(); renderLast(); window.scrollTo(0, 0); };
+  $("another").onclick = () => { result = null; regenOpts = null; $("clear").click(); renderLast(); window.scrollTo(0, 0); };
+}
+// Change a choice and rebuild from the same three sentences (same link, same QR code).
+let regenBusy = false;
+function renderRegen() {
+  const el = $("regen");
+  if (!el || !result) return;
+  const open = document.querySelector("details[data-more=regen]")?.open;
+  el.innerHTML = `<h2 style="margin:0">${t("regenTitle")}</h2><p class="tiny">${t("regenWhy")}</p>${choicesHtml("regen", regenOpts, open)}
+    <button type="button" class="primary" id="regenBtn"${regenBusy ? " disabled" : ""}>${t(regenBusy ? "regenBusy" : "regenBtn")}</button><span class="tiny" id="regenMsg" role="status"></span>`;
+  $("regenBtn").onclick = async () => {
+    if (regenBusy) return;
+    regenBusy = true; renderRegen();
+    try {
+      const r = await fetch(`/api/shops/${result.id}/regenerate`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ k: result.ownerKey, options: regenOpts }) });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw Object.assign(new Error(), { server: data.error });
+      result = { ...result, ...data, liveMs: result.liveMs };
+      regenBusy = false;
+      renderResult();
+      $("regenMsg").textContent = t("regenDone");
+      $("regen").scrollIntoView({ block: "center", behavior: "instant" });
+    } catch (e) {
+      regenBusy = false; renderRegen();
+      $("regenMsg").textContent = e.server ? I18N.pick(e.server) : t("netErr");
+    }
+  };
 }
 
 function renderLast() {
@@ -270,7 +330,9 @@ function renderLast() {
 }
 I18N.init();
 renderLast();
-document.addEventListener("langchange", renderLast);
+renderChoices();
+document.addEventListener("langchange", () => { renderLast(); renderChoices(); });
+TOUR.init();
 pinToKeyboard($("composer"));
 restore();
 document.addEventListener("langchange", () => { renderResult(); const e = $("err"); if (e.dataset.key === "server" && lastServerErr) e.textContent = I18N.pick(lastServerErr); else if (e.dataset.key) e.textContent = t(e.dataset.key); });

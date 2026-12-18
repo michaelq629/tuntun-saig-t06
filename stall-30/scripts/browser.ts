@@ -13,3 +13,12 @@ function findChrome(): string | undefined {
   }
 }
 export const launch = () => chromium.launch({ executablePath: findChrome(), headless: true, args: ["--disable-gpu", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
+
+// A browser context for automated checks: its shops and questions are flagged as test traffic (kept out of the
+// organiser's numbers), and the first-visit tour is marked as seen unless the test is about the tour.
+import type { Browser, BrowserContextOptions } from "playwright-core";
+export async function testContext(browser: Browser, opts: BrowserContextOptions, { tour = false } = {}) {
+  const ctx = await browser.newContext({ ...opts, extraHTTPHeaders: { "x-stall-test": "1" } });
+  if (!tour) await ctx.addInitScript(() => { try { localStorage.setItem("tourDone", "1"); } catch {} });
+  return ctx;
+}

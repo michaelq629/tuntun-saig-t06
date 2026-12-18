@@ -3,7 +3,7 @@
 // so a new button cannot slip through untested. Console errors, page errors and 5xx responses are FAILs.
 //   BASE=https://stall-t06.besafr.app node --import tsx stall-30/scripts/buttons.ts
 import { devices, type Page, type Locator, type BrowserContext } from "playwright-core";
-import { launch } from "./browser.ts";
+import { launch, testContext } from "./browser.ts";
 
 const BASE = process.env.BASE ?? "http://localhost:5730";
 const SAMPLES = ["amei-leather", "wangjie-mianwo", "laochen-vintage", "lin-prints", "liu-sugar-painting"];
@@ -52,7 +52,7 @@ async function click(page: Page, l: Locator, screen: string) {
 const errors: string[] = [];
 const external: string[] = [];
 function watch(page: Page, lang: string) {
-  page.on("console", (m) => { if (m.type() === "error" && !/speech|audio|net::ERR_INTERNET_DISCONNECTED|Failed to load resource: net::ERR_FAILED/i.test(m.text()) && !(page.url().includes("/s/does-not-exist") && /404/.test(m.text()))) errors.push(`[${lang}] console: ${m.text()} @ ${page.url()}`); });
+  page.on("console", (m) => { if (m.type() === "error" && !/speech|audio|net::ERR_INTERNET_DISCONNECTED|Failed to load resource: net::ERR_FAILED/i.test(m.text()) && !(page.url().includes("/s/does-not-exist") && /404/.test(m.text())) && !(page.url().includes("/admin") && /status of 403/.test(m.text()))) errors.push(`[${lang}] console: ${m.text()} @ ${page.url()}`); });
   page.on("pageerror", (e) => errors.push(`[${lang}] pageerror: ${e.message} @ ${page.url()}`));
   page.on("response", (r) => { if (r.status() >= 500) errors.push(`[${lang}] HTTP ${r.status()} ${r.url()}`); });
   page.on("request", (r) => { if (/google|gstatic|googleapis/i.test(r.url())) external.push(r.url()); });
@@ -116,6 +116,15 @@ async function run(ctx: BrowserContext, lang: string) {
   await go("/");
   await click(page, page.locator("a[data-act=eval]"), "home");
   check(new URL(page.url()).pathname === "/eval" && /\d+\/\d+/.test((await page.locator("#score").textContent())!), `[${lang}] home: eval link → /eval with score`);
+  await go("/");
+  await click(page, page.locator("button[data-act=tour]"), "home");
+  await page.locator(".tour-tip").waitFor({ timeout: 5000 });
+  check((await page.locator(".tour-ring").isVisible()) && /1 \/ 6/.test((await page.locator(".tour-tip").textContent()) ?? ""), `[${lang}] home: “show me how” starts the tour at step 1`);
+  await page.locator(".tour-tip [data-tour=skip]").click();
+  check((await page.locator(".tour-tip").count()) === 0, `[${lang}] home: “skip tour” closes it`);
+  await go("/");
+  await click(page, page.locator("a[data-act=admin]"), "home");
+  check(new URL(page.url()).pathname === "/admin" && (await page.locator("#pin").isVisible()), `[${lang}] home: organiser dashboard link → PIN screen`);
 
   // ---------- New shop ----------
   await go("/new");
@@ -126,6 +135,25 @@ async function run(ctx: BrowserContext, lang: string) {
   await click(page, page.locator("a[data-act=home]"), "new");
   check(new URL(page.url()).pathname === "/", `[${lang}] new: brand link → home`);
   await go("/new");
+  await click(page, page.locator("button[data-act=tour]"), "new");
+  await page.waitForURL((u) => u.pathname === "/", { timeout: 10000 });
+  await page.locator(".tour-tip").waitFor({ timeout: 5000 });
+  check(/1 \/ 6/.test((await page.locator(".tour-tip").textContent()) ?? ""), `[${lang}] new: “show me how” goes home and starts the tour`);
+  await page.locator(".tour-tip [data-tour=skip]").click();
+  await go("/new");
+  // Choices before building: each one selects, and its explanation changes with it.
+  for (const [opt, val] of [["cards", "illustrated"], ["lang", "zh"], ["cards", "simple"], ["lang", "bi"]]) {
+    const help0 = await page.locator(`#choices [data-opt=${opt}]`).first().locator("xpath=../following-sibling::span").textContent();
+    await click(page, page.locator(`#choices [data-opt=${opt}][data-val=${val}]`), "new");
+    const pressed = await page.locator(`#choices [data-opt=${opt}][data-val=${val}]`).getAttribute("aria-pressed");
+    const help1 = await page.locator(`#choices [data-opt=${opt}]`).first().locator("xpath=../following-sibling::span").textContent();
+    check(pressed === "true" && help0 !== help1 && inLang(help1 ?? "", lang), `[${lang}] new: choice ${opt} → ${val} selected, explanation “${(help1 ?? "").slice(0, 24)}…”`);
+  }
+  await click(page, page.locator("#choices summary"), "new");
+  for (const val of ["friendly", "brief"]) {
+    await click(page, page.locator(`#choices [data-opt=tone][data-val=${val}]`), "new");
+    check((await page.locator(`#choices [data-opt=tone][data-val=${val}]`).getAttribute("aria-pressed")) === "true", `[${lang}] new: “more options” → tone ${val}`);
+  }
   // Mic: records with MediaRecorder (fake microphone in this browser) and posts to /api/stt, stubbed here
   // so the e2e doesn't load the shared Whisper server. Tap to start, tap to stop, text lands in the box.
   const STUB = lang === "zh" ? "测试语音文字" : "voice test text";
@@ -177,6 +205,20 @@ async function run(ctx: BrowserContext, lang: string) {
   check(/已复制|copied/i.test(toast1 ?? "") && clip.includes("/s/"), `[${lang}] new-result: “copy link” copies the shop URL (${clip})`, `${toast1}`);
   const [dl] = await Promise.all([page.waitForEvent("download"), click(page, page.locator("a[data-act=download]"), "new-result")]);
   check(/\.png$/.test(dl.suggestedFilename()), `[${lang}] new-result: “download QR” downloads ${dl.suggestedFilename()}`);
+  // Change a choice and rebuild from the same sentences: same link and QR, new style.
+  const pathBefore = (await page.locator("a[data-act=open-shop]").getAttribute("href"))!;
+  await click(page, page.locator("#regen summary"), "new-result");
+  await click(page, page.locator("#regen [data-opt=tone][data-val=friendly]"), "new-result");
+  await click(page, page.locator("#regen [data-opt=tone][data-val=brief]"), "new-result");
+  await click(page, page.locator("#regen [data-opt=lang][data-val=zh]"), "new-result");
+  await click(page, page.locator("#regen [data-opt=lang][data-val=bi]"), "new-result");
+  await click(page, page.locator("#regen [data-opt=cards][data-val=simple]"), "new-result");
+  await click(page, page.locator("#regen [data-opt=cards][data-val=illustrated]"), "new-result");
+  await click(page, page.locator("#regenBtn"), "new-result");
+  await page.waitForFunction(() => /已按新选项|Rebuilt/.test(document.getElementById("regenMsg")?.textContent || ""), null, { timeout: 60000 }).catch(() => {});
+  const pathAfter = (await page.locator("a[data-act=open-shop]").getAttribute("href"))!;
+  const rebuilt = await (await page.request.get(BASE + pathAfter)).text();
+  check(pathAfter === pathBefore && /"cards":"illustrated"/.test(rebuilt) && (await page.locator("#s1").count()) === 1, `[${lang}] new-result: “rebuild with these options” keeps the same link (${pathAfter}) and applies the new card style, no retyping`);
   const shopPath = (await page.locator("a[data-act=open-shop]").getAttribute("href"))!;
   await click(page, page.locator("a[data-act=try-ask]"), "new-result");
   await page.waitForTimeout(300);
@@ -293,6 +335,68 @@ async function run(ctx: BrowserContext, lang: string) {
     check(/请先输入|type your question/i.test(emptyMsg ?? ""), `[${lang}] ${id}: “send” with nothing typed asks for a question`);
   }
 
+  // ---------- Organiser dashboard ----------
+  await go("/admin");
+  await page.evaluate(() => sessionStorage.removeItem("adminPin"));
+  await go("/admin");
+  await inventory(page, "admin-login");
+  await langToggle(page, lang, "admin-login", "#loginTitle");
+  await click(page, page.locator("a[data-act=home]"), "admin-login");
+  check(new URL(page.url()).pathname === "/", `[${lang}] admin login: brand link → home`);
+  await go("/admin");
+  await page.locator("#pin").fill("0000");
+  await click(page, page.locator("#enter"), "admin-login");
+  await page.locator("#loginErr").waitFor({ state: "visible", timeout: 10000 });
+  check(inLang((await page.locator("#loginErr").textContent()) ?? "", lang), `[${lang}] admin: wrong PIN → error in ${lang}`);
+  await page.locator("#pin").fill("2026");
+  await page.locator("#enter").click();
+  await page.locator("#stalls").waitFor({ timeout: 15000 });
+  await inventory(page, "admin");
+  const kpis = await page.locator(".kpi").allTextContents();
+  check(kpis.length === 6 && kpis.every((k) => /\d|—/.test(k) && inLang(k, lang)), `[${lang}] admin: 6 headline numbers, each with what it is and how it's counted`);
+  check(!/ownerKey|owner=/.test(await page.content()), `[${lang}] admin: no owner keys or owner links anywhere on the page`);
+  await page.locator("#fTest").check();
+  await click(page, page.locator("#apply"), "admin");
+  await page.waitForTimeout(800);
+  const rowsAll = await page.locator("[data-drill]").count();
+  await page.locator("#fStatus").selectOption("needs-owner");
+  await page.locator("#apply").click();
+  await page.waitForTimeout(800);
+  const rowsNeeds = await page.locator("[data-drill]").count();
+  const pills = await page.locator("#stalls .pill.bad").count();
+  check(rowsAll > 0 && rowsNeeds <= rowsAll && (rowsNeeds === 0 || pills >= rowsNeeds), `[${lang}] admin: filters (test stalls on: ${rowsAll} stalls; status “needs owner”: ${rowsNeeds})`);
+  await page.locator("#fStatus").selectOption("");
+  await page.locator("#apply").click();
+  await page.waitForTimeout(800);
+  await click(page, page.locator("[data-drill]").first(), "admin");
+  check(await page.locator("tr.drill").isVisible(), `[${lang}] admin: drill-down shows a stall's waiting questions`);
+  await page.locator("[data-drill]").first().click();
+  check((await page.locator("tr.drill").count()) === 0, `[${lang}] admin: drill-down closes again`);
+  const [xdl] = await Promise.all([page.waitForEvent("download", { timeout: 30000 }), click(page, page.locator("#export"), "admin")]);
+  const xpath = await xdl.path();
+  const ExcelJS = (await import("exceljs")).default;
+  const wb = new ExcelJS.Workbook();
+  await wb.xlsx.readFile(xpath!);
+  const names = wb.worksheets.map((w) => w.name);
+  const frozen = wb.worksheets.every((w) => (w.views?.[0] as any)?.state === "frozen" && (w.views?.[0] as any)?.ySplit === 1);
+  let formulas = 0;
+  wb.worksheets.forEach((w) => w.eachRow((r) => r.eachCell((c) => { if (c.type === ExcelJS.ValueType.Formula || /^=/.test(String(c.value ?? ""))) formulas++; })));
+  check(/\.xlsx$/.test(xdl.suggestedFilename()) && names[0].startsWith("摘要") && names.at(-1)!.startsWith("提问原始数据") && frozen && formulas === 0, `[${lang}] admin: “export Excel” → ${xdl.suggestedFilename()} with sheets ${names.join(" | ")}, frozen headers, no formulas`);
+  await click(page, page.locator("a[data-act=stall-page]").first(), "admin");
+  check(page.url().includes("/s/"), `[${lang}] admin: stall name opens the stall page`);
+  await go("/admin");
+  await page.locator("#stalls").waitFor({ timeout: 15000 });
+  await click(page, page.locator("#logout"), "admin");
+  check(await page.locator("#pin").isVisible(), `[${lang}] admin: “sign out” returns to the PIN screen`);
+  await page.locator("#pin").fill("2026");
+  await page.locator("#enter").click();
+  await page.locator("#stalls").waitFor({ timeout: 15000 });
+  await click(page, page.locator("a[data-act=home]"), "admin");
+  check(new URL(page.url()).pathname === "/", `[${lang}] admin: brand link → home`);
+  await go("/admin");
+  await page.locator("#stalls").waitFor({ timeout: 15000 });
+  await langToggle(page, lang, "admin", "h1");
+
   // ---------- SOP ----------
   await go("/sop");
   await inventory(page, "sop");
@@ -349,10 +453,51 @@ async function run(ctx: BrowserContext, lang: string) {
   await page.close();
 }
 
+// The guided tour, end to end on the built-in sample, as a first-time visitor (no "tour seen" flag).
+async function runTour(lang: string, size: { width: number; height: number }, ending: "finish" | "replay") {
+  const tag = `[${lang} ${size.width}×${size.height}] tour`;
+  const ctx = await testContext(browser, { ...devices["iPhone 13"], ...(size.width > 500 ? { isMobile: false, hasTouch: false, deviceScaleFactor: 1, userAgent: undefined } : {}), viewport: size, locale: lang === "zh" ? "zh-CN" : "en-US" }, { tour: true });
+  const page = await ctx.newPage();
+  watch(page, lang);
+  const ringOn = (sel: string) => page.evaluate((sel) => {
+    const r = document.querySelector(".tour-ring")?.getBoundingClientRect(), t = document.querySelector(sel)?.getBoundingClientRect();
+    return !!r && !!t && r.width > 0 && Math.abs(r.left - (t.left - 6)) < 6 && Math.abs(r.top - (t.top - 6)) < 6 && t.top < innerHeight && t.bottom > 0;
+  }, sel);
+  const step = async (n: number) => { await page.waitForFunction((n) => (document.querySelector(".tour-tip")?.textContent || "").includes(`${n} / 6`), n, { timeout: 60000 }); await page.waitForTimeout(250); };
+  const tipNext = () => page.locator(".tour-tip [data-tour=next]").click();
+  await page.goto(`${BASE}/?lang=${lang}`);
+  await step(1); check(await ringOn("a[data-act=start]"), `${tag}: first visit starts by itself; step 1 highlights “open my shop”`);
+  await tipNext(); await page.waitForURL((u) => u.pathname === "/new");
+  await step(2); check((await ringOn("#boxes")) && (await page.locator("#s1").inputValue()).length > 5, `${tag}: step 2 highlights the 3 boxes, filled with the sample`);
+  await tipNext(); await step(3); check(await ringOn("#create"), `${tag}: step 3 highlights “build my shop”`);
+  await tipNext(); await page.locator("#qrCard").waitFor({ timeout: 90000 });
+  await step(4); check(await ringOn("#qrCard"), `${tag}: step 4 highlights the QR code on the ready screen (owner page link below)`);
+  await tipNext(); await page.waitForURL((u) => u.pathname.startsWith("/s/"));
+  await step(5); check((await ringOn("#composer")) && (await page.locator("#q").inputValue()).length > 0, `${tag}: step 5 highlights the question box, a sample question filled in`);
+  await tipNext(); await step(6);
+  const bubble = (await page.locator("#log .bubble.bot").last().textContent()) ?? "";
+  check((await ringOn("#log .bubble.bot:last-child")) && bubble.length > 0 && !/正在查|Checking/.test(bubble), `${tag}: step 6 highlights the answer: “${bubble.slice(0, 30)}…”`);
+  if (ending === "finish") {
+    await page.locator(".tour-tip [data-tour=finish]").click();
+    const done = await page.evaluate(() => localStorage.getItem("tourDone"));
+    check((await page.locator(".tour-tip").count()) === 0 && done === "1", `${tag}: “done” closes the tour and remembers it`);
+  } else {
+    await page.locator(".tour-tip [data-tour=replay]").click();
+    await page.waitForURL((u) => u.pathname === "/");
+    await step(1); check(true, `${tag}: “replay” starts again at step 1`);
+    await page.locator(".tour-tip [data-tour=skip]").click();
+    check((await page.locator(".tour-tip").count()) === 0, `${tag}: “skip tour” closes it`);
+  }
+  await ctx.close();
+}
+
 const browser = await launch();
+await runTour("zh", { width: 390, height: 844 }, "replay");
+await runTour("en", { width: 390, height: 844 }, "finish");
+await runTour("zh", { width: 1440, height: 900 }, "finish");
 for (const lang of ["zh", "en"]) {
   seen.clear(); clicked.clear();
-  const ctx = await browser.newContext({ ...devices["iPhone 13"], viewport: { width: 390, height: 844 }, locale: lang === "zh" ? "zh-CN" : "en-US", acceptDownloads: true });
+  const ctx = await testContext(browser, { ...devices["iPhone 13"], viewport: { width: 390, height: 844 }, locale: lang === "zh" ? "zh-CN" : "en-US", acceptDownloads: true });
   await ctx.addInitScript(`window.__key = ${KEY};`);
   await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
   await run(ctx, lang);

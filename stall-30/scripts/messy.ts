@@ -2,7 +2,7 @@
 // mid-flow, empty and very long input, offline mid-submit then retry, hostile input; plus API edge cases.
 //   BASE=https://stall-t06.besafr.app node --import tsx stall-30/scripts/messy.ts
 import { devices, type Page } from "playwright-core";
-import { launch } from "./browser.ts";
+import { launch, testContext } from "./browser.ts";
 
 const BASE = process.env.BASE ?? "http://localhost:5730";
 let passed = 0, failed = 0;
@@ -13,7 +13,7 @@ const vals = (p: Page) => Promise.all(["#s1", "#s2", "#s3"].map((s) => p.locator
 
 const browser = await launch();
 for (const lang of ["zh", "en"]) {
-  const ctx = await browser.newContext({ ...devices["iPhone 13"], viewport: { width: 390, height: 844 }, locale: lang === "zh" ? "zh-CN" : "en-US", acceptDownloads: true });
+  const ctx = await testContext(browser, { ...devices["iPhone 13"], viewport: { width: 390, height: 844 }, locale: lang === "zh" ? "zh-CN" : "en-US", acceptDownloads: true });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => errors.push(`[${lang}] pageerror ${e.message}`));
   page.on("console", (m) => { if (m.type() === "error" && !/ERR_INTERNET_DISCONNECTED|net::ERR_FAILED|status of 4\d\d/.test(m.text())) errors.push(`[${lang}] console ${m.text()}`); });
@@ -145,7 +145,7 @@ for (const lang of ["zh", "en"]) {
 
 // 8. API edge cases (no browser).
 const j = async (path: string, init?: RequestInit) => { const r = await fetch(BASE + path, init); return { status: r.status, body: await r.json().catch(() => null) }; };
-const post = (path: string, body: string) => j(path, { method: "POST", headers: { "content-type": "application/json" }, body });
+const post = (path: string, body: string) => j(path, { method: "POST", headers: { "content-type": "application/json", "x-stall-test": "1" }, body });
 let r = await post("/api/shops", JSON.stringify({ sentences: ["a".repeat(30000), "b", "c"] }));
 check(r.status === 413 && !!r.body?.error?.zh && !!r.body?.error?.en, "API: oversized body → 413 with a zh+en message", JSON.stringify(r));
 r = await post("/api/shops", "{not json");
@@ -165,7 +165,7 @@ check(r.status === 404 && !!r.body?.error?.en, "API: asking a shop that doesn't 
 r = await post("/api/shops/amei-leather/ask", JSON.stringify({ q: "   " }));
 check(r.status === 400, "API: empty question → 400");
 // Speech-to-text API (real Whisper on our own server).
-const raw = (path: string, body: Buffer, type = "audio/webm") => fetch(BASE + path, { method: "POST", headers: { "content-type": type }, body }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) }));
+const raw = (path: string, body: Buffer, type = "audio/webm") => fetch(BASE + path, { method: "POST", headers: { "content-type": type, "x-stall-test": "1" }, body }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) }));
 r = await raw("/api/stt?lang=zh", Buffer.alloc(3 * 1024 * 1024, 1));
 check(r.status === 413 && !!r.body?.error?.zh && !!r.body?.error?.en, "STT: recording over 2 MB → 413 with a zh+en message", JSON.stringify(r).slice(0, 200));
 r = await raw("/api/stt?lang=zh", Buffer.alloc(5000, 7));
@@ -177,9 +177,20 @@ if (existsSync(TTS)) {
   r = await raw("/api/stt?lang=en", readFileSync(TTS), "audio/mpeg");
   check(r.status === 200 && /welcome/i.test(r.body?.text ?? ""), `STT: a real English clip is transcribed on our own Whisper server in ${((Date.now() - t0) / 1000).toFixed(1)} s (“${String(r.body?.text).slice(0, 40)}…”)`, JSON.stringify(r).slice(0, 200));
 }
+// Organiser dashboard and rebuild: owner keys never leak, wrong keys and PINs are refused.
+r = await post("/api/admin/stats", JSON.stringify({ pin: "2026", includeTest: true }));
+check(r.status === 200 && !JSON.stringify(r.body).includes("ownerKey") && r.body.rows.length > 0, `admin API: correct PIN → ${r.body?.rows?.length} stalls, no owner keys in the data`);
+r = await post("/api/shops/amei-leather/regenerate", JSON.stringify({ k: "nope", options: { cards: "simple" } }));
+check(r.status === 403 && !!r.body?.error?.zh, "rebuild without the owner key → 403 (zh+en message)");
+r = await post("/api/shops/nope/regenerate", JSON.stringify({}));
+check(r.status === 403, "rebuild of a shop that doesn't exist → 403");
 const qr = await fetch(BASE + "/qr/amei-leather.png");
 check(qr.status === 200 && qr.headers.get("content-type") === "image/png", "API: QR PNG served");
 
+// Last, because it locks this IP out of /admin for a minute: wrong PINs are refused, then rate-limited.
+let codes: number[] = [];
+for (let i = 0; i < 6; i++) codes.push((await post("/api/admin/stats", JSON.stringify({ pin: "0000" }))).status);
+check(codes.slice(0, 5).every((c) => c === 403) && codes[5] === 429, `admin API: wrong PIN → 403 five times, then 429 (${codes.join(",")})`);
 await browser.close();
 for (const e of errors) check(false, "no page errors, console errors or 5xx", e);
 console.log(`\n${failed ? "FAILED" : "ALL PASSED"}: ${passed} passed, ${failed} failed (base ${BASE})`);

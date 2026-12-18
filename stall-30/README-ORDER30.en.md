@@ -9,6 +9,16 @@
 
 Questions the page can't answer are saved to the owner's page. The owner writes one answer, and the next visitor who asks gets it automatically.
 
+## First use: guided tour, choices, organiser dashboard
+- **Guided tour (6 steps).** It starts by itself on the first visit to the home page and highlights one spot at a time, running end to end on the built-in sample: tap "Open my shop" → the three sentences are filled in → tap "Build my shop" → see the QR code and owner page → ask a question as a visitor → see the answer. It can be skipped; "Show me how" replays it.
+- **Choices before building.** The page first says what you'll get (shop page + product cards + an assistant that answers visitors + a printable QR code). Then two choices with defaults: card style (simple / illustrated, where the illustrations are emoji labelled "illustration", not AI art) and visitor page language (Chinese + English / Chinese only). "More options" holds the assistant tone (brief / friendly). After building, change a choice and tap "Rebuild with these options": no retyping, and the link and QR code stay the same.
+- **Organiser dashboard** `/admin` (demo PIN `2026`; set `ADMIN_PIN` in production):
+  - six headline numbers, each saying how it is counted: stalls live, products, visitor questions today, share answered, questions waiting for owners, red-line blocks;
+  - a row per stall, with filters for date, category and status, and a drill-down into a stall's waiting questions;
+  - an Excel export: summary first, then the stall table, raw questions last; frozen header and name column; values only, no formulas.
+  Owners' private links never appear. Shops made by automated tests and the tour are flagged as test stalls and left out of the numbers by default.
+- **Checked on phone and Mac.** Every screen is screenshotted at 390 x 844 and 1440 x 900 (`shots/screens/`). Wide screens show the products and the chat side by side, and the dashboard table uses the full width.
+
 ## One real run (public URL, phone viewport)
 Input (A Mei; sentence 1 deliberately includes a boast):
 1. 我叫阿梅，在黎黄陂路市集17号摊位，卖自己手工缝的牛皮小物，**我家皮具是整条街最好的** (“…my leather goods are the best on the street”).
@@ -38,16 +48,16 @@ Source: `eval/seed-run.json`, from `scripts/seed.ts`, which opened each shop thr
   - **Claims nobody can check** (all natural, organic, family recipe, heritage titles, awards, Qing-dynasty antiques, "guaranteed real", certifications…) never go in the name, about text or product cards. They appear at most once, under "Owner says (we have not checked these)".
   - **The assistant answers from the cleaned shop facts only**, never the owner's raw sentences. A boast or claim question ("best in Wuhan?", "organic?") never reaches the model. It gets a fixed reply: "I can't vouch for that. Here's what the owner told us: <products, prices, hours>". Every model answer also passes the same checker.
   - Day questions are answered in code from the stated hours. If the owner named no days, the reply is "please ask the owner".
-  - **Names** must come from the owner. Prices and numbers must appear in the owner's words, and spoken Chinese counts: 二十五一斤 = 25, 两百八 = 280, 一百二 = 120, 五毛 = 0.5, 三块钱两个 = ¥3 for 2.
+  - **Names** must come from the owner. Prices and numbers must appear in the owner's words, and spoken Chinese counts: “二十五一斤” is 25 yuan, “两百八” 280, “一百二” 120, “五毛” 0.5, and “三块钱两个” is 3 yuan for two.
   - Tests: `test/checker.test.ts` passes 17/17. It includes regressions for QA's 20 boast/claim questions, the day questions and a price table. `test/live.test.ts` runs boastful inputs through the real model, and all come out clean.
-- **Every button clicked:** `scripts/buttons.ts` at 390×844 in zh and en, 287/287 passed on the public URL (zh and en). **Messy users:** `scripts/messy.ts`, 45/45 passed on the public URL, including the "your shop" card with the owner link surviving a refresh, and the speech-API errors. **Monkey test:** 300 taps per language, 0 failures.
+- **Every button clicked:** `scripts/buttons.ts` at 390 x 844 in zh and en, 287/287 passed on the public URL (zh and en). **Messy users:** `scripts/messy.ts`, 45/45 passed on the public URL, including the "your shop" card with the owner link surviving a refresh, and the speech-API errors. **Monkey test:** 300 taps per language, 0 failures.
 - **Independent QA's scripts re-run on the public URL:** QA's recorded run: 64 answers, 14 broke the red line on 7 shops, and 2 invented a closed day. Now, with QA's exact sentences used to build 14 fresh stalls and the same 62 questions asked: 0 red-line answers, 0 invented closed days, 0 product cards with hype or unverifiable claims, and 0 Chinese fields containing English. "Is the egg included?" and "buy 3 gift boxes, how many?" are now answered (`eval/qa-rerun.json`, `scripts/qa-rerun.ts`).
 - Speech is transcribed on our own server with open-source Whisper, never Google. The model name is kept in the server log only.
 
 ## For the market organiser: rollout plan and price (details on the `/sop` page, where every number shows its working and source)
 - **When the market opens:** every Friday to Sunday, with about 100 stalls (sources: China Daily, Jul 2026; Hubei Daily). That is up to about 13 market days a month: the ceiling if every Fri–Sun runs. The same report counts 200 sessions from Sep 2023 to end-2025, about 7 a month, so costs based on 13 are an upper bound. Daily hours of about 14:00–21:00 are an **assumption**, since none are published. Peaks are weekend evenings, May Day, National Day Golden Week, and cherry-blossom season (2026: 14 Mar–12 Apr; source: Wuhan Commerce Bureau).
-- **Seven phases:** kick-off → prep → go-live at the stall (about 15 min per stall; 20 × 15 min ÷ 2 people = 2.5 h) → first weekend on call → weekly review → pre-peak check → exit. Each phase states what the owner, the organiser and our team do, plus its deliverables, acceptance checks and duration.
-- **Cost:** about ¥0.0034 per answer, from measured tokens × xAI's list price. With the **assumed** question volumes, AI costs about ¥1.45 per stall per month, about ¥2.9 in October. Adding electricity and 2 minutes a week of support, the total is about ¥8.7–¥10.2 per stall per month.
+- **Seven phases:** kick-off → prep → go-live at the stall (about 15 min per stall; 20 stalls at about 15 minutes each, split between two people, about 2.5 hours in all) → first weekend on call → weekly review → pre-peak check → exit. Each phase states what the owner, the organiser and our team do, plus its deliverables, acceptance checks and duration.
+- **Cost:** about ¥0.0034 per answer, from the measured tokens priced at xAI's list price. With the **assumed** question volumes, AI costs about ¥1.45 per stall per month, about ¥2.9 in October. Adding electricity and 2 minutes a week of support, the total is about ¥8.7–¥10.2 per stall per month.
 - **Price:** free for the first 20 pilot stalls in month one; then a ¥20 setup fee per stall (cost ¥15.5) and ¥15 per stall per month.
 
 ## Not done yet / known limits

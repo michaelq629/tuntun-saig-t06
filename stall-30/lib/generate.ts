@@ -2,6 +2,15 @@
 import { askJson } from "./llm.ts";
 import { checkShop, superlatives, type Issue, type ShopText, type Bi } from "./checker.ts";
 
+export type ShopOptions = { cards: "simple" | "illustrated"; lang: "bi" | "zh"; tone: "brief" | "friendly" };
+export const DEFAULT_OPTIONS: ShopOptions = { cards: "simple", lang: "bi", tone: "brief" };
+export function readOptions(o: any): ShopOptions {
+  return {
+    cards: o?.cards === "illustrated" ? "illustrated" : "simple",
+    lang: o?.lang === "zh" ? "zh" : "bi",
+    tone: o?.tone === "friendly" ? "friendly" : "brief",
+  };
+}
 export type Product = { name: Bi; price: number | null; unit: Bi; desc: Bi; emoji: string };
 export type Shop = ShopText & {
   id: string; emoji: string; category: string; owner: Bi; location: Bi; hours: Bi; payment: Bi; contact: Bi;
@@ -11,6 +20,8 @@ export type Shop = ShopText & {
   createdAt: string; genMs: number; liveMs: number | null; model: string;
   check: { passed: boolean; attempts: number; removed: Issue[]; firstDraft?: Issue[]; ownerBoasts?: string[] };
   ownerKey?: string; sample?: boolean;
+  options?: ShopOptions; // what the owner chose before building (can be changed and rebuilt)
+  test?: boolean; // built by an automated test or the guided tour: hidden from the organiser's numbers by default
 };
 
 const SYSTEM = `You turn a market-stall owner's three sentences into a small bilingual shop page for tourists at the Lihuangpi Road (黎黄陂路) market in Hankou, Wuhan.

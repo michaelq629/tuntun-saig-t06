@@ -4,7 +4,8 @@
   "type": "module",
   "description": "SAIG order #30: open a market-stall shop in three sentences",
   "dependencies": {
-    "qrcode": "^1.5.4",
-    "pinyin-pro": "^3.29.5"
+    "exceljs": "^4.4.0",
+    "pinyin-pro": "^3.29.5",
+    "qrcode": "^1.5.4"
   }
 }
