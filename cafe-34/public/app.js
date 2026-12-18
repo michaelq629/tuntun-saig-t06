@@ -117,7 +117,7 @@ function render() {
   $("large-btn").setAttribute("aria-pressed", String(ui.large));
   $("speak-box").checked = ui.speak;
   updateMic();
-  $("chips").innerHTML = [0, 1, 2, 3].map((i) => `<button type="button" class="chip" id="chip-${i}">${esc(tr(`chip${i}`))}</button>`).join("");
+  $("chips").innerHTML = [0, 1, 2, 3, 4].map((i) => `<button type="button" class="chip" id="chip-${i}">${esc(tr(`chip${i}`))}</button>`).join("");
   const sel = $("me");
   sel.innerHTML = data.staff.map((s) => `<option value="${s.id}">${esc(L(s.name))}</option>`).join("");
   sel.value = ui.me;
@@ -430,6 +430,16 @@ async function doAction(action) {
   return { msg: tr("help") };
 }
 
+// While the model reads a command: say so in the result region (busy) and hold the Go button.
+let thinkingNow = false;
+function thinking(on) {
+  thinkingNow = on;
+  const st = $("status");
+  st.setAttribute("aria-busy", String(on));
+  $("cmd-go").setAttribute("aria-disabled", String(on));
+  if (on) { $("alert").textContent = ""; st.textContent = tr("thinking"); } else if (st.textContent === tr("thinking")) st.textContent = "";
+}
+
 async function run(text, source) {
   const said = String(text ?? "").trim().replace(/[。.!！?？]+$/u, "");
   if (!said) {
@@ -440,15 +450,17 @@ async function run(text, source) {
   const shown = [...said].length > 40 ? `${[...said].slice(0, 40).join("")}…` : said;
   const heard = source === "voice" ? `${tr("heard", { text: shown })} ` : "";
   // Every command is read by the server's language model first; the fixed phrases are the fallback.
-  const ai = await api("/api/intent", { text: said.slice(0, 300), staffId: ui.me, lang: ui.lang, tab: ui.tab });
+  thinking(true);
+  const ai = await api("/api/intent", { text: said.slice(0, 300), staffId: ui.me, lang: ui.lang, tab: ui.tab }).finally(() => thinking(false));
   const action = ai?.ok ? (ai.action === "none" ? null : ai.action) : parseCommand(said);
   const reply = ai?.ok && typeof ai.reply === "string" ? ai.reply : "";
   if (!action) return reply ? announce(heard + reply) : announce(heard + tr("unknownCmd", { text: shown }), true);
   const r = await doAction(action);
   if (!r) return; // the same action is already on its way
-  // A reply is shown for questions; for actions that change something, only the real result is shown.
-  const changes = ["clockIn", "clockOut", "largeText", "normalText", "english", "chinese"].includes(action);
-  announce(heard + (reply && !changes && !r.error ? `${reply} ${r.msg}` : r.msg), !!r.error);
+  // One message, never two: the model's reply when it has one, else the page's own message. Actions that change
+  // something (and the help list) always show the real result.
+  const own = ["clockIn", "clockOut", "largeText", "normalText", "english", "chinese", "help"].includes(action);
+  announce(heard + (reply && !own && !r.error ? reply : r.msg), !!r.error);
 }
 
 // ---------- voice (Web Speech API) ----------
@@ -482,6 +494,7 @@ function toggleVoice() {
   rec.onerror = (e) => {
     const key = { network: "voiceNetwork", "no-speech": "voiceNoSpeech", "not-allowed": "voiceDenied", "service-not-allowed": "voiceDenied" }[e.error] ?? "voiceNoSpeech";
     announce(tr(key), true);
+    $("cmd").focus();
   };
   rec.onend = () => { listening = false; updateMic(); };
   try {
@@ -530,6 +543,7 @@ function wire() {
   }));
   $("cmd-form").addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (thinkingNow) return; // Go is held while the last command is being read
     const input = $("cmd");
     const text = input.value;
     await run(text, "typed");

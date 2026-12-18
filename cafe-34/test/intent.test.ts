@@ -14,6 +14,7 @@ const ANSWERS: Record<string, object> = {
   "我下个班几点开始": { action: "nextShift", reply: "下一个班是周一 07:30 到 11:30。" },
   "How much have I made this week?": { action: "pay", reply: "You've earned ¥434.13 this week." },
   "I'm starting work now": { action: "clockIn", reply: "Clocking you in." },
+  "can you make the words bigger": { action: "largeText", reply: "Making the text bigger." },
 };
 const stub: Call = async (messages) => {
   const cmd = JSON.parse(messages[1].content).command as string;
@@ -29,6 +30,11 @@ test("3 natural Chinese sentences map to the right action with a checked reply",
 test("2 natural English sentences map to the right action", async () => {
   assert.equal((await resolveIntent("How much have I made this week?", en, stub))?.action, "pay");
   assert.deepEqual(await resolveIntent("I'm starting work now", en, stub), { action: "clockIn", reply: "Clocking you in." });
+});
+
+test("the two sentences from the order: 我想看看这周工资多少 -> pay, can you make the words bigger -> largeText", async () => {
+  assert.equal((await resolveIntent("我想看看这周工资多少", zh, stub))?.action, "pay");
+  assert.equal((await resolveIntent("can you make the words bigger", en, stub))?.action, "largeText");
 });
 
 test("a reply with a number we never gave the model is dropped (no made-up numbers)", async () => {

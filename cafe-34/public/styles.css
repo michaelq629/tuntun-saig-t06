@@ -173,3 +173,5 @@ tr.me-row th, tr.me-row td { background: var(--warn-bg); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.6rem; color: var(--muted); font-size: 0.9375rem; }
 #chips { display: contents; }
 .chip { min-height: 2.75rem; border-radius: 999px; background: var(--surface-2); border-color: transparent; font-weight: 500; }
+
+button[aria-disabled="true"] { opacity: 0.55; cursor: progress; }

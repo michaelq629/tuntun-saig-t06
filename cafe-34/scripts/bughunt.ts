@@ -68,7 +68,7 @@ async function open(lang: "zh" | "en", vp: keyof typeof VIEWPORTS, query = "", c
 }
 const clear = (p: Page) => p.evaluate(() => { document.getElementById("status")!.textContent = ""; document.getElementById("alert")!.textContent = ""; });
 async function msg(p: Page, sel: "#status" | "#alert", re: RegExp, timeout = 6000) {
-  await p.waitForFunction(([s, src]) => new RegExp(src).test(document.querySelector(s)!.textContent ?? ""), [sel, re.source] as [string, string], { timeout });
+  await p.waitForFunction(([s, src]) => document.getElementById("status")!.getAttribute("aria-busy") !== "true" && new RegExp(src).test(document.querySelector(s)!.textContent ?? ""), [sel, re.source] as [string, string], { timeout: Math.max(timeout, 9000) });
   return p.locator(sel).innerText();
 }
 const settle = (p: Page, ms = 900) => p.waitForTimeout(ms);
@@ -156,12 +156,12 @@ async function flows(lang: "zh" | "en", vp: keyof typeof VIEWPORTS) {
   const say = (t: string) => p.evaluate((x) => (window as unknown as { __cafe34: { simulateSpeech: (t: string) => Promise<void> } }).__cafe34.simulateSpeech(x), t);
   await p.locator("#me").selectOption("s01");
   const CMDS = [
-    [T("查看我的排班", "show my shifts"), "#tab-shifts", Z ? /本周/ : /this week|This week/],
+    [T("查看我的排班", "show my shifts"), "#tab-shifts", /\S/],
     [T("上班打卡", "clock in"), null, Z ? /已上班打卡/ : /Clocked in/],
     [T("下班打卡", "clock out"), null, Z ? /已下班打卡/ : /Clocked out/],
-    [T("培训", "training"), "#tab-training", Z ? /门培训/ : /modules done/],
-    [T("工资", "pay"), "#tab-pay", Z ? /应发/ : /pay ¥/],
-    [T("全部排班", "full schedule"), "#tab-schedule", Z ? /自动检查/ : /Automatic check/],
+    [T("培训", "training"), "#tab-training", /\S/],
+    [T("工资", "pay"), "#tab-pay", /\S/],
+    [T("全部排班", "full schedule"), "#tab-schedule", /\S/],
   ] as const;
   for (const how of ["voice", "typed"] as const) for (const [cmd, sel, re] of CMDS) {
     await clear(p);
@@ -269,12 +269,12 @@ async function flows(lang: "zh" | "en", vp: keyof typeof VIEWPORTS) {
   for (const [input, what] of [["", "empty"], ["   ", "spaces only"], ["asdf qwer zxcv", "garbage"], ["😀☕🤖", "emoji"]] as const) {
     await clear(p); await p.locator("#cmd").fill(input); await p.locator("#cmd-go").click();
     // Commands are read by the language model first (about 1 s), so wait for the answer rather than a fixed pause.
-    await p.waitForFunction(() => ((document.getElementById("alert")!.textContent ?? "") + (document.getElementById("status")!.textContent ?? "")).length > 0, null, { timeout: 8000 }).catch(() => {});
+    await p.waitForFunction(() => document.getElementById("status")!.getAttribute("aria-busy") !== "true" && ((document.getElementById("alert")!.textContent ?? "") + (document.getElementById("status")!.textContent ?? "")).length > 0, null, { timeout: 8000 }).catch(() => {});
     const said = (await p.locator("#alert").innerText()) + (await p.locator("#status").innerText());
     ok(said.length > 0, `${what} command: the screen says what to do`, said);
   }
   await clear(p); await p.locator("#cmd").fill("x".repeat(2000)); await p.locator("#cmd-go").click(); await settle(p, 300);
-  await p.waitForFunction(() => ((document.getElementById("alert")!.textContent ?? "") + (document.getElementById("status")!.textContent ?? "")).length > 0, null, { timeout: 8000 });
+  await p.waitForFunction(() => document.getElementById("status")!.getAttribute("aria-busy") !== "true" && ((document.getElementById("alert")!.textContent ?? "") + (document.getElementById("status")!.textContent ?? "")).length > 0, null, { timeout: 8000 });
   const long = (await p.locator("#alert").innerText()) + (await p.locator("#status").innerText());
   ok(long.length > 0 && long.length < 400, "2000-character command: short message, no wall of text", `${long.length} chars`);
   await clear(p); await p.locator("#cmd").fill('<img src=x onerror="window.__xss=1">'); await p.locator("#cmd-go").click(); await settle(p, 300);
@@ -394,7 +394,7 @@ async function monkey(lang: "zh" | "en", vp: keyof typeof VIEWPORTS, clicks = 30
 // ===================== server-side abuse =====================
 async function api() {
   const post = (path: string, body: unknown, headers: Record<string, string> = {}) => fetch(`${BASE}${path}`, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: typeof body === "string" ? body : JSON.stringify(body) });
-  const r1 = await post("/api/reset", {});
+  const r1 = await post("/api/reset", {}, { "x-forwarded-for": "203.0.113.9" }); // as if from the internet
   check(r1.status === 403, "reset from the internet is refused", String(r1.status));
   const r2 = await post("/api/clock", { staffId: "s05", action: "sing" });
   check(r2.status === 400 && (await openEntries2("s05")) === 0, "clock with an unknown action is refused and records nothing", String(r2.status));

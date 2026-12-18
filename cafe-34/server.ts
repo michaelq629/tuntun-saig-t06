@@ -28,6 +28,24 @@ const callModel: Call = async (messages) => {
   return j.choices?.[0]?.message?.content ?? "";
 };
 
+// Spending guard for the model: per visitor 20 commands a minute, everyone together 300 a minute. Over the limit the
+// page simply uses its fixed phrases. Visitors are told apart by the tunnel's client-IP header.
+const hits = new Map<string, number[]>();
+let globalHits: number[] = [];
+function allowModel(req: IncomingMessage) {
+  const now = Date.now();
+  const who = String(req.headers["cf-connecting-ip"] ?? req.headers["x-forwarded-for"] ?? req.socket.remoteAddress ?? "?").split(",")[0].trim();
+  const mine = (hits.get(who) ?? []).filter((t) => now - t < 60_000);
+  globalHits = globalHits.filter((t) => now - t < 60_000);
+  if (mine.length >= 20 || globalHits.length >= 300) return false;
+  mine.push(now);
+  globalHits.push(now);
+  hits.set(who, mine);
+  if (hits.size > 5000) hits.clear();
+  return true;
+}
+const TAB_IDS = ["shifts", "clock", "training", "schedule", "pay", "assumptions", "sop"];
+
 interface State { monday: string; entries: Entry[]; trained: Record<string, string[]>; shifts: Shift[]; gaps: Gap[]; builtAt: string }
 
 // ---- dates in the café's time zone ----
@@ -162,7 +180,7 @@ const server = createServer(async (req, res) => {
       } else if (path === "/api/intent") {
         // Reads the command with the model; on any failure the page uses its fixed phrases instead.
         const text = typeof body.text === "string" ? body.text.trim() : "";
-        if (!who || !text || text.length > 300) return send(res, 200, { ok: false, code: "fallback" });
+        if (!who || !text || text.length > 300 || !allowModel(req)) return send(res, 200, { ok: false, code: "fallback" });
         const lang = body.lang === "en" ? "en" : "zh";
         const b = bootstrap();
         const row = b.pay.rows.find((r) => r.staffId === who.id)!;
@@ -179,7 +197,7 @@ const server = createServer(async (req, res) => {
           trainingDone: who.training.map((m) => cafe.modules.find((x) => x.id === m)?.name[lang]), trainingLeft: cafe.modules.filter((m) => !who.training.includes(m.id)).map((m) => m.name[lang]),
           clockedIn: b.entries.some((e) => e.staffId === who.id && !e.end && e.kind === "shift"),
         };
-        const intent = await resolveIntent(text.slice(0, 300), { lang, tab: String(body.tab ?? ""), facts }, callModel);
+        const intent = await resolveIntent(text.slice(0, 300), { lang, tab: TAB_IDS.includes(String(body.tab)) ? String(body.tab) : "shifts", facts }, callModel);
         return send(res, 200, intent ? { ok: true, ...intent } : { ok: false, code: "fallback" });
       } else if (path === "/api/schedule/rebuild") {
         Object.assign(state, buildSchedule(staff, cafe, state.monday), { builtAt: now.toISOString() });

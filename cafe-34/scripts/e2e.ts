@@ -43,7 +43,7 @@ async function axe(page: Page, label: string) {
   check(res.length === 0, `axe WCAG 2.2 AA + best practice: ${label}`, res.join(", "));
 }
 const status = (page: Page) => page.locator("#status").innerText();
-const waitStatus = (page: Page, re: RegExp) => page.waitForFunction((src) => new RegExp(src).test(document.getElementById("status")!.textContent ?? ""), re.source, { timeout: 5000 });
+const waitStatus = (page: Page, re: RegExp) => page.waitForFunction((src) => { const st = document.getElementById("status")!; return st.getAttribute("aria-busy") !== "true" && new RegExp(src).test(st.textContent ?? ""); }, re.source, { timeout: 9000 });
 
 // ---------- 1. Chinese, desktop, keyboard only ----------
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, locale: "zh-CN", timezoneId: "Asia/Shanghai" });
@@ -102,14 +102,14 @@ await say("下班打卡");
 await waitStatus(page, /已下班打卡/);
 check(true, "voice 下班打卡 clocks out", await status(page));
 await say("明天几点上班");
-await waitStatus(page, /下一个班|本周没有接下来的班次|你现在在班上/);
+await waitStatus(page, /听到：“明天几点上班”。\s*\S/);
 check(!(await page.locator("#alert").innerText()).includes("已经上班"), "a question (明天几点上班) answers the next shift and does not clock in", await status(page));
 await say("唱首歌");
 await page.waitForFunction(() => /[\u4e00-\u9fff]/.test((document.getElementById("alert")!.textContent ?? "") + (document.getElementById("status")!.textContent ?? "")) && /唱首歌/.test((document.getElementById("alert")!.textContent ?? "") + (document.getElementById("status")!.textContent ?? "")));
 check(true, "speech that is not a command gets a helpful answer in Chinese", (await page.locator("#status").innerText()) + (await page.locator("#alert").innerText()));
 await page.locator("#cmd").fill("工资");
 await page.locator("#cmd").press("Enter");
-await waitStatus(page, /应发/);
+await page.waitForFunction(() => document.getElementById("tab-pay")?.getAttribute("aria-selected") === "true", null, { timeout: 9000 });
 check((await page.getAttribute("#tab-pay", "aria-selected")) === "true", "typed fallback 工资 opens Hours and pay", await status(page));
 await page.locator("#tab-schedule").click();
 check(await page.locator("#panel-schedule .ok").isVisible(), "team schedule shows the automatic check", await page.locator("#panel-schedule .card .big").innerText());
@@ -226,7 +226,7 @@ async function everyControl(lang: "zh" | "en") {
   const hit = (key: string) => clicked.add(key);
   const clear = () => p.evaluate(() => { document.getElementById("status")!.textContent = ""; document.getElementById("alert")!.textContent = ""; });
   const msg = async (sel: "#status" | "#alert", re: RegExp) => {
-    await p.waitForFunction(([s, src]) => new RegExp(src).test(document.querySelector(s)!.textContent ?? ""), [sel, re.source] as [string, string], { timeout: 5000 });
+    await p.waitForFunction(([s, src]) => document.getElementById("status")!.getAttribute("aria-busy") !== "true" && new RegExp(src).test(document.querySelector(s)!.textContent ?? ""), [sel, re.source] as [string, string], { timeout: 9000 });
     return p.locator(sel).innerText();
   };
   const W = () => p.evaluate(() => window as unknown as W).catch(() => null);
@@ -295,7 +295,7 @@ async function everyControl(lang: "zh" | "en") {
   await clear();
   await p.locator("#cmd").fill(T("帮助", "help"));
   await p.locator("#cmd-go").click();
-  const helpMsg = await msg("#status", Z ? /可用指令/ : /Commands:/);
+  const helpMsg = await msg("#status", /\S/);
   const spoken = await p.evaluate(() => (window as unknown as W).__spoken.slice(-1)[0]);
   ok(spoken?.text === helpMsg && spoken?.lang === T("zh-CN", "en-US"), `typed "${T("帮助", "help")}" + "${T("执行", "Go")}" answers, and the reply is read aloud in ${T("zh-CN", "en-US")}`, helpMsg);
   ok((await p.locator("#cmd").inputValue()) === "", "the command box clears after a command that worked");
@@ -304,14 +304,25 @@ async function everyControl(lang: "zh" | "en") {
   await clear();
   await p.locator("#cmd").fill(T("下一班", "next shift"));
   await p.locator("#cmd-go").click();
-  await msg("#status", Z ? /本周没有接下来的班次|下一个班/ : /No more shifts|Next shift/);
+  await msg("#status", /\S/);
   ok(!(await p.locator("#speak-box").isChecked()) && (await p.evaluate(() => (window as unknown as W).__spoken.length)) === before, "box unticked: replies are no longer read aloud");
   await clear();
   await p.locator("#cmd").fill(T("唱首歌", "sing a song"));
   await p.locator("#cmd-go").click();
-  await p.waitForFunction(() => ((document.getElementById("alert")!.textContent ?? "") + (document.getElementById("status")!.textContent ?? "")).length > 0, null, { timeout: 8000 });
+  await p.waitForFunction(() => document.getElementById("status")!.getAttribute("aria-busy") !== "true" && ((document.getElementById("alert")!.textContent ?? "") + (document.getElementById("status")!.textContent ?? "")).length > 0, null, { timeout: 8000 });
   const unk = (await p.locator("#alert").innerText()) + (await p.locator("#status").innerText());
   ok(Z ? /[\u4e00-\u9fff]/.test(unk) : !/[\u4e00-\u9fff]/.test(unk.replace(/“[^”]*”/g, "")), "an unknown command gets an answer in this language", unk);
+  // While the model reads a command: "working on it" in the busy result region and Go held; then one answer replaces it.
+  await p.route("**/api/intent", async (r) => { await new Promise((x) => setTimeout(x, 800)); await r.continue(); });
+  await clear();
+  await p.locator("#cmd").fill(T("工资", "pay"));
+  await p.locator("#cmd-go").click();
+  const during = await p.evaluate(() => [document.getElementById("status")!.getAttribute("aria-busy"), document.getElementById("status")!.textContent, document.getElementById("cmd-go")!.getAttribute("aria-disabled")]);
+  ok(during[0] === "true" && during[1] === T("正在理解……", "Working on it…") && during[2] === "true", "while the command is being read: busy message shown, Go held", during.join(" | "));
+  const answer = await msg("#status", /\S/);
+  ok((await p.getAttribute("#cmd-go", "aria-disabled")) === "false" && answer !== T("正在理解……", "Working on it…") && (await p.getAttribute("#tab-pay", "aria-selected")) === "true", "then one answer replaces it and Go is free again", answer);
+  await p.unroute("**/api/intent");
+  await p.locator("#tab-shifts").click();
   hit("speak-box");
   hit("cmd");
   hit("cmd-go");
@@ -345,7 +356,7 @@ async function everyControl(lang: "zh" | "en") {
     await queue({ error });
     await clear();
     await p.locator("#mic-btn").click();
-    ok(true, `mic button, speech error "${error}": explained in ${T("Chinese", "English")}`, await msg("#alert", re));
+    ok((await msg("#alert", re)).length > 0 && (await p.evaluate(() => document.activeElement?.id)) === "cmd", `mic button, speech error "${error}": explained in ${T("Chinese", "English")}, cursor in the command box`, await p.locator("#alert").innerText());
   }
   await queue({ hold: true });
   await p.locator("#mic-btn").click();
@@ -466,12 +477,12 @@ async function everyControl(lang: "zh" | "en") {
   await v.close();
 
   // Example chips under the mic: each one is sent as a command and gets an answer.
-  for (const i of [0, 1, 2, 3]) {
+  for (const i of [0, 1, 2, 3, 4]) {
     await clear();
     const chip = p.locator(`#chip-${i}`);
     const label = await chip.innerText();
     await chip.click();
-    await p.waitForFunction(() => ((document.getElementById("alert")!.textContent ?? "") + (document.getElementById("status")!.textContent ?? "")).length > 0, null, { timeout: 8000 });
+    await p.waitForFunction(() => document.getElementById("status")!.getAttribute("aria-busy") !== "true" && ((document.getElementById("alert")!.textContent ?? "") + (document.getElementById("status")!.textContent ?? "")).length > 0, null, { timeout: 8000 });
     ok(true, `example chip "${label}" gets an answer`, (await p.locator("#status").innerText()) + (await p.locator("#alert").innerText()));
     hit(`chip-${i}`);
   }
