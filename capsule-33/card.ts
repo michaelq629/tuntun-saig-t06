@@ -45,7 +45,14 @@ const T = {
     art: "Mark印 插画",
     footer: "Mark印 × 数命SPU社区 · 吉尼斯时光胶囊挑战",
     gone: "这张卡片不存在，或已被主人删除。",
+    noPage: "找不到这个页面。",
     home: "写一封自己的信",
+    writeOwn: "写一封自己的信 →",
+    switchTo: "EN",
+    switchLabel: "切换到英文",
+    failed: "没成功，请检查网络后重试",
+    nfcFail: "写入失败：请把卡贴紧手机背面再试一次",
+    copyManual: "长按复制这个链接",
   },
   en: {
     kicker: "Time Capsule · 时光胶囊",
@@ -83,7 +90,14 @@ const T = {
     art: "Mark印 illustration",
     footer: "Mark印 × 数命SPU Community · Guinness time-capsule challenge",
     gone: "This card doesn't exist, or its owner deleted it.",
+    noPage: "This page doesn't exist.",
     home: "Write your own letter",
+    writeOwn: "Write your own letter →",
+    switchTo: "中文",
+    switchLabel: "Switch to Chinese",
+    failed: "That didn't work. Check the network and try again.",
+    nfcFail: "Couldn't write. Hold the card flat against the back of the phone and try again.",
+    copyManual: "Copy this link",
   },
 };
 
@@ -100,8 +114,10 @@ export function cardNo(id: string): string {
 const NFC_ICON = `<svg class="nfc" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M9.5 6a9 9 0 0 1 0 12"/><path d="M13 3.5a13 13 0 0 1 0 17"/></svg>`;
 const WAVE = `<svg class="wave" viewBox="0 0 200 200"><g fill="none" stroke="#f3ead9" stroke-width="2">${[30, 50, 70, 90, 110, 130].map((r) => `<circle cx="200" cy="200" r="${r}"/>`).join("")}</g></svg>`;
 
-function face(card: Card, title: string): string {
-  const t = T[card.lang];
+type L = "zh" | "en";
+
+function face(card: Card, title: string, lang: L): string {
+  const t = T[lang];
   return `<div class="face">${WAVE}
   <div class="top"><div><div class="kicker">${t.kicker}</div><div class="mk">Mark印</div></div>${sealSvg(44, "f")}</div>
   <div class="title">${esc(title)}</div>
@@ -109,7 +125,17 @@ function face(card: Card, title: string): string {
 </div>`;
 }
 
-function page(lang: "zh" | "en", title: string, body: string): string {
+/** Language switch shown at the top of every server-rendered page. */
+function langBar(lang: L, here: string): string {
+  const other = lang === "zh" ? "en" : "zh";
+  return `<nav class="row" style="justify-content:flex-end"><a class="lang" id="langSwitch" href="${esc(here)}?lang=${other}" hreflang="${other}" aria-label="${T[lang].switchLabel}">${T[lang].switchTo}</a></nav>`;
+}
+
+function footer(lang: L): string {
+  return `<footer class="small"><a href="/?lang=${lang}" id="writeOwn">${T[lang].writeOwn}</a><br>${T[lang].footer}</footer>`;
+}
+
+function page(lang: L, title: string, body: string): string {
   return `<!doctype html><html lang="${lang === "zh" ? "zh-CN" : "en"}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
@@ -117,8 +143,9 @@ function page(lang: "zh" | "en", title: string, body: string): string {
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/mark.css"></head><body>${body}</body></html>`;
 }
 
-export function renderCard(card: Card, o: { owner: boolean; url: string }): string {
-  const t = T[card.lang];
+export function renderCard(card: Card, o: { owner: boolean; url: string; lang: L }): string {
+  const lang = o.lang;
+  const t = T[lang];
   const days = Math.ceil((new Date(card.openAt).getTime() - Date.now()) / 86_400_000);
   const paras = card.letter
     .split(/\n{2,}/)
@@ -135,68 +162,75 @@ export function renderCard(card: Card, o: { owner: boolean; url: string }): stri
   <div class="row"><button class="btn red small" id="nfc">${NFC_ICON.replace('class="nfc"', "")} ${t.nfc}</button><button class="btn ghost small" id="copy">${t.copy}</button></div>
   <div class="hint" id="nfcmsg">${t.nfcHint}</div>
   <div class="hint" style="word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:12px">${esc(o.url)}</div>
-  <div class="row" style="justify-content:space-between"><form method="post" action="/c/${card.id}/lock"><button class="btn ghost small">${t.lock}</button></form><button class="btn ghost small" id="del" style="color:var(--cinnabar-dk)">${t.del}</button></div>
+  <div class="row" style="justify-content:space-between"><form method="post" action="/c/${card.id}/lock"><input type="hidden" name="lang" value="${lang}"><button class="btn ghost small" id="lock">${t.lock}</button></form><button class="btn ghost small" id="del" style="color:var(--cinnabar-dk)">${t.del}</button></div>
 </section>
 <div class="toast" id="toast"></div>
 <script>
 (() => {
-  const T = ${JSON.stringify({ privateOn: t.privateOn, publicOn: t.publicOn, confirmPublic: t.confirmPublic, nfcReady: t.nfcReady, nfcDone: t.nfcDone, nfcNo: t.nfcNo, copied: t.copied, confirmDel: t.confirmDel })};
+  const T = ${JSON.stringify({ privateOn: t.privateOn, publicOn: t.publicOn, confirmPublic: t.confirmPublic, nfcReady: t.nfcReady, nfcDone: t.nfcDone, nfcNo: t.nfcNo, nfcFail: t.nfcFail, copied: t.copied, copyManual: t.copyManual, confirmDel: t.confirmDel, failed: t.failed })};
   const box = document.getElementById("owner"), id = box.dataset.id, url = box.dataset.url;
   const toast = (m) => { const e = document.getElementById("toast"); e.textContent = m; e.classList.add("on"); setTimeout(() => e.classList.remove("on"), 1800); };
   const pub = document.getElementById("pub"), vis = document.getElementById("vis");
   pub.addEventListener("change", async () => {
     if (pub.checked && !confirm(T.confirmPublic)) { pub.checked = false; return; }
     const r = await fetch("/c/" + id + "/visibility", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ public: pub.checked }) });
-    if (!r.ok) { pub.checked = !pub.checked; toast("✕ " + r.status); return; }
+    if (!r.ok) { pub.checked = !pub.checked; toast(T.failed); return; }
     const j = await r.json(); vis.textContent = j.public ? T.publicOn : T.privateOn; vis.classList.toggle("pub", j.public);
   });
-  document.getElementById("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(url); toast(T.copied); } catch { prompt("", url); } });
+  document.getElementById("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(url); toast(T.copied); } catch { prompt(T.copyManual, url); } });
   document.getElementById("nfc").addEventListener("click", async () => {
     const msg = document.getElementById("nfcmsg");
     if (!("NDEFReader" in window)) { msg.textContent = T.nfcNo; return; }
-    try { msg.textContent = T.nfcReady; await new NDEFReader().write({ records: [{ recordType: "url", data: url }] }); msg.textContent = T.nfcDone; } catch (e) { msg.textContent = "✕ " + e.message; }
+    try { msg.textContent = T.nfcReady; await new NDEFReader().write({ records: [{ recordType: "url", data: url }] }); msg.textContent = T.nfcDone; } catch (e) { msg.textContent = T.nfcFail; console.warn(e); }
   });
   document.getElementById("del").addEventListener("click", async () => {
     if (!confirm(T.confirmDel)) return;
     const r = await fetch("/c/" + id + "/delete", { method: "POST" });
-    if (r.ok) location.href = "/?deleted=1";
+    if (r.ok) location.href = "/?deleted=1&lang=${lang}"; else toast(T.failed);
   });
 })();
 </script>`
     : "";
   const body = `<main class="wrap stack">
-${face(card, card.title)}
+${langBar(lang, `/c/${card.id}`)}
+${face(card, card.title, lang)}
 ${art}
-<article class="paper"><div class="letter">${paras}</div>
+<article class="paper"><div class="letter" lang="${card.lang === "zh" ? "zh-CN" : "en"}">${paras}</div>
 <div class="sign">${esc(card.name || "")}${card.name ? "<br>" : ""}<small>${d(card.createdAt)} · ${t.writtenAt}</small><small>${t.daysLeft(days)}</small><small>${[card.ownRatio ? t.ownWords(Math.round(card.ownRatio * 100)) : "", card.durationSec ? t.took(card.durationSec) : ""].filter(Boolean).join(" · ")}</small>${sealSvg(60, "g")}</div></article>
 ${owner}
-<footer class="small">${t.footer}</footer>
+${footer(lang)}
 </main>`;
-  return page(card.lang, `${card.title} · Mark印`, body);
+  return page(lang, `${card.title} · Mark印`, body);
 }
 
-export function renderSealed(card: Card, o: { error?: "pin" | "locked"; minutes?: number }): string {
-  const t = T[card.lang];
+export function renderSealed(card: Card, o: { error?: "pin" | "locked"; minutes?: number; lang: L }): string {
+  const lang = o.lang;
+  const t = T[lang];
   const err = o.error === "pin" ? t.wrongPin : o.error === "locked" ? t.lockedOut(o.minutes ?? 15) : "";
   const body = `<main class="wrap stack">
-${face(card, t.lockedTitle)}
+${langBar(lang, `/c/${card.id}`)}
+${face(card, t.lockedTitle, lang)}
 <section class="paper" style="text-align:center">
   <div style="display:flex;justify-content:center;margin:4px 0 10px">${sealSvg(84, "p")}</div>
   <p style="font-family:var(--serif);font-size:19px;margin:0 0 4px">${t.privateNote}</p>
   <p class="hint" style="margin:0 0 18px">${t.notMine}</p>
-  <form method="post" action="/c/${card.id}/unlock" class="stack" style="text-align:left">
+  <form method="post" action="/c/${card.id}/unlock" class="stack" style="text-align:left"><input type="hidden" name="lang" value="${lang}">
     <label class="hint" for="pin">${t.pinLabel}</label>
     <input class="field" id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" minlength="4" maxlength="8" required style="letter-spacing:.4em;text-align:center;font-size:20px">
-    ${err ? `<div style="color:var(--cinnabar-dk);font-size:14px">${err}</div>` : ""}
-    <button class="btn block">${t.open}</button>
+    ${err ? `<div id="pinErr" role="alert" style="color:var(--cinnabar-dk);font-size:14px">${err}</div>` : ""}
+    <button class="btn block" id="unlock">${t.open}</button>
   </form>
 </section>
-<footer class="small">${t.footer}</footer>
+${footer(lang)}
 </main>`;
-  return page(card.lang, `Mark印 · ${t.lockedTitle}`, body);
+  return page(lang, `Mark印 · ${t.lockedTitle}`, body);
 }
 
-export function renderGone(lang: "zh" | "en"): string {
+export function renderGone(lang: L, here: string, kind: "card" | "page" = "card"): string {
   const t = T[lang];
-  return page(lang, "Mark印", `<main class="wrap stack" style="text-align:center;padding-top:80px">${sealSvg(84, "x")}<p style="font-family:var(--serif);font-size:19px">${t.gone}</p><a class="btn" href="/">${t.home}</a></main>`);
+  return page(
+    lang,
+    "Mark印",
+    `<main class="wrap stack" style="text-align:center">${langBar(lang, here)}<div style="padding-top:48px">${sealSvg(84, "x")}</div><p style="font-family:var(--serif);font-size:19px">${kind === "card" ? t.gone : t.noPage}</p><a class="btn" id="home" href="/?lang=${lang}">${t.home}</a></main>`,
+  );
 }

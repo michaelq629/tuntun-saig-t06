@@ -6,7 +6,7 @@ import { randomUUID } from "node:crypto";
 import { ILLUSTRATION, sealSvg } from "./art.ts";
 import { renderCard, renderGone, renderSealed } from "./card.ts";
 import { image } from "./llm.ts";
-import { detectLang, draftLetter, highlight, imagePromptFor, nextTurn, openingQuestion, templateLetter, userTextOf, YEARS, type Lang, type Turn } from "./letter.ts";
+import { detectLang, draftLetter, fmtDate, highlight, imagePromptFor, nextTurn, openingQuestion, scriptedQuestion, templateLetter, userTextOf, YEARS, type Lang, type Turn } from "./letter.ts";
 import { checkOwnerKey, checkPin, hashPin, newToken, pinFailed, pinLocked, pinOk, sha256, Store, type Card } from "./store.ts";
 
 // Order #33 · Mark印 time capsule. Plain node:http, no framework.
@@ -60,7 +60,8 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
       if (opts.offline) {
         // tests: no model calls
         const n = history.filter((t) => t.role === "user").length;
-        return send(res, 200, { reply: n === 0 ? openingQuestion(lang, name) : `Q${n + 1}`, done: n >= 4, lang, source: "offline" });
+        const reply = n === 0 ? openingQuestion(lang, name) : n >= 4 ? (lang === "zh" ? "好，收到。我这就用你自己的话起草这封信……" : "Got it. Drafting your letter in your own words…") : scriptedQuestion(lang, n);
+        return send(res, 200, { reply, done: n >= 4, lang, source: "offline" });
       }
       const t = await nextTurn(history, lang, name);
       return send(res, 200, { ...t, lang });
@@ -74,7 +75,7 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
       if (!history.some((t) => t.role === "user")) return send(res, 400, { error: "no_answers" });
       const userText = userTextOf(history);
       const d = opts.offline
-        ? { ...templateLetter(history, lang, new Date().getFullYear() + YEARS, "today"), source: "template" }
+        ? { ...templateLetter(history, lang, new Date().getFullYear() + YEARS, fmtDate(new Date())), source: "template" }
         : await draftLetter(history, lang, name);
       const id = randomUUID();
       const prev = drafts.get(String(b.prevDraftId ?? ""));
@@ -98,7 +99,12 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
       if (!d) return send(res, 410, { error: "draft_expired" });
       if (d.img) return send(res, 200, { ok: true, url: `/api/draft-image/${d.id}` });
       if (!d.imgJob) {
-        if (opts.offline || imagesUsed() >= maxImages) return send(res, 200, { ok: false, reason: "quota" });
+        if (opts.offline) {
+          // tests: a stand-in "AI" picture (the built-in art with a cinnabar wash), no quota spent
+          d.img = { bytes: Buffer.from(ILLUSTRATION.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace("</svg>", '<rect width="400" height="300" fill="#b8322a" opacity=".18"/></svg>')), mime: "image/svg+xml" };
+          return send(res, 200, { ok: true, url: `/api/draft-image/${d.id}` });
+        }
+        if (imagesUsed() >= maxImages) return send(res, 200, { ok: false, reason: "quota" });
         writeFileSync(countFile, JSON.stringify({ count: imagesUsed() + 1 }));
         d.imgJob = image(imagePromptFor(d.imagePrompt))
           .then((r) => {
@@ -168,13 +174,15 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
     if (mm) {
       const [, id, , action] = mm;
       const card = store.get(id);
-      const lang = (req.headers["accept-language"] ?? "").startsWith("zh") ? "zh" : card?.lang ?? "zh";
-      if (!card) return raw(res, 404, "text/html; charset=utf-8", renderGone(lang), privateHeaders());
+      // display language: ?lang= (the switch on every page) > the form's lang > the language the letter was written in
+      const form = m === "POST" && (action === "unlock" || action === "lock") ? new URLSearchParams(await body(req)) : null;
+      const lang: Lang = pickLang(url.searchParams.get("lang") ?? form?.get("lang"), card?.lang ?? acceptLang(req));
+      if (!card) return raw(res, 404, "text/html; charset=utf-8", renderGone(lang, `/c/${id}`), privateHeaders());
       const ownerKey = cookies(req)[`mk_${id}`];
       const owner = checkOwnerKey(card, ownerKey);
 
       if (m === "GET" && !action) {
-        const html = owner || card.public ? renderCard(card, { owner, url: absUrl(req, `/c/${id}`) }) : renderSealed(card, {});
+        const html = owner || card.public ? renderCard(card, { owner, url: absUrl(req, `/c/${id}`), lang }) : renderSealed(card, { lang });
         return raw(res, 200, "text/html; charset=utf-8", html, privateHeaders());
       }
       if (m === "GET" && action === "img") {
@@ -184,21 +192,21 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
         return raw(res, 200, card.image!.mime, bytes, privateHeaders());
       }
       if (m === "POST" && action === "unlock") {
-        const pin = new URLSearchParams(await body(req)).get("pin") ?? "";
+        const pin = form?.get("pin") ?? "";
         // no await between the lock check, the PIN check and counting the failure: parallel requests can't slip past the lock
         const locked = pinLocked(id);
-        if (locked) return raw(res, 429, "text/html; charset=utf-8", renderSealed(card, { error: "locked", minutes: locked }), privateHeaders());
+        if (locked) return raw(res, 429, "text/html; charset=utf-8", renderSealed(card, { error: "locked", minutes: locked, lang }), privateHeaders());
         if (!/^\d{4,8}$/.test(pin) || !checkPin(card, pin)) {
           pinFailed(id);
           const l = pinLocked(id);
-          return raw(res, l ? 429 : 401, "text/html; charset=utf-8", renderSealed(card, l ? { error: "locked", minutes: l } : { error: "pin" }), privateHeaders());
+          return raw(res, l ? 429 : 401, "text/html; charset=utf-8", renderSealed(card, l ? { error: "locked", minutes: l, lang } : { error: "pin", lang }), privateHeaders());
         }
         pinOk(id);
         const key = newToken(32);
         card.ownerHashes = [...card.ownerHashes, sha256(key)].slice(-20);
         store.put(card);
         setOwnerCookie(req, res, id, key);
-        return redirect(res, `/c/${id}`);
+        return redirect(res, `/c/${id}?lang=${lang}`);
       }
       if (m === "POST" && action === "lock") {
         if (owner) {
@@ -206,7 +214,7 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
           store.put(card);
         }
         res.setHeader("Set-Cookie", `mk_${id}=; Path=/c/${id}; Max-Age=0; HttpOnly; SameSite=Lax`);
-        return redirect(res, `/c/${id}`);
+        return redirect(res, `/c/${id}?lang=${lang}`);
       }
       if (m === "POST" && action === "visibility") {
         if (!owner) return send(res, 403, { error: "owner_only" });
@@ -223,6 +231,8 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
         return send(res, 200, { deleted: true });
       }
     }
+    // pages people can land on get a bilingual 404 page; API callers get JSON
+    if (m === "GET" && !p.startsWith("/api/")) return raw(res, 404, "text/html; charset=utf-8", renderGone(pickLang(url.searchParams.get("lang"), acceptLang(req)), p, "page"), privateHeaders());
     return send(res, 404, { error: "not_found" });
   }
 
@@ -235,6 +245,14 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
 }
 
 // ---------- helpers ----------
+
+function pickLang(v: string | null | undefined, fallback: Lang): Lang {
+  return v === "zh" || v === "en" ? v : fallback;
+}
+function acceptLang(req: IncomingMessage): Lang {
+  const a = String(req.headers["accept-language"] ?? "zh").toLowerCase();
+  return a.startsWith("en") ? "en" : "zh";
+}
 
 function cleanHistory(h: unknown): Turn[] {
   if (!Array.isArray(h)) return [];

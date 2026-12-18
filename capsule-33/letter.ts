@@ -43,14 +43,19 @@ const SCRIPTED: Record<Lang, string[]> = {
 function echoPrompt(lang: Lang): string {
   if (lang === "zh")
     return `你是「Mark印 时光胶囊」现场的引导员，正在帮一个人给十年后的自己写信。对方刚回答了一个问题。
-用一句不超过 18 个字的话接住TA话里的一个具体细节（尽量直接用TA的原词），像朋友一样自然、温暖。
+用一句不超过 18 个字的话，像朋友一样接住TA话里的一个具体细节：可以用TA的一两个原词，但不要整句照抄TA的话。
 不要提问，不要评价，不要安慰或说教，不要鸡汤，不要添加TA没说过的信息。对方用英文就用英文（不超过 12 个词）。只输出这一句话。
 例：TA说“今天在公司加班，窗外下着小雨，外卖还没到。” → 加班的晚上，窗外下着小雨，外卖还在路上。
 例：TA说“想问你还在跑步吗？” → 还在跑步吗，这个问题我替你记下了。`;
   return `You are the guide at the "Mark印 Time Capsule" booth, helping someone write to themselves in ten years. They just answered a question.
-Reply with ONE short sentence (max 12 words) that picks up one concrete detail from their answer, reusing their exact words, warm and natural like a friend.
+Reply with ONE short sentence (max 12 words) that picks up one concrete detail from their answer like a friend would: reuse a word or two of theirs, but don't repeat their sentence back.
 No question, no judging, no advice, no platitudes, add nothing they did not say. If they write in Chinese, reply in Chinese (max 18 characters). Output only that sentence.
 Example: they say "Working late at the office, it's drizzling and my takeout hasn't come." → A late night at the office, drizzle outside, takeout still on its way.`;
+}
+
+/** The fixed question n (1–3) in the given language, used when the model is unavailable and in tests. */
+export function scriptedQuestion(lang: Lang, n: number): string {
+  return SCRIPTED[lang][Math.max(1, Math.min(3, n))];
 }
 
 export function balanceQuotes(s: string): string {
@@ -74,7 +79,7 @@ export async function nextTurn(history: Turn[], lang: Lang, name: string): Promi
         { role: "system", content: echoPrompt(lang) },
         { role: "user", content: last.slice(0, 600) },
       ],
-      { models: [MAIN, FAST], maxTokens: 60, timeoutMs: 8_000 },
+      { models: [FAST, MAIN], maxTokens: 60, timeoutMs: 8_000 },
     );
     let echo = balanceQuotes(r.text.trim().split("\n")[0].replace(/^["“「]|["”」]$/g, "").trim());
     if (/[?？]$/.test(echo) || echo.length > 60) echo = ""; // the echo must not be a second question or an essay
@@ -142,7 +147,7 @@ export function highlight(letter: string, userText: string): { segments: Segment
 
 export type Draft = { title: string; letter: string; imagePrompt: string; source: string; ownRatio: number; banned: string[]; tries: number };
 
-function fmtDate(d: Date): string {
+export function fmtDate(d: Date): string {
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
 }
 
@@ -213,7 +218,7 @@ export async function draftLetter(history: Turn[], lang: Lang, name: string, now
   for (const models of [[MAIN, FAST], [FAST, MAIN]]) {
     tries++;
     try {
-      const r = await chat(msgs, { models, maxTokens: 1200, timeoutMs: 22_000, json: true }); // normal: 6–9 s
+      const r = await chat(msgs, { models, maxTokens: 1200, timeoutMs: Number(process.env.CAPSULE_DRAFT_MS ?? 22_000), json: true });
       const j = parseJson<{ title?: string; letter?: string; image_prompt?: string }>(r.text);
       const letter = (j.letter ?? "").replace(/\r/g, "").trim();
       if (letter.length < 40) throw new Error("letter too short");

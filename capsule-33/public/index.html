@@ -13,7 +13,6 @@
   .bar .right { display: flex; gap: 8px; align-items: center; }
   .timer { font: 600 13px/1 var(--sans); font-variant-numeric: tabular-nums; padding: 7px 10px; border-radius: 999px; background: #1d1a160d; color: var(--ink-2); }
   .timer.late { background: #b8322a1a; color: var(--cinnabar-dk); }
-  .lang { min-height: 32px; padding: 0 10px; border-radius: 999px; border: 0; background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); font-size: 13px; font-weight: 600; cursor: pointer; }
   [hidden] { display: none !important; }
   h1 { font-family: var(--serif); font-size: 28px; line-height: 1.3; margin: 18px 0 6px; letter-spacing: .01em; text-wrap: balance; }
   .lead { color: var(--ink-2); margin: 0; }
@@ -70,7 +69,7 @@
 <main class="wrap" id="app">
   <header class="bar">
     <div class="brand"><img src="/favicon.svg" width="36" height="36" alt=""><div class="wordmark">Mark印<small data-t="kicker"></small></div></div>
-    <div class="right"><span class="timer" id="timer" hidden>0:00</span><button class="lang" id="lang">EN</button></div>
+    <div class="right"><span class="timer" id="timer" hidden>0:00</span><button class="lang" id="lang" data-aria="switchLang">EN</button></div>
   </header>
 
   <!-- 1. intro -->
@@ -100,7 +99,7 @@
         <div class="chips" id="chips"></div>
         <form class="send" id="sendForm">
           <textarea id="input" rows="1" data-ph="inputPh" enterkeyhint="send"></textarea>
-          <button class="btn red" id="sendBtn" aria-label="send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+          <button class="btn red" id="sendBtn" data-aria="send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
         </form>
         <button class="skip" id="early" hidden data-t="early"></button>
       </div>
@@ -110,6 +109,7 @@
   <!-- 3. draft + confirm -->
   <section id="s-draft" hidden class="stack">
     <div class="loading" id="drafting"><img class="seal" src="/favicon.svg" width="84" height="84" alt=""><p style="font-family:var(--serif);font-size:18px;margin:18px 0 4px" data-t="drafting"></p><p class="hint" data-t="draftingHint"></p></div>
+    <div class="loading" id="draftErr" hidden><p data-t="draftErr"></p><button class="btn" id="draftRetry" data-t="retry"></button></div>
     <div id="draftView" hidden class="stack">
       <div class="face">
         <div class="top"><div><div class="kicker">Time Capsule · 时光胶囊</div><div class="mk">Mark印</div></div><img src="/favicon.svg" width="44" height="44" alt=""></div>
@@ -125,7 +125,7 @@
         <input class="field edit-title" id="eTitle" maxlength="60">
         <textarea class="field edit-letter" id="eLetter"></textarea>
       </div>
-      <div class="row"><button class="btn ghost small" id="editBtn" data-t="edit"></button><button class="btn ghost small" id="redo" data-t="redo"></button></div>
+      <div class="row"><button class="btn ghost small" id="editBtn"></button><button class="btn ghost small" id="redo" data-t="redo"></button></div>
 
       <section class="panel stack" id="confirmBox">
         <div style="font-family:var(--serif);font-size:19px;font-weight:700" data-t="sealTitle"></div>
@@ -164,8 +164,10 @@ const I18N = {
     pinLabel: "设一个 4–8 位数字开启密码：换了手机、十年后，也能凭它打开",
     agree: "我读过这封信，确认保存。默认只有我自己能看，公开与否由我决定。",
     save: "盖印 · 封存这封信", noSave: "在你确认之前，这段对话和这封信都不会被保存。",
-    turnErr: "网络有点慢，没收到回复。", retry: "重试", deleted: "已删除",
-    saveErr: { pin_invalid: "密码需为 4–8 位数字", confirm_required: "请先勾选确认", draft_expired: "草稿已过期，请重新开始" },
+    turnErr: "网络有点慢，没收到回复。", draftErr: "网络有点慢，信还没写好。", retry: "重试", deleted: "这封信已删除",
+    send: "发送", switchLang: "切换到英文", docTitle: "Mark印 · 时光胶囊",
+    saveErr: { pin_invalid: "密码需为 4–8 位数字", confirm_required: "请先勾选确认", draft_expired: "草稿已过期，请重新开始", letter_empty: "信是空的，先写几句吧" },
+    saveFail: "保存失败，请检查网络后重试",
   },
   en: {
     kicker: "Time capsule", sealed: "Sealed", opens: "Opens",
@@ -185,8 +187,10 @@ const I18N = {
     pinLabel: "Choose a 4–8 digit PIN: it opens the letter from any phone, even in ten years",
     agree: "I've read this letter and want to save it. Only I can see it unless I choose to make it public.",
     save: "Stamp & seal this letter", noSave: "Nothing from this chat or letter is saved until you confirm.",
-    turnErr: "The network is slow, no reply yet.", retry: "Retry", deleted: "Deleted",
-    saveErr: { pin_invalid: "PIN must be 4–8 digits", confirm_required: "Please tick the confirmation first", draft_expired: "Draft expired, please start again" },
+    turnErr: "The network is slow, no reply yet.", draftErr: "The network is slow, the letter isn't ready yet.", retry: "Retry", deleted: "The letter was deleted",
+    send: "Send", switchLang: "Switch to Chinese", docTitle: "Mark印 · Time capsule",
+    saveErr: { pin_invalid: "PIN must be 4–8 digits", confirm_required: "Please tick the confirmation first", draft_expired: "Draft expired, please start again", letter_empty: "The letter is empty, write a few lines first" },
+    saveFail: "Couldn't save. Check the network and try again.",
   },
 };
 let lang = (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en";
@@ -199,6 +203,9 @@ function applyLang() {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   document.querySelectorAll("[data-t]").forEach((e) => (e.innerHTML = t(e.dataset.t)));
   document.querySelectorAll("[data-ph]").forEach((e) => (e.placeholder = t(e.dataset.ph)));
+  document.querySelectorAll("[data-aria]").forEach((e) => e.setAttribute("aria-label", t(e.dataset.aria)));
+  document.title = t("docTitle");
+  $("editBtn").textContent = editing ? t("done") : t("edit");
   $("lang").textContent = lang === "zh" ? "EN" : "中文";
   $("introTitle").textContent = t("introTitle");
   renderChips();
@@ -208,6 +215,7 @@ $("today").textContent = fmt(today); $("openday").textContent = fmt(openDay);
 document.querySelectorAll(".today").forEach((e) => (e.textContent = fmt(today)));
 document.querySelectorAll(".openday").forEach((e) => (e.textContent = fmt(openDay)));
 $("lang").onclick = () => { lang = lang === "zh" ? "en" : "zh"; applyLang(); };
+let draft = null, editing = false, aiOk = false; // declared before the first applyLang()
 
 const toast = (m) => { const e = $("toast"); e.textContent = m; e.classList.add("on"); setTimeout(() => e.classList.remove("on"), 2000); };
 if (params.get("deleted")) setTimeout(() => toast(t("deleted")), 300);
@@ -297,17 +305,17 @@ $("sendForm").onsubmit = async (e) => {
   await ask();
 };
 $("early").onclick = () => toDraft();
+$("draftRetry").onclick = () => toDraft();
 
 // ---- draft ----
-let draft = null, editing = false, aiOk = false;
 async function toDraft() {
   $("composer").hidden = true;
   await new Promise((r) => setTimeout(r, 700));
-  show("s-draft"); $("drafting").hidden = false; $("draftView").hidden = true;
+  show("s-draft"); $("drafting").hidden = false; $("draftErr").hidden = true; $("draftView").hidden = true;
   try {
     draft = await api("/api/draft", { lang, name, history, prevDraftId: draft && draft.draftId }, 2);
   } catch (e) {
-    $("drafting").innerHTML = `<p>${t("turnErr")}</p><button class="btn" onclick="toDraft()">${t("retry")}</button>`;
+    $("drafting").hidden = true; $("draftErr").hidden = false;
     return;
   }
   if (draft.lang && draft.lang !== lang) { lang = draft.lang; applyLang(); }
@@ -373,7 +381,7 @@ $("save").onclick = async () => {
     document.body.appendChild(fx);
     setTimeout(() => (location.href = r.url), 900);
   } catch (e) {
-    stopped = 0; toast((t("saveErr")[e.code]) || String(e.message)); canSave();
+    stopped = 0; toast(t("saveErr")[e.code] || t("saveFail")); canSave();
   }
 };
 applyLang();

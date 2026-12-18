@@ -1,6 +1,7 @@
 // Latency probe: one short turn on each chat model. Usage: node capsule-33/probe.ts [image]
-import { chat, image, FAST, MAIN } from "./llm.ts";
-for (const m of [FAST, MAIN]) {
+import { chat, image, FAST, MAIN, PROVIDER_NAME } from "./llm.ts";
+console.log("provider:", PROVIDER_NAME);
+for (const m of process.env.MODELS ? process.env.MODELS.split(",") : [FAST, MAIN]) {
   try {
     const r = await chat([{ role: "user", content: "用一句话问一个人：十年后你最想对自己说什么？" }], { models: [m], maxTokens: 120 });
     console.log(m, r.ms + "ms", "tries=" + r.tries, JSON.stringify(r.text.slice(0, 80)));

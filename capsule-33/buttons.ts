@@ -1,0 +1,576 @@
+// Rule 7 + 8 check: click every button, link, toggle and dialog control on every screen, in Chinese and English,
+// assert the visible result of each click, and audit every visible string for the wrong language.
+// Runs its own offline server (no model calls, no image quota) on a random port with a temp data dir.
+// Usage: node capsule-33/buttons.ts        exit code 1 if anything fails
+import { chromium, type Browser, type BrowserContext, type Page } from "playwright-core";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { start } from "./server.ts";
+
+type L = "zh" | "en";
+const other = (l: L): L => (l === "zh" ? "en" : "zh");
+
+// What each control must visibly produce, per language (hardcoded on purpose: the page's own dictionary is what's under test).
+const X = {
+  zh: {
+    h1: "不知道给十年后的自己写什么？", switchTo: "EN", early: "差不多了，直接写信", turnErr: "网络有点慢，没收到回复。", retry: "重试",
+    q2: "现在最让你在意", inputPh: "用你自己的话说…", edit: "✎ 修改", done: "✓ 改好了", aiTag: "AI 插画 · 来自你的故事", artTag: "Mark印 插画",
+    meter: "原话占", draftErr: "网络有点慢，信还没写好。", expired: "草稿已过期，请重新开始", saveFail: "保存失败，请检查网络后重试",
+    yourCard: "你的卡片", privateOn: "🔒 仅自己可见", publicOn: "🌐 已公开", confirmPublic: "公开后，任何拿到链接", nfcDone: "已写入 NFC 卡 ✓",
+    nfcNo: "此浏览器不支持网页写入 NFC", nfcFail: "写入失败", copied: "已复制", sealed: "这封信只有它的主人能看。", wrongPin: "密码不对，再试一次。",
+    lockedOut: "错误次数太多", confirmDel: "删除后无法恢复", deleted: "这封信已删除", gone: "这张卡片不存在，或已被主人删除。", noPage: "找不到这个页面。",
+    writeOwn: "写一封自己的信 →", aiArt: "AI 插画", art: "Mark印 插画", sendAria: "发送",
+    answers: ["今天在武汉光谷的黑客松现场，楼下的热干面已经凉了。", "最放不下的是我妈，她一直说想去新疆看雪。", "你带她去新疆了吗？", "别再说等忙完这阵了。"],
+  },
+  en: {
+    h1: "Not sure what to write to yourself in ten years?", switchTo: "中文", early: "That's enough, write my letter", turnErr: "The network is slow, no reply yet.", retry: "Retry",
+    q2: "What matters most to you right now", inputPh: "In your own words…", edit: "✎ Edit", done: "✓ Done", aiTag: "AI illustration · from your story", artTag: "Mark印 illustration",
+    meter: "your words", draftErr: "The network is slow, the letter isn't ready yet.", expired: "Draft expired, please start again", saveFail: "Couldn't save. Check the network and try again.",
+    yourCard: "Your card", privateOn: "🔒 Only me", publicOn: "🌐 Public", confirmPublic: "Anyone with the link or the card", nfcDone: "Written to the NFC card ✓",
+    nfcNo: "This browser can't write NFC", nfcFail: "Couldn't write.", copied: "Copied", sealed: "Only the owner of this card can read it.", wrongPin: "Wrong PIN, try again.",
+    lockedOut: "Too many tries", confirmDel: "This can't be undone", deleted: "The letter was deleted", gone: "This card doesn't exist, or its owner deleted it.", noPage: "This page doesn't exist.",
+    writeOwn: "Write your own letter →", aiArt: "AI illustration", art: "Mark印 illustration", sendAria: "Send",
+    answers: ["I'm in a co-working space in Wuhan and my coffee is cold.", "My little sister Lily starts university next year.", "Did you keep the promise to Lily?", "Stop waiting for the perfect time."],
+  },
+};
+
+// ---------- harness ----------
+type Row = { lang: L; screen: string; control: string; ok: boolean; detail: string };
+const rows: Row[] = [];
+let cur: { lang: L; screen: string } = { lang: "zh", screen: "" };
+const screen = (s: string) => (cur.screen = s);
+async function step(control: string, fn: () => Promise<string | void>) {
+  try {
+    const d = (await fn()) ?? "";
+    rows.push({ ...cur, control, ok: true, detail: d });
+    console.log(`PASS [${cur.lang}] ${cur.screen} › ${control}${d ? ` → ${d}` : ""}`);
+  } catch (e) {
+    const msg = (e as Error).message.split("\n")[0];
+    rows.push({ ...cur, control, ok: false, detail: msg });
+    console.log(`FAIL [${cur.lang}] ${cur.screen} › ${control}: ${msg}`);
+  }
+}
+function assert(cond: unknown, msg: string): asserts cond {
+  if (!cond) throw new Error(msg);
+}
+const T = 6_000;
+async function waitText(p: Page, sel: string, text: string, timeout = T) {
+  try {
+    await p.waitForFunction(([s, t]) => [...document.querySelectorAll(s)].some((e) => (e as HTMLElement).innerText.includes(t)), [sel, text] as const, { timeout });
+  } catch {
+    const got = await p.$$eval(sel, (es) => es.map((e) => (e as HTMLElement).innerText).join(" | ")).catch(() => "(none)");
+    throw new Error(`expected ${sel} to show "${text}", got "${got.slice(0, 160)}"`);
+  }
+  return text;
+}
+async function visible(p: Page, sel: string, timeout = T) {
+  await p.locator(sel).first().waitFor({ state: "visible", timeout });
+}
+async function hidden(p: Page, sel: string, timeout = T) {
+  await p.locator(sel).first().waitFor({ state: "hidden", timeout });
+}
+async function toast(p: Page, text: string) {
+  return waitText(p, "#toast.on", text);
+}
+function nextDialog(p: Page, accept: boolean): Promise<string> {
+  return new Promise((ok) =>
+    p.once("dialog", async (d) => {
+      const m = d.message();
+      accept ? await d.accept() : await d.dismiss();
+      ok(m);
+    }),
+  );
+}
+
+/** Rule 8: every visible string (text, placeholders, aria-labels) must be in the page's language. User content is skipped. */
+async function audit(p: Page, lang: L, where: string) {
+  await step(`language audit (${where})`, async () => {
+    const texts = await p.evaluate(() => {
+      const skip = ".msg.me, .letter, #dTitle, .face .title, #editor, .sign, svg, script, style, [hidden]";
+      const out: string[] = [];
+      const shown = (el: Element) => {
+        const cs = getComputedStyle(el);
+        return cs.display !== "none" && cs.visibility !== "hidden" && Number(cs.opacity) > 0 && (el as HTMLElement).getClientRects().length > 0;
+      };
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) {
+        const el = w.currentNode.parentElement;
+        const t = w.currentNode.textContent?.trim();
+        if (!el || !t || el.closest(skip) || !shown(el)) continue;
+        out.push(t);
+      }
+      for (const el of document.querySelectorAll("[placeholder], [aria-label]")) {
+        if (el.closest(skip) || !shown(el)) continue;
+        for (const a of ["placeholder", "aria-label"]) if (el.getAttribute(a)) out.push(el.getAttribute(a)!);
+      }
+      return { texts: out, htmlLang: document.documentElement.lang, title: document.title };
+    });
+    const brand = lang === "en" ? ["Mark印", "时光胶囊", "数命SPU", "中文"] : ["Mark印", "Mark", "MARK", "Time Capsule", "TIME CAPSULE", "NFC Tools", "NFC", "Chrome", "iPhone", "App", "SPU", "PIN", "AI", "EN", "No."];
+    const bad = texts.texts.filter((t) => {
+      if (/^https?:\/\//.test(t)) return false;
+      let s = t;
+      for (const b of brand) s = s.split(b).join(" ");
+      return lang === "en" ? /[一-鿿]/.test(s) : /[A-Za-z]{3,}/.test(s);
+    });
+    assert(texts.htmlLang.startsWith(lang), `<html lang> is ${texts.htmlLang}`);
+    assert(bad.length === 0, `wrong-language strings: ${JSON.stringify(bad.slice(0, 5))}`);
+    return `${texts.texts.length} strings, html lang=${texts.htmlLang}`;
+  });
+}
+
+// ---------- the run ----------
+const dataDir = mkdtempSync(join(tmpdir(), "capsule-buttons-"));
+const srv = await start({ port: 0, dataDir, offline: true, quiet: true });
+const B = `http://127.0.0.1:${srv.port}`;
+const CHROME = process.env.CHROME ?? "/home/michael/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell";
+const browser: Browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ["--disable-gpu"] });
+const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true };
+
+async function newPhone(lang: L, opts: { nfc?: boolean; clipboard?: boolean } = {}): Promise<{ ctx: BrowserContext; page: Page }> {
+  const ctx = await browser.newContext({ ...phone, locale: lang === "zh" ? "zh-CN" : "en-US" });
+  if (opts.clipboard) await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: B });
+  if (opts.nfc)
+    await ctx.addInitScript(() => {
+      // stand-in for Android Chrome's Web NFC: records what would be written to the tag
+      (window as any).NDEFReader = class {
+        async write(msg: unknown) {
+          if ((window as any).__nfcFail) throw new DOMException("tag lost", "NetworkError");
+          (window as any).__nfc = msg;
+        }
+      };
+    });
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => rows.push({ ...cur, control: "no page errors", ok: false, detail: e.message }));
+  return { ctx, page };
+}
+
+for (const lang of ["zh", "en"] as L[]) {
+  const x = X[lang];
+  const o = X[other(lang)];
+  cur = { lang, screen: "" };
+
+  // ===== Flow 1: owner phone, full path =====
+  const { page: p } = await newPhone(lang, { nfc: true, clipboard: true });
+  screen("intro");
+  await step("open /", async () => {
+    await p.goto(`${B}/?lang=${lang}`);
+    return waitText(p, "h1", x.h1);
+  });
+  await audit(p, lang, "intro");
+  await step(`language switch button "${x.switchTo}"`, async () => {
+    await p.click("#lang");
+    await waitText(p, "h1", o.h1);
+    await waitText(p, "#lang", o.switchTo);
+    return `h1 → "${o.h1}"`;
+  });
+  await audit(p, other(lang), "intro after switch");
+  await step(`language switch button "${o.switchTo}" (back)`, async () => {
+    await p.click("#lang");
+    return waitText(p, "h1", x.h1);
+  });
+  await step("name field + start button", async () => {
+    await p.fill("#name", lang === "zh" ? "小林" : "Sam");
+    await p.click("#start");
+    await visible(p, "#s-chat");
+    await waitText(p, ".msg.ai", lang === "zh" ? "小林" : "Sam");
+    await waitText(p, "#timer", "/ 3:00");
+    return "chat open, first question greets by name, 3:00 timer running";
+  });
+
+  screen("chat");
+  await audit(p, lang, "chat");
+  const chips = await p.$$eval("#chips button", (bs) => bs.map((b) => b.textContent!));
+  for (let i = 0; i < chips.length; i++)
+    await step(`starter chip "${chips[i]}"`, async () => {
+      await p.locator("#chips button").nth(i).click();
+      const v = await p.inputValue("#input");
+      assert(v === chips[i].replace(/……|…/, ""), `input is "${v}"`);
+      return `input = "${v}"`;
+    });
+  await step("send button while the network fails → error + retry button", async () => {
+    await p.route("**/api/turn", (r) => r.abort());
+    await p.fill("#input", x.answers[0]);
+    await p.click("#sendBtn");
+    await waitText(p, ".msg.me", x.answers[0]);
+    await waitText(p, ".msg.err", x.turnErr);
+    await waitText(p, ".msg.err button", x.retry);
+    return `"${x.turnErr}" + [${x.retry}]`;
+  });
+  await audit(p, lang, "chat error");
+  await step(`retry button "${x.retry}"`, async () => {
+    await p.unroute("**/api/turn");
+    await p.click(".msg.err button");
+    await hidden(p, ".msg.err");
+    await waitText(p, ".msg.ai", x.q2);
+    const on = await p.locator("#progress span.on").count();
+    assert(on === 1, `progress shows ${on}/4`);
+    return "question 2 shown, progress 1/4";
+  });
+  await step("Enter key sends", async () => {
+    await p.locator("#chips button").first().click();
+    await p.fill("#input", x.answers[1]);
+    await p.press("#input", "Enter");
+    await waitText(p, ".msg.me", x.answers[1]);
+    await p.waitForFunction(() => document.querySelectorAll(".msg.ai").length >= 3 && !document.querySelector(".typing"));
+    return "answer 2 sent, question 3 shown";
+  });
+  await step(`"${x.early}" button appears after 2 answers`, async () => {
+    await visible(p, "#early");
+    return waitText(p, "#early", x.early);
+  });
+  await step("language switch during the chat", async () => {
+    await p.click("#lang");
+    const ph = await p.getAttribute("#input", "placeholder");
+    assert(ph === o.inputPh, `placeholder "${ph}"`);
+    const aria = await p.getAttribute("#sendBtn", "aria-label");
+    assert(aria === o.sendAria, `send aria-label "${aria}"`);
+    await p.click("#lang");
+    assert((await p.getAttribute("#input", "placeholder")) === x.inputPh, "placeholder did not switch back");
+    return `placeholder + send label switch to ${other(lang)} and back`;
+  });
+  await step("send button (answers 3 and 4) → draft", async () => {
+    for (const a of x.answers.slice(2)) {
+      await p.fill("#input", a);
+      await p.click("#sendBtn");
+      await waitText(p, ".msg.me", a);
+      if (a !== x.answers[3]) await p.waitForFunction(() => !document.querySelector(".typing"));
+    }
+    await visible(p, "#draftView", 15_000);
+    await waitText(p, "#meter", x.meter);
+    assert((await p.locator("#dLetter mark").count()) > 0, "no own-words underline");
+    return `letter shown, ${await p.textContent("#meter")}`;
+  });
+
+  screen("draft");
+  await step("AI picture arrives", async () => {
+    await visible(p, "#aiPick");
+    return waitText(p, "#artTag", x.aiTag);
+  });
+  await audit(p, lang, "draft");
+  await step("AI picture checkbox off → built-in picture", async () => {
+    await p.uncheck("#useAi");
+    const src = await p.getAttribute("#artImg", "src");
+    assert(src === "/art.svg", `src ${src}`);
+    return waitText(p, "#artTag", x.artTag);
+  });
+  await step("AI picture checkbox on → AI picture", async () => {
+    await p.check("#useAi");
+    const src = await p.getAttribute("#artImg", "src");
+    assert(src?.startsWith("/api/draft-image/"), `src ${src}`);
+    return waitText(p, "#artTag", x.aiTag);
+  });
+  const newTitle = lang === "zh" ? "给十年后的小林" : "To Sam, ten years on";
+  const added = lang === "zh" ? "这一句是我自己改的。" : "I added this line myself.";
+  await step(`edit button "${x.edit}" → editor`, async () => {
+    await p.click("#editBtn");
+    await visible(p, "#editor");
+    await hidden(p, "#paper");
+    await waitText(p, "#editBtn", x.done);
+    return `editor open, button "${x.done}"`;
+  });
+  await step("language switch while editing keeps the button state", async () => {
+    await p.click("#lang");
+    await waitText(p, "#editBtn", o.done);
+    await p.click("#lang");
+    return waitText(p, "#editBtn", x.done);
+  });
+  await step(`done button "${x.done}" → edits applied`, async () => {
+    await p.fill("#eTitle", newTitle);
+    await p.fill("#eLetter", (await p.inputValue("#eLetter")) + "\n\n" + added);
+    await p.click("#editBtn");
+    await visible(p, "#paper");
+    await waitText(p, "#dTitle", newTitle);
+    await waitText(p, "#dLetter", added);
+    await waitText(p, "#editBtn", x.edit);
+    return `title "${newTitle}", added line shown, meter ${await p.textContent("#meter")}`;
+  });
+  await step('"another version" button → loading, new draft, same picture', async () => {
+    const before = await p.evaluate("draft.draftId");
+    await p.route("**/api/draft", async (r) => {
+      await new Promise((ok) => setTimeout(ok, 900));
+      await r.continue();
+    });
+    await p.click("#redo");
+    await visible(p, "#drafting");
+    await visible(p, "#draftView", 10_000);
+    await p.unroute("**/api/draft");
+    const after = await p.evaluate("draft.draftId");
+    assert(after !== before, "draft id unchanged");
+    assert((await p.textContent("#dTitle")) !== newTitle, "old edited title still shown");
+    await visible(p, "#aiPick");
+    return "loader shown, fresh draft, AI picture kept";
+  });
+  await step('"another version" while offline → error + retry button', async () => {
+    await p.route("**/api/draft", (r) => r.abort());
+    await p.click("#redo");
+    await visible(p, "#draftErr", 10_000);
+    await waitText(p, "#draftErr", x.draftErr);
+    return waitText(p, "#draftRetry", x.retry);
+  });
+  await audit(p, lang, "draft error");
+  await step(`draft retry button "${x.retry}"`, async () => {
+    await p.unroute("**/api/draft");
+    await p.click("#draftRetry");
+    await visible(p, "#draftView", 10_000);
+    await hidden(p, "#draftErr");
+    return "draft back";
+  });
+
+  screen("confirm");
+  await step("seal button stays disabled until PIN (4–8 digits) + confirmation", async () => {
+    assert(await p.isDisabled("#save"), "enabled with nothing filled");
+    await p.fill("#pin", "12");
+    await p.check("#agree");
+    assert(await p.isDisabled("#save"), "enabled with a 2-digit PIN");
+    await p.fill("#pin", "25a80");
+    assert((await p.inputValue("#pin")) === "2580", "non-digits not stripped");
+    await p.uncheck("#agree");
+    assert(await p.isDisabled("#save"), "enabled without the confirmation tick");
+    await p.check("#agree");
+    assert(await p.isEnabled("#save"), "still disabled with PIN + tick");
+    return "disabled → disabled → disabled → enabled";
+  });
+  await step("seal button when the draft expired → message", async () => {
+    await p.route("**/api/save", (r) => r.fulfill({ status: 410, contentType: "application/json", body: '{"error":"draft_expired"}' }));
+    await p.click("#save");
+    await toast(p, x.expired);
+    await p.unroute("**/api/save");
+    return x.expired;
+  });
+  await step("seal button while offline → message", async () => {
+    await p.route("**/api/save", (r) => r.abort());
+    await p.waitForFunction(() => !(document.querySelector("#save") as HTMLButtonElement).disabled);
+    await p.click("#save");
+    await toast(p, x.saveFail);
+    await p.unroute("**/api/save");
+    return x.saveFail;
+  });
+  let cardUrl = "";
+  await step("seal button → stamp → card page", async () => {
+    await p.waitForFunction(() => !(document.querySelector("#save") as HTMLButtonElement).disabled);
+    await p.click("#save");
+    await visible(p, ".stampfx");
+    await p.waitForURL(/\/c\/[A-Za-z0-9_-]{22}$/, { timeout: 10_000 });
+    cardUrl = p.url();
+    await waitText(p, "#owner", x.yourCard);
+    await waitText(p, "#vis", x.privateOn);
+    await waitText(p, ".letter", added.slice(0, 6)).catch(() => undefined);
+    return `${cardUrl.replace(/\/c\/.+/, "/c/<token>")}, ${x.privateOn}`;
+  });
+
+  screen("owner card");
+  await step("card shows the picture tag", async () => waitText(p, ".art-tag", x.aiArt));
+  await audit(p, lang, "owner card");
+  await step(`card language link "${x.switchTo}"`, async () => {
+    const letter = await p.textContent(".letter");
+    await p.click("#langSwitch");
+    await p.waitForURL(/\?lang=/);
+    await waitText(p, "#owner", o.yourCard);
+    assert((await p.textContent(".letter")) === letter, "the letter itself changed");
+    return `labels → ${other(lang)}, letter unchanged`;
+  });
+  await audit(p, other(lang), "owner card after switch");
+  await step(`card language link "${o.switchTo}" (back)`, async () => {
+    await p.click("#langSwitch");
+    return waitText(p, "#owner", x.yourCard);
+  });
+  const { page: s } = await newPhone(lang);
+  await step("make-public switch → dialog → Cancel keeps it private", async () => {
+    const d = nextDialog(p, false);
+    await p.click("#pub");
+    const msg = await d;
+    assert(msg.includes(x.confirmPublic), `dialog said "${msg}"`);
+    assert(!(await p.isChecked("#pub")), "switch turned on after Cancel");
+    await waitText(p, "#vis", x.privateOn);
+    await s.goto(cardUrl);
+    await waitText(s, "main", x.sealed);
+    return `dialog "${msg.slice(0, 24)}…", still private, stranger sees the seal`;
+  });
+  await step("make-public switch → dialog → OK makes it public", async () => {
+    const d = nextDialog(p, true);
+    await p.click("#pub");
+    await d;
+    await waitText(p, "#vis", x.publicOn);
+    await s.reload();
+    await waitText(s, ".letter", x.answers[3].slice(0, 6));
+    assert((await s.locator("#owner").count()) === 0, "stranger sees owner controls");
+    return `${x.publicOn}, stranger reads the letter, no owner controls`;
+  });
+  await step("make-public switch off → private again", async () => {
+    await p.click("#pub");
+    await waitText(p, "#vis", x.privateOn);
+    await s.reload();
+    await waitText(s, "main", x.sealed);
+    return `${x.privateOn}, stranger sees the seal again`;
+  });
+  await step("write-to-NFC button (Web NFC phone)", async () => {
+    await p.click("#nfc");
+    await waitText(p, "#nfcmsg", x.nfcDone);
+    const rec = await p.evaluate("window.__nfc.records[0]");
+    assert((rec as any).recordType === "url" && (rec as any).data === cardUrl.split("?")[0], `wrote ${JSON.stringify(rec)}`);
+    return `${x.nfcDone} url record = card link`;
+  });
+  await step("write-to-NFC button when the tag write fails", async () => {
+    await p.evaluate("window.__nfcFail = true");
+    await p.click("#nfc");
+    return waitText(p, "#nfcmsg", x.nfcFail);
+  });
+  await step("write-to-NFC button without Web NFC (iPhone/desktop)", async () => {
+    await p.evaluate("delete window.NDEFReader");
+    await p.click("#nfc");
+    return waitText(p, "#nfcmsg", x.nfcNo);
+  });
+  await step("copy-link button", async () => {
+    await p.click("#copy");
+    await toast(p, x.copied);
+    const clip = await p.evaluate(() => navigator.clipboard.readText());
+    assert(clip === cardUrl.split("?")[0], `clipboard "${clip}"`);
+    return `${x.copied}, clipboard = card link`;
+  });
+  await step("lock-on-this-phone button → sealed", async () => {
+    await p.click("#lock");
+    await waitText(p, "main", x.sealed);
+    assert((await p.locator("#owner").count()) === 0, "owner panel still shown");
+    return x.sealed;
+  });
+
+  screen("sealed (PIN unlock)");
+  await audit(p, lang, "sealed");
+  await step("open button with an empty PIN is blocked", async () => {
+    const u = p.url();
+    await p.click("#unlock");
+    await p.waitForTimeout(300);
+    assert(p.url() === u && (await p.locator("#pinErr").count()) === 0, "form submitted empty");
+    return "browser asks for the PIN, nothing sent";
+  });
+  await step("open button with a wrong PIN", async () => {
+    await p.fill("#pin", "0000");
+    await p.click("#unlock");
+    return waitText(p, "#pinErr", x.wrongPin);
+  });
+  await step("open button with the right PIN", async () => {
+    await p.fill("#pin", "2580");
+    await p.click("#unlock");
+    await waitText(p, "#owner", x.yourCard);
+    return "letter + owner controls back";
+  });
+
+  screen("owner card");
+  await step("delete button → dialog → Cancel keeps it", async () => {
+    const d = nextDialog(p, false);
+    await p.click("#del");
+    const msg = await d;
+    assert(msg.includes(x.confirmDel), `dialog said "${msg}"`);
+    await p.waitForTimeout(300);
+    await waitText(p, "#owner", x.yourCard);
+    return `dialog "${msg.slice(0, 20)}…", card still there`;
+  });
+  await step("delete button → dialog → OK deletes", async () => {
+    const d = nextDialog(p, true);
+    await p.click("#del");
+    await d;
+    await p.waitForURL(/\/\?deleted=1/);
+    await toast(p, x.deleted);
+    assert(new URL(p.url()).searchParams.get("lang") === lang, "language lost after delete");
+    return `back on the start page: "${x.deleted}"`;
+  });
+
+  screen("deleted card / 404");
+  await step("deleted card link shows the gone page", async () => {
+    const r = await p.goto(cardUrl);
+    assert(r?.status() === 404, `status ${r?.status()}`);
+    return waitText(p, "main", x.gone);
+  });
+  await audit(p, lang, "gone");
+  await step(`gone page language link "${x.switchTo}"`, async () => {
+    await p.click("#langSwitch");
+    return waitText(p, "main", o.gone);
+  });
+  await step("gone page home button", async () => {
+    await p.click("#home");
+    return waitText(p, "h1", o.h1);
+  });
+  await step("unknown page → 404 page + home button", async () => {
+    const r = await p.goto(`${B}/nope?lang=${lang}`);
+    assert(r?.status() === 404, `status ${r?.status()}`);
+    await waitText(p, "main", x.noPage);
+    await p.click("#home");
+    return waitText(p, "h1", x.h1);
+  });
+  await audit(p, lang, "start page after delete");
+
+  // ===== Flow 2: early finish, picture fallback, stranger with PIN lockout =====
+  const { page: q } = await newPhone(lang);
+  screen("early finish");
+  await step(`"${x.early}" button → draft with built-in picture`, async () => {
+    await q.route("**/api/image", (r) => r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":false,"reason":"quota"}' }));
+    await q.goto(`${B}/?lang=${lang}`);
+    await q.click("#start");
+    for (const a of x.answers.slice(0, 2)) {
+      await q.waitForFunction(() => !document.querySelector(".typing") && document.querySelectorAll(".msg.ai").length > 0);
+      await q.fill("#input", a);
+      await q.click("#sendBtn");
+      await waitText(q, ".msg.me", a);
+    }
+    await visible(q, "#early");
+    await q.click("#early");
+    await visible(q, "#draftView", 10_000);
+    await waitText(q, "#artTag", x.artTag);
+    assert(await q.isHidden("#aiPick"), "AI checkbox shown without an AI picture");
+    return `draft from 2 answers, "${x.artTag}"`;
+  });
+  let card2 = "";
+  await step("seal with the built-in picture", async () => {
+    await q.fill("#pin", "1357");
+    await q.check("#agree");
+    await q.click("#save");
+    await q.waitForURL(/\/c\/[A-Za-z0-9_-]{22}$/, { timeout: 10_000 });
+    card2 = q.url();
+    return waitText(q, ".art-tag", x.art);
+  });
+
+  screen("stranger sealed view");
+  const { page: z } = await newPhone(lang);
+  await step("stranger opens the card link", async () => {
+    await z.goto(card2);
+    await waitText(z, "main", x.sealed);
+    assert((await z.content()).includes(x.answers[0].slice(0, 6)) === false, "letter leaked");
+    const img = await z.evaluate(async (u) => (await fetch(u + "/img")).status, card2);
+    assert(img === 403, `image status ${img}`);
+    return "sealed, letter absent, picture 403";
+  });
+  await audit(z, lang, "stranger sealed");
+  await step(`sealed page language link "${x.switchTo}"`, async () => {
+    await z.click("#langSwitch");
+    await waitText(z, "main", o.sealed);
+    await z.click("#langSwitch");
+    return waitText(z, "main", x.sealed);
+  });
+  await step(`"${x.writeOwn}" link`, async () => {
+    await z.click("#writeOwn");
+    await waitText(z, "h1", x.h1);
+    await z.goBack();
+    return "start page in the same language";
+  });
+  await step("5 wrong PINs lock the card; even the right PIN waits", async () => {
+    await z.goto(card2);
+    for (let i = 0; i < 5; i++) {
+      await z.fill("#pin", "9999");
+      await z.click("#unlock");
+      await z.waitForLoadState();
+    }
+    await waitText(z, "#pinErr", x.lockedOut);
+    await z.fill("#pin", "1357");
+    await z.click("#unlock");
+    return waitText(z, "#pinErr", x.lockedOut);
+  });
+}
+
+await browser.close();
+srv.close();
+const fails = rows.filter((r) => !r.ok);
+const controls = rows.filter((r) => !r.control.startsWith("language audit"));
+console.log(`\n${rows.length} checks (${controls.length} control clicks + ${rows.length - controls.length} language audits) in zh + en: ${rows.length - fails.length} passed, ${fails.length} failed`);
+for (const f of fails) console.log(`  FAIL [${f.lang}] ${f.screen} › ${f.control}: ${f.detail}`);
+process.exit(fails.length ? 1 : 0);

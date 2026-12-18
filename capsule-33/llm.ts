@@ -3,32 +3,66 @@ import https from "node:https";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// OpenAI-compatible client for the SAIG event endpoint (copied from checkup-31 and trimmed).
-// - The key is read from a file outside the repo at call time; it is never logged.
-// - The endpoint serves one request at a time and new connections often hang, so every call goes
-//   through a single queue, gets a short connect timeout with quick retries, and a hard total timeout.
-const BASE = new URL(process.env.SAIG_BASE_URL ?? "https://llm.markyin.com/v1/");
-// outside the repo: <repo>/../data/saig-key (same place as the other event tokens)
-const KEY_FILE = process.env.SAIG_KEY_FILE ?? resolve(dirname(fileURLToPath(import.meta.url)), "../../data/saig-key");
-export const FAST = process.env.CAPSULE_FAST ?? "qwen3.8-flash";
-export const MAIN = process.env.CAPSULE_MAIN ?? "deepseek-v4-pro";
-export const IMAGE = process.env.CAPSULE_IMAGE ?? "qwen-image-2.0";
+// OpenAI-compatible client. Default provider: xAI (Grok). The SAIG event endpoint is kept only behind
+// CAPSULE_PROVIDER=saig (off by default): it serves one request at a time (429 ACTIVITY_BUSY) and its TLS is flaky.
+// - Tokens are read from files outside the repo at call time; they are never logged.
+// - Every call gets a short connect timeout with quick retries, 429/5xx backoff, and one hard deadline.
+const here = dirname(fileURLToPath(import.meta.url));
+type Provider = {
+  base: string;
+  key: () => string;
+  fast: string; // interview echo lines
+  main: string; // the letter
+  image: string;
+  serial: boolean; // queue every call (SAIG allows one request per key)
+  extra: (model: string) => Record<string, unknown>;
+  imageBody: (model: string, prompt: string) => Record<string, unknown>;
+};
+const fileKey = (envVar: string, file: string) => () => process.env[envVar] ?? readFileSync(file, "utf8").trim();
+const PROVIDERS: Record<"xai" | "saig", Provider> = {
+  xai: {
+    base: process.env.XAI_BASE_URL ?? "https://api.x.ai/v1/",
+    key: fileKey("XAI_API_KEY", process.env.XAI_TOKEN_FILE ?? resolve(here, "../../data/xai-token")),
+    fast: "grok-4.20-0309-non-reasoning",
+    main: "grok-4.20-0309-non-reasoning", // grok-4.7 / -reasoning took 22–51 s for the letter; too slow for 3 minutes
+    image: "grok-imagine-image",
+    serial: false,
+    extra: (m) => (/^grok-4\.(?:[3-9]|1\d)\b/.test(m) ? { reasoning_effort: "low" } : {}),
+    imageBody: (model, prompt) => ({ model, prompt, n: 1, response_format: "b64_json" }),
+  },
+  saig: {
+    base: process.env.SAIG_BASE_URL ?? "https://llm.markyin.com/v1/",
+    key: fileKey("SAIG_API_KEY", process.env.SAIG_KEY_FILE ?? resolve(here, "../../data/saig-key")),
+    fast: "qwen3.8-flash",
+    main: "deepseek-v4-pro",
+    image: "qwen-image-2.0",
+    serial: true,
+    extra: () => ({ enable_thinking: false, reasoning_effort: "none" }),
+    imageBody: (model, prompt) => ({ model, prompt, n: 1, size: "1024x1024", response_format: "b64_json" }),
+  },
+};
+export const PROVIDER_NAME = process.env.CAPSULE_PROVIDER === "saig" ? "saig" : "xai";
+const P = PROVIDERS[PROVIDER_NAME];
+const BASE = new URL(P.base.endsWith("/") ? P.base : P.base + "/");
+export const FAST = process.env.CAPSULE_FAST ?? P.fast;
+export const MAIN = process.env.CAPSULE_MAIN ?? P.main;
+export const IMAGE = process.env.CAPSULE_IMAGE ?? P.image;
 const CONNECT_MS = 3_000;
 const CONNECT_TRIES = 6;
-const agent = new https.Agent({ keepAlive: true, keepAliveMsecs: 15_000, maxSockets: 4 });
+const agent = new https.Agent({ keepAlive: true, keepAliveMsecs: 15_000, maxSockets: 8 });
 
 function key(): string {
-  if (process.env.SAIG_API_KEY) return process.env.SAIG_API_KEY;
-  return readFileSync(KEY_FILE, "utf8").trim();
+  return P.key();
 }
 
 export type Msg = { role: "system" | "user" | "assistant"; content: string };
 
 class ConnectError extends Error {}
 
-// One request in flight at a time (the event server only allows one per key).
+// SAIG: one request in flight at a time (the event server only allows one per key). xAI: no queue.
 let tail: Promise<unknown> = Promise.resolve();
 function queued<T>(fn: () => Promise<T>): Promise<T> {
+  if (!P.serial) return fn();
   const run = tail.then(fn, fn);
   tail = run.catch(() => undefined);
   return run;
@@ -96,7 +130,7 @@ export type Reply = { text: string; model: string; ms: number; tries: number };
 
 async function callChat(model: string, messages: Msg[], maxTokens: number, timeoutMs: number, json: boolean): Promise<Reply> {
   const start = Date.now();
-  const body: Record<string, unknown> = { model, messages, max_tokens: maxTokens, temperature: 0.6, enable_thinking: false, reasoning_effort: "none" };
+  const body: Record<string, unknown> = { model, messages, max_tokens: maxTokens, temperature: 0.6, ...P.extra(model) };
   if (json) body.response_format = { type: "json_object" };
   const res = await postRetry("chat/completions", JSON.stringify(body), timeoutMs);
   if (res.status !== 200) throw new Error(`${model} HTTP ${res.status}: ${res.text.slice(0, 200)}`);
@@ -126,7 +160,7 @@ export function chat(messages: Msg[], opts: { models: string[]; maxTokens?: numb
 export function image(prompt: string, timeoutMs = 90_000): Promise<{ bytes: Buffer; mime: string; model: string; ms: number }> {
   return queued(async () => {
     const start = Date.now();
-    const payload = JSON.stringify({ model: IMAGE, prompt, n: 1, size: "1024x1024", response_format: "b64_json" });
+    const payload = JSON.stringify(P.imageBody(IMAGE, prompt));
     const res = await postRetry("images/generations", payload, timeoutMs);
     if (res.status !== 200) throw new Error(`${IMAGE} HTTP ${res.status}: ${res.text.slice(0, 300)}`);
     const parsed = JSON.parse(res.text) as { data?: { b64_json?: string; url?: string }[] };
