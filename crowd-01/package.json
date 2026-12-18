@@ -1,0 +1,20 @@
+{
+  "name": "crowd-t01",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SAIG #01 大客流风险识别与预警 + #05 异常聚集识别 — local offline ONNX Runtime",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "jpeg-js": "^0.4.4",
+    "onnxruntime-node": "^1.22.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.57.0"
+  }
+}

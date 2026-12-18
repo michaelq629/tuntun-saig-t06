@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大客流风险识别与预警 · #01</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%233b9eff%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="brand">大客流风险识别与预警<small>#01 · 江岸区公安分局</small></div>
+  <nav>
+    <a href="/" class="cur">#01 大客流预警</a>
+    <a href="/gathering">#05 异常聚集</a>
+    <a href="/admin">提示记录（管理）</a>
+    <a href="/guide">说明与演示脚本</a>
+  </nav>
+  <button id="btnJudge" class="judge">评审演示（按验收标准）</button>
+  <button id="btnTour" class="ghost">新手教程</button>
+</header>
+<div class="redline"><b>仅作提示：</b>结果只是“提示”，须人工复核；系统不自动定性、不自动处置。只数人数，不做人脸识别、不做身份比对。全部在本机离线运行。</div>
+<main>
+  <div class="panel hero" id="pSource">
+    <div class="hero-actions">
+      <button class="primary big" id="btnUpload">上传图片（可多选＝连续画面）</button>
+      <input type="file" id="file" accept="image/*" multiple hidden>
+      <button class="big" id="btnSeq">用示例连续画面（12 张）</button>
+      <span class="hint hide-phone" id="srcInfo">也可以点下面的公开数据集图片（数字＝人工标注人数）</span>
+    </div>
+    <div class="samples" id="samples"></div>
+  </div>
+  <div class="grid">
+    <section class="panel" id="pView">
+      <h2>结果画面 <span class="sub" id="timing"></span></h2>
+      <div class="viewer" id="viewer"><div class="empty" id="empty">先上传图片，或点上面的示例图片</div><canvas id="cv" hidden></canvas><div class="busy">正在本机分析…</div></div>
+      <div class="frames" id="frames" hidden><span class="hint">连续画面</span><input type="range" id="frameSlider" min="0" max="0" value="0" aria-label="选择第几张"><span class="hint" id="frameLbl"></span></div>
+      <div class="drawbar">
+        <button id="btnHeat">隐藏热力图</button>
+        <span class="legend" data-tip="热力图颜色＝局部人群密度：每 100×100 像素内的人数（密度图在约 1/16 画面宽度上平滑）。颜色上限取本图最大值，但不低于 1.2 人，所以人少的街道只显示蓝/青色，真正挤的地方才变橙红。" tabindex="0"><span>稀</span><span class="ramp"></span><span>挤</span></span>
+        <span style="flex:1"></span>
+        <button id="btnBig">查看大图</button>
+      </div>
+      <div class="drawbar"><span class="tip" id="drawTip"></span><button id="btnDone" class="primary" hidden>完成这个区域</button><button id="btnCancel" hidden>取消画图</button></div>
+    </section>
+    <aside>
+      <div class="panel" id="pStatus">
+        <div class="bigstatus"><span class="level none lv" id="bigLevel">—</span><div class="txt" id="bigText">等待图片</div></div>
+        <div class="kpis">
+          <div class="kpi" id="kpiCount"><div class="l">全画面人数</div><div class="v" id="kCount">—</div><div class="x" id="kCountX"></div></div>
+          <div class="kpi" id="kpiTime"><div class="l">处理耗时</div><div class="v" id="kTime">—</div><div class="x" id="kTimeX">要求 ≤1 秒</div></div>
+          <div class="kpi" id="kpiFore"><div class="l">10 分钟后预计</div><div class="v" id="kFore">—</div><div class="x" id="kForeX">需连续 3 张以上</div></div>
+          <div class="kpi" id="kpiInOut"><div class="l">出入口 进 / 出</div><div class="v" id="kInOut">—</div><div class="x" id="kInOutX">在“区域与出入口”里画线</div></div>
+        </div>
+      </div>
+      <div class="panel" id="pTabs">
+        <div class="tabs" role="tablist">
+          <button data-tab="trend" class="on" role="tab">趋势预测</button>
+          <button data-tab="thr" role="tab">预警阈值</button>
+          <button data-tab="zones" role="tab">区域与出入口</button>
+          <button data-tab="alerts" role="tab">提示 <span id="alertN">0</span></button>
+          <button data-tab="more" role="tab">更多选项</button>
+        </div>
+        <div class="tabpane" data-pane="trend">
+          <div class="chart" id="chart"></div>
+          <div class="hint" id="foreNote"></div>
+        </div>
+        <div class="tabpane" data-pane="thr" hidden>
+          <div class="row" style="margin-bottom:8px"><span class="hint">按什么分级：</span><button id="unitDensity" class="on">按密度（人/㎡）</button><button id="unitCount">按人数</button></div>
+          <div class="thr" id="thrBox"></div>
+          <div class="hint" id="thrNote" style="margin-top:6px"></div>
+        </div>
+        <div class="tabpane" data-pane="zones" hidden>
+          <div class="row"><button id="btnZone">＋ 在画面上画一个区域</button><button id="btnLine">画出入口线</button><button id="btnGate">示例：院门出入口（20 张）</button></div>
+          <table style="margin-top:8px"><thead><tr><th>区域</th><th class="num">人数</th><th class="num">面积 ㎡</th><th class="num">人/㎡</th><th>等级</th><th></th></tr></thead><tbody id="zoneRows"></tbody></table>
+          <div class="hint" id="zoneNote" style="margin-top:6px">人数＝区域内密度图之和（人少时用检测框脚点）。面积请填现场实测值；示例的面积是按画面估算的假设值。</div>
+        </div>
+        <div class="tabpane" data-pane="alerts" hidden>
+          <ul class="alerts" id="alerts"></ul>
+        </div>
+        <div class="tabpane" data-pane="more" hidden>
+          <div class="box" style="display:grid;gap:10px">
+            <label class="row">场景模型 <select id="mode"><option value="auto">自动选择（推荐）</option><option value="street">街道/中等密度</option><option value="dense">超密集人群</option></select></label>
+            <label class="row">处理尺寸 <select id="size"><option value="768">768 像素（默认，约 0.5 秒）</option><option value="1024">1024 像素（远处小人多时）</option></select></label>
+            <label class="row">连续画面每张间隔 <input type="number" id="interval" min="1" max="3600" value="60"> 秒</label>
+            <label class="row">摄像头 <select id="camera"></select></label>
+            <label class="row"><input type="checkbox" id="push" checked> 提示同时推送到 #10 统一预警看板</label>
+            <label class="row"><input type="checkbox" id="foreAlert" checked> 预计 10 分钟后升级时也发提示</label>
+            <div class="row"><button id="btnClear">清空本次画面和提示</button><button id="btnReset">恢复默认设置</button></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <div class="foot">模型：DM-Count 人群密度（MIT）＋ YOLO11n 行人检测（AGPL-3.0），ONNX Runtime 本机推理，不联网。示例图片：ShanghaiTech 公开数据集；连续画面为 AI 生成（xAI Grok Imagine，仅构建时生成）。详见 <a href="/guide">说明</a>。</div>
+</main>
+<script type="module" src="/app01.js"></script>
+</body>
+</html>
