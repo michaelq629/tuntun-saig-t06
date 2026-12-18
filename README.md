@@ -1,3 +1,6 @@
+> **SAIG 2026 · 订单 Order #30** — 本分支的作品在 [`stall-30/`](stall-30/) 文件夹，从 [`stall-30/README.md`](stall-30/README.md) 开始看。在线演示 Live demo: https://stall-t06.besafr.app
+> The work for this branch is in the [`stall-30/`](stall-30/) folder; start at [`stall-30/README.md`](stall-30/README.md). Everything else in this repo is the shared Tuntun base app (order #32).
+
 # Tuntun · Wuhan Digital Life SPU City AI Receptionist
 
 Tuntun is a receptionist for Wuhan, the Digital Life SPU community and SAIG. Visitors talk to it or type, in any language. It answers out loud on a voice call, plans trips around the river, and cites a source for every fact it uses.
