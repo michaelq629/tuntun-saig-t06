@@ -1,5 +1,5 @@
-> **SAIG 2026 · 订单 Order #33** — 本分支的作品在 [`capsule-33/`](capsule-33/) 文件夹，从 [`capsule-33/README.md`](capsule-33/README.md) 开始看。在线演示 Live demo: https://capsule-t06.besafr.app
-> The work for this branch is in the [`capsule-33/`](capsule-33/) folder; start at [`capsule-33/README.md`](capsule-33/README.md). Everything else in this repo is the shared Tuntun base app (order #32).
+> **SAIG 2026 · 订单 Order #33** — 本分支的作品在 [`capsule-33/`](capsule-33/) 文件夹，从 [`capsule-33/README-ORDER33.md`](capsule-33/README-ORDER33.md) 开始看。在线演示 Live demo: https://capsule-t06.besafr.app
+> The work for this branch is in the [`capsule-33/`](capsule-33/) folder; start at [`capsule-33/README-ORDER33.md`](capsule-33/README-ORDER33.md). Everything else in this repo is the shared Tuntun base app (order #32).
 
 # Tuntun · Wuhan Digital Life SPU City AI Receptionist
 
