@@ -12,15 +12,15 @@ PASS first Tab lands on the skip link
 PASS Tab reaches the tab list (15 presses)
 PASS ArrowRight moves to the Time clock tab and shows its panel
 PASS Tab moves into the panel, onto Clock in
-PASS Enter on Clock in: live region says  已上班打卡，时间 13:18。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS Enter on Clock in: live region says  已上班打卡，时间 13:24。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
 PASS focus stays on the button after the page updates
 PASS pressing Clock in again is refused politely in the alert region:  你已经上班打卡了。
-PASS Space on Clock out: live region says  已下班打卡，时间 13:18。本次工作 0 分钟。
+PASS Space on Clock out: live region says  已下班打卡，时间 13:24。本次工作 0 分钟。
 PASS voice 查看我的排班 opens My shifts and moves focus to its heading  听到：“查看我的排班”。 本周排班13:30小时，具体见页面。
-PASS voice 上班打卡 clocks in  听到：“上班打卡”。 已上班打卡，时间 13:18。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
-PASS voice 下班打卡 clocks out  听到：“下班打卡”。 已下班打卡，时间 13:18。本次工作 0 分钟。
-PASS a question (明天几点上班) answers the next shift and does not clock in  听到：“明天几点上班”。 本周没有接下来的班次。 本周共 4 个班，13 小时 30 分，预计工资 ¥432.00。
-PASS speech that is not a command gets a helpful answer in Chinese  听到：“唱首歌”。 抱歉，我不能唱歌。要查看班次或其他信息吗？
+PASS voice 上班打卡 clocks in  听到：“上班打卡”。 已上班打卡，时间 13:24。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS voice 下班打卡 clocks out  听到：“下班打卡”。 已下班打卡，时间 13:24。本次工作 0 分钟。
+PASS a question (明天几点上班) answers the next shift and does not clock in  听到：“明天几点上班”。 本周排班已显示，请查看页面。
+PASS speech that is not a command gets a helpful answer in Chinese  听到：“唱首歌”。 抱歉，我不能唱歌。要我帮你看班表或其他信息吗？
 PASS typed fallback 工资 opens Hours and pay
 PASS team schedule shows the automatic check  ✓ 自动检查：84 个班次，0 个超出员工的可用时间，0 个违反培训或工时规则。
 PASS mic button reacts in headless Chromium  aria-pressed=true alert=""
@@ -43,7 +43,7 @@ PASS axe WCAG 2.2 AA + best practice: en large 320px assumptions tab
 PASS no sideways scrolling at 320 px with large text: sop  overflow 0px
 PASS axe WCAG 2.2 AA + best practice: en large 320px sop tab
 PASS finishing the module marks it Done  Finished and checked in: Remote safety and emergency stop, 0 min.
-PASS English voice command works  Heard: “show my shifts”. You have no shifts scheduled this week.
+PASS English voice command works  Heard: “show my shifts”. Showing your shifts this week.
 PASS 200% zoom + large text, team schedule: no sideways scrolling  overflow 0px
 PASS [zh] page title is in this language  排班与打卡 · SPU 远程咖啡馆
 PASS [zh] shifts tab: every word on screen and in screen-reader labels is Chinese
@@ -66,12 +66,12 @@ PASS [zh] the command box clears after a command that worked
 PASS [zh] box unticked: replies are no longer read aloud
 PASS [zh] an unknown command gets an answer in this language  抱歉，我不能唱歌。要我帮你看班表或其他吗？
 PASS [zh] while the command is being read: busy message shown, Go held  true | 正在理解…… | true
-PASS [zh] then one answer replaces it and Go is free again  本周排班0小时，工资0元。
+PASS [zh] then one answer replaces it and Go is free again  本周工时0:00，工资0.00元。
 PASS [zh] "我是" picker switches to another person  当前显示：林晓雨。
 PASS [zh] mic button: listens in zh-CN, hears "查看我的排班", opens My shifts  听到：“查看我的排班”。 本周排班0小时，我将显示排班页面。
 PASS [zh] mic button returns to its resting label after listening
-PASS [zh] mic button: "上班打卡"  听到：“上班打卡”。 已上班打卡，时间 13:18。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
-PASS [zh] mic button: "下班打卡"  听到：“下班打卡”。 已下班打卡，时间 13:18。本次工作 0 分钟。
+PASS [zh] mic button: "上班打卡"  听到：“上班打卡”。 已上班打卡，时间 13:24。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS [zh] mic button: "下班打卡"  听到：“下班打卡”。 已下班打卡，时间 13:24。本次工作 0 分钟。
 PASS [zh] mic button, speech error "network": explained in Chinese, cursor in the command box  连不上语音识别服务（Chrome 的语音识别需要访问谷歌服务）。请在“输入指令”框里输入，或换用 Edge、Safari。
 PASS [zh] mic button, speech error "not-allowed": explained in Chinese, cursor in the command box  麦克风权限没有打开。请在浏览器设置里允许麦克风，或在“输入指令”框里输入。
 PASS [zh] mic button, speech error "no-speech": explained in Chinese, cursor in the command box  没有听到声音。请再按一次“语音指令”，或在“输入指令”框里输入。
@@ -86,9 +86,9 @@ PASS [zh] tab "全部排班" opens only its own panel  全部排班
 PASS [zh] tab "工时与工资" opens only its own panel  工时与工资
 PASS [zh] tab "假设与说明" opens only its own panel  假设与数字说明
 PASS [zh] tab "实施流程" opens only its own panel  实施流程（给咖啡馆老板）
-PASS [zh] "上班打卡": status and today's records update; time outside the schedule is marked  已上班打卡，时间 13:18。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS [zh] "上班打卡": status and today's records update; time outside the schedule is marked  已上班打卡，时间 13:24。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
 PASS [zh] "上班打卡" again is refused  你已经上班打卡了。
-PASS [zh] "下班打卡": status shows not clocked in  已下班打卡，时间 13:18。本次工作 0 分钟。
+PASS [zh] "下班打卡": status shows not clocked in  已下班打卡，时间 13:24。本次工作 0 分钟。
 PASS [zh] "下班打卡" again is refused  你还没有上班打卡。
 PASS [zh] with the network down, Clock in says so  网络出错，请再试一次。
 PASS [zh] the intro names "开始学习" and that button is on screen
@@ -110,11 +110,11 @@ PASS [zh] CSV link text is in this language
 PASS [zh] CSV download: bilingual header, 20 staff rows, total row equal to the page total  工号 ID,中文姓名 Name (zh),英文姓名 Name (en),时薪（元）Rate (yuan/h),本周已排 Scheduled (h:mm),上班时间 Shift time (h:mm),培训时间 Training (h:mm),合计工时 Total (h:mm),应发工资（元）Pay (yuan),未下班打卡 No clock-out | 合计 Total,,,,,,,154:50,4648.19,0 | page ¥4648.19
 PASS [zh] a schedule problem would be written out in this language  自动检查发现 1 个问题： 超出员工的可用时间，林晓雨，周六，09:00 至 11:00，迎宾机器人
 PASS [zh] example chip "查看我的排班" gets an answer  你现在在班上：10:00 到 14:00，送餐机器人。 本周共 3 个班，10 小时，预计工资 ¥260.00。
-PASS [zh] example chip "上班打卡" gets an answer  已上班打卡，时间 13:18。
-PASS [zh] example chip "下班打卡" gets an answer  已下班打卡，时间 13:18。本次工作 0 分钟。
+PASS [zh] example chip "上班打卡" gets an answer  已上班打卡，时间 13:24。
+PASS [zh] example chip "下班打卡" gets an answer  已下班打卡，时间 13:24。本次工作 0 分钟。
 PASS [zh] example chip "我这周挣了多少？" gets an answer  韩一鸣：已记录 0 分钟，应发 ¥0.00。本周已排 10 小时。
 PASS [zh] example chip "放大字体" gets an answer  已开启大字模式。
-PASS [zh] tap a pay amount: the dialog shows its formula  814 分钟 × ¥32.00 ÷ 60 = ¥434.13。四舍五入到分；分钟 = 每条记录的下班打卡 − 上班打卡之和。 ¥26 基础 + ¥2 × 3 种机器人 = ¥32.00/小时。假设：基础时薪须不低于武汉非全日制小时最低工资，上线前核对。
+PASS [zh] tap a pay amount: the dialog shows its formula  814 分钟 × ¥32.00 ÷ 60 = ¥434.13。四舍五入到分；分钟 = 每条记录的下班打卡 − 上班打卡之和。 ¥26 基础 + ¥2 × 3 种机器人 = ¥32.00/小时。假设：高于湖北一档地区（含武汉市区）非全日制小时最低工资 24 元（2025 年 12 月 1 日起执行），上线前按最新通知再核对。
 PASS [zh] Esc closes it and focus returns to the number
 PASS [zh] tap the problems count, then "关闭"  自动检查逐个核对 84 个班（超出可用时间、缺培训、超工时、重复排班），问题数 = 0。
 PASS [zh] every control on every tab was clicked and checked: 30 of 30
@@ -144,8 +144,8 @@ PASS [en] then one answer replaces it and Go is free again  Han Yiming: 0 min re
 PASS [en] "I am" picker switches to another person  Now showing: Lin Xiaoyu.
 PASS [en] mic button: listens in en-US, hears "show my shifts", opens My shifts  Heard: “show my shifts”. No more shifts this week. This week: 0 shifts, 0 min, expected pay ¥0.00.
 PASS [en] mic button returns to its resting label after listening
-PASS [en] mic button: "clock in"  Heard: “clock in”. Clocked in at 13:19. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
-PASS [en] mic button: "clock out"  Heard: “clock out”. Clocked out at 13:19. This session: 0 min.
+PASS [en] mic button: "clock in"  Heard: “clock in”. Clocked in at 13:24. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
+PASS [en] mic button: "clock out"  Heard: “clock out”. Clocked out at 13:24. This session: 0 min.
 PASS [en] mic button, speech error "network": explained in English, cursor in the command box  Couldn't reach the speech service (Chrome's recognition needs Google's servers). Type in the “Type a command” box, or try Edge or Safari.
 PASS [en] mic button, speech error "not-allowed": explained in English, cursor in the command box  Microphone access is off. Allow the microphone in your browser settings, or type in the “Type a command” box.
 PASS [en] mic button, speech error "no-speech": explained in English, cursor in the command box  No speech heard. Press “Voice command” again, or type in the “Type a command” box.
@@ -160,9 +160,9 @@ PASS [en] tab "Team schedule" opens only its own panel  Team schedule
 PASS [en] tab "Hours and pay" opens only its own panel  Hours and pay
 PASS [en] tab "Assumptions" opens only its own panel  Assumptions and how the numbers work
 PASS [en] tab "Rollout SOP" opens only its own panel  Rollout SOP (for the café owner)
-PASS [en] "Clock in": status and today's records update; time outside the schedule is marked  Clocked in at 13:19. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
+PASS [en] "Clock in": status and today's records update; time outside the schedule is marked  Clocked in at 13:25. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
 PASS [en] "Clock in" again is refused  You're already clocked in.
-PASS [en] "Clock out": status shows not clocked in  Clocked out at 13:19. This session: 0 min.
+PASS [en] "Clock out": status shows not clocked in  Clocked out at 13:25. This session: 0 min.
 PASS [en] "Clock out" again is refused  You haven't clocked in yet.
 PASS [en] with the network down, Clock in says so  Network problem. Please try again.
 PASS [en] the intro names "Start" and that button is on screen
@@ -184,11 +184,11 @@ PASS [en] CSV link text is in this language
 PASS [en] CSV download: bilingual header, 20 staff rows, total row equal to the page total  工号 ID,中文姓名 Name (zh),英文姓名 Name (en),时薪（元）Rate (yuan/h),本周已排 Scheduled (h:mm),上班时间 Shift time (h:mm),培训时间 Training (h:mm),合计工时 Total (h:mm),应发工资（元）Pay (yuan),未下班打卡 No clock-out | 合计 Total,,,,,,,154:50,4648.19,0 | page ¥4648.19
 PASS [en] a schedule problem would be written out in this language  Automatic check found 1 problem(s): Outside the person's available hours, Lin Xiaoyu, Sat, 09:00 to 11:00, Greeter robot
 PASS [en] example chip "Show my shifts" gets an answer  You're on shift now: 10:00 to 14:00, Delivery robot. This week: 3 shifts, 10 h, expected pay ¥260.00.
-PASS [en] example chip "Clock in" gets an answer  Clocked in at 13:19.
-PASS [en] example chip "Clock out" gets an answer  Clocked out at 13:19. This session: 0 min.
+PASS [en] example chip "Clock in" gets an answer  Clocked in at 13:25.
+PASS [en] example chip "Clock out" gets an answer  Clocked out at 13:25. This session: 0 min.
 PASS [en] example chip "How much did I earn this week?" gets an answer  No command matches “How much did I earn this week”. You can say: show my shifts, clock in, clock out, training, pay, help.
 PASS [en] example chip "Large text" gets an answer  Large text on.
-PASS [en] tap a pay amount: the dialog shows its formula  814 min × ¥32.00 ÷ 60 = ¥434.13. Rounded to the fen; minutes = the sum of clock-out − clock-in for each record. ¥26 base + ¥2 × 3 robots = ¥32.00/h. Assumption: the base must be at or above Wuhan's part-time hourly minimum wage; check before launch.
+PASS [en] tap a pay amount: the dialog shows its formula  814 min × ¥32.00 ÷ 60 = ¥434.13. Rounded to the fen; minutes = the sum of clock-out − clock-in for each record. ¥26 base + ¥2 × 3 robots = ¥32.00/h. Assumption: above the ¥24 part-time hourly minimum for Hubei tier-1 areas, including urban Wuhan (in force from 1 Dec 2025); check the latest notice before going live.
 PASS [en] Esc closes it and focus returns to the number
 PASS [en] tap the problems count, then "Close"  The automatic check goes through all 84 shifts: outside available hours, missing training, over hour limits, double booking. Problems found = 0.
 PASS [en] every control on every tab was clicked and checked: 30 of 30

@@ -49,7 +49,7 @@
     - button "Clock out"
     - button "How much did I earn this week?"
     - button "Large text"
-  - status: "Heard: “show my shifts”. You have no shifts scheduled this week."
+  - status: "Heard: “show my shifts”. Showing your shifts this week."
   - alert
 - navigation "Sections":
   - text: Sections

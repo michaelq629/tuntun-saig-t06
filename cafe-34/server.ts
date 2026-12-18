@@ -34,14 +34,15 @@ const hits = new Map<string, number[]>();
 let globalHits: number[] = [];
 function allowModel(req: IncomingMessage) {
   const now = Date.now();
-  const who = String(req.headers["cf-connecting-ip"] ?? req.headers["x-forwarded-for"] ?? req.socket.remoteAddress ?? "?").split(",")[0].trim();
+  // Only the tunnel's own header (Cloudflare overwrites it); x-forwarded-for can be set by anyone.
+  const who = String(req.headers["cf-connecting-ip"] ?? req.socket.remoteAddress ?? "?").trim();
   const mine = (hits.get(who) ?? []).filter((t) => now - t < 60_000);
   globalHits = globalHits.filter((t) => now - t < 60_000);
   if (mine.length >= 20 || globalHits.length >= 300) return false;
   mine.push(now);
   globalHits.push(now);
   hits.set(who, mine);
-  if (hits.size > 5000) hits.clear();
+  if (hits.size > 5000) hits.delete(hits.keys().next().value!); // drop the oldest visitor, keep the rest
   return true;
 }
 const TAB_IDS = ["shifts", "clock", "training", "schedule", "pay", "assumptions", "sop"];
