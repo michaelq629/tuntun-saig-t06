@@ -967,7 +967,11 @@ export function parseBagongSheet(md: string): Fact[] {
 }
 
 export function bagongFacts(): Fact[] {
-  return ["data/bagong-facts.md", "data/bagong-house-rules.md"].filter((f) => existsSync(root(f))).flatMap((f) => parseBagongSheet(readFileSync(root(f), "utf8")));
+  const facts = existsSync(root("data/bagong-facts.md")) ? readFileSync(root("data/bagong-facts.md"), "utf8") : "";
+  // The rules sheet borrows the facts sheet's source list, so a rule tagged [src:ctrip] cites the Ctrip listing too.
+  const header = facts.split("\n").find((l) => l.includes("Source tags:")) ?? "";
+  const rules = existsSync(root("data/bagong-house-rules.md")) ? `${header}\n${readFileSync(root("data/bagong-house-rules.md"), "utf8")}` : "";
+  return [...(facts ? parseBagongSheet(facts) : []), ...(rules ? parseBagongSheet(rules) : [])];
 }
 
 function placeFacts(ps: Place[]): Fact[] {

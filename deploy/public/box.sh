@@ -18,5 +18,6 @@ exec bwrap --unshare-all --die-with-parent --new-session \
   --setenv HTTPS_PROXY http://127.0.0.1:3128 --setenv NODE_USE_ENV_PROXY 1 \
   --setenv XAI_TOKEN_CMD "cat /data/xai-token" --setenv TUNTUN_DB /data/tuntun.db --setenv TUNTUN_SOCKET /data/app.sock --setenv TUNTUN_TTS_CACHE /data/tts-cache \
   --setenv TUNTUN_TRUST_PROXY cloudflare --setenv NODE_OPTIONS --max-old-space-size=768 \
+  --setenv TUNTUN_CAP_IP_DAY 400 --setenv TUNTUN_CAP_IP_MINUTE 30 \
   --setenv FRONTDESK_KEY_FILE /data/frontdesk-key --setenv PRESENTER_KEY_FILE /data/presenter-key \
   /bin/bash -c 'python3 /app/deploy/public/relay.py 127.0.0.1 3128 /data/egress.sock & sleep 0.3; exec "$@"' box "$@"

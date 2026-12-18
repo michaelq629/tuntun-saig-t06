@@ -85,7 +85,7 @@ async function load() {
   known = new Set(requests.map((r) => r.id));
   first = false;
   if (document.activeElement?.tagName === "INPUT" && !fresh) return;
-  list.replaceChildren(...(requests.length ? requests.map(card) : [el("p", "empty", "No requests yet. New ones appear here within 3 seconds. 暂无请求，新请求会在 3 秒内出现在这里。")]));
+  list.replaceChildren(...(requests.length ? requests.map(card) : [el("p", "empty", "No requests yet. This screen checks for new ones every 3 seconds. 暂无请求，本页每 3 秒检查一次新请求。")]));
 }
 
 void load();

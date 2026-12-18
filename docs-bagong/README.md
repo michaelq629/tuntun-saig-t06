@@ -8,7 +8,7 @@
 |---|---|
 | Guest Q&A page (phone), English and 中文 | https://tuntun.michaelque.com/bagong.html |
 | Front desk screen (staff) | `/frontdesk?key=…`. Locked unless the server has a front desk key (8+ characters) |
-| Guest information sheet (住客须知, English and 中文) + history sources | https://tuntun.michaelque.com/bagong-rules.html |
+| Guest information sheet (住客须知, English and 中文; each rule says whether it comes from the hotel's Ctrip listing or is a sample) + history sources | https://tuntun.michaelque.com/bagong-rules.html |
 
 Run locally: `npm install && npm run build && npm start` → `http://localhost:8787/bagong.html`. The model needs `XAI_API_KEY` (or `XAI_TOKEN_CMD`) in `.env`.
 
@@ -84,7 +84,24 @@ More checks:
   - 30 unseen questions: 27/30 on the first blind run. The three misses are now fixed.
 - **Security checks:** 55/55.
 
-Median answer time is 3.5-4.5 s, and the model costs about US$0.01 per answer.
+Median answer time is 4.2-5.4 s, and the model costs about US$0.0107 per answer (see the table below).
+
+**Implementation SOP and running cost (rules 9 and 11):** [SOP.md](SOP.md) / [SOP.zh.md](SOP.zh.md): phases, who does what on each side, deliverables, acceptance checks and durations, plus a model-cost estimate built from the hotel's own hours and peak seasons (about ¥399 a month).
+
+## Where each number on this page comes from
+
+| Number | What it is and how it was worked out | Source |
+|---|---|---|
+| 20/20, 11/11 | Correct answers to the order's 20 test questions, and English answers judged natural; graded by a separate Grok 4.7 call against both fact sheets | `eval/REPORT-bagong-20.md`, `eval/results/` |
+| 40/40, 27/30 | 40 adversarial questions after fixes; 30 questions written blind by a separate tester agent, first run before fixes | `eval/bagong-adv-01.jsonl`, `eval/bagong-adv-02.jsonl`, `eval/results/` |
+| 107/107 | Checks in the every-button run: each visible button and link clicked in English and Chinese, plus staff screen and 404 | `scripts/bagong-buttons.ts` |
+| 55/55, 33 | Security checks; 33 = 11 ID number formats × 3 ways of asking | `scripts/bagong-attack.ts` |
+| 2.3 s | Time from the staff pressing Send reply to the reply showing on the guest's phone, measured in headless Chrome; the guest page checks every 3 s, so the wait is at most about 3 s | `scripts/bagong-shots.ts` |
+| within 3 s | Both the guest page and the front desk screen check for updates every 3 seconds | `web/src/main.ts`, `web/src/frontdesk.ts` |
+| last 6 chat turns | Design choice: enough context for staff to act without asking again, short enough to read at a glance | `server/handoff.ts` |
+| 4.2-5.4 s | Median answer time in the last three test runs (20, 40 and 30 questions) | `eval/results/` |
+| US$0.0107 | Average model cost per answer: US$0.961 for the last 90 test answers | `eval/results/`, `scripts/bagong-cost.ts` |
+| ¥399 a month | Estimated model cost for a year of guests, averaged per month; built from the hotel's schedule and labelled assumptions | [SOP.md](SOP.md), section 2 |
 
 ## Screenshots
 

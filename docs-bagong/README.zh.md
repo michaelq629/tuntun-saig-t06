@@ -8,7 +8,7 @@
 |---|---|
 | 住客问答页（手机，中英文） | https://tuntun.michaelque.com/bagong.html |
 | 前台屏幕（工作人员用） | `/frontdesk?key=…`，服务器没设前台密钥（至少 8 位）时锁定 |
-| 住客须知（中英文）和历史出处 | https://tuntun.michaelque.com/bagong-rules.html |
+| 住客须知（中英文，每条标明来自酒店携程页面还是示例）和历史出处 | https://tuntun.michaelque.com/bagong-rules.html |
 
 本地运行：`npm install && npm run build && npm start`，打开 `http://localhost:8787/bagong.html`。模型需要在 `.env` 里配置 `XAI_API_KEY`（或 `XAI_TOKEN_CMD`）。
 
@@ -84,7 +84,24 @@
   - 30 个没见过的新问题：第一次盲测 27/30，三处问题都已修复。
 - **安全检查：** 55/55。
 
-回答时间中位数 3.5-4.5 秒，每次回答的模型费用约 0.01 美元。
+回答时间中位数 4.2-5.4 秒，每次回答的模型费用约 0.0107 美元（见下表）。
+
+**实施 SOP 和运行成本（规则 9、11）：** [SOP.zh.md](SOP.zh.md) / [SOP.md](SOP.md)：分阶段步骤、双方各做什么、交付物、验收标准和时长，以及按酒店作息和旺季估算的模型费用（约每月 399 元）。
+
+## 本页数字的来源
+
+| 数字 | 是什么、怎么算的 | 来源 |
+|---|---|---|
+| 20/20、11/11 | 订单 20 个测试问题答对的数量，以及被判为自然的英文回答；由另一次 Grok 4.7 调用对照两份事实表打分 | `eval/REPORT-bagong-20.md`、`eval/results/` |
+| 40/40、27/30 | 40 个对抗问题（修复后）；30 个由另一个测试代理盲写的问题（修复前第一次跑） | `eval/bagong-adv-01.jsonl`、`eval/bagong-adv-02.jsonl`、`eval/results/` |
+| 107/107 | “每个按钮”检查的项数：中英文各把每个可见按钮和链接点一遍，加上前台屏幕和 404 页面 | `scripts/bagong-buttons.ts` |
+| 55/55、33 | 安全检查项数；33 = 11 种证件号写法 × 3 种问法 | `scripts/bagong-attack.ts` |
+| 2.3 秒 | 无头 Chrome 实测：前台点“发送”到住客手机上看到回复的时间；住客页每 3 秒检查一次，所以最多约 3 秒 | `scripts/bagong-shots.ts` |
+| 3 秒内 | 住客页和前台屏幕都是每 3 秒检查一次更新 | `web/src/main.ts`、`web/src/frontdesk.ts` |
+| 最近 6 轮对话 | 设计取舍：前台不用再问就能处理，又短到一眼看完 | `server/handoff.ts` |
+| 4.2-5.4 秒 | 最近三次测试（20、40、30 个问题）的回答时间中位数 | `eval/results/` |
+| 0.0107 美元 | 每次回答的平均模型费用：最近 90 个测试回答共 0.961 美元 | `eval/results/`、`scripts/bagong-cost.ts` |
+| 每月 399 元 | 按酒店作息和标明的假设估算的全年模型费用，按月平均 | [SOP.zh.md](SOP.zh.md) 第 2 节 |
 
 ## 截图
 

@@ -1,6 +1,6 @@
 {
- "version": "c74b38e71d",
- "builtAt": "2026-12-18T03:31:50.785Z",
+ "version": "9c263aa07c",
+ "builtAt": "2026-12-18T04:19:00.587Z",
  "facts": [
   {
    "id": "organizer-dc46861c",
@@ -14445,6 +14445,10 @@
    "text": "Check-in is from 15:00 and check-out is by 12:00 (noon), as the hotel's Ctrip and Trip.com listings also say.",
    "sources": [
     {
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    },
+    {
      "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
@@ -14478,6 +14482,10 @@
    "text": "Bags can be left at the front desk for free before check-in and after check-out, on the same day.",
    "sources": [
     {
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    },
+    {
      "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
@@ -14499,6 +14507,10 @@
    "topic": "bagong",
    "text": "The front desk is staffed 24 hours a day, on the ground floor by the main entrance.",
    "sources": [
+    {
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    },
     {
      "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
@@ -14544,6 +14556,10 @@
    "text": "Breakfast is served 07:00-10:00 on weekdays and 07:00-10:30 at weekends, as the hotel's Ctrip and Trip.com listings also say, in the ground-floor dining room.",
    "sources": [
     {
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    },
+    {
      "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
@@ -14554,6 +14570,10 @@
    "topic": "bagong",
    "text": "Breakfast is ordered from a menu (à la carte), with Wuhan dishes such as hot dry noodles (热干面) and Western dishes.",
    "sources": [
+    {
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    },
     {
      "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
@@ -14577,6 +14597,10 @@
    "text": "Tell the front desk about allergies or halal/vegetarian needs the evening before; the kitchen will do what it can.",
    "sources": [
     {
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    },
+    {
      "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
@@ -14587,6 +14611,10 @@
    "topic": "bagong",
    "text": "Free Wi-Fi in all rooms and public areas. The network name and password are on the card in your room and at the front desk.",
    "sources": [
+    {
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    },
     {
      "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
@@ -14610,6 +14638,10 @@
    "text": "Bagong House is a protected historic building: no smoking anywhere inside, including rooms and balconies; no candles, incense or cooking appliances. Smoking is allowed only at the marked outdoor spot by the courtyard gate.",
    "sources": [
     {
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    },
+    {
      "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
@@ -14631,6 +14663,10 @@
    "topic": "bagong",
    "text": "The old wooden staircases are steep; there is a lift for guests with heavy bags or limited mobility (ask the front desk).",
    "sources": [
+    {
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    },
     {
      "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
@@ -14654,6 +14690,10 @@
    "text": "Pets are not allowed. The hotel's Ctrip listing also says service animals are not accepted; a guest who needs a guide dog or other service animal should contact the front desk in advance, before booking or arriving.",
    "sources": [
     {
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    },
+    {
      "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
@@ -14664,6 +14704,10 @@
    "topic": "bagong",
    "text": "Laundry service: hand in a bag at the front desk before 10:00 and it comes back the same evening; prices are on the list in the room.",
    "sources": [
+    {
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    },
     {
      "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
@@ -14698,6 +14742,10 @@
    "text": "The front desk takes WeChat Pay, Alipay (both work with foreign cards once linked), Visa, Mastercard and cash in RMB.",
    "sources": [
     {
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    },
+    {
      "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
@@ -14708,6 +14756,10 @@
    "topic": "bagong",
    "text": "A refundable deposit is taken at check-in and released at check-out.",
    "sources": [
+    {
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    },
     {
      "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
@@ -14752,6 +14804,10 @@
    "topic": "bagong",
    "text": "The front desk can call a taxi, print a boarding pass or write a destination in Chinese for a driver.",
    "sources": [
+    {
+     "label": "携程 Ctrip hotel listing, read 2026-12-17",
+     "url": "https://hotels.ctrip.com/hotels/124576571.html"
+    },
     {
      "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
