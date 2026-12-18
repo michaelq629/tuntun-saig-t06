@@ -938,7 +938,7 @@ function places(): Place[] {
   return seed.filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon));
 }
 
-const RULES: Source = { label: "Bagong House guest information sheet (sample house rules drafted for this demo)", url: "https://tuntun.michaelque.com/bagong-rules.html" };
+const RULES: Source = { label: "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)", url: "https://tuntun.michaelque.com/bagong-rules.html" };
 
 // Bagong House (巴公房子) guest-assistant facts: the sourced history sheet and the drafted house rules.
 // Topic "bagong", never core: the main Tuntun chat is unchanged; the guest mode pins them.

@@ -1,20 +1,24 @@
 import { readFileSync } from "node:fs";
 
-// Renders the Bagong House guest information sheet (data/bagong-house-rules.md) and the
-// list of history sources (data/bagong-facts.md header) as one plain page: /bagong-rules.html.
+// Renders the Bagong House guest information sheet in English and Chinese (data/bagong-house-rules.md
+// and data/bagong-house-rules.zh.md) plus the history sources (data/bagong-facts.md header) as one page:
+// /bagong-rules.html. An EN | 中文 switch shows one language at a time; it starts in the language the
+// guest picked in the assistant (localStorage "tt-lang"), else ?lang=, else the browser language.
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
 
-export function sheetPage(rulesMd: string, historyMd: string): string {
+function section(md: string): string {
   const body: string[] = [];
   let open = false;
   const close = () => {
     if (open) body.push("</ul>");
     open = false;
   };
-  for (const raw of rulesMd.split("\n")) {
+  for (const raw of md.split("\n")) {
     const line = raw.trim();
-    if (line.startsWith("# ")) continue;
-    if (line.startsWith("## ")) {
+    if (line.startsWith("# ")) {
+      close();
+      body.push(`<h1>${esc(line.slice(2))}</h1>`);
+    } else if (line.startsWith("## ")) {
       close();
       body.push(`<h2>${esc(line.slice(3))}</h2>`);
     } else if (line.startsWith("- ")) {
@@ -23,17 +27,41 @@ export function sheetPage(rulesMd: string, historyMd: string): string {
       body.push(`<li>${esc(line.slice(2).replace(/\s*\[rules\]/g, ""))}</li>`);
     } else if (line) {
       close();
-      body.push(`<p class="note">${esc(line.replace(/Every bullet below is cited as \[rules\]\.?/, ""))}</p>`);
+      body.push(`<p class="note">${esc(line.replace(/Every bullet below is cited as \[rules\]\.?/, "").replace(/内容与英文版 \S+ 一一对应。/, ""))}</p>`);
     }
   }
   close();
+  return body.join("\n");
+}
+
+export function sheetPage(rulesEn: string, rulesZh: string, historyMd: string): string {
   const sources = [...historyMd.matchAll(/\[src:[\w-]+\]\s*=\s*(https?:\/\/[^\s;]+)\s*(?:\(([^)]*)\))?/g)].map((m) => `<li><a href="${esc(m[1] ?? "")}" rel="noopener" target="_blank">${esc(m[2] ?? decodeURIComponent(m[1] ?? ""))}</a></li>`);
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bagong House Guest Sheet</title><link rel="icon" href="/tuntun.png">
-<style>:root{--bg:#F6F7F9;--ink:#0B1B33;--muted:#5E6B80;--line:#E7EAF0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"PingFang SC",system-ui,sans-serif}main{max-width:680px;margin:0 auto;padding:20px 16px 60px}h1{font-size:26px;margin:8px 0}h2{font-size:18px;margin:26px 0 8px}ul{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px 12px 34px;margin:0}li{margin:6px 0}.note{color:var(--muted);font-size:14px}a{color:#2F7BF6}.back{font-size:14px;font-weight:600;text-decoration:none}</style></head>
-<body><main><a class="back" href="/bagong.html">← Guest assistant</a><h1>Bagong House guest information sheet<br><small style="font-size:17px;color:var(--muted)">巴公房子住客须知</small></h1>${body.join("\n")}
-<h2>Sources for the building's history</h2><p class="note">Every history answer cites one or more of these. Where they disagree, the assistant says so.</p><ul>${sources.join("")}</ul></main></body></html>`;
+  const list = `<ul>${sources.join("")}</ul>`;
+  return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>巴公房子住客须知 · Bagong House Guest Sheet</title><link rel="icon" href="/tuntun.png">
+<style>:root{--bg:#F6F7F9;--ink:#0B1B33;--muted:#5E6B80;--line:#E7EAF0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"PingFang SC",system-ui,sans-serif}main{max-width:680px;margin:0 auto;padding:16px 16px 60px}h1{font-size:25px;margin:14px 0 6px}h2{font-size:18px;margin:24px 0 8px}ul{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px 12px 34px;margin:0}li{margin:6px 0}.note{color:var(--muted);font-size:14px}a{color:#2F7BF6}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.back{font-size:14px;font-weight:600;text-decoration:none}.sw{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}.sw button{border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer}.sw button.on{background:var(--ink);color:#fff}[data-l]{display:none}[data-l].on{display:block}</style></head>
+<body><main>
+<div class="top"><a class="back" href="/bagong.html"><span data-l="en">← Guest assistant</span><span data-l="zh">← 住客助手</span></a><div class="sw"><button data-to="en">EN</button><button data-to="zh">中文</button></div></div>
+<section data-l="en" lang="en">${section(rulesEn)}
+<h2>Sources for the building's history</h2><p class="note">Every history answer cites one or more of these, Chinese sources first. Where they disagree, the assistant says so.</p>${list}</section>
+<section data-l="zh" lang="zh-CN">${section(rulesZh)}
+<h2>这栋楼历史的出处</h2><p class="note">每条历史回答都会标出下面一个或几个出处，中文来源优先；来源说法不一致时，助手会说明。</p>${list}</section>
+</main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search).get("lang"),s=null;
+  try{s=localStorage.getItem("tt-lang")}catch(e){}
+  var lang=(q||s||(navigator.language||"").slice(0,2))==="zh"?"zh":"en";
+  function show(l){lang=l;document.documentElement.lang=l==="zh"?"zh-CN":"en";
+    document.querySelectorAll("[data-l]").forEach(function(e){e.classList.toggle("on",e.getAttribute("data-l")===l)});
+    document.querySelectorAll("[data-to]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-to")===l)});
+    try{localStorage.setItem("tt-lang",l)}catch(e){}}
+  document.querySelectorAll("[data-to]").forEach(function(b){b.onclick=function(){show(b.getAttribute("data-to"))}});
+  show(lang);
+})();
+</script></body></html>`;
 }
 
 export function loadSheet(root: URL): string {
-  return sheetPage(readFileSync(new URL("data/bagong-house-rules.md", root), "utf8"), readFileSync(new URL("data/bagong-facts.md", root), "utf8"));
+  const read = (p: string) => readFileSync(new URL(p, root), "utf8");
+  return sheetPage(read("data/bagong-house-rules.md"), read("data/bagong-house-rules.zh.md"), read("data/bagong-facts.md"));
 }

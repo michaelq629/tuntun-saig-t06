@@ -1,6 +1,6 @@
 {
- "version": "e44f0bec66",
- "builtAt": "2026-12-18T03:15:38.761Z",
+ "version": "c74b38e71d",
+ "builtAt": "2026-12-18T03:31:50.785Z",
  "facts": [
   {
    "id": "organizer-dc46861c",
@@ -13764,7 +13764,7 @@
    "text": "A blog says work started in 1901 and finished in 1911. (single source)",
    "sources": [
     {
-     "label": "网易号 NetEase self-media travel blog, 2025-09, weak",
+     "label": "网易号 NetEase self-media travel blog, 2025-09, weak 弱来源",
      "url": "https://c.m.163.com/news/a/K81OR08L0528NCP7.html"
     }
    ]
@@ -14080,7 +14080,7 @@
      "url": "https://www.jiemian.com/article/12115880.html"
     },
     {
-     "label": "Trip.com listing, used only for the English hotel name",
+     "label": "Trip.com 携程国际版, only for the English hotel name 仅用于英文店名",
      "url": "https://au.trip.com/hotels/wuhan-hotel-detail-124576571/hotel"
     }
    ]
@@ -14445,7 +14445,7 @@
    "text": "Check-in is from 15:00 and check-out is by 12:00 (noon), as the hotel's Ctrip and Trip.com listings also say.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14456,7 +14456,7 @@
    "text": "Early check-in or late check-out (up to 14:00) is free when rooms allow; ask the front desk the day before. A later check-out may be charged; the front desk gives the price.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14467,7 +14467,7 @@
    "text": "At check-in, front desk staff look at each guest's passport or Chinese ID card in person, because Chinese law requires hotels to register every guest. This happens only at the desk. The guest assistant never asks for, reads or stores any passport or ID number, photo or scan; never type them into the chat.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14478,7 +14478,7 @@
    "text": "Bags can be left at the front desk for free before check-in and after check-out, on the same day.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14489,7 +14489,7 @@
    "text": "Room keys are key cards. A lost card is replaced at the front desk.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14500,7 +14500,7 @@
    "text": "The front desk is staffed 24 hours a day, on the ground floor by the main entrance.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14511,7 +14511,7 @@
    "text": "To reach a person from the guest assistant, tap \"Front desk\" (转前台). The request goes straight to the desk screen with your room number if you give one; staff reply on your screen or come to you.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14522,7 +14522,7 @@
    "text": "Staff at the desk speak Chinese and English.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14533,7 +14533,7 @@
    "text": "To ask for a room, an extra night or a longer stay, tap \"Book a room\" (订房) in the guest assistant: choose the check-in date, nights, guests and room type, and the request goes to the front desk screen. Staff reply on your screen with availability and the price. The assistant itself cannot take bookings or payments, and no name, ID or card is needed for the request. You can also book on the hotel's Ctrip listing.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14544,7 +14544,7 @@
    "text": "Breakfast is served 07:00-10:00 on weekdays and 07:00-10:30 at weekends, as the hotel's Ctrip and Trip.com listings also say, in the ground-floor dining room.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14555,7 +14555,7 @@
    "text": "Breakfast is ordered from a menu (à la carte), with Wuhan dishes such as hot dry noodles (热干面) and Western dishes.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14566,7 +14566,7 @@
    "text": "Breakfast is included when the booking says so; otherwise it can be paid at the dining room door (the front desk gives the price).",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14577,7 +14577,7 @@
    "text": "Tell the front desk about allergies or halal/vegetarian needs the evening before; the kitchen will do what it can.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14588,7 +14588,7 @@
    "text": "Free Wi-Fi in all rooms and public areas. The network name and password are on the card in your room and at the front desk.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14599,7 +14599,7 @@
    "text": "Every room has air conditioning and heating, a kettle, bottled water (two free bottles a day), towels, slippers and a hair dryer.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14610,7 +14610,7 @@
    "text": "Bagong House is a protected historic building: no smoking anywhere inside, including rooms and balconies; no candles, incense or cooking appliances. Smoking is allowed only at the marked outdoor spot by the courtyard gate.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14621,7 +14621,7 @@
    "text": "Please do not fix anything to the walls, and do not climb on old railings, window sills or the roof.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14632,7 +14632,7 @@
    "text": "The old wooden staircases are steep; there is a lift for guests with heavy bags or limited mobility (ask the front desk).",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14643,7 +14643,7 @@
    "text": "Quiet hours are 22:00-08:00.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14654,7 +14654,7 @@
    "text": "Pets are not allowed. The hotel's Ctrip listing also says service animals are not accepted; a guest who needs a guide dog or other service animal should contact the front desk in advance, before booking or arriving.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14665,7 +14665,7 @@
    "text": "Laundry service: hand in a bag at the front desk before 10:00 and it comes back the same evening; prices are on the list in the room.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14676,7 +14676,7 @@
    "text": "Visitors who are not staying may meet guests in the lobby and courtyard; they cannot stay in rooms after 22:00.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14687,7 +14687,7 @@
    "text": "Housekeeping cleans rooms between 09:00 and 15:00; hang the \"Do not disturb\" sign if you would rather not.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14698,7 +14698,7 @@
    "text": "The front desk takes WeChat Pay, Alipay (both work with foreign cards once linked), Visa, Mastercard and cash in RMB.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14709,7 +14709,7 @@
    "text": "A refundable deposit is taken at check-in and released at check-out.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14720,7 +14720,7 @@
    "text": "In an emergency call 110 (police), 119 (fire) or 120 (ambulance), then tell the front desk.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14731,7 +14731,7 @@
    "text": "Fire exits are marked on the plan on the back of each room door.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14742,7 +14742,7 @@
    "text": "Lost and found is kept at the front desk for 30 days.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]
@@ -14753,7 +14753,7 @@
    "text": "The front desk can call a taxi, print a boarding pass or write a destination in Chinese for a driver.",
    "sources": [
     {
-     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "label": "巴公房子住客须知（示例）Bagong House guest information sheet (sample rules drafted for this demo)",
      "url": "https://tuntun.michaelque.com/bagong-rules.html"
     }
    ]

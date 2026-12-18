@@ -237,14 +237,14 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
     return k.length >= 8 && got.length === k.length && timingSafeEqual(Buffer.from(got), Buffer.from(k));
   };
   const unlockPage = (msg = "") =>
-    `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Presenter Unlock</title><style>body{font:16px/1.5 system-ui,sans-serif;background:#F6F7F9;color:#0B1B33;margin:0}main{max-width:360px;margin:15vh auto;padding:0 16px}input,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #E7EAF0;margin-top:10px}button{background:#081A3A;color:#fff;border:0;font-weight:700}p{color:#5E6B80;font-size:14px}</style></head><body><main><h1>Presenter unlock</h1><p>Lifts the usage limits for this browser only.</p>${msg ? `<p style="color:#B42318">${msg}</p>` : ""}<form method="post" action="/unlock"><input name="key" type="password" autocomplete="current-password" placeholder="Presenter key" required><button>Unlock</button></form></main></body></html>`;
+    `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>演示解锁 Presenter Unlock</title><style>body{font:16px/1.5 system-ui,sans-serif;background:#F6F7F9;color:#0B1B33;margin:0}main{max-width:360px;margin:15vh auto;padding:0 16px}input,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #E7EAF0;margin-top:10px}button{background:#081A3A;color:#fff;border:0;font-weight:700}p{color:#5E6B80;font-size:14px}</style></head><body><main><h1>演示解锁 · Presenter unlock</h1><p>只对这个浏览器取消使用次数限制。<br>Lifts the usage limits for this browser only.</p>${msg ? `<p style="color:#B42318">${msg}</p>` : ""}<form method="post" action="/unlock"><input name="key" type="password" autocomplete="current-password" placeholder="演示密钥 Presenter key" required><button>解锁 Unlock</button></form></main></body></html>`;
   app.get("/unlock", (c) => c.html(unlockPage()));
   app.post("/unlock", bodyLimit({ maxSize: 2_000, onError: tooLong }), async (c) => {
     const form = await c.req.parseBody().catch(() => ({}) as Record<string, unknown>);
     const key = typeof form.key === "string" ? form.key.trim() : "";
     const k = presenterKey();
     const ok = k.length >= 16 && key.length === k.length && timingSafeEqual(Buffer.from(key), Buffer.from(k));
-    if (!ok) return c.html(unlockPage("Wrong key."), 401);
+    if (!ok) return c.html(unlockPage("密钥不对。Wrong key."), 401);
     setCookie(c, "tt_un", unlockToken(), { httpOnly: true, sameSite: "Lax", secure: c.req.url.startsWith("https") || c.req.header("x-forwarded-proto") === "https", maxAge: 60 * 60 * 24 * 30, path: "/" });
     return c.redirect("/bagong.html", 303);
   });
@@ -278,6 +278,7 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
   app.get("/frontdesk", (c) => c.redirect(`/frontdesk.html${c.req.query("key") ? `?key=${encodeURIComponent(c.req.query("key") ?? "")}` : ""}`));
 
   app.use("/*", serveStatic({ root: "./web/dist" }));
+  app.notFound((c) => (c.req.path.startsWith("/api/") ? c.json({ error: "not found" }, 404) : c.html('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>页面不存在 Page Not Found</title></head><body style="font:16px/1.6 system-ui,sans-serif;text-align:center;padding:20vh 16px;color:#0B1B33;background:#F6F7F9"><h1>页面不存在 · Page not found</h1><p><a href="/bagong.html">巴公房子住客助手 · Bagong House guest assistant</a></p></body></html>', 404)));
 
   return app;
 }

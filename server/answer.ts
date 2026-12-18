@@ -573,7 +573,7 @@ export async function ask(deps: Deps, input: AskInput): Promise<Answer> {
     const text = lang === "zh"
       ? "我不能直接收订单或付款，但可以马上把订房请求发给前台：点“订房”按钮，选好入住日期、几晚、几位客人和房型，前台会在这个页面上回复有没有房和价格。不需要填证件或银行卡。也可以直接在酒店的携程页面上预订。[1]"
       : "I can't take bookings or payments myself, but I can send your request straight to the front desk. Tap \"Book a room\", choose your dates, nights, guests and room type, and staff will confirm availability and the price right here. No ID or card details needed. You can also book directly on the hotel's Ctrip listing. [1]";
-    const citations = [{ n: 1, label: "携程 Ctrip: 武汉风貌巴公邸酒店", url: "https://hotels.ctrip.com/hotels/124576571.html" }];
+    const citations = [{ n: 1, label: "携程 Ctrip: 武汉风貌巴公邸酒店 Hotel Banov Townscape Wuhan", url: "https://hotels.ctrip.com/hotels/124576571.html" }];
     return finish(deps, input, { text, lang, tier: "handoff", model: null, citations, usage: zero, costUsd: 0, ms: ms(), booking: true }, null);
   }
   if (guest && HANDOFF.test(q)) {
