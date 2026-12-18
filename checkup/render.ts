@@ -44,7 +44,7 @@ export function renderReport(r: Report): string {
     <div><b>${range(e.monthly, "元")}/月</b><span>每月运行费用</span></div>
   </div>
   <dl>
-    <dt>要解决的问题</dt><dd>${esc(a.pain)}</dd>
+    ${a.pain ? `<dt>要解决的问题</dt><dd>${esc(a.pain)}</dd>` : ""}
     <dt>谁来用</dt><dd>${esc(a.users)}</dd>
     <dt>怎么运作</dt><dd><ol>${a.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></dd>
     <dt>对接的系统</dt><dd>${esc(a.connects.join("、"))}</dd>
@@ -58,7 +58,7 @@ export function renderReport(r: Report): string {
   <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody>${rows}
   <tr class="sum">${a.scope.platform === "diy" ? `<td>合计：${range(e.days)}人天，由您自己的员工完成</td><td class="num">不付开发费</td>` : `<td>合计：${range(e.days)}人天 × 每人天${range(e.dayRate, "元")}</td><td class="num">${range(e.build, "元")}</td>`}</tr>
   ${monthRows}</tbody></table>
-  <p class="note">每月调用次数的估算：${esc(a.runsBasis)}</p>
+  ${a.runsBasis ? `<p class="note">每月调用次数的估算：${esc(a.runsBasis)}</p>` : ""}
 </section>`;
     })
     .join("");

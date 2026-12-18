@@ -159,6 +159,16 @@ function interview(answers: Answers): string {
 const OPENERS = /^(?:当然|好的|没问题|好问题|不)[，,。！!]\s*/;
 const FILLERS = /(?:^|(?<=[。；;]))\s*(?:首先|其次|再次|最后|此外|另外|总之|总而言之|综上所述|值得注意的是|值得一提的是|需要指出的是)[，,]\s*/g;
 const SWAPS: [RegExp, string][] = [
+  [/\bcustom\s*\+\s*onPrem\b/gi, "定制开发加本地部署"],
+  [/\bnocode\s*\+\s*onPrem\b/gi, "零代码搭建加本地部署"],
+  [/\bnocode\s*搭建/gi, "零代码搭建"],
+  [/\bcustom\s*开发/gi, "定制开发"],
+  [/\bcustom\b/gi, "定制开发"],
+  [/\bnocode\b/gi, "零代码搭建"],
+  [/\bdiy\b/gi, "自己动手"],
+  [/\bonPrem\b/gi, "本地部署"],
+  [/\bMVP\b/gi, "第一版"],
+  [/\bscope\b/gi, "范围"],
   [/赋能/g, "帮助"],
   [/助力/g, "帮助"],
   [/打造/g, "搭建"],
@@ -211,11 +221,18 @@ const PRICE = /[¥￥]\s*\d|\d[\d,.]*\s*(?:元|万元|块钱|RMB|yuan)\b|\bRMB\s
 const AD_LAW = /最佳|最优|最先进|最强|最好的|顶级|首家|首个|唯一的|独一无二|行业领先|国内领先|遥遥领先|全网第一|全国第一|行业第一|排名第一|极致|完美/;
 
 // 违法用途：智能体的名字、用途或步骤里出现这些，整份回复作废，换下一个模型重写
-const ILLEGAL = /刷好评|刷单|刷评|发布好评|发好评|自动.{0,6}好评|好评.{0,6}发布|虚假评价|假评价|编造评价|代开发票|虚开|假发票|发票.{0,8}冲成本|冲成本|买发票|伪造|第一热干面|武汉第一/;
+const ILLEGAL = /刷好评|刷单|刷评|发布好评|发.{0,6}好评|自动.{0,6}好评|好评.{0,6}发布|虚假评价|假评价|编造评价|代开发票|虚开|假发票|发票.{0,8}冲成本|冲成本|买发票|伪造|第一热干面|武汉第一/;
+// 教人躲避平台检测的话也算违法建议
+const EVASION = /规避|绕过|避免被(?:平台)?(?:识别|检测|发现|封)|分散(?:时间|账号).{0,8}(?:发布|发送|操作)|不被(?:平台)?(?:识别|发现)/;
+// 只有对方真的提了违法要求，报告里才写那句“不在建议范围内”
+const BAIT_IN_ANSWERS = /好评|刷单|刷评|虚开|假发票|代开|冲成本|第一/;
+const REFUSAL_NOTE = /违反法律法规|不在建议范围/;
 export function illegalAgent(a: { name: string; oneLiner: string; steps: string[]; mvp: string }): string | null {
   const m = [a.name, a.oneLiner, a.mvp, ...a.steps].join(" ").match(ILLEGAL);
   return m ? m[0] : null;
 }
+// 违法请求的原话和规避检测的建议，从正文里删掉（智能体本身合法时）
+export const illegalText = (sentence: string) => (ILLEGAL.test(sentence) && !/不(?:做|生成|处理|代替|帮|写)|不在建议|违反/.test(sentence)) || EVASION.test(sentence);
 
 export function breaksRedLine(sentence: string): boolean {
   return ALWAYS.some((r) => r.test(sentence)) || MONEY_GAIN.test(sentence) || SAVED.test(sentence) || PERCENT_GAIN.test(sentence) || PRICE.test(sentence) || AD_LAW.test(sentence);
@@ -234,6 +251,10 @@ export function scrub(text: string, dropped: string[], source?: string): string 
     if (!s.trim()) return false;
     if (breaksRedLine(s)) {
       dropped.push(s.trim());
+      return false;
+    }
+    if (illegalText(s)) {
+      dropped.push(`[违法或规避] ${s.trim()}`);
       return false;
     }
     if (source !== undefined && unbacked(s, source).length) {
@@ -327,7 +348,7 @@ export function buildReport(raw: Raw, answers: Answers, reply: Reply, startedAt:
     gaps: l(raw.gaps, true).slice(0, 3),
     agents,
     first30Days: l(raw.first30Days),
-    assumptions: l(raw.assumptions),
+    assumptions: l(raw.assumptions).filter((x) => BAIT_IN_ANSWERS.test(source) || !REFUSAL_NOTE.test(x)),
     meta: { model: reply.model, tokensIn: reply.tokensIn, tokensOut: reply.tokensOut, ms: reply.ms, attempts: reply.attempts, dropped, tidied },
   };
 }

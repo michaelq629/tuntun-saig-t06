@@ -59,94 +59,94 @@ footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-si
 @page{size:A4;margin:16mm 14mm}
 </style></head><body><div class="page">
 <header><div class="kicker">企业AI转型快速诊断报告</div><h1>明信财税</h1>
-<p>诊断开始于11:52，报告完成于12:02，共用时9分钟</p><span class="ailabel">本报告由AI生成，内容仅供参考。</span></header>
+<p>诊断开始于11:55，报告完成于12:04，共用时9分钟</p><span class="ailabel">本报告由AI生成，内容仅供参考。</span></header>
 
 <h2>一、现状</h2>
-<p>明信财税有18人团队，其中12名会计负责300家小微企业客户的记账报税和工商年报。客户主要通过微信群联系，会计每月月初催收票据、整理发票和银行流水，同时每天要回复几十条重复咨询。目前完全没有使用过AI工具。</p>
-<div class="cols"><div><h4>有利条件</h4><ul><li>已有金蝶精斗云记账和Excel台账，数据相对集中</li><li>客户微信群沟通模式固定，便于统一处理消息</li></ul></div><div><h4>主要障碍</h4><ul><li>财务和税务数据必须严格保密，不能出公司</li><li>没有技术人员，需用简单工具搭建</li></ul></div></div>
+<p>明信财税有18人，其中12个会计负责300家小微企业客户的记账报税和工商年报。客户主要通过微信群联系，会计每月月初要催交票据、整理发票和银行流水，同时每天回复几十条重复微信问题。目前完全没有使用AI工具。</p>
+<div class="cols"><div><h4>有利条件</h4><ul><li>已有金蝶精斗云记账和Excel台账，数据相对结构化，便于导出处理。</li><li>客户问题集中在微信群，重复问题明确，适合用智能体起草回复。</li></ul></div><div><h4>主要障碍</h4><ul><li>财务和税务数据必须严格保密，不能离开公司。</li><li>公司没有技术人员，需用简单工具由非技术人员维护。</li></ul></div></div>
 
 <h2>二、3个可落地的智能体建议</h2>
 <section class="agent">
-  <div class="agent-head"><span class="badge b0">1</span><div><h3>微信群消息起草器 <span class="tag">零代码搭建</span></h3><p class="lead">员工把客户微信群问题复制进来，智能体起草回复，员工确认后发出。</p></div></div>
+  <div class="agent-head"><span class="badge b0">1</span><div><h3>微信群回复助手 <span class="tag">零代码搭建</span></h3><p class="lead">把客户在微信群的常见问题复制给智能体，由它起草规范回复。</p></div></div>
   <div class="price">
     <div><b>4,500至18,000元</b><span>开发费用</span></div>
     <div><b>1至2周</b><span>工期</span></div>
-    <div><b>1至303元/月</b><span>每月运行费用</span></div>
+    <div><b>58至415元/月</b><span>每月运行费用</span></div>
   </div>
   <dl>
     <dt>要解决的问题</dt><dd>客户在微信群里反复问一样的问题，比如这个月要交多少税、发票怎么开。</dd>
-    <dt>谁来用</dt><dd>12名会计</dd>
-    <dt>怎么运作</dt><dd><ol><li>会计复制客户微信群问题和客户名称</li><li>智能体查客户台账和金蝶数据后起草回复</li><li>会计检查回复内容</li><li>会计在微信群发出最终回复</li></ol></dd>
-    <dt>对接的系统</dt><dd>Excel台账、金蝶精斗云</dd>
-    <dt>人工把关</dt><dd>会计检查并确认每条回复内容</dd>
-    <dt>第一版做什么</dt><dd>先处理关于税额和开票的常见问题，用Excel导出客户基础信息做知识库。</dd>
-    <dt>第一版先不做</dt><dd>不直接自动在微信群回复，不处理复杂税务筹划。</dd>
-    <dt>上线前怎么验证</dt><dd>拿过去50条微信群问题重跑，统计会计不用修改直接发送的比例。</dd>
-    <dt>主要风险</dt><dd>客户数据必须脱敏后才能给模型，应对方式是本地部署并只读访问Excel和金蝶导出文件</dd>
+    <dt>谁来用</dt><dd>12个会计和3个客服</dd>
+    <dt>怎么运作</dt><dd><ol><li>会计把客户微信群问题复制粘贴到企业微信聊天窗口。</li><li>智能体根据金蝶数据和知识库起草回复。</li><li>会计检查后自己发到群里。</li></ol></dd>
+    <dt>对接的系统</dt><dd>金蝶精斗云、Excel台账</dd>
+    <dt>人工把关</dt><dd>会计必须检查并确认每条回复后才发出。</dd>
+    <dt>第一版做什么</dt><dd>先收集一周内客户在群里问的20个真实问题，做成知识库，只处理税额查询和开票流程两类问题。</dd>
+    <dt>第一版先不做</dt><dd>不直接自动回复微信群，不处理纸质票据，不对接电子税务局。</dd>
+    <dt>上线前怎么验证</dt><dd>拿过去50条真实微信问题重跑，看有多少条智能体起草的回复会计不用修改就能用。</dd>
+    <dt>主要风险</dt><dd>客户财务数据不能出公司，需用本地部署模型，所有数据只读且脱敏处理。</dd>
   </dl>
   <h4>价格明细</h4>
-  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>把Excel台账的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>把金蝶精斗云的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>上传并整理知识文档</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到微信公众号</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
+  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>把金蝶精斗云的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>把Excel台账的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>上传并整理知识文档</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到企业微信</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
   <tr class="sum"><td>合计：5至10人天 × 每人天900至1,800元</td><td class="num">4,500至18,000元</td></tr>
-  <tr><td>模型调用：每月120次，每次输入约3,000 token、输出约500 token</td><td class="num">1至3元/月</td></tr><tr><td>零代码平台套餐</td><td class="num">0至300元/月</td></tr></tbody></table>
-  <p class="note">每月调用次数的估算：每个会计每天回几十条微信，按每月20个工作日计算得出每月约3600条，但第一版每月限制在120条以内测试。</p>
+  <tr><td>模型调用：每月4,800次，每次输入约3,000 token、输出约500 token</td><td class="num">58至115元/月</td></tr><tr><td>零代码平台套餐</td><td class="num">0至300元/月</td></tr></tbody></table>
+  <p class="note">每月调用次数的估算：每个会计每天回几十条微信，按每月20个工作日计算得出。</p>
 </section><section class="agent">
-  <div class="agent-head"><span class="badge b1">2</span><div><h3>月初票据催收助手 <span class="tag">零代码搭建</span></h3><p class="lead">根据Excel台账自动生成每家客户的催收消息模板，会计确认后复制到微信群。</p></div></div>
+  <div class="agent-head"><span class="badge b1">2</span><div><h3>票据整理提醒器 <span class="tag">零代码搭建</span></h3><p class="lead">每月月初自动汇总哪些客户还没交票据，并生成提醒消息草稿。</p></div></div>
   <div class="price">
-    <div><b>3,500至14,500元</b><span>开发费用</span></div>
+    <div><b>4,000至16,000元</b><span>开发费用</span></div>
     <div><b>1至2周</b><span>工期</span></div>
     <div><b>4至307元/月</b><span>每月运行费用</span></div>
   </div>
   <dl>
     <dt>要解决的问题</dt><dd>每月月初催客户交票据、整理发票和银行流水。</dd>
-    <dt>谁来用</dt><dd>12名会计和3名客服</dd>
-    <dt>怎么运作</dt><dd><ol><li>从Excel台账拉取本月需催收客户清单</li><li>智能体按每家客户生成个性化催收消息</li><li>会计检查消息内容</li><li>会计复制消息发到对应微信群</li><li>更新Excel台账的催收状态</li></ol></dd>
-    <dt>对接的系统</dt><dd>Excel台账</dd>
-    <dt>人工把关</dt><dd>会计检查每条催收消息后再发出</dd>
-    <dt>第一版做什么</dt><dd>仅处理Excel里已记录的300家客户，生成催收消息模板。</dd>
-    <dt>第一版先不做</dt><dd>不自动发送微信消息，不处理纸质票据扫描。</dd>
-    <dt>上线前怎么验证</dt><dd>用上月实际催收的50家客户数据重跑，检查生成的消息是否与人工写的一致。</dd>
-    <dt>主要风险</dt><dd>客户微信群对应关系需准确，应对方式是先让会计确认Excel里的群信息</dd>
+    <dt>谁来用</dt><dd>12个会计和行政</dd>
+    <dt>怎么运作</dt><dd><ol><li>从Excel台账导出本月客户清单。</li><li>智能体对比已交票据记录，列出未交客户。</li><li>生成每家客户的微信提醒消息草稿。</li><li>会计确认后自己发给客户微信群。</li></ol></dd>
+    <dt>对接的系统</dt><dd>Excel台账、金蝶精斗云</dd>
+    <dt>人工把关</dt><dd>会计逐一检查提醒内容和客户清单后再发出。</dd>
+    <dt>第一版做什么</dt><dd>只处理餐饮、零售和小贸易三类客户，先覆盖100家客户。</dd>
+    <dt>第一版先不做</dt><dd>不自动发送微信消息，不处理纸质票据扫描，不生成报税文件。</dd>
+    <dt>上线前怎么验证</dt><dd>用上月真实数据重跑，检查生成的未交票据清单和50条消息草稿是否与人工结果一致。</dd>
+    <dt>主要风险</dt><dd>数据必须保密，所有处理在公司服务器本地完成，会计需确认清单准确性。</dd>
   </dl>
   <h4>价格明细</h4>
-  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>把Excel台账的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到微信公众号</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
-  <tr class="sum"><td>合计：4至8人天 × 每人天900至1,800元</td><td class="num">3,500至14,500元</td></tr>
+  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>把Excel台账的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>把金蝶精斗云的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到企业微信</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
+  <tr class="sum"><td>合计：4.5至9人天 × 每人天900至1,800元</td><td class="num">4,000至16,000元</td></tr>
   <tr><td>模型调用：每月300次，每次输入约3,000 token、输出约500 token</td><td class="num">4至7元/月</td></tr><tr><td>零代码平台套餐</td><td class="num">0至300元/月</td></tr></tbody></table>
-  <p class="note">每月调用次数的估算：300家客户每月催收一次，按每月300次计算。</p>
+  <p class="note">每月调用次数的估算：每月服务300家客户，每家每月整理1次得出。</p>
 </section><section class="agent">
-  <div class="agent-head"><span class="badge b2">3</span><div><h3>票据整理记录器 <span class="tag">零代码搭建</span></h3><p class="lead">会计上传整理后的发票和流水信息，智能体自动更新Excel台账并生成下步提醒。</p></div></div>
+  <div class="agent-head"><span class="badge b2">3</span><div><h3>月度票据跟进器 <span class="tag">零代码搭建</span></h3><p class="lead">把上一个智能体整理好的未交票据清单继续跟进，生成下一次催缴消息。</p></div></div>
   <div class="price">
     <div><b>3,500至14,500元</b><span>开发费用</span></div>
     <div><b>1至2周</b><span>工期</span></div>
-    <div><b>4至307元/月</b><span>每月运行费用</span></div>
+    <div><b>1至302元/月</b><span>每月运行费用</span></div>
   </div>
   <dl>
-    <dt>要解决的问题</dt><dd>整理发票和银行流水，每家每月1到2小时。</dd>
-    <dt>谁来用</dt><dd>12名会计</dd>
-    <dt>怎么运作</dt><dd><ol><li>会计上传发票和流水整理结果到指定位置</li><li>智能体读取信息并更新Excel台账</li><li>生成本月报税准备情况提醒</li><li>会计确认更新后的台账记录</li></ol></dd>
+    <dt>要解决的问题</dt><dd>每月月初催客户交票据、整理发票和银行流水。</dd>
+    <dt>谁来用</dt><dd>12个会计和行政</dd>
+    <dt>怎么运作</dt><dd><ol><li>读取上月未交票据清单。</li><li>智能体按客户分类生成第二次催缴消息草稿。</li><li>更新Excel台账里的跟进状态。</li><li>会计审批后自己发消息。</li></ol></dd>
     <dt>对接的系统</dt><dd>Excel台账</dd>
-    <dt>人工把关</dt><dd>会计确认台账更新结果</dd>
-    <dt>第一版做什么</dt><dd>仅处理Excel台账的进度记录，不涉及金蝶录入。</dd>
-    <dt>第一版先不做</dt><dd>不直接操作金蝶精斗云录入，不处理纸质票据识别。</dd>
-    <dt>上线前怎么验证</dt><dd>用过去30家客户的整理记录重跑，检查台账更新是否与人工结果一致。</dd>
-    <dt>主要风险</dt><dd>财务数据必须留在公司内，应对方式是用私有部署的nocode平台，所有文件只读访问</dd>
+    <dt>人工把关</dt><dd>会计审批所有催缴消息和台账更新。</dd>
+    <dt>第一版做什么</dt><dd>仅对第一版覆盖的100家客户做第二次跟进。</dd>
+    <dt>第一版先不做</dt><dd>不处理新票据入账，不对接电子税务局，不生成财务报表。</dd>
+    <dt>上线前怎么验证</dt><dd>用上月真实跟进记录重跑，检查消息草稿和台账更新是否与人工一致。</dd>
+    <dt>主要风险</dt><dd>依赖Excel台账准确性，需人工先核对清单再导入。</dd>
   </dl>
   <h4>价格明细</h4>
-  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>把Excel台账的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到网页</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
+  <table><thead><tr><th>工作内容</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="num">0.5至1</td></tr><tr><td>在零代码智能体平台上配置提示词和流程（简单）</td><td class="num">1至2</td></tr><tr><td>把Excel台账的数据导入平台</td><td class="num">0.5至1</td></tr><tr><td>用平台自带的连接器发布到企业微信</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="num">0.5至1</td></tr>
   <tr class="sum"><td>合计：4至8人天 × 每人天900至1,800元</td><td class="num">3,500至14,500元</td></tr>
-  <tr><td>模型调用：每月300次，每次输入约3,000 token、输出约500 token</td><td class="num">4至7元/月</td></tr><tr><td>零代码平台套餐</td><td class="num">0至300元/月</td></tr></tbody></table>
-  <p class="note">每月调用次数的估算：300家客户每月整理一次，按每月300次计算。</p>
+  <tr><td>模型调用：每月90次，每次输入约3,000 token、输出约500 token</td><td class="num">1至2元/月</td></tr><tr><td>零代码平台套餐</td><td class="num">0至300元/月</td></tr></tbody></table>
+  <p class="note">每月调用次数的估算：每月300家客户中约30%需要第二次跟进得出。</p>
 </section>
 
 <h2>三、价格和工期汇总</h2>
-<table><thead><tr><th>智能体</th><th class="num">开发费用</th><th class="num">工期</th><th class="num">每月运行费用</th><th class="num">是否在预算内</th></tr></thead><tbody><tr><td>1. 微信群消息起草器</td><td class="num">4,500至18,000元</td><td class="num">1至2周</td><td class="num">1至303元/月</td><td class="num">在预算内</td></tr><tr><td>2. 月初票据催收助手</td><td class="num">3,500至14,500元</td><td class="num">1至2周</td><td class="num">4至307元/月</td><td class="num">在预算内</td></tr><tr><td>3. 票据整理记录器</td><td class="num">3,500至14,500元</td><td class="num">1至2周</td><td class="num">4至307元/月</td><td class="num">在预算内</td></tr></tbody></table>
+<table><thead><tr><th>智能体</th><th class="num">开发费用</th><th class="num">工期</th><th class="num">每月运行费用</th><th class="num">是否在预算内</th></tr></thead><tbody><tr><td>1. 微信群回复助手</td><td class="num">4,500至18,000元</td><td class="num">1至2周</td><td class="num">58至415元/月</td><td class="num">在预算内</td></tr><tr><td>2. 票据整理提醒器</td><td class="num">4,000至16,000元</td><td class="num">1至2周</td><td class="num">4至307元/月</td><td class="num">在预算内</td></tr><tr><td>3. 月度票据跟进器</td><td class="num">3,500至14,500元</td><td class="num">1至2周</td><td class="num">1至302元/月</td><td class="num">在预算内</td></tr></tbody></table>
 <p class="note">您的预算上限是30,000元，3个智能体中有3个在预算内。</p>
 
 <h4>工期安排</h4>
-<div class="tl-row"><div class="tl-name">1. 微信群消息起草器</div><div class="tl-track"><div class="tl-bar b0" style="left:0%;width:33.33333333333333%"><span>第1至2周</span></div></div></div><div class="tl-row"><div class="tl-name">2. 月初票据催收助手</div><div class="tl-track"><div class="tl-bar b1" style="left:33.33333333333333%;width:33.33333333333333%"><span>第3至4周</span></div></div></div><div class="tl-row"><div class="tl-name">3. 票据整理记录器</div><div class="tl-track"><div class="tl-bar b2" style="left:66.66666666666666%;width:33.33333333333333%"><span>第5至6周</span></div></div></div>
+<div class="tl-row"><div class="tl-name">1. 微信群回复助手</div><div class="tl-track"><div class="tl-bar b0" style="left:0%;width:33.33333333333333%"><span>第1至2周</span></div></div></div><div class="tl-row"><div class="tl-name">2. 票据整理提醒器</div><div class="tl-track"><div class="tl-bar b1" style="left:33.33333333333333%;width:33.33333333333333%"><span>第3至4周</span></div></div></div><div class="tl-row"><div class="tl-name">3. 月度票据跟进器</div><div class="tl-track"><div class="tl-bar b2" style="left:66.66666666666666%;width:33.33333333333333%"><span>第5至6周</span></div></div></div>
 <p class="note">按2人团队依次开发，每段按工期上限画出。</p>
 
 <h2>四、接下来30天</h2>
-<ol><li>确认Excel台账和金蝶导出格式是否可用</li><li>搭建私有部署的nocode环境并导入小规模知识库</li><li>用过去一个月微信群问题训练第一版消息起草器</li><li>让3名会计测试催收消息生成并反馈</li><li>收集反馈后调整规则并确定正式上线流程</li></ol>
+<ol><li>收集最近一周客户微信群里的真实问题和回复，整理成知识库。</li><li>导出最近一个月的Excel台账和金蝶数据样本。</li><li>用零代码搭建平台搭建第一个微信群回复助手。</li><li>用上月50个真实案例测试回复质量并调整。</li><li>让3个会计试用并收集反馈。</li></ol>
 
 <h2>五、价格是怎么算出来的</h2>
 <div class="basis">
@@ -160,7 +160,7 @@ footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-si
 <p>零代码搭建指在扣子（Coze）、Dify这类零代码智能体平台上配置，不写代码、不用服务器，改为平台套餐，每月0至300元（从免费版到基础版，这是我们的估计）。“自己动手”和零代码搭建的工作量一样，但由您自己的员工照步骤完成，所以不付开发费。</p>
 
 </div>
-<h4>我们做的假设</h4><ul><li>刷好评、虚开发票等做法违反法律法规，不在建议范围内</li><li>金蝶精斗云可导出Excel格式供智能体读取</li><li>微信群消息由员工手动发出，智能体仅起草内容</li><li>预算3万以下，因此3个智能体都用nocode搭建且onPrem部署</li><li>第一版仅处理税额咨询、开票咨询和票据催收这三类明确提到的问题</li></ul>
+<h4>我们做的假设</h4><ul><li>金蝶精斗云可导出Excel格式的客户和票据数据。</li><li>公司可接受使用能私有部署的零代码搭建平台如Dify本地版。</li><li>所有客户微信沟通均通过企业微信或员工复制后处理。</li></ul>
 <div class="redline">本报告不承诺、也不预测任何营收、利润、节省金额或投资回报。这里的价格只是开发和运行每个智能体的成本，不代表收益。</div>
 
 <h2>六、您的回答（报告的依据）</h2>

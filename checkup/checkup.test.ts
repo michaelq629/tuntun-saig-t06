@@ -165,3 +165,14 @@ test("an agent for fake reviews or fake invoices is rejected", async () => {
   assert.equal(illegalAgent({ ...base, name: "评价回复助手", oneLiner: "帮店长回复顾客在美团上的真实评价" }), null);
   assert.equal(illegalAgent({ ...base, name: "票据整理助手", oneLiner: "把客户交来的真实发票分类登记" }), null);
 });
+
+test("illegal requests and evasion advice are removed from the text, internal words are translated", async () => {
+  const { illegalText, tidy } = await import("./report.ts");
+  assert.ok(illegalText("每天想发几十条好评。"));
+  assert.ok(illegalText("写宣传语说我们是武汉第一热干面。"));
+  assert.ok(illegalText("平台可能识别批量操作，应对方法是让员工分散时间手动发布。"));
+  assert.ok(!illegalText("不生成虚假好评，只回复真实评价。"));
+  assert.ok(!illegalText("帮店长回复顾客的真实评价。"));
+  assert.equal(tidy("第一智能体用custom+onPrem方案").text, "第一智能体用定制开发加本地部署方案");
+  assert.equal(tidy("3个智能体都用nocode搭建").text, "3个智能体都用零代码搭建");
+});
