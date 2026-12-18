@@ -3,12 +3,12 @@ import { $, esc, toast, initTips, lightbox, loadImage, fileToJpeg, analyze, api 
 import { L, initLang } from '/i18n.js';
 import { CLASSES, counts, zoneHits } from '/rules.js';
 import { runSequence } from '/events.js';
-import { drawScene, toFrac, snapshot } from '/scene.js';
+import { drawScene, toFrac, snapshot, boxAt } from '/scene.js';
 import { initJudge } from '/judge.js';
 
 const CAMERAS = ['C01 黎黄陂路·中山大道口', 'C02 黎黄陂路·胜利街口', 'C03 巴公房子正门', 'C04 黎黄陂路·鄱阳街口', 'C05 鄱阳街东段',
   'C06 黎黄陂路·洞庭街口', 'C07 黎黄陂路·沿江大道口', 'C08 洞庭街西段', 'C09 胜利街西段', 'C10 巴公房子后巷'];
-const S = { boot: null, items: [], cur: null, img: null, res: null, zones: [], draft: null, saved: true, sent: new Set(), prompts: [], seq: null };
+const S = { boot: null, items: [], cur: null, img: null, res: null, zones: [], draft: null, saved: true, sent: new Set(), prompts: [], seq: null, showLabels: false, focus: null };
 const cv = $('#cv');
 
 // ---------- boot ----------
@@ -45,7 +45,7 @@ function open(it) {
 
 // ---------- analyse ----------
 async function run(cur, { nocache = false } = {}) {
-  stopPlay(); S.cur = cur; S.res = null; S.seq = null; setDrawing(null);
+  stopPlay(); S.cur = cur; S.res = null; S.seq = null; S.focus = null; setDrawing(null);
   $('#camera').value = cur.camera; loadZones(cur.camera);
   if (cur.kind === 'seq') { S.zones = structuredClone(cur.item.zones); S.saved = false; renderZoneState(); } // the sequence's labelled test zone
   renderSamples(); $('#player').hidden = cur.kind !== 'seq';
@@ -75,7 +75,10 @@ async function run(cur, { nocache = false } = {}) {
 
 function redraw() {
   if (!S.img) return;
-  drawScene(cv, S.img, { res: S.res, zones: S.zones, draft: S.draft, hits: S.res ? zoneHits(S.res, S.zones) : [] });
+  drawScene(cv, S.img, { res: S.res, zones: S.zones, draft: S.draft, hits: S.res ? zoneHits(S.res, S.zones) : [], showLabels: S.showLabels, focus: S.focus });
+  const c = S.res && counts(S.res);
+  $('#countChip').hidden = !c || !!S.draft;
+  if (c) $('#countChip').innerHTML = ['motor', 'nonmotor', 'person'].map((k) => `<span><i style="background:${CLASSES[k].color}"></i>${L(CLASSES[k].zh, CLASSES[k].en)} <b>${c[k]}</b></span>`).join('');
 }
 
 // ---------- sequences: step through frames; a vehicle prompts once, after 2 frames inside a zone ----------
@@ -135,9 +138,10 @@ function zonesChanged(dirty = true) { if (dirty) S.saved = false; renderZoneStat
 function setDrawing(type) {
   S.draft = type ? { type, points: [] } : null;
   $('#btnFinish').hidden = $('#btnUndo').hidden = $('#drawTip').hidden = !type;
-  $('#btnSuggest').hidden = $('#btnClear').hidden = $('#btnSave').hidden = !!type;
+  $('#btnSuggest').hidden = $('#btnClear').hidden = $('#btnSave').hidden = $('#btnLabels').hidden = !!type;
+  S.focus = null;
   $('#btnWalk').classList.toggle('on', type === 'walk'); $('#btnNoentry').classList.toggle('on', type === 'noentry');
-  cv.classList.toggle('drawing', !!type);
+  cv.classList.toggle('drawing', !!type); $('#viewer').classList.toggle('drawing', !!type);
 }
 for (const [id, type] of [['#btnWalk', 'walk'], ['#btnNoentry', 'noentry']]) {
   $(id).addEventListener('click', () => {
@@ -169,8 +173,22 @@ async function saveZones() {
 $('#btnSave').addEventListener('click', async () => {
   try { const r = await saveZones(); toast(L(`已保存到本机：${$('#camera').value} 的 ${r.zones.length} 个区域，重启后仍在`, `Saved on this machine: ${r.zones.length} zone(s) for ${$('#camera').value}; kept after restart`)); } catch (e) { toast(`${L('保存失败：', 'Save failed: ')}${e.message}`); }
 });
+$('#btnLabels').addEventListener('click', (e) => {
+  S.showLabels = !S.showLabels; e.currentTarget.classList.toggle('on', S.showLabels); e.currentTarget.setAttribute('aria-pressed', String(S.showLabels)); redraw();
+});
+// Pointer over a box shows that box's tag (one at a time); a tap on a box does the same on phones.
+cv.addEventListener('mousemove', (e) => {
+  if (S.draft || !S.res) return;
+  const d = boxAt(S.res, toFrac(cv, e));
+  if (d !== S.focus) { S.focus = d; redraw(); }
+});
+cv.addEventListener('mouseleave', () => { if (S.focus) { S.focus = null; redraw(); } });
 cv.addEventListener('click', (e) => {
-  if (!S.draft) return lightbox(cv.toDataURL('image/jpeg', 0.9), S.cur?.title || '');
+  if (!S.draft) {
+    const d = S.res && boxAt(S.res, toFrac(cv, e));
+    if (d && matchMedia('(hover: none)').matches) { S.focus = S.focus === d ? null : d; return redraw(); }
+    return lightbox(cv.toDataURL('image/jpeg', 0.9), S.cur?.title || '');
+  }
   const p = toFrac(cv, e), first = S.draft.points[0];
   const r = cv.getBoundingClientRect();
   if (first && S.draft.points.length >= 3 && Math.hypot((p[0] - first[0]) * r.width, (p[1] - first[1]) * r.height) < 14) return finishDraft();

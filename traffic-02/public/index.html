@@ -38,6 +38,8 @@
         </div>
         <input type="file" id="file" accept="image/*" hidden>
         <canvas id="cv" hidden></canvas>
+        <div class="countchip" id="countChip" hidden></div>
+        <div class="drawtip" id="drawTip" hidden data-en="Click the picture to place the zone’s corners; click the first corner or “Done” to finish">点击画面放置区域顶点，点第一个点或「完成」结束</div>
         <div class="camchip" id="camchip" hidden><select id="camera" aria-label="camera"></select></div>
         <div class="busy"><i class="spin"></i><span id="busyText">识别中…</span></div>
         <div class="err" id="viewErr" hidden><span></span><button id="btnRetry" class="primary" data-en="Retry">重试</button></div>
@@ -50,6 +52,7 @@
           <button id="btnFinish" class="tb strong" hidden data-en="Done">完成</button>
           <button id="btnSuggest" class="tb" data-en="Sample zones">示例区域</button>
           <button id="btnClear" class="tb" data-en="Clear">清除</button>
+          <button id="btnLabels" class="tb" aria-pressed="false" data-en="Show labels">显示标签</button>
           <button id="btnSave" class="tb save" data-en="Save">保存</button>
         </div>
       </div>
@@ -62,7 +65,6 @@
         <span class="legend"><i class="c-motor"></i><span data-en="Motor vehicle">机动车</span><i class="c-nonmotor"></i><span data-en="Non-motor">非机动车</span><i class="c-person"></i><span data-en="Pedestrian">行人</span><i class="z-walk"></i><span data-en="Walking zone">步行区</span><i class="z-noentry"></i><span data-en="No-entry zone">禁行区</span></span>
         <span class="zonestate" id="zoneState"></span>
       </div>
-      <div class="drawtip" id="drawTip" hidden data-en="Tap the picture to place corners. Tap the first corner, or Done, to close the zone.">在画面上逐点点击围出区域，点回第一个点或“完成”即闭合。</div>
     </section>
 
     <aside class="side">
