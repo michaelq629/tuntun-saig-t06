@@ -4,12 +4,12 @@ SAIG hackathon order #09 (江岸区公安分局, mentor desk T01, A · 80). A du
 **“下午3点后穿红外套、背黑色双肩包的人”** and gets the matching snapshots with camera and time,
 filters by time range and camera, and exports the results as a zip — **fully local and offline**.
 
-![Search results](shots/02-results.jpg)
+![Search results](shots/01-search-results.jpg)
 
 | | |
 |---|---|
-| **Accuracy** (20 test descriptions, top-5) | **ACC20** hit · first 10: **ACC10** (target ≥ 7/10) |
-| **Query time** | median **QMED s**, slowest **QMAX s** (target ≤ 30 s) |
+| **Accuracy** (20 test descriptions, top-5) | **20/20** hit · first 10: **10/10** (target ≥ 7/10) |
+| **Query time** | median **0.03 s**, slowest **0.12 s** (target ≤ 30 s) |
 | **Runs on** | any Mac (Apple Silicon) / Linux / Windows with 8 GB RAM, CPU only, no network |
 | **Live demo** | https://search-t01.besafr.app |
 
@@ -17,8 +17,8 @@ filters by time range and camera, and exports the results as a zip — **fully l
 
 | 验收标准 | 分 | Implementation | Result |
 |---|---|---|---|
-| 10 mentor descriptions, ≥7 with a hit in the top 5 | 40 | Person crops ([`lib/models.mjs`](lib/models.mjs) `detectPersons`) each embedded by Chinese-CLIP; sentence split into parts and scored per person ([`lib/rank.mjs`](lib/rank.mjs)) | ACC20 on 20 descriptions ([`eval/results.json`](eval/results.json)) |
-| One query ≤ 30 s | 20 | Images embedded once at index time ([`lib/library.mjs`](lib/library.mjs)); a query = 1 text encoding + dot products | median QMED s |
+| 10 mentor descriptions, ≥7 with a hit in the top 5 | 40 | Person crops ([`lib/models.mjs`](lib/models.mjs) `detectPersons`) each embedded by Chinese-CLIP; sentence split into parts and scored per person ([`lib/rank.mjs`](lib/rank.mjs)) | 20/20 on 20 descriptions ([`eval/results.json`](eval/results.json)) |
+| One query ≤ 30 s | 20 | Images embedded once at index time ([`lib/library.mjs`](lib/library.mjs)); a query = 1 text encoding + dot products | median 0.03 s |
 | Time-range and camera filters | 15 | Filter bar ([`public/app.js`](public/app.js)) + time / camera understood from the sentence ([`lib/query.mjs`](lib/query.mjs), tested in [`tests/query.test.mjs`](tests/query.test.mjs)) | unit + e2e tests |
 | One-click image export | 15 | zip with originals, outlined copies, `结果清单.csv`, “hint only” note ([`lib/export.mjs`](lib/export.mjs)) | e2e test opens the zip |
 | Documentation | 10 | this README + the in-app 说明 page ([`public/guide.html`](public/guide.html)) | — |
@@ -71,9 +71,36 @@ per description (plus copies outside the named time / camera, and look-alikes wi
 is a **hit** when at least one of its top-5 results contains a person matching the rule, inside the time / camera the
 sentence names. Run it with `npm run eval`.
 
-VARIANTS
+| Ranking | top-5 hit | top-1 correct | median query |
+|---|---|---|---|
+| 整图 CLIP（基线） / whole image only | 16/20 | 12/20 | 15 ms |
+| + 逐人裁剪 / + per-person crops | 20/20 | 15/20 | 25 ms |
+| + 分句打分（采用） / + split parts (used) | 20/20 | 14/20 | 26 ms |
 
-PERQUERY
+Per-person crops are what lift accuracy (top-5 16 → 20 of 20). On this set, splitting the sentence into parts does not change top-5 and costs one top-1; it is kept for compositional descriptions and will be re-tuned. Times are server compute on a shared x86 server at lowest priority, 6 threads.
+
+| | Description | Sentence understood as | first correct result at rank | matching snapshots in library |
+|---|---|---|---|---|
+| ✓ | 下午3点后穿红外套、背黑色双肩包的人 | “穿红外套、背黑色双肩包的人” · 15:00–23:59 | 1 | 6 |
+| ✓ | 穿白色羽绒服的女性 | “穿白色羽绒服的女性” | 1 | 13 |
+| ✓ | 拉着行李箱的人 | “拉着行李箱的人” | 1 | 38 |
+| ✓ | 骑电动车的外卖员 | “骑电动车的外卖员” | 1 | 5 |
+| ✓ | 推婴儿车的人 | “推婴儿车的人” | 2 | 5 |
+| ✓ | 穿黄色上衣的人 | “穿黄色上衣的人” | 1 | 18 |
+| ✓ | 打红色雨伞的人 | “打红色雨伞的人” | 1 | 5 |
+| ✓ | 背红色书包的小孩 | “背红色书包的小孩” | 1 | 5 |
+| ✓ | 穿蓝白校服的学生 | “穿蓝白校服的学生” | 1 | 5 |
+| ✓ | 戴黑色帽子、穿灰色卫衣的人 | “戴黑色帽子、穿灰色卫衣的人” | 1 | 9 |
+| ✓ | 遛狗的人 | “遛狗的人” | 3 | 5 |
+| ✓ | 穿绿色外套、黑色裤子的男子 | “穿绿色外套、黑色裤子的男子” | 2 | 5 |
+| ✓ | 拄拐杖的老人 | “拄拐杖的老人” | 1 | 5 |
+| ✓ | 骑自行车的人 | “骑自行车的人” | 2 | 5 |
+| ✓ | 穿粉色上衣的人 | “穿粉色上衣的人” | 1 | 19 |
+| ✓ | 晚上8点以后穿白色衣服的人 | “穿白色衣服的人” · 20:00–23:59 | 2 | 11 |
+| ✓ | 穿黑色长大衣、拎棕色手提包的女士 | “穿黑色长大衣、拎棕色手提包的女士” | 3 | 6 |
+| ✓ | 上午在地铁站口穿橙色外套、蓝色牛仔裤的人 | “穿橙色外套、蓝色牛仔裤的人” · 06:00–12:00 · C01 | 1 | 6 |
+| ✓ | 穿紫色衣服的人 | “穿紫色衣服的人” | 1 | 15 |
+| ✓ | 提着购物袋的人 | “提着购物袋的人” | 1 | 5 |
 
 ## Run it
 
@@ -83,7 +110,7 @@ PERQUERY
 tar xzf search-09-mac-<sha>.tar.gz && cd search-09 && ./run-mac.sh     # opens http://localhost:5743
 ```
 
-Needs Node 18+ (`brew install node`). RAM in use ≈ RSS GB; startup ≈ 5 s.
+Needs Node 18+ (`brew install node`). RAM in use ≈ 1.7 GB (measured RSS with the three models loaded); startup ≈ 5 s.
 
 **From source** (Linux / macOS):
 
