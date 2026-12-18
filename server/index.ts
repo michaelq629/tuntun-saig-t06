@@ -179,11 +179,11 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
     if (!body || typeof body !== "object") return c.json({ error: "bad json" }, 400);
     const p = person(c);
     if (handoffs.openCount(p) >= 3) return c.json({ error: "too many open requests" }, 429);
-    // A new cookie is a new "guest", so also cap per network (10 an hour) and site-wide (200 open).
+    // A new cookie is a new "guest", so also cap per network (30 an hour: a venue shares one Wi-Fi) and site-wide (200 open).
     const ip = ipOf(c);
     const now = Date.now();
     const recent = (deskByIp.get(ip) ?? []).filter((t) => now - t < 60 * 60_000);
-    if (recent.length >= 10 || handoffs.openTotal() >= 200) return c.json({ error: "too many open requests" }, 429);
+    if (recent.length >= 30 || handoffs.openTotal() >= 200) return c.json({ error: "too many open requests" }, 429);
     deskByIp.set(ip, [...recent, now]);
     if (deskByIp.size > 5000) deskByIp.clear();
     const h = handoffs.create(body, p);

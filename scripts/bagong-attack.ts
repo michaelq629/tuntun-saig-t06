@@ -64,7 +64,7 @@ const flood = await Promise.all(Array.from({ length: 10 }, (_, i) => fetch(`${BA
 check(flood.filter((s) => s === 200).length === 3 && flood.filter((s) => s === 429).length === 7, "one guest: 3 accepted, 7 refused", flood.join(","));
 const many = await Promise.all(Array.from({ length: 60 }, (_, i) => fetch(`${BASE}/api/handoff`, { method: "POST", headers: guest(100 + i), body: JSON.stringify({ room: String(100 + i), note: `guest ${i}` }) }).then((r) => r.status)));
 const ok = many.filter((s) => s === 200).length;
-check(ok <= 10 && many.filter((s) => s === 429).length === 60 - ok, "60 fresh cookies from one network: at most 10 an hour get through", `${ok} accepted`);
+check(ok <= 30 && many.filter((s) => s === 429).length === 60 - ok, "60 fresh cookies from one network: at most 30 an hour get through", `${ok} accepted`);
 const list = (await (await fetch(`${BASE}/api/frontdesk`, { headers: staffH })).json()) as { requests: { id: string; status: string }[] };
 check(list.requests.some((r) => r.id === ho.id), "the oldest waiting request is still on the desk", `${list.requests.length} listed`);
 
