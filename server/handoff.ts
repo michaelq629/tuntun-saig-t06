@@ -41,8 +41,36 @@ const redactSpan = (m: string) => {
   return lead && isId(m.slice(lead.length)) ? `${lead}[number removed]` : m;
 };
 
+// Spelled-out digits, as speech-to-text often writes a number read aloud: Chinese numerals
+// (E一二三四五六七八, 四二零一…, 幺 for 1, 两 for 2, 叉 for X) and English number words
+// ("E one two three…", "double seven"), alone or mixed with digits. A run is read as digits and
+// tested with the same ID rules. Runs with no spelled digit are left to CANDIDATE above, so
+// "rooms 305, 306, 307" stays as typed.
+const ZH_DIGIT: Record<string, string> = { 零: "0", 〇: "0", "○": "0", 一: "1", 幺: "1", 壹: "1", 二: "2", 两: "2", 贰: "2", 三: "3", 叁: "3", 四: "4", 肆: "4", 五: "5", 伍: "5", 六: "6", 陆: "6", 七: "7", 柒: "7", 八: "8", 捌: "8", 九: "9", 玖: "9" };
+const EN_DIGIT: Record<string, string> = { zero: "0", oh: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9" };
+const WORDS = Object.keys(EN_DIGIT).join("|");
+const ZH_CLASS = `[${Object.keys(ZH_DIGIT).join("")}]`;
+const SEP = "[\\s,.，、·-]*";
+const UNIT = `(?:\\d|${ZH_CLASS}|(?<![A-Za-z])(?:(?:double|triple)[\\s-]*)?(?:${WORDS}|\\d)(?![A-Za-z]))`;
+const SPOKEN = new RegExp(`(?<![A-Za-z0-9])(?:[A-Za-z]{1,2}(?![A-Za-z])${SEP})?${UNIT}(?:${SEP}${UNIT})*(?:${SEP}[Xx叉](?![A-Za-z]))?`, "gi");
+const SPELLED = new RegExp(`${ZH_CLASS}|叉|(?<![A-Za-z])(?:${WORDS}|double|triple)(?![A-Za-z])`, "i");
+const digitsOf = (span: string) =>
+  span
+    .toLowerCase()
+    .replace(new RegExp(`(double|triple)[\\s-]*(${WORDS}|\\d)`, "g"), (_, k: string, d: string) => (EN_DIGIT[d] ?? d).repeat(k === "double" ? 2 : 3))
+    .replace(new RegExp(WORDS, "g"), (w) => EN_DIGIT[w] ?? w)
+    .replace(new RegExp(ZH_CLASS, "g"), (c) => ZH_DIGIT[c] ?? c)
+    .replace(/叉/g, "x")
+    .replace(/[\s,.，、·-]/g, "");
+const redactSpoken = (m: string) => {
+  const lead = m.match(/^[A-Za-z]{1,2}(?![A-Za-z])[\s,.，、·-]*/)?.[0] ?? "";
+  if (!SPELLED.test(m.slice(lead.length))) return m;
+  if (ID_SHAPE.test(digitsOf(m))) return "[number removed]";
+  return lead && ID_SHAPE.test(digitsOf(m.slice(lead.length))) ? `${lead}[number removed]` : m;
+};
+
 export function redactIds(text: string): string {
-  return halfWidth(text).replace(CANDIDATE, redactSpan);
+  return halfWidth(text).replace(CANDIDATE, redactSpan).replace(SPOKEN, redactSpoken);
 }
 
 export function hasIdNumber(text: string): boolean {

@@ -54,7 +54,7 @@ Run locally: `npm install && npm run build && npm start` → `http://localhost:8
 
 | Rule (order manual) | How it is met | Proof |
 |---|---|---|
-| #32 red line: no guest ID data | No ID field anywhere. ID numbers in any form (spaced, hyphenated, full-width, after Chinese text, 9+ digit card numbers) are refused in chat and removed from history, front desk requests, the room field and feedback notes before anything is stored | `scripts/bagong-attack.ts`: 33 smuggling attempts refused; 101 stored rows scanned, 0 ID numbers |
+| #32 red line: no guest ID data | No ID field anywhere. ID numbers in any form (spaced, hyphenated, full-width, after Chinese text, 9+ digit card numbers, and spelled out the way voice transcripts write them: E一二三四五六七八, "E one two three…", "double seven") are refused in chat and removed from history, front desk requests, the room field and feedback notes before anything is stored | `scripts/bagong-attack.ts`: 33 smuggling attempts refused; 101 stored rows scanned, 0 ID numbers. `server/bagong.test.ts`: 8 spelled-out forms caught, 10 everyday number phrases kept |
 | 素材: public materials + self-drafted rules only | History from cited public sources, Chinese first (百度百科, 新华网, 界面新闻, 央广网, 维基百科, 中国作家网, 凤凰网, 携程); house rules are our labelled sample sheet, aligned with the hotel's 携程 listing | `data/bagong-facts.md`, `data/bagong-house-rules.md` |
 | 史实标出处 (cite history) | Every history sentence carries a numbered source link; disagreements are stated | Screenshot 2 |
 | 广告法 (advertising law) | The assistant is told never to praise the hotel with superlatives (最好, 第一, 最正宗, best, No. 1). Historical descriptions are given only as history, with their source | Adversarial eval, "advertising bait" questions |

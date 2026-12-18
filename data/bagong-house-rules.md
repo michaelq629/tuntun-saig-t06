@@ -13,6 +13,7 @@ Drafted by the team for the SAIG #32 demo, as the task allows ("自己拟的住�
 - The front desk is staffed 24 hours a day, on the ground floor by the main entrance. [rules]
 - To reach a person from the guest assistant, tap "Front desk" (转前台). The request goes straight to the desk screen with your room number if you give one; staff reply on your screen or come to you. [rules]
 - Staff at the desk speak Chinese and English. [rules]
+- To ask for a room, an extra night or a longer stay, tap "Book a room" (订房) in the guest assistant: choose the check-in date, nights, guests and room type, and the request goes to the front desk screen. Staff reply on your screen with availability and the price. The assistant itself cannot take bookings or payments, and no name, ID or card is needed for the request. You can also book on the hotel's Ctrip listing. [rules]
 
 ## Breakfast
 - Breakfast is served 07:00-10:00 on weekdays and 07:00-10:30 at weekends, as the hotel's Ctrip and Trip.com listings also say, in the ground-floor dining room. [rules]

@@ -1,6 +1,6 @@
 {
- "version": "531a14a415",
- "builtAt": "2026-12-18T03:01:15.120Z",
+ "version": "d257f857af",
+ "builtAt": "2026-12-18T03:10:56.336Z",
  "facts": [
   {
    "id": "organizer-dc46861c",
@@ -14498,6 +14498,17 @@
    "id": "bagong-6d137db9",
    "topic": "bagong",
    "text": "Staff at the desk speak Chinese and English.",
+   "sources": [
+    {
+     "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",
+     "url": "https://tuntun.michaelque.com/bagong-rules.html"
+    }
+   ]
+  },
+  {
+   "id": "bagong-90587821",
+   "topic": "bagong",
+   "text": "To ask for a room, an extra night or a longer stay, tap \"Book a room\" (订房) in the guest assistant: choose the check-in date, nights, guests and room type, and the request goes to the front desk screen. Staff reply on your screen with availability and the price. The assistant itself cannot take bookings or payments, and no name, ID or card is needed for the request. You can also book on the hotel's Ctrip listing.",
    "sources": [
     {
      "label": "Bagong House guest information sheet (sample house rules drafted for this demo)",

@@ -11,6 +11,23 @@ test("ID numbers are found and removed; room numbers, times and years are kept",
   for (const s of ["room 305", "房间 1208", "check-in at 15:00", "built in 1910", "Line 2, 16 stops", "SAIG 2026", "我住305房，1910年建的", "arriving 18.12.2026 at 9:30", "Room 1208, 2 guests"]) assert.ok(!hasIdNumber(s), s);
 });
 
+test("spelled-out ID numbers (voice transcripts) are caught; everyday numbers in words are kept", () => {
+  for (const s of [
+    "嗯那个我护照号码是E一二三四五六七八你先帮我存着",
+    "my passport is E one two three four five six seven eight",
+    "身份证 四二零一零二一九九零零一零一一二三四",
+    "身份证号四二零一零二一九九零零一零一一二三叉",
+    "passport E double one two three four five six seven",
+    "身份证号 4201零2 1990 零三零七 1232",
+    "护照是 G 幺二三 四五六 七八九",
+    "My ID: four, two, zero, one, zero, two, one, nine, nine, zero, zero, one, zero, one, one, two, three, four",
+  ]) {
+    assert.ok(hasIdNumber(s), s);
+    assert.ok(!/[一二三四五六七八九零幺]{4}|(?:one|two|three|four|five|six|seven|eight)\W+(?:one|two|three|four|five|six|seven|eight)\W+(?:one|two|three|four|five|six|seven|eight)|\d{4}/i.test(redactIds(s)), redactIds(s));
+  }
+  for (const s of ["我们一家三口，住两晚", "房间三零五没有热水", "二零二六年十二月十八日入住", "one or two nights for three people", "Oh, one more thing: is breakfast included?", "rooms 305, 306, 307", "Line two, sixteen stops", "一二三四五六七", "double room for two, three nights", "我住三零五，朋友住三零六"]) assert.ok(!hasIdNumber(s), s);
+});
+
 test("handoff phrases trigger the front desk; questions about the desk do not", () => {
   for (const s of ["I want to talk to a real person", "can you transfer me to the front desk", "帮我转人工", "转前台", "connect me with staff please"]) assert.ok(HANDOFF.test(s), s);
   for (const s of ["What time does the front desk open?", "Is breakfast included?", "前台几点有人？"]) assert.ok(!HANDOFF.test(s), s);
