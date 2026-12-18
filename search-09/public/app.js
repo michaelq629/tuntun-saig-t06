@@ -12,7 +12,9 @@ const hhmmss = (iso) => iso.slice(11, 19);
 const dateOf = (iso) => iso.slice(0, 10);
 const SCORE_TIP = '相似度：Chinese-CLIP 模型给出的“描述文字”与“图中最像的那个人”的余弦相似度（结合整句和拆开的每一部分）。一般在 0.25–0.50 之间，越高越像；它只用来排序，不是概率，也不代表“确认是此人”。';
 
-const S = { meta: null, cams: new Set(), last: null, results: [], sel: new Set(), lb: -1, lbList: [] };
+// fresh: a new sentence was submitted, so the time / camera it names fill the filters once; after that the
+// filter fields are the source of truth (清除筛选 really clears).
+const S = { fresh: false, meta: null, cams: new Set(), last: null, results: [], sel: new Set(), lb: -1, lbList: [] };
 window.APP = S;
 
 // ---------- tabs ----------
@@ -41,7 +43,7 @@ function renderCams() {
   $('#fCams').innerHTML = `<button type="button" class="cam ${S.cams.size ? '' : 'on'}" data-cam="">全部</button>` +
     S.meta.cameras.map((c) => `<button type="button" class="cam ${S.cams.has(c.id) ? 'on' : ''}" data-cam="${c.id}">${c.id} ${esc(c.name)}</button>`).join('');
 }
-$('#examples').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) { $('#q').value = b.dataset.q; clearFilters(false); run(); } });
+$('#examples').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) { $('#q').value = b.dataset.q; clearFilters(false); S.fresh = true; run(); } });
 $('#fCams').addEventListener('click', (e) => {
   const b = e.target.closest('.cam'); if (!b) return;
   if (!b.dataset.cam) S.cams.clear(); else if (S.cams.has(b.dataset.cam)) S.cams.delete(b.dataset.cam); else S.cams.add(b.dataset.cam);
@@ -52,12 +54,13 @@ function clearFilters(rerun = true) { $('#fFrom').value = ''; $('#fTo').value = 
 $('#btnClear').addEventListener('click', () => clearFilters());
 
 // ---------- search ----------
-$('#searchForm').addEventListener('submit', (e) => { e.preventDefault(); clearFilters(false); run(); });
+$('#searchForm').addEventListener('submit', (e) => { e.preventDefault(); clearFilters(false); S.fresh = true; run(); });
 async function run(extra = {}) {
   const q = $('#q').value.trim();
   if (!q) { $('#q').focus(); toast('请先输入一句描述'); return null; }
   $('#results').classList.add('loading');
-  const body = { q, from: $('#fFrom').value || null, to: $('#fTo').value || null, date: $('#fDate').value || null, source: $('#fSource').value || null, cameras: [...S.cams], ...extra };
+  const body = { q, from: $('#fFrom').value || null, to: $('#fTo').value || null, date: $('#fDate').value || null, source: $('#fSource').value || null, cameras: [...S.cams], useParsed: S.fresh, ...extra };
+  S.fresh = false;
   const t0 = performance.now();
   try {
     const r = await api('/api/search', { method: 'POST', body: JSON.stringify(body) });

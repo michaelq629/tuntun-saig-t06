@@ -21,7 +21,7 @@
       title: '查询一次 ≤30 秒', pts: 20,
       say: `输入订单原句“${EXAMPLE}”，看一次查询用了几秒。`,
       async act() {
-        tab('search'); $('#q').value = EXAMPLE; clearFilters(false);
+        tab('search'); $('#q').value = EXAMPLE; clearFilters(false); S.fresh = true;
         const r = await run();
         flash('#qTime');
         const s = r.roundTripMs / 1000;
@@ -45,7 +45,7 @@
       say: '点“一键导出结果”，下载一个 zip：原图、黄框标注图、结果清单（Excel 可打开）和“仅作提示”说明。',
       async act() {
         tab('search');
-        if (!S.results.length) { $('#q').value = EXAMPLE; await run(); }
+        if (!S.results.length) { $('#q').value = EXAMPLE; S.fresh = true; await run(); }
         flash('#btnExport');
         const n = exportAll();
         return { ok: Boolean(n), text: `已下载 zip：${n} 张原图 + 标注图 + 结果清单.csv ✓` };
@@ -104,7 +104,7 @@
   }
   async function startTour() {
     tab('search');
-    if (!S.results.length) { $('#q').value = EXAMPLE; await run(); }
+    if (!S.results.length) { $('#q').value = EXAMPLE; S.fresh = true; await run(); }
     k = 0; place();
   }
   $('#tourNext').addEventListener('click', () => { k++; place(); });
