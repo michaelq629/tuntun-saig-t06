@@ -19,13 +19,7 @@ cp -R node_modules/onnxruntime-node/bin/napi-v6/darwin/arm64 "$PKG/node_modules/
 # Node.js binary (so the Mac needs nothing installed)
 tar -xzf "$NODE_TGZ" -C "$PKG/runtime" --strip-components=2 --wildcards '*/bin/node'
 cp run-mac.sh "$PKG/"
-cat > "$PKG/bench-mac.sh" <<'RUN'
-#!/bin/bash
-# Speed benchmark on this Mac (needs no network). Prints per-stage times and whether every image is ≤1 s.
-cd "$(dirname "$0")"; xattr -dr com.apple.quarantine . 2>/dev/null
-NODE=./runtime/node
-exec "$NODE" scripts/bench.mjs "${1:-3}"
-RUN
+cp bench-mac.sh "$PKG/"
 chmod +x "$PKG/run-mac.sh" "$PKG/bench-mac.sh" "$PKG/runtime/node"
 cp README-mac.txt "$PKG/README.txt" 2>/dev/null || true
 ( cd "$OUT" && tar -czf crowd-t01-mac.tar.gz crowd-t01 )
