@@ -1,0 +1,11 @@
+# runtime deps and data
+node_modules/
+data/
+data-staging/
+*.log
+# model weights and demo images are build assets (scripts/fetch-models.sh, scripts/gen-samples.mjs), never committed
+models/*.onnx
+samples/**/*.jpg
+eval/coco/
+# scratch screenshots from local test runs
+shots/_*

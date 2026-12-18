@@ -1,0 +1,22 @@
+{
+  "name": "traffic-02",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SAIG #02 车流统计与机动车、非机动车穿行识别 — local offline ONNX Runtime (YOLOX-s, Apache-2.0)",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "eval": "node scripts/eval.mjs",
+    "bench": "node scripts/bench.mjs"
+  },
+  "dependencies": {
+    "jpeg-js": "^0.4.4",
+    "onnxruntime-node": "^1.22.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.57.0"
+  },
+  "license": "MIT"
+}

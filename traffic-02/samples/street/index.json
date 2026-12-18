@@ -1,0 +1,22 @@
+{
+  "title": { "zh": "AI 生成的步行街画面（黎黄陂路风格）", "en": "AI-generated pedestrian-street scenes (Li Huangpi Road style)" },
+  "source": { "zh": "xAI Grok Imagine 在构建时生成（scripts/gen-samples.mjs），不是真实监控画面；画面中的人均为 AI 生成。", "en": "Generated at build time with xAI Grok Imagine (scripts/gen-samples.mjs); not real surveillance footage, every person is AI-generated." },
+  "items": [
+    { "file": "s01_car_enters.jpg", "camera": "C01", "zh": "小汽车驶入步行街", "en": "Car drives into the walking street",
+      "zones": [{ "type": "noentry", "points": [[0.38,0.45],[0.62,0.45],[0.78,1],[0.2,1]] }, { "type": "walk", "points": [[0,0.56],[0.33,0.5],[0.18,1],[0,1]] }] },
+    { "file": "s02_ebike_crowd.jpg", "camera": "C04", "zh": "电动滑板车穿过人群", "en": "E-scooters through the crowd",
+      "zones": [{ "type": "walk", "points": [[0.08,0.42],[0.9,0.36],[0.98,1],[0,1]] }] },
+    { "file": "s03_bikes.jpg", "camera": "C06", "zh": "自行车在步行街骑行", "en": "Bicycles on the walking street",
+      "zones": [{ "type": "noentry", "points": [[0,0.62],[0.55,0.55],[0.6,1],[0,1]] }] },
+    { "file": "s04_junction.jpg", "camera": "C07", "zh": "步行街与机动车道交界", "en": "Walking street meets the road",
+      "zones": [{ "type": "noentry", "points": [[0.14,0.5],[0.5,0.42],[0.6,1],[0.1,1]] }] },
+    { "file": "s05_delivery.jpg", "camera": "C02", "zh": "外卖电动摩托在人群中穿行", "en": "Delivery e-motorbike weaving through people",
+      "zones": [{ "type": "noentry", "points": [[0.3,0.55],[0.75,0.55],[0.82,1],[0.22,1]] }] },
+    { "file": "s06_walkers.jpg", "camera": "C03", "zh": "只有行人（应无提示）", "en": "Pedestrians only (no prompt expected)",
+      "zones": [{ "type": "noentry", "points": [[0.3,0.55],[0.7,0.55],[0.95,1],[0.05,1]] }] },
+    { "file": "s07_van.jpg", "camera": "C10", "zh": "货车停在步行街", "en": "Van parked on the walking street",
+      "zones": [{ "type": "noentry", "points": [[0.25,0.5],[0.85,0.5],[0.9,1],[0.1,1]] }] },
+    { "file": "s08_mixed.jpg", "camera": "C09", "zh": "出租车停在街口", "en": "Taxi waiting at the street entrance",
+      "zones": [{ "type": "noentry", "points": [[0.72,0.38],[1,0.38],[1,0.8],[0.75,0.8]] }, { "type": "walk", "points": [[0.2,0.6],[0.7,0.45],[0.8,1],[0.1,1]] }] }
+  ]
+}
