@@ -9,7 +9,7 @@ for (const [w, h, tag] of sizes) {
   await p.goto(BASE + '/#notour'); await p.waitForFunction(() => window.__c01);
   await p.evaluate(() => window.__c01.runSeq('seq01'));
   await shot(p, `shots/01-sequence-${tag}.png`, { fullPage: tag === 'phone' });
-  await p.click('[data-tab=thr]'); await shot(p, `shots/01-thresholds-${tag}.png`);
+  await shot(p, `shots/01-sequence-panel-${tag}.png`, { fullPage: true });
   await p.evaluate(() => window.__c01.runSample(3));
   await p.hover('#kpiCount'); await shot(p, `shots/01-dense-tooltip-${tag}.png`);
   await p.close();

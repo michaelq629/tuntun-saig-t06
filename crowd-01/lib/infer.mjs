@@ -22,7 +22,6 @@ export const CFG = {
   probeSide: 512,
   sparseUseDetector: 12, // below this density count, trust the detector if it found people
   densityMaxSide: 768, // longest side fed to the density model (multiple of 32)
-  detectBelow: 80, // the person detector only runs on sparse scenes (crowds hide bodies; density is better there)
   detConf: 0.3,
   detIou: 0.5,
 };
@@ -131,23 +130,27 @@ async function detect(sess, img) {
   return keep.map((b) => [Math.round(b[0]), Math.round(b[1]), Math.round(b[2]), Math.round(b[3]), Math.round(b[4] * 100) / 100]);
 }
 
-// Person boxes only (for the "显示人框" view); runs after the count so it never slows the count down.
-export function detectOnly(buf) {
-  const job = chain.then(async () => { const s = await load(); const t = performance.now(); const img = decodeJpeg(buf); const boxes = await detect(s.det, img); return { w: img.w, h: img.h, boxes, ms: Math.round(performance.now() - t) }; });
-  chain = job.catch(() => {});
-  return job;
-}
-
 // Serialise inference: one image at a time keeps memory modest on small machines.
 let chain = Promise.resolve();
+let inflight = 0;
+export const pending = () => inflight; // background work (cache warm-up) waits while users are being served
 export function analyze(buf, opts = {}) {
-  const queuedAt = performance.now();
-  const job = chain.then(() => analyzeNow(buf, { ...opts, queuedAt }));
+  const queuedAt = performance.now(); inflight++;
+  const job = chain.then(() => analyzeNow(buf, { ...opts, queuedAt })).finally(() => { inflight--; });
   chain = job.catch(() => {});
   return job;
 }
 
-async function analyzeNow(buf, { mode = 'auto', detector = true, maxSide = CFG.densityMaxSide, queuedAt } = {}) {
+// Density map as uint8 + base64 (≈10 KB instead of ≈40 KB of JSON floats): value = byte / 255 × scale.
+function packDensity(d) {
+  let max = 0; for (const v of d.data) if (v > max) max = v;
+  const q = Buffer.alloc(d.data.length); const k = max > 0 ? 255 / max : 0;
+  for (let i = 0; i < d.data.length; i++) q[i] = Math.round(d.data[i] * k);
+  return { gw: d.gw, gh: d.gh, scale: max, b64: q.toString('base64') };
+}
+
+// boxes: also return person boxes for display (timed separately; they only enter the count in sparse scenes).
+async function analyzeNow(buf, { mode = 'auto', boxes: wantBoxes = true, maxSide = CFG.densityMaxSide, queuedAt } = {}) {
   const s = await load();
   const t0 = performance.now();
   const queue = queuedAt ? Math.round(t0 - queuedAt) : 0;
@@ -161,20 +164,21 @@ async function analyzeNow(buf, { mode = 'auto', detector = true, maxSide = CFG.d
     if (probe.sum > CFG.denseSwitch) { dens = probe; model = 'SHA'; } else { dens = await density(s.shb, img, maxSide); model = 'SHB'; }
   }
   const t2 = performance.now();
-  const runDet = detector === 'always' || (detector && dens.sum < CFG.detectBelow);
-  const boxes = runDet ? await detect(s.det, img) : [];
+  const sparse = dens.sum < CFG.sparseUseDetector;
+  const boxes = wantBoxes || sparse ? await detect(s.det, img) : [];
   const t3 = performance.now();
-  let count = dens.sum, method = 'density';
-  if (runDet && dens.sum < CFG.sparseUseDetector && boxes.length > 0) { count = boxes.length; method = 'detector'; }
+  const useDet = sparse && boxes.length > 0;
+  const ms = { queue, decode: Math.round(t1 - t0), density: Math.round(t2 - t1), detect: Math.round(t3 - t2) };
+  ms.total = ms.decode + ms.density + (useDet ? ms.detect : 0); // time to the count (what the ≤1 s criterion measures)
   return {
     w: img.w, h: img.h,
-    count: Math.round(count * 10) / 10,
+    count: Math.round((useDet ? boxes.length : dens.sum) * 10) / 10,
     densitySum: Math.round(dens.sum * 10) / 10,
     detCount: boxes.length,
-    method, model, detRan: runDet, size: maxSide,
-    density: { gw: dens.gw, gh: dens.gh, data: Array.from(dens.data, (v) => Math.round(v * 1e4) / 1e4) },
+    method: useDet ? 'detector' : 'density', model, size: maxSide,
+    density: packDensity(dens),
     boxes,
-    ms: { queue, decode: Math.round(t1 - t0), density: Math.round(t2 - t1), detect: Math.round(t3 - t2), total: Math.round(t3 - t0) },
+    ms,
     load: Math.round(os.loadavg()[0] * 10) / 10, cores: os.cpus().length,
   };
 }

@@ -1,4 +1,4 @@
-import { $, $$, LV, ZONE_COLORS, CAMERAS, esc, fmt, store, toast, loadImage, fileToJpeg, urlToJpeg, analyze, detectBoxes, zoneCount, FULL, drawScene, snapshot, canvasPoint, holt, lineChart, crossings, postAlert, tour, initTips, initLightbox, imgTag, judgePanel, flash } from '/common.js';
+import { $, $$, LV, ZONE_COLORS, heatCanvas, inPoly, CAMERAS, esc, fmt, store, toast, loadImage, fileToJpeg, analyze, zoneCount, FULL, drawScene, snapshot, canvasPoint, holt, lineChart, crossings, postAlert, tour, initTips, initLightbox, imgTag, judgePanel, flash } from '/common.js';
 
 const DEF_THR = { unit: 'density', density: { blue: 1, yellow: 2, orange: 3, red: 4 }, count: { blue: 50, yellow: 100, orange: 200, red: 300 } };
 const LEVELS = ['blue', 'yellow', 'orange', 'red'];
@@ -26,55 +26,68 @@ function showTab(name) { $$('.tabs button').forEach((b) => b.classList.toggle('o
 $$('.tabs button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
 
 async function loadSamples() {
-  S.samples = await (await fetch('/samples/ds/index.json')).json();
-  $('#samples').innerHTML = S.samples.map((s, i) => `<button data-i="${i}" ${tipA(`<b>${esc(s.dataset)}</b> ${esc(s.orig)}<br>人工标注 ${s.gt} 人（数据集自带的逐人头标注）。点一下就在本机分析并对比误差。`)}><img src="/${s.file}" alt="示例 ${i + 1}" loading="lazy"><span>标注 ${s.gt} 人</span></button>`).join('');
+  const boot = await (await fetch('/api/boot')).json(); // one round trip: sample lists + self-test numbers
+  S.samples = boot.sets.ds || []; S.selftest = boot.selftest;
+  $('#samples').innerHTML = S.samples.map((s, i) => `<button data-i="${i}" ${tipA(`<b>${esc(s.dataset)}</b> ${esc(s.orig)}<br>人工标注 ${s.gt} 人（数据集自带的逐人头标注）。点一下就在本机分析并对比误差。`)}><img src="/${s.file.replace('ds/', 'ds/thumbs/')}" alt="示例 ${i + 1}"><span>标注 ${s.gt} 人</span></button>`).join('');
   $$('#samples button').forEach((b) => b.addEventListener('click', () => runSample(Number(b.dataset.i))));
-  const have = await (await fetch('/api/samples')).json();
-  for (const k of ['seq01', 'gate'].filter((x) => have.includes(x))) S.seqs[k] = await (await fetch(`/samples/${k}/index.json`)).json();
+  for (const k of ['seq01', 'gate']) if (boot.sets[k]) S.seqs[k] = boot.sets[k];
   $('#btnGate').hidden = !S.seqs.gate;
   if (S.seqs.seq01) $('#btnSeq').textContent = `用示例连续画面（${S.seqs.seq01.frames.length} 张）`; else $('#btnSeq').hidden = true;
 }
 
 // ---------- analysis ----------
+// Built-in samples are analysed on the server by name (nothing uploaded); uploads are ≤768 px JPEG q0.8.
+// Picture files are fetched only when a frame is actually shown.
+const busyText = (t) => { $('#viewer .busy span').textContent = t; };
+async function ensureImg(f) { if (!f.img) f.img = await loadImage(f.imgUrl); return f.img; }
 async function addFrames(items, { zones, line = S.line } = {}) {
   if (S.busy) { toast('正在分析上一批图片，请稍候'); return false; }
   S.busy = true; S.frames = []; S.cur = -1; S.lastRank = {}; S.line = line; store('c01.line', S.line);
   if (zones) { S.zones = zones; store('c01.zones', S.zones); }
-  $('#viewer').classList.add('loading'); $('#empty').hidden = true;
+  S.retry = () => addFrames(items, { zones, line });
+  $('#viewErr').hidden = true; $('#viewer').classList.add('loading'); $('#empty').hidden = true;
   const o = opt(); const now = Date.now() / 1000; const base = now - (items.length - 1) * o.interval;
   try {
+    const batch = items.set ? (await analyze({ set: items.set }, { mode: o.mode, size: o.size }, busyText)).frames : null;
     for (let i = 0; i < items.length; i++) {
-      const it = items[i];
-      $('#viewer .busy').textContent = items.length > 1 ? `正在本机分析第 ${i + 1} / ${items.length} 张…` : '正在本机分析…';
-      const jp = it.file ? await fileToJpeg(it.file, o.size) : await urlToJpeg(it.url, o.size);
-      const res = await analyze(jp.blob, { mode: o.mode, size: o.size, det: S.line ? 'always' : '1' });
-      const img = await loadImage(jp.url);
-      const f = { name: it.name || jp.name, gt: it.gt, src: it.src, url: it.url, file: it.file, jp, img, res, t: base + i * o.interval, boxes: res.detRan ? res.boxes : null };
-      if (S.showBoxes && !f.boxes) f.boxes = (await detectBoxes(jp.blob)).boxes; // drawn only; never part of the timed count
-      S.frames.push(f);
-      S.cur = S.frames.length - 1;
-      compute(); render(); await checkAlerts(S.cur);
+      const it = items[i]; const pre = items.length > 1 ? `第 ${i + 1} / ${items.length} 张：` : '';
+      let input, imgUrl;
+      if (it.file) { busyText(`${pre}压缩图片…`); const jp = await fileToJpeg(it.file, o.size); input = { blob: jp.blob }; imgUrl = jp.url; }
+      else { input = { sample: it.sample }; imgUrl = `/samples/${it.sample}`; }
+      const res = batch ? batch[i] : await analyze(input, { mode: o.mode, size: o.size, nocache: S.nocache }, (t) => busyText(pre + t));
+      S.frames.push({ name: it.name, gt: it.gt, src: it.src, sample: it.sample, set: items.set, file: it.file, input, imgUrl, img: null, res, t: base + i * o.interval });
+      S.cur = S.frames.length - 1; compute();
+      if (items.length === 1 || i === items.length - 1) { busyText('加载画面…'); await ensureImg(S.frames[S.cur]); }
+      if (items.length === 1) render(); else { renderChart(); renderStatusOnly(); }
     }
+    for (let k = 0; k < S.frames.length; k++) await checkAlerts(k);
+    S.cur = S.frames.length - 1;
     return true;
-  } catch (e) { toast(`分析失败：${e.message}`, 5000); return false; }
-  finally { S.busy = false; $('#viewer').classList.remove('loading'); render(); }
+  } catch (e) {
+    $('#viewErr span').textContent = `没有完成：${e.message}。`; $('#viewErr').hidden = false; return false;
+  } finally { S.busy = false; $('#viewer').classList.remove('loading'); render(); }
 }
+// while a long sequence is analysed, keep the numbers moving without downloading every picture
+function renderStatusOnly() { const f = S.frames[S.cur]; $('#kCount').textContent = fmt(f.res.count); $('#frameLbl').textContent = `已分析 ${S.frames.length} 张`; }
 function reanalyze() {
   if (!S.frames.length) return;
-  return addFrames(S.frames.map((f) => ({ url: f.url || f.jp.url, file: f.file, name: f.name, gt: f.gt, src: f.src })));
+  const items = S.frames.map((f) => ({ sample: f.sample, file: f.file, name: f.name, gt: f.gt, src: f.src })); items.set = S.frames[0].set;
+  return addFrames(items);
 }
 function retime() { const o = opt(); const n = S.frames.length; const now = Date.now() / 1000; S.frames.forEach((f, i) => { f.t = now - (n - 1 - i) * o.interval; }); if (n) { compute(); render(); } }
 function runSample(i) {
   const s = S.samples[i];
+  if (S.thrPreset) { S.thr = structuredClone(DEF_THR); S.thrPreset = false; store('c01.thr', S.thr); } // a sequence's own thresholds apply only to that sequence
   $$('#samples button').forEach((b, k) => b.classList.toggle('on', k === i));
-  return addFrames([{ url: `/${s.file}`, name: s.orig, gt: s.gt, src: s.dataset }], { zones: structuredClone(s.zones || DEF_ZONES(s.area || 600)), line: null });
+  return addFrames([{ sample: s.file.replace('samples/', ''), name: s.orig, gt: s.gt, src: s.dataset }], { zones: structuredClone(s.zones || DEF_ZONES(s.area || 600)), line: null });
 }
 function runSeq(key = 'seq01') {
   const q = S.seqs[key]; if (!q) { toast('示例连续画面不存在'); return Promise.resolve(false); }
   $$('#samples button').forEach((b) => b.classList.remove('on'));
   $('#interval').value = q.interval || 60; saveOpts();
-  if (q.thr) { S.thr.unit = q.thr.unit; Object.assign(S.thr[q.thr.unit], q.thr[q.thr.unit]); store('c01.thr', S.thr); toast(q.thr.note, 6000); }
-  return addFrames(q.frames.map((f) => ({ url: `/${f}`, name: f.split('/').pop(), src: q.source })), { zones: structuredClone(q.zones), line: q.line || null });
+  if (q.thr) { S.thr.unit = q.thr.unit; Object.assign(S.thr[q.thr.unit], q.thr[q.thr.unit]); S.thrPreset = true; store('c01.thr', S.thr); toast(q.thr.note, 6000); }
+  const items = q.frames.map((f) => ({ sample: f.replace('samples/', ''), name: f.split('/').pop(), src: q.source })); items.set = key;
+  return addFrames(items, { zones: structuredClone(q.zones), line: q.line || null });
 }
 
 // ---------- derived numbers ----------
@@ -114,9 +127,10 @@ function render() {
   $('#btnHeat').textContent = S.heat ? '隐藏热力图' : '显示热力图';
   renderThr(); renderChart(); renderZonesTable();
   if (!has) return;
+  if (!f.img) { ensureImg(f).then(render, () => toast('画面图片加载失败，请重试')); return; }
   $('#frameLbl').textContent = `第 ${S.cur + 1} / ${S.frames.length} 张 · ${new Date(f.t * 1000).toTimeString().slice(0, 5)}`;
   const zones = S.zones.map((z, i) => ({ ...z, color: ZONE_COLORS[i % ZONE_COLORS.length], label: `${z.name} ${fmt(f.zc[i])}人`, levelColor: LCOL[f.zl[i]] }));
-  drawScene(cv, f.img, f.res, { heat: S.heat, opacity: 0.75, boxes: S.showBoxes && f.boxes, zones, line: S.line, draft: S.draw ? S.draft : null });
+  drawScene(cv, f.img, f.res, { heat: S.heat, heatCanvas: $('#rawHeat').checked ? null : levelHeat(f), opacity: 1, boxes: S.showBoxes && f.res.boxes, zones, line: S.line, draft: S.draw ? S.draft : null });
   renderBadge(f);
   const r = f.res;
   $('#kCount').textContent = fmt(r.count);
@@ -136,7 +150,8 @@ function render() {
   $('#kpiTime').setAttribute('data-tip', `<b>单张处理 ${r.ms.total} 毫秒</b>（服务器开始处理到算完，计入验收）<br>= 解码 ${r.ms.decode} + 人数模型 ${r.ms.density}${r.detRan ? ` + 行人检测 ${r.ms.detect}` : ''} 毫秒。<br>排队 ${r.ms.queue} 毫秒（等前一张算完）和网页往返 ${r.ms.roundtrip} 毫秒（含上传）不计入。“显示人框”的检测框是另外算的，也不计入。<br>当时服务器负载 ${r.load}（${r.cores} 个逻辑核）${busy ? '：<b>这台演示服务器正被其他任务占用，时间会偏长</b>' : ''}。<span class="src">演示服务器：Intel i9-12900HK，只用 CPU（GPU 故障），与其他项目共用。</span>`);
   const fc = forecastFor(S.cur);
   $('#kFore').textContent = fc ? fmt(fc.end.v) : '—';
-  $('#kForeX').textContent = fc ? `±${fmt(fc.end.band)} 人 · 每分钟 ${fc.slopePerMin >= 0 ? '+' : ''}${fmt(fc.slopePerMin, 1)}` : '需连续 3 张以上';
+  if (fc) $('#kForeX').textContent = `±${fmt(fc.end.band)} 人 · 每分钟 ${fc.slopePerMin >= 0 ? '+' : ''}${fmt(fc.slopePerMin, 1)}`;
+  else $('#kForeX').innerHTML = '需连续 3 张以上 <button class="mini-btn" data-act="seq">用示例连续画面生成预测</button>';
   $('#kpiFore').setAttribute('data-tip', fc
     ? `<b>10 分钟后预计 ${fmt(fc.end.v)} 人</b>（全画面）<br>用前 ${S.cur + 1} 张（每张间隔 ${opt().interval} 秒）做 Holt 双指数平滑（α=0.5、β=0.3）：趋势 ${fc.slopePerMin >= 0 ? '+' : ''}${fmt(fc.slopePerMin, 2)} 人/分钟，外推 10 分钟。<br>95% 区间 ±${fmt(fc.end.band, 1)} 人 = 1.96 × 拟合误差 ${fmt(fc.sigma, 1)} × √${fc.path.length}（步数）。<span class="src">只是趋势提示，需人工判断。</span>`
     : '需要同一摄像头至少 3 张连续画面（多选上传或点“用示例连续画面”）。');
@@ -151,15 +166,32 @@ function render() {
   $('#timing').textContent = f.gt != null ? `${f.src} · ${f.name}` : f.src || f.name;
   tips.refresh();
 }
+// The picture overlay IS the alert map: each spot is coloured by the level it would have if its whole zone were as
+// crowded as that spot (people per cell × the zone's cells, ÷ zone area in 密度 mode), using the current thresholds.
+const LRGB = { blue: [59, 130, 246], yellow: [250, 204, 21], orange: [251, 146, 60], red: [239, 68, 68] };
+function levelHeat(f) {
+  const { gw, gh } = f.res.density; const n = gw * gh; const zoneOf = new Int16Array(n); const cells = S.zones.map(() => 0);
+  for (let i = 0; i < n; i++) {
+    const x = ((i % gw) + 0.5) / gw, y = (Math.floor(i / gw) + 0.5) / gh;
+    let zi = 0; S.zones.forEach((z, k) => { if (inPoly(x, y, z.pts)) zi = k; }); zoneOf[i] = zi; cells[zi]++;
+    S.zones.forEach((z, k) => { if (k !== zi && inPoly(x, y, z.pts)) cells[k]++; });
+  }
+  const u = S.thr.unit; const t = S.thr[u];
+  return heatCanvas(f.res, (v, i) => {
+    const z = S.zones[zoneOf[i]]; const eq = v * cells[zoneOf[i]]; const val = u === 'density' ? eq / Math.max(1, z.area) : eq;
+    let lv = null; for (const l of LEVELS) if (val >= t[l]) lv = l;
+    return lv ? [...LRGB[lv], 0.5] : null;
+  });
+}
 // Big overlay on the picture: the real alert level and which threshold it crossed (the heatmap colours are not levels).
 function renderBadge(f) {
   const el = $('#imgBadge'); el.hidden = !f; if (!f) return;
   const lv = f.level; const zi = lv === 'none' ? 0 : f.zl.indexOf(lv); const z = S.zones[zi]; const t = S.thr[S.thr.unit];
   const v = S.thr.unit === 'density' ? `${fmt(f.zc[zi] / z.area, 2)} 人/㎡` : `${fmt(f.zc[zi])} 人`;
-  const next = lv === 'none' ? `&lt; 蓝色阈值 ${t.blue} ${unitTxt()}` : `≥ ${LV[lv].zh}阈值 ${t[lv]} ${unitTxt()}`;
+  const next = lv === 'none' ? `&lt; 蓝 ${t.blue}` : `≥ ${LV[lv].zh.slice(0, 1)} ${t[lv]}`;
   el.innerHTML = `<span class="level ${lv}">${lv === 'none' ? '正常' : `${LV[lv].zh}预警`}</span><span>${esc(z.name)} ${v} ${next}</span>`;
-  const boxN = f.boxes ? f.boxes.length : null;
-  $('#legend').setAttribute('data-tip', `<b>热力图＝相对密度，不是预警等级</b><br>颜色表示人挤的程度：深紫＝稀 → 白＝本张图里最挤的地方。整张热力图（密度图）加起来＝人数 ${fmt(f.res.densitySum, 1)}。<br>预警等级只看左上角的大色牌（按阈值判定）。${boxN != null ? `<br>绿色框＝行人检测能单独看清的人（${boxN} 个），人很密时会漏框，人数以密度图为准。` : ''}`);
+  const boxN = f.res.boxes.length;
+  $('#legend').setAttribute('data-tip', `<b>画面颜色＝预警等级（按当前阈值）</b><br>每一处按“如果整个区域都这么挤会是几级”上色：局部人数密度 × 区域格数${S.thr.unit === 'density' ? ' ÷ 区域面积（人/㎡）' : '（折合区域人数）'}，与蓝/黄/橙/红阈值比较；低于蓝色不上色。改阈值，颜色立即跟着变。<br>右上角色牌是整个区域的等级（区域总人数${S.thr.unit === 'density' ? ' ÷ 面积' : ''}）。整张密度图加起来＝人数 ${fmt(f.res.densitySum, 1)}。${S.showBoxes ? `<br>绿色框＝行人检测能单独看清的人（${boxN} 个），人很密时会漏框，人数以密度图为准。` : ''}`);
 }
 function renderZonesTable() {
   const f = S.frames[S.cur];
@@ -171,8 +203,10 @@ function renderZonesTable() {
 }
 function renderThr() {
   const u = S.thr.unit; const t = S.thr[u];
+
   $('#unitDensity').classList.toggle('on', u === 'density'); $('#unitCount').classList.toggle('on', u === 'count');
   const max = u === 'density' ? 8 : 1000, step = u === 'density' ? 0.1 : 5;
+  if ($('#thrBox').contains(document.activeElement)) return;
   $('#thrBox').innerHTML = LEVELS.map((l) => `<span class="level ${l}">${LV[l].zh}</span><input type="range" min="0" max="${max}" step="${step}" value="${t[l]}" data-th="${l}" aria-label="${LV[l].zh}阈值滑块"><span><input type="number" min="0" step="${step}" value="${t[l]}" data-thn="${l}" aria-label="${LV[l].zh}阈值"> ${unitTxt()}</span>`).join('');
   $('#thrNote').textContent = u === 'density'
     ? '某区域达到“≥ 阈值”就触发该级。默认 1/2/3/4 人/㎡ 是假设值：参考人群安全常用的密度分级（Fruin 服务水平）——约 2 人/㎡ 行走开始受限，4 人/㎡ 以上难以自由移动，5 人/㎡ 以上有挤压风险。请按现场核定标准改。'
@@ -209,7 +243,7 @@ async function checkAlerts(k) {
     }
   });
   if (!jobs.length) return;
-  const snap = snapshot(cv);
+  const keep = S.cur; S.cur = k; await ensureImg(f); render(); const snap = snapshot(cv); S.cur = keep;
   for (const j of jobs) {
     const dens = f.zc[j.i] / j.z.area; const tu = S.thr[S.thr.unit];
     const a = {
@@ -264,7 +298,7 @@ $('#zoneRows').addEventListener('click', (e) => { const d = e.target.dataset.zd;
 
 // ---------- thresholds ----------
 function setThr(l, v) {
-  const u = S.thr.unit; S.thr[u][l] = Math.max(0, v);
+  S.thrPreset = false; const u = S.thr.unit; S.thr[u][l] = Math.max(0, v);
   const i = LEVELS.indexOf(l); // keep blue ≤ yellow ≤ orange ≤ red
   for (let k = i + 1; k < 4; k++) S.thr[u][LEVELS[k]] = Math.max(S.thr[u][LEVELS[k]], S.thr[u][l]);
   for (let k = i - 1; k >= 0; k--) S.thr[u][LEVELS[k]] = Math.min(S.thr[u][LEVELS[k]], S.thr[u][l]);
@@ -274,19 +308,21 @@ function setUnit(u) { S.thr.unit = u; store('c01.thr', S.thr); compute(); render
 $('#thrBox').addEventListener('change', (e) => { const l = e.target.dataset.th || e.target.dataset.thn; if (l) setThr(l, Number(e.target.value)); });
 $('#thrBox').addEventListener('input', (e) => { if (e.target.dataset.th) $(`[data-thn="${e.target.dataset.th}"]`).value = e.target.value; });
 $('#unitDensity').addEventListener('click', () => setUnit('density'));
+$('#rawHeat').addEventListener('change', () => render());
 $('#unitCount').addEventListener('click', () => setUnit('count'));
 
 // ---------- misc controls ----------
 $('#btnHeat').addEventListener('click', () => { S.heat = !S.heat; render(); });
+$('#btnRetry').addEventListener('click', () => S.retry && S.retry());
 $('#btnBoxes').addEventListener('click', async () => {
   S.showBoxes = !S.showBoxes; $('#btnBoxes').textContent = S.showBoxes ? '隐藏人框' : '显示人框'; $('#btnBoxes').classList.toggle('on', S.showBoxes);
-  if (S.showBoxes) for (const f of S.frames) if (!f.boxes) f.boxes = (await detectBoxes(f.jp.blob)).boxes;
   render();
 });
 $('#btnThrReset').addEventListener('click', () => { S.thr = { ...structuredClone(DEF_THR), unit: S.thr.unit }; store('c01.thr', S.thr); compute(); render(); toast('已恢复默认阈值：密度 1/2/3/4 人/㎡，人数 50/100/200/300 人'); });
-$('#btnBig').addEventListener('click', () => {
+$('#btnBig').addEventListener('click', async () => {
   if (!S.frames.length) return toast('还没有结果画面');
-  const k = S.cur; const items = S.frames.map((f, i) => { S.cur = i; render(); return { src: cv.toDataURL('image/jpeg', 0.9), cap: `第 ${i + 1} 张 · ${f.name} · ${fmt(f.res.count)} 人` }; });
+  const k = S.cur; const items = [];
+  for (let i = 0; i < S.frames.length; i++) { const f = S.frames[i]; S.cur = i; await ensureImg(f); render(); items.push({ src: cv.toDataURL('image/jpeg', 0.85), cap: `第 ${i + 1} 张 · ${f.name} · ${fmt(f.res.count)} 人` }); }
   S.cur = k; render(); lb.open(items, k);
 });
 $('#frameSlider').addEventListener('input', (e) => { S.cur = Number(e.target.value); render(); });
@@ -297,6 +333,7 @@ $('#file').addEventListener('change', (e) => {
   addFrames(files.map((file) => ({ file, name: file.name, src: '上传' })), { zones: S.zones.length ? S.zones : DEF_ZONES() });
 });
 $('#btnSeq').addEventListener('click', () => runSeq('seq01'));
+$('#kpiFore').addEventListener('click', (e) => { if (e.target.dataset.act === 'seq') runSeq('seq01'); });
 $('#btnGate').addEventListener('click', () => runSeq('gate'));
 $('#btnClear').addEventListener('click', () => { S.frames = []; S.cur = -1; S.alerts = []; S.lastRank = {}; renderAlerts(); render(); toast('已清空本次画面和提示（“提示记录”页里的历史不受影响）'); });
 $('#btnReset').addEventListener('click', () => {
@@ -321,7 +358,7 @@ const judge = judgePanel({
         for (const i of JUDGE_SAMPLES) { await runSample(i); const f = S.frames[0]; rows.push({ name: S.samples[i].orig, ds: S.samples[i].dataset, gt: f.gt, pred: f.res.count, e: pct(f.res.count, f.gt) }); }
         flash('#kpiCount');
         const ok = rows.filter((r) => Math.abs(r.e) <= 10).length;
-        let st = null; try { st = await (await fetch('/selftest.json')).json(); } catch { /* optional */ }
+        const st = S.selftest;
         return {
           pass: ok === rows.length, short: `3 张中 ${ok} 张误差 ≤10%`,
           html: `<table><tr><th>图片</th><th class="num">标注</th><th class="num">系统</th><th class="num">误差</th></tr>${rows.map((r) => `<tr><td>${esc(r.name)}<br><span class="hint">${esc(r.ds)}</span></td><td class="num">${r.gt}</td><td class="num">${fmt(r.pred)}</td><td class="num ${Math.abs(r.e) <= 10 ? 'ok' : 'bad'}">${r.e >= 0 ? '+' : ''}${fmt(r.e, 1)}%</td></tr>`).join('')}</table>${st ? `<p class="hint">全量自测（方法见说明页）：${st.lines.map((l) => esc(l)).join('；')}</p>` : ''}`,
@@ -330,16 +367,16 @@ const judge = judgePanel({
     },
     {
       label: '② 四级预警触发正确、阈值可配置', points: 25,
-      say: '阈值在“预警阈值”页签里，改了立即重新判定。演示：按人数分级 50/100/200/300，看这张 ShanghaiTech A 图（标注 277 人）落在哪一级；再把红色阈值改到这张图的人数以下，看它变红并生成新提示。',
+      say: '右边“预警设置”就是阈值，改了立即重新判定，画面颜色同步变。演示：按人数分级 50/100/200/300，看这张 ShanghaiTech A 图（标注 277 人）落在哪一级；再把红色阈值改到这张图的人数以下，看它变红并生成新提示。',
       async run() {
-        await runSample(3); showTab('thr');
+        await runSample(3); flash('#pThr');
         S.thr.count = { blue: 50, yellow: 100, orange: 200, red: 300 }; await setUnit('count');
         const f = S.frames[0]; const c = f.zc[0];
         const expect = c >= 300 ? 'red' : c >= 200 ? 'orange' : c >= 100 ? 'yellow' : c >= 50 ? 'blue' : 'none';
         const first = f.level; const n0 = S.alerts.length;
         const newRed = Math.max(5, Math.floor((c - 1) / 5) * 5); await setThr('red', newRed);
         const second = S.frames[0].level; const n1 = S.alerts.length;
-        flash('#pTabs'); flash('#bigLevel');
+        flash('#pThr'); flash('#imgBadge');
         const ok = first === expect && second === 'red' && n1 > n0;
         return {
           pass: ok, short: `${fmt(c)} 人 → ${LV[first].zh}（按阈值应为${LV[expect].zh}）；红色阈值改为 ${newRed} → ${LV[second].zh}，新提示 ${n1 - n0} 条`,
@@ -352,7 +389,7 @@ const judge = judgePanel({
       say: '连续分析 5 张公开数据集图片，读出每张在服务器上的处理时间（解码＋模型＋检测）。',
       async run() {
         const ms = [];
-        for (let i = 0; i < S.samples.length; i++) { await runSample(i); ms.push(S.frames[0].res.ms); }
+        for (let i = 0; i < S.samples.length; i++) { S.nocache = true; await runSample(i); S.nocache = false; ms.push(S.frames[0].res.ms); }
         flash('#kpiTime');
         const tot = ms.map((m) => m.total); const max = Math.max(...tot);
         return { pass: max <= 1000, short: `5 张最慢 ${max} 毫秒，平均 ${Math.round(tot.reduce((a, b) => a + b, 0) / tot.length)} 毫秒`, html: `<p>${tot.map((t, i) => `第 ${i + 1} 张 ${t} ms`).join('，')}。网页往返另含上传时间。演示服务器只用 CPU（无 GPU），与他人共用。</p>` };
@@ -370,9 +407,9 @@ const judge = judgePanel({
     },
     S.seqs.gate && {
       label: '附：出入口进出人数（任务要求）', points: 0,
-      say: '任务要求还包括统计出入口进出人数：在院门画一条线，相邻两张图里的人框按位置配对，跨线一次算一次进或出（不识别是谁）。',
+      say: '任务要求还包括统计出入口进出人数：院门画了一条黄线，相邻两张图里的人框按位置配对，脚点跨线一次算一次进或出（不识别是谁）。示例为 AI 生成视频，没有人工真值，演示的是统计方法。',
       async run() {
-        await runSeq('gate'); showTab('zones');
+        await runSeq('gate'); showTab('zones'); S.cur = S.frames.length - 1; render();
         flash('#kpiInOut');
         const f = S.frames[S.frames.length - 1];
         return { pass: !!f && f.inout.in + f.inout.out > 0, short: f ? `20 张连续画面：进 ${f.inout.in} 人、出 ${f.inout.out} 人` : '未完成', html: '<p>黄线为出入口，箭头一侧为“进”。拖动画面下方的滑块可逐张查看。</p>' };

@@ -1,4 +1,4 @@
-import { $, $$, ZONE_COLORS, CAMERAS, esc, fmt, store, toast, loadImage, fileToJpeg, urlToJpeg, analyze, zoneCount, inZone, FULL, drawScene, canvasPoint, lineChart, postAlert, tour, initTips, initLightbox, imgTag, judgePanel, flash } from '/common.js';
+import { $, $$, ZONE_COLORS, CAMERAS, esc, fmt, store, toast, loadImage, fileToJpeg, analyze, zoneCount, inZone, FULL, drawScene, canvasPoint, lineChart, postAlert, tour, initTips, initLightbox, imgTag, judgePanel, flash } from '/common.js';
 import { DEFAULT_RULES, evaluate, stillness } from '/gather-rules.js';
 
 const WL = { none: '普通区域', queue: '排队区（白名单）', stage: '表演区（白名单）' };
@@ -30,11 +30,11 @@ function showTab(name) { $$('.tabs button').forEach((b) => b.classList.toggle('o
 $$('.tabs button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
 
 async function loadSeqs() {
-  const have = await (await fetch('/api/samples')).json();
-  for (const k of SEQS.filter((x) => have.includes(x))) S.seqs[k] = await (await fetch(`/samples/${k}/index.json`)).json();
+  const boot = await (await fetch('/api/boot')).json(); // one round trip: sample lists + self-test numbers
+  for (const k of SEQS) if (boot.sets[k]) S.seqs[k] = boot.sets[k];
   $('#seqBtns').innerHTML = SEQS.filter((k) => S.seqs[k]).map((k) => `<button data-seq="${k}" ${tipA(esc(S.seqs[k].about || ''))}>${esc(S.seqs[k].title)}（${S.seqs[k].frames.length} 张）</button>`).join('');
   $$('#seqBtns button').forEach((b) => b.addEventListener('click', () => runSeq(b.dataset.seq)));
-  try { S.selftest = await (await fetch('/selftest.json')).json(); } catch { /* shown as — */ }
+  S.selftest = boot.selftest;
 }
 
 // ---------- analysis ----------
@@ -51,10 +51,11 @@ async function analyzeSeq(items, { zones } = {}) {
   $('#viewer').classList.add('loading'); $('#empty').hidden = true;
   try {
     for (let i = 0; i < items.length; i++) {
-      const it = items[i]; $('#viewer .busy').textContent = `正在本机分析第 ${i + 1} / ${items.length} 张…`;
-      const jp = it.file ? await fileToJpeg(it.file, 768) : await urlToJpeg(it.url, 768);
-      const res = await analyze(jp.blob, { size: 768 });
-      S.frames.push({ name: it.name, url: it.url, file: it.file, jp, img: await loadImage(jp.url), res });
+      const it = items[i]; const pre = `第 ${i + 1} / ${items.length} 张：`; const stage = (t) => { $('#viewer .busy span').textContent = pre + t; };
+      let input, imgUrl;
+      if (it.file) { const jp = await fileToJpeg(it.file, 768); input = { blob: jp.blob }; imgUrl = jp.url; } else { input = { sample: it.sample }; imgUrl = `/samples/${it.sample}`; }
+      const res = await analyze(input, { size: 768 }, stage);
+      S.frames.push({ name: it.name, sample: it.sample, file: it.file, img: await loadImage(imgUrl), res });
       S.cur = S.frames.length - 1; recompute(); render();
     }
     await sendNewAlerts();
@@ -66,7 +67,7 @@ function runSeq(k) {
   const q = S.seqs[k]; if (!q) return Promise.resolve(false);
   S.seqKey = k; $$('#seqBtns button').forEach((b) => b.classList.toggle('on', b.dataset.seq === k));
   $('#interval').value = q.interval || 90; $('#srcLbl').textContent = q.source || '';
-  return analyzeSeq(q.frames.map((f) => ({ url: `/${f}`, name: f.split('/').pop() })), { zones: structuredClone(q.zones) });
+  return analyzeSeq(q.frames.map((f) => ({ sample: f.replace('samples/', ''), name: f.split('/').pop() })), { zones: structuredClone(q.zones) });
 }
 
 // counts, stillness and rule events for the whole sequence (re-run whenever a rule, zone or whitelist changes)

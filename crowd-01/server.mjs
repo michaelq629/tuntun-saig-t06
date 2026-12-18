@@ -4,7 +4,8 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { analyze, detectOnly, load, providerName, CFG } from './lib/infer.mjs';
+import zlib from 'node:zlib';
+import { analyze, load, pending, providerName, CFG } from './lib/infer.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 5741);
@@ -17,9 +18,12 @@ const ALERTS = path.join(DATA, 'alerts.jsonl');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.md': 'text/markdown; charset=utf-8' };
 const ROUTES = { '/': 'index.html', '/gathering': 'gathering.html', '/guide': 'guide.html', '/admin': 'admin.html' };
 
+// Text responses are gzipped when the browser accepts it (slow mobile links).
 function send(res, code, body, type = 'application/json; charset=utf-8') {
-  res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' });
-  res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
+  let data = typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body);
+  const headers = { 'content-type': type, 'cache-control': 'no-store' };
+  if (data.length > 1024 && /\bgzip\b/.test(res.req?.headers['accept-encoding'] || '')) { data = zlib.gzipSync(data, { level: 6 }); headers['content-encoding'] = 'gzip'; headers.vary = 'accept-encoding'; }
+  res.writeHead(code, headers); res.end(data);
 }
 function readBody(req, limit) {
   return new Promise((resolve, reject) => {
@@ -37,16 +41,41 @@ function serveFile(res, p, cache) {
     stream.on('error', () => (res.headersSent ? res.destroy() : send(res, 404, { error: 'not found' })));
   });
 }
+// Build version stamped into every local script/style URL and ES-module import at serve time, so a CDN or browser
+// that keeps .js/.css for hours (Cloudflare forces max-age=14400) can never mix a new page with old code.
+const VERSION = (() => { try { return fs.readFileSync(path.join(here, 'VERSION'), 'utf8').trim(); } catch { return `dev${Date.now().toString(36)}`; } })();
+const stamp = (text) => text
+  .replace(/(\b(?:src|href)=")(\/[\w./-]+\.(?:js|css))"/g, `$1$2?v=${VERSION}"`)
+  .replace(/(\bfrom\s*|\bimport\(\s*)'(\/[\w./-]+\.js)'/g, `$1'$2?v=${VERSION}'`);
 function serveStatic(res, rel) {
   const base = rel.startsWith('samples/') ? here : path.join(here, 'public');
   const p = path.normalize(path.join(base, rel));
   if (!p.startsWith(base + path.sep)) return send(res, 403, { error: 'forbidden' });
+  const ext = path.extname(p).toLowerCase();
+  if (base !== here && ['.html', '.js', '.css', '.json'].includes(ext)) {
+    return fs.readFile(p, 'utf8', (err, text) => (err ? send(res, 404, { error: '未找到 / not found' }) : send(res, 200, stamp(text), TYPES[ext])));
+  }
   serveFile(res, p, rel.startsWith('samples/') ? 'max-age=3600' : 'no-cache');
 }
 // Optional access key for real deployments (ACCESS_KEY env): open the app once as /?key=… to get a cookie.
 // The public hackathon demo runs without it so mentors can test without credentials.
 const KEY = process.env.ACCESS_KEY || '';
 const authed = (req) => !KEY || (req.headers.cookie || '').split(/;\s*/).includes(`ck=${encodeURIComponent(KEY)}`);
+
+// Built-in samples are analysed by name (no upload over slow links) and cached; ?nocache=1 re-runs the model.
+const CACHE_FILE = path.join(DATA, `sample-cache-${CFG.denseSwitch}-${CFG.probeSide}-${CFG.densityMaxSide}.json`);
+const sampleCache = new Map(fs.existsSync(CACHE_FILE) ? JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')) : []);
+const saveCache = () => fs.writeFile(CACHE_FILE, JSON.stringify([...sampleCache]), () => {});
+async function analyzeSample(name, opts, nocache) {
+  if (!/^[a-z0-9_]+\/[a-z0-9_]+\.jpg$/.test(name)) throw Object.assign(new Error('unknown sample'), { code: 404 });
+  const file = path.join(here, 'samples', name);
+  if (!fs.existsSync(file)) throw Object.assign(new Error('unknown sample'), { code: 404 });
+  const key = `${name}|${opts.mode}|${opts.maxSide || ''}|${opts.boxes}`;
+  if (!nocache && sampleCache.has(key)) return { ...sampleCache.get(key), cached: true };
+  const r = await analyze(fs.readFileSync(file), opts);
+  if (!sampleCache.has(key)) { sampleCache.set(key, r); saveCache(); }
+  return { ...r, cached: false };
+}
 
 // Alerts are "提示" for human review only: stored locally (append-only) and forwarded to the #10 board.
 const LEVELS = new Set(['blue', 'yellow', 'orange', 'red', 'info']);
@@ -92,28 +121,34 @@ const server = http.createServer(async (req, res) => {
   try {
     if (KEY && url.searchParams.get('key') === KEY) res.setHeader('set-cookie', `ck=${encodeURIComponent(KEY)}; HttpOnly; SameSite=Strict; Path=/`);
     else if (!authed(req) && (p.startsWith('/api/alerts') || p.startsWith('/api/snap/') || p === '/admin')) return send(res, 401, { error: '需要访问密钥（ACCESS_KEY）' });
+    if (p === '/api/boot') { // everything the first screen needs in one round trip
+      const dir = path.join(here, 'samples'); const read = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
+      const sets = {}; if (fs.existsSync(dir)) for (const d of fs.readdirSync(dir)) { const q = read(path.join(dir, d, 'index.json')); if (q) sets[d] = q; }
+      return send(res, 200, { version: VERSION, sets, selftest: read(path.join(here, 'public', 'selftest.json')) });
+    }
     if (p === '/api/samples') { // which demo sets are installed (they are release assets, see scripts/fetch-assets.sh)
       const dir = path.join(here, 'samples');
       const sets = fs.existsSync(dir) ? fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, 'index.json'))) : [];
       return send(res, 200, sets);
     }
-    if (p === '/api/health') return send(res, 200, { ok: true, provider: providerName(), cfg: CFG, board: BOARD || 'off', offline: true });
-    if (p === '/api/analyze' && req.method === 'POST') {
+    if (p === '/api/health') return send(res, 200, { ok: true, version: VERSION, provider: providerName(), cfg: CFG, board: BOARD || 'off', offline: true });
+    if (p === '/api/analyze') {
+      const mode = ['auto', 'dense', 'street'].includes(url.searchParams.get('mode')) ? url.searchParams.get('mode') : 'auto';
+      const maxSide = [768, 1024].includes(Number(url.searchParams.get('size'))) ? Number(url.searchParams.get('size')) : CFG.densityMaxSide;
+      const opts = { mode, maxSide, boxes: url.searchParams.get('boxes') !== '0' };
+      const set = url.searchParams.get('set');
+      if (set) { // a whole built-in sequence in one request (cached; the page then fetches only the pictures it shows)
+        if (!/^[a-z0-9_]+$/.test(set) || !fs.existsSync(path.join(here, 'samples', set, 'index.json'))) return send(res, 404, { error: 'unknown set' });
+        const files = fs.readdirSync(path.join(here, 'samples', set)).filter((f) => f.endsWith('.jpg')).sort();
+        const frames = []; for (const f of files) frames.push(await analyzeSample(`${set}/${f}`, opts, false));
+        return send(res, 200, { set, frames });
+      }
+      const sample = url.searchParams.get('sample');
+      if (sample) return send(res, 200, await analyzeSample(sample, opts, url.searchParams.get('nocache') === '1'));
+      if (req.method !== 'POST') return send(res, 405, { error: 'POST a JPEG, or ?sample=<built-in image>' });
       const buf = await readBody(req, 12 * 1024 * 1024);
       if (buf[0] !== 0xff || buf[1] !== 0xd8) return send(res, 415, { error: '请上传 JPEG 图片（网页会自动把 PNG/WebP 转成 JPEG）' });
-      const mode = ['auto', 'dense', 'street'].includes(url.searchParams.get('mode')) ? url.searchParams.get('mode') : 'auto';
-      const detParam = url.searchParams.get('det');
-      const detector = detParam === '0' ? false : detParam === 'always' ? 'always' : true;
-      const maxSide = [768, 1024].includes(Number(url.searchParams.get('size'))) ? Number(url.searchParams.get('size')) : undefined;
-      const t = performance.now();
-      const r = await analyze(buf, { mode, detector, maxSide });
-      r.ms.server = Math.round(performance.now() - t);
-      return send(res, 200, r);
-    }
-    if (p === '/api/detect' && req.method === 'POST') {
-      const buf = await readBody(req, 12 * 1024 * 1024);
-      if (buf[0] !== 0xff || buf[1] !== 0xd8) return send(res, 415, { error: '请上传 JPEG 图片' });
-      return send(res, 200, await detectOnly(buf));
+      return send(res, 200, await analyze(buf, opts));
     }
     if (p === '/api/alerts' && req.method === 'POST') {
       // same-origin JSON only (blocks cross-site form posts)
@@ -135,4 +170,17 @@ const server = http.createServer(async (req, res) => {
 });
 
 await load();
-server.listen(PORT, HOST, () => console.log(`crowd-t01 listening on http://localhost:${PORT} (provider ${providerName()})`));
+server.listen(PORT, HOST, () => console.log(`crowd-t01 ${VERSION} listening on http://localhost:${PORT} (provider ${providerName()})`));
+// Warm the sample cache in the background so the first demo click answers at once.
+(async () => {
+  const dir = path.join(here, 'samples');
+  if (!fs.existsSync(dir)) return;
+  for (const set of fs.readdirSync(dir)) {
+    if (!fs.existsSync(path.join(dir, set, 'index.json'))) continue;
+    for (const f of fs.readdirSync(path.join(dir, set)).filter((x) => x.endsWith('.jpg')).sort()) {
+      while (pending() > 0) await new Promise((r) => setTimeout(r, 300)); // users first
+      try { await analyzeSample(`${set}/${f}`, { mode: 'auto', maxSide: CFG.densityMaxSide, boxes: true }, false); } catch { /* skip */ }
+    }
+  }
+  console.log(`sample cache warm: ${sampleCache.size} images`);
+})();

@@ -9,6 +9,7 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+const reqs = []; page.on('request', (r) => reqs.push(r.url()));
 const counted = () => page.waitForFunction(() => !window.__c01.S.busy && window.__c01.S.frames.length > 0, null, { timeout: 120000 });
 const txt = (s) => page.textContent(s);
 
@@ -22,10 +23,16 @@ await page.click('.tour-card [data-t=back]');
 check('tour back returns to step 1', (await txt('.tour-card h3')).includes('第 1 步'));
 await page.click('.tour-card [data-t=skip]');
 check('tour skip closes it', !(await page.$('.tour-card')));
-await page.reload(); await page.waitForTimeout(500);
+await page.reload(); await page.waitForFunction(() => window.__c01);
 check('tour not shown again after skip', !(await page.$('.tour-card')));
 await page.click('#btnTour'); check('新手教程 button replays tour', !!(await page.$('.tour-card')));
 await page.click('.tour-card [data-t=skip]');
+
+// empty forecast tile offers a one-click demo sequence
+await page.click('#samples button:nth-child(1)'); await counted();
+check('empty 10-minute tile shows a button', await page.isVisible('#kpiFore [data-act=seq]'));
+await page.click('#kpiFore [data-act=seq]'); await page.waitForFunction(() => !window.__c01.S.busy && window.__c01.S.frames.length === 12, null, { timeout: 120000 });
+check('button produces a 10-minute forecast', /^\d+$/.test(await txt('#kFore')), await txt('#kFore'));
 
 // samples: each one analyses and shows error vs label
 const n = await page.$$eval('#samples button', (b) => b.length);
@@ -41,9 +48,9 @@ await page.click('#samples button:nth-child(3)'); await counted();
 check('default thresholds: street sample → 正常 badge on the picture', (await txt('#imgBadge .level')) === '正常', await txt('#imgBadge'));
 check('no red/orange alert badge shown', !(await page.$('#imgBadge .level.red, #imgBadge .level.orange, #bigLevel.red')));
 await page.hover('#legend');
-check('heatmap legend explains 相对密度 ≠ 预警等级 and sums to the count', (await txt('#tip')).includes('不是预警等级') && (await txt('#tip')).includes('加起来'));
+check('legend explains colours = alert level from current thresholds, density sums to the count', (await txt('#tip')).includes('预警等级') && (await txt('#tip')).includes('加起来'));
 await page.mouse.move(5, 880);
-check('person boxes drawn by default (显示人框 on)', (await page.evaluate(() => (window.__c01.S.frames[0].boxes || []).length)) > 0);
+check('person boxes drawn by default (显示人框 on)', (await page.evaluate(() => window.__c01.S.frames[0].res.boxes.length)) > 0);
 const withBoxes = await page.evaluate(() => document.querySelector('#cv').toDataURL().length);
 await page.click('#btnBoxes');
 check('隐藏人框 removes boxes', (await txt('#btnBoxes')) === '显示人框' && withBoxes !== (await page.evaluate(() => document.querySelector('#cv').toDataURL().length)));
@@ -65,7 +72,6 @@ await page.keyboard.press('Escape');
 check('Esc closes lightbox', !(await page.isVisible('#lightbox')));
 
 // thresholds: unit switch, number input, slider
-await page.click('[data-tab=thr]');
 await page.click('#unitCount');
 check('按人数 switches unit', (await txt('#thrNote')).includes('人数'));
 const count = await page.evaluate(() => window.__c01.S.frames[0].zc[0]);
@@ -74,6 +80,14 @@ await page.fill('[data-thn=yellow]', '9000'); await page.press('[data-thn=yellow
 await page.waitForTimeout(300);
 check('blue threshold below count → 蓝色预警', (await txt('#bigLevel')) === '蓝色预警', await txt('#bigLevel'));
 check('raising level creates a 提示', Number(await txt('#alertN')) >= 1);
+// lowering 红 below the count turns the badge and picture areas red; raising it back reverts
+const redPx = () => page.evaluate(() => { const c = document.querySelector('#cv'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 16) if (d[i] > 200 && d[i + 1] < 120 && d[i + 2] < 120) n++; return n; });
+const red0 = await redPx();
+await page.fill('[data-thn=red]', String(Math.max(1, Math.floor(count) - 2))); await page.press('[data-thn=red]', 'Enter'); await page.waitForTimeout(300);
+const red1 = await redPx();
+check('红 below count → 红色预警 badge and red areas on the picture', (await txt('#imgBadge .level')) === '红色预警' && red1 > red0 * 2 + 50, `${red0}→${red1}`);
+await page.fill('[data-thn=red]', '9500'); await page.press('[data-thn=red]', 'Enter'); await page.waitForTimeout(300);
+check('raising 红 back reverts badge and colours', (await txt('#imgBadge .level')) !== '红色预警' && (await redPx()) < red1);
 await page.$eval('[data-th=blue]', (el) => { el.value = '8000'; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
 check('slider moves threshold → 正常', (await txt('#bigLevel')) === '正常');
 await page.click('#btnThrReset');
@@ -151,6 +165,7 @@ await page.setInputFiles('#file', files); await page.waitForFunction(() => !wind
 check('上传图片 (3 files) analyses all as a sequence', (await txt('#frameLbl')).startsWith('第 3 / 3'));
 
 // tooltip: show on hover, hide on leave, Esc, scroll
+await page.$eval('#kpiCount', (e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(300);
 await page.hover('#kpiCount');
 check('tooltip shows on hover with explanation', (await page.isVisible('#tip.show')) && (await txt('#tip')).includes('密度图'));
 const tipBox = await page.$eval('#tip', (t) => { const r = t.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; });
@@ -201,6 +216,9 @@ for (const w of ['硬件要求', '部署步骤', '许可证', '准确率自测',
 await page.evaluate(() => { window.print = () => { window.__printed = true; }; });
 await page.click('#btnPrint'); check('打印本页 calls print', await page.evaluate(() => window.__printed === true));
 
+const host = new URL(BASE).host;
+check('every request stays on our own host (no CDN/Google — works in mainland China)', reqs.every((u) => u.startsWith('data:') || u.startsWith('blob:') || new URL(u).host === host), reqs.filter((u) => !u.startsWith('data:') && !u.startsWith('blob:') && new URL(u).host !== host).slice(0, 3).join(' '));
+check('every .js/.css request carries the build version (?v=) for cache busting', reqs.filter((u) => /\.(js|css)(\?|$)/.test(u)).every((u) => /[?&]v=/.test(u)));
 check('no page or console errors', errors.length === 0, errors.join(' | '));
 await browser.close();
 done();

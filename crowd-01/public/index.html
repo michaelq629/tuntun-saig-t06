@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>大客流风险识别与预警 · #01</title>
 <link rel="stylesheet" href="/style.css">
+<link rel="modulepreload" href="/common.js">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%233b9eff%22/%3E%3C/svg%3E">
 </head>
 <body>
@@ -33,12 +35,12 @@
   <div class="grid">
     <section class="panel" id="pView">
       <h2>结果画面 <span class="sub" id="timing"></span></h2>
-      <div class="viewer" id="viewer"><div class="badge" id="imgBadge" hidden></div><div class="empty" id="empty">先上传图片，或点上面的示例图片</div><canvas id="cv" hidden></canvas><div class="busy">正在本机分析…</div></div>
+      <div class="viewer" id="viewer"><div class="badge" id="imgBadge" hidden></div><div class="empty" id="empty">先上传图片，或点上面的示例图片</div><canvas id="cv" hidden></canvas><div class="busy"><i class="spin"></i><span>正在分析…</span></div><div class="err" id="viewErr" hidden><span></span><button id="btnRetry" class="primary">重试</button></div></div>
       <div class="frames" id="frames" hidden><span class="hint">连续画面</span><input type="range" id="frameSlider" min="0" max="0" value="0" aria-label="选择第几张"><span class="hint" id="frameLbl"></span></div>
       <div class="drawbar">
         <button id="btnHeat">隐藏热力图</button>
         <button id="btnBoxes" class="on">隐藏人框</button>
-        <span class="legend" id="legend" tabindex="0"><span>稀</span><span class="ramp"></span><span>挤</span><span class="hint">相对密度：本张图里哪里最挤（不是预警等级）</span></span>
+        <span class="legend" id="legend" tabindex="0"><span class="sw4"><i class="blue"></i><i class="yellow"></i><i class="orange"></i><i class="red"></i></span><span class="hint">颜色＝预警等级（按你设的阈值，按局部拥挤程度算）</span></span>
         <span style="flex:1"></span>
         <button id="btnBig">查看大图</button>
       </div>
@@ -54,10 +56,15 @@
           <div class="kpi" id="kpiInOut"><div class="l">出入口 进 / 出</div><div class="v" id="kInOut">—</div><div class="x" id="kInOutX">在“区域与出入口”里画线</div></div>
         </div>
       </div>
+      <div class="panel" id="pThr">
+        <h2>预警设置 <span class="sub">改了立即重新判定，画面颜色同步变</span></h2>
+        <div class="row" style="margin-bottom:8px"><span class="hint">按什么分级：</span><button id="unitCount">按人数</button><button id="unitDensity" class="on">按密度（人/㎡）</button><span style="flex:1"></span><button id="btnThrReset">恢复默认</button></div>
+        <div class="thr" id="thrBox"></div>
+        <div class="hint" id="thrNote" style="margin-top:6px"></div>
+      </div>
       <div class="panel" id="pTabs">
         <div class="tabs" role="tablist">
           <button data-tab="trend" class="on" role="tab">趋势预测</button>
-          <button data-tab="thr" role="tab">预警阈值</button>
           <button data-tab="zones" role="tab">区域与出入口</button>
           <button data-tab="alerts" role="tab">提示 <span id="alertN">0</span></button>
           <button data-tab="more" role="tab">更多选项</button>
@@ -65,12 +72,6 @@
         <div class="tabpane" data-pane="trend">
           <div class="chart" id="chart"></div>
           <div class="hint" id="foreNote"></div>
-        </div>
-        <div class="tabpane" data-pane="thr" hidden>
-          <div class="row" style="margin-bottom:8px"><span class="hint">按什么分级：</span><button id="unitDensity" class="on">按密度（人/㎡）</button><button id="unitCount">按人数</button></div>
-          <div class="thr" id="thrBox"></div>
-          <div class="row" style="margin-top:8px"><button id="btnThrReset">恢复默认阈值</button></div>
-          <div class="hint" id="thrNote" style="margin-top:6px"></div>
         </div>
         <div class="tabpane" data-pane="zones" hidden>
           <div class="row"><button id="btnZone">＋ 在画面上画一个区域</button><button id="btnLine">画出入口线</button><button id="btnGate">示例：院门出入口（20 张）</button></div>
@@ -82,6 +83,7 @@
         </div>
         <div class="tabpane" data-pane="more" hidden>
           <div class="box" style="display:grid;gap:10px">
+            <label class="row"><input type="checkbox" id="rawHeat"> 画面颜色改成“原始密度”（不按阈值，只看哪里最挤）</label>
             <label class="row">场景模型 <select id="mode"><option value="auto">自动选择（推荐）</option><option value="street">街道/中等密度</option><option value="dense">超密集人群</option></select></label>
             <label class="row">处理尺寸 <select id="size"><option value="768">768 像素（默认，约 0.5 秒）</option><option value="1024">1024 像素（远处小人多时）</option></select></label>
             <label class="row">连续画面每张间隔 <input type="number" id="interval" min="1" max="3600" value="60"> 秒</label>

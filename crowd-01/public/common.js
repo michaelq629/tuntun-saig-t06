@@ -37,26 +37,41 @@ export async function fileToJpeg(file, maxSide = 768) {
     const c = document.createElement('canvas');
     c.width = Math.max(64, Math.round((im.naturalWidth * sc) / 32) * 32); c.height = Math.max(64, Math.round((im.naturalHeight * sc) / 32) * 32);
     c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-    const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.9));
+    const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.8));
     return { blob, url: URL.createObjectURL(blob), w: c.width, h: c.height, name: file.name };
   } finally { URL.revokeObjectURL(url); }
 }
-export async function urlToJpeg(src, maxSide) {
-  const r = await fetch(src); const blob = await r.blob();
-  return fileToJpeg(new File([blob], src.split('/').pop(), { type: blob.type }), maxSide);
+
+// Analyse a built-in sample by name ({ sample: 'ds/shb_158.jpg' }, nothing uploaded) or an uploaded JPEG ({ blob }).
+// onStage(text) reports 上传中 x% / 分析中 for the loading overlay; gives up after `timeout` ms so the page never hangs silently.
+export function analyze(input, opts = {}, onStage = () => {}) {
+  const q = new URLSearchParams({ mode: opts.mode || 'auto', size: String(opts.size || 768), boxes: opts.boxes === false ? '0' : '1' });
+  if (input.sample) q.set('sample', input.sample);
+  if (input.set) q.set('set', input.set);
+  if (opts.nocache) q.set('nocache', '1');
+  return new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest(); const t = performance.now();
+    const get = !!(input.sample || input.set);
+    x.open(get ? 'GET' : 'POST', `/api/analyze?${q}`); x.timeout = opts.timeout || 20000; x.responseType = 'json';
+    x.onprogress = (e) => e.lengthComputable && e.total > 50000 && onStage(`接收结果 ${Math.round((e.loaded / e.total) * 100)}%`);
+    if (!get) { x.setRequestHeader('content-type', 'image/jpeg'); x.upload.onprogress = (e) => e.lengthComputable && onStage(`上传中 ${Math.round((e.loaded / e.total) * 100)}%`); x.upload.onload = () => onStage('分析中…'); }
+    else onStage('分析中…');
+    x.onload = () => {
+      const j = x.response;
+      if (x.status !== 200 || !j) return reject(new Error((j && j.error) || `HTTP ${x.status}`));
+      const rt = Math.round(performance.now() - t);
+      for (const r of j.frames || [j]) { r.density.data = unpackDensity(r.density); r.ms.roundtrip = rt; }
+      resolve(j);
+    };
+    x.ontimeout = () => reject(new Error('网络太慢，20 秒没有结果'));
+    x.onerror = () => reject(new Error('网络连接失败'));
+    x.send(get ? null : input.blob);
+  });
 }
-export async function detectBoxes(blob) {
-  const r = await fetch('/api/detect', { method: 'POST', body: blob, headers: { 'content-type': 'image/jpeg' } });
-  const j = await r.json(); if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`); return j;
-}
-export async function analyze(blob, opts = {}) {
-  const q = new URLSearchParams({ mode: opts.mode || 'auto', size: String(opts.size || 768), det: opts.det || '1' });
-  const t = performance.now();
-  const r = await fetch(`/api/analyze?${q}`, { method: 'POST', body: blob, headers: { 'content-type': 'image/jpeg' } });
-  const j = await r.json();
-  if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
-  j.ms.roundtrip = Math.round(performance.now() - t);
-  return j;
+function unpackDensity({ b64, scale }) {
+  const bin = atob(b64); const out = new Float32Array(bin.length); const k = scale / 255;
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i) * k;
+  return out;
 }
 
 // ---------- geometry ----------
@@ -81,7 +96,7 @@ export function zoneCount(res, poly, exclude = []) {
 export const FULL = [[0, 0], [1, 0], [1, 1], [0, 1]];
 
 // ---------- drawing ----------
-// Purple → magenta → white: deliberately none of the alert colours (blue/yellow/orange/red mean alert levels only).
+// Raw-density palette (purple → white) for the optional "原始密度" view; the default view colours by alert level.
 const RAMP = [[0, [40, 0, 80, 0]], [0.15, [60, 10, 120, 0.4]], [0.4, [130, 30, 170, 0.58]], [0.7, [220, 70, 220, 0.72]], [1, [255, 235, 255, 0.85]]];
 function ramp(t) {
   t = Math.max(0, Math.min(1, t));
@@ -91,9 +106,6 @@ function ramp(t) {
   }
   return RAMP[RAMP.length - 1][1];
 }
-// Heatmap: density map blurred over ~1/16 of the image width (a "local crowd" scale), coloured by people per
-// 100×100 px of the analysed image. The colour top is the image's own peak, but never below 1.2 people per 100×100 px,
-// so a sparse street stays blue/cyan and only real crowds turn orange/red.
 function blur1(src, gw, gh, R, horiz) {
   const out = new Float32Array(gw * gh);
   for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
@@ -103,14 +115,22 @@ function blur1(src, gw, gh, R, horiz) {
   }
   return out;
 }
-export function heatCanvas(res) {
-  const { gw, gh, data } = res.density;
-  const R = Math.max(2, Math.round(gw / 32));
+// Density map smoothed over ~1/16 of the picture width: "how crowded is it around here", in people per cell.
+export function smoothDensity(res) {
+  if (res._sm) return res._sm;
+  const { gw, gh, data } = res.density; const R = Math.max(2, Math.round(gw / 32));
   let sm = Float32Array.from(data);
   for (let p = 0; p < 2; p++) { sm = blur1(sm, gw, gh, R, true); sm = blur1(sm, gw, gh, R, false); }
-  const per10k = 10000 / ((res.w / gw) * (res.h / gh));
-  let peak = 0; for (const v of sm) peak = Math.max(peak, v * per10k);
-  const top = Math.max(1.2, peak);
+  return (res._sm = sm);
+}
+// Overlay picture, 4× the density grid, bilinear. colorOf(peoplePerCell, cellIndex) → [r, g, b, alpha 0–1] or null.
+// Without colorOf: raw density relative to the picture's own peak (purple palette).
+export function heatCanvas(res, colorOf) {
+  const { gw, gh } = res.density; const sm = smoothDensity(res);
+  if (!colorOf) {
+    const per10k = 10000 / ((res.w / gw) * (res.h / gh)); let peak = 0; for (const v of sm) peak = Math.max(peak, v * per10k);
+    const top = Math.max(1.2, peak); colorOf = (v) => ramp((v * per10k) / top);
+  }
   const U = 4, W = gw * U, H = gh * U;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'); const im = g.createImageData(W, H);
@@ -119,12 +139,11 @@ export function heatCanvas(res) {
     for (let x = 0; x < W; x++) {
       const fx = Math.max(0, Math.min(gw - 1, (x + 0.5) / U - 0.5)), x0 = Math.floor(fx), x1 = Math.min(gw - 1, x0 + 1), wx = fx - x0;
       const v = (sm[y0 * gw + x0] * (1 - wx) + sm[y0 * gw + x1] * wx) * (1 - wy) + (sm[y1 * gw + x0] * (1 - wx) + sm[y1 * gw + x1] * wx) * wy;
-      const [r, gg, b, a] = ramp((v * per10k) / top);
-      const i = (y * W + x) * 4; im.data[i] = r; im.data[i + 1] = gg; im.data[i + 2] = b; im.data[i + 3] = a * 255;
+      const col = colorOf(v, Math.round(fy) * gw + Math.round(fx)); if (!col) continue;
+      const i = (y * W + x) * 4; im.data[i] = col[0]; im.data[i + 1] = col[1]; im.data[i + 2] = col[2]; im.data[i + 3] = col[3] * 255;
     }
   }
   g.putImageData(im, 0, 0);
-  c.peak = peak;
   return c;
 }
 export function drawScene(cv, img, res, opt) {
@@ -134,7 +153,7 @@ export function drawScene(cv, img, res, opt) {
   g.drawImage(img, 0, 0, W, H);
   if (res && opt.heat) {
     g.save(); g.globalAlpha = opt.opacity ?? 0.75; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-    g.drawImage(res._heat || (res._heat = heatCanvas(res)), 0, 0, W, H); g.restore();
+    g.drawImage(opt.heatCanvas || res._heat || (res._heat = heatCanvas(res)), 0, 0, W, H); g.restore();
   }
   const boxes = opt.boxes && (opt.boxes === true ? res?.boxes : opt.boxes);
   if (res && boxes && boxes.length) {
