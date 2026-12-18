@@ -2,6 +2,7 @@
 // No cloud calls. The only outbound request is the optional POST to the local #10 alert board.
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
@@ -63,17 +64,23 @@ const KEY = process.env.ACCESS_KEY || '';
 const authed = (req) => !KEY || (req.headers.cookie || '').split(/;\s*/).includes(`ck=${encodeURIComponent(KEY)}`);
 
 // Built-in samples are analysed by name (no upload over slow links) and cached; ?nocache=1 re-runs the model.
+// The 处理耗时 shown must be a real run of that image on THIS machine while it was not busy: a cached entry is
+// "fresh" once re-measured here (idle pass below, or a click); until then a single-image click runs the model again.
+// Of two real runs of the same image the faster one is kept (the count is identical; only the timing differs).
+const HOST_ID = os.hostname();
 const CACHE_FILE = path.join(DATA, `sample-cache-${CFG.denseSwitch}-${CFG.probeSide}-${CFG.densityMaxSide}.json`);
 const sampleCache = new Map((() => { try { return JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')); } catch { return []; } })());
 const saveCache = () => fs.writeFile(CACHE_FILE, JSON.stringify([...sampleCache]), () => {});
-async function analyzeSample(name, opts, nocache) {
+const fresh = (r) => r && r.measuredOn === HOST_ID;
+const sampleKey = (name, opts) => `${name}|${opts.mode}|${opts.maxSide || ''}|${opts.boxes}`;
+async function analyzeSample(name, opts, { nocache = false, allowStale = false } = {}) {
   if (!/^[a-z0-9_]+\/[a-z0-9_]+\.jpg$/.test(name)) throw Object.assign(new Error('unknown sample'), { code: 404 });
   const file = path.join(here, 'samples', name);
   if (!fs.existsSync(file)) throw Object.assign(new Error('unknown sample'), { code: 404 });
-  const key = `${name}|${opts.mode}|${opts.maxSide || ''}|${opts.boxes}`;
-  if (!nocache && sampleCache.has(key)) return { ...sampleCache.get(key), cached: true };
-  const r = await analyze(fs.readFileSync(file), opts);
-  if (!sampleCache.has(key)) { sampleCache.set(key, r); saveCache(); }
+  const key = sampleKey(name, opts); const old = sampleCache.get(key);
+  if (!nocache && old && (fresh(old) || allowStale)) return { ...old, cached: true };
+  const r = { ...(await analyze(fs.readFileSync(file), opts)), measuredOn: HOST_ID };
+  if (!fresh(old) || r.ms.total < old.ms.total) { sampleCache.set(key, r); saveCache(); }
   return { ...r, cached: false };
 }
 
@@ -141,11 +148,11 @@ const server = http.createServer(async (req, res) => {
       if (set) { // a whole built-in sequence in one request (cached; the page then fetches only the pictures it shows)
         if (!/^[a-z0-9_]+$/.test(set) || !fs.existsSync(path.join(here, 'samples', set, 'index.json'))) return send(res, 404, { error: 'unknown set' });
         const files = fs.readdirSync(path.join(here, 'samples', set)).filter((f) => f.endsWith('.jpg')).sort();
-        const frames = []; for (const f of files) frames.push(await analyzeSample(`${set}/${f}`, opts, false));
+        const frames = []; for (const f of files) frames.push(await analyzeSample(`${set}/${f}`, opts, { allowStale: true })); // a sequence answers from cache; the idle pass re-measures
         return send(res, 200, { set, frames });
       }
       const sample = url.searchParams.get('sample');
-      if (sample) return send(res, 200, await analyzeSample(sample, opts, url.searchParams.get('nocache') === '1'));
+      if (sample) return send(res, 200, await analyzeSample(sample, opts, { nocache: url.searchParams.get('nocache') === '1' }));
       if (req.method !== 'POST') return send(res, 405, { error: 'POST a JPEG, or ?sample=<built-in image>' });
       const buf = await readBody(req, 12 * 1024 * 1024);
       if (buf[0] !== 0xff || buf[1] !== 0xd8) return send(res, 415, { error: '请上传 JPEG 图片（网页会自动把 PNG/WebP 转成 JPEG）' });
@@ -184,17 +191,22 @@ load().then(() => console.log(`模型已加载（${providerName()}）/ models lo
   if (process.platform === 'darwin') console.error(`  修复 / fix:  xattr -dr com.apple.quarantine "${here}"  然后重新运行 ./run-mac.sh`);
   console.error(`  如仍失败 / if it still fails:  cd "${here}" && npm install onnxruntime-node@1.31.1\n`);
 });
-// Warm the sample cache in the background so the first demo click answers at once.
+// Background pass, only while nobody is waiting: fill the cache, then re-measure every entry not yet timed on this
+// machine (single images first, then sequences), so a click on a sample shows a real, recent processing time.
+const idle = async () => { while (pending() > 0) await new Promise((r) => setTimeout(r, 300)); };
 (async () => {
   const dir = path.join(here, 'samples');
   try { await load(); } catch { return; }
   if (!fs.existsSync(dir)) return;
-  for (const set of fs.readdirSync(dir)) {
-    if (!fs.existsSync(path.join(dir, set, 'index.json'))) continue;
+  const sets = fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, 'index.json'))).sort((a, b) => (a === 'ds' ? -1 : b === 'ds' ? 1 : a.localeCompare(b)));
+  const opts = { mode: 'auto', maxSide: CFG.densityMaxSide, boxes: true };
+  let n = 0;
+  for (const set of sets) {
     for (const f of fs.readdirSync(path.join(dir, set)).filter((x) => x.endsWith('.jpg')).sort()) {
-      while (pending() > 0) await new Promise((r) => setTimeout(r, 300)); // users first
-      try { await analyzeSample(`${set}/${f}`, { mode: 'auto', maxSide: CFG.densityMaxSide, boxes: true }, false); } catch { /* skip */ }
+      const name = `${set}/${f}`; if (fresh(sampleCache.get(sampleKey(name, opts)))) continue;
+      await idle();
+      try { await analyzeSample(name, opts, { nocache: true }); n++; } catch { /* skip */ }
     }
   }
-  console.log(`样例缓存已就绪 ${sampleCache.size} 张 / sample cache ready: ${sampleCache.size}`);
+  console.log(`样例缓存已就绪 ${sampleCache.size} 张（本机重新计时 ${n} 张）/ sample cache ready: ${sampleCache.size} (${n} re-timed here)`);
 })();
