@@ -1,10 +1,10 @@
 {
   "name": {
-    "zh": "林的印刷摊",
-    "en": "Lin's Print Stall"
+    "zh": "林的里索印摊",
+    "en": "Lin's Risograph Stall"
   },
   "tagline": {
-    "zh": "出售汉口老建筑的risograph印刷品",
+    "zh": "出售汉口老建筑的里索印画",
     "en": "Sells risograph prints of Hankou old buildings"
   },
   "owner": {
@@ -12,7 +12,7 @@
     "en": "Lin"
   },
   "about": {
-    "zh": "林是黎黄陂路市场的印刷师，出售自己制作的汉口老建筑risograph印刷品。",
+    "zh": "林是黎黄陂路市场的版画家，出售自己创作的汉口老建筑里索印画。",
     "en": "Lin is a printmaker at the Lihuangpi Road market and sells their own risograph prints of Hankou's old buildings."
   },
   "category": "print",
@@ -36,8 +36,8 @@
   "products": [
     {
       "name": {
-        "zh": "A5印刷品",
-        "en": "A5 print"
+        "zh": "A5里索印",
+        "en": "A5 Risograph Print"
       },
       "price": 30,
       "unit": {
@@ -45,15 +45,15 @@
         "en": "yuan"
       },
       "desc": {
-        "zh": "汉口老建筑risograph印刷",
-        "en": "Risograph print of Hankou old buildings"
+        "zh": "汉口老建筑",
+        "en": "Hankou old buildings"
       },
       "emoji": "🖼️"
     },
     {
       "name": {
-        "zh": "A3印刷品",
-        "en": "A3 print"
+        "zh": "A3里索印",
+        "en": "A3 Risograph Print"
       },
       "price": 80,
       "unit": {
@@ -61,8 +61,8 @@
         "en": "yuan"
       },
       "desc": {
-        "zh": "汉口老建筑risograph印刷",
-        "en": "Risograph print of Hankou old buildings"
+        "zh": "汉口老建筑",
+        "en": "Hankou old buildings"
       },
       "emoji": "🖼️"
     },
@@ -77,19 +77,15 @@
         "en": "yuan"
       },
       "desc": {
-        "zh": "汉口老建筑risograph印刷",
-        "en": "Risograph print of Hankou old buildings"
+        "zh": "汉口老建筑，3张25元",
+        "en": "Hankou old buildings, 3 for 25 yuan"
       },
-      "emoji": "🖼️"
+      "emoji": "📬"
     }
   ],
   "notes": [
     {
-      "zh": "明信片3张25元",
-      "en": "3 postcards for 25 yuan"
-    },
-    {
-      "zh": "可将印刷品卷入筒中方便携带",
+      "zh": "可将画卷入筒内方便携带",
       "en": "Can roll prints in a tube for travel"
     }
   ],
@@ -98,16 +94,18 @@
     "A5 prints are 30 yuan, A3 prints 80 yuan, postcards 10 yuan each or 3 for 25.",
     "Open Friday to Sunday 3pm to 9pm, WeChat Pay or Alipay, and I can roll prints in a tube for travel."
   ],
-  "genMs": 2922,
+  "genMs": 3558,
   "model": "grok-4.20-0309-non-reasoning",
   "check": {
     "passed": true,
     "attempts": 1,
-    "removed": []
+    "removed": [],
+    "firstDraft": [],
+    "ownerBoasts": []
   },
   "id": "lin-prints",
   "extraFacts": [],
-  "createdAt": "2026-12-18T04:27:53.265Z",
-  "liveMs": 15897,
+  "createdAt": "2026-12-18T05:12:18.107Z",
+  "liveMs": 16676,
   "sample": true
 }

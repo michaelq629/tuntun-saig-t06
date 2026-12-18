@@ -1,7 +1,7 @@
 {
   "name": {
-    "zh": "刘师傅糖画",
-    "en": "Liu's Sugar Painting"
+    "zh": "刘的糖画摊",
+    "en": "Liu's Sugar Painting Stall"
   },
   "tagline": {
     "zh": "现场画糖画",
@@ -12,18 +12,18 @@
     "en": "Liu"
   },
   "about": {
-    "zh": "刘在黎黄陂路市集2号摊位现场画糖画，画了二十多年了。",
-    "en": "Liu paints sugar pictures live at Stall 2 in Lihuangpi Road Market and has done so for over twenty years."
+    "zh": "这个摊位现场画糖画，画了二十多年了。",
+    "en": "This stall does live sugar painting and has been doing it for over twenty years."
   },
   "category": "artisan",
   "emoji": "🎨",
   "location": {
     "zh": "黎黄陂路市集2号摊位",
-    "en": "Stall 2, Lihuangpi Road Market"
+    "en": "Lihuangpi Road Market Stall 2"
   },
   "hours": {
-    "zh": "周五至周日 下午三点至晚上九点（夏季下午五点开始）",
-    "en": "Fri-Sun 3pm-9pm (5pm start in summer)"
+    "zh": "每周五到周日下午三点到晚上九点，夏天改成下午五点开始",
+    "en": "Fri-Sun 3pm-9pm, starts at 5pm in summer"
   },
   "payment": {
     "zh": "扫码付款",
@@ -37,28 +37,12 @@
     {
       "name": {
         "zh": "十二生肖",
-        "en": "Chinese zodiac"
+        "en": "Zodiac animals"
       },
       "price": 15,
       "unit": {
-        "zh": "元",
-        "en": "yuan"
-      },
-      "desc": {
-        "zh": "",
-        "en": ""
-      },
-      "emoji": "🐭"
-    },
-    {
-      "name": {
-        "zh": "龙",
-        "en": "Dragon"
-      },
-      "price": 25,
-      "unit": {
-        "zh": "元",
-        "en": "yuan"
+        "zh": "每个",
+        "en": "each"
       },
       "desc": {
         "zh": "",
@@ -68,19 +52,35 @@
     },
     {
       "name": {
-        "zh": "凤凰",
-        "en": "Phoenix"
+        "zh": "龙",
+        "en": "Dragon"
       },
       "price": 25,
       "unit": {
-        "zh": "元",
-        "en": "yuan"
+        "zh": "每个",
+        "en": "each"
       },
       "desc": {
         "zh": "",
         "en": ""
       },
-      "emoji": "🦅"
+      "emoji": "🐲"
+    },
+    {
+      "name": {
+        "zh": "凤凰",
+        "en": "Phoenix"
+      },
+      "price": 25,
+      "unit": {
+        "zh": "每个",
+        "en": "each"
+      },
+      "desc": {
+        "zh": "",
+        "en": ""
+      },
+      "emoji": "🕊️"
     },
     {
       "name": {
@@ -89,14 +89,14 @@
       },
       "price": 20,
       "unit": {
-        "zh": "元",
-        "en": "yuan"
+        "zh": "一个",
+        "en": "one"
       },
       "desc": {
         "zh": "",
         "en": ""
       },
-      "emoji": "🔤"
+      "emoji": "🖌️"
     }
   ],
   "notes": [
@@ -110,16 +110,25 @@
     "十二生肖每个15元，龙和凤凰每个25元，也可以画名字，20元一个。",
     "每周五到周日下午三点到晚上九点，夏天太热就改成下午五点开始，扫码付款，小朋友可以自己转转盘选图案。"
   ],
-  "genMs": 3108,
+  "genMs": 6410,
   "model": "grok-4.20-0309-non-reasoning",
   "check": {
     "passed": true,
-    "attempts": 1,
-    "removed": []
+    "attempts": 2,
+    "removed": [],
+    "firstDraft": [
+      {
+        "kind": "claim",
+        "term": "title / honorific",
+        "field": "name.zh",
+        "text": ""
+      }
+    ],
+    "ownerBoasts": []
   },
   "id": "liu-sugar-painting",
   "extraFacts": [],
-  "createdAt": "2026-12-18T04:28:02.512Z",
-  "liveMs": 7857,
+  "createdAt": "2026-12-18T05:13:15.973Z",
+  "liveMs": 11176,
   "sample": true
 }

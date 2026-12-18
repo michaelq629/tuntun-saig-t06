@@ -65,8 +65,8 @@ p { margin: 6px 0 10px; }
 .shoplink h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* New shop */
-.timer { position: sticky; top: 63px; z-index: 4; display: flex; align-items: center; gap: 12px; margin: 12px 0; }
-.timer .clock { font: 700 30px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .02em; }
+.timer { display: flex; align-items: center; gap: 10px; margin: 8px 0 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.timer .clock { font: 700 20px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .02em; }
 .timer.done .clock { color: var(--ok); }
 .q label { font-weight: 600; display: block; margin-bottom: 2px; }
 textarea, input[type=text] {
@@ -120,3 +120,16 @@ footer { margin-top: 28px; }
 .composer .progress { margin-bottom: 6px; }
 body.has-composer main { padding-bottom: calc(var(--composer-h, 76px) + 24px); }
 @media (min-width: 720px) { .composer > * { max-width: 720px; } }
+
+.hero-h { font-size: 32px; margin-top: 26px; }
+.how { margin-top: 12px; }
+.foot { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.shoplink .chev { margin-left: auto; font-size: 26px; color: var(--muted); }
+.qr.big { width: 260px; max-width: 80%; }
+.note { background: #fbf3e4; }
+.composer .chips { margin-bottom: 8px; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.composer .chips button { flex: none; }
+.shophead { display: flex; gap: 12px; align-items: center; margin: 14px 0 4px; }
+.shophead .em { font-size: 40px; width: 60px; height: 60px; border-radius: 14px; background: #f1e4d3; display: grid; place-items: center; flex: none; }
+.shophead h1 { font-size: 24px; margin: 0; }
+.shophead p { margin: 2px 0 0; }

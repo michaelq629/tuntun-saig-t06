@@ -145,14 +145,14 @@ async function run(ctx: BrowserContext, lang: string) {
   await page.locator("#result").waitFor({ state: "visible", timeout: 90000 });
   const live = (await page.locator("#liveTime").textContent())!;
   check(/^\d\d:\d\d$/.test(live) && (await page.locator("#result .pill.ok").first().isVisible()), `[${lang}] new: “create” → shop live in ${live} (≤10 min), hype check passed`);
-  check((await inViewport(page, "#result h2")) && (await inViewport(page, "#liveTime")), `[${lang}] new: result title and measured time on screen without scrolling`);
+  check((await inViewport(page, "#result h1")) && (await inViewport(page, "#liveTime")) && (await inViewport(page, "a[data-act=open-shop]")), `[${lang}] new: “your shop is ready”, the measured time and “view shop” on screen without scrolling`);
   await inventory(page, "new-result", "#result");
   // Language switch with the result on screen: the result re-renders in the other language.
-  const h2a = await page.locator("#result h2").textContent();
+  const h2a = await page.locator("#result h1").textContent();
   await page.locator("[data-act=lang]").click();
-  const h2b = await page.locator("#result h2").textContent();
+  const h2b = await page.locator("#result h1").textContent();
   await page.locator("[data-act=lang]").click();
-  check(h2a !== h2b && (await page.locator("#result h2").textContent()) === h2a, `[${lang}] new-result: language switch re-renders the result (“${h2a}” ⇄ “${h2b}”)`);
+  check(h2a !== h2b && (await page.locator("#result h1").textContent()) === h2a, `[${lang}] new-result: language switch re-renders the result (“${h2a}” ⇄ “${h2b}”)`);
   await page.waitForFunction(() => { const i = document.getElementById("qrimg") as HTMLImageElement; return i?.complete && i.naturalWidth > 0; }, null, { timeout: 10000 }).catch(() => {});
   check(await page.locator("#qrimg").evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), `[${lang}] new-result: QR image loaded`);
   await click(page, page.locator("#copy"), "new-result");
@@ -162,8 +162,15 @@ async function run(ctx: BrowserContext, lang: string) {
   const [dl] = await Promise.all([page.waitForEvent("download"), click(page, page.locator("a[data-act=download]"), "new-result")]);
   check(/\.png$/.test(dl.suggestedFilename()), `[${lang}] new-result: “download QR” downloads ${dl.suggestedFilename()}`);
   const shopPath = (await page.locator("a[data-act=open-shop]").getAttribute("href"))!;
+  await click(page, page.locator("a[data-act=try-ask]"), "new-result");
+  await page.waitForTimeout(300);
+  check(page.url().includes(`${shopPath}?ask=1`) && (await page.evaluate(() => document.activeElement?.id)) === "q" && (await page.locator("#tryHint").isVisible()) && (await inViewport(page, "#q")), `[${lang}] new-result: “try asking a question” → shop page with the question box focused and a hint`);
+  await page.goBack();
+  await page.locator("#result").waitFor({ state: "visible", timeout: 3000 }).catch(() => {});
+  if (!(await page.locator("#result").isVisible())) { await go("/new"); await page.locator("#example").click(); await page.locator("#create").click(); await page.locator("#result").waitFor({ state: "visible", timeout: 90000 }); }
+  const shopPath2 = (await page.locator("a[data-act=open-shop]").getAttribute("href"))!;
   await click(page, page.locator("a[data-act=open-shop]"), "new-result");
-  check(page.url().endsWith(shopPath) && !!(await page.locator("#name").textContent()), `[${lang}] new-result: “open shop” → ${shopPath}`);
+  check(page.url().endsWith(shopPath2) && !!(await page.locator("#name").textContent()), `[${lang}] new-result: “view shop” → ${shopPath2}`);
   await page.goBack();
   const ensureResult = async () => {
     await page.locator("#result").waitFor({ state: "visible", timeout: 3000 }).catch(() => {});
@@ -215,9 +222,6 @@ async function run(ctx: BrowserContext, lang: string) {
     await inventory(page, scr);
     if (id === SAMPLES[0]) {
       await langToggle(page, lang, scr, "[data-i=productsTitle]");
-      await click(page, page.locator("a[data-act=home]"), scr);
-      check(new URL(page.url()).pathname === "/", `[${lang}] shop: brand link → home`);
-      await go(`/s/${id}`);
       await click(page, page.locator("a[data-act=open-own]"), scr);
       check(new URL(page.url()).pathname === "/new", `[${lang}] shop: “open my own shop” → /new`);
       await go(`/s/${id}`);
@@ -259,7 +263,7 @@ async function run(ctx: BrowserContext, lang: string) {
     await chatInView(page, lang, `${id} typed question`, true);
     await page.locator("#send").click();
     const emptyMsg = await page.locator(".bubble.bot").last().textContent();
-    check(/请先输入|type a question/i.test(emptyMsg ?? ""), `[${lang}] ${id}: “send” with nothing typed asks for a question`);
+    check(/请先输入|type your question/i.test(emptyMsg ?? ""), `[${lang}] ${id}: “send” with nothing typed asks for a question`);
   }
 
   // ---------- SOP ----------
@@ -268,6 +272,15 @@ async function run(ctx: BrowserContext, lang: string) {
   await langToggle(page, lang, "sop", "h1:visible");
   const sopText = (await page.locator("main").innerText());
   check(/¥\d+/.test(sopText) && (lang === "zh" ? /摊主/.test(sopText) : /stall owner/i.test(sopText)), `[${lang}] sop: SOP, schedule and prices shown in ${lang}`);
+  {
+    const src = page.locator("a[data-act=src-cherry]:visible");
+    const href = await src.getAttribute("href");
+    const k: string = await src.evaluate((el) => (window as unknown as KeyWin).__key(el));
+    (clicked.get("sop") ?? clicked.set("sop", new Set()).get("sop")!).add(k);
+    const [popup] = await Promise.all([page.context().waitForEvent("page"), src.click()]);
+    check(popup.url() === href || (await popup.waitForURL(href!, { timeout: 5000 }).then(() => true).catch(() => false)), `[${lang}] sop: source link opens the Wuhan Commerce Bureau notice in a new tab`);
+    await popup.close();
+  }
   await click(page, page.locator("a[data-act=home]"), "sop");
   check(new URL(page.url()).pathname === "/", `[${lang}] sop: brand link → home`);
   await go("/sop");

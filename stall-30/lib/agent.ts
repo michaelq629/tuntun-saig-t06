@@ -9,8 +9,8 @@ export const detectLang = (q: string): Lang => (/[㐀-鿿]/.test(q) ? "zh" : "en
 
 export function refusal(shop: Shop, lang: Lang): string {
   const where = lang === "zh" ? shop.location.zh : shop.location.en;
-  if (lang === "zh") return `这个我不知道，请直接问摊主${where ? `（摊位：${where}）` : ""}。`;
-  return `I don't know — please ask the owner${where ? ` (stall: ${where})` : ""}.`;
+  if (lang === "zh") return `这个我不知道（摊主没说过），请当面问摊主${where ? `，摊位在${where}` : ""}。`;
+  return `I don't know — the stall owner hasn't said. Please ask the owner in person${where ? ` (${where})` : ""}.`;
 }
 
 // The facts the agent may use: the published shop plus the owner's verbatim words and later answers.

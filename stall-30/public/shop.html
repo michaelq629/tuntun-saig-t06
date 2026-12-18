@@ -10,25 +10,24 @@
 <body>
 <!--DATA-->
 <header class="top"><div class="wrap">
-  <a class="brand" href="/" data-act="home"><span class="dot">店</span><span data-i="brand"></span></a>
+  <span class="brand"><span class="dot" id="hdrEmoji">店</span><span id="hdrName"></span></span>
   <button id="share" data-i="share"></button>
   <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
 </div></header>
 <main class="wrap">
-  <section class="card hero" style="margin-top:14px">
-    <div class="em" id="emoji"></div>
-    <h1 id="name"></h1>
-    <p id="tagline"></p>
-    <p class="small" id="about"></p>
+  <section class="shophead">
+    <div class="em" id="emoji" aria-hidden="true"></div>
+    <div><h1 id="name"></h1><p class="small" id="tagline"></p></div>
   </section>
 
-  <section class="card" style="margin-top:10px">
+  <h2 data-i="productsTitle" style="margin-top:16px"></h2>
+  <div class="products" id="products"></div>
+
+  <section class="card" style="margin-top:14px">
     <ul class="info" id="info"></ul>
+    <p class="small" id="about" style="margin:8px 0 0"></p>
     <p class="tiny" data-i="ownerStated" style="margin-bottom:0"></p>
   </section>
-
-  <h2 data-i="productsTitle"></h2>
-  <div class="products" id="products"></div>
 
   <section id="notesWrap" class="hidden">
     <h2 data-i="notesTitle"></h2>
@@ -38,7 +37,7 @@
   <section class="card chat" id="chat" style="margin-top:22px">
     <h2 style="margin-top:0" data-i="chatTitle"></h2>
     <p class="tiny" data-i="chatNote"></p>
-    <div class="chips" id="chips"></div>
+    <p class="small hidden" id="tryHint" data-i="tryHint"></p>
     <div class="log" id="log" aria-live="polite"></div>
   </section>
 
@@ -50,15 +49,13 @@
   </section>
 
   <footer class="stack">
-    <p class="tiny" id="liveLine"></p>
-    <p class="tiny" data-i="hypeFooter"></p>
-    <div class="row">
-      <a class="btn" href="/new" data-act="open-own" data-i="openOwn"></a>
-    </div>
+    <p class="tiny"><span id="liveLine"></span> <span data-i="hypeFooter"></span></p>
+    <a class="small" href="/new" data-act="open-own" data-i="openOwn"></a>
   </footer>
 </main>
 
 <div class="composer" id="composer">
+  <div class="chips" id="chips"></div>
   <form class="ask" id="askForm" autocomplete="off">
     <input type="text" id="q" maxlength="500" data-i-ph="askPh" enterkeyhint="send" aria-labelledby="chatTitleBar">
     <button type="submit" class="primary" id="send" data-i="send"></button>
@@ -68,12 +65,13 @@
 
 <dialog id="qrDialog" aria-labelledby="qrTitle">
   <h2 id="qrTitle" style="margin-top:0" data-i="qrTitle"></h2>
+  <p class="small" data-i="shareWhy"></p>
   <img class="qr" id="qrImg" alt="QR">
-  <p class="small" style="text-align:center;word-break:break-all" id="qrUrl"></p>
-  <div class="row" style="justify-content:center">
-    <button type="button" id="qrCopy" data-i="copyLink"></button>
-    <a class="btn" id="qrDownload" data-act="download" data-i="downloadQr"></a>
-    <button type="button" id="qrClose" class="ghost" data-i="close"></button>
+  <p class="tiny" style="text-align:center;word-break:break-all" id="qrUrl"></p>
+  <div class="stack">
+    <button type="button" id="qrCopy" class="primary big" data-i="copyLinkShort"></button>
+    <a class="btn big" id="qrDownload" data-act="download" data-i="downloadQrImg"></a>
+    <button type="button" id="qrClose" class="ghost big" data-i="close"></button>
   </div>
 </dialog>
 
@@ -87,6 +85,8 @@ const TINTS = ["#f3dfcf", "#dbe8df", "#e8e0f0", "#f6e7bf", "#dde7f1", "#f2d9d9"]
 function render() {
   const p = (bi) => escHtml(I18N.pick(bi));
   $("emoji").textContent = S.emoji || "🛍️";
+  $("hdrEmoji").textContent = S.emoji || "店";
+  $("hdrName").textContent = I18N.pick(S.name);
   $("name").textContent = I18N.pick(S.name);
   $("tagline").textContent = I18N.pick(S.tagline);
   $("about").textContent = I18N.pick(S.about);
@@ -110,11 +110,12 @@ function render() {
   $("notes").innerHTML = notes.map((n) => `<li>${p(n)}</li>`).join("");
   const first = S.products[0];
   const sug = [
-    first ? (I18N.lang === "zh" ? `${first.name.zh}多少钱？` : `How much is the ${first.name.en}?`) : t("sugPrice"),
-    t("sugHours"), t("sugPay"), t("sugShip"),
+    first ? (I18N.lang === "zh" ? `${first.name.zh}多少钱？` : `How much is the ${first.name.en.toLowerCase()}?`) : t("sugPrice"),
+    t("sugHours"), t("sugPay"),
   ];
   $("chips").innerHTML = sug.map((s) => `<button type="button" data-ask="${escHtml(s)}">${escHtml(s)}</button>`).join("");
-  $("liveLine").textContent = S.liveMs ? `${t("liveFooter")} ${fmtMs(S.liveMs)} ${t("liveFooterExplain")}` : "";
+  $("q").placeholder = first ? (I18N.lang === "zh" ? `问点什么，比如：${first.name.zh}多少钱？` : `Ask something, e.g. How much is the ${first.name.en.toLowerCase()}?`) : t("askPh");
+  $("liveLine").textContent = S.liveMs ? `${t("liveFooter")} ${fmtMs(S.liveMs)}.` : "";
   $("qrUrl").textContent = D.url;
 }
 
@@ -219,6 +220,11 @@ $("ownerRefresh").addEventListener("click", loadOwner);
 I18N.init();
 render();
 loadOwner();
+if (new URLSearchParams(location.search).get("ask")) {
+  $("tryHint").classList.remove("hidden");
+  revealAbove($("chat"), composer);
+  $("q").focus();
+}
 document.addEventListener("langchange", render);
 </script>
 </body>

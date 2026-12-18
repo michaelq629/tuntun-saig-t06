@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>助手测评 · Assistant eval</title>
+<title>问答准确率测试 · Answer accuracy test</title>
 <link rel="stylesheet" href="/app.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏮%3C/text%3E%3C/svg%3E">
 <style>.big{font-size:40px;font-weight:800;line-height:1}.pass{color:var(--ok)}.fail{color:var(--warn)} td.q{min-width:140px} td.a{min-width:200px}</style>
@@ -24,11 +24,12 @@ function render() {
   const pct = Math.round((100 * R.passed) / R.total);
   const shops = Object.entries(R.byShop);
   document.getElementById("main").innerHTML = `
-  <h1>${L("店铺助手准确率测评", "Shop assistant accuracy eval")}</h1>
+  <h1>${L("问答准确率测试", "Answer accuracy test")}</h1>
+  <p class="small">${L("游客在店铺页提问时，回答对不对？我们给 5 家示例店各出了 20 道题，自动检查回答。", "When visitors ask on a shop page, are the answers right? We wrote 20 questions for each of the 5 example shops and checked the answers automatically.")}</p>
   <div class="card stack">
     <div class="big pass" id="score">${R.passed}/${R.total}</div>
     <p>${L(`通过率 ${pct}%：${shops.length} 家示例店，每家 ${R.total / shops.length} 题（中英混合），其中 ${R.refuseTotal} 题必须回答“不知道，请问摊主”。必须拒答的题答对 ${R.refusePassed}/${R.refuseTotal}；该拒答却编了答案的 ${R.falseAnswers} 题。`,
-      `${pct}% passed: ${shops.length} sample shops × ${R.total / shops.length} questions (Chinese and English), of which ${R.refuseTotal} must get “I don't know, ask the owner”. Must-refuse correct: ${R.refusePassed}/${R.refuseTotal}; answered when it should have refused: ${R.falseAnswers}.`)}</p>
+      `${pct}% passed: ${shops.length} sample shops × ${R.total / shops.length} questions (Chinese and English), of which ${R.refuseTotal} must get “I don't know — please ask the owner”. Must-refuse correct: ${R.refusePassed}/${R.refuseTotal}; answered when it should have refused: ${R.falseAnswers}.`)}</p>
     <p class="tiny">${L(`怎么判：能答的题，回答里必须有指定事实（如价格“38”），用提问的语言回答，且没有拒答；必须拒答的题，助手必须说“请问摊主”。运行时间 ${new Date(R.at).toLocaleString("zh-CN")}，脚本 stall-30/eval/run.ts，题目 stall-30/eval/questions.json。`,
       `How it's scored: an answerable question passes if the reply contains the required facts (e.g. the price “38”), is in the question's language, and is not a refusal; a must-refuse question passes only if the assistant says “ask the owner”. Run ${new Date(R.at).toLocaleString("en-GB")}, script stall-30/eval/run.ts, questions stall-30/eval/questions.json.`)}</p>
   </div>

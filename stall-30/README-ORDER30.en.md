@@ -25,7 +25,7 @@ Output: https://stall-t06.besafr.app/s/amei-leather, with 3 product cards (¥38 
 | [Lin's Print Stall](https://stall-t06.besafr.app/s/lin-prints) (prints) | en | 15.9 s | 2.9 s |
 | [Liu's Sugar Painting](https://stall-t06.besafr.app/s/liu-sugar-painting) (artisan) | zh | 7.9 s | 3.1 s |
 
-Source: `eval/seed-run.json`, from `scripts/seed.ts`, which opened each shop through the real page on the public URL in an iPhone 13 viewport. **Assumption:** a person takes about 1 minute to say three sentences and about 5 minutes to check prices at the stall (see the SOP), so the total stays well under 10 minutes.
+Source: `eval/seed-run.json`, from `scripts/seed.ts`, which opened each shop through the real page on the public URL in an iPhone 13 viewport. **Assumption:** a person takes about 1–3 minutes to say three sentences and about 5 minutes to check prices (see the SOP); with about 1 minute of generation, the total stays under 10 minutes.
 
 ## Results
 - **Assistant accuracy: 100/100.** 5 shops × 20 questions in Chinese and English. 30 of them must be refused, and all 30 were. Answered when it should have refused: 0. Honest record: the prompt was changed after runs 1 and 2. Run 1 scored 93/100, run 2 98/100, run 3 100/100, and a re-run with the same prompt also scored 100/100. Every question and reply is on the `/eval` page and in `eval/REPORT.md`.
@@ -39,7 +39,7 @@ Source: `eval/seed-run.json`, from `scripts/seed.ts`, which opened each shop thr
 - **Messy users:** `scripts/messy.ts` covers double taps, refresh and Back mid-flow, a language switch during generation, empty and very long input, going offline then retrying, HTML injection, and API 413/400/403/404 responses. Public run: MESSY_RESULT. `scripts/monkey.ts` makes 300 random taps per language: MONKEY_RESULT.
 
 ## For the market organiser: SOP and price (details on the `/sop` page, where every number shows its working and source)
-- **Schedule:** the market opens every Friday to Sunday with about 100 stalls (sources: China Daily, Jul 2026; Hubei Daily), which is 13 market days a month. Daily hours of about 14:00–21:00 are an **assumption**, since no official hours are published. Peaks are weekend evenings, May Day, National Day Golden Week and cherry-blossom season.
+- **Schedule:** the market opens every Friday to Sunday with about 100 stalls (sources: China Daily, Jul 2026; Hubei Daily), which is up to about 13 market days a month (the ceiling if every Fri–Sun runs; the same China Daily report counts 200 sessions from Sep 2023 to end-2025, about 7 a month, so costs based on 13 are an upper bound). Daily hours of about 14:00–21:00 are an **assumption**, since no official hours are published. Peaks are weekend evenings, May Day, National Day Golden Week and cherry-blossom season.
 - **SOP, 7 phases:** kick-off → prep → go-live at the stall (about 15 minutes per stall) → first weekend on call → weekly review → pre-peak check → exit. Each phase states what the owner, the organiser and our team do, plus its deliverables, acceptance checks and duration.
 - **Cost:** about ¥0.0034 per answer, from measured tokens × xAI's list price. With the **assumed** question volumes, AI costs about ¥1.45 per stall in a normal month and about ¥2.9 in October. Adding electricity and 2 minutes a week of support, the total is about ¥8.7–¥10.2 per stall per month.
 - **Price:** free for the first 20 pilot stalls in month one; then a ¥20 setup fee per stall (cost ¥15.5) and ¥15 per stall per month.

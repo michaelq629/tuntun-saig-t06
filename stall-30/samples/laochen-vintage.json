@@ -1,7 +1,7 @@
 {
   "name": {
-    "zh": "老陈老物件",
-    "en": "Lao Chen's Old Items"
+    "zh": "老陈的老物件摊",
+    "en": "Lao Chen's Old Items Stall"
   },
   "tagline": {
     "zh": "收旧货卖老物件",
@@ -12,18 +12,18 @@
     "en": "Lao Chen"
   },
   "about": {
-    "zh": "老陈在黎黄陂路市集21号摊收旧货卖老物件。",
-    "en": "Lao Chen buys old goods and sells old items at Stall 21, Lihuangpi Road Market."
+    "zh": "这个摊位收旧货卖老物件。",
+    "en": "This stall buys old goods and sells old items."
   },
   "category": "vintage",
-  "emoji": "📸",
+  "emoji": "📦",
   "location": {
     "zh": "黎黄陂路市集21号摊",
-    "en": "Stall 21, Lihuangpi Road Market"
+    "en": "Lihuangpi Road Market Stall 21"
   },
   "hours": {
-    "zh": "周六周日下午一点到晚上八点",
-    "en": "Sat & Sun 1pm to 8pm"
+    "zh": "一般周六周日下午一点到晚上八点",
+    "en": "Usually Sat-Sun 1pm to 8pm"
   },
   "payment": {
     "zh": "现金微信",
@@ -45,7 +45,7 @@
         "en": "each"
       },
       "desc": {
-        "zh": "二手",
+        "zh": "二手的",
         "en": "Second-hand"
       },
       "emoji": "☕"
@@ -57,12 +57,12 @@
       },
       "price": 350,
       "unit": {
-        "zh": "起",
-        "en": "starting"
+        "zh": "元起",
+        "en": "from"
       },
       "desc": {
-        "zh": "二手，能不能用要当面试",
-        "en": "Second-hand, test on site"
+        "zh": "二手的，能不能用要当面试",
+        "en": "Second-hand, functionality to be tested on site"
       },
       "emoji": "📷"
     },
@@ -77,10 +77,10 @@
         "en": "each"
       },
       "desc": {
-        "zh": "二手",
+        "zh": "二手的",
         "en": "Second-hand"
       },
-      "emoji": "💌"
+      "emoji": "🖼️"
     }
   ],
   "notes": [
@@ -94,16 +94,18 @@
     "搪瓷杯每个60元，海鸥牌旧相机350元起，能不能用要当面试，旧明信片10元一张。",
     "一般周六周日下午一点到晚上八点在，现金微信都收，东西都是二手的，不退不换。"
   ],
-  "genMs": 7891,
+  "genMs": 3521,
   "model": "grok-4.20-0309-non-reasoning",
   "check": {
     "passed": true,
     "attempts": 1,
-    "removed": []
+    "removed": [],
+    "firstDraft": [],
+    "ownerBoasts": []
   },
   "id": "laochen-vintage",
   "extraFacts": [],
-  "createdAt": "2026-12-18T04:27:23.502Z",
-  "liveMs": 21947,
+  "createdAt": "2026-12-18T05:11:59.998Z",
+  "liveMs": 8489,
   "sample": true
 }

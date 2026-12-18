@@ -31,7 +31,7 @@ test("Plain descriptions pass", () => {
 });
 test("Claims the owner never made are blocked; the same claim is allowed when the owner said it", () => {
   const src = "我卖牛皮卡包，38块。";
-  for (const [bad, fam] of [["通过ISO认证", "claim:certification"], ["Certified organic leather", "claim:certification"], ["非遗手艺", "claim:intangible heritage"], ["有机食材", "claim:organic / green food"], ["Award-winning design", "claim:award"], ["Handmade in Wuhan", "claim:handmade"], ["百年老字号", "claim:time-honoured"], ["Authentic Hankou taste", "claim:authentic / original"], ["养生保健", "claim:health benefit"], ["Full-grain leather", "claim:full-grain leather"], ["Antique camera", "claim:antique / era"]] as const) {
+  for (const [bad, fam] of [["通过ISO认证", "claim:certification"], ["Certified organic leather", "claim:certification"], ["非遗手艺", "claim:intangible heritage"], ["有机食材", "claim:organic / green food"], ["Award-winning design", "claim:award"], ["Handmade in Wuhan", "claim:handmade"], ["百年老字号", "claim:time-honoured"], ["Authentic Hankou taste", "claim:authentic / original"], ["养生保健", "claim:health benefit"], ["Full-grain leather", "claim:full-grain leather"], ["Antique camera", "claim:antique / era"], ["刘师傅糖画", "claim:title / honorific"], ["Master Liu", "claim:title / honorific"], ["A Mei sells her own goods", "claim:gender (he/she)"], ["她卖皮具", "claim:gender (he/she)"]] as const) {
     assert.ok(kinds(bad, src).includes(fam), `${bad} → ${fam}; got ${kinds(bad, src)}`);
   }
   assert.deepEqual(kinds("手工缝制的卡包", "我卖自己手工缝的卡包"), []);

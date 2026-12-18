@@ -27,9 +27,16 @@ Return ONE JSON object:
  "location":{"zh":"","en":""},"hours":{"zh":"","en":""},"payment":{"zh":"","en":""},"contact":{"zh":"","en":""},"about":{"zh":"","en":""},
  "products":[{"name":{"zh":"","en":""},"price":null,"unit":{"zh":"","en":""},"desc":{"zh":"","en":""},"emoji":"one emoji"}],
  "notes":[{"zh":"","en":""}]}
-"name" = the stall's name. If the owner gave a stall name, use it. Otherwise build a plain name ONLY from facts the owner gave (where + what), e.g. "黎黄陂路手工竹编 / Lihuangpi Road Handmade Bamboo Weaving". "owner" = the owner's name or how they call themselves, exactly as said (e.g. "老陈" / "Lao Chen"); if they gave no name, "owner" is {"zh":"","en":""} and no text may mention a person's name. NEVER invent or guess a name, nickname, title (e.g. 师傅/Master) or brand. Romanise Chinese names with pinyin. "tagline" = one plain sentence saying what the stall sells. "about" = 1-2 plain sentences from the owner's words. "notes" = other facts the owner said (custom orders, lettering, how long it takes, etc.). Product "desc" = one short factual line built ONLY from what the owner said that applies to that product (e.g. if the owner said everything is hand-woven bamboo, "手工竹编" / "Handmade bamboo weaving"; a count like "两个15元" -> "两个一份" / "Sold as a pair"); "" if nothing applies.`;
+"name" = the stall's name. If the owner gave a stall name, use it. Otherwise build a plain name ONLY from facts the owner gave: the owner's name if they said it + what they sell (pattern {"zh":"<名字>的<卖什么>摊","en":"<Name>'s <What> Stall"}); with no name, where + what (e.g. {"zh":"黎黄陂路手工竹编","en":"Lihuangpi Road Handmade Bamboo Weaving"}). Each language goes in its own field: "zh" holds only Chinese, "en" only English. "owner" = the owner's name or how they call themselves, exactly as said (e.g. "老陈" / "Lao Chen"); if they gave no name, "owner" is {"zh":"","en":""} and no text may mention a person's name. NEVER invent or guess a name, nickname, title (e.g. 师傅/Master) or brand. Romanise Chinese names with pinyin. "tagline" = one plain sentence saying what the stall sells. "about" = 1-2 plain sentences from the owner's words. "notes" = other facts the owner said (custom orders, lettering, how long it takes, etc.). Product "desc" = one short factual line built ONLY from what the owner said that applies to that product; if the owner said something true of everything they sell (e.g. "手工竹编", "自己缝的牛皮"), put it in every product's desc (e.g. if the owner said everything is hand-woven bamboo, "手工竹编" / "Handmade bamboo weaving"; a count like "两个15元" -> "两个一份" / "Sold as a pair"); "" if nothing applies.`;
 
-const bi = (v: any): Bi => ({ zh: String(v?.zh ?? "").trim(), en: String(v?.en ?? "").trim() });
+// "zh" holds Chinese only: a model that writes "中文名 / English name" into zh gets the English part cut off.
+const bi = (v: any): Bi => {
+  let zh = String(v?.zh ?? "").trim();
+  const en = String(v?.en ?? "").trim();
+  const m = zh.match(/^(.*[\u3400-\u9fff].*?)\s+\/\s+[A-Za-z].*$/);
+  if (m && en && zh.endsWith(en)) zh = m[1].trim();
+  return { zh, en };
+};
 
 function normalize(d: any): Omit<Shop, "id" | "sentences" | "extraFacts" | "createdAt" | "genMs" | "liveMs" | "model" | "check"> {
   return {

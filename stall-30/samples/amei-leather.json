@@ -1,33 +1,33 @@
 {
   "name": {
-    "zh": "阿梅皮具",
-    "en": "A Mei's Leather Goods"
+    "zh": "阿梅的牛皮小物摊",
+    "en": "A-Mei's Leather Goods Stall"
   },
   "tagline": {
-    "zh": "阿梅卖手工缝的牛皮小物",
-    "en": "A Mei sells hand-stitched cowhide items"
+    "zh": "卖自己手工缝的牛皮小物",
+    "en": "Sells own handmade sewn leather goods"
   },
   "owner": {
     "zh": "阿梅",
-    "en": "A Mei"
+    "en": "A-Mei"
   },
   "about": {
     "zh": "阿梅在黎黄陂路市集17号摊位卖自己手工缝的牛皮小物。",
-    "en": "A Mei sells hand-stitched cowhide items at Stall 17, Lihuangpi Road Market."
+    "en": "A-Mei sells own handmade sewn leather goods at Lihuangpi Road Market Stall 17."
   },
   "category": "handmade",
   "emoji": "👜",
   "location": {
     "zh": "黎黄陂路市集17号摊位",
-    "en": "Stall 17, Lihuangpi Road Market"
+    "en": "Lihuangpi Road Market Stall 17"
   },
   "hours": {
-    "zh": "周五至周日 14:00-21:00（下雨天不出摊）",
-    "en": "Fri-Sun 14:00-21:00 (closed on rainy days)"
+    "zh": "每周五到周日下午两点到晚上九点（下雨天不出摊）",
+    "en": "Fri-Sun 14:00-21:00 (no stall on rainy days)"
   },
   "payment": {
-    "zh": "微信、支付宝",
-    "en": "WeChat, Alipay"
+    "zh": "微信支付宝",
+    "en": "WeChat Pay, Alipay"
   },
   "contact": {
     "zh": "",
@@ -45,8 +45,8 @@
         "en": "yuan"
       },
       "desc": {
-        "zh": "可以免费刻名字缩写",
-        "en": "Free name initial engraving"
+        "zh": "可以现场免费刻名字缩写",
+        "en": "Free on-site name initial engraving"
       },
       "emoji": "💳"
     },
@@ -61,8 +61,8 @@
         "en": "yuan"
       },
       "desc": {
-        "zh": "可以免费刻名字缩写",
-        "en": "Free name initial engraving"
+        "zh": "可以现场免费刻名字缩写",
+        "en": "Free on-site name initial engraving"
       },
       "emoji": "🔑"
     },
@@ -77,8 +77,8 @@
         "en": "yuan"
       },
       "desc": {
-        "zh": "可以免费刻名字缩写",
-        "en": "Free name initial engraving"
+        "zh": "可以现场免费刻名字缩写",
+        "en": "Free on-site name initial engraving"
       },
       "emoji": "👛"
     }
@@ -94,16 +94,27 @@
     "卡包38块，钥匙扣25块，零钱包45块，都可以现场免费刻名字缩写。",
     "每周五到周日下午两点到晚上九点出摊，微信支付宝都行，下雨天不出摊。"
   ],
-  "genMs": 3265,
+  "genMs": 7504,
   "model": "grok-4.20-0309-non-reasoning",
   "check": {
     "passed": true,
-    "attempts": 1,
-    "removed": []
+    "attempts": 2,
+    "removed": [],
+    "firstDraft": [
+      {
+        "kind": "claim",
+        "term": "gender (he/she)",
+        "field": "about.en",
+        "text": ""
+      }
+    ],
+    "ownerBoasts": [
+      "最"
+    ]
   },
   "id": "amei-leather",
   "extraFacts": [],
-  "createdAt": "2026-12-18T04:27:00.126Z",
-  "liveMs": 7928,
+  "createdAt": "2026-12-18T05:13:02.077Z",
+  "liveMs": 12177,
   "sample": true
 }

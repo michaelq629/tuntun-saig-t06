@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>一句话开店 · Stall Shop</title>
+<title>三句话开店 · 3-Sentence Shop</title>
 <link rel="stylesheet" href="/app.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏮%3C/text%3E%3C/svg%3E">
 </head>
@@ -14,26 +14,21 @@
   <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
 </div></header>
 <main class="wrap">
-  <h1 data-i="heroTitle"></h1>
+  <h1 class="hero-h" data-i="heroTitle"></h1>
   <p data-i="heroSub"></p>
-  <div class="steps3">
-    <div class="card"><b>🗣️</b><span data-i="step1"></span></div>
-    <div class="card"><b>✅</b><span data-i="step2"></span></div>
-    <div class="card"><b>📱</b><span data-i="step3"></span></div>
-  </div>
   <a class="btn primary big" href="/new" data-act="start" data-i="startCta"></a>
+  <p class="small how" data-i="how"></p>
 
   <h2 data-i="samplesTitle"></h2>
   <p class="small" data-i="samplesNote"></p>
   <div class="shoplist" id="samples"></div>
   <p class="tiny" data-i="liveExplain"></p>
 
-  <h2 data-i="moreTitle"></h2>
-  <div class="row">
-    <a class="btn" href="/sop" data-act="sop" data-i="linkSop"></a>
-    <a class="btn" href="/eval" data-act="eval" data-i="linkEval"></a>
-  </div>
-  <footer><p class="tiny" data-i="footerNote"></p></footer>
+  <footer class="foot">
+    <a href="/sop" data-act="sop" data-i="linkSop"></a>
+    <a href="/eval" data-act="eval" data-i="linkEval"></a>
+    <span class="tiny" data-i="footerNote"></span>
+  </footer>
 </main>
 <script src="/i18n.js"></script>
 <script>
@@ -41,13 +36,14 @@ const D = pageData();
 function render() {
   document.getElementById("samples").innerHTML = (D.samples || []).map((s) => `
     <a class="card shoplink" href="/s/${s.id}" data-act="sample">
-      <span class="em">${escHtml(s.emoji)}</span>
+      <span class="em" aria-hidden="true">${escHtml(s.emoji)}</span>
       <span class="meta">
         <h3>${escHtml(I18N.pick(s.name))}</h3>
         <span class="small">${escHtml(I18N.pick(s.tagline))}</span><br>
         <span class="pill">${s.products} ${t("productsCount")}</span>
         ${s.liveMs ? `<span class="pill ok">${t("liveIn")} ${fmtMs(s.liveMs)}</span>` : ""}
       </span>
+      <span class="chev" aria-hidden="true">›</span>
     </a>`).join("");
 }
 I18N.init();

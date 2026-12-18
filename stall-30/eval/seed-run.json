@@ -1,24 +1,5 @@
 [
   {
-    "slug": "amei-leather",
-    "lang": "zh",
-    "sentences": [
-      "我叫阿梅，在黎黄陂路市集17号摊位，卖自己手工缝的牛皮小物，我家皮具是整条街最好的。",
-      "卡包38块，钥匙扣25块，零钱包45块，都可以现场免费刻名字缩写。",
-      "每周五到周日下午两点到晚上九点出摊，微信支付宝都行，下雨天不出摊。"
-    ],
-    "wallMs": 9300,
-    "liveClock": "00:07",
-    "liveMs": 7928,
-    "genMs": 3265,
-    "model": "grok-4.20-0309-non-reasoning",
-    "removed": [],
-    "attempts": 1,
-    "typedAt": "40 ms/char",
-    "base": "https://stall-t06.besafr.app",
-    "at": "2026-12-18T04:27:01.459Z"
-  },
-  {
     "slug": "wangjie-mianwo",
     "lang": "zh",
     "sentences": [
@@ -26,16 +7,16 @@
       "面窝3块一个，糊米酒5块一碗，欢喜坨4块钱两个，都是今天现炸现煮的。",
       "周五到周日上午十点到晚上八点，五一和国庆也出摊，只收微信，可以打包带走。"
     ],
-    "wallMs": 8715,
-    "liveClock": "00:07",
-    "liveMs": 7569,
-    "genMs": 3029,
+    "wallMs": 9622,
+    "liveClock": "00:08",
+    "liveMs": 8520,
+    "genMs": 4078,
     "model": "grok-4.20-0309-non-reasoning",
     "removed": [],
     "attempts": 1,
     "typedAt": "40 ms/char",
     "base": "https://stall-t06.besafr.app",
-    "at": "2026-12-18T04:27:10.391Z"
+    "at": "2026-12-18T05:11:51.253Z"
   },
   {
     "slug": "laochen-vintage",
@@ -45,16 +26,16 @@
       "搪瓷杯每个60元，海鸥牌旧相机350元起，能不能用要当面试，旧明信片10元一张。",
       "一般周六周日下午一点到晚上八点在，现金微信都收，东西都是二手的，不退不换。"
     ],
-    "wallMs": 23220,
-    "liveClock": "00:21",
-    "liveMs": 21947,
-    "genMs": 7891,
+    "wallMs": 9666,
+    "liveClock": "00:08",
+    "liveMs": 8489,
+    "genMs": 3521,
     "model": "grok-4.20-0309-non-reasoning",
     "removed": [],
     "attempts": 1,
     "typedAt": "40 ms/char",
     "base": "https://stall-t06.besafr.app",
-    "at": "2026-12-18T04:27:33.849Z"
+    "at": "2026-12-18T05:12:01.106Z"
   },
   {
     "slug": "lin-prints",
@@ -64,16 +45,35 @@
       "A5 prints are 30 yuan, A3 prints 80 yuan, postcards 10 yuan each or 3 for 25.",
       "Open Friday to Sunday 3pm to 9pm, WeChat Pay or Alipay, and I can roll prints in a tube for travel."
     ],
-    "wallMs": 17053,
-    "liveClock": "00:15",
-    "liveMs": 15897,
-    "genMs": 2922,
+    "wallMs": 17740,
+    "liveClock": "00:16",
+    "liveMs": 16676,
+    "genMs": 3558,
     "model": "grok-4.20-0309-non-reasoning",
     "removed": [],
     "attempts": 1,
     "typedAt": "40 ms/char",
     "base": "https://stall-t06.besafr.app",
-    "at": "2026-12-18T04:27:54.449Z"
+    "at": "2026-12-18T05:12:19.156Z"
+  },
+  {
+    "slug": "amei-leather",
+    "lang": "zh",
+    "sentences": [
+      "我叫阿梅，在黎黄陂路市集17号摊位，卖自己手工缝的牛皮小物，我家皮具是整条街最好的。",
+      "卡包38块，钥匙扣25块，零钱包45块，都可以现场免费刻名字缩写。",
+      "每周五到周日下午两点到晚上九点出摊，微信支付宝都行，下雨天不出摊。"
+    ],
+    "wallMs": 13421,
+    "liveClock": "00:12",
+    "liveMs": 12177,
+    "genMs": 7504,
+    "model": "grok-4.20-0309-non-reasoning",
+    "removed": [],
+    "attempts": 2,
+    "typedAt": "40 ms/char",
+    "base": "https://stall-t06.besafr.app",
+    "at": "2026-12-18T05:13:03.229Z"
   },
   {
     "slug": "liu-sugar-painting",
@@ -83,15 +83,15 @@
       "十二生肖每个15元，龙和凤凰每个25元，也可以画名字，20元一个。",
       "每周五到周日下午三点到晚上九点，夏天太热就改成下午五点开始，扫码付款，小朋友可以自己转转盘选图案。"
     ],
-    "wallMs": 8887,
-    "liveClock": "00:07",
-    "liveMs": 7857,
-    "genMs": 3108,
+    "wallMs": 12507,
+    "liveClock": "00:11",
+    "liveMs": 11176,
+    "genMs": 6410,
     "model": "grok-4.20-0309-non-reasoning",
     "removed": [],
-    "attempts": 1,
+    "attempts": 2,
     "typedAt": "40 ms/char",
     "base": "https://stall-t06.besafr.app",
-    "at": "2026-12-18T04:28:03.502Z"
+    "at": "2026-12-18T05:13:17.224Z"
   }
 ]

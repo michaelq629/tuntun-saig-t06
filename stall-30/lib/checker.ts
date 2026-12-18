@@ -40,6 +40,8 @@ const CLAIMS: [string, string[], RegExp][] = [
   ["solid wood", ["实木", "红木", "紫檀", "黄花梨"], /\b(solid wood|rosewood|sandalwood|mahogany)\b/i],
   ["fresh today", ["现做", "现炸", "现烤", "现煮", "新鲜", "当天", "今天"], /\b(fresh\w*|made to order|same[- ]day|today)\b/i],
   ["limited", ["限量", "限定", "绝版"], /\b(limited|rare|one[- ]of[- ]a[- ]kind|out of print)\b/i],
+  ["title / honorific", ["师傅", "大师", "匠人", "传人", "名家"], /\b(master|craftsman|craftswoman|artisan|maestro)\b/i],
+  ["gender (he/she)", ["他", "她"], /\b(he|she|his|her|hers|him|himself|herself)\b/i],
 ];
 // Claim words in Chinese that are part of harmless words and must not count (e.g. 皮 in 调皮; 金 in 金额).
 const CLAIM_ZH_IGNORE = ["金额", "现金", "调皮", "皮肤", "资金", "黄金周", "年代感", "银行", "收银", "银联", "微信", "铜锣"];

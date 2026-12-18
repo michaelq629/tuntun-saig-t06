@@ -21,6 +21,7 @@ for (const lang of ["zh", "en"]) {
   const ctx = await browser.newContext({ ...devices["iPhone 13"], viewport: { width: 390, height: 844 }, locale: lang === "zh" ? "zh-CN" : "en-US", acceptDownloads: true });
   await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
   const page: Page = await ctx.newPage();
+  ctx.on("page", (p) => { if (p !== page) p.close().catch(() => {}); }); // source links open in a new tab; close it
   page.on("pageerror", (e) => fail(`[${lang}] pageerror ${e.message} @ ${page.url()}`));
   page.on("console", (m) => { if (m.type() === "error" && !/speech|audio|status of 404|ERR_ABORTED|net::ERR_FAILED/i.test(m.text())) fail(`[${lang}] console ${m.text()} @ ${page.url()}`); });
   page.on("response", (r) => { if (r.status() >= 500) fail(`[${lang}] HTTP ${r.status()} ${r.url()}`); });

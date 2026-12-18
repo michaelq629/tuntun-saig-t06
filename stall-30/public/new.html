@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>开店 · Open a shop</title>
+<title>开我的店 · Open my shop</title>
 <link rel="stylesheet" href="/app.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏮%3C/text%3E%3C/svg%3E">
 </head>
@@ -15,9 +15,10 @@
 </div></header>
 <main class="wrap">
   <h1 data-i="newTitle"></h1>
-  <div class="card timer" id="timer">
+  <p class="small" data-i="newIntro"></p>
+  <div class="timer" id="timer" title="">
     <span class="clock" id="clock">00:00</span>
-    <span><span class="pill" id="tstate" data-i="timerIdle"></span><br><span class="tiny" data-i="timerLabel"></span></span>
+    <span class="tiny"><span data-i="timerLabel"></span> · <span id="tstate" data-i="timerIdle"></span><br><span data-i="timerHow"></span></span>
   </div>
 
   <form id="form" class="stack" autocomplete="off" novalidate>
@@ -54,7 +55,7 @@
     </div>
   </form>
 
-  <section class="card hidden stack" id="result" aria-live="polite"></section>
+  <section class="hidden stack" id="result" aria-live="polite"></section>
 </main>
 <script src="/i18n.js"></script>
 <script>
@@ -107,6 +108,7 @@ $("example").addEventListener("click", () => {
 $("clear").addEventListener("click", () => {
   ids.forEach((i) => ($(i).value = "")); store.set("draft", null); resetTimer(); hideErr();
   $("result").classList.add("hidden"); $("progress").classList.add("hidden"); $("form").classList.remove("hidden");
+  document.querySelectorAll("[data-i=newTitle], [data-i=newIntro]").forEach((e) => e.classList.remove("hidden"));
   document.body.classList.add("has-composer");
 });
 
@@ -172,6 +174,7 @@ $("form").addEventListener("submit", async (ev) => {
     store.set("draft", null); store.set("startedAt", null);
     progress(false);
     $("form").classList.add("hidden");
+    document.querySelectorAll("[data-i=newTitle], [data-i=newIntro]").forEach((e) => e.classList.add("hidden"));
     document.body.classList.remove("has-composer");
     renderResult();
     // The result starts at the top of the screen: title, measured time and QR without scrolling.
@@ -190,25 +193,41 @@ function renderResult() {
   if (!result) return;
   const r = result, el = $("result");
   const removed = r.check.removed || [];
+  const boasts = r.check.ownerBoasts || [];
   el.innerHTML = `
-    <h2 style="margin-top:0">${t("liveTitle")}</h2>
-    <p><b>${t("measured")}: <span id="liveTime">${clock(r.liveMs)}</span></b>
+    <h1 style="margin-bottom:0">🎉 ${t("readyTitle")}</h1>
+    <p class="small" style="margin-top:4px"><b>${t("measured")} <span id="liveTime">${clock(r.liveMs)}</span></b>
       <span class="pill ${r.liveMs <= 600000 ? "ok" : "bad"}">${r.liveMs <= 600000 ? t("within10") : t("over10")}</span><br>
-      <span class="small">${t("genTime")}: ${(r.genMs / 1000).toFixed(1)}${t("sec")}</span></p>
-    <p class="tiny">${t("measuredExplain")}</p>
-    <p><span class="pill ok">${t("checkPassed")}</span></p>
-    ${removed.length ? `<p class="small">${t("checkRemoved")}:</p><ul class="small" id="removed">${removed.map((i) => `<li>${escHtml(i.field)}: “${escHtml(i.term)}” (${t("kind_" + i.kind)})</li>`).join("")}</ul>` : `<p class="small">${t("checkNone")}</p>`}
-    ${(r.check.ownerBoasts || []).length ? `<p class="small" id="boasts">${t("boastsKept")}: ${r.check.ownerBoasts.map((w) => `“${escHtml(w)}”`).join(" ")}</p>` : ""}
-    <p class="tiny">${t("ownerSaidDropped")}</p>
-    <img class="qr" src="/qr/${r.id}.svg" alt="QR" id="qrimg">
-    <p class="small" style="text-align:center;word-break:break-all" id="shopUrl">${escHtml(r.url)}</p>
-    <p class="tiny" style="text-align:center">${t("printHint")}</p>
-    <a class="btn primary big" href="${r.path}" data-act="open-shop">${t("openShop")}</a>
-    <div class="row">
-      <button type="button" id="copy">${t("copyLink")}</button>
-      <a class="btn" href="/qr/${r.id}.png" download="shop-${r.id}-qr.png" data-act="download">${t("downloadQr")}</a>
+      <span class="tiny">${t("measuredExplain")} ${(r.genMs / 1000).toFixed(1)} ${t("sec")}.</span></p>
+
+    <div class="card stack">
+      <h2 style="margin:0">${t("step1")}</h2>
+      <a class="btn primary big" href="${r.path}" data-act="open-shop">${t("step1btn")}</a>
     </div>
-    <a class="btn" href="${r.path}?owner=${r.ownerKey}" data-act="owner">${t("ownerPage")}</a>
+
+    <div class="card stack">
+      <h2 style="margin:0">${t("step2")}</h2>
+      <p class="small">${t("qrWhy")}</p>
+      <img class="qr big" src="/qr/${r.id}.svg" alt="QR" id="qrimg">
+      <p class="tiny" style="text-align:center;word-break:break-all" id="shopUrl">${escHtml(r.url)}</p>
+      <a class="btn primary big" href="/qr/${r.id}.png" download="shop-${r.id}-qr.png" data-act="download">${t("downloadQr")}</a>
+      <button type="button" id="copy">${t("copyLink")}</button>
+    </div>
+
+    <div class="card stack">
+      <h2 style="margin:0">${t("step3")}</h2>
+      <p class="small">${t("step3why")}</p>
+      <a class="btn big" href="${r.path}?ask=1" data-act="try-ask">${t("step3btn")}</a>
+    </div>
+
+    <div class="card stack note">
+      <p class="small">${t("ownerWhy")}</p>
+      <a class="btn" href="${r.path}?owner=${r.ownerKey}" data-act="owner">${t("ownerPage")}</a>
+    </div>
+
+    <p class="tiny">${t("checkNone")}</p>
+    ${boasts.length ? `<p class="tiny" id="boasts">${t("boastsKept")} ${boasts.map((w) => `“${escHtml(w)}”`).join(" ")}</p>` : ""}
+    ${removed.length ? `<p class="tiny" id="removed">${t("checkRemoved")} ${removed.map((i) => `“${escHtml(i.term)}”（${t("kind_" + i.kind)}）`).join(" ")}</p>` : ""}
     <button type="button" class="ghost" id="another">${t("another")}</button>`;
   el.classList.remove("hidden");
   $("copy").onclick = () => copyText(r.url);
