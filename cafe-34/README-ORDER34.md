@@ -48,3 +48,17 @@ The café opens 07:30–19:00, 7 days a week, about 30 days a month (assumption:
 | 3 Training | Week 2, 3 days | Manager attends 1 h | Two live practice sessions | 5 paid modules in their own way | Training records | Everyone clocks in and out once alone; manager exports the pay sheet |
 | 4 Pilot | Weeks 3–4, one pay period (≤15 days) | Weekly check | Fix issues, tune peaks | Work as usual, give feedback | Pilot report | Hours and pay match the manual calculation to the fen |
 | 5 Go-live and review | From week 5, monthly | 30-minute monthly review | Monthly gaps, coverage and hours report | Update hours monthly | Monthly report | Gaps fall month by month; pay settled within 15 days |
+
+## Bug hunt on the live site (`scripts/bughunt.ts`, 227/227 PASS, `docs/bughunt-output.txt`)
+It runs on https://cafe-t06.besafr.app, phone 390×844 and desktop, in zh and en. It covers the full staff and manager flows by click, voice and typed command, plus messy paths: double and triple clicks, refresh mid-request, Back and Forward, switching language, large text or person mid-flow, clocking in twice, clocking out with no clock-in, a shift across midnight, empty, garbage, 2000-character, emoji and HTML commands, offline and lost responses, and two tabs. It ends with 300 random clicks per language. Fixed bugs, each now a check:
+- reset worked from the internet;
+- an unknown action clocked a person in;
+- `null` bodies gave a 500;
+- double clicks sent duplicate actions and showed false errors;
+- a double-clicked Start could finish a module;
+- refresh forgot the person, language and tab;
+- the screen could stay stale after a reload mid-request or in a second tab;
+- empty commands did nothing;
+- long commands echoed a wall of text;
+- a shift started before midnight vanished from today's records;
+- a failed first load left an empty page.

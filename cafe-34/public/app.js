@@ -101,6 +101,7 @@ function render() {
   const activeId = document.activeElement?.id;
   document.documentElement.lang = ui.lang === "zh" ? "zh-CN" : "en";
   document.documentElement.classList.toggle("large", ui.large);
+  syncUrl();
   document.title = tr("pageTitle");
   document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = tr(el.dataset.t); });
   $("cafe-name").textContent = L(data.cafe.name);
@@ -127,6 +128,17 @@ function render() {
   $("panel-sop").innerHTML = renderSop();
   document.querySelectorAll("table.rtable").forEach(tableRoles);
   if (activeId && document.activeElement?.id !== activeId) $(activeId)?.focus();
+}
+
+function syncUrl() {
+  try {
+    const u = new URL(location.href);
+    u.searchParams.set("lang", ui.lang);
+    u.searchParams.set("me", ui.me);
+    u.searchParams.set("tab", ui.tab);
+    u.searchParams.set("large", ui.large ? "1" : "0");
+    if (u.href !== location.href) history.replaceState(null, "", u);
+  } catch { /* e.g. sandboxed frame */ }
 }
 
 function updateMic() {
@@ -193,7 +205,8 @@ function renderClock() {
   h += `<div class="card"><p class="big" id="clock-status">${esc(statusText(s))}</p><p>${esc(nextShiftText(s))}</p>
     <div class="row clock-btns"><button type="button" id="btn-clock-in" class="primary">${esc(tr("clockIn"))}</button>
     <button type="button" id="btn-clock-out">${esc(tr("clockOut"))}</button></div></div>`;
-  const todays = data.entries.filter((e) => e.staffId === s.id && shanghaiDate(Date.parse(e.start)) === data.today.date);
+  const today = shanghaiDate(Date.now());
+  const todays = data.entries.filter((e) => e.staffId === s.id && (!e.end || shanghaiDate(Date.parse(e.start)) === today || shanghaiDate(Date.parse(e.end)) === today));
   h += `<h3>${esc(tr("todayRecords"))}</h3><p class="muted">${esc(tr("recWhy"))}</p>`;
   if (!todays.length) h += `<p>${esc(tr("noRecords"))}</p>`;
   else {
@@ -337,10 +350,19 @@ function announce(msg, isError = false) {
 }
 
 // ---------- actions ----------
+let busy = false;
+async function post(path, body) {
+  if (busy) return null;
+  busy = true;
+  try { return await api(path, body); } finally { busy = false; }
+}
+let lastJson = "";
 async function api(path, body) {
   try {
     const r = await fetch(path, { method: body ? "POST" : "GET", headers: { "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
-    return await r.json();
+    const j = await r.json();
+    if (!body && j.staff) lastJson = JSON.stringify(j);
+    return j;
   } catch {
     return { ok: false, code: "network" };
   }
@@ -349,8 +371,10 @@ async function api(path, body) {
 const errText = (code) => (code === "network" ? tr("network") : t(ui.lang, `err_${code}`) !== `err_${code}` ? tr(`err_${code}`) : tr("err_server_error"));
 
 async function clock(action) {
-  const j = await api("/api/clock", { staffId: ui.me, action });
-  if (j.data) { data = j.data; render(); }
+  const j = await post("/api/clock", { staffId: ui.me, action });
+  if (!j) return null;
+  if (j.data) { data = j.data; lastJson = JSON.stringify(j.data); render(); }
+  if (!j.ok && j.code === "network") refreshSoon();
   if (!j.ok) return { msg: errText(j.code), error: true };
   const e = j.entry;
   if (action === "in") {
@@ -362,8 +386,9 @@ async function clock(action) {
 }
 
 async function training(moduleId, action) {
-  const j = await api("/api/training", { staffId: ui.me, moduleId, action });
-  if (j.data) { data = j.data; render(); }
+  const j = await post("/api/training", { staffId: ui.me, moduleId, action });
+  if (!j) return null;
+  if (j.data) { data = j.data; lastJson = JSON.stringify(j.data); render(); }
   if (!j.ok) return { msg: errText(j.code), error: true };
   if (action === "start") return { msg: tr("started", { module: moduleName(moduleId) }) };
   return { msg: tr("finished", { module: moduleName(moduleId), dur: fmtDur(Math.round((Date.parse(j.entry.end) - Date.parse(j.entry.start)) / 60000)) }) };
@@ -398,19 +423,26 @@ async function doAction(action) {
 
 async function run(text, source) {
   const said = String(text ?? "").trim().replace(/[。.!！?？]+$/u, "");
-  if (!said) return;
+  if (!said) {
+    if (source === "voice") return announce(tr("voiceNoSpeech"), true);
+    $("cmd").focus();
+    return announce(tr("emptyCmd"), true);
+  }
+  const shown = [...said].length > 40 ? `${[...said].slice(0, 40).join("")}…` : said;
   const action = parseCommand(said);
-  const heard = source === "voice" ? `${tr("heard", { text: said })} ` : "";
-  if (!action) return announce(heard + tr("unknownCmd", { text: said }), true);
-  const { msg, error } = await doAction(action);
-  announce(heard + msg, !!error);
+  const heard = source === "voice" ? `${tr("heard", { text: shown })} ` : "";
+  if (!action) return announce(heard + tr("unknownCmd", { text: shown }), true);
+  const r = await doAction(action);
+  if (!r) return; // the same action is already on its way
+  announce(heard + r.msg, !!r.error);
 }
 
 // ---------- voice (Web Speech API) ----------
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let audio = null;
 function earcon() {
   try {
-    const ctx = new AudioContext();
+    const ctx = (audio ??= new AudioContext());
     const o = ctx.createOscillator();
     const g = ctx.createGain();
     o.frequency.value = 880;
@@ -452,11 +484,14 @@ window.__cafe34 = { simulateSpeech: (text) => handleSpeech([text]), parseCommand
 
 // ---------- events ----------
 function wire() {
-  $("lang-btn").addEventListener("click", () => { setLang(ui.lang === "zh" ? "en" : "zh"); announce(tr("langSwitched")); });
-  $("large-btn").addEventListener("click", () => { setLarge(!ui.large); announce(tr(ui.large ? "largeOn" : "largeOff")); });
+  $("lang-btn").addEventListener("click", (e) => {
+    if (e.detail > 1) return; setLang(ui.lang === "zh" ? "en" : "zh"); announce(tr("langSwitched")); });
+  $("large-btn").addEventListener("click", (e) => {
+    if (e.detail > 1) return; setLarge(!ui.large); announce(tr(ui.large ? "largeOn" : "largeOff")); });
   $("speak-box").addEventListener("change", (e) => { ui.speak = e.target.checked; store.set("speak", ui.speak ? "1" : "0"); });
   $("me").addEventListener("change", (e) => { ui.me = e.target.value; store.set("me", ui.me); render(); announce(tr("nowShowing", { name: L(meStaff().name) })); });
-  $("mic-btn").addEventListener("click", toggleVoice);
+  $("mic-btn").addEventListener("click", (e) => { if (e.detail <= 1) toggleVoice(); });
+  $("cmd-go").addEventListener("click", (e) => { if (e.detail > 1) e.preventDefault(); });
   // Skip links: move focus to the target, not only the scroll position.
   document.querySelectorAll("a.skip").forEach((a) => a.addEventListener("click", (e) => {
     const target = $(a.getAttribute("href").slice(1));
@@ -488,14 +523,15 @@ function wire() {
 
   $("main").addEventListener("click", async (e) => {
     const b = e.target.closest("button");
-    if (!b) return;
+    if (!b || e.detail > 1) return;
     let r = null;
     if (b.id === "btn-clock-in") r = await clock("in");
     else if (b.id === "btn-clock-out") r = await clock("out");
     else if (b.dataset.module) r = await training(b.dataset.module, b.dataset.action);
     else if (b.id === "btn-rebuild") {
-      const j = await api("/api/schedule/rebuild", {});
-      if (j.data) { data = j.data; render(); }
+      const j = await post("/api/schedule/rebuild", {});
+      if (!j) return;
+      if (j.data) { data = j.data; lastJson = JSON.stringify(j.data); render(); }
       r = j.ok ? { msg: tr("rebuilt", { n: data.schedule.shifts.length, gaps: data.schedule.gaps.length }) } : { msg: errText(j.code), error: true };
     }
     if (r) announce(r.msg, !!r.error);
@@ -503,11 +539,30 @@ function wire() {
 
   // Keep "worked so far" current without re-rendering the page under a screen reader.
   setInterval(() => { const el = $("clock-status"); if (el && data) el.textContent = statusText(); }, 30_000);
+  // Pick up changes made elsewhere (another tab, a lost response): re-render only when the data really changed.
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+  window.addEventListener("focus", refresh);
+  window.addEventListener("online", refresh);
+  setInterval(refresh, 10_000);
 }
 
-async function start() {
+async function refresh() {
+  if (busy || !data) return;
+  const before = lastJson;
   const j = await api("/api/bootstrap");
-  if (!j.staff) { announce(tr("network"), true); return; }
+  if (j.staff && lastJson !== before) { data = j; render(); }
+}
+function refreshSoon() { setTimeout(refresh, 1500); }
+
+async function start() {
+  let j = await api("/api/bootstrap");
+  // No connection on first load: say so and keep retrying, so the page never stays empty.
+  while (!j.staff) {
+    announce(tr("reconnecting"), true);
+    await new Promise((ok) => setTimeout(ok, 3000));
+    j = await api("/api/bootstrap");
+  }
+  $("alert").textContent = "";
   data = j;
   if (!data.staff.some((s) => s.id === ui.me)) ui.me = data.staff[0].id;
   wire();

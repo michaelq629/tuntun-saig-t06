@@ -63,6 +63,8 @@ export const DICT = {
     largeOff: "已恢复正常字体。",
     langSwitched: "已切换到中文。",
     network: "网络出错，请再试一次。",
+    reconnecting: "连不上服务器，正在重试……",
+    emptyCmd: "请先输入指令，例如：上班打卡、查看我的排班、帮助。",
     // days
     mon: "周一", tue: "周二", wed: "周三", thu: "周四", fri: "周五", sat: "周六", sun: "周日",
     today: "今天",
@@ -238,6 +240,8 @@ export const DICT = {
     largeOff: "Normal text size.",
     langSwitched: "Switched to English.",
     network: "Network problem. Please try again.",
+    reconnecting: "Can't reach the server. Trying again…",
+    emptyCmd: "Type a command first, for example: clock in, show my shifts, help.",
     mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat", sun: "Sun",
     today: "today",
     dur: "{h} h {m} min",

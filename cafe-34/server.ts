@@ -58,6 +58,13 @@ function save(st: State) {
 let state = load();
 
 function bootstrap() {
+  // A new week started since the schedule was built: build this week's schedule (time records are kept).
+  const monday = today().monday;
+  if (monday !== state.monday) {
+    state.monday = monday;
+    Object.assign(state, buildSchedule(staffNow(state), cafe, monday), { builtAt: new Date().toISOString() });
+    save(state);
+  }
   const staff = staffNow(state);
   const pay = paySheet(staff, state.entries);
   const plan = plannedHours(staff, state.shifts);
@@ -118,6 +125,10 @@ const server = createServer(async (req, res) => {
       if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) return send(res, 403, { ok: false, code: "forbidden" });
       let body: Record<string, string>;
       try { body = await readJson(req); } catch { return send(res, 400, { ok: false, code: "bad_request" }); }
+      // Only a plain object with known values gets through; anything else is a bad request, never a 500 or a guess.
+      if (!body || typeof body !== "object" || Array.isArray(body)) return send(res, 400, { ok: false, code: "bad_request" });
+      const allowed: Record<string, string[]> = { "/api/clock": ["in", "out"], "/api/training": ["start", "finish"] };
+      if (allowed[path] && (typeof body.staffId !== "string" || !allowed[path].includes(body.action))) return send(res, 400, { ok: false, code: "bad_request" });
       const staff = staffNow(state);
       const who = staff.find((s) => s.id === body.staffId);
       const now = new Date();
@@ -135,7 +146,9 @@ const server = createServer(async (req, res) => {
         Object.assign(state, buildSchedule(staff, cafe, state.monday), { builtAt: now.toISOString() });
       } else if (path === "/api/reset") {
         // Restores the sample week. Only from this machine (the demo laptop), never over the network.
-        if (!["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req.socket.remoteAddress ?? "")) return send(res, 403, { ok: false, code: "forbidden" });
+        // The public tunnel also connects from 127.0.0.1, so any forwarding header means "from the internet".
+        const forwarded = ["x-forwarded-for", "cf-connecting-ip", "cf-ray", "forwarded", "x-real-ip"].some((h) => req.headers[h]);
+        if (forwarded || !["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req.socket.remoteAddress ?? "")) return send(res, 403, { ok: false, code: "forbidden" });
         state = seed();
       } else return send(res, 404, { ok: false, code: "not_found" });
 

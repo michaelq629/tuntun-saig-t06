@@ -12,13 +12,13 @@ PASS first Tab lands on the skip link
 PASS Tab reaches the tab list (10 presses)
 PASS ArrowRight moves to the Time clock tab and shows its panel
 PASS Tab moves into the panel, onto Clock in
-PASS Enter on Clock in: live region says  已上班打卡，时间 12:19。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS Enter on Clock in: live region says  已上班打卡，时间 12:42。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
 PASS focus stays on the button after the page updates
 PASS pressing Clock in again is refused politely in the alert region:  你已经上班打卡了。
-PASS Space on Clock out: live region says  已下班打卡，时间 12:19。本次工作 0 分钟。
+PASS Space on Clock out: live region says  已下班打卡，时间 12:42。本次工作 0 分钟。
 PASS voice 查看我的排班 opens My shifts and moves focus to its heading  听到：“查看我的排班”。 本周没有接下来的班次。 本周共 4 个班，13 小时 30 分，预计工资 ¥432.00。
-PASS voice 上班打卡 clocks in  听到：“上班打卡”。 已上班打卡，时间 12:19。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
-PASS voice 下班打卡 clocks out  听到：“下班打卡”。 已下班打卡，时间 12:19。本次工作 0 分钟。
+PASS voice 上班打卡 clocks in  听到：“上班打卡”。 已上班打卡，时间 12:42。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS voice 下班打卡 clocks out  听到：“下班打卡”。 已下班打卡，时间 12:42。本次工作 0 分钟。
 PASS a question (明天几点上班) answers the next shift and does not clock in  听到：“明天几点上班”。 本周没有接下来的班次。
 PASS unknown speech gets a helpful message  听到：“唱首歌”。 没有找到指令“唱首歌”。可以说：查看我的排班、上班打卡、下班打卡、培训、工资、帮助。
 PASS typed fallback 工资 opens Hours and pay  林晓雨：已记录 13 小时 34 分，应发 ¥434.13。本周已排 13 小时 30 分。
@@ -68,8 +68,8 @@ PASS [zh] an unknown command gets a message in this language  没有找到指令
 PASS [zh] "我是" picker switches to another person  当前显示：林晓雨。
 PASS [zh] mic button: listens in zh-CN, hears "查看我的排班", opens My shifts  听到：“查看我的排班”。 本周没有接下来的班次。 本周共 0 个班，0 分钟，预计工资 ¥0.00。
 PASS [zh] mic button returns to its resting label after listening
-PASS [zh] mic button: "上班打卡"  听到：“上班打卡”。 已上班打卡，时间 12:19。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
-PASS [zh] mic button: "下班打卡"  听到：“下班打卡”。 已下班打卡，时间 12:19。本次工作 0 分钟。
+PASS [zh] mic button: "上班打卡"  听到：“上班打卡”。 已上班打卡，时间 12:42。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS [zh] mic button: "下班打卡"  听到：“下班打卡”。 已下班打卡，时间 12:42。本次工作 0 分钟。
 PASS [zh] mic button, speech error "network": explained in Chinese  连不上语音识别服务（Chrome 的语音识别需要访问谷歌服务）。请在“输入指令”框里输入，或换用 Edge、Safari。
 PASS [zh] mic button, speech error "not-allowed": explained in Chinese  麦克风权限没有打开。请在浏览器设置里允许麦克风，或在“输入指令”框里输入。
 PASS [zh] mic button, speech error "no-speech": explained in Chinese  没有听到声音。请再按一次“语音指令”，或在“输入指令”框里输入。
@@ -84,9 +84,9 @@ PASS [zh] tab "全部排班" opens only its own panel  全部排班
 PASS [zh] tab "工时与工资" opens only its own panel  工时与工资
 PASS [zh] tab "假设与说明" opens only its own panel  假设与数字说明
 PASS [zh] tab "实施流程" opens only its own panel  实施流程（给咖啡馆老板）
-PASS [zh] "上班打卡": status and today's records update; time outside the schedule is marked  已上班打卡，时间 12:19。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS [zh] "上班打卡": status and today's records update; time outside the schedule is marked  已上班打卡，时间 12:42。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
 PASS [zh] "上班打卡" again is refused  你已经上班打卡了。
-PASS [zh] "下班打卡": status shows not clocked in  已下班打卡，时间 12:19。本次工作 0 分钟。
+PASS [zh] "下班打卡": status shows not clocked in  已下班打卡，时间 12:42。本次工作 0 分钟。
 PASS [zh] "下班打卡" again is refused  你还没有上班打卡。
 PASS [zh] with the network down, Clock in says so  网络出错，请再试一次。
 PASS [zh] the intro names "开始学习" and that button is on screen
@@ -132,8 +132,8 @@ PASS [en] an unknown command gets a message in this language  No command matches
 PASS [en] "I am" picker switches to another person  Now showing: Lin Xiaoyu.
 PASS [en] mic button: listens in en-US, hears "show my shifts", opens My shifts  Heard: “show my shifts”. No more shifts this week. This week: 0 shifts, 0 min, expected pay ¥0.00.
 PASS [en] mic button returns to its resting label after listening
-PASS [en] mic button: "clock in"  Heard: “clock in”. Clocked in at 12:20. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
-PASS [en] mic button: "clock out"  Heard: “clock out”. Clocked out at 12:20. This session: 0 min.
+PASS [en] mic button: "clock in"  Heard: “clock in”. Clocked in at 12:43. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
+PASS [en] mic button: "clock out"  Heard: “clock out”. Clocked out at 12:43. This session: 0 min.
 PASS [en] mic button, speech error "network": explained in English  Couldn't reach the speech service (Chrome's recognition needs Google's servers). Type in the “Type a command” box, or try Edge or Safari.
 PASS [en] mic button, speech error "not-allowed": explained in English  Microphone access is off. Allow the microphone in your browser settings, or type in the “Type a command” box.
 PASS [en] mic button, speech error "no-speech": explained in English  No speech heard. Press “Voice command” again, or type in the “Type a command” box.
@@ -148,9 +148,9 @@ PASS [en] tab "Team schedule" opens only its own panel  Team schedule
 PASS [en] tab "Hours and pay" opens only its own panel  Hours and pay
 PASS [en] tab "Assumptions" opens only its own panel  Assumptions and how the numbers work
 PASS [en] tab "Rollout SOP" opens only its own panel  Rollout SOP (for the café owner)
-PASS [en] "Clock in": status and today's records update; time outside the schedule is marked  Clocked in at 12:20. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
+PASS [en] "Clock in": status and today's records update; time outside the schedule is marked  Clocked in at 12:43. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
 PASS [en] "Clock in" again is refused  You're already clocked in.
-PASS [en] "Clock out": status shows not clocked in  Clocked out at 12:20. This session: 0 min.
+PASS [en] "Clock out": status shows not clocked in  Clocked out at 12:43. This session: 0 min.
 PASS [en] "Clock out" again is refused  You haven't clocked in yet.
 PASS [en] with the network down, Clock in says so  Network problem. Please try again.
 PASS [en] the intro names "Start" and that button is on screen
