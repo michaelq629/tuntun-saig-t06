@@ -15,6 +15,19 @@
 | **(c) Mark印 card page** | `/c/<128-bit random token>`: one link per card, mobile-first and server-rendered, so it works without JS. The card face uses NFC card (ID-1) proportions, with a cinnabar seal, the sealed and opening dates, and a number. The owner can tap "Write to NFC card" (Web NFC on Android Chrome) or copy the link into an NFC app. |
 | **(d) Save only after confirmation** | Nothing is saved for good before confirmation: the draft is kept encrypted for up to 2 hours (AES-256-GCM, with the key only in your browser) so a dropped connection doesn't lose it, then deleted on sealing or expiry. Saving needs the "I've read this letter" tick plus a 4–8 digit PIN, and the server itself refuses anything without `confirm === true` (400). Once sealed, the chat is discarded; only the letter is stored. |
 
+## New: tour, choices, organiser dashboard (rules 12–16)
+
+- **Guided tour:** a 6-step tour opens on the first visit, with a spotlight on exactly where to tap. It runs on built-in sample answers, with no typing, all the way to the card page. It can be skipped, and "Show me how" (top right, or in the footer) replays it.
+- **Say what they'll get, then let them choose:** after the chat, the page says what they'll get (a letter in their own words, one picture, and an NFC card page). Then they choose the **picture** (AI picture / Mark印 illustration, no AI), the **tone** (plain / warm / playful) and the **length** (short / medium), with defaults picked. The AI picture style (watercolour / ink wash / woodcut) is under More options. After the draft, "Change choices" rewrites it without redoing the chat.
+- **Organiser dashboard `/admin`:** behind an organiser PIN (env `CAPSULE_ADMIN_PIN`; the demo default is **2033**, change it for a real event).
+  - Headline numbers: letters sealed, average time to seal, share that chose an AI picture, NFC cards written on the page, public vs private, estimated cost. Each says in one line how it is worked out.
+  - Below them: per-day and per-hour tables (click a date for its hours), date and tutorial filters, and an Excel export.
+  - **Red line:** the dashboard reads only an anonymised events log and never opens a card. No letter text, title, picture, name or PIN can appear, and a test checks this.
+  - Five wrong PINs from one source lock that source for 15 minutes without locking anyone else out.
+- **Excel export:** "Summary" first, then "Per hour", then "Events (anonymised)" last. Each has a frozen header, set column widths, number and time formats and light banding. Cells hold values only, no formulas.
+- **Mac:** at 1440×900 the intro, draft, card, SOP and dashboard use two columns or a wider layout; phones stay single-column. Screenshots exist at both sizes (`screenshots/*-mac.png`).
+- Numbers on the pages are explained in words, never as formulas.
+
 ## Red line: visible only to its owner
 
 - The card link is a 128-bit random token, served with `noindex`, `no-store` and `no-referrer`, and nothing lists it.
@@ -35,17 +48,17 @@ The drafter must reuse your exact phrases, may only use what you said, and ends 
 | Picture (Grok `grok-imagine-image`, loads while you read) | 3.9 s | 4.8 s |
 | Total system time (plus about 2 min of human typing) | 55.6 s | 31.2 s |
 | Stranger | no letter, picture 403 | same |
-| Every control | `node capsule-33/buttons.ts`: 163/163 checks in zh + en (135 clicks + 28 language audits) | |
+| Every control | `node capsule-33/buttons.ts`: 223/223 checks in zh + en (187 clicks + 36 language audits, including the tour, choices, rewrite, dashboard and export) | |
 
 Before this change, a Grok letter was 93% pasted answers. Claude now restructures it ("可一忙起来，这一阵就没完过" / "once I'm busy, 'this stretch' never ends") and keeps only the key phrases word for word.
 
 ## Event load and cost per letter (technical, for judges)
 
-- Stations: 8 phones/tablets [assumption]; each person holds a station for about 5 min [assumption] = the 3-min letter flow (target, see 3:00 below) + about 1 min writing the card + about 1 min changeover → 12 people per station per hour
+- Stations: 8 phones/tablets [assumption]; each person holds a station for about 5 min [assumption]: the 3-min letter flow (target), about 1 min writing the card and about 1 min changeover, so 12 people per station per hour
 - An 8-hour event (10:00–18:00) [assumption]; the opening hour and the Guinness count hour at full use (96/hour), the other 6 hours at 50% [assumption] → about 480 letters a day
 - Peak load: 96 letters/hour ≈ 1.6/min; a letter takes 20–45 s (measured) → 0.5–1.2 running on average; provision 4
 - Letter model: $0.20 ≈ ¥1 [measured estimate: the total_cost_usd the local Claude CLI reported for one real letter, at API prices, not an invoice; mostly the CLI's own context. The CLI is for demos and tests only; a real event would call the API directly, expected to cost less; re-measure before quoting]
-- Chat model: 3 turns × (~300 in + 30 out tokens) × $1.25/$2.50 per M ≈ $0.0014 (Grok `grok-4.20-0309-non-reasoning` published price)
+- Chat model: about $0.0014: three turns of about 300 input and 30 output tokens each, at $1.25 per million input and $2.50 per million output tokens (Grok `grok-4.20-0309-non-reasoning` published price)
 - Picture model: $0.02 ≈ ¥0.14 [xAI's published price for grok-imagine-image, docs.x.ai, checked Dec 2026]
 - Per letter ≈ $0.22; a 480-letter day ≈ $107.02 ≈ ¥771; worst case (every letter redrafted once) $203.78 ≈ ¥1467 [exchange rate 7.2 is an assumption]
 - Electricity: not applicable. All models are cloud APIs, with no self-hosted GPU.

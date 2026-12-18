@@ -276,7 +276,11 @@ test("organiser dashboard: PIN-protected, counts only, never any letter content;
     assert.equal((await fetch(B + "/admin/export.xlsx")).status, 401, "export needs the PIN");
     const wrong = await fetch(B + "/admin/login", { method: "POST", body: new URLSearchParams({ pin: "0000", lang: "zh" }), redirect: "manual" });
     assert.match(wrong.headers.get("location")!, /e=wrong/);
-    const ok = await fetch(B + "/admin/login", { method: "POST", body: new URLSearchParams({ pin: "4321", lang: "zh" }), redirect: "manual" });
+    // 5 wrong PINs from one client lock that client only, not the organiser elsewhere
+    const tryPin = (pin: string, ip: string) => fetch(B + "/admin/login", { method: "POST", headers: { "cf-connecting-ip": ip }, body: new URLSearchParams({ pin, lang: "zh" }), redirect: "manual" });
+    for (let k = 0; k < 5; k++) await tryPin("1111", "203.0.113.9");
+    assert.match((await tryPin("4321", "203.0.113.9")).headers.get("location")!, /e=locked/, "attacker locked out");
+    const ok = await tryPin("4321", "198.51.100.7");
     const cookie = ok.headers.get("set-cookie")!.split(";")[0];
     assert.match(ok.headers.get("set-cookie")!, /HttpOnly/);
 

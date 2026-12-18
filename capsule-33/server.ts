@@ -43,9 +43,13 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
   const store = new Store(opts.dataDir);
   const events = new Events(join(opts.dataDir, "events.jsonl")); // anonymised: no letter content, ever
   const ref = (id: string) => sha256("ref:" + id).slice(0, 10); // a card reference that reveals nothing
-  const ADMIN_PIN = process.env.CAPSULE_ADMIN_PIN ?? "2033"; // demo default, documented in the README
+  const ADMIN_PIN = process.env.CAPSULE_ADMIN_PIN ?? "2033"; // demo default (the README says so); set CAPSULE_ADMIN_PIN for a real event
+  if (!process.env.CAPSULE_ADMIN_PIN && !opts.quiet) console.warn("[capsule] /admin uses the demo organiser PIN; set CAPSULE_ADMIN_PIN for a real event");
   const adminSessions = new Map<string, number>(); // token → expiry
-  let adminFails = { n: 0, until: 0 };
+  // wrong organiser PINs are counted per client (behind the tunnel every request comes from localhost, so use
+  // Cloudflare's client address); one stranger can't lock the organiser out
+  const adminFails = new Map<string, { n: number; until: number }>();
+  const clientOf = (req: IncomingMessage) => String(req.headers["cf-connecting-ip"] ?? req.headers["x-forwarded-for"] ?? req.socket.remoteAddress ?? "?").split(",")[0].trim();
   const drafts = new Map<string, Draft>();
   const draftDir = join(opts.dataDir, "drafts");
   mkdirSync(draftDir, { recursive: true });
@@ -121,15 +125,18 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
       if (m === "POST" && p === "/admin/login") {
         const form = new URLSearchParams(await body(req));
         const lang = pickLang(form.get("lang"), alang);
-        if (adminFails.until > Date.now()) return redirect(res, `/admin?lang=${lang}&e=locked`);
+        const who = clientOf(req);
+        const fail = adminFails.get(who) ?? { n: 0, until: 0 };
+        if (fail.until > Date.now()) return redirect(res, `/admin?lang=${lang}&e=locked`);
         const pin = form.get("pin") ?? "";
         const a = Buffer.from(sha256(pin)), b2 = Buffer.from(sha256(ADMIN_PIN));
         if (!(a.length === b2.length && timingSafeEqual(a, b2))) {
-          adminFails.n++;
-          if (adminFails.n >= 5) adminFails = { n: 0, until: Date.now() + 15 * 60_000 };
-          return redirect(res, `/admin?lang=${lang}&e=${adminFails.until > Date.now() ? "locked" : "wrong"}`);
+          fail.n++;
+          if (fail.n >= 5) Object.assign(fail, { n: 0, until: Date.now() + 15 * 60_000 });
+          adminFails.set(who, fail);
+          return redirect(res, `/admin?lang=${lang}&e=${fail.until > Date.now() ? "locked" : "wrong"}`);
         }
-        adminFails = { n: 0, until: 0 };
+        adminFails.delete(who);
         const t = newToken(32);
         adminSessions.set(t, Date.now() + 8 * 3600_000);
         res.setHeader("Set-Cookie", `mk_admin=${t}; Path=/admin; Max-Age=${8 * 3600}; HttpOnly; SameSite=Lax${isHttps(req) ? "; Secure" : ""}`);

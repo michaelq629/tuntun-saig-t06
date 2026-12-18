@@ -20,7 +20,7 @@
     },
     {
       "role": "ai",
-      "text": "Teaching Lily to code before university starts.\nWhat would you like to ask your future self? Or what do you hope they still have?"
+      "text": "Teaching Lily to code before university.\nWhat would you like to ask your future self? Or what do you hope they still have?"
     },
     {
       "role": "me",
@@ -28,7 +28,7 @@
     },
     {
       "role": "ai",
-      "text": "Kept the promise to Lily, still building for the fun of it.\nLast one: is there one sentence you most want to read when you open this in ten years?"
+      "text": "Kept the promise to Lily, still building for the fun.\nLast one: is there one sentence you most want to read when you open this in ten years?"
     },
     {
       "role": "me",
@@ -40,30 +40,32 @@
     }
   ],
   "draft": {
-    "title": "Stop Waiting for the Perfect Time",
-    "letter": "Dear me in 2036,\n\nThis letter is about a promise, and about not waiting to keep it.\n\nRight now \"I'm in a co-working space in Wuhan, my third coffee is going cold,\" and I'm fixing a bug at 2am. This is the life I'm making the promise from. My little sister Lily starts university next year, and \"I promised to teach her to code before she goes.\" Writing it here makes it harder to let slide.\n\nSo here's my straight question: \"Did you keep the promise to Lily?\" And are you \"still building things just because they're fun\"? I think those are really one question. Teaching her is just passing on the fun part.\n\nIf you're reading this, here's the one sentence I want you to see, and I'm telling it to myself tonight too: Stop waiting for the perfect time.",
+    "title": "Stop waiting for the perfect time",
+    "letter": "Dear me in 2036,\n\nThis letter is about a promise to Lily, and not waiting to keep it.\n\nTonight I'm in a co-working space in Wuhan, \"fixing a bug at 2am\" while \"my third coffee is going cold.\" That's me right now, still at it.\n\nBut the thing I can't let go of isn't the bug. \"My little sister Lily starts university next year,\" and \"I promised to teach her to code before she goes.\" It's what I do at 2am, but shared with her.\n\nSo here's my question: \"Did you keep the promise to Lily?\" And are you \"still building things just because they're fun\"? To me those are one question: is coding still fun enough to share?\n\nWhatever your answers are, here's the sentence I want you to read: Stop waiting for the perfect time.",
     "own": [
-      "I'm in a co-working space in Wuhan, my third coffee is going cold",
-      " and I'm fixing a bug at 2am. ",
-      ". My little sister Lily starts university next year",
+      "promise to Lily",
+      "I'm in a co-working space in Wuhan, ",
+      "fixing a bug at 2am",
+      "my third coffee is going cold",
+      "My little sister Lily starts university next year",
       "I promised to teach her to code before she goes.",
       "Did you keep the promise to Lily?",
       "still building things just because they're fun",
       " Stop waiting for the perfect time."
     ],
-    "meter": "43% your words",
+    "meter": "46% your words",
     "ai": true
   },
   "timing": {
-    "totalSec": 31.2,
+    "totalSec": 34.2,
     "modelWaitsMs": [
-      28,
-      448,
-      396,
-      464
+      39,
+      484,
+      426,
+      438
     ],
-    "draftMs": 19931,
-    "imageMs": 4828
+    "draftMs": 21465,
+    "imageMs": 4289
   },
   "cardUrl": "https://capsule-t06.besafr.app/c/<token>",
   "privacy": {
