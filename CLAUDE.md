@@ -10,6 +10,8 @@ We are building a narrow B2B agent for a hackathon. Every agent and subagent fol
 4. **Finish the core loop.** Keep going until it works. Do not stop at plans or half-finished code.
 5. **Simplest tools.** Web search, file read/write, HTTP, basic scripts. No heavy frameworks unless one is clearly needed.
 6. **Fix failures in place.** Paste the error, fix it, rerun, and keep iterating.
+7. **Every button works.** Every check clicks every button and link on every page and screen (including dialogs, staff/admin pages, and both languages) and proves each one does what it says. A screen that tells the user to tap something must show that button. No build is done until this passes.
+8. **Both languages, everywhere.** If a product is English/Chinese, every page, label, sheet, form, button, error message, source label and judge-facing doc exists in both languages, always. No English-only or Chinese-only page ships.
 
 ## Repo notes
 - Repo root is `app/`. Branch from `main`.
