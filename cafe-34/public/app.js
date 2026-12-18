@@ -73,9 +73,14 @@ function myPayText(s = meStaff()) {
   const p = data.schedule.plan.find((x) => x.staffId === s.id);
   return tr("myPay", { name: L(s.name), h: fmtDur(r.totalMinutes), pay: yuan(r.payFen), planned: fmtDur(p.minutes) });
 }
+function violationText(v) {
+  const who = v.staffId ? L(data.staff.find((s) => s.id === v.staffId)?.name) || v.staffId : "";
+  const parts = [tr(`rule_${v.rule}`), who, v.day ? tr(v.day) : "", v.start ? range(v.start, v.end) : "", v.station ? stationName(v.station) : "", v.minutes != null ? fmtDur(v.minutes) : ""];
+  return parts.filter(Boolean).join(tr("comma"));
+}
 function checkText() {
   const v = data.schedule.violations;
-  return v.length ? `${tr("checkBad", { n: v.length })} ${v.map((x) => `${x.rule} ${x.detail}`).join("; ")}` : tr("checkOk", { n: data.schedule.shifts.length });
+  return v.length ? `${tr("checkBad", { n: v.length })} ${v.map(violationText).join(ui.lang === "zh" ? "；" : "; ")}` : tr("checkOk", { n: data.schedule.shifts.length });
 }
 function trainingText(s = meStaff()) {
   return tr("trainingProgress", { done: data.cafe.modules.filter((m) => s.training.includes(m.id)).length, all: data.cafe.modules.length });
@@ -193,13 +198,14 @@ function renderTraining() {
   const s = meStaff();
   const open = openEntry(s);
   let h = `<h2 id="h-training" tabindex="-1">${esc(tr("trainingH"))}</h2>`;
-  h += `<p>${esc(tr("trainingIntro"))}</p><p class="big">${esc(trainingText(s))}</p><div class="modules">`;
+  const allDone = data.cafe.modules.every((m) => s.training.includes(m.id));
+  h += `<p id="training-intro">${esc(tr(allDone ? "allDone" : "trainingIntro"))}</p><p class="big" id="training-progress">${esc(trainingText(s))}</p><div class="modules">`;
   for (const m of data.cafe.modules) {
     const done = s.training.includes(m.id);
     const now = open?.kind === "training" && open.moduleId === m.id;
     const badge = done ? `<span class="badge done">${esc(tr("done"))}</span>` : now ? `<span class="badge now">${esc(tr("inTraining"))}</span>` : `<span class="badge todo">${esc(tr("notDone"))}</span>`;
     const uses = data.cafe.stations.filter((st) => st.requires.includes(m.id)).map((st) => L(st.name)).join(sep());
-    h += `<div class="card"><h3 id="mod-${m.id}">${esc(L(m.name))}</h3><p>${badge} <span class="muted">${esc(tr("aboutMin", { n: m.minutes }))}</span></p>
+    h += `<div class="card" id="card-${m.id}"><h3 id="mod-${m.id}">${esc(L(m.name))}</h3><p>${badge} <span class="muted">${esc(tr("aboutMin", { n: m.minutes }))}</span></p>
       <p class="muted">${esc(tr("unlocks", { list: uses }))}</p>`;
     if (!done) {
       const label = now ? tr("finish") : tr("start");
@@ -209,7 +215,7 @@ function renderTraining() {
   }
   h += `</div>`;
   const runs = data.cafe.stations.filter((st) => st.requires.every((m) => s.training.includes(m))).map((st) => L(st.name));
-  h += `<p class="big">${esc(runs.length ? tr("canRun", { list: runs.join(sep()) }) : tr("canRunNone"))}</p>`;
+  h += `<p class="big" id="can-run">${esc(runs.length ? tr("canRun", { list: runs.join(sep()) }) : tr("canRunNone"))}</p>`;
   if (s.training.length < data.cafe.modules.length) h += `<p class="muted">${esc(tr("rebuildHint"))}</p>`;
   return h;
 }
@@ -294,7 +300,8 @@ async function api(path, body) {
     return { ok: false, code: "network" };
   }
 }
-const errText = (code) => (code === "network" ? tr("network") : tr(`err_${code}`));
+// Any code without its own message falls back to the general server message, so no raw code ever shows.
+const errText = (code) => (code === "network" ? tr("network") : t(ui.lang, `err_${code}`) !== `err_${code}` ? tr(`err_${code}`) : tr("err_server_error"));
 
 async function clock(action) {
   const j = await api("/api/clock", { staffId: ui.me, action });
@@ -405,6 +412,14 @@ function wire() {
   $("speak-box").addEventListener("change", (e) => { ui.speak = e.target.checked; store.set("speak", ui.speak ? "1" : "0"); });
   $("me").addEventListener("change", (e) => { ui.me = e.target.value; store.set("me", ui.me); render(); announce(tr("nowShowing", { name: L(meStaff().name) })); });
   $("mic-btn").addEventListener("click", toggleVoice);
+  // Skip links: move focus to the target, not only the scroll position.
+  document.querySelectorAll("a.skip").forEach((a) => a.addEventListener("click", (e) => {
+    const target = $(a.getAttribute("href").slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.focus();
+    target.scrollIntoView({ block: "start" });
+  }));
   $("cmd-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const input = $("cmd");

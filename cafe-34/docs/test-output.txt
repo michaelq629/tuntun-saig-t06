@@ -2,112 +2,124 @@ TAP version 13
 # Subtest: pay sheet matches hand-checked numbers
 ok 1 - pay sheet matches hand-checked numbers
   ---
-  duration_ms: 0.985901
+  duration_ms: 1.722159
   type: 'test'
   ...
 # Subtest: rate with fen: 3 h 20 min at 31.00 = 103.33; 1 h at 27.50 = 27.50
 ok 2 - rate with fen: 3 h 20 min at 31.00 = 103.33; 1 h at 27.50 = 27.50
   ---
-  duration_ms: 0.128765
+  duration_ms: 0.248392
   type: 'test'
   ...
 # Subtest: clock in, clock out, then pay: 1 h 30 min at 30 = 45.00
 ok 3 - clock in, clock out, then pay: 1 h 30 min at 30 = 45.00
   ---
-  duration_ms: 0.384695
+  duration_ms: 0.703811
   type: 'test'
   ...
 # Subtest: training check-in records paid minutes and blocks a shift clock-in meanwhile
 ok 4 - training check-in records paid minutes and blocks a shift clock-in meanwhile
   ---
-  duration_ms: 0.207791
+  duration_ms: 0.403306
   type: 'test'
   ...
 #   checked 63 shifts for 20 staff: s01:3/0 s02:4/0 s03:4/0 s04:3/0 s05:3/0 s06:2/0 s07:4/0 s08:4/0 s09:2/0 s10:5/0 s11:4/0 s12:5/0 s13:2/0 s14:3/0 s15:0/0 s16:3/0 s17:4/0 s18:5/0 s19:3/0 s20:0/0
 # Subtest: sample data has 20 fictional staff, each with hours, a rate and a training status
 ok 5 - sample data has 20 fictional staff, each with hours, a rate and a training status
   ---
-  duration_ms: 0.600206
+  duration_ms: 1.080307
   type: 'test'
   ...
 # Subtest: every shift fits the person's available hours: 0 violations across all 20 staff
 ok 6 - every shift fits the person's available hours: 0 violations across all 20 staff
   ---
-  duration_ms: 1.019479
+  duration_ms: 1.86058
   type: 'test'
   ...
 # Subtest: the availability check is not a rubber stamp: it catches a planted bad shift
 ok 7 - the availability check is not a rubber stamp: it catches a planted bad shift
   ---
-  duration_ms: 0.336227
+  duration_ms: 0.646432
   type: 'test'
   ...
 # Subtest: full rule check passes: training, 1-4 h shifts, 4 h/day, weekly limits, no double booking
 ok 8 - full rule check passes: training, 1-4 h shifts, 4 h/day, weekly limits, no double booking
   ---
-  duration_ms: 0.647476
+  duration_ms: 1.257642
   type: 'test'
   ...
 # Subtest: nobody is scheduled on a robot they have not finished training for
 ok 9 - nobody is scheduled on a robot they have not finished training for
   ---
-  duration_ms: 0.209841
+  duration_ms: 0.388653
   type: 'test'
   ...
 # Subtest: every opening hour is either covered once or listed as a gap
 ok 10 - every opening hour is either covered once or listed as a gap
   ---
-  duration_ms: 0.092764
+  duration_ms: 0.197801
   type: 'test'
   ...
 # Subtest: planned hours add up to the shifts
 ok 11 - planned hours add up to the shifts
   ---
-  duration_ms: 0.294778
+  duration_ms: 0.488044
   type: 'test'
   ...
 # Subtest: same input gives the same schedule (deterministic)
 ok 12 - same input gives the same schedule (deterministic)
   ---
-  duration_ms: 2.419997
+  duration_ms: 4.484798
   type: 'test'
   ...
 # Subtest: after a person finishes training they can be scheduled
 ok 13 - after a person finishes training they can be scheduled
   ---
-  duration_ms: 2.914543
+  duration_ms: 5.621307
   type: 'test'
   ...
 # Subtest: no pitying, deficit or medical wording in any UI string, the page or the staff data
 ok 14 - no pitying, deficit or medical wording in any UI string, the page or the staff data
   ---
-  duration_ms: 1.700193
+  duration_ms: 3.690525
   type: 'test'
   ...
 # Subtest: every UI string exists in both Chinese and English
 ok 15 - every UI string exists in both Chinese and English
   ---
-  duration_ms: 0.253144
+  duration_ms: 0.387434
   type: 'test'
   ...
 # Subtest: staff data is marked fictional and holds no ID, phone or medical fields
 ok 16 - staff data is marked fictional and holds no ID, phone or medical fields
   ---
-  duration_ms: 0.843169
+  duration_ms: 0.717568
   type: 'test'
   ...
 # Subtest: voice and typed commands from the order, in Chinese and English
 ok 17 - voice and typed commands from the order, in Chinese and English
   ---
-  duration_ms: 0.271769
+  duration_ms: 0.446007
   type: 'test'
   ...
-1..17
-# tests 17
+# Subtest: every schedule rule has a name in Chinese and English
+ok 18 - every schedule rule has a name in Chinese and English
+  ---
+  duration_ms: 1.944907
+  type: 'test'
+  ...
+# Subtest: every error code the server can send has a message in Chinese and English
+ok 19 - every error code the server can send has a message in Chinese and English
+  ---
+  duration_ms: 0.716974
+  type: 'test'
+  ...
+1..19
+# tests 19
 # suites 0
-# pass 17
+# pass 19
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 93.446861
+# duration_ms 164.367775

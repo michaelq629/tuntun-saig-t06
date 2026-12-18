@@ -1,4 +1,4 @@
-﻿id,name_zh,name_en,rate_yuan_per_hour,scheduled_hours,shift_hours,training_hours,total_hours,pay_yuan,open_entries
+﻿工号 ID,中文姓名 Name (zh),英文姓名 Name (en),时薪（元）Rate (yuan/h),本周已排 Scheduled (h:mm),上班时间 Shift time (h:mm),培训时间 Training (h:mm),合计工时 Total (h:mm),应发工资（元）Pay (yuan),未下班打卡 No clock-out
 s01,林晓雨,Lin Xiaoyu,30.00,12:00,8:02,0:00,8:02,241.00,0
 s02,陈思远,Chen Siyuan,28.00,14:30,7:58,0:00,7:58,223.07,0
 s03,王乐宁,Wang Lening,32.00,12:00,8:12,0:00,8:12,262.40,0
@@ -19,4 +19,4 @@ s17,梁欣然,Liang Xinran,28.00,10:00,6:06,0:00,6:06,170.80,0
 s18,宋子豪,Song Zihao,30.00,16:30,10:37,0:00,10:37,318.50,0
 s19,唐雅静,Tang Yajing,31.00,10:00,3:57,0:00,3:57,122.45,0
 s20,韩一鸣,Han Yiming,26.00,0:00,0:00,0:00,0:00,0.00,0
-total,,,,,,,118:38,3526.88,0
+合计 Total,,,,,,,118:38,3526.88,0

@@ -97,19 +97,24 @@ const server = createServer(async (req, res) => {
 
     if (req.method === "GET" && path === "/api/paysheet.csv") {
       const b = bootstrap();
-      const lines = [["id", "name_zh", "name_en", "rate_yuan_per_hour", "scheduled_hours", "shift_hours", "training_hours", "total_hours", "pay_yuan", "open_entries"].join(",")];
+      // Bilingual header: every column says what it is in Chinese and English.
+      const lines = [["工号 ID", "中文姓名 Name (zh)", "英文姓名 Name (en)", "时薪（元）Rate (yuan/h)", "本周已排 Scheduled (h:mm)", "上班时间 Shift time (h:mm)", "培训时间 Training (h:mm)", "合计工时 Total (h:mm)", "应发工资（元）Pay (yuan)", "未下班打卡 No clock-out"].join(",")];
       for (const r of b.pay.rows) {
         const s = b.staff.find((x) => x.id === r.staffId)!;
         const p = b.schedule.plan.find((x) => x.staffId === r.staffId)!;
         lines.push([s.id, s.name.zh, s.name.en, yuan(r.hourlyRateFen), hoursText(p.minutes), hoursText(r.shiftMinutes), hoursText(r.trainingMinutes), hoursText(r.totalMinutes), yuan(r.payFen), r.openEntries].join(","));
       }
-      lines.push(["total", "", "", "", "", "", "", hoursText(b.pay.totals.totalMinutes), yuan(b.pay.totals.payFen), b.pay.totals.openEntries].join(","));
+      lines.push(["合计 Total", "", "", "", "", "", "", hoursText(b.pay.totals.totalMinutes), yuan(b.pay.totals.payFen), b.pay.totals.openEntries].join(","));
       res.writeHead(200, { "content-type": "text/csv; charset=utf-8", "content-disposition": "attachment; filename=paysheet.csv" });
       return res.end("﻿" + lines.join("\n") + "\n");
     }
 
     if (req.method === "POST" && path.startsWith("/api/")) {
-      const body = await readJson(req);
+      // Cheap guards for a login-free demo: JSON only (a plain cross-site form can't send it) and same-origin only.
+      if (!String(req.headers["content-type"] ?? "").startsWith("application/json")) return send(res, 415, { ok: false, code: "bad_request" });
+      if (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) return send(res, 403, { ok: false, code: "forbidden" });
+      let body: Record<string, string>;
+      try { body = await readJson(req); } catch { return send(res, 400, { ok: false, code: "bad_request" }); }
       const staff = staffNow(state);
       const who = staff.find((s) => s.id === body.staffId);
       const now = new Date();
@@ -126,6 +131,8 @@ const server = createServer(async (req, res) => {
       } else if (path === "/api/schedule/rebuild") {
         Object.assign(state, buildSchedule(staff, cafe, state.monday), { builtAt: now.toISOString() });
       } else if (path === "/api/reset") {
+        // Restores the sample week. Only from this machine (the demo laptop), never over the network.
+        if (!["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req.socket.remoteAddress ?? "")) return send(res, 403, { ok: false, code: "forbidden" });
         state = seed();
       } else return send(res, 404, { ok: false, code: "not_found" });
 
@@ -135,7 +142,7 @@ const server = createServer(async (req, res) => {
 
     if (req.method === "GET") {
       const name = path === "/" ? "index.html" : path.slice(1);
-      if (!PUBLIC.has(name)) return send(res, 404, "Not found", "text/plain; charset=utf-8");
+      if (!PUBLIC.has(name)) return send(res, 404, "未找到这个页面。Page not found.", "text/plain; charset=utf-8");
       return send(res, 200, readFileSync(`${ROOT}public/${name}`), TYPES[name.split(".").pop()!] ?? "application/octet-stream");
     }
     send(res, 405, { ok: false, code: "method" });

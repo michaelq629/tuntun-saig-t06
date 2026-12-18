@@ -26,7 +26,9 @@ export interface Staff {
 }
 export interface Shift { staffId: string; day: Day; date: string; station: string; start: string; end: string; minutes: number }
 export interface Gap { day: Day; date: string; station: string; start: string; end: string }
-export interface Violation { rule: string; staffId?: string; detail: string }
+export const RULES = ["unknown-staff", "unknown-station", "outside-availability", "training-missing", "minutes-mismatch", "shift-length", "outside-opening-hours", "daily-limit", "weekly-limit", "double-booked-person", "double-booked-station"] as const;
+/** One broken rule. Structured (no prose) so the page can word it in Chinese or English. */
+export interface Violation { rule: (typeof RULES)[number]; staffId?: string; day?: Day; start?: string; end?: string; station?: string; minutes?: number; detail: string }
 
 export const toMin = (hhmm: string) => {
   const [h, m] = hhmm.split(":").map(Number);
@@ -128,18 +130,19 @@ export function validateSchedule(staff: Staff[], cafe: Cafe, shifts: Shift[]): V
     const a = toMin(sh.start);
     const b = toMin(sh.end);
     const where = `${sh.staffId} ${sh.day} ${sh.start}-${sh.end} ${sh.station}`;
-    if (!s) { v.push({ rule: "unknown-staff", detail: where }); continue; }
-    if (!st) { v.push({ rule: "unknown-station", staffId: s.id, detail: where }); continue; }
-    if (!insideAvailability(s, sh.day, a, b)) v.push({ rule: "outside-availability", staffId: s.id, detail: where });
-    if (!qualifies(s, st)) v.push({ rule: "training-missing", staffId: s.id, detail: where });
-    if (b - a !== sh.minutes) v.push({ rule: "minutes-mismatch", staffId: s.id, detail: where });
-    if (b - a < cafe.minShiftMinutes || b - a > cafe.maxShiftMinutes) v.push({ rule: "shift-length", staffId: s.id, detail: where });
-    if (a < open || b > close) v.push({ rule: "outside-opening-hours", staffId: s.id, detail: where });
+    const at = { staffId: sh.staffId, day: sh.day, start: sh.start, end: sh.end, station: sh.station, detail: where };
+    if (!s) { v.push({ rule: "unknown-staff", ...at }); continue; }
+    if (!st) { v.push({ rule: "unknown-station", ...at }); continue; }
+    if (!insideAvailability(s, sh.day, a, b)) v.push({ rule: "outside-availability", ...at });
+    if (!qualifies(s, st)) v.push({ rule: "training-missing", ...at });
+    if (b - a !== sh.minutes) v.push({ rule: "minutes-mismatch", ...at });
+    if (b - a < cafe.minShiftMinutes || b - a > cafe.maxShiftMinutes) v.push({ rule: "shift-length", ...at });
+    if (a < open || b > close) v.push({ rule: "outside-opening-hours", ...at });
     daily.set(`${s.id} ${sh.day}`, (daily.get(`${s.id} ${sh.day}`) ?? 0) + (b - a));
     weekly.set(s.id, (weekly.get(s.id) ?? 0) + (b - a));
   }
-  for (const [k, m] of daily) if (m > cafe.maxDailyMinutes) v.push({ rule: "daily-limit", staffId: k.split(" ")[0], detail: `${k} ${m} min` });
-  for (const [id, m] of weekly) if (m > weeklyCapMinutes(byId.get(id)!, cafe)) v.push({ rule: "weekly-limit", staffId: id, detail: `${id} ${m} min` });
+  for (const [k, m] of daily) if (m > cafe.maxDailyMinutes) v.push({ rule: "daily-limit", staffId: k.split(" ")[0], day: k.split(" ")[1] as Day, minutes: m, detail: `${k} ${m} min` });
+  for (const [id, m] of weekly) if (m > weeklyCapMinutes(byId.get(id)!, cafe)) v.push({ rule: "weekly-limit", staffId: id, minutes: m, detail: `${id} ${m} min` });
   for (let i = 0; i < shifts.length; i++) {
     for (let j = i + 1; j < shifts.length; j++) {
       const x = shifts[i];
@@ -147,8 +150,9 @@ export function validateSchedule(staff: Staff[], cafe: Cafe, shifts: Shift[]): V
       if (x.day !== y.day) continue;
       const overlap = toMin(x.start) < toMin(y.end) && toMin(y.start) < toMin(x.end);
       if (!overlap) continue;
-      if (x.staffId === y.staffId) v.push({ rule: "double-booked-person", staffId: x.staffId, detail: `${x.day} ${x.start}-${x.end} / ${y.start}-${y.end}` });
-      if (x.station === y.station) v.push({ rule: "double-booked-station", detail: `${x.day} ${x.station} ${x.start}-${x.end} / ${y.start}-${y.end}` });
+      const both = { day: x.day, start: x.start < y.start ? x.start : y.start, end: x.end > y.end ? x.end : y.end };
+      if (x.staffId === y.staffId) v.push({ rule: "double-booked-person", staffId: x.staffId, ...both, detail: `${x.day} ${x.start}-${x.end} / ${y.start}-${y.end}` });
+      if (x.station === y.station) v.push({ rule: "double-booked-station", station: x.station, ...both, detail: `${x.day} ${x.station} ${x.start}-${x.end} / ${y.start}-${y.end}` });
     }
   }
   return v;

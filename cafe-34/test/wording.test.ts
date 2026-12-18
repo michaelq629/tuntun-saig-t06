@@ -47,3 +47,18 @@ test("voice and typed commands from the order, in Chinese and English", () => {
   assert.equal(parseCommand("唱首歌"), null);
   assert.equal(parseCommand(""), null);
 });
+
+test("every schedule rule has a name in Chinese and English", async () => {
+  const { RULES } = await import("../src/scheduler.ts");
+  const missing = RULES.flatMap((r) => (["zh", "en"] as const).filter((l) => !(DICT[l] as Record<string, string>)[`rule_${r}`]).map((l) => `${l}:rule_${r}`));
+  assert.deepEqual(missing, []);
+});
+
+test("every error code the server can send has a message in Chinese and English", () => {
+  const src = ["../server.ts", "../src/pay.ts"].map((f) => readFileSync(new URL(f, import.meta.url), "utf8")).join("\n");
+  const codes = new Set([...src.matchAll(/code: "([a-z_]+)"/g)].map((m) => m[1]));
+  for (const m of src.matchAll(/code: ("[a-z_]+"(?: \| "[a-z_]+")+)/g)) for (const c of m[1].matchAll(/"([a-z_]+)"/g)) codes.add(c[1]);
+  assert.ok(codes.size >= 10, `found ${codes.size} codes`);
+  const missing = [...codes].flatMap((c) => (["zh", "en"] as const).filter((l) => !(DICT[l] as Record<string, string>)[`err_${c}`]).map((l) => `${l}:err_${c}`));
+  assert.deepEqual(missing, []);
+});

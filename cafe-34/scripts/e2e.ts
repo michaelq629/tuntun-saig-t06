@@ -1,9 +1,10 @@
 // End-to-end check in headless Chromium plus the 5 screenshots. Needs the server running on BASE.
 //   node --import tsx cafe-34/scripts/e2e.ts
 // Checks: keyboard-only clock in/out, voice commands (same code path as a real speech result), typed fallback,
-// axe-core WCAG 2.2 AA scan of every tab in both languages, large text and reflow at 320 px, ARIA tree dump.
+// axe-core WCAG 2.2 AA scan of every tab in both languages, large text and reflow at 320 px, ARIA tree dump,
+// and (section 5) every button, link, tab, toggle and field clicked in Chinese and in English, each with its visible result.
 import { chromium, type Page } from "playwright-core";
-import { writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
+import { writeFileSync, mkdirSync, readdirSync, existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 
 const BASE = process.env.BASE ?? "http://localhost:5734";
@@ -16,7 +17,8 @@ const check = (ok: boolean, what: string, extra = "") => {
   if (!ok) failed++;
 };
 
-await fetch(`${BASE}/api/reset`, { method: "POST", body: "{}" }); // clean seeded state
+const reset = () => fetch(`${BASE}/api/reset`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+await reset(); // clean seeded state
 // Browser: $CHROME, else any cached Playwright headless shell (system Chrome can't take full-page shots here), else Playwright's default.
 function findBrowser() {
   if (process.env.CHROME) return process.env.CHROME;
@@ -158,6 +160,7 @@ check(await p2.locator("#panel-training .badge.done").first().isVisible(), "fini
 await p2.evaluate(() => (window as unknown as { __cafe34: { simulateSpeech: (t: string) => Promise<void> } }).__cafe34.simulateSpeech("show my shifts"));
 await p2.waitForFunction(() => /Heard: “show my shifts”/.test(document.getElementById("status")!.textContent ?? ""));
 check(true, "English voice command works", await p2.locator("#status").innerText());
+writeFileSync(`${ROOT}docs/aria-tree-shifts-en.txt`, await p2.locator("body").ariaSnapshot());
 
 // ---------- 4. 200% browser zoom on desktop (640 px CSS viewport) ----------
 const zoom = await browser.newContext({ viewport: { width: 640, height: 800 }, locale: "zh-CN", timezoneId: "Asia/Shanghai" });
@@ -167,8 +170,319 @@ await p3.locator("#h-schedule").waitFor();
 const over3 = await p3.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 check(over3 <= 0, "200% zoom + large text, team schedule: no sideways scrolling", `overflow ${over3}px`);
 
+
+// ---------- 5. Every control, in Chinese and in English (hackathon rules 7 and 8) ----------
+const TABS = ["shifts", "clock", "training", "schedule", "pay"] as const;
+const MODULES = ["safety", "hygiene", "barista", "delivery", "greeter"];
+// Stand-ins for the browser's speech engines, so the real mic button can be clicked and every outcome checked.
+const FAKE_VOICE = `(() => {
+  window.__srQueue = []; window.__srLangs = []; window.__spoken = [];
+  class FakeRecognition {
+    start() {
+      window.__srLangs.push(this.lang);
+      const next = window.__srQueue.shift() || { result: "" };
+      if (next.hold) return;
+      setTimeout(() => {
+        if (next.error) this.onerror && this.onerror({ error: next.error });
+        else this.onresult && this.onresult({ results: [[{ transcript: next.result }]] });
+        this.onend && this.onend();
+      }, 30);
+    }
+    stop() { this.onend && this.onend(); }
+  }
+  window.SpeechRecognition = FakeRecognition;
+  window.webkitSpeechRecognition = FakeRecognition;
+  try { speechSynthesis.speak = (u) => window.__spoken.push({ text: u.text, lang: u.lang }); speechSynthesis.cancel = () => {}; } catch {}
+})();`;
+const NO_VOICE = "window.SpeechRecognition = undefined; window.webkitSpeechRecognition = undefined;";
+type W = { __srQueue: object[]; __srLangs: string[]; __spoken: { text: string; lang: string }[] };
+
+// Every interactive element on the page and on each tab, keyed by id (links by href).
+async function inventory(p: Page) {
+  const found = new Map<string, string>();
+  for (const tab of TABS) {
+    await p.locator(`#tab-${tab}`).click();
+    const list = await p.evaluate(() => [...document.querySelectorAll("a[href], button, input, select, [role=tab]")]
+      .filter((el) => !el.closest("[hidden]"))
+      .map((el) => ({ key: el.id || el.getAttribute("href") || "?", label: (el.getAttribute("aria-label") || (el as HTMLInputElement).labels?.[0]?.innerText || (el as HTMLElement).innerText || "").trim() })));
+    for (const c of list) found.set(c.key, c.label);
+  }
+  return found;
+}
+
+async function everyControl(lang: "zh" | "en") {
+  await reset();
+  const Z = lang === "zh";
+  const T = <A, B>(zh: A, en: B) => (Z ? zh : en);
+  const tag = Z ? "[zh]" : "[en]";
+  const ok = (cond: boolean, what: string, extra = "") => check(cond, `${tag} ${what}`, extra);
+  const c = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: T("zh-CN", "en-US"), timezoneId: "Asia/Shanghai", acceptDownloads: true });
+  await c.addInitScript({ content: FAKE_VOICE });
+  const p = await c.newPage();
+  p.on("pageerror", (e) => errors.push(`${tag} ${e}`));
+  await p.goto(`${BASE}/?lang=${lang}&me=s20`);
+  await p.locator("#h-shifts").waitFor();
+  const clicked = new Set<string>();
+  const hit = (key: string) => clicked.add(key);
+  const clear = () => p.evaluate(() => { document.getElementById("status")!.textContent = ""; document.getElementById("alert")!.textContent = ""; });
+  const msg = async (sel: "#status" | "#alert", re: RegExp) => {
+    await p.waitForFunction(([s, src]) => new RegExp(src).test(document.querySelector(s)!.textContent ?? ""), [sel, re.source] as [string, string], { timeout: 5000 });
+    return p.locator(sel).innerText();
+  };
+  const W = () => p.evaluate(() => window as unknown as W).catch(() => null);
+  void W;
+
+  // Inventory first, then check every tab's words are all in this language (rule 8).
+  const controls = await inventory(p);
+  ok((await p.title()) === T("排班与打卡 · SPU 远程咖啡馆", "Shifts and time clock · SPU Remote Café"), "page title is in this language", await p.title());
+  const foreignWords = async () => {
+    const text = await p.evaluate(() => {
+      const b = document.body.cloneNode(true) as HTMLElement;
+      b.querySelectorAll("#lang-btn, [hidden], noscript, script, style").forEach((x) => x.remove());
+      return [b.textContent, ...[...document.querySelectorAll("[aria-label]")].map((x) => x.getAttribute("aria-label"))].join(" ");
+    });
+    // zh: no Latin words except the names SPU and CSV. en: no CJK characters or full-width punctuation.
+    return Z ? [...new Set(text.match(/[A-Za-z]{2,}/g) ?? [])].filter((w) => !["SPU", "CSV"].includes(w)) : [...new Set(text.match(/[　-〿㐀-鿿＀-￯]+/g) ?? [])];
+  };
+  for (const tab of TABS) {
+    await p.locator(`#tab-${tab}`).click();
+    const bad = await foreignWords();
+    ok(bad.length === 0, `${tab} tab: every word on screen and in screen-reader labels is ${T("Chinese", "English")}`, bad.slice(0, 12).join(" "));
+  }
+  // Negative control: a planted word in the other language must be caught.
+  await p.evaluate((w) => document.getElementById("h-pay")!.insertAdjacentHTML("afterend", `<span id="plant">${w}</span>`), T("Planted", "测试"));
+  ok((await foreignWords()).includes(T("Planted", "测试")), `the language check catches a planted ${T("English", "Chinese")} word`);
+  await p.evaluate(() => document.getElementById("plant")!.remove());
+  await p.locator("#tab-shifts").click();
+
+  // Skip links (shown on focus, then Enter).
+  for (const [href, target] of [["#main", "main"], ["#cmd", "cmd"]]) {
+    const link = p.locator(`a.skip[href="${href}"]`);
+    await link.focus();
+    const box = await link.boundingBox();
+    const label = await link.innerText();
+    await p.keyboard.press("Enter");
+    ok((await p.evaluate(() => document.activeElement?.id)) === target && !!box && box.y >= 0, `skip link "${label}": visible when focused, moves focus to #${target}`);
+    hit(href);
+  }
+
+  // Language button, both ways.
+  await clear();
+  await p.locator("#lang-btn").click();
+  await msg("#status", Z ? /Switched to English/ : /已切换到中文/);
+  ok((await p.getAttribute("html", "lang")) === T("en", "zh-CN") && (await p.locator("#h-shifts").innerText()).includes(T("This week's shifts", "本周排班")), `language button "${T("English", "中文")}" switches the page to ${T("English", "Chinese")}`, await p.locator("#status").innerText());
+  await clear();
+  await p.locator("#lang-btn").click();
+  await msg("#status", Z ? /已切换到中文/ : /Switched to English/);
+  ok((await p.getAttribute("html", "lang")) === T("zh-CN", "en") && (await p.locator("#lang-btn").innerText()) === T("English", "中文"), "pressing it again switches back", await p.locator("#status").innerText());
+  hit("lang-btn");
+
+  // Large text, on and off.
+  const rootPx = () => p.evaluate(() => getComputedStyle(document.documentElement).fontSize);
+  await clear();
+  await p.locator("#large-btn").click();
+  await msg("#status", Z ? /已开启大字模式/ : /Large text on/);
+  ok((await rootPx()) === "22px" && (await p.getAttribute("#large-btn", "aria-pressed")) === "true", `"${T("大字模式", "Large text")}" on: text 16px -> 22px, button shows pressed`, await p.locator("#status").innerText());
+  await clear();
+  await p.locator("#large-btn").click();
+  await msg("#status", Z ? /已恢复正常字体/ : /Normal text size/);
+  ok((await rootPx()) === "16px" && (await p.getAttribute("#large-btn", "aria-pressed")) === "false", "pressed again: back to 16px, not pressed", await p.locator("#status").innerText());
+  hit("large-btn");
+
+  // Read replies aloud + command box + Go button.
+  await p.locator("#speak-box").click();
+  ok(await p.locator("#speak-box").isChecked(), `"${T("朗读回复", "Read replies aloud")}" box ticks`);
+  await clear();
+  await p.locator("#cmd").fill(T("帮助", "help"));
+  await p.locator("#cmd-go").click();
+  const helpMsg = await msg("#status", Z ? /可用指令/ : /Commands:/);
+  const spoken = await p.evaluate(() => (window as unknown as W).__spoken.slice(-1)[0]);
+  ok(spoken?.text === helpMsg && spoken?.lang === T("zh-CN", "en-US"), `typed "${T("帮助", "help")}" + "${T("执行", "Go")}" answers, and the reply is read aloud in ${T("zh-CN", "en-US")}`, helpMsg);
+  ok((await p.locator("#cmd").inputValue()) === "", "the command box clears after a command that worked");
+  await p.locator("#speak-box").click();
+  const before = await p.evaluate(() => (window as unknown as W).__spoken.length);
+  await clear();
+  await p.locator("#cmd").fill(T("下一班", "next shift"));
+  await p.locator("#cmd-go").click();
+  await msg("#status", Z ? /本周没有接下来的班次|下一个班/ : /No more shifts|Next shift/);
+  ok(!(await p.locator("#speak-box").isChecked()) && (await p.evaluate(() => (window as unknown as W).__spoken.length)) === before, "box unticked: replies are no longer read aloud");
+  await clear();
+  await p.locator("#cmd").fill(T("唱首歌", "sing a song"));
+  await p.locator("#cmd-go").click();
+  ok(true, "an unknown command gets a message in this language", await msg("#alert", Z ? /没有找到指令/ : /No command matches/));
+  hit("speak-box");
+  hit("cmd");
+  hit("cmd-go");
+
+  // "I am" picker.
+  await clear();
+  await p.locator("#me").selectOption("s01");
+  const shown = await msg("#status", Z ? /当前显示：林晓雨/ : /Now showing: Lin Xiaoyu/);
+  ok((await p.locator("#h-shifts").innerText()).includes(T("林晓雨", "Lin Xiaoyu")), `"${T("我是", "I am")}" picker switches to another person`, shown);
+  await p.locator("#me").selectOption("s20");
+  await p.locator("#h-shifts", { hasText: T("韩一鸣", "Han Yiming") }).waitFor();
+  hit("me");
+
+  // Mic button: a heard command, two clock commands, three speech errors, and stop while listening.
+  const queue = (item: object) => p.evaluate((x) => (window as unknown as W).__srQueue.push(x), item);
+  await p.locator("#tab-pay").click();
+  await queue({ result: T("查看我的排班", "show my shifts") });
+  await clear();
+  await p.locator("#mic-btn").click();
+  const heard = await msg("#status", Z ? /听到：“查看我的排班”/ : /Heard: “show my shifts”/);
+  ok((await p.getAttribute("#tab-shifts", "aria-selected")) === "true" && (await p.evaluate(() => (window as unknown as W).__srLangs.slice(-1)[0])) === T("zh-CN", "en-US"),
+    `mic button: listens in ${T("zh-CN", "en-US")}, hears "${T("查看我的排班", "show my shifts")}", opens My shifts`, heard);
+  ok((await p.getAttribute("#mic-btn", "aria-pressed")) === "false" && (await p.locator("#mic-label").innerText()) === T("语音指令", "Voice command"), "mic button returns to its resting label after listening");
+  for (const [say, re] of [[T("上班打卡", "clock in"), Z ? /已上班打卡/ : /Clocked in/], [T("下班打卡", "clock out"), Z ? /已下班打卡/ : /Clocked out/]] as const) {
+    await queue({ result: say });
+    await clear();
+    await p.locator("#mic-btn").click();
+    ok(true, `mic button: "${say}"`, await msg("#status", re));
+  }
+  for (const [error, re] of [["network", Z ? /连不上语音识别服务/ : /Couldn't reach the speech service/], ["not-allowed", Z ? /麦克风权限没有打开/ : /Microphone access is off/], ["no-speech", Z ? /没有听到声音/ : /No speech heard/]] as const) {
+    await queue({ error });
+    await clear();
+    await p.locator("#mic-btn").click();
+    ok(true, `mic button, speech error "${error}": explained in ${T("Chinese", "English")}`, await msg("#alert", re));
+  }
+  await queue({ hold: true });
+  await p.locator("#mic-btn").click();
+  ok((await p.getAttribute("#mic-btn", "aria-pressed")) === "true" && (await p.locator("#mic-label").innerText()) === T("停止听", "Stop listening"), `while listening the button reads "${T("停止听", "Stop listening")}" and shows pressed`);
+  await p.locator("#mic-btn").click();
+  ok((await p.getAttribute("#mic-btn", "aria-pressed")) === "false" && (await p.locator("#mic-label").innerText()) === T("语音指令", "Voice command"), "pressing it again stops listening");
+  hit("mic-btn");
+
+  // Mic button in a browser with no speech recognition: explains, then the text fallback works.
+  const c2 = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: T("zh-CN", "en-US"), timezoneId: "Asia/Shanghai" });
+  await c2.addInitScript({ content: NO_VOICE });
+  const q = await c2.newPage();
+  await q.goto(`${BASE}/?lang=${lang}&me=s20`);
+  await q.locator("#h-shifts").waitFor();
+  await q.locator("#mic-btn").click();
+  await q.waitForFunction((src) => new RegExp(src).test(document.getElementById("alert")!.textContent ?? ""), (Z ? /不支持语音识别/ : /doesn't support speech recognition/).source);
+  ok((await q.evaluate(() => document.activeElement?.id)) === "cmd", "no speech recognition in this browser: the mic button says so and puts the cursor in the command box", await q.locator("#alert").innerText());
+  await q.keyboard.type(T("培训", "training"));
+  await q.keyboard.press("Enter");
+  await q.waitForFunction(() => document.getElementById("tab-training")?.getAttribute("aria-selected") === "true");
+  ok(true, `text fallback: typed "${T("培训", "training")}" opens Training`, await q.locator("#status").innerText());
+  await c2.close();
+
+  // Tabs.
+  const heads = { shifts: T("本周排班", "This week's shifts"), clock: T("上班打卡和下班打卡", "Clock in and clock out"), training: T("在线培训", "Online training"), schedule: T("全部排班", "Team schedule"), pay: T("工时与工资", "Hours and pay") };
+  for (const tab of TABS) {
+    await p.locator(`#tab-${tab}`).click();
+    ok((await p.getAttribute(`#tab-${tab}`, "aria-selected")) === "true" && (await p.locator(`#h-${tab}`).innerText()).includes(heads[tab]) && (await p.locator("[role=tabpanel]:not([hidden])").count()) === 1,
+      `tab "${await p.locator(`#tab-${tab}`).innerText()}" opens only its own panel`, await p.locator(`#h-${tab}`).innerText());
+    hit(`tab-${tab}`);
+  }
+
+  // Clock in / out, the refusals, and a network failure.
+  await p.locator("#tab-clock").click();
+  await clear();
+  await p.locator("#btn-clock-in").click();
+  const inMsg = await msg("#status", Z ? /已上班打卡/ : /Clocked in/);
+  ok((await p.locator("#clock-status").innerText()).includes(T("已上班", "clocked in since")) && (await p.locator("#panel-clock li").last().innerText()).includes(T("进行中", "in progress")) && inMsg.includes(T("排班外", "outside scheduled time")),
+    `"${T("上班打卡", "Clock in")}": status and today's records update; time outside the schedule is marked`, inMsg);
+  await clear();
+  await p.locator("#btn-clock-in").click();
+  ok(true, `"${T("上班打卡", "Clock in")}" again is refused`, await msg("#alert", Z ? /你已经上班打卡了/ : /already clocked in/));
+  await clear();
+  await p.locator("#btn-clock-out").click();
+  const outMsg = await msg("#status", Z ? /已下班打卡/ : /Clocked out/);
+  ok((await p.locator("#clock-status").innerText()).includes(T("未上班", "not clocked in")), `"${T("下班打卡", "Clock out")}": status shows not clocked in`, outMsg);
+  await clear();
+  await p.locator("#btn-clock-out").click();
+  ok(true, `"${T("下班打卡", "Clock out")}" again is refused`, await msg("#alert", Z ? /你还没有上班打卡/ : /haven't clocked in/));
+  await p.route("**/api/clock", (r) => r.abort());
+  await clear();
+  await p.locator("#btn-clock-in").click();
+  ok(true, "with the network down, Clock in says so", await msg("#alert", Z ? /网络出错/ : /Network problem/));
+  await p.unroute("**/api/clock");
+  hit("btn-clock-in");
+  hit("btn-clock-out");
+
+  // Training: start and finish all five modules; clocking in mid-training is refused.
+  await p.locator("#tab-training").click();
+  ok((await p.locator("#training-intro").innerText()).includes(T("开始学习", "Start")) && (await p.locator("#train-safety").innerText()) === T("开始学习", "Start"), `the intro names "${T("开始学习", "Start")}" and that button is on screen`);
+  for (const [i, m] of MODULES.entries()) {
+    const name = await p.locator(`#mod-${m}`).innerText();
+    await clear();
+    await p.locator(`#train-${m}`).click();
+    const st = await msg("#status", Z ? /已开始培训/ : /Started training/);
+    ok((await p.locator(`#card-${m} .badge`).innerText()) === T("学习中", "In progress") && (await p.locator(`#train-${m}`).innerText()) === T("完成并签到", "Finish and check in"),
+      `"${T("开始学习", "Start")}" on ${name}: in progress, button becomes "${T("完成并签到", "Finish and check in")}"`, st);
+    if (i === 0) {
+      await p.locator("#tab-clock").click();
+      await clear();
+      await p.locator("#btn-clock-in").click();
+      ok(true, "Clock in during a training session is refused", await msg("#alert", Z ? /请先完成正在进行的培训/ : /finish the training session/));
+      await p.locator("#tab-training").click();
+    }
+    await clear();
+    await p.locator(`#train-${m}`).click();
+    const fin = await msg("#status", Z ? /已完成培训并签到/ : /Finished and checked in/);
+    ok((await p.locator(`#card-${m} .badge`).innerText()) === T("已完成", "Done") && (await p.locator(`#train-${m}`).count()) === 0, `"${T("完成并签到", "Finish and check in")}" on ${name}: done, button gone`, fin);
+    hit(`train-${m}`);
+  }
+  const canRun = await p.locator("#can-run").innerText();
+  ok((await p.locator("#training-progress").innerText()).includes(T("已完成 5 / 5", "5 of 5")) && (await p.locator("#training-intro").innerText()) === T("全部培训已完成。", "All training is done.") && [T("咖啡机器人", "Barista robot"), T("送餐机器人", "Delivery robot"), T("迎宾机器人", "Greeter robot")].every((r) => canRun.includes(r)),
+    "all 5 modules done: progress 5/5, intro says so, all three robots unlocked", canRun);
+
+  // Rebuild: the newly trained person now gets shifts.
+  await p.locator("#tab-schedule").click();
+  await clear();
+  await p.locator("#btn-rebuild").click();
+  const rb = await msg("#status", Z ? /排班已重新生成/ : /Schedule rebuilt/);
+  ok((await p.locator("#panel-schedule .ok").count()) === 1, `"${T("重新生成排班", "Rebuild schedule")}": rebuilt, the check still finds 0 problems`, rb);
+  await p.locator("#tab-shifts").click();
+  const rows = await p.locator("#panel-shifts tbody tr").count();
+  ok(rows > 0, `after training + rebuild, ${T("韩一鸣", "Han Yiming")} has shifts`, `${rows}: ${(await p.locator("#panel-shifts tbody").innerText()).replace(/\s+/g, " ")}`);
+  hit("btn-rebuild");
+
+  // Pay sheet CSV download.
+  await p.locator("#tab-pay").click();
+  const link = p.locator('a[href="/api/paysheet.csv"]');
+  ok((await link.innerText()) === T("下载工资表（CSV）", "Download pay sheet (CSV)"), "CSV link text is in this language");
+  const [dl] = await Promise.all([p.waitForEvent("download"), link.click()]);
+  const lines = readFileSync((await dl.path())!, "utf8").replace(/^﻿/, "").trim().split("\n");
+  const pageTotal = (await p.locator("#panel-pay tfoot td").nth(5).innerText()).trim();
+  ok(dl.suggestedFilename() === "paysheet.csv" && lines.length === 22 && lines[0].includes("姓名") && lines[0].includes("Name") && lines[21].startsWith("合计 Total") && pageTotal === `¥${lines[21].split(",")[8]}`,
+    "CSV download: bilingual header, 20 staff rows, total row equal to the page total", `${lines[0]} | ${lines[21]} | page ${pageTotal}`);
+  hit("/api/paysheet.csv");
+
+  // A schedule problem, if one ever appeared, reads in words in this language (injected into the page data).
+  const v = await c.newPage();
+  await v.route("**/api/bootstrap", async (route) => {
+    const r = await route.fetch();
+    const j = await r.json();
+    j.schedule.violations = [{ rule: "outside-availability", staffId: "s01", day: "sat", start: "09:00", end: "11:00", station: "greeter", detail: "" }];
+    await route.fulfill({ response: r, json: j });
+  });
+  await v.goto(`${BASE}/?lang=${lang}&me=s20&tab=schedule`);
+  const vt = await v.locator("#panel-schedule .card .big").innerText();
+  ok([T("自动检查发现 1 个问题", "found 1 problem"), T("超出员工的可用时间", "Outside the person's available hours"), T("林晓雨", "Lin Xiaoyu"), T("周六", "Sat"), T("迎宾机器人", "Greeter robot")].every((x) => vt.includes(x)), "a schedule problem would be written out in this language", vt);
+  await v.close();
+
+  // Every control found on every tab was clicked above.
+  const missed = [...controls.keys()].filter((k) => !clicked.has(k));
+  ok(missed.length === 0, `every control on every tab was clicked and checked: ${[...controls.keys()].filter((k) => clicked.has(k)).length} of ${controls.size}`, missed.length ? `missed: ${missed.join(", ")}` : "");
+  console.log(`${tag} controls clicked: ${[...controls].map(([k, l]) => `${l.replace(/\s+/g, " ")} [${k}]`).join(" · ")}`);
+  await c.close();
+}
+await everyControl("zh");
+await everyControl("en");
+
+// Server-side messages and guards.
+const nf = await fetch(`${BASE}/nope`);
+const nfText = await nf.text();
+check(nf.status === 404 && nfText.includes("未找到") && nfText.includes("not found"), "unknown address: 404 page in Chinese and English", nfText);
+const form = await fetch(`${BASE}/api/clock`, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: "staffId=s01&action=in" });
+check(form.status === 415 && (await form.json()).code === "bad_request", "a plain form post (what a cross-site form sends) is refused", String(form.status));
+const foreign = await fetch(`${BASE}/api/clock`, { method: "POST", headers: { "content-type": "application/json", origin: "https://other.example" }, body: JSON.stringify({ staffId: "s01", action: "in" }) });
+check(foreign.status === 403, "a post from another site's page is refused", String(foreign.status));
+
 check(errors.length === 0, "no page errors or console errors", errors.join(" | "));
 await browser.close();
-await fetch(`${BASE}/api/reset`, { method: "POST", body: "{}" }); // leave a clean demo state
+await reset(); // leave a clean demo state
 console.log(failed ? `\n${failed} check(s) failed` : "\nall checks passed");
 process.exitCode = failed ? 1 : 0;
