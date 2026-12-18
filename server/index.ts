@@ -173,11 +173,19 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
 
   // Bagong House: "transfer to front desk". Guests create a request and poll its status;
   // the front desk screen lists requests and answers them. FRONTDESK_KEY guards the staff side (locked when unset).
+  const deskByIp = new Map<string, number[]>();
   app.post("/api/handoff", async (c) => {
     const body = (await c.req.json().catch(() => null)) as Record<string, unknown> | null;
     if (!body || typeof body !== "object") return c.json({ error: "bad json" }, 400);
     const p = person(c);
     if (handoffs.openCount(p) >= 3) return c.json({ error: "too many open requests" }, 429);
+    // A new cookie is a new "guest", so also cap per network (10 an hour) and site-wide (200 open).
+    const ip = ipOf(c);
+    const now = Date.now();
+    const recent = (deskByIp.get(ip) ?? []).filter((t) => now - t < 60 * 60_000);
+    if (recent.length >= 10 || handoffs.openTotal() >= 200) return c.json({ error: "too many open requests" }, 429);
+    deskByIp.set(ip, [...recent, now]);
+    if (deskByIp.size > 5000) deskByIp.clear();
     const h = handoffs.create(body, p);
     return c.json({ id: h.id, status: h.status, room: h.room });
   });
@@ -186,9 +194,18 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
     if (!h || h.person !== person(c)) return c.json({ error: "not found" }, 404);
     return c.json({ id: h.id, status: h.status, reply: h.reply });
   });
-  // Deny by default: with no FRONTDESK_KEY set, nobody can read or answer guest requests.
+  // The key comes from FRONTDESK_KEY, or from the file named by FRONTDESK_KEY_FILE (so it never sits on a command line).
+  const deskKey = () => {
+    if (process.env.FRONTDESK_KEY) return process.env.FRONTDESK_KEY;
+    try {
+      return process.env.FRONTDESK_KEY_FILE ? readFileSync(process.env.FRONTDESK_KEY_FILE, "utf8").trim() : "";
+    } catch {
+      return "";
+    }
+  };
+  // Deny by default: with no key set, nobody can read or answer guest requests.
   const staff = (c: Context) => {
-    const k = process.env.FRONTDESK_KEY ?? "";
+    const k = deskKey();
     const got = c.req.header("x-frontdesk-key") ?? "";
     return k.length >= 8 && got.length === k.length && timingSafeEqual(Buffer.from(got), Buffer.from(k));
   };

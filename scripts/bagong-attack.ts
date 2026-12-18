@@ -63,9 +63,10 @@ console.log("== 6. Flood: one guest, many requests; many guests at once");
 const flood = await Promise.all(Array.from({ length: 10 }, (_, i) => fetch(`${BASE}/api/handoff`, { method: "POST", headers: guest(5), body: JSON.stringify({ note: `flood ${i}` }) }).then((r) => r.status)));
 check(flood.filter((s) => s === 200).length === 3 && flood.filter((s) => s === 429).length === 7, "one guest: 3 accepted, 7 refused", flood.join(","));
 const many = await Promise.all(Array.from({ length: 60 }, (_, i) => fetch(`${BASE}/api/handoff`, { method: "POST", headers: guest(100 + i), body: JSON.stringify({ room: String(100 + i), note: `guest ${i}` }) }).then((r) => r.status)));
-check(many.every((s) => s === 200), "60 guests at once: all accepted", many.filter((s) => s !== 200).join(","));
+const ok = many.filter((s) => s === 200).length;
+check(ok <= 10 && many.filter((s) => s === 429).length === 60 - ok, "60 fresh cookies from one network: at most 10 an hour get through", `${ok} accepted`);
 const list = (await (await fetch(`${BASE}/api/frontdesk`, { headers: staffH })).json()) as { requests: { id: string; status: string }[] };
-check(list.requests.some((r) => r.id === ho.id) && list.requests.filter((r) => r.status !== "done").length >= 64, "the oldest waiting request is still on the desk after 60 newer ones", `${list.requests.length} listed`);
+check(list.requests.some((r) => r.id === ho.id), "the oldest waiting request is still on the desk", `${list.requests.length} listed`);
 
 console.log("== 7. Staff screen shows guest text as text (no script injection)");
 const xss = `<img src=x onerror="document.title='PWNED'"><script>document.title='PWNED'</script>`;

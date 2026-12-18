@@ -63,8 +63,12 @@ export class Handoffs {
   }
 
   // Every open request first (oldest waiting at the top would be lost otherwise), then the latest closed ones.
-  list(limit = 100): Handoff[] {
+  list(limit = 300): Handoff[] {
     return (this.db.prepare("select * from handoffs order by status = 'done', ts desc limit ?").all(limit) as Record<string, string | number>[]).map((r) => this.row(r));
+  }
+
+  openTotal(): number {
+    return Number((this.db.prepare("select count(*) as n from handoffs where status != 'done'").get() as { n: number }).n);
   }
 
   // One guest can have at most a few open requests, so a single phone cannot flood the desk.
