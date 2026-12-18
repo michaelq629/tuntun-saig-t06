@@ -112,24 +112,44 @@ $("clear").addEventListener("click", () => {
   document.body.classList.add("has-composer");
 });
 
-// Voice: the browser's own speech recognition (Chrome/Safari). If missing, point to the keyboard mic key.
-let rec = null, recBtn = null;
-document.querySelectorAll("[data-mic]").forEach((btn) => btn.addEventListener("click", () => {
+// Voice: record in the browser (MediaRecorder), transcribe on our own server with open-source Whisper.
+// Tap once to start, tap again to stop (stops by itself after 15 s). No audio goes to Google or any cloud.
+let rec = null, recBtn = null, recTimer = null;
+const micMsg = (msg, key, extra = "") => { msg.dataset.i = key; msg.textContent = key ? t(key) + extra : ""; };
+const micIdle = (btn) => { btn.classList.remove("on"); btn.dataset.i = "mic"; btn.textContent = t("mic"); btn.disabled = false; };
+document.querySelectorAll("[data-mic]").forEach((btn) => btn.addEventListener("click", async () => {
   const target = btn.dataset.mic, msg = $("m-" + target);
-  if (rec) { rec.stop(); return; }
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { msg.dataset.i = "micNo"; msg.textContent = t("micNo"); return; }
+  if (rec) { if (recBtn === btn) rec.stop(); return; }
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { micMsg(msg, "micNo"); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch { micMsg(msg, "micDenied"); return; }
   startTimer();
-  rec = new SR(); recBtn = btn;
-  rec.lang = I18N.lang === "zh" ? "zh-CN" : "en-US";
-  rec.interimResults = true; rec.continuous = false;
-  const before = $(target).value;
-  rec.onresult = (e) => { $(target).value = (before ? before + " " : "") + [...e.results].map((r) => r[0].transcript).join(""); saveDraft(); };
-  rec.onerror = (e) => { const k = ["not-allowed", "service-not-allowed", "network", "audio-capture"].includes(e.error) ? "micNo" : "micErr"; msg.dataset.i = k; msg.textContent = t(k); };
-  rec.onend = () => { btn.classList.remove("on"); btn.dataset.i = "mic"; btn.textContent = t("mic"); if (msg.dataset.i === "micListening") { msg.textContent = ""; msg.dataset.i = ""; } rec = null; };
+  const chunks = [];
+  rec = new MediaRecorder(stream); recBtn = btn;
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = async () => {
+    clearTimeout(recTimer);
+    stream.getTracks().forEach((tr) => tr.stop());
+    rec = null; recBtn = null;
+    btn.classList.remove("on"); btn.dataset.i = "mic"; btn.textContent = t("mic"); btn.disabled = true;
+    micMsg(msg, "micTranscribing");
+    try {
+      const blob = new Blob(chunks, { type: chunks[0]?.type || "audio/webm" });
+      const r = await fetch(`/api/stt?lang=${I18N.lang}`, { method: "POST", headers: { "content-type": blob.type || "application/octet-stream" }, body: blob });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) { msg.dataset.i = ""; msg.textContent = I18N.pick(data.error) || t("micErr"); return; }
+      const box = $(target);
+      box.value = (box.value.trim() ? box.value.trim() + " " : "") + data.text;
+      saveDraft();
+      micMsg(msg, "micDone");
+    } catch { micMsg(msg, "micNet"); }
+    finally { micIdle(btn); }
+  };
+  rec.start();
   btn.classList.add("on"); btn.dataset.i = "micStop"; btn.textContent = t("micStop");
-  msg.dataset.i = "micListening"; msg.textContent = t("micListening");
-  try { rec.start(); } catch { msg.dataset.i = "micNo"; msg.textContent = t("micNo"); rec = null; btn.classList.remove("on"); btn.dataset.i = "mic"; btn.textContent = t("mic"); }
+  micMsg(msg, "micListening");
+  recTimer = setTimeout(() => rec?.state === "recording" && rec.stop(), 15000);
 }));
 
 function showErr(text, key) { const e = $("err"); e.textContent = text; e.dataset.key = key || ""; e.classList.remove("hidden"); }

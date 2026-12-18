@@ -8,6 +8,23 @@ import QRCode from "qrcode";
 import { generateShop, type Shop } from "./lib/generate.ts";
 import { answer, type Lang } from "./lib/agent.ts";
 import { getShop, saveShop, samples, logQuestion, questionsOf, ROOT } from "./lib/store.ts";
+import { transcribe, SttError, STT_MAX_BYTES } from "./lib/stt.ts";
+
+// Speech-to-text limits: per visitor IP at most 8 recordings a minute, and at most 2 transcriptions at once.
+const sttHits = new Map<string, number[]>();
+let sttBusy = 0;
+const clientIp = (req: IncomingMessage) => String(req.headers["cf-connecting-ip"] ?? req.headers["x-forwarded-for"] ?? req.socket.remoteAddress ?? "").split(",")[0].trim();
+async function rawBody(req: IncomingMessage, max: number): Promise<Buffer> {
+  const chunks: Buffer[] = [];
+  let size = 0;
+  for await (const c of req) {
+    size += c.length;
+    if (size > 4 * max) { req.destroy(); break; }
+    if (size <= max) chunks.push(c as Buffer);
+  }
+  if (size > max) throw Object.assign(new Error("too large"), { status: 413 });
+  return Buffer.concat(chunks);
+}
 
 const PORT = Number(process.env.PORT ?? 5730);
 const BASE = (process.env.PUBLIC_BASE_URL ?? `http://localhost:${PORT}`).replace(/\/$/, "");
@@ -120,6 +137,28 @@ const server = createServer(async (req, res) => {
         saveShop(shop);
         console.log(`shop ${id} live, model ${shop.model}, ${shop.genMs} ms`);
         return json(res, 200, { id, url: shopUrl(id), path: `/s/${id}`, ownerKey: shop.ownerKey, genMs: shop.genMs, check: shop.check });
+      }
+      if (p === "/api/stt") {
+        const ip = clientIp(req), now = Date.now();
+        const hits = (sttHits.get(ip) ?? []).filter((t) => now - t < 60000);
+        if (hits.length >= 8 || sttBusy >= 2) {
+          await rawBody(req, STT_MAX_BYTES).catch(() => {});
+          return err(res, 429, "录音太频繁了，请稍等一会儿再试，或者直接打字。", "Too many recordings — wait a moment and try again, or type.");
+        }
+        hits.push(now); sttHits.set(ip, hits);
+        if (sttHits.size > 5000) sttHits.clear();
+        let audio: Buffer;
+        try { audio = await rawBody(req, STT_MAX_BYTES); }
+        catch { return err(res, 413, "录音太长了（最多约 15 秒），请分开说。", "That recording is too long (about 15 s max) — say it in parts."); }
+        if (audio.length < 200) return err(res, 422, "没录到声音，请再试一次，或者直接打字。", "No sound recorded — try again, or type.");
+        sttBusy++;
+        try {
+          const text = await transcribe(audio, url.searchParams.get("lang") === "en" ? "en" : "zh");
+          return json(res, 200, { text });
+        } catch (e) {
+          if (e instanceof SttError) return err(res, e.status, e.zh, e.en);
+          throw e;
+        } finally { sttBusy--; }
       }
       let m = p.match(/^\/api\/shops\/([a-z0-9-]+)\/live$/);
       if (m) {

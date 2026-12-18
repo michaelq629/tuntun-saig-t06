@@ -47,10 +47,12 @@ async function click(page: Page, l: Locator, screen: string) {
 }
 
 const errors: string[] = [];
+const external: string[] = [];
 function watch(page: Page, lang: string) {
   page.on("console", (m) => { if (m.type() === "error" && !/speech|audio|net::ERR_INTERNET_DISCONNECTED|Failed to load resource: net::ERR_FAILED/i.test(m.text()) && !(page.url().includes("/s/does-not-exist") && /404/.test(m.text()))) errors.push(`[${lang}] console: ${m.text()} @ ${page.url()}`); });
   page.on("pageerror", (e) => errors.push(`[${lang}] pageerror: ${e.message} @ ${page.url()}`));
   page.on("response", (r) => { if (r.status() >= 500) errors.push(`[${lang}] HTTP ${r.status()} ${r.url()}`); });
+  page.on("request", (r) => { if (/google|gstatic|googleapis/i.test(r.url())) external.push(r.url()); });
 }
 
 const other = (l: string) => (l === "zh" ? "en" : "zh");
@@ -121,15 +123,26 @@ async function run(ctx: BrowserContext, lang: string) {
   await click(page, page.locator("a[data-act=home]"), "new");
   check(new URL(page.url()).pathname === "/", `[${lang}] new: brand link → home`);
   await go("/new");
+  // Mic: records with MediaRecorder (fake microphone in this browser) and posts to /api/stt, stubbed here
+  // so the e2e doesn't load the shared Whisper server. Tap to start, tap to stop, text lands in the box.
+  const STUB = lang === "zh" ? "测试语音文字" : "voice test text";
+  let sttCalls = 0;
+  await page.route("**/api/stt**", (route) => { sttCalls++; route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ text: STUB }) }); });
   for (const id of ["s1", "s2", "s3"]) {
     const mic = page.locator(`[data-mic=${id}]`);
     await click(page, mic, "new");
-    await page.waitForTimeout(600);
-    const msg = (await page.locator(`#m-${id}`).textContent()) ?? "";
+    await page.waitForTimeout(700);
+    const listening = (await page.locator(`#m-${id}`).textContent()) ?? "";
     const label = (await mic.textContent()) ?? "";
-    check(msg.length > 0 && inLang(msg, lang), `[${lang}] new: mic ${id} responds (“${msg.slice(0, 30)}…”)`, `msg=${msg} label=${label}`);
-    if (/停止|Stop/.test(label)) await mic.click();
+    await mic.click(); // stop
+    await page.waitForFunction(([sel, txt]) => (document.querySelector(sel) as HTMLTextAreaElement).value.includes(txt), [`#${id}`, STUB] as const, { timeout: 10000 }).catch(() => {});
+    const val = await page.locator(`#${id}`).inputValue();
+    const done = (await page.locator(`#m-${id}`).textContent()) ?? "";
+    check(/正在听|Listening/.test(listening) && /说完了|Done speaking/.test(label) && val.includes(STUB) && inLang(done, lang), `[${lang}] new: mic ${id} → “${listening.slice(0, 12)}…” → stop → transcribed text in the box (“${done.slice(0, 20)}…”)`, JSON.stringify({ listening, label, val, done }));
   }
+  check(sttCalls === 3, `[${lang}] new: each recording sent once to our own /api/stt (no Google)`, `${sttCalls}`);
+  await page.unroute("**/api/stt**");
+  await click(page, page.locator("#clear"), "new");
   await click(page, page.locator("#example"), "new");
   const vals = await Promise.all(["#s1", "#s2", "#s3"].map((s) => page.locator(s).inputValue()));
   await page.waitForTimeout(1100);
@@ -338,5 +351,6 @@ for (const lang of ["zh", "en"]) {
 }
 await browser.close();
 for (const e of errors) check(false, "no console/page errors or 5xx", e);
+check(external.length === 0, "no request ever goes to Google", external.slice(0, 3).join(" "));
 console.log(`\n${failed ? "FAILED" : "ALL PASSED"}: ${passed} passed, ${failed} failed (base ${BASE})`);
 process.exit(failed ? 1 : 0);

@@ -2,7 +2,7 @@
 
 **Live:** https://stall-t06.besafr.app · Client: 数命SPU社区 · Mentor table T06 · [中文](README-ORDER30.md)
 
-**The problem:** most stall owners at the Lihuangpi Road (黎黄陂路) market run their stall alone, with no time to make a shop page or answer visitors. Now the owner answers three questions, one sentence each (spoken or typed), and automatically gets:
+**The problem:** most stall owners at the Lihuangpi Road (黎黄陂路) market run their stall alone, with no time to make a shop page or answer visitors. Now the owner answers three questions, one sentence each (spoken or typed), and automatically gets the items below. Speech is transcribed on our own server with open-source Whisper (whisper.cpp); no audio leaves our server.
 - **(a) a phone shop page and product cards**, in Chinese and English, with an on-screen timer.
 - **(b) “Ask about this stall”**: answers come only from what the owner said. Anything else gets “I don't know — the stall owner hasn't said. Please ask the owner in person.” Replies are in the visitor's language.
 - **(c) a QR code** to print and stick on the stall. Visitors scan it with their phone to see products and prices, and to ask questions.
@@ -49,7 +49,6 @@ Source: `eval/seed-run.json`, from `scripts/seed.ts`, which opened each shop thr
 - **Price:** free for the first 20 pilot stalls in month one; then a ¥20 setup fee per stall (cost ¥15.5) and ¥15 per stall per month.
 
 ## Not done yet / known limits
-- Voice uses the browser's own dictation. Chrome's version goes through Google's servers, which mainland China networks block; iOS Safari works. Where it doesn't work, the page tells the owner to use the 🎤 key on the phone keyboard instead.
 - Product pictures are emoji tiles, not photos. We avoided AI-generated product images on purpose, because an invented image could misrepresent the item, which counts as hype too. Owners can't upload photos yet.
 - The name check covers romanised names and the owner field. An invented Chinese brand name that is translated into English (rather than romanised) would not be caught.
 - Footfall and question volumes are assumptions, and so are the daily hours.
