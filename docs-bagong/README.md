@@ -7,7 +7,7 @@
 | What | Where |
 |---|---|
 | Guest Q&A page (phone) | `/bagong.html` (or `/bagong`) |
-| Front desk screen (staff) | `/frontdesk.html` (set `FRONTDESK_KEY` to lock it, then open `/frontdesk?key=…`) |
+| Front desk screen (staff) | `/frontdesk?key=…`. Set `FRONTDESK_KEY` (8+ characters) on the server; without it the staff side is locked for everyone |
 | Guest information sheet + history sources | `/bagong-rules.html` |
 
 Run locally: `npm install && npm run build && npm start` → `http://localhost:8787/bagong.html`. The model needs `XAI_API_KEY` (or `XAI_TOKEN_CMD`) in `.env`.

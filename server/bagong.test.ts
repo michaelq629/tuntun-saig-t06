@@ -4,11 +4,11 @@ import { HANDOFF } from "./answer.ts";
 import { Handoffs, hasIdNumber, redactIds } from "./handoff.ts";
 
 test("ID numbers are found and removed; room numbers, times and years are kept", () => {
-  for (const s of ["passport E12345678", "护照号 G87654321", "身份证 420102199001011234", "id 42010219900101123X", "card 6222021234567890"]) {
+  for (const s of ["passport E12345678", "护照号 G87654321", "身份证 420102199001011234", "id 42010219900101123X", "card 6222021234567890", "passport E 1234 5678", "id 4201-0219-9001-0112-34", "护照E12345678", "护照号Ｅ１２３４５６７８", "身份证４２０１０２１９９００１０１１２３４", "card 6222.0212.3456.7890"]) {
     assert.ok(hasIdNumber(s), s);
-    assert.ok(!/\d{7,}/.test(redactIds(s)), redactIds(s));
+    assert.ok(!/\d{4}/.test(redactIds(s)), redactIds(s));
   }
-  for (const s of ["room 305", "房间 1208", "check-in at 15:00", "built in 1910", "Line 2, 16 stops", "SAIG 2026"]) assert.ok(!hasIdNumber(s), s);
+  for (const s of ["room 305", "房间 1208", "check-in at 15:00", "built in 1910", "Line 2, 16 stops", "SAIG 2026", "我住305房，1910年建的", "arriving 18.12.2026 at 9:30", "Room 1208, 2 guests"]) assert.ok(!hasIdNumber(s), s);
 });
 
 test("handoff phrases trigger the front desk; questions about the desk do not", () => {

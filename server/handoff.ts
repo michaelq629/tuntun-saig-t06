@@ -10,18 +10,28 @@ export type HandoffTurn = { role: "user" | "assistant"; content: string };
 export type Handoff = { id: string; ts: number; room: string; note: string; lang: string; turns: HandoffTurn[]; status: HandoffStatus; reply: string; person: string };
 
 // Passport numbers (1–2 letters + 7–9 digits), Chinese ID numbers (17 digits + digit/X),
-// and any run of 9+ digits (other ID or card numbers). Room numbers (≤5 digits) are untouched.
-export const ID_NUMBER = /(?<![\p{L}\p{N}])(?:[1-9]\d{5}(?:19|20)\d{2}\d{7}[\dXx]|[A-Za-z]{1,2}\d{7,9}|\d{9,})(?![\p{L}\p{N}])/gu;
-
-export function hasIdNumber(text: string): boolean {
-  ID_NUMBER.lastIndex = 0;
-  const hit = ID_NUMBER.test(text);
-  ID_NUMBER.lastIndex = 0;
-  return hit;
-}
+// and any run of 9+ digits (other ID or card numbers). Room numbers, times and years are untouched.
+// Full-width digits and letters (１２３) are read as ASCII, and digits split by spaces, dots or hyphens
+// ("E 1234 5678", "4201-0219-...") count as one number. Only Latin letters and digits end a token,
+// so an ID typed right after Chinese text (护照E12345678) is still caught.
+const CANDIDATE = /(?<![A-Za-z0-9])(?:[A-Za-z]{1,2}[ .-]?)?\d(?:[\d .-]*[\dXx])?(?![A-Za-z0-9])/g;
+const ID_SHAPE = /^(?:[1-9]\d{5}(?:19|20)\d{2}\d{7}[\dXx]|[A-Za-z]{1,2}\d{7,9}|\d{9,}[Xx]?)$/;
+const isId = (span: string) => ID_SHAPE.test(span.replace(/[ .-]/g, ""));
+// Full-width letters and digits only (Ｅ１２３ → E123); Chinese punctuation is left as typed.
+const halfWidth = (text: string) => text.replace(/[０-９Ａ-Ｚａ-ｚ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
+// "id 4201...": if the letters in front do not belong to the number, test the number alone.
+const redactSpan = (m: string) => {
+  if (isId(m)) return "[number removed]";
+  const lead = m.match(/^[A-Za-z]{1,2}[ .-]?/)?.[0] ?? "";
+  return lead && isId(m.slice(lead.length)) ? `${lead}[number removed]` : m;
+};
 
 export function redactIds(text: string): string {
-  return text.replace(ID_NUMBER, "[number removed]");
+  return halfWidth(text).replace(CANDIDATE, redactSpan);
+}
+
+export function hasIdNumber(text: string): boolean {
+  return redactIds(text) !== halfWidth(text);
 }
 
 const clean = (s: unknown, max: number) => redactIds(typeof s === "string" ? s : "").replace(/\s+/g, " ").trim().slice(0, max);

@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomUUID, timingSafeEqual } from "node:crypto";
 import { existsSync, readFileSync, unlinkSync } from "node:fs";
 import { createAdaptorServer, serve } from "@hono/node-server";
 import { getConnInfo } from "@hono/node-server/conninfo";
@@ -172,7 +172,7 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
   });
 
   // Bagong House: "transfer to front desk". Guests create a request and poll its status;
-  // the front desk screen lists requests and answers them. FRONTDESK_KEY, when set, guards the staff side.
+  // the front desk screen lists requests and answers them. FRONTDESK_KEY guards the staff side (locked when unset).
   app.post("/api/handoff", async (c) => {
     const body = (await c.req.json().catch(() => null)) as Record<string, unknown> | null;
     if (!body || typeof body !== "object") return c.json({ error: "bad json" }, 400);
@@ -184,7 +184,12 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
     if (!h || h.person !== person(c)) return c.json({ error: "not found" }, 404);
     return c.json({ id: h.id, status: h.status, reply: h.reply });
   });
-  const staff = (c: Context) => !process.env.FRONTDESK_KEY || c.req.header("x-frontdesk-key") === process.env.FRONTDESK_KEY || c.req.query("key") === process.env.FRONTDESK_KEY;
+  // Deny by default: with no FRONTDESK_KEY set, nobody can read or answer guest requests.
+  const staff = (c: Context) => {
+    const k = process.env.FRONTDESK_KEY ?? "";
+    const got = c.req.header("x-frontdesk-key") ?? "";
+    return k.length >= 8 && got.length === k.length && timingSafeEqual(Buffer.from(got), Buffer.from(k));
+  };
   app.get("/api/frontdesk", (c) => {
     if (!staff(c)) return c.json({ error: "staff only" }, 401);
     return c.json({ requests: handoffs.list().map(({ person: _p, ...h }) => h) });
