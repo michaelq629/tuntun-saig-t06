@@ -1,0 +1,316 @@
+import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { randomUUID } from "node:crypto";
+import { ILLUSTRATION, sealSvg } from "./art.ts";
+import { renderCard, renderGone, renderSealed } from "./card.ts";
+import { image } from "./llm.ts";
+import { detectLang, draftLetter, highlight, imagePromptFor, nextTurn, openingQuestion, templateLetter, userTextOf, YEARS, type Lang, type Turn } from "./letter.ts";
+import { checkOwnerKey, checkPin, hashPin, newToken, pinFailed, pinLocked, pinOk, sha256, Store, type Card } from "./store.ts";
+
+// Order #33 · Mark印 time capsule. Plain node:http, no framework.
+const here = dirname(fileURLToPath(import.meta.url));
+const PUBLIC = join(here, "public");
+const TEN_YEARS_S = 10 * 365 * 24 * 3600;
+
+type Draft = { id: string; at: number; lang: Lang; name: string; userText: string; title: string; letter: string; imagePrompt: string; img?: { bytes: Buffer; mime: string }; imgJob?: Promise<boolean> };
+
+export function start(opts: { port: number; dataDir: string; offline?: boolean; maxImages?: number; quiet?: boolean }) {
+  const store = new Store(opts.dataDir);
+  const drafts = new Map<string, Draft>(); // in memory only: nothing is written before the owner confirms
+  const countFile = join(opts.dataDir, "ai-images.json");
+  const maxImages = opts.maxImages ?? 30;
+  const imagesUsed = () => (existsSync(countFile) ? (JSON.parse(readFileSync(countFile, "utf8")) as { count: number }).count : 0);
+  mkdirSync(opts.dataDir, { recursive: true });
+
+  setInterval(() => {
+    for (const [k, v] of drafts) if (Date.now() - v.at > 2 * 3600_000) drafts.delete(k);
+  }, 600_000).unref();
+
+  const server = createServer(async (req, res) => {
+    const t0 = Date.now();
+    try {
+      await route(req, res);
+    } catch (err) {
+      console.error("[capsule] error:", (err as Error).message);
+      if (!res.headersSent) send(res, 500, { error: "server_error" });
+    } finally {
+      if (!opts.quiet) console.log(`${req.method} ${(req.url ?? "").replace(/\/c\/[A-Za-z0-9_-]{22}/, "/c/<card>").replace(/\/api\/draft-image\/[^/?]+/, "/api/draft-image/<d>")} ${res.statusCode} ${Date.now() - t0}ms`);
+    }
+  });
+
+  async function route(req: IncomingMessage, res: ServerResponse) {
+    const url = new URL(req.url ?? "/", "http://x");
+    const p = url.pathname;
+    const m = req.method ?? "GET";
+
+    if (m === "GET" && (p === "/" || p === "/index.html")) return file(res, "index.html", "text/html; charset=utf-8");
+    if (m === "GET" && p === "/mark.css") return file(res, "mark.css", "text/css; charset=utf-8");
+    if (m === "GET" && p === "/favicon.svg") return raw(res, 200, "image/svg+xml", sealSvg(64, "i").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '));
+    if (m === "GET" && p === "/art.svg") return raw(res, 200, "image/svg+xml", ILLUSTRATION.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '));
+    if (m === "GET" && p === "/healthz") return send(res, 200, { ok: true, imagesUsed: imagesUsed(), maxImages });
+
+    // ---- chat ----
+    if (m === "POST" && p === "/api/turn") {
+      const b = await json(req);
+      const history = cleanHistory(b.history);
+      const name = cleanName(b.name);
+      const lang = detectLang(userTextOf(history), b.lang === "en" ? "en" : "zh");
+      if (opts.offline) {
+        // tests: no model calls
+        const n = history.filter((t) => t.role === "user").length;
+        return send(res, 200, { reply: n === 0 ? openingQuestion(lang, name) : `Q${n + 1}`, done: n >= 4, lang, source: "offline" });
+      }
+      const t = await nextTurn(history, lang, name);
+      return send(res, 200, { ...t, lang });
+    }
+
+    if (m === "POST" && p === "/api/draft") {
+      const b = await json(req);
+      const history = cleanHistory(b.history);
+      const name = cleanName(b.name);
+      const lang = detectLang(userTextOf(history), b.lang === "en" ? "en" : "zh");
+      if (!history.some((t) => t.role === "user")) return send(res, 400, { error: "no_answers" });
+      const userText = userTextOf(history);
+      const d = opts.offline
+        ? { ...templateLetter(history, lang, new Date().getFullYear() + YEARS, "today"), source: "template" }
+        : await draftLetter(history, lang, name);
+      const id = randomUUID();
+      drafts.set(id, { id, at: Date.now(), lang, name, userText, title: d.title, letter: d.letter, imagePrompt: d.imagePrompt });
+      const h = highlight(d.letter, userText);
+      return send(res, 200, { draftId: id, title: d.title, letter: d.letter, segments: h.segments, ownRatio: h.ownRatio, source: d.source, lang, imagesLeft: Math.max(0, maxImages - imagesUsed()) });
+    }
+
+    if (m === "POST" && p === "/api/highlight") {
+      const b = await json(req);
+      const d = drafts.get(String(b.draftId ?? ""));
+      if (!d) return send(res, 410, { error: "draft_expired" });
+      const h = highlight(String(b.letter ?? "").slice(0, 4000), d.userText);
+      return send(res, 200, h);
+    }
+
+    if (m === "POST" && p === "/api/image") {
+      const b = await json(req);
+      const d = drafts.get(String(b.draftId ?? ""));
+      if (!d) return send(res, 410, { error: "draft_expired" });
+      if (d.img) return send(res, 200, { ok: true, url: `/api/draft-image/${d.id}` });
+      if (!d.imgJob) {
+        if (opts.offline || imagesUsed() >= maxImages) return send(res, 200, { ok: false, reason: "quota" });
+        writeFileSync(countFile, JSON.stringify({ count: imagesUsed() + 1 }));
+        d.imgJob = image(imagePromptFor(d.imagePrompt))
+          .then((r) => {
+            d.img = { bytes: r.bytes, mime: r.mime };
+            console.log(`[capsule] image ${r.model} ${r.ms}ms ${r.bytes.length}B`);
+            return true;
+          })
+          .catch((e) => {
+            console.warn("[capsule] image failed:", (e as Error).message);
+            return false;
+          });
+      }
+      const ok = await d.imgJob;
+      return send(res, 200, ok ? { ok: true, url: `/api/draft-image/${d.id}` } : { ok: false, reason: "failed" });
+    }
+
+    let mm: RegExpMatchArray | null = p.match(/^\/api\/draft-image\/([0-9a-f-]{36})$/);
+    if (m === "GET" && mm) {
+      const d = drafts.get(mm[1]);
+      if (!d?.img) return send(res, 404, { error: "not_found" });
+      return raw(res, 200, d.img.mime, d.img.bytes, { "Cache-Control": "private, max-age=3600" });
+    }
+
+    // ---- save: only with explicit confirmation ----
+    if (m === "POST" && p === "/api/save") {
+      const b = await json(req);
+      if (b.confirm !== true) return send(res, 400, { error: "confirm_required" });
+      const d = drafts.get(String(b.draftId ?? ""));
+      if (!d) return send(res, 410, { error: "draft_expired" });
+      const pin = String(b.pin ?? "");
+      if (!/^\d{4,8}$/.test(pin)) return send(res, 400, { error: "pin_invalid" });
+      const letter = String(b.letter ?? d.letter).replace(/\r/g, "").trim().slice(0, 4000);
+      const title = String(b.title ?? d.title).trim().slice(0, 60) || d.title;
+      if (letter.length < 10) return send(res, 400, { error: "letter_empty" });
+      const id = newToken(16);
+      const ownerKey = newToken(32);
+      const now = new Date();
+      const open = new Date(now);
+      open.setFullYear(now.getFullYear() + YEARS);
+      const pinH = hashPin(pin);
+      const useAi = b.useImage !== false && !!d.img;
+      const card: Card = {
+        id,
+        ownerHashes: [sha256(ownerKey)],
+        pinSalt: pinH.salt,
+        pinHash: pinH.hash,
+        public: false,
+        createdAt: now.toISOString(),
+        openAt: open.toISOString(),
+        name: d.name,
+        title,
+        letter,
+        lang: d.lang,
+        ownRatio: Math.round(highlight(letter, d.userText).ownRatio * 100) / 100,
+        durationSec: Number.isFinite(b.durationSec) ? Math.max(0, Math.min(3600, Math.round(b.durationSec))) : null,
+        image: useAi ? { ext: d.img!.mime.split("/")[1] ?? "png", mime: d.img!.mime, ai: true } : { ext: "svg", mime: "image/svg+xml", ai: false },
+      };
+      store.put(card);
+      store.putImage(id, card.image!.ext, useAi ? d.img!.bytes : Buffer.from(ILLUSTRATION.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')));
+      drafts.delete(d.id); // the conversation is gone once the letter is sealed
+      setOwnerCookie(req, res, id, ownerKey);
+      return send(res, 200, { id, url: `/c/${id}` });
+    }
+
+    // ---- the card ----
+    mm = p.match(/^\/c\/([A-Za-z0-9_-]{22})(\/(img|unlock|lock|visibility|delete))?$/);
+    if (mm) {
+      const [, id, , action] = mm;
+      const card = store.get(id);
+      const lang = (req.headers["accept-language"] ?? "").startsWith("zh") ? "zh" : card?.lang ?? "zh";
+      if (!card) return raw(res, 404, "text/html; charset=utf-8", renderGone(lang), privateHeaders());
+      const ownerKey = cookies(req)[`mk_${id}`];
+      const owner = checkOwnerKey(card, ownerKey);
+
+      if (m === "GET" && !action) {
+        const html = owner || card.public ? renderCard(card, { owner, url: absUrl(req, `/c/${id}`) }) : renderSealed(card, {});
+        return raw(res, 200, "text/html; charset=utf-8", html, privateHeaders());
+      }
+      if (m === "GET" && action === "img") {
+        if (!owner && !card.public) return send(res, 403, { error: "private" });
+        const bytes = store.image(card);
+        if (!bytes) return send(res, 404, { error: "no_image" });
+        return raw(res, 200, card.image!.mime, bytes, privateHeaders());
+      }
+      if (m === "POST" && action === "unlock") {
+        const locked = pinLocked(id);
+        if (locked) return raw(res, 429, "text/html; charset=utf-8", renderSealed(card, { error: "locked", minutes: locked }), privateHeaders());
+        const pin = new URLSearchParams(await body(req)).get("pin") ?? "";
+        if (!/^\d{4,8}$/.test(pin) || !checkPin(card, pin)) {
+          pinFailed(id);
+          const l = pinLocked(id);
+          return raw(res, l ? 429 : 401, "text/html; charset=utf-8", renderSealed(card, l ? { error: "locked", minutes: l } : { error: "pin" }), privateHeaders());
+        }
+        pinOk(id);
+        const key = newToken(32);
+        card.ownerHashes = [...card.ownerHashes, sha256(key)].slice(-20);
+        store.put(card);
+        setOwnerCookie(req, res, id, key);
+        return redirect(res, `/c/${id}`);
+      }
+      if (m === "POST" && action === "lock") {
+        if (owner) {
+          card.ownerHashes = card.ownerHashes.filter((h) => h !== sha256(ownerKey!));
+          store.put(card);
+        }
+        res.setHeader("Set-Cookie", `mk_${id}=; Path=/c/${id}; Max-Age=0; HttpOnly; SameSite=Lax`);
+        return redirect(res, `/c/${id}`);
+      }
+      if (m === "POST" && action === "visibility") {
+        if (!owner) return send(res, 403, { error: "owner_only" });
+        const b = await json(req);
+        if (typeof b.public !== "boolean") return send(res, 400, { error: "public_must_be_boolean" });
+        card.public = b.public;
+        store.put(card);
+        return send(res, 200, { public: card.public });
+      }
+      if (m === "POST" && action === "delete") {
+        if (!owner) return send(res, 403, { error: "owner_only" });
+        store.delete(card);
+        res.setHeader("Set-Cookie", `mk_${id}=; Path=/c/${id}; Max-Age=0; HttpOnly; SameSite=Lax`);
+        return send(res, 200, { deleted: true });
+      }
+    }
+    return send(res, 404, { error: "not_found" });
+  }
+
+  return new Promise<{ close: () => void; port: number }>((ok) => {
+    server.listen(opts.port, "0.0.0.0", () => {
+      const a = server.address();
+      ok({ close: () => server.close(), port: typeof a === "object" && a ? a.port : opts.port });
+    });
+  });
+}
+
+// ---------- helpers ----------
+
+function cleanHistory(h: unknown): Turn[] {
+  if (!Array.isArray(h)) return [];
+  return h
+    .filter((t) => t && (t.role === "user" || t.role === "assistant") && typeof t.content === "string")
+    .slice(-12)
+    .map((t) => ({ role: t.role, content: String(t.content).slice(0, 1000) }));
+}
+function cleanName(n: unknown): string {
+  return typeof n === "string" ? n.replace(/[<>\n\r]/g, "").trim().slice(0, 24) : "";
+}
+function body(req: IncomingMessage, limit = 64_000): Promise<string> {
+  return new Promise((ok, fail) => {
+    let size = 0;
+    const chunks: Buffer[] = [];
+    req.on("data", (c: Buffer) => {
+      size += c.length;
+      if (size > limit) {
+        fail(new Error("body too large"));
+        req.destroy();
+      } else chunks.push(c);
+    });
+    req.on("end", () => ok(Buffer.concat(chunks).toString("utf8")));
+    req.on("error", fail);
+  });
+}
+async function json(req: IncomingMessage): Promise<Record<string, any>> {
+  try {
+    const v = JSON.parse((await body(req)) || "{}");
+    return v && typeof v === "object" ? v : {};
+  } catch {
+    return {};
+  }
+}
+function cookies(req: IncomingMessage): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const part of (req.headers.cookie ?? "").split(";")) {
+    const i = part.indexOf("=");
+    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+  }
+  return out;
+}
+function isHttps(req: IncomingMessage) {
+  return req.headers["x-forwarded-proto"] === "https" || (req.socket as { encrypted?: boolean }).encrypted === true;
+}
+function absUrl(req: IncomingMessage, path: string) {
+  const base = process.env.PUBLIC_BASE_URL ?? `${isHttps(req) ? "https" : "http"}://${req.headers.host ?? "localhost:5733"}`;
+  return base.replace(/\/$/, "") + path;
+}
+function setOwnerCookie(req: IncomingMessage, res: ServerResponse, id: string, key: string) {
+  res.setHeader("Set-Cookie", `mk_${id}=${key}; Path=/c/${id}; Max-Age=${TEN_YEARS_S}; HttpOnly; SameSite=Lax${isHttps(req) ? "; Secure" : ""}`);
+}
+function privateHeaders(): Record<string, string> {
+  return {
+    "Cache-Control": "private, no-store",
+    "X-Robots-Tag": "noindex, nofollow",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+  };
+}
+function send(res: ServerResponse, status: number, obj: unknown) {
+  raw(res, status, "application/json; charset=utf-8", JSON.stringify(obj), { "Cache-Control": "no-store" });
+}
+function raw(res: ServerResponse, status: number, type: string, data: string | Buffer, headers: Record<string, string> = {}) {
+  res.writeHead(status, { "Content-Type": type, ...headers });
+  res.end(data);
+}
+function redirect(res: ServerResponse, to: string) {
+  res.writeHead(303, { Location: to, "Cache-Control": "no-store" });
+  res.end();
+}
+function file(res: ServerResponse, name: string, type: string) {
+  raw(res, 200, type, readFileSync(join(PUBLIC, name)), { "Cache-Control": "no-cache" });
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const port = Number(process.env.PORT ?? 5733);
+  const dataDir = process.env.CAPSULE_DATA ?? join(here, "data");
+  const s = await start({ port, dataDir, offline: process.env.CAPSULE_OFFLINE === "1", maxImages: Number(process.env.CAPSULE_MAX_IMAGES ?? 30) });
+  console.log(`Mark印 time capsule on http://localhost:${s.port}  (data: ${dataDir})`);
+}
