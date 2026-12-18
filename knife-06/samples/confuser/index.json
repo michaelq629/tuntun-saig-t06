@@ -1,0 +1,292 @@
+{
+ "title": {
+  "zh": "常见长条物",
+  "en": "Everyday long objects"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成），不是真实监控",
+  "en": "AI-generated (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "baguette_1.jpg",
+   "kind": "baguette",
+   "blade": false,
+   "zh": "长面包",
+   "en": "Baguette"
+  },
+  {
+   "file": "baguette_2.jpg",
+   "kind": "baguette",
+   "blade": false,
+   "zh": "长面包",
+   "en": "Baguette"
+  },
+  {
+   "file": "baguette_3.jpg",
+   "kind": "baguette",
+   "blade": false,
+   "zh": "长面包",
+   "en": "Baguette"
+  },
+  {
+   "file": "baguette_4.jpg",
+   "kind": "baguette",
+   "blade": false,
+   "zh": "长面包",
+   "en": "Baguette"
+  },
+  {
+   "file": "baguette_5.jpg",
+   "kind": "baguette",
+   "blade": false,
+   "zh": "长面包",
+   "en": "Baguette"
+  },
+  {
+   "file": "fan_1.jpg",
+   "kind": "fan",
+   "blade": false,
+   "zh": "扇子",
+   "en": "Fan"
+  },
+  {
+   "file": "fan_2.jpg",
+   "kind": "fan",
+   "blade": false,
+   "zh": "扇子",
+   "en": "Fan"
+  },
+  {
+   "file": "fan_3.jpg",
+   "kind": "fan",
+   "blade": false,
+   "zh": "扇子",
+   "en": "Fan"
+  },
+  {
+   "file": "fan_4.jpg",
+   "kind": "fan",
+   "blade": false,
+   "zh": "扇子",
+   "en": "Fan"
+  },
+  {
+   "file": "fan_5.jpg",
+   "kind": "fan",
+   "blade": false,
+   "zh": "扇子",
+   "en": "Fan"
+  },
+  {
+   "file": "phone_1.jpg",
+   "kind": "phone",
+   "blade": false,
+   "zh": "手机/平板",
+   "en": "Phone/tablet"
+  },
+  {
+   "file": "phone_2.jpg",
+   "kind": "phone",
+   "blade": false,
+   "zh": "手机/平板",
+   "en": "Phone/tablet"
+  },
+  {
+   "file": "phone_3.jpg",
+   "kind": "phone",
+   "blade": false,
+   "zh": "手机/平板",
+   "en": "Phone/tablet"
+  },
+  {
+   "file": "phone_4.jpg",
+   "kind": "phone",
+   "blade": false,
+   "zh": "手机/平板",
+   "en": "Phone/tablet"
+  },
+  {
+   "file": "phone_5.jpg",
+   "kind": "phone",
+   "blade": false,
+   "zh": "手机/平板",
+   "en": "Phone/tablet"
+  },
+  {
+   "file": "poster_1.jpg",
+   "kind": "poster",
+   "blade": false,
+   "zh": "卷起的海报/纸筒",
+   "en": "Rolled poster/tube"
+  },
+  {
+   "file": "poster_2.jpg",
+   "kind": "poster",
+   "blade": false,
+   "zh": "卷起的海报/纸筒",
+   "en": "Rolled poster/tube"
+  },
+  {
+   "file": "poster_3.jpg",
+   "kind": "poster",
+   "blade": false,
+   "zh": "卷起的海报/纸筒",
+   "en": "Rolled poster/tube"
+  },
+  {
+   "file": "poster_4.jpg",
+   "kind": "poster",
+   "blade": false,
+   "zh": "卷起的海报/纸筒",
+   "en": "Rolled poster/tube"
+  },
+  {
+   "file": "poster_5.jpg",
+   "kind": "poster",
+   "blade": false,
+   "zh": "卷起的海报/纸筒",
+   "en": "Rolled poster/tube"
+  },
+  {
+   "file": "rod_1.jpg",
+   "kind": "rod",
+   "blade": false,
+   "zh": "钓鱼竿",
+   "en": "Fishing rod"
+  },
+  {
+   "file": "rod_2.jpg",
+   "kind": "rod",
+   "blade": false,
+   "zh": "钓鱼竿",
+   "en": "Fishing rod"
+  },
+  {
+   "file": "rod_3.jpg",
+   "kind": "rod",
+   "blade": false,
+   "zh": "钓鱼竿",
+   "en": "Fishing rod"
+  },
+  {
+   "file": "rod_4.jpg",
+   "kind": "rod",
+   "blade": false,
+   "zh": "钓鱼竿",
+   "en": "Fishing rod"
+  },
+  {
+   "file": "rod_5.jpg",
+   "kind": "rod",
+   "blade": false,
+   "zh": "钓鱼竿",
+   "en": "Fishing rod"
+  },
+  {
+   "file": "selfie_1.jpg",
+   "kind": "selfie",
+   "blade": false,
+   "zh": "自拍杆",
+   "en": "Selfie stick"
+  },
+  {
+   "file": "selfie_2.jpg",
+   "kind": "selfie",
+   "blade": false,
+   "zh": "自拍杆",
+   "en": "Selfie stick"
+  },
+  {
+   "file": "selfie_3.jpg",
+   "kind": "selfie",
+   "blade": false,
+   "zh": "自拍杆",
+   "en": "Selfie stick"
+  },
+  {
+   "file": "selfie_4.jpg",
+   "kind": "selfie",
+   "blade": false,
+   "zh": "自拍杆",
+   "en": "Selfie stick"
+  },
+  {
+   "file": "selfie_5.jpg",
+   "kind": "selfie",
+   "blade": false,
+   "zh": "自拍杆",
+   "en": "Selfie stick"
+  },
+  {
+   "file": "stick_1.jpg",
+   "kind": "stick",
+   "blade": false,
+   "zh": "拐杖/棍/扫帚",
+   "en": "Cane/pole/broom"
+  },
+  {
+   "file": "stick_2.jpg",
+   "kind": "stick",
+   "blade": false,
+   "zh": "拐杖/棍/扫帚",
+   "en": "Cane/pole/broom"
+  },
+  {
+   "file": "stick_3.jpg",
+   "kind": "stick",
+   "blade": false,
+   "zh": "拐杖/棍/扫帚",
+   "en": "Cane/pole/broom"
+  },
+  {
+   "file": "stick_4.jpg",
+   "kind": "stick",
+   "blade": false,
+   "zh": "拐杖/棍/扫帚",
+   "en": "Cane/pole/broom"
+  },
+  {
+   "file": "stick_5.jpg",
+   "kind": "stick",
+   "blade": false,
+   "zh": "拐杖/棍/扫帚",
+   "en": "Cane/pole/broom"
+  },
+  {
+   "file": "umbrella_1.jpg",
+   "kind": "umbrella",
+   "blade": false,
+   "zh": "雨伞",
+   "en": "Umbrella"
+  },
+  {
+   "file": "umbrella_2.jpg",
+   "kind": "umbrella",
+   "blade": false,
+   "zh": "雨伞",
+   "en": "Umbrella"
+  },
+  {
+   "file": "umbrella_3.jpg",
+   "kind": "umbrella",
+   "blade": false,
+   "zh": "雨伞",
+   "en": "Umbrella"
+  },
+  {
+   "file": "umbrella_4.jpg",
+   "kind": "umbrella",
+   "blade": false,
+   "zh": "雨伞",
+   "en": "Umbrella"
+  },
+  {
+   "file": "umbrella_5.jpg",
+   "kind": "umbrella",
+   "blade": false,
+   "zh": "雨伞",
+   "en": "Umbrella"
+  }
+ ]
+}

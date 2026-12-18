@@ -1,0 +1,180 @@
+{
+ "title": {
+  "zh": "道具刀（第一批）",
+  "en": "Prop blades (batch 1)"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成），不是真实监控",
+  "en": "AI-generated (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "b01.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b02.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b03.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b04.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b05.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b06.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b07.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b08.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b09.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b10.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b11.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b12.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b13.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b14.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b15.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b16.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b17.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b18.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b19.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b20.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b21.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b22.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b23.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "b24.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  }
+ ]
+}

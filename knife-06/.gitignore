@@ -1,0 +1,9 @@
+node_modules/
+models/
+samples/**/*.jpg
+samples/**/prompts.jsonl
+eval-data/
+data/
+data-staging/
+public/dl/
+VERSION

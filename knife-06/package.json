@@ -1,0 +1,21 @@
+{
+  "name": "knife-06",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SAIG #06 管制刀具类物品识别 — local offline ONNX Runtime (YOLOX-s + Chinese-CLIP ViT-B/16 int8, Apache-2.0)",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "eval": "nice -n 19 node scripts/eval.mjs"
+  },
+  "dependencies": {
+    "jpeg-js": "^0.4.4",
+    "onnxruntime-node": "^1.22.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.57.0"
+  },
+  "license": "MIT"
+}

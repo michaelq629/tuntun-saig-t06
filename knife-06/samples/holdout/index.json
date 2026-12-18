@@ -1,0 +1,306 @@
+{
+ "title": {
+  "zh": "留出测试集（第二批）",
+  "en": "Held-out test (batch 2)"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成），不是真实监控",
+  "en": "AI-generated (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "baguette_t1.jpg",
+   "kind": "baguette",
+   "blade": false,
+   "zh": "长面包",
+   "en": "Baguette"
+  },
+  {
+   "file": "baguette_t2.jpg",
+   "kind": "baguette",
+   "blade": false,
+   "zh": "长面包",
+   "en": "Baguette"
+  },
+  {
+   "file": "baguette_t3.jpg",
+   "kind": "baguette",
+   "blade": false,
+   "zh": "长面包",
+   "en": "Baguette"
+  },
+  {
+   "file": "fan_t1.jpg",
+   "kind": "fan",
+   "blade": false,
+   "zh": "扇子",
+   "en": "Fan"
+  },
+  {
+   "file": "fan_t2.jpg",
+   "kind": "fan",
+   "blade": false,
+   "zh": "扇子",
+   "en": "Fan"
+  },
+  {
+   "file": "fan_t3.jpg",
+   "kind": "fan",
+   "blade": false,
+   "zh": "扇子",
+   "en": "Fan"
+  },
+  {
+   "file": "phone_t1.jpg",
+   "kind": "phone",
+   "blade": false,
+   "zh": "手机/平板",
+   "en": "Phone/tablet"
+  },
+  {
+   "file": "phone_t2.jpg",
+   "kind": "phone",
+   "blade": false,
+   "zh": "手机/平板",
+   "en": "Phone/tablet"
+  },
+  {
+   "file": "phone_t3.jpg",
+   "kind": "phone",
+   "blade": false,
+   "zh": "手机/平板",
+   "en": "Phone/tablet"
+  },
+  {
+   "file": "poster_t1.jpg",
+   "kind": "poster",
+   "blade": false,
+   "zh": "卷起的海报/纸筒",
+   "en": "Rolled poster/tube"
+  },
+  {
+   "file": "poster_t2.jpg",
+   "kind": "poster",
+   "blade": false,
+   "zh": "卷起的海报/纸筒",
+   "en": "Rolled poster/tube"
+  },
+  {
+   "file": "poster_t3.jpg",
+   "kind": "poster",
+   "blade": false,
+   "zh": "卷起的海报/纸筒",
+   "en": "Rolled poster/tube"
+  },
+  {
+   "file": "rod_t1.jpg",
+   "kind": "rod",
+   "blade": false,
+   "zh": "钓鱼竿",
+   "en": "Fishing rod"
+  },
+  {
+   "file": "rod_t2.jpg",
+   "kind": "rod",
+   "blade": false,
+   "zh": "钓鱼竿",
+   "en": "Fishing rod"
+  },
+  {
+   "file": "rod_t3.jpg",
+   "kind": "rod",
+   "blade": false,
+   "zh": "钓鱼竿",
+   "en": "Fishing rod"
+  },
+  {
+   "file": "selfie_t1.jpg",
+   "kind": "selfie",
+   "blade": false,
+   "zh": "自拍杆",
+   "en": "Selfie stick"
+  },
+  {
+   "file": "selfie_t2.jpg",
+   "kind": "selfie",
+   "blade": false,
+   "zh": "自拍杆",
+   "en": "Selfie stick"
+  },
+  {
+   "file": "selfie_t3.jpg",
+   "kind": "selfie",
+   "blade": false,
+   "zh": "自拍杆",
+   "en": "Selfie stick"
+  },
+  {
+   "file": "stick_t1.jpg",
+   "kind": "stick",
+   "blade": false,
+   "zh": "拐杖/棍/扫帚",
+   "en": "Cane/pole/broom"
+  },
+  {
+   "file": "stick_t2.jpg",
+   "kind": "stick",
+   "blade": false,
+   "zh": "拐杖/棍/扫帚",
+   "en": "Cane/pole/broom"
+  },
+  {
+   "file": "stick_t3.jpg",
+   "kind": "stick",
+   "blade": false,
+   "zh": "拐杖/棍/扫帚",
+   "en": "Cane/pole/broom"
+  },
+  {
+   "file": "t01.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t02.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t03.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t04.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t05.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t06.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t07.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t08.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t09.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t10.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t11.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t12.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t13.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t14.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t15.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t16.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t17.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "t18.jpg",
+   "kind": "blade",
+   "blade": true,
+   "zh": "道具刀",
+   "en": "Prop blade"
+  },
+  {
+   "file": "umbrella_t1.jpg",
+   "kind": "umbrella",
+   "blade": false,
+   "zh": "雨伞",
+   "en": "Umbrella"
+  },
+  {
+   "file": "umbrella_t2.jpg",
+   "kind": "umbrella",
+   "blade": false,
+   "zh": "雨伞",
+   "en": "Umbrella"
+  },
+  {
+   "file": "umbrella_t3.jpg",
+   "kind": "umbrella",
+   "blade": false,
+   "zh": "雨伞",
+   "en": "Umbrella"
+  }
+ ]
+}

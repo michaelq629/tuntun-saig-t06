@@ -1,0 +1,140 @@
+{
+ "title": {
+  "zh": "边界条件",
+  "en": "Edge conditions"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成），不是真实监控",
+  "en": "AI-generated (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "e_angle1.jpg",
+   "kind": "blade",
+   "blade": true,
+   "cond": "angle",
+   "zh": "特殊角度·道具刀",
+   "en": "Unusual angle · prop blade"
+  },
+  {
+   "file": "e_angle2.jpg",
+   "kind": "blade",
+   "blade": true,
+   "cond": "angle",
+   "zh": "特殊角度·道具刀",
+   "en": "Unusual angle · prop blade"
+  },
+  {
+   "file": "e_bag1.jpg",
+   "kind": "blade",
+   "blade": true,
+   "cond": "bag",
+   "zh": "半遮挡·道具刀",
+   "en": "Partly hidden · prop blade"
+  },
+  {
+   "file": "e_bag2.jpg",
+   "kind": "blade",
+   "blade": true,
+   "cond": "bag",
+   "zh": "半遮挡·道具刀",
+   "en": "Partly hidden · prop blade"
+  },
+  {
+   "file": "e_conf_night.jpg",
+   "kind": "umbrella",
+   "blade": false,
+   "cond": "conf",
+   "zh": "夜间雨伞",
+   "en": "Umbrella at night"
+  },
+  {
+   "file": "e_glare.jpg",
+   "kind": "blade",
+   "blade": true,
+   "cond": "glare",
+   "zh": "逆光反光·道具刀",
+   "en": "Glare · prop blade"
+  },
+  {
+   "file": "e_night.jpg",
+   "kind": "blade",
+   "blade": true,
+   "cond": "night",
+   "zh": "夜间·道具刀",
+   "en": "Night · prop blade"
+  },
+  {
+   "file": "e_rain.jpg",
+   "kind": "blade",
+   "blade": true,
+   "cond": "rain",
+   "zh": "雨天·道具刀",
+   "en": "Rain · prop blade"
+  },
+  {
+   "file": "e_small1.jpg",
+   "kind": "blade",
+   "blade": true,
+   "cond": "small",
+   "zh": "远处小目标·道具刀",
+   "en": "Small / distant · prop blade"
+  },
+  {
+   "file": "e_small2.jpg",
+   "kind": "blade",
+   "blade": true,
+   "cond": "small",
+   "zh": "远处小目标·道具刀",
+   "en": "Small / distant · prop blade"
+  },
+  {
+   "file": "x_fog_b03.jpg",
+   "kind": "blade",
+   "blade": true,
+   "cond": "fog",
+   "zh": "雾天·道具刀",
+   "en": "Fog · Prop blade"
+  },
+  {
+   "file": "x_lowres_b03.jpg",
+   "kind": "blade",
+   "blade": true,
+   "cond": "lowres",
+   "zh": "低清 JPEG·道具刀",
+   "en": "Low-res JPEG · Prop blade"
+  },
+  {
+   "file": "x_motion_b06.jpg",
+   "kind": "blade",
+   "blade": true,
+   "cond": "motion",
+   "zh": "运动模糊·道具刀",
+   "en": "Motion blur · Prop blade"
+  },
+  {
+   "file": "x_night_b03.jpg",
+   "kind": "blade",
+   "blade": true,
+   "cond": "night",
+   "zh": "夜间·道具刀",
+   "en": "Night · Prop blade"
+  },
+  {
+   "file": "x_night_umbrella_1.jpg",
+   "kind": "umbrella",
+   "blade": false,
+   "cond": "night",
+   "zh": "夜间·雨伞",
+   "en": "Night · Umbrella"
+  },
+  {
+   "file": "x_rain_b06.jpg",
+   "kind": "blade",
+   "blade": true,
+   "cond": "rain",
+   "zh": "雨天·道具刀",
+   "en": "Rain · Prop blade"
+  }
+ ]
+}

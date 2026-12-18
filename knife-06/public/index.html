@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Blade alert · #06">管制刀具提示 · #06</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%221%22 y=%221%22 width=%2214%22 height=%2214%22 rx=%224%22 fill=%22%235b3fd6%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><i class="mark"></i><span data-en="Blade Alert">管制刀具提示</span><small data-en="#06 · Jiang’an Police">#06 · 江岸区公安分局</small></a>
+  <nav class="seg">
+    <a href="/" class="cur" data-en="Detect">识别</a>
+    <a href="/admin" data-en="Prompts">提示记录</a>
+    <a href="/guide" data-en="Guide">说明</a>
+  </nav>
+  <div class="actions"><button id="btnTour" class="pill" data-en="Show me how">演示教程</button><button id="btnJudge" class="pill judge" data-en="Judge demo">评审演示</button><button id="btnLang" class="pill" title="Switch language / 切换语言">EN</button></div>
+</header>
+<p class="redline" data-en="Every result is only a prompt for human review — the system never decides or acts. No face recognition, no identity matching. Runs offline on this machine.">所有结果只是“提示”，进入人工复核，系统不自动定性、不自动处置。不做人脸识别、不做身份比对。全部在本机离线运行。</p>
+<main>
+  <div class="stage">
+    <section class="hero">
+      <div class="strip">
+        <div class="seg tabs" id="setTabs"></div>
+        <div class="samples" id="samples"></div>
+        <button class="pill" id="btnUpload2" data-en="Upload">上传图片</button>
+      </div>
+      <div class="viewer" id="viewer">
+        <div class="empty" id="empty">
+          <h1 data-en="Is anyone openly carrying a blade?">画面里，有人露出刀具吗？</h1>
+          <p data-en="Finds hand-held or exposed long blades, ignores umbrellas, selfie sticks, baguettes and fans, and gives a confidence and a zoomed crop for human review.">找出手持或露出的长刀，不把雨伞、自拍杆、长面包、扇子当成刀；给出置信度和局部放大图，交人工复核。</p>
+          <div class="cta">
+            <button class="primary big" id="btnSample" data-en="Try a sample picture">用示例图片</button>
+            <button class="big quiet" id="btnUpload" data-en="Upload a picture">上传图片</button>
+          </div>
+          <p class="fine" data-en="Samples are AI-generated pictures of actors with film-prop blades, not real surveillance.">示例为 AI 生成的演员持道具刀画面，不是真实监控。</p>
+        </div>
+        <input type="file" id="file" accept="image/*" hidden>
+        <canvas id="cv" hidden></canvas>
+        <div class="busy"><i class="spin"></i><span id="busyText">识别中…</span></div>
+        <div class="err" id="viewErr" hidden><span></span><button id="btnRetry" class="primary" data-en="Retry">重试</button></div>
+      </div>
+      <div class="under">
+        <span id="picName"></span>
+        <span id="timing"></span>
+      </div>
+    </section>
+    <aside class="side">
+      <section class="card zoom" id="zoomCard">
+        <div class="lbl"><span data-en="Zoomed crop for review">局部放大 · 供人工复核</span><span id="zoomWhere"></span></div>
+        <div class="crop" id="crop"><span data-en="Pick a picture: the suspected blade appears here, enlarged.">选一张图片，疑似刀具会在这里放大显示。</span></div>
+        <div class="verdict" id="verdict"><span class="conf" id="conf">—</span><span class="what" id="what"></span></div>
+        <div class="meter" data-tip="紫色条＝这一处像刀的程度（置信度）；黑色竖线＝当前提示阈值，超过它才生成提示。" data-tip-en="Violet bar = how blade-like this spot is (confidence); black tick = the current threshold. A prompt is created only above it."><i id="meterBar"></i><b id="meterTick"></b></div>
+        <p class="note" id="note"></p>
+        <div class="others" id="others" hidden></div>
+      </section>
+      <section class="card ctl" id="ctlCard">
+        <h3 data-en="Sensitivity">提示阈值</h3>
+        <div class="row"><input type="range" id="thr" min="0.2" max="0.9" step="0.05" aria-label="threshold"><output id="thrOut"></output></div>
+        <p class="hint" id="thrHint"></p>
+        <div class="row"><span class="hint" data-en="Camera">摄像头</span><select id="camera" class="pill"></select>
+          <label class="hint"><input type="checkbox" id="autoSend" checked> <span data-en="Send to alert board">推送到预警看板</span></label></div>
+      </section>
+      <section class="card feed">
+        <h3 data-en="Prompts (awaiting review)">提示（待人工复核）</h3>
+        <div id="prompts" class="prompts"><p class="none" data-en="None yet. A suspected blade above the threshold creates one.">暂无。疑似刀具超过阈值就会生成一条。</p></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<div class="sheetwrap" id="judge" hidden>
+  <div class="jsheet" role="dialog" aria-label="judge demo">
+    <div class="jtop"><h2 data-en="Judge demo">评审演示</h2><button id="judgeClose" class="pill" data-en="Close">关闭</button></div>
+    <p class="sub" data-en="The acceptance lines of order #06. “Show this step” runs it on this screen and shows the measured proof.">按 #06 验收标准逐条演示。点“演示这一步”，在本页面上实际运行并给出实测结果。</p>
+    <ol id="judgeSteps" class="jsteps"></ol>
+    <p class="fine" data-en="Red lines: no face recognition, no identity matching; every output is a prompt for human review; runs offline.">红线：不做人脸识别、不做身份比对；所有输出只是提示，进入人工复核；本机离线运行。</p>
+  </div>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
