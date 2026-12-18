@@ -149,7 +149,7 @@ const server = createServer(async (req, res) => {
         if (sttHits.size > 5000) sttHits.clear();
         let audio: Buffer;
         try { audio = await rawBody(req, STT_MAX_BYTES); }
-        catch { return err(res, 413, "录音太长了（最多约 15 秒），请分开说。", "That recording is too long (about 15 s max) — say it in parts."); }
+        catch { return err(res, 413, "录音太长了（最长 10 秒），请分两次说。", "That recording is too long (10 s max) — say it in two parts."); }
         if (audio.length < 200) return err(res, 422, "没录到声音，请再试一次，或者直接打字。", "No sound recorded — try again, or type.");
         sttBusy++;
         try {

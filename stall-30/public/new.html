@@ -113,7 +113,7 @@ $("clear").addEventListener("click", () => {
 });
 
 // Voice: record in the browser (MediaRecorder), transcribe on our own server with open-source Whisper.
-// Tap once to start, tap again to stop (stops by itself after 15 s). No audio goes to Google or any cloud.
+// Tap once to start, tap again to stop (stops by itself after 10 s, the speech server's audio window). No audio goes to Google or any cloud.
 let rec = null, recBtn = null, recTimer = null;
 const micMsg = (msg, key, extra = "") => { msg.dataset.i = key; msg.textContent = key ? t(key) + extra : ""; };
 const micIdle = (btn) => { btn.classList.remove("on"); btn.dataset.i = "mic"; btn.textContent = t("mic"); btn.disabled = false; };
@@ -149,7 +149,7 @@ document.querySelectorAll("[data-mic]").forEach((btn) => btn.addEventListener("c
   rec.start();
   btn.classList.add("on"); btn.dataset.i = "micStop"; btn.textContent = t("micStop");
   micMsg(msg, "micListening");
-  recTimer = setTimeout(() => rec?.state === "recording" && rec.stop(), 15000);
+  recTimer = setTimeout(() => rec?.state === "recording" && rec.stop(), 10000);
 }));
 
 function showErr(text, key) { const e = $("err"); e.textContent = text; e.dataset.key = key || ""; e.classList.remove("hidden"); }

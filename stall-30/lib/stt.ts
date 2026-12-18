@@ -25,7 +25,7 @@ export async function transcribe(audio: Buffer, lang: "zh" | "en"): Promise<stri
     const src = join(dir, "in"), wav = join(dir, "out.wav");
     await writeFile(src, audio);
     try {
-      await run(FFMPEG, ["-nostdin", "-loglevel", "error", "-y", "-i", src, "-t", "20", "-ar", "16000", "-ac", "1", wav], 15000);
+      await run(FFMPEG, ["-nostdin", "-loglevel", "error", "-y", "-i", src, "-t", "10", "-ar", "16000", "-ac", "1", wav], 15000);
     } catch {
       throw new SttError(422, "这段录音读不出来，请再录一次，或者直接打字。", "Couldn't read that recording — please record again, or type.");
     }
@@ -35,7 +35,7 @@ export async function transcribe(audio: Buffer, lang: "zh" | "en"): Promise<stri
     form.append("language", lang);
     if (lang === "zh") form.append("prompt", "以下是普通话，请用简体中文。");
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 30000);
+    const timer = setTimeout(() => ctl.abort(), 25000);
     let data: any;
     try {
       const r = await fetch(WHISPER, { method: "POST", body: form, signal: ctl.signal });

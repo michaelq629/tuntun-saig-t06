@@ -34,7 +34,7 @@ const DICT = {
   q3ph: ["例：每周五到周日下午两点到晚上九点，微信支付宝都行。", "e.g. Friday to Sunday, 2pm to 9pm. WeChat Pay or Alipay."],
   mic: ["🎤 说话", "🎤 Speak"],
   micStop: ["■ 说完了", "■ Done speaking"],
-  micListening: ["正在听…说完点“说完了”（最长 15 秒）", "Listening… tap “Done speaking” when you finish (15 s max)"],
+  micListening: ["正在听…说完点“说完了”。最长 10 秒，一句说不完就分两次说。", "Listening… tap “Done speaking” when you finish. 10 s max — if a sentence is longer, say it in two parts."],
   micTranscribing: ["正在识别…", "Transcribing…"],
   micDone: ["已识别，请检查文字，不对可以直接改。", "Done — check the text and fix anything that's wrong."],
   micNo: ["这个浏览器不能录音，请直接打字。", "This browser can't record audio — please type instead."],
