@@ -2,7 +2,7 @@
 
 **Crowd risk detection & warning (#01) + abnormal gathering detection (#05)** · SAIG hackathon · 发单方 江岸区公安分局 · 导师席 T01
 
-**在线演示 Live:** https://crowd-t01.besafr.app （#01）· https://crowd-t01.besafr.app/gathering （#05）· [说明与演示脚本 /guide](https://crowd-t01.besafr.app/guide) · [提示记录 /admin](https://crowd-t01.besafr.app/admin)
+**在线演示 Live:** https://crowd-t01.besafr.app （#01）· https://crowd-t01.besafr.app/gathering （#05）· [工作原理 How it works](https://crowd-t01.besafr.app/guide#how) · [说明与演示脚本 /guide](https://crowd-t01.besafr.app/guide) · [提示记录 /admin](https://crowd-t01.besafr.app/admin)
 
 按画面划定的区域统计人数和出入口进出，生成按预警等级上色的热力图，蓝/黄/橙/红四级预警（阈值在界面上改），预测 10 分钟后人数；#05 识别人数突增和长时间围聚，支持排队区/表演区/活动时段白名单。全部在本机用 ONNX Runtime 离线运行，提示推送到 #10 统一预警看板由民警复核。
 
@@ -139,6 +139,7 @@ npm test     # 起一个临时服务，跑全部浏览器测试后关闭（需�
 | ![评审演示汇总](shots/01-judge-summary.jpg) 评审演示：按验收标准逐条演示，最后汇总 | ![密集人群和数字解释](shots/01-dense-tooltip-mac.jpg) 超密集人群，悬停数字看计算过程 |
 | ![提示记录](shots/02-admin-alert-log.jpg) 提示记录（管理）：汇总、筛选、导出 | ![说明页](shots/03-guide-demo-script.jpg) 说明与演示脚本 |
 | ![#05 突增和围聚](shots/05-gathering-surge.jpg) #05：突增→围聚，人数曲线上的提示时刻 | ![英文界面](shots/01-english-mac.jpg) EN / 中文 切换 |
+| ![工作原理](shots/04-how-it-works-mac.jpg) 工作原理：流程图 + 代码地图 + 技术栈 | ![出入口](shots/01-gate-in-out.jpg) 出入口进出：线附近再检测、人框轨迹 |
 | ![手机](shots/01-sequence-phone.jpg) 手机 390×844 | ![MacBook Pro 14](shots/01-sequence-mbp14.jpg) MacBook Pro 14（1512×982） |
 
 ## 数据来源 Data

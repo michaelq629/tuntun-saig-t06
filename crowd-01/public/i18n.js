@@ -190,6 +190,7 @@ const DICT = [
   ['小时，用默认规则跑一遍；这些画面里没有异常聚集，所以任何提示都算误报。', 'hours, run with the default rules; there is no abnormal gathering in this footage, so any prompt is a false alarm.'],
   ['相邻两张实际只隔约 0.8 秒，人走动得比真实 90 秒间隔少，静止度偏高，这个测法偏严。', 'Consecutive frames are really only ~0.8 s apart, so people move less than in 90 s and stillness reads high: this test is on the strict side.'],
   ['画面间隔不到 10 秒，不做 10 分钟预测', 'frames under 10 s apart: no 10-minute forecast'],
+  ['工作原理', 'How it works'],
   // ---- cameras
   ['黎黄陂路·中山大道口', 'Li Huangpi Rd / Zhongshan Ave'], ['黎黄陂路·胜利街口', 'Li Huangpi Rd / Shengli St'], ['巴公房子正门', 'Bagong House main gate'], ['黎黄陂路·鄱阳街口', 'Li Huangpi Rd / Poyang St'],
   ['鄱阳街东段', 'Poyang St east'], ['黎黄陂路·洞庭街口', 'Li Huangpi Rd / Dongting St'], ['黎黄陂路·沿江大道口', 'Li Huangpi Rd / Riverside Ave'], ['洞庭街西段', 'Dongting St west'], ['胜利街西段', 'Shengli St west'], ['巴公房子后巷', 'Bagong House back lane'],
