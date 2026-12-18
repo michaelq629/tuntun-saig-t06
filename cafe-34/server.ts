@@ -8,6 +8,7 @@ import * as OpenCC from "opencc-js";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { buildSchedule, validateSchedule, plannedHours, weekDates, neededMinutesPerDay, robotsFor, rateFor, DAYS, type Cafe, type Staff, type Shift, type Gap, type Day } from "./src/scheduler.ts";
 import { resolveIntent, type Call } from "./src/intent.ts";
+import { buildWorkbook, PURPOSES, type Purpose } from "./src/xlsx.ts";
 import { paySheet, clockIn, clockOut, startTraining, finishTraining, yuan, hoursText, type Entry } from "./src/pay.ts";
 
 const ROOT = new URL(".", import.meta.url).pathname;
@@ -88,7 +89,19 @@ const spoken = (min: number, lang: "zh" | "en") => {
 };
 const TAB_IDS = ["shifts", "clock", "training", "schedule", "pay", "assumptions", "sop"];
 
-interface State { monday: string; entries: Entry[]; trained: Record<string, string[]>; shifts: Shift[]; gaps: Gap[]; builtAt: string }
+// The choices a manager makes before building the schedule (rule 13). Defaults are the café's normal rules.
+interface Options { peakRobot: boolean; maxDailyHours: number; minShiftHours: number; maxShiftHours: number }
+const DEFAULT_OPTIONS: Options = { peakRobot: true, maxDailyHours: 4, minShiftHours: 1, maxShiftHours: 4 };
+function effective(o: Options = DEFAULT_OPTIONS): Cafe {
+  return {
+    ...cafe,
+    stations: o.peakRobot ? cafe.stations : cafe.stations.filter((s) => !s.hours),
+    maxDailyMinutes: o.maxDailyHours * 60,
+    minShiftMinutes: o.minShiftHours * 60,
+    maxShiftMinutes: Math.min(o.maxShiftHours, o.maxDailyHours) * 60,
+  };
+}
+interface State { monday: string; entries: Entry[]; trained: Record<string, string[]>; shifts: Shift[]; gaps: Gap[]; builtAt: string; options?: Options }
 
 // ---- dates in the café's time zone ----
 function shanghaiDate(d: Date) {
@@ -111,15 +124,25 @@ const staffNow = (st: State): Staff[] => baseStaff.map((s) => {
 function seed(): State {
   const { monday } = today();
   const st: State = { monday, entries: [], trained: {}, shifts: [], gaps: [], builtAt: new Date().toISOString() };
-  Object.assign(st, buildSchedule(staffNow(st), cafe, monday));
-  // Sample time records for shifts that already ended this week (small, made-up early/late minutes).
+  Object.assign(st, buildSchedule(staffNow(st), effective(), monday), { options: { ...DEFAULT_OPTIONS } });
+  // Sample time records for shifts that already ended this week (small, made-up early/late minutes), plus three
+  // realistic problems so the manager dashboard has something to show: one late clock-in (s10, 12 min), one shift
+  // with no clock record (s16) and one clock-in that was never clocked out (s07). All sample data.
   const inOff = [-3, 0, 2, -1, 4, 1];
   const outOff = [2, 0, -1, 5, 0, 3];
   const now = Date.now();
+  const firstPast = new Set<string>();
   st.shifts.forEach((sh, i) => {
-    const start = Date.parse(`${sh.date}T${sh.start}:00+08:00`) + inOff[i % 6] * 60_000;
+    let start = Date.parse(`${sh.date}T${sh.start}:00+08:00`) + inOff[i % 6] * 60_000;
     const end = Date.parse(`${sh.date}T${sh.end}:00+08:00`) + outOff[i % 6] * 60_000;
-    if (end < now && sh.day !== today().day) st.entries.push({ id: `seed${i}`, staffId: sh.staffId, kind: "shift", start: new Date(start).toISOString(), end: new Date(end).toISOString() });
+    if (!(end < now && sh.day !== today().day)) return;
+    const first = !firstPast.has(sh.staffId);
+    firstPast.add(sh.staffId);
+    if (first && sh.staffId === "s16") return; // no clock record at all
+    if (first && sh.staffId === "s10") start = Date.parse(`${sh.date}T${sh.start}:00+08:00`) + 12 * 60_000; // 12 min late
+    const entry: Entry = { id: `seed${i}`, staffId: sh.staffId, kind: "shift", start: new Date(start).toISOString(), end: new Date(end).toISOString() };
+    if (first && sh.staffId === "s07") delete entry.end; // forgot to clock out
+    st.entries.push(entry);
   });
   // One finished online training session (Gao Shihan, safety module) from Monday.
   st.entries.push({ id: "seedT1", staffId: "s15", kind: "training", moduleId: "safety", start: `${monday}T14:00:00+08:00`, end: `${monday}T14:32:00+08:00` });
@@ -143,23 +166,25 @@ function bootstrap() {
   const monday = today().monday;
   if (monday !== state.monday) {
     state.monday = monday;
-    Object.assign(state, buildSchedule(staffNow(state), cafe, monday), { builtAt: new Date().toISOString() });
+    Object.assign(state, buildSchedule(staffNow(state), effective(state.options), monday), { builtAt: new Date().toISOString() });
     save(state);
   }
+  const eff = effective(state.options);
   const staff = staffNow(state);
   const pay = paySheet(staff, state.entries);
   const plan = plannedHours(staff, state.shifts);
   return {
-    cafe,
+    cafe: eff,
+    options: state.options ?? DEFAULT_OPTIONS,
     staff,
     today: today(),
     week: { monday: state.monday, dates: weekDates(state.monday) },
-    schedule: { shifts: state.shifts, gaps: state.gaps, violations: validateSchedule(staff, cafe, state.shifts), plan, builtAt: state.builtAt },
+    schedule: { shifts: state.shifts, gaps: state.gaps, violations: validateSchedule(staff, eff, state.shifts), plan, builtAt: state.builtAt },
     pay,
     entries: state.entries,
     // How each hourly rate was set (from the profile at hire): robots the person could run, mentor or not.
     rateBasis: Object.fromEntries(staff.map((s) => [s.id, { robots: robotsFor(s, cafe), mentor: cafe.payPolicy?.mentors.includes(s.id) ?? false }])),
-    neededMinutesPerDay: neededMinutesPerDay(cafe),
+    neededMinutesPerDay: neededMinutesPerDay(eff),
   };
 }
 
@@ -185,6 +210,28 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url ?? "/", "http://x");
     const path = url.pathname;
     if (req.method === "GET" && path === "/api/bootstrap") return send(res, 200, bootstrap());
+
+    if (req.method === "GET" && path === "/api/report.xlsx") {
+      // Excel for the purpose the manager picked; same numbers as the dashboard.
+      const q = url.searchParams;
+      const purpose = (PURPOSES as readonly string[]).includes(q.get("purpose") ?? "") ? (q.get("purpose") as Purpose) : "pay";
+      const lang = q.get("lang") === "en" ? "en" : "zh";
+      const week = weekDates(state.monday);
+      const ymd = (v: string | null, d: string) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : d);
+      const from = ymd(q.get("from"), week.mon);
+      const to = ymd(q.get("to"), week.sun);
+      const eff = effective(state.options);
+      const station = eff.stations.some((s) => s.id === q.get("station")) ? q.get("station")! : "all";
+      const status = ["all", "missing", "late", "overcap", "training"].includes(q.get("status") ?? "") ? q.get("status")! : "all";
+      const { buffer } = await buildWorkbook({ purpose, lang, staff: staffNow(state), cafe: eff, shifts: state.shifts, gaps: state.gaps, entries: state.entries, from, to, station, status });
+      res.writeHead(200, {
+        "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "content-disposition": `attachment; filename="cafe-${purpose}-${from}_${to}.xlsx"`,
+        "cache-control": "no-store",
+        "cdn-cache-control": "no-store",
+      });
+      return res.end(buffer);
+    }
 
     if (req.method === "GET" && path === "/api/paysheet.csv") {
       const b = bootstrap();
@@ -260,7 +307,16 @@ const server = createServer(async (req, res) => {
         const intent = await resolveIntent(text.slice(0, 300), { lang, tab: TAB_IDS.includes(String(body.tab)) ? String(body.tab) : "shifts", facts }, callModel);
         return send(res, 200, intent ? { ok: true, ...intent } : { ok: false, code: "fallback" });
       } else if (path === "/api/schedule/rebuild") {
-        Object.assign(state, buildSchedule(staff, cafe, state.monday), { builtAt: now.toISOString() });
+        // Rebuild with the manager's choices; time records and training are kept (no starting over).
+        const b = body as unknown as Partial<Options>;
+        const opts: Options = {
+          peakRobot: typeof b.peakRobot === "boolean" ? b.peakRobot : (state.options ?? DEFAULT_OPTIONS).peakRobot,
+          maxDailyHours: [2, 3, 4].includes(Number(b.maxDailyHours)) ? Number(b.maxDailyHours) : (state.options ?? DEFAULT_OPTIONS).maxDailyHours,
+          minShiftHours: [1, 2].includes(Number(b.minShiftHours)) ? Number(b.minShiftHours) : (state.options ?? DEFAULT_OPTIONS).minShiftHours,
+          maxShiftHours: [2, 3, 4].includes(Number(b.maxShiftHours)) ? Number(b.maxShiftHours) : (state.options ?? DEFAULT_OPTIONS).maxShiftHours,
+        };
+        state.options = opts;
+        Object.assign(state, buildSchedule(staff, effective(opts), state.monday), { builtAt: now.toISOString() });
       } else if (path === "/api/reset") {
         // Restores the sample week. Only from this machine (the demo laptop), never over the network.
         // The public tunnel also connects from 127.0.0.1, so any forwarding header means "from the internet".

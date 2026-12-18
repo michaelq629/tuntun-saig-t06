@@ -6,19 +6,20 @@ PASS axe WCAG 2.2 AA + best practice: zh clock tab
 PASS axe WCAG 2.2 AA + best practice: zh training tab
 PASS axe WCAG 2.2 AA + best practice: zh schedule tab
 PASS axe WCAG 2.2 AA + best practice: zh pay tab
+PASS axe WCAG 2.2 AA + best practice: zh dashboard tab
 PASS axe WCAG 2.2 AA + best practice: zh assumptions tab
 PASS axe WCAG 2.2 AA + best practice: zh sop tab
 PASS first Tab lands on the skip link
-PASS Tab reaches the tab list (15 presses)
+PASS Tab reaches the tab list (16 presses)
 PASS ArrowRight moves to the Time clock tab and shows its panel
 PASS Tab moves into the panel, onto Clock in
-PASS Enter on Clock in: live region says  已上班打卡，时间 13:54。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS Enter on Clock in: live region says  已上班打卡，时间 14:46。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
 PASS focus stays on the button after the page updates
 PASS pressing Clock in again is refused politely in the alert region:  你已经上班打卡了。
-PASS Space on Clock out: live region says  已下班打卡，时间 13:54。本次工作 0 分钟。
+PASS Space on Clock out: live region says  已下班打卡，时间 14:46。本次工作 0 分钟。
 PASS voice 查看我的排班 opens My shifts and moves focus to its heading  听到：“查看我的排班”。 本周没有接下来的班次。 本周共 4 个班，13 小时 30 分，预计工资 ¥432.00。
-PASS voice 上班打卡 clocks in  听到：“上班打卡”。 已上班打卡，时间 13:54。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
-PASS voice 下班打卡 clocks out  听到：“下班打卡”。 已下班打卡，时间 13:54。本次工作 0 分钟。
+PASS voice 上班打卡 clocks in  听到：“上班打卡”。 已上班打卡，时间 14:46。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS voice 下班打卡 clocks out  听到：“下班打卡”。 已下班打卡，时间 14:46。本次工作 0 分钟。
 PASS a question (明天几点上班) answers the next shift and does not clock in  听到：“明天几点上班”。 本周没有接下来的班次。
 PASS speech that is not a command gets a helpful answer in Chinese  听到：“唱首歌”。 抱歉，我不能唱歌。要帮忙打卡或看排班吗？
 PASS typed fallback 工资 opens Hours and pay
@@ -38,6 +39,8 @@ PASS no sideways scrolling at 320 px with large text: schedule  overflow 0px
 PASS axe WCAG 2.2 AA + best practice: en large 320px schedule tab
 PASS no sideways scrolling at 320 px with large text: pay  overflow 0px
 PASS axe WCAG 2.2 AA + best practice: en large 320px pay tab
+PASS no sideways scrolling at 320 px with large text: dashboard  overflow 0px
+PASS axe WCAG 2.2 AA + best practice: en large 320px dashboard tab
 PASS no sideways scrolling at 320 px with large text: assumptions  overflow 0px
 PASS axe WCAG 2.2 AA + best practice: en large 320px assumptions tab
 PASS no sideways scrolling at 320 px with large text: sop  overflow 0px
@@ -51,6 +54,7 @@ PASS [zh] clock tab: every word on screen and in screen-reader labels is Chinese
 PASS [zh] training tab: every word on screen and in screen-reader labels is Chinese
 PASS [zh] schedule tab: every word on screen and in screen-reader labels is Chinese
 PASS [zh] pay tab: every word on screen and in screen-reader labels is Chinese
+PASS [zh] dashboard tab: every word on screen and in screen-reader labels is Chinese
 PASS [zh] assumptions tab: every word on screen and in screen-reader labels is Chinese
 PASS [zh] sop tab: every word on screen and in screen-reader labels is Chinese
 PASS [zh] the language check catches a planted English word
@@ -68,13 +72,13 @@ PASS [zh] an unknown command gets an answer in this language  抱歉，我不能
 PASS [zh] while the command is being read: busy message shown, Go held  true | 正在理解…… | true
 PASS [zh] then one answer replaces it and Go is free again  韩一鸣：已记录 0 分钟，应发 ¥0.00。本周已排 0 分钟。
 PASS [zh] a model-suggested clock-in asks first, focus on Confirm
-PASS [zh] "确认" clocks in  已上班打卡，时间 13:54。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS [zh] "确认" clocks in  已上班打卡，时间 14:46。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
 PASS [zh] "取消" records nothing  已取消，没有打卡。
 PASS [zh] "我是" picker switches to another person  当前显示：林晓雨。
 PASS [zh] mic button: recording starts, shows listening and the stop label  正在听……（再按一次结束，最长 10 秒）
 PASS [zh] mic: stop -> "正在识别……" -> "查看我的排班" opens My shifts, button back to rest  听到：“查看我的排班”。 本周没有接下来的班次。 本周共 0 个班，0 分钟，预计工资 ¥0.00。
-PASS [zh] mic: "上班打卡"  听到：“上班打卡”。 已上班打卡，时间 13:54。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
-PASS [zh] mic: "下班打卡"  听到：“下班打卡”。 已下班打卡，时间 13:54。本次工作 0 分钟。
+PASS [zh] mic: "上班打卡"  听到：“上班打卡”。 已上班打卡，时间 14:46。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS [zh] mic: "下班打卡"  听到：“下班打卡”。 已下班打卡，时间 14:46。本次工作 0 分钟。
 PASS [zh] mic, speech service down: explained in Chinese, cursor in the command box  连不上语音识别服务。请在“输入指令”框里输入。
 PASS [zh] mic, nothing heard: explained in Chinese, cursor in the command box  没有听到声音。请再按一次“语音指令”，或在“输入指令”框里输入。
 PASS [zh] mic, clip too big: explained in Chinese, cursor in the command box  录音太长了，请说短一点，或在“输入指令”框里输入。
@@ -87,11 +91,12 @@ PASS [zh] tab "打卡" opens only its own panel  上班打卡和下班打卡
 PASS [zh] tab "培训" opens only its own panel  在线培训
 PASS [zh] tab "全部排班" opens only its own panel  全部排班
 PASS [zh] tab "工时与工资" opens only its own panel  工时与工资
+PASS [zh] tab "管理后台" opens only its own panel  管理后台
 PASS [zh] tab "假设与说明" opens only its own panel  假设与数字说明
 PASS [zh] tab "实施流程" opens only its own panel  实施流程（给咖啡馆老板）
-PASS [zh] "上班打卡": status and today's records update; time outside the schedule is marked  已上班打卡，时间 13:55。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS [zh] "上班打卡": status and today's records update; time outside the schedule is marked  已上班打卡，时间 14:46。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
 PASS [zh] "上班打卡" again is refused  你已经上班打卡了。
-PASS [zh] "下班打卡": status shows not clocked in  已下班打卡，时间 13:55。本次工作 0 分钟。
+PASS [zh] "下班打卡": status shows not clocked in  已下班打卡，时间 14:46。本次工作 0 分钟。
 PASS [zh] "下班打卡" again is refused  你还没有上班打卡。
 PASS [zh] with the network down, Clock in says so  网络出错，请再试一次。
 PASS [zh] the intro names "开始学习" and that button is on screen
@@ -109,26 +114,44 @@ PASS [zh] "完成并签到" on 迎宾与顾客沟通: done, button gone  已完�
 PASS [zh] all 5 modules done: progress 5/5, intro says so, all three robots unlocked  可以操作：咖啡机器人、第二台咖啡机器人（仅高峰）、送餐机器人、迎宾机器人。
 PASS [zh] "重新生成排班": rebuilt, the check still finds 0 problems  排班已重新生成：84 个班次，12 个空缺时段。
 PASS [zh] after training + rebuild, 韩一鸣 has shifts  3: 周一 12月14日 11:30 至 13:30 第二台咖啡机器人（仅高峰） 2 小时 周三 12月16日 10:00 至 14:00 送餐机器人 4 小时 周五 12月18日（今天） 10:00 至 14:00 送餐机器人 4 小时
-PASS [zh] CSV link text is in this language
-PASS [zh] CSV download: bilingual header, 20 staff rows, total row equal to the page total  工号 ID,中文姓名 Name (zh),英文姓名 Name (en),时薪（元）Rate (yuan/h),本周已排 Scheduled (h:mm),上班时间 Shift time (h:mm),培训时间 Training (h:mm),合计工时 Total (h:mm),应发工资（元）Pay (yuan),未下班打卡 No clock-out | 合计 Total,,,,,,,154:50,4648.19,0 | page ¥4648.19
-PASS [zh] after training the rate rises: popover shows × 3 robots and ¥32  ¥26 基础 + ¥2 × 3 种机器人 = ¥32.00/小时。假设：高于湖北一档地区（含武汉市区）非全日制小时最低工资 24 元（2025 年 12 月 1 日起执行），上线前按最新通知再核对。
+PASS [zh] Excel link text is in this language
+PASS [zh] Excel pay sheet: summary first, records last, frozen header and name column, no formulas, total equals the page  cafe-pay-2026-12-14_2026-12-20.xlsx | 汇总 / 本周工资 / 打卡记录 | sheet ¥4446.38 page ¥4446.38
+PASS [zh] after training the rate rises: popover says 3 robots and ¥32, in plain words  基础 ¥26，会操作的 3 种机器人每种加 ¥2，每小时共 ¥32.00。假设：高于湖北一档地区（含武汉市区）非全日制小时最低工资 24 元（2025 年 12 月 1 日起执行），上线前按最新通知再核对。
 PASS [zh] a schedule problem would be written out in this language  自动检查发现 1 个问题： 超出员工的可用时间，林晓雨，周六，09:00 至 11:00，迎宾机器人
-PASS [zh] example chip "查看我的排班" gets an answer  你现在在班上：10:00 到 14:00，送餐机器人。 本周共 3 个班，10 小时，预计工资 ¥320.00。
-PASS [zh] example chip "上班打卡" gets an answer  已上班打卡，时间 13:55。
-PASS [zh] example chip "下班打卡" gets an answer  已下班打卡，时间 13:55。本次工作 0 分钟。
+PASS [zh] example chip "查看我的排班" gets an answer  本周没有接下来的班次。 本周共 3 个班，10 小时，预计工资 ¥320.00。
+PASS [zh] example chip "上班打卡" gets an answer  已上班打卡，时间 14:47。 现在不是你的排班时间，打卡已记录，并标注为排班外时间。
+PASS [zh] example chip "下班打卡" gets an answer  已下班打卡，时间 14:47。本次工作 0 分钟。
 PASS [zh] example chip "我这周挣了多少？" gets an answer  韩一鸣：已记录 0 分钟，应发 ¥0.00。本周已排 10 小时。
 PASS [zh] example chip "放大字体" gets an answer  已开启大字模式。
-PASS [zh] tap a pay amount: the dialog shows its formula  814 分钟 × ¥32.00 ÷ 60 = ¥434.13。四舍五入到分；分钟 = 每条记录的下班打卡 − 上班打卡之和。 ¥26 基础 + ¥2 × 3 种机器人 = ¥32.00/小时。假设：高于湖北一档地区（含武汉市区）非全日制小时最低工资 24 元（2025 年 12 月 1 日起执行），上线前按最新通知再核对。
+PASS [zh] tap a pay amount: the dialog explains it in plain words (no formula symbols)  工作 13 小时 34 分，每小时 ¥32.00，共 ¥434.13。四舍五入到分；工作时间是每条记录从上班打卡到下班打卡的时长加起来。 基础 ¥26，会操作的 3 种机器人每种加 ¥2，每小时共 ¥32.00。假设：高于湖北一档地区（含武汉市区）非全日制小时最低工资 24 元（2025 年 12 月 1 日起执行），上线前按最新通知再核对。
 PASS [zh] Esc closes it and focus returns to the number
-PASS [zh] tap the problems count, then "关闭"  自动检查逐个核对 84 个班（超出可用时间、缺培训、超工时、重复排班），问题数 = 0。
-PASS [zh] every control on every tab was clicked and checked: 30 of 30
-[zh] controls clicked: 跳到主要内容 [#main] · 跳到指令输入框 [#cmd] · English [lang-btn] · 大字模式 [large-btn] · 朗读回复 [speak-box] · 我是 [me] · 语音指令 [mic-btn] · 输入指令 [cmd] · 执行 [cmd-go] · 查看我的排班 [chip-0] · 上班打卡 [chip-1] · 下班打卡 [chip-2] · 我这周挣了多少？ [chip-3] · 放大字体 [chip-4] · 我的排班 [tab-shifts] · 打卡 [tab-clock] · 培训 [tab-training] · 全部排班 [tab-schedule] · 工时与工资 [tab-pay] · 假设与说明 [tab-assumptions] · 实施流程 [tab-sop] · 上班打卡 [btn-clock-in] · 下班打卡 [btn-clock-out] · 开始学习：远程安全与急停 [train-safety] · 开始学习：食品安全 [train-hygiene] · 开始学习：咖啡机器人操作 [train-barista] · 开始学习：送餐机器人操作 [train-delivery] · 开始学习：迎宾与顾客沟通 [train-greeter] · 重新生成排班 [btn-rebuild] · 下载工资表（CSV） [csv-link]
+PASS [zh] tap the problems count, then "关闭"  自动检查逐个核对了 84 个班（是否超出可用时间、缺培训、超工时、重复排班），发现 0 个问题。
+PASS [zh] dashboard: six headline numbers
+PASS [zh] dashboard: total pay tile equals the sum of the rows, explained in plain words  表里 20 人的应发工资加起来，共 ¥4446.38。每人的工资是工作时间按时薪折算，四舍五入到分。
+PASS [zh] filter by status Late: the 12-min-late person shows  郑浩然
+PASS [zh] filter by Missing clock records: the person who never clocked out and the one with no record show  赵明哲, 孙可馨, 周子墨, 冯思琪, 马天宇, 罗文博, 宋子豪, 韩一鸣
+PASS [zh] filter by robot: only people trained for the greeter robot  14 of 20
+PASS [zh] date range filter: one day shows fewer hours than the week  147 小时 39 分 -> 35 小时 36 分
+PASS [zh] click each of the 20 names: the drill-down shows that person's shifts and clock records, focus moves to it  20/20
+PASS [zh] drill-down lists shifts and records  韩一鸣：班次与打卡 | 排班 | 周一 12月14日 11:30 至 13:30 · 第二台咖啡机器人（仅高峰） · 没有打卡记录
+PASS [zh] export "本周工资": opens, summary / 本周工资 / records, frozen, no formulas  cafe-pay-2026-12-14_2026-12-20.xlsx rows 22
+PASS [zh] export "按员工工时": opens, summary / 按员工工时 / records, frozen, no formulas  cafe-hours-2026-12-14_2026-12-20.xlsx rows 22
+PASS [zh] export "缺卡与超时": opens, summary / 缺卡与超时 / records, frozen, no formulas  cafe-issues-2026-12-14_2026-12-20.xlsx rows 15
+PASS [zh] schedule options start at the defaults (peak robot on, 4 h a day)
+PASS [zh] peak robot off + 3 h a day: no second-robot column, nobody over 3 h a day, 0 problems, records kept  当前设置：不加开第二台咖啡机器人，每人每天最多 3 小时，每个班 1 到 3 小时。
+PASS [zh] More options: shifts of exactly 2 h when shortest = longest = 2 h  78 shifts
+PASS [zh] back to the defaults: the second-robot column is back
+PASS [zh] "演示教程": 6 steps, each highlights where to click, Back works, Done closes and focus returns  me > tab-shifts > btn-clock-in > tab-pay > tab-dashboard > x-pay
+PASS [zh] Esc closes the tour
+PASS [zh] every control on every tab was clicked and checked: 63 of 63
+[zh] controls clicked: 跳到主要内容 [#main] · 跳到指令输入框 [#cmd] · English [lang-btn] · 大字模式 [large-btn] · 朗读回复 [speak-box] · 演示教程 [tour-btn] · 我是 [me] · 语音指令 [mic-btn] · 输入指令 [cmd] · 执行 [cmd-go] · 查看我的排班 [chip-0] · 上班打卡 [chip-1] · 下班打卡 [chip-2] · 我这周挣了多少？ [chip-3] · 放大字体 [chip-4] · 我的排班 [tab-shifts] · 打卡 [tab-clock] · 培训 [tab-training] · 全部排班 [tab-schedule] · 工时与工资 [tab-pay] · 管理后台 [tab-dashboard] · 假设与说明 [tab-assumptions] · 实施流程 [tab-sop] · 上班打卡 [btn-clock-in] · 下班打卡 [btn-clock-out] · 开始学习：远程安全与急停 [train-safety] · 开始学习：食品安全 [train-hygiene] · 开始学习：咖啡机器人操作 [train-barista] · 开始学习：送餐机器人操作 [train-delivery] · 开始学习：迎宾与顾客沟通 [train-greeter] · 高峰时加开第二台咖啡机器人（早、午、下午茶） [opt-peak] · 每人每天最多 [opt-daily] ·  [opt-min] ·  [opt-max] · 重新生成排班 [btn-rebuild] · 下载本周工资表（Excel） [xlsx-pay-link] · 开始日期 [f-from] · 结束日期 [f-to] · 机器人 [f-robot] · 状态 [f-status] · 本周工资 [x-pay] · 按员工工时 [x-hours] · 缺卡与超时 [x-issues] · 林晓雨 [p-s01] · 陈思远 [p-s02] · 王乐宁 [p-s03] · 张一帆 [p-s04] · 刘雨桐 [p-s05] · 赵明哲 [p-s06] · 孙可馨 [p-s07] · 周子墨 [p-s08] · 吴安琪 [p-s09] · 郑浩然 [p-s10] · 冯思琪 [p-s11] · 何俊杰 [p-s12] · 许嘉怡 [p-s13] · 马天宇 [p-s14] · 高诗涵 [p-s15] · 罗文博 [p-s16] · 梁欣然 [p-s17] · 宋子豪 [p-s18] · 唐雅静 [p-s19] · 韩一鸣 [p-s20]
 PASS [en] page title is in this language  Shifts and time clock · SPU Remote Café
 PASS [en] shifts tab: every word on screen and in screen-reader labels is English
 PASS [en] clock tab: every word on screen and in screen-reader labels is English
 PASS [en] training tab: every word on screen and in screen-reader labels is English
 PASS [en] schedule tab: every word on screen and in screen-reader labels is English
 PASS [en] pay tab: every word on screen and in screen-reader labels is English
+PASS [en] dashboard tab: every word on screen and in screen-reader labels is English
 PASS [en] assumptions tab: every word on screen and in screen-reader labels is English
 PASS [en] sop tab: every word on screen and in screen-reader labels is English
 PASS [en] the language check catches a planted Chinese word
@@ -146,13 +169,13 @@ PASS [en] an unknown command gets an answer in this language  Sorry, I can't sin
 PASS [en] while the command is being read: busy message shown, Go held  true | Working on it… | true
 PASS [en] then one answer replaces it and Go is free again  Han Yiming: 0 min recorded, pay ¥0.00. 0 min scheduled this week.
 PASS [en] a model-suggested clock-in asks first, focus on Confirm
-PASS [en] "Confirm" clocks in  Clocked in at 13:55. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
+PASS [en] "Confirm" clocks in  Clocked in at 14:47. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
 PASS [en] "Cancel" records nothing  Cancelled. Nothing was recorded.
 PASS [en] "I am" picker switches to another person  Now showing: Lin Xiaoyu.
 PASS [en] mic button: recording starts, shows listening and the stop label  Listening… (press again to stop, 10 s at most)
 PASS [en] mic: stop -> "Transcribing…" -> "show my shifts" opens My shifts, button back to rest  Heard: “show my shifts”. No more shifts this week. This week: 0 shifts, 0 min, expected pay ¥0.00.
-PASS [en] mic: "clock in"  Heard: “clock in”. Clocked in at 13:55. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
-PASS [en] mic: "clock out"  Heard: “clock out”. Clocked out at 13:55. This session: 0 min.
+PASS [en] mic: "clock in"  Heard: “clock in”. Clocked in at 14:47. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
+PASS [en] mic: "clock out"  Heard: “clock out”. Clocked out at 14:47. This session: 0 min.
 PASS [en] mic, speech service down: explained in English, cursor in the command box  Couldn't reach the speech service. Type in the “Type a command” box.
 PASS [en] mic, nothing heard: explained in English, cursor in the command box  No speech heard. Press “Voice command” again, or type in the “Type a command” box.
 PASS [en] mic, clip too big: explained in English, cursor in the command box  That recording is too long. Say it shorter, or type in the “Type a command” box.
@@ -165,11 +188,12 @@ PASS [en] tab "Time clock" opens only its own panel  Clock in and clock out
 PASS [en] tab "Training" opens only its own panel  Online training
 PASS [en] tab "Team schedule" opens only its own panel  Team schedule
 PASS [en] tab "Hours and pay" opens only its own panel  Hours and pay
+PASS [en] tab "Manager dashboard" opens only its own panel  Manager dashboard
 PASS [en] tab "Assumptions" opens only its own panel  Assumptions and how the numbers work
 PASS [en] tab "Rollout SOP" opens only its own panel  Rollout SOP (for the café owner)
-PASS [en] "Clock in": status and today's records update; time outside the schedule is marked  Clocked in at 13:55. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
+PASS [en] "Clock in": status and today's records update; time outside the schedule is marked  Clocked in at 14:47. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
 PASS [en] "Clock in" again is refused  You're already clocked in.
-PASS [en] "Clock out": status shows not clocked in  Clocked out at 13:55. This session: 0 min.
+PASS [en] "Clock out": status shows not clocked in  Clocked out at 14:47. This session: 0 min.
 PASS [en] "Clock out" again is refused  You haven't clocked in yet.
 PASS [en] with the network down, Clock in says so  Network problem. Please try again.
 PASS [en] the intro names "Start" and that button is on screen
@@ -187,20 +211,40 @@ PASS [en] "Finish and check in" on Greeting and talking with guests: done, butto
 PASS [en] all 5 modules done: progress 5/5, intro says so, all three robots unlocked  You can run: Barista robot, Second barista robot (peaks only), Delivery robot, Greeter robot.
 PASS [en] "Rebuild schedule": rebuilt, the check still finds 0 problems  Schedule rebuilt: 84 shifts, 12 open slots.
 PASS [en] after training + rebuild, Han Yiming has shifts  3: Mon 14 Dec 11:30 to 13:30 Second barista robot (peaks only) 2 h Wed 16 Dec 10:00 to 14:00 Delivery robot 4 h Fri 18 Dec (today) 10:00 to 14:00 Delivery robot 4 h
-PASS [en] CSV link text is in this language
-PASS [en] CSV download: bilingual header, 20 staff rows, total row equal to the page total  工号 ID,中文姓名 Name (zh),英文姓名 Name (en),时薪（元）Rate (yuan/h),本周已排 Scheduled (h:mm),上班时间 Shift time (h:mm),培训时间 Training (h:mm),合计工时 Total (h:mm),应发工资（元）Pay (yuan),未下班打卡 No clock-out | 合计 Total,,,,,,,154:50,4648.19,0 | page ¥4648.19
-PASS [en] after training the rate rises: popover shows × 3 robots and ¥32  ¥26 base + ¥2 × 3 robots = ¥32.00/h. Assumption: above the ¥24 part-time hourly minimum for Hubei tier-1 areas, including urban Wuhan (in force from 1 Dec 2025); check the latest notice before going live.
+PASS [en] Excel link text is in this language
+PASS [en] Excel pay sheet: summary first, records last, frozen header and name column, no formulas, total equals the page  cafe-pay-2026-12-14_2026-12-20.xlsx | Summary / Pay this week / Clock records | sheet ¥4446.38 page ¥4446.38
+PASS [en] after training the rate rises: popover says 3 robots and ¥32, in plain words  Base ¥26, plus ¥2 for each of the 3 robots they can run: ¥32.00 an hour. Assumption: above the ¥24 part-time hourly minimum for Hubei tier-1 areas, including urban Wuhan (in force from 1 Dec 2025); check the latest notice before going live.
 PASS [en] a schedule problem would be written out in this language  Automatic check found 1 problem(s): Outside the person's available hours, Lin Xiaoyu, Sat, 09:00 to 11:00, Greeter robot
-PASS [en] example chip "Show my shifts" gets an answer  You're on shift now: 10:00 to 14:00, Delivery robot. This week: 3 shifts, 10 h, expected pay ¥320.00.
-PASS [en] example chip "Clock in" gets an answer  Clocked in at 13:55.
-PASS [en] example chip "Clock out" gets an answer  Clocked out at 13:55. This session: 0 min.
+PASS [en] example chip "Show my shifts" gets an answer  No more shifts this week. This week: 3 shifts, 10 h, expected pay ¥320.00.
+PASS [en] example chip "Clock in" gets an answer  Clocked in at 14:47. You're not scheduled right now. The clock-in is saved and marked as outside scheduled time.
+PASS [en] example chip "Clock out" gets an answer  Clocked out at 14:47. This session: 0 min.
 PASS [en] example chip "How much did I earn this week?" gets an answer  Han Yiming: 0 min recorded, pay ¥0.00. 10 h scheduled this week.
 PASS [en] example chip "Large text" gets an answer  Large text on.
-PASS [en] tap a pay amount: the dialog shows its formula  814 min × ¥32.00 ÷ 60 = ¥434.13. Rounded to the fen; minutes = the sum of clock-out − clock-in for each record. ¥26 base + ¥2 × 3 robots = ¥32.00/h. Assumption: above the ¥24 part-time hourly minimum for Hubei tier-1 areas, including urban Wuhan (in force from 1 Dec 2025); check the latest notice before going live.
+PASS [en] tap a pay amount: the dialog explains it in plain words (no formula symbols)  Worked 13 h 34 min at ¥32.00 an hour: ¥434.13. Rounded to the fen; worked time is each record from clock-in to clock-out, added up. Base ¥26, plus ¥2 for each of the 3 robots they can run: ¥32.00 an hour. Assumption: above the ¥24 part-time hourly minimum for Hubei tier-1 areas, including urban Wuhan (in force from 1 Dec 2025); check the latest notice before going live.
 PASS [en] Esc closes it and focus returns to the number
-PASS [en] tap the problems count, then "Close"  The automatic check goes through all 84 shifts: outside available hours, missing training, over hour limits, double booking. Problems found = 0.
-PASS [en] every control on every tab was clicked and checked: 30 of 30
-[en] controls clicked: Skip to main content [#main] · Skip to the command box [#cmd] · 中文 [lang-btn] · Large text [large-btn] · Read replies aloud [speak-box] · I am [me] · Voice command [mic-btn] · Type a command [cmd] · Go [cmd-go] · Show my shifts [chip-0] · Clock in [chip-1] · Clock out [chip-2] · How much did I earn this week? [chip-3] · Large text [chip-4] · My shifts [tab-shifts] · Time clock [tab-clock] · Training [tab-training] · Team schedule [tab-schedule] · Hours and pay [tab-pay] · Assumptions [tab-assumptions] · Rollout SOP [tab-sop] · Clock in [btn-clock-in] · Clock out [btn-clock-out] · Start: Remote safety and emergency stop [train-safety] · Start: Food safety [train-hygiene] · Start: Operating the barista robot [train-barista] · Start: Operating the delivery robot [train-delivery] · Start: Greeting and talking with guests [train-greeter] · Rebuild schedule [btn-rebuild] · Download pay sheet (CSV) [csv-link]
+PASS [en] tap the problems count, then "Close"  The automatic check went through all 84 shifts (outside available hours, missing training, over hour limits, double booking) and found 0 problems.
+PASS [en] dashboard: six headline numbers
+PASS [en] dashboard: total pay tile equals the sum of the rows, explained in plain words  The pay of the 20 people in the table added up: ¥4446.38. Each person's pay is their worked time at their hourly rate, rounded to the fen.
+PASS [en] filter by status Late: the 12-min-late person shows  Zheng Haoran
+PASS [en] filter by Missing clock records: the person who never clocked out and the one with no record show  Zhao Mingzhe, Sun Kexin, Zhou Zimo, Feng Siqi, Ma Tianyu, Luo Wenbo, Song Zihao, Han Yiming
+PASS [en] filter by robot: only people trained for the greeter robot  14 of 20
+PASS [en] date range filter: one day shows fewer hours than the week  147 h 39 min -> 35 h 36 min
+PASS [en] click each of the 20 names: the drill-down shows that person's shifts and clock records, focus moves to it  20/20
+PASS [en] drill-down lists shifts and records  Han Yiming: shifts and clock records | Shifts | Mon 14 Dec 11:30 to 13:30 · Second barista robot (peaks only) · No clock record
+PASS [en] export "Pay this week": opens, summary / Pay this week / records, frozen, no formulas  cafe-pay-2026-12-14_2026-12-20.xlsx rows 22
+PASS [en] export "Hours by person": opens, summary / Hours by person / records, frozen, no formulas  cafe-hours-2026-12-14_2026-12-20.xlsx rows 22
+PASS [en] export "Missing and over limit": opens, summary / Missing and over cap / records, frozen, no formulas  cafe-issues-2026-12-14_2026-12-20.xlsx rows 15
+PASS [en] schedule options start at the defaults (peak robot on, 4 h a day)
+PASS [en] peak robot off + 3 h a day: no second-robot column, nobody over 3 h a day, 0 problems, records kept  Current settings: no second barista robot, at most 3 h a day per person, shifts of 1 to 3 h.
+PASS [en] More options: shifts of exactly 2 h when shortest = longest = 2 h  78 shifts
+PASS [en] back to the defaults: the second-robot column is back
+PASS [en] "Show me how": 6 steps, each highlights where to click, Back works, Done closes and focus returns  me > tab-shifts > btn-clock-in > tab-pay > tab-dashboard > x-pay
+PASS [en] Esc closes the tour
+PASS [en] every control on every tab was clicked and checked: 63 of 63
+[en] controls clicked: Skip to main content [#main] · Skip to the command box [#cmd] · 中文 [lang-btn] · Large text [large-btn] · Read replies aloud [speak-box] · Show me how [tour-btn] · I am [me] · Voice command [mic-btn] · Type a command [cmd] · Go [cmd-go] · Show my shifts [chip-0] · Clock in [chip-1] · Clock out [chip-2] · How much did I earn this week? [chip-3] · Large text [chip-4] · My shifts [tab-shifts] · Time clock [tab-clock] · Training [tab-training] · Team schedule [tab-schedule] · Hours and pay [tab-pay] · Manager dashboard [tab-dashboard] · Assumptions [tab-assumptions] · Rollout SOP [tab-sop] · Clock in [btn-clock-in] · Clock out [btn-clock-out] · Start: Remote safety and emergency stop [train-safety] · Start: Food safety [train-hygiene] · Start: Operating the barista robot [train-barista] · Start: Operating the delivery robot [train-delivery] · Start: Greeting and talking with guests [train-greeter] · Run a second barista robot at peaks (morning, lunch, afternoon tea) [opt-peak] · Most hours a day per person [opt-daily] ·  [opt-min] ·  [opt-max] · Rebuild schedule [btn-rebuild] · Download this week's pay sheet (Excel) [xlsx-pay-link] · From [f-from] · To [f-to] · Robot [f-robot] · Status [f-status] · Pay this week [x-pay] · Hours by person [x-hours] · Missing and over limit [x-issues] · Lin Xiaoyu [p-s01] · Chen Siyuan [p-s02] · Wang Lening [p-s03] · Zhang Yifan [p-s04] · Liu Yutong [p-s05] · Zhao Mingzhe [p-s06] · Sun Kexin [p-s07] · Zhou Zimo [p-s08] · Wu Anqi [p-s09] · Zheng Haoran [p-s10] · Feng Siqi [p-s11] · He Junjie [p-s12] · Xu Jiayi [p-s13] · Ma Tianyu [p-s14] · Gao Shihan [p-s15] · Luo Wenbo [p-s16] · Liang Xinran [p-s17] · Song Zihao [p-s18] · Tang Yajing [p-s19] · Han Yiming [p-s20]
+PASS first visit: the tour starts by itself at step 1 of 6, highlighting 我是  第 1 步，共 6 步 | 先选你是谁 | me
+PASS after Skip, the tour does not come back on reload (the Show me how button replays it)
+PASS a hostile ?lang= value falls back to Chinese and never runs  /api/report.xlsx?purpose=pay&lang=zh&t=1797576455931
 PASS real speech-to-text: the Chinese clip comes back as 查看我的排班 (simplified)  {"ok":true,"text":"查看我的排班。"}
 PASS garbage audio: a clear failure code, not a crash  {"ok":false,"code":"stt_failed"}
 PASS a clip over 2 MB is refused  {"ok":false,"code":"too_big"}

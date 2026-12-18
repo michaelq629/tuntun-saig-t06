@@ -4,6 +4,7 @@
 // Resets go to LOCAL (http://localhost:5734): reset is refused from the internet on purpose.
 import { chromium, type Page, type BrowserContext } from "playwright-core";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
+import ExcelJS from "exceljs";
 import { homedir } from "node:os";
 
 const BASE = process.env.BASE ?? "https://cafe-t06.besafr.app";
@@ -70,7 +71,7 @@ async function noRaw(p: Page, where: string, ok: (c: boolean, w: string, e?: str
   const m = text.match(RAW);
   ok(!m, `${where}: no raw codes or broken numbers on screen`, m ? `"${m[0]}" in ...${text.slice(Math.max(0, (m.index ?? 0) - 40), (m.index ?? 0) + 40)}...` : "");
 }
-// Pay sheet on screen: every row's working adds up, and the total row is the sum of the rows.
+// Pay sheet on screen: each row's pay is its total time at its rate (rounded to the fen); the total row is the sum.
 async function payMathOk(p: Page) {
   return p.evaluate(() => {
     const rows = [...document.querySelectorAll("#panel-pay tbody tr")];
@@ -78,16 +79,17 @@ async function payMathOk(p: Page) {
     let sum = 0;
     for (const r of rows) {
       const cells = [...r.querySelectorAll("td")].map((c) => (c as HTMLElement).innerText);
-      const working = cells[7] ?? "";
-      const m = working.match(/(\d+)\D+?¥([\d.]+)\s*÷\s*60\s*=\s*¥([\d.]+)/);
-      if (!m) { bad.push(`no working: ${working}`); continue; }
-      const expect = Math.round((Number(m[1]) * Math.round(Number(m[2]) * 100)) / 60) / 100;
-      const pay = Number(cells[5].replace(/[^\d.]/g, ""));
-      if (Math.abs(expect - Number(m[3])) > 0.001 || Math.abs(pay - expect) > 0.001) bad.push(`${(r.querySelector("th") as HTMLElement).innerText}: ${working} vs ${cells[5]}`);
-      sum += Math.round(pay * 100);
+      const rateFen = Math.round(Number(cells[0].replace(/[^\d.]/g, "")) * 100);
+      // (no named helper functions inside page.evaluate: tsx would wrap them in a __name() call the page doesn't have)
+      const hm = cells[4].match(/(\d+)\s*(?:小时|h)/);
+      const mm = cells[4].match(/(\d+)\s*(?:分|min)/);
+      const total = (hm ? Number(hm[1]) * 60 : 0) + (mm ? Number(mm[1]) : 0);
+      const pay = Math.round(Number(cells[5].replace(/[^\d.]/g, "")) * 100);
+      if (Math.round((total * rateFen) / 60) !== pay) bad.push(`${(r.querySelector("th") as HTMLElement).innerText}: ${cells[4]} at ${cells[0]} vs ${cells[5]}`);
+      sum += pay;
     }
-    const total = Number(((document.querySelector("#panel-pay tfoot td:nth-of-type(6)") as HTMLElement)?.innerText ?? "").replace(/[^\d.]/g, ""));
-    if (Math.round(total * 100) !== sum) bad.push(`total ${total} != sum ${sum / 100}`);
+    const totalCell = Number(((document.querySelector("#panel-pay tfoot td:nth-of-type(6)") as HTMLElement)?.innerText ?? "").replace(/[^\d.]/g, ""));
+    if (Math.round(totalCell * 100) !== sum) bad.push(`total ${totalCell} != sum ${sum / 100}`);
     return { rows: rows.length, bad };
   });
 }
@@ -132,12 +134,22 @@ async function flows(lang: "zh" | "en", vp: keyof typeof VIEWPORTS) {
   const gapsSaid = Number((await p.locator("#coverage").innerText()).match(T(/空缺 (\d+) 段/, /Gaps: (\d+)/))?.[1]);
   ok(gapsListed === gapsSaid && gapsInTable === gapsSaid && rb.includes(String(gapsSaid)), "manager: gap count agrees in the message, coverage line, table and list", `${rb} | list ${gapsListed} table ${gapsInTable} said ${gapsSaid}`);
   await p.locator("#tab-pay").click();
-  const [dl] = await Promise.all([p.waitForEvent("download"), p.locator("#csv-link").click()]);
-  const lines = readFileSync((await dl.path())!, "utf8").replace(/^﻿/, "").trim().split("\n").map((l) => l.split(","));
-  const toMin = (hm: string) => Number(hm.split(":")[0]) * 60 + Number(hm.split(":")[1]);
-  const csvBad = lines.slice(1, 21).filter((r) => Math.round((toMin(r[7]) * Math.round(Number(r[3]) * 100)) / 60) !== Math.round(Number(r[8]) * 100));
-  const csvSum = lines.slice(1, 21).reduce((n, r) => n + Math.round(Number(r[8]) * 100), 0);
-  ok(lines.length === 22 && csvBad.length === 0 && csvSum === Math.round(Number(lines[21][8]) * 100), "manager: CSV rows = minutes × rate, total row = sum of rows", csvBad.map((r) => r.join(",")).join(" | "));
+  const [dl] = await Promise.all([p.waitForEvent("download"), p.locator("#xlsx-pay-link").click()]);
+  const wb = new ExcelJS.Workbook();
+  await wb.xlsx.readFile((await dl.path())!);
+  const ws = wb.worksheets[1];
+  const xbad: string[] = [];
+  let xsum = 0;
+  for (let i = 2; i < ws.rowCount; i++) {
+    const rate = Math.round(Number(ws.getCell(`B${i}`).value) * 100);
+    // exceljs reads a [h]:mm cell back as a Date counted from Excel's 1899-12-30 epoch; turn it back into minutes.
+    const ev = ws.getCell(`E${i}`).value as unknown;
+    const min = ev instanceof Date ? Math.round((ev.getTime() - Date.UTC(1899, 11, 30)) / 60000) : Math.round(Number(ev) * 1440);
+    const pay = Math.round(Number(ws.getCell(`F${i}`).value) * 100);
+    if (Math.round((min * rate) / 60) !== pay) xbad.push(`${ws.getCell(`A${i}`).value}: ${min} min at ${rate} -> ${pay}`);
+    xsum += pay;
+  }
+  ok(ws.rowCount === 22 && xbad.length === 0 && xsum === Math.round(Number(ws.getCell(`F${ws.rowCount}`).value) * 100), "manager: Excel rows = time at the rate, total row = sum of rows", xbad.join(" | "));
   await p.locator("#tab-assumptions").click();
   ok((await p.locator("#panel-assumptions li").count()) >= 10, "manager: assumptions tab lists every assumption");
   await p.locator("#tab-sop").click();
@@ -212,7 +224,7 @@ async function flows(lang: "zh" | "en", vp: keyof typeof VIEWPORTS) {
   await p.goBack().catch(() => {});
   await p.goForward().catch(() => {});
   await p.locator("[role=tabpanel]:not([hidden]) h2").first().waitFor({ timeout: 8000 }).catch(() => {});
-  ok((await p.locator("[role=tab]").count()) === 7, "Back then Forward: the page works", p.url());
+  ok((await p.locator("[role=tab]").count()) === 8, "Back then Forward: the page works", p.url());
 
   // Refresh mid clock-in: no stuck state.
   await p.locator("#me").selectOption("s03");
@@ -372,7 +384,7 @@ async function monkey(lang: "zh" | "en", vp: keyof typeof VIEWPORTS, clicks = 30
         panel: (document.querySelector("[role=tabpanel]:not([hidden])") as HTMLElement | null)?.innerText.length ?? 0,
         text: document.body.innerText,
       }));
-      if (state.tabs !== 7 || state.panel < 20) stuck.push(`step ${i}: no way forward (tabs ${state.tabs}, panel ${state.panel} chars)`);
+      if (state.tabs !== 8 || state.panel < 20) stuck.push(`step ${i}: no way forward (tabs ${state.tabs}, panel ${state.panel} chars)`);
       const m = state.text.match(RAW);
       if (m) raw.push(`step ${i}: "${m[0]}"`);
     }

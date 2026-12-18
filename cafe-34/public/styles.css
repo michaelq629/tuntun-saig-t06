@@ -178,3 +178,51 @@ button[aria-disabled="true"] { opacity: 0.55; cursor: progress; }
 
 .confirm { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 0.5rem; background: var(--warn-bg); font-weight: 600; }
 .confirm[hidden] { display: none; }
+
+/* ---- shared ---- */
+.btnlink { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 0.9rem; border-radius: 0.6rem; border: 0.125rem solid var(--accent); color: var(--accent); font-weight: 600; text-decoration: none; }
+.btnlink:hover { background: var(--accent); color: var(--accent-ink); }
+h4 { margin: 1rem 0 0.4rem; font-size: 1.05rem; }
+
+/* ---- schedule options ---- */
+.opts .opt { margin-block: 0.6rem; }
+.opts .hint { margin: 0.2rem 0 0; }
+.opts details { margin-block: 0.6rem; }
+.opts summary { cursor: pointer; font-weight: 600; min-height: 2.75rem; display: flex; align-items: center; }
+.opts .row label { font-weight: 600; }
+
+/* ---- manager dashboard ---- */
+.filters { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); margin-block: 1rem; }
+.filters label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.filters input, .filters select { width: 100%; min-height: 2.75rem; border-radius: 0.6rem; border: 0.125rem solid var(--line); background: var(--surface); padding: 0.4rem 0.6rem; }
+.kpis { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); }
+.kpi { background: var(--surface); border: 0.125rem solid var(--line); border-radius: var(--radius); padding: 0.75rem 1rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.kpi-label { color: var(--muted); font-size: 0.9375rem; }
+.kpi-value { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+.export .row { gap: 0.5rem; }
+.dash-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 64em) { .dash-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } .drill { position: sticky; top: 1rem; } }
+.drill { margin: 0; }
+.drill h3 { margin-top: 0; }
+button.person { min-height: 2.5rem; padding: 0.2rem 0.6rem; border-color: transparent; background: none; text-decoration: underline; text-underline-offset: 0.2em; font-weight: 700; }
+button.person[aria-pressed="true"]::before { content: none; }
+button.person[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); text-decoration: none; }
+
+/* ---- guided tour ---- */
+.tour { position: fixed; z-index: 30; left: 50%; bottom: 1rem; transform: translateX(-50%); width: min(26rem, calc(100% - 2rem)); background: var(--surface); color: var(--ink); border: 0.2rem solid var(--accent); border-radius: var(--radius); padding: 1rem 1.25rem; box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.25); }
+.tour[hidden] { display: none; }
+.tour h2 { margin: 0.1rem 0 0.4rem; font-size: 1.25rem; }
+.tour p { margin: 0 0 0.75rem; }
+.tour .row { gap: 0.5rem; }
+.tour #tour-skip { margin-left: auto; }
+@media (min-width: 64em) { .tour { left: auto; right: 1.5rem; bottom: 1.5rem; transform: none; } }
+.tour-target { outline: 0.3rem solid var(--accent) !important; outline-offset: 0.3rem; box-shadow: 0 0 0 0.6rem color-mix(in srgb, var(--accent) 22%, transparent) !important; border-radius: 0.5rem; position: relative; z-index: 5; }
+
+/* ---- Mac width: use the room ---- */
+@media (min-width: 80em) { body > * { max-width: 76rem; } }
+/* KPI values stay on one line; filters two per row on a phone */
+.kpi-value { font-size: 1.35rem; white-space: nowrap; }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.card > h3:first-child { margin-top: 0; }
+#dash-table td, #dash-table tbody th, button.person { white-space: nowrap; }

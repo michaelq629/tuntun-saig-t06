@@ -23,6 +23,7 @@
       <button type="button" id="lang-btn" lang="en">English</button>
       <button type="button" id="large-btn" aria-pressed="false" data-t="largeText">大字模式</button>
       <label class="check"><input type="checkbox" id="speak-box"> <span data-t="readAloud">朗读回复</span></label>
+      <button type="button" id="tour-btn" data-t="tourBtn">演示教程</button>
     </div>
     <div class="me">
       <label for="me" data-t="iAm">我是</label>
@@ -67,9 +68,20 @@
     <section role="tabpanel" id="panel-training" aria-labelledby="tab-training" tabindex="-1" hidden></section>
     <section role="tabpanel" id="panel-schedule" aria-labelledby="tab-schedule" tabindex="-1" hidden></section>
     <section role="tabpanel" id="panel-pay" aria-labelledby="tab-pay" tabindex="-1" hidden></section>
+    <section role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard" tabindex="-1" hidden></section>
     <section role="tabpanel" id="panel-assumptions" aria-labelledby="tab-assumptions" tabindex="-1" hidden></section>
     <section role="tabpanel" id="panel-sop" aria-labelledby="tab-sop" tabindex="-1" hidden></section>
   </main>
+  <div id="tour" class="tour" role="dialog" aria-modal="false" aria-labelledby="tour-title" aria-describedby="tour-body" hidden>
+    <p id="tour-step" class="muted"></p>
+    <h2 id="tour-title" tabindex="-1"></h2>
+    <p id="tour-body"></p>
+    <div class="row">
+      <button type="button" id="tour-back" data-t="tourBack">上一步</button>
+      <button type="button" id="tour-next" class="primary" data-t="tourNext">下一步</button>
+      <button type="button" id="tour-skip" data-t="tourSkip">跳过</button>
+    </div>
+  </div>
   <dialog id="calc-dlg" aria-labelledby="calc-title">
     <h2 id="calc-title" data-t="calcTitle">怎么算的</h2>
     <p id="calc-text"></p>

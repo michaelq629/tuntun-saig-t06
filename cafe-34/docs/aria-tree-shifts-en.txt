@@ -13,6 +13,7 @@
     - button "✓ Large text" [pressed]
     - checkbox "Read replies aloud"
     - text: Read replies aloud
+    - button "Show me how"
   - text: I am
   - combobox "I am":
     - option "Lin Xiaoyu"
@@ -59,6 +60,7 @@
     - tab "Training"
     - tab "Team schedule"
     - tab "Hours and pay"
+    - tab "Manager dashboard"
     - tab "Assumptions"
     - tab "Rollout SOP"
 - main:
@@ -67,7 +69,7 @@
     - paragraph: 14 Dec to 20 Dec
     - paragraph: No more shifts this week.
     - paragraph: "This week: 0 shifts, 0 min, expected pay ¥0.00."
-    - paragraph: Expected pay = 0 min scheduled × ¥26 ÷ 60, rounded to the fen (training not included). ¥26/h = base ¥26 + ¥2 × 0 robots (assumption, see Assumptions).
+    - paragraph: "Expected pay is this week's 0 min scheduled at ¥26 an hour, rounded to the fen (training not included). Rate ¥26/h: base ¥26, plus ¥2 for each of the 0 robots they can run (assumption, see Assumptions)."
     - paragraph: No shifts this week.
     - paragraph: "You can be scheduled once these modules are done: Operating the delivery robot."
     - heading "My available hours" [level=3]
@@ -94,4 +96,4 @@
         - strong: Sun
         - text: ": not available"
     - paragraph: "Weekly limit: 12 h"
-    - paragraph: Weekly limit 12 h = the smaller of the person's own 12 h and the legal 24 h (Labor Contract Law, Art. 68).
+    - paragraph: "Weekly limit 12 h: the smaller of the person's own 12 h and the legal 24 h (Labor Contract Law, Art. 68)."

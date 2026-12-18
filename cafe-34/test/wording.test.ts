@@ -82,3 +82,9 @@ test("assumptions and SOP exist in both languages with the same structure", () =
   assert.equal(SOP.zh.phases.length, SOP.en.phases.length);
   for (const l of ["zh", "en"] as const) for (const ph of SOP[l].phases) for (const k of ["when", "steps", "cafe", "us", "staff", "deliver", "check"]) assert.ok((ph as Record<string, string>)[k], `${l} ${ph.name} ${k}`);
 });
+
+test("no formula text in any UI string or note (rule 15): no ×, ÷, = or − anywhere", () => {
+  const strings = [...Object.values(DICT.zh), ...Object.values(DICT.en), JSON.stringify(ASSUMPTIONS)];
+  const bad = strings.filter((x) => /[×÷=−]/.test(String(x)));
+  assert.deepEqual(bad, []);
+});

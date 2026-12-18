@@ -13,6 +13,7 @@
     - button "大字模式"
     - checkbox "朗读回复"
     - text: 朗读回复
+    - button "演示教程"
   - text: 我是
   - combobox "我是":
     - option "林晓雨" [selected]
@@ -59,6 +60,7 @@
     - tab "培训"
     - tab "全部排班"
     - tab "工时与工资"
+    - tab "管理后台"
     - tab "假设与说明"
     - tab "实施流程"
 - main:
@@ -69,11 +71,11 @@
     - button "上班打卡"
     - button "下班打卡"
     - heading "今天的打卡记录" [level=3]
-    - paragraph: 每条时长 = 下班打卡 − 上班打卡，四舍五入到整分钟。
+    - paragraph: 每条时长从上班打卡算到下班打卡，按整分钟计。
     - list:
       - listitem:
         - strong: 上班
-        - text: ：13:54 至 13:54，0 分钟
+        - text: ：14:46 至 14:46，0 分钟
       - listitem:
         - strong: 上班
-        - text: ：13:54 至 13:54，0 分钟
+        - text: ：14:46 至 14:46，0 分钟

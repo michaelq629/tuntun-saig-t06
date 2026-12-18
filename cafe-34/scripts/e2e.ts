@@ -5,6 +5,7 @@
 // and (section 5) every button, link, tab, toggle and field clicked in Chinese and in English, each with its visible result.
 import { chromium, type Page } from "playwright-core";
 import { writeFileSync, mkdirSync, readdirSync, existsSync, readFileSync } from "node:fs";
+import ExcelJS from "exceljs";
 import { homedir } from "node:os";
 
 const BASE = process.env.BASE ?? "http://localhost:5734";
@@ -58,7 +59,7 @@ check((await page.locator("html").getAttribute("lang")) === "zh-CN", "page langu
 check((await page.locator("#panel-shifts tbody tr").count()) > 0, "my shifts table lists Lin Xiaoyu's shifts");
 check(await page.locator(".ok", { hasText: "所有班次都在你的可用时间之内" }).isVisible(), "my shifts says every shift is inside available hours");
 await page.screenshot({ path: `${SHOTS}1-my-shifts-zh.png`, fullPage: true });
-for (const tab of ["shifts", "clock", "training", "schedule", "pay", "assumptions", "sop"]) {
+for (const tab of ["shifts", "clock", "training", "schedule", "pay", "dashboard", "assumptions", "sop"]) {
   await page.locator(`#tab-${tab}`).click();
   await axe(page, `zh ${tab} tab`);
 }
@@ -143,7 +144,7 @@ check((await p2.evaluate(() => getComputedStyle(document.documentElement).fontSi
 await p2.locator("#train-safety").click();
 await p2.waitForFunction(() => /Started training/.test(document.getElementById("status")!.textContent ?? ""));
 check((await p2.locator("#train-safety").innerText()) === "Finish and check in", "training check-in: Start turns into Finish and check in", await p2.locator("#status").innerText());
-for (const tab of ["shifts", "clock", "training", "schedule", "pay", "assumptions", "sop"]) {
+for (const tab of ["shifts", "clock", "training", "schedule", "pay", "dashboard", "assumptions", "sop"]) {
   await p2.locator(`#tab-${tab}`).click();
   const over = await p2.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check(over <= 0, `no sideways scrolling at 320 px with large text: ${tab}`, `overflow ${over}px`);
@@ -172,7 +173,7 @@ check(over3 <= 0, "200% zoom + large text, team schedule: no sideways scrolling"
 
 
 // ---------- 5. Every control, in Chinese and in English (hackathon rules 7 and 8) ----------
-const TABS = ["shifts", "clock", "training", "schedule", "pay", "assumptions", "sop"] as const;
+const TABS = ["shifts", "clock", "training", "schedule", "pay", "dashboard", "assumptions", "sop"] as const;
 const MODULES = ["safety", "hygiene", "barista", "delivery", "greeter"];
 // Speech synthesis stand-in (so "read replies aloud" can be checked). The microphone is Chromium's fake device.
 const FAKE_VOICE = `(() => {
@@ -227,7 +228,7 @@ async function everyControl(lang: "zh" | "en") {
       return [b.textContent, ...[...document.querySelectorAll("[aria-label]")].map((x) => x.getAttribute("aria-label"))].join(" ");
     });
     // zh: no Latin words except the names SPU and CSV. en: no CJK characters or full-width punctuation.
-    return Z ? [...new Set(text.match(/[A-Za-z]{2,}/g) ?? [])].filter((w) => !["SPU", "CSV"].includes(w)) : [...new Set(text.match(/[　-〿㐀-鿿＀-￯]+/g) ?? [])];
+    return Z ? [...new Set(text.match(/[A-Za-z]{2,}/g) ?? [])].filter((w) => !["SPU", "CSV", "Excel"].includes(w)) : [...new Set(text.match(/[　-〿㐀-鿿＀-￯]+/g) ?? [])];
   };
   for (const tab of TABS) {
     await p.locator(`#tab-${tab}`).click();
@@ -407,7 +408,7 @@ async function everyControl(lang: "zh" | "en") {
   await c2.close();
 
   // Tabs.
-  const heads = { shifts: T("本周排班", "This week's shifts"), clock: T("上班打卡和下班打卡", "Clock in and clock out"), training: T("在线培训", "Online training"), schedule: T("全部排班", "Team schedule"), pay: T("工时与工资", "Hours and pay"), assumptions: T("假设与数字说明", "Assumptions and how the numbers work"), sop: T("实施流程", "Rollout SOP") };
+  const heads = { shifts: T("本周排班", "This week's shifts"), clock: T("上班打卡和下班打卡", "Clock in and clock out"), training: T("在线培训", "Online training"), schedule: T("全部排班", "Team schedule"), pay: T("工时与工资", "Hours and pay"), dashboard: T("管理后台", "Manager dashboard"), assumptions: T("假设与数字说明", "Assumptions and how the numbers work"), sop: T("实施流程", "Rollout SOP") };
   for (const tab of TABS) {
     await p.locator(`#tab-${tab}`).click();
     ok((await p.getAttribute(`#tab-${tab}`, "aria-selected")) === "true" && (await p.locator(`#h-${tab}`).innerText()).includes(heads[tab]) && (await p.locator("[role=tabpanel]:not([hidden])").count()) === 1,
@@ -478,22 +479,28 @@ async function everyControl(lang: "zh" | "en") {
   ok(rows > 0, `after training + rebuild, ${T("韩一鸣", "Han Yiming")} has shifts`, `${rows}: ${(await p.locator("#panel-shifts tbody").innerText()).replace(/\s+/g, " ")}`);
   hit("btn-rebuild");
 
-  // Pay sheet CSV download.
+  // Pay sheet as Excel: opens, summary first, records last, frozen header and name column, no formulas, same total as the page.
   await p.locator("#tab-pay").click();
-  const link = p.locator("#csv-link");
-  ok((await link.innerText()) === T("下载工资表（CSV）", "Download pay sheet (CSV)"), "CSV link text is in this language");
-  const [dl] = await Promise.all([p.waitForEvent("download"), link.click()]);
-  const lines = readFileSync((await dl.path())!, "utf8").replace(/^﻿/, "").trim().split("\n");
+  const xl = p.locator("#xlsx-pay-link");
+  ok((await xl.innerText()) === T("下载本周工资表（Excel）", "Download this week's pay sheet (Excel)"), "Excel link text is in this language");
+  const [dlx] = await Promise.all([p.waitForEvent("download"), xl.click()]);
+  const wbx = new ExcelJS.Workbook();
+  await wbx.xlsx.readFile((await dlx.path())!);
   const pageTotal = (await p.locator("#panel-pay tfoot td").nth(5).innerText()).trim();
-  ok(dl.suggestedFilename() === "paysheet.csv" && lines.length === 22 && lines[0].includes("姓名") && lines[0].includes("Name") && lines[21].startsWith("合计 Total") && pageTotal === `¥${lines[21].split(",")[8]}`,
-    "CSV download: bilingual header, 20 staff rows, total row equal to the page total", `${lines[0]} | ${lines[21]} | page ${pageTotal}`);
-  hit("csv-link");
+  const paySheet = wbx.worksheets[1];
+  const sheetTotal = Number(paySheet.getRow(paySheet.rowCount).getCell(6).value);
+  const frozen = wbx.worksheets.every((w) => (w.views[0] as { state: string; xSplit: number; ySplit: number }).state === "frozen" && (w.views[0] as { ySplit: number }).ySplit === 1 && (w.views[0] as { xSplit: number }).xSplit === 1);
+  let formulas = 0;
+  wbx.worksheets.forEach((w) => w.eachRow((r) => r.eachCell((c) => { if (c.type === ExcelJS.ValueType.Formula || (typeof c.value === "string" && /^=|[×÷]/.test(c.value))) formulas++; })));
+  ok(/\.xlsx$/.test(dlx.suggestedFilename()) && wbx.worksheets[0].name === T("汇总", "Summary") && wbx.worksheets[2].name === T("打卡记录", "Clock records") && frozen && formulas === 0 && pageTotal === `¥${sheetTotal.toFixed(2)}`,
+    "Excel pay sheet: summary first, records last, frozen header and name column, no formulas, total equals the page", `${dlx.suggestedFilename()} | ${wbx.worksheets.map((w) => w.name).join(" / ")} | sheet ¥${sheetTotal.toFixed(2)} page ${pageTotal}`);
+  hit("xlsx-pay-link");
   // The rate follows training: all 3 robots now, so ¥26 + ¥2 × 3 = ¥32, and the popover says so.
   const rateBtn = p.locator("#panel-pay tbody tr", { hasText: T("韩一鸣", "Han Yiming") }).locator(".num-btn").first();
   await rateBtn.click();
   const rc = await p.locator("#calc-text").innerText();
   await p.keyboard.press("Escape");
-  ok(rc.includes("× 3") && rc.includes("32.00") && (Z || rc.includes("3 robots")), "after training the rate rises: popover shows × 3 robots and ¥32", rc);
+  ok(rc.includes(T("3 种机器人", "3 robots")) && rc.includes("32.00") && !/[×÷=]/.test(rc), "after training the rate rises: popover says 3 robots and ¥32, in plain words", rc);
 
   // A schedule problem, if one ever appeared, reads in words in this language (injected into the page data).
   const v = await c.newPage();
@@ -524,14 +531,118 @@ async function everyControl(lang: "zh" | "en") {
   const numBtn = p.locator("#panel-pay tbody .num-btn").nth(1);
   await numBtn.click();
   const calc = await p.locator("#calc-text").innerText();
-  ok((await p.locator("#calc-dlg").evaluate((d) => (d as HTMLDialogElement).open)) && calc.includes("=") && (await numBtn.getAttribute("aria-haspopup")) === "dialog", "tap a pay amount: the dialog shows its formula", calc);
+  ok((await p.locator("#calc-dlg").evaluate((d) => (d as HTMLDialogElement).open)) && calc.includes("¥") && !/[×÷=]/.test(calc) && (await numBtn.getAttribute("aria-haspopup")) === "dialog", "tap a pay amount: the dialog explains it in plain words (no formula symbols)", calc);
   await p.keyboard.press("Escape");
   ok(!(await p.locator("#calc-dlg").evaluate((d) => (d as HTMLDialogElement).open)) && (await numBtn.evaluate((b) => b === document.activeElement)), "Esc closes it and focus returns to the number");
   await p.locator("#tab-schedule").click();
   await p.locator("#calc-line .num-btn").first().click();
   const vcalc = await p.locator("#calc-text").innerText();
   await p.locator("#calc-close").click();
-  ok(vcalc.includes("=") && !(await p.locator("#calc-dlg").evaluate((d) => (d as HTMLDialogElement).open)), `tap the problems count, then "${T("关闭", "Close")}"`, vcalc);
+  ok(/\d/.test(vcalc) && !/[×÷=]/.test(vcalc) && !(await p.locator("#calc-dlg").evaluate((d) => (d as HTMLDialogElement).open)), `tap the problems count, then "${T("关闭", "Close")}"`, vcalc);
+
+  // ---- Manager dashboard (rule 14): KPIs, filters, drill-down for every person, three exports ----
+  await p.locator("#tab-dashboard").click();
+  ok((await p.locator(".kpi").count()) === 6, "dashboard: six headline numbers");
+  await p.locator(".kpi .num-btn").nth(1).click();
+  const kpiCalc = await p.locator("#calc-text").innerText();
+  await p.keyboard.press("Escape");
+  const rowPays = await p.locator("#dash-table tbody td:nth-of-type(2)").allInnerTexts();
+  const rowSum = rowPays.reduce((n, x) => n + Math.round(Number(x.replace(/[^\d.]/g, "")) * 100), 0);
+  const kpiPay = Math.round(Number((await p.locator(".kpi .num-btn").nth(1).innerText()).replace(/[^\d.]/g, "")) * 100);
+  ok(kpiPay === rowSum && !/[×÷=]/.test(kpiCalc), "dashboard: total pay tile equals the sum of the rows, explained in plain words", kpiCalc);
+  await p.locator("#f-status").selectOption("late");
+  const lateNames = await p.locator("#dash-table tbody th").allInnerTexts();
+  ok(lateNames.length >= 1 && lateNames.some((n) => n.includes(T("郑浩然", "Zheng Haoran"))), "filter by status Late: the 12-min-late person shows", lateNames.join(", "));
+  await p.locator("#f-status").selectOption("missing");
+  const missNames = await p.locator("#dash-table tbody th").allInnerTexts();
+  ok(missNames.some((n) => n.includes(T("孙可馨", "Sun Kexin"))) && missNames.some((n) => n.includes(T("罗文博", "Luo Wenbo"))), "filter by Missing clock records: the person who never clocked out and the one with no record show", missNames.join(", "));
+  await p.locator("#f-status").selectOption("all");
+  await p.locator("#f-robot").selectOption("greeter");
+  const greeters = await p.locator("#dash-table tbody tr").count();
+  await p.locator("#f-robot").selectOption("all");
+  ok(greeters > 0 && greeters < (await p.locator("#dash-table tbody tr").count()), "filter by robot: only people trained for the greeter robot", `${greeters} of 20`);
+  const week = await p.evaluate(async () => (await (await fetch("/api/bootstrap")).json()).week.dates);
+  const hoursAll = await p.locator(".kpi .num-btn").first().innerText();
+  await p.locator("#f-from").fill(week.mon);
+  await p.locator("#f-to").fill(week.mon);
+  await p.locator("#f-to").dispatchEvent("change");
+  const hoursMon = await p.locator(".kpi .num-btn").first().innerText();
+  ok(hoursMon !== hoursAll, "date range filter: one day shows fewer hours than the week", `${hoursAll} -> ${hoursMon}`);
+  await p.locator("#f-to").fill(week.sun);
+  await p.locator("#f-to").dispatchEvent("change");
+  await p.locator("#f-from").dispatchEvent("change");
+  for (const id of ["f-from", "f-to", "f-robot", "f-status"]) hit(id);
+  let drilled = 0;
+  for (let i = 1; i <= 20; i++) {
+    const id = `s${String(i).padStart(2, "0")}`;
+    const btn = p.locator(`#p-${id}`);
+    const nm = await btn.innerText();
+    await btn.click();
+    const head = await p.locator("#drill-h").innerText();
+    if (head.includes(nm) && (await p.evaluate(() => document.activeElement?.id)) === "drill-h" && (await btn.getAttribute("aria-pressed")) === "true") drilled++;
+    hit(`p-${id}`);
+  }
+  ok(drilled === 20, "click each of the 20 names: the drill-down shows that person's shifts and clock records, focus moves to it", `${drilled}/20`);
+  ok((await p.locator("#drill li").count()) > 0, "drill-down lists shifts and records", (await p.locator("#drill").innerText()).split("\n").slice(0, 3).join(" | "));
+  for (const [id, sheet] of [["x-pay", T("本周工资", "Pay this week")], ["x-hours", T("按员工工时", "Hours by person")], ["x-issues", T("缺卡与超时", "Missing and over cap")]] as const) {
+    const [d] = await Promise.all([p.waitForEvent("download"), p.locator(`#${id}`).click()]);
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.readFile((await d.path())!);
+    let f = 0;
+    wb.worksheets.forEach((w) => w.eachRow((r) => r.eachCell((c) => { if (c.type === ExcelJS.ValueType.Formula) f++; })));
+    ok(wb.worksheets.length === 3 && wb.worksheets[1].name === sheet && wb.worksheets[0].name === T("汇总", "Summary") && f === 0 && (wb.worksheets[1].views[0] as { state: string }).state === "frozen",
+      `export "${await p.locator(`#${id}`).innerText()}": opens, summary / ${sheet} / records, frozen, no formulas`, `${d.suggestedFilename()} rows ${wb.worksheets[1].rowCount}`);
+    hit(id);
+  }
+
+  // ---- Schedule options (rule 13): defaults shown, change, rebuild without starting over ----
+  await p.locator("#tab-schedule").click();
+  ok((await p.locator("#opt-peak").isChecked()) && (await p.locator("#opt-daily").inputValue()) === "4", "schedule options start at the defaults (peak robot on, 4 h a day)");
+  const cols0 = await p.locator("#panel-schedule table thead th").count();
+  await p.locator("#opt-peak").uncheck();
+  await p.locator("#opt-daily").selectOption("3");
+  await clear();
+  await p.locator("#btn-rebuild").click();
+  await msg("#status", Z ? /排班已重新生成/ : /Schedule rebuilt/);
+  const after = await p.evaluate(async () => (await (await fetch("/api/bootstrap")).json()));
+  const daily = new Map<string, number>();
+  for (const x of after.schedule.shifts) daily.set(`${x.staffId}${x.date}`, (daily.get(`${x.staffId}${x.date}`) ?? 0) + x.minutes);
+  ok((await p.locator("#panel-schedule table thead th").count()) === cols0 - 1 && !after.schedule.shifts.some((x: { station: string }) => x.station === "barista2") && Math.max(...daily.values()) <= 180 && after.schedule.violations.length === 0 && after.entries.length > 0,
+    "peak robot off + 3 h a day: no second-robot column, nobody over 3 h a day, 0 problems, records kept", (await p.locator("#opt-now").innerText()));
+  await p.locator("#opt-more summary").click();
+  await p.locator("#opt-min").selectOption("2");
+  await p.locator("#opt-max").selectOption("2");
+  await clear();
+  await p.locator("#btn-rebuild").click();
+  await msg("#status", Z ? /排班已重新生成/ : /Schedule rebuilt/);
+  const two = await p.evaluate(async () => (await (await fetch("/api/bootstrap")).json()).schedule.shifts.map((x: { minutes: number }) => x.minutes));
+  ok(two.length > 0 && two.every((m: number) => m === 120) && (await p.locator("#opt-more").getAttribute("open")) !== null, "More options: shifts of exactly 2 h when shortest = longest = 2 h", `${two.length} shifts`);
+  await p.locator("#opt-peak").check();
+  await p.locator("#opt-daily").selectOption("4");
+  await p.locator("#opt-min").selectOption("1");
+  await p.locator("#opt-max").selectOption("4");
+  await clear();
+  await p.locator("#btn-rebuild").click();
+  await msg("#status", Z ? /排班已重新生成/ : /Schedule rebuilt/);
+  ok((await p.locator("#panel-schedule table thead th").count()) === cols0, "back to the defaults: the second-robot column is back");
+  for (const id of ["opt-peak", "opt-daily", "opt-min", "opt-max"]) hit(id);
+
+  // ---- Guided tour (rule 12): Show me how, each step highlights the place to click, Back, Done, Esc ----
+  await p.locator("#tour-btn").click();
+  const targets: string[] = [];
+  for (let i = 0; i < 6; i++) {
+    await p.locator("#tour:not([hidden])").waitFor();
+    targets.push(await p.evaluate(() => document.querySelector(".tour-target")?.id ?? ""));
+    if (i === 2) { await p.locator("#tour-back").click(); await p.locator("#tour-next").click(); }
+    await p.locator("#tour-next").click();
+  }
+  ok(targets.join(",") === "me,tab-shifts,btn-clock-in,tab-pay,tab-dashboard,x-pay" && (await p.locator("#tour").isHidden()) && (await p.evaluate(() => document.activeElement?.id)) === "tour-btn",
+    `"${T("演示教程", "Show me how")}": 6 steps, each highlights where to click, Back works, Done closes and focus returns`, targets.join(" > "));
+  await p.locator("#tour-btn").click();
+  await p.locator("#tour:not([hidden])").waitFor();
+  await p.keyboard.press("Escape");
+  ok(await p.locator("#tour").isHidden(), "Esc closes the tour");
+  hit("tour-btn");
 
   // Every control found on every tab was clicked above.
   const missed = [...controls.keys()].filter((k) => !clicked.has(k));
@@ -541,6 +652,33 @@ async function everyControl(lang: "zh" | "en") {
 }
 await everyControl("zh");
 await everyControl("en");
+
+// First visit, plain address: the guided tour starts by itself on the sample data; Skip ends it and it stays away.
+{
+  const fresh = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "zh-CN", timezoneId: "Asia/Shanghai" });
+  const f = await fresh.newPage();
+  await f.goto(`${BASE}/`);
+  await f.locator("#tour:not([hidden])").waitFor({ timeout: 8000 });
+  const first = [await f.locator("#tour-step").innerText(), await f.locator("#tour-title").innerText(), await f.evaluate(() => document.querySelector(".tour-target")?.id)];
+  check(first[0] === "第 1 步，共 6 步" && first[2] === "me", "first visit: the tour starts by itself at step 1 of 6, highlighting 我是", first.join(" | "));
+  await f.locator("#tour-skip").click();
+  await f.reload();
+  await f.locator("#h-shifts").waitFor();
+  await f.waitForTimeout(500);
+  check(await f.locator("#tour").isHidden(), "after Skip, the tour does not come back on reload (the Show me how button replays it)");
+  await fresh.close();
+}
+
+// A hostile ?lang= value is ignored (zh), and nothing in it ever runs.
+{
+  const ctxX = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const x = await ctxX.newPage();
+  await x.goto(`${BASE}/?me=s01&tab=pay&lang=${encodeURIComponent('"><img src=x onerror="window.__xss=1">')}`);
+  await x.locator("#h-pay").waitFor();
+  const href = await x.locator("#xlsx-pay-link").getAttribute("href");
+  check(!(await x.evaluate(() => (window as unknown as { __xss?: number }).__xss)) && (await x.getAttribute("html", "lang")) === "zh-CN" && /lang=zh/.test(href ?? "") && !/[<>"]/.test(href ?? ""), "a hostile ?lang= value falls back to Chinese and never runs", href ?? "");
+  await ctxX.close();
+}
 
 // Real speech-to-text on our own server (ffmpeg + local Whisper): a 1.7 s Chinese clip, garbage audio, an oversized clip.
 const wav = readFileSync(`${ROOT}test/fixtures/zh-shifts.wav`);

@@ -2,190 +2,238 @@ TAP version 13
 # Subtest: 3 natural Chinese sentences map to the right action with a checked reply
 ok 1 - 3 natural Chinese sentences map to the right action with a checked reply
   ---
-  duration_ms: 8.294224
+  duration_ms: 1.805327
   type: 'test'
   ...
 # Subtest: 2 natural English sentences map to the right action
 ok 2 - 2 natural English sentences map to the right action
   ---
-  duration_ms: 1.69713
+  duration_ms: 0.35177
   type: 'test'
   ...
 # Subtest: the two sentences from the order: 我想看看这周工资多少 -> pay, can you make the words bigger -> largeText
 ok 3 - the two sentences from the order: 我想看看这周工资多少 -> pay, can you make the words bigger -> largeText
   ---
-  duration_ms: 1.062717
+  duration_ms: 0.209217
   type: 'test'
   ...
 # Subtest: a reply with a number we never gave the model is dropped (no made-up numbers)
 ok 4 - a reply with a number we never gave the model is dropped (no made-up numbers)
   ---
-  duration_ms: 1.095912
+  duration_ms: 0.190425
   type: 'test'
   ...
 # Subtest: timeouts, errors, bad JSON and unknown actions fall back (null)
 ok 5 - timeouts, errors, bad JSON and unknown actions fall back (null)
   ---
-  duration_ms: 2.519386
+  duration_ms: 0.475333
   type: 'test'
   ...
 # Subtest: the prompt carries the actions, language, tab and the person's facts, and no model name
 ok 6 - the prompt carries the actions, language, tab and the person's facts, and no model name
   ---
-  duration_ms: 1.619961
+  duration_ms: 0.35219
   type: 'test'
   ...
 # Subtest: pay sheet matches hand-checked numbers
 ok 7 - pay sheet matches hand-checked numbers
   ---
-  duration_ms: 4.990138
+  duration_ms: 2.657487
   type: 'test'
   ...
 # Subtest: rate with fen: 3 h 20 min at 31.00 = 103.33; 1 h at 27.50 = 27.50
 ok 8 - rate with fen: 3 h 20 min at 31.00 = 103.33; 1 h at 27.50 = 27.50
   ---
-  duration_ms: 0.734257
+  duration_ms: 0.343137
   type: 'test'
   ...
 # Subtest: clock in, clock out, then pay: 1 h 30 min at 30 = 45.00
 ok 9 - clock in, clock out, then pay: 1 h 30 min at 30 = 45.00
   ---
-  duration_ms: 1.97156
+  duration_ms: 1.044467
   type: 'test'
   ...
 # Subtest: training check-in records paid minutes and blocks a shift clock-in meanwhile
 ok 10 - training check-in records paid minutes and blocks a shift clock-in meanwhile
   ---
-  duration_ms: 0.858028
+  duration_ms: 0.621687
   type: 'test'
   ...
 #   checked 84 shifts for 20 staff: s01:4/0 s02:5/0 s03:6/0 s04:3/0 s05:3/0 s06:5/0 s07:5/0 s08:7/0 s09:2/0 s10:6/0 s11:5/0 s12:5/0 s13:2/0 s14:5/0 s15:0/0 s16:3/0 s17:6/0 s18:8/0 s19:4/0 s20:0/0
 # Subtest: sample data has 20 fictional staff, each with hours, a rate and a training status
 ok 11 - sample data has 20 fictional staff, each with hours, a rate and a training status
   ---
-  duration_ms: 2.872248
+  duration_ms: 1.052424
   type: 'test'
   ...
 # Subtest: every shift fits the person's available hours: 0 violations across all 20 staff
 ok 12 - every shift fits the person's available hours: 0 violations across all 20 staff
   ---
-  duration_ms: 4.511355
+  duration_ms: 1.709252
   type: 'test'
   ...
 # Subtest: the availability check is not a rubber stamp: it catches a planted bad shift
 ok 13 - the availability check is not a rubber stamp: it catches a planted bad shift
   ---
-  duration_ms: 1.721721
+  duration_ms: 0.561153
   type: 'test'
   ...
 # Subtest: full rule check passes: training, 1-4 h shifts, 4 h/day, weekly limits, no double booking
 ok 14 - full rule check passes: training, 1-4 h shifts, 4 h/day, weekly limits, no double booking
   ---
-  duration_ms: 3.973736
+  duration_ms: 1.510072
   type: 'test'
   ...
 # Subtest: nobody is scheduled on a robot they have not finished training for
 ok 15 - nobody is scheduled on a robot they have not finished training for
   ---
-  duration_ms: 1.173364
+  duration_ms: 0.421481
   type: 'test'
   ...
 # Subtest: every opening hour is either covered once or listed as a gap
 ok 16 - every opening hour is either covered once or listed as a gap
   ---
-  duration_ms: 0.615214
+  duration_ms: 0.231052
   type: 'test'
   ...
 # Subtest: planned hours add up to the shifts
 ok 17 - planned hours add up to the shifts
   ---
-  duration_ms: 1.23957
+  duration_ms: 0.442766
   type: 'test'
   ...
 # Subtest: same input gives the same schedule (deterministic)
 ok 18 - same input gives the same schedule (deterministic)
   ---
-  duration_ms: 26.499993
+  duration_ms: 11.300696
   type: 'test'
   ...
 # Subtest: after a person finishes training they can be scheduled
 ok 19 - after a person finishes training they can be scheduled
   ---
-  duration_ms: 26.014902
+  duration_ms: 13.327449
   type: 'test'
   ...
 # Subtest: pay rates follow the stated formula: base + per-robot premium (+ mentor bonus)
 ok 20 - pay rates follow the stated formula: base + per-robot premium (+ mentor bonus)
   ---
-  duration_ms: 1.308033
+  duration_ms: 0.918336
   type: 'test'
   ...
 # Subtest: the rate follows current training: s20 finishes safety + greeter, so 1 robot and ¥26 -> ¥28
 ok 21 - the rate follows current training: s20 finishes safety + greeter, so 1 robot and ¥26 -> ¥28
   ---
-  duration_ms: 1.227016
+  duration_ms: 0.611685
   type: 'test'
   ...
 # Subtest: the peak-only robot is staffed only inside the three peak windows
 ok 22 - the peak-only robot is staffed only inside the three peak windows
   ---
-  duration_ms: 0.663435
+  duration_ms: 0.297509
   type: 'test'
   ...
 # Subtest: no pitying, deficit or medical wording in any UI string, the page or the staff data
 ok 23 - no pitying, deficit or medical wording in any UI string, the page or the staff data
   ---
-  duration_ms: 18.738491
+  duration_ms: 5.920952
   type: 'test'
   ...
 # Subtest: every UI string exists in both Chinese and English
 ok 24 - every UI string exists in both Chinese and English
   ---
-  duration_ms: 1.5503
+  duration_ms: 0.478766
   type: 'test'
   ...
 # Subtest: staff data is marked fictional and holds no ID, phone or medical fields
 ok 25 - staff data is marked fictional and holds no ID, phone or medical fields
   ---
-  duration_ms: 2.407674
+  duration_ms: 0.663771
   type: 'test'
   ...
 # Subtest: every documented phrase goes to its own action through the fixed parser (longest match)
 ok 26 - every documented phrase goes to its own action through the fixed parser (longest match)
   ---
-  duration_ms: 5.506204
+  duration_ms: 1.35608
   type: 'test'
   ...
 # Subtest: voice and typed commands from the order, in Chinese and English
 ok 27 - voice and typed commands from the order, in Chinese and English
   ---
-  duration_ms: 1.238097
+  duration_ms: 0.344635
   type: 'test'
   ...
 # Subtest: every schedule rule has a name in Chinese and English
 ok 28 - every schedule rule has a name in Chinese and English
   ---
-  duration_ms: 6.928566
+  duration_ms: 1.936271
   type: 'test'
   ...
 # Subtest: every error code the server can send has a message in Chinese and English
 ok 29 - every error code the server can send has a message in Chinese and English
   ---
-  duration_ms: 2.604995
+  duration_ms: 0.725825
   type: 'test'
   ...
 # Subtest: assumptions and SOP exist in both languages with the same structure
 ok 30 - assumptions and SOP exist in both languages with the same structure
   ---
-  duration_ms: 1.095064
+  duration_ms: 0.305716
   type: 'test'
   ...
-1..30
-# tests 30
+# Subtest: no formula text in any UI string or note (rule 15): no ×, ÷, = or − anywhere
+ok 31 - no formula text in any UI string or note (rule 15): no ×, ÷, = or − anywhere
+  ---
+  duration_ms: 0.61881
+  type: 'test'
+  ...
+# Subtest: report: late, missing clock-out, no-record shifts and pay are counted
+ok 32 - report: late, missing clock-out, no-record shifts and pay are counted
+  ---
+  duration_ms: 13.502634
+  type: 'test'
+  ...
+# Subtest: xlsx pay (zh) opens and is clean
+ok 33 - xlsx pay (zh) opens and is clean
+  ---
+  duration_ms: 90.292621
+  type: 'test'
+  ...
+# Subtest: xlsx pay (en) opens and is clean
+ok 34 - xlsx pay (en) opens and is clean
+  ---
+  duration_ms: 27.595982
+  type: 'test'
+  ...
+# Subtest: xlsx hours (zh) opens and is clean
+ok 35 - xlsx hours (zh) opens and is clean
+  ---
+  duration_ms: 26.959013
+  type: 'test'
+  ...
+# Subtest: xlsx hours (en) opens and is clean
+ok 36 - xlsx hours (en) opens and is clean
+  ---
+  duration_ms: 22.63686
+  type: 'test'
+  ...
+# Subtest: xlsx issues (zh) opens and is clean
+ok 37 - xlsx issues (zh) opens and is clean
+  ---
+  duration_ms: 27.814938
+  type: 'test'
+  ...
+# Subtest: xlsx issues (en) opens and is clean
+ok 38 - xlsx issues (en) opens and is clean
+  ---
+  duration_ms: 23.205078
+  type: 'test'
+  ...
+1..38
+# tests 38
 # suites 0
-# pass 30
+# pass 38
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 535.94882
+# duration_ms 725.225696

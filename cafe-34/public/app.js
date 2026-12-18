@@ -2,6 +2,7 @@
 import { t } from "./i18n.js";
 import { parseCommand } from "./commands.js";
 import { ASSUMPTIONS, SOP } from "./content.js";
+import { buildReport } from "./report.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -10,10 +11,10 @@ const store = {
   set(k, v) { try { localStorage.setItem(`cafe34.${k}`, v); } catch { /* private mode */ } },
 };
 const params = new URLSearchParams(location.search);
-const TABS = ["shifts", "clock", "training", "schedule", "pay", "assumptions", "sop"];
+const TABS = ["shifts", "clock", "training", "schedule", "pay", "dashboard", "assumptions", "sop"];
 const TZ = "Asia/Shanghai";
 const ui = {
-  lang: params.get("lang") || store.get("lang") || "zh",
+  lang: ["zh", "en"].includes(params.get("lang") || store.get("lang")) ? (params.get("lang") || store.get("lang")) : "zh", // only zh or en, never raw input
   large: (params.get("large") ?? store.get("large")) === "1",
   me: params.get("me") || store.get("me") || "s01",
   tab: TABS.includes(params.get("tab")) ? params.get("tab") : "shifts",
@@ -133,6 +134,8 @@ function render() {
   $("panel-pay").innerHTML = renderPay();
   $("panel-assumptions").innerHTML = renderAssumptions();
   $("panel-sop").innerHTML = renderSop();
+  $("panel-dashboard").innerHTML = renderDashboard();
+  if (tourAt >= 0) highlightTour();
   document.querySelectorAll("table.rtable").forEach(tableRoles);
   if (activeId && document.activeElement?.id !== activeId) $(activeId)?.focus();
 }
@@ -171,7 +174,7 @@ function renderShifts() {
   h += `<p class="muted">${esc(tr("weekRange", { from: fmtDate(dates.mon), to: fmtDate(dates.sun) }))}</p>`;
   const plan = data.schedule.plan.find((x) => x.staffId === s.id);
   h += `<div class="card"><p class="big">${esc(nextShiftText(s))}</p><p>${esc(totalText(s))}</p>
-    <p class="muted" id="why-shifts">${esc(tr("planWhy", { min: plan.minutes, rate: s.hourlyRate }))} ${esc(rateWhy(s))}</p></div>`;
+    <p class="muted" id="why-shifts">${esc(tr("planWhy", { h: fmtDur(plan.minutes), rate: s.hourlyRate }))} ${esc(rateWhy(s))}</p></div>`;
   if (!mine.length) {
     h += `<p>${esc(tr("noShifts"))}</p>`;
     const miss = missingTraining(s);
@@ -263,8 +266,7 @@ function renderSchedule() {
     <p id="coverage">${esc(coverageText())}</p>
     <p id="calc-line">${esc(tr("violWord"))} ${calcBtn(String(data.schedule.violations.length), tr("calcViol", { shifts: data.schedule.shifts.length, n: data.schedule.violations.length }))} · ${esc(tr("gapsWord"))} ${calcBtn(String(data.schedule.gaps.length), tr("calcGaps", { n: data.schedule.gaps.length, t: fmtDur(data.schedule.gaps.reduce((n, g) => n + toMin(g.end) - toMin(g.start), 0)) }))}<span class="muted">${esc(tr("calcHint"))}</span></p>
     <p class="muted">${esc(tr("peaksLine", { list: data.cafe.peaks.map((p) => `${L(p.name)} ${range(p.start, p.end)}`).join(sep()) }))}</p>
-    <p class="muted">${esc(tr("rules", { open: data.cafe.open, close: data.cafe.close }))}</p>
-    <button type="button" id="btn-rebuild">${esc(tr("rebuild"))}</button></div>`;
+    </div>${renderOptions()}`;
   h += `<table class="rtable"><caption>${esc(tr("schedCaption", { from: fmtDate(dates.mon), to: fmtDate(dates.sun) }))}</caption><thead><tr><th scope="col">${esc(tr("thDay"))}</th>`;
   for (const st of data.cafe.stations) h += `<th scope="col">${esc(L(st.name))}</th>`;
   h += `</tr></thead><tbody>`;
@@ -295,28 +297,163 @@ function renderPay() {
   const s = meStaff();
   let h = `<h2 id="h-pay" tabindex="-1">${esc(tr("payH"))}</h2>`;
   const mine = data.pay.rows.find((x) => x.staffId === s.id);
-  h += `<div class="card"><p class="big">${esc(myPayText(s))}</p><p id="why-pay">${esc(tr("payWhy", { min: mine.totalMinutes, rate: yuan(mine.hourlyRateFen), pay: yuan(mine.payFen) }))}</p>
+  h += `<div class="card"><p class="big">${esc(myPayText(s))}</p><p id="why-pay">${esc(tr("payWhy", { h: fmtDur(mine.totalMinutes), rate: yuan(mine.hourlyRateFen), pay: yuan(mine.payFen) }))}</p>
     <p class="muted">${esc(rateWhy(s))}</p><p class="muted">${esc(tr("payRule"))}</p></div>`;
-  const cols = ["thName", "thRate", "thPlanned", "thShift", "thTrain", "thTotal", "thPay", "thOpen", "thWorking"];
+  const cols = ["thName", "thRate", "thPlanned", "thShift", "thTrain", "thTotal", "thPay", "thOpen"];
   h += `<table class="rtable"><caption>${esc(tr("payCaption"))}</caption><thead><tr>${cols.map((c, i) => `<th scope="col"${i ? ' class="num"' : ""}>${esc(tr(c))}</th>`).join("")}</tr></thead><tbody>`;
   for (const r of data.pay.rows) {
     const p = data.staff.find((x) => x.id === r.staffId);
     const plan = data.schedule.plan.find((x) => x.staffId === r.staffId);
     const cells = [calcBtn(tr("perHour", { rate: yuan(r.hourlyRateFen) }), rateCalc(p, r.hourlyRateFen)), esc(fmtDur(plan.minutes)), esc(fmtDur(r.shiftMinutes)), esc(fmtDur(r.trainingMinutes)), esc(fmtDur(r.totalMinutes)),
-      calcBtn(`¥${yuan(r.payFen)}`, `${tr("calcPay", { min: r.totalMinutes, rate: yuan(r.hourlyRateFen), pay: yuan(r.payFen) })} ${rateCalc(p, r.hourlyRateFen)}`), esc(String(r.openEntries)), esc(workingText(p, r))];
+      calcBtn(`¥${yuan(r.payFen)}`, `${tr("calcPay", { h: fmtDur(r.totalMinutes), rate: yuan(r.hourlyRateFen), pay: yuan(r.payFen) })} ${rateCalc(p, r.hourlyRateFen)}`), esc(String(r.openEntries))];
     h += `<tr class="${r.staffId === ui.me ? "me-row" : ""}"><th scope="row">${esc(L(p.name))}</th>${cells.map((c, i) => `<td class="num" data-label="${esc(tr(cols[i + 1]))}">${c}</td>`).join("")}</tr>`;
   }
   const tot = data.pay.totals;
   const planned = data.schedule.plan.reduce((n, x) => n + x.minutes, 0);
   const shiftT = data.pay.rows.reduce((n, r) => n + r.shiftMinutes, 0);
   const trainT = data.pay.rows.reduce((n, r) => n + r.trainingMinutes, 0);
-  const foot = ["", esc(fmtDur(planned)), esc(fmtDur(shiftT)), esc(fmtDur(trainT)), esc(fmtDur(tot.totalMinutes)), calcBtn(`¥${yuan(tot.payFen)}`, tr("calcTotal", { n: data.pay.rows.length, pay: yuan(tot.payFen) })), esc(String(tot.openEntries)), ""];
+  const foot = ["", esc(fmtDur(planned)), esc(fmtDur(shiftT)), esc(fmtDur(trainT)), esc(fmtDur(tot.totalMinutes)), calcBtn(`¥${yuan(tot.payFen)}`, tr("calcTotal", { n: data.pay.rows.length, pay: yuan(tot.payFen) })), esc(String(tot.openEntries))];
   h += `</tbody><tfoot><tr><th scope="row">${esc(tr("total"))}</th>${foot.map((c, i) => `<td class="num" data-label="${esc(tr(cols[i + 1]))}">${c}</td>`).join("")}</tr></tfoot></table>`;
   const v = { base: PP().baseRate, per: PP().perStation, bonus: PP().mentorBonus };
   h += `<h3>${esc(tr("colNotesH"))}</h3><ul class="plain">${["col_rate", "col_planned", "col_shift", "col_train", "col_total", "col_pay", "col_open", "col_sum"].map((k) => `<li>${esc(tr(k, v))}</li>`).join("")}</ul>`;
   // ?t= makes every download a fresh copy, even past a cache.
-  h += `<p class="muted">${esc(tr("openNote"))}</p><p><a id="csv-link" href="/api/paysheet.csv?t=${Date.now()}" download="paysheet.csv">${esc(tr("csv"))}</a></p>`;
+  h += `<p class="muted">${esc(tr("openNote"))}</p><p><a id="xlsx-pay-link" class="btnlink" href="${esc(`/api/report.xlsx?${new URLSearchParams({ purpose: "pay", lang: ui.lang === "en" ? "en" : "zh", t: String(Date.now()) })}`)}" download>${esc(tr("xlsxPay"))}</a></p>`;
   return h;
+}
+
+// ---------- schedule options (rule 13): the choices that matter, defaults picked, the rest under "More options" ----------
+function optValues() { return { ...data.options, ...(ui.optDraft ?? {}) }; }
+function renderOptions() {
+  const o = optValues();
+  const dates = data.week.dates;
+  const sel = (id, vals, cur) => `<select id="${id}">${vals.map((v) => `<option value="${v}"${v === cur ? " selected" : ""}>${esc(tr("hoursN", { n: v }))}</option>`).join("")}</select>`;
+  return `<div class="card opts" id="opts"><h3 id="opts-h">${esc(tr("optH"))}</h3>
+    <p class="muted">${esc(tr("optIntro", { from: fmtDate(dates.mon), to: fmtDate(dates.sun) }))}</p>
+    <div class="opt"><label class="check"><input type="checkbox" id="opt-peak"${o.peakRobot ? " checked" : ""} aria-describedby="opt-peak-hint"> <span>${esc(tr("optPeak"))}</span></label>
+      <p class="hint" id="opt-peak-hint">${esc(tr("optPeakHint"))}</p></div>
+    <div class="opt"><label for="opt-daily">${esc(tr("optDaily"))}</label> ${sel("opt-daily", [2, 3, 4], o.maxDailyHours)}
+      <p class="hint" id="opt-daily-hint">${esc(tr("optDailyHint"))}</p></div>
+    <details id="opt-more"${ui.optMore ? " open" : ""}><summary>${esc(tr("optMore"))}</summary>
+      <div class="row"><label for="opt-min">${esc(tr("optMin"))}</label> ${sel("opt-min", [1, 2], o.minShiftHours)}
+      <label for="opt-max">${esc(tr("optMax"))}</label> ${sel("opt-max", [2, 3, 4], o.maxShiftHours)}</div></details>
+    <p class="muted" id="opt-now">${esc(tr("optNow", { peak: tr(data.options.peakRobot ? "peakOn" : "peakOff"), daily: data.options.maxDailyHours, min: data.options.minShiftHours, max: Math.min(data.options.maxShiftHours, data.options.maxDailyHours) }))}</p>
+    <button type="button" id="btn-rebuild" class="primary">${esc(tr("rebuild"))}</button></div>`;
+}
+
+// ---------- manager dashboard (rule 14) ----------
+function dashState() {
+  ui.dash ??= { from: data.week.dates.mon, to: data.week.dates.sun, station: "all", status: "all", person: null };
+  return ui.dash;
+}
+function dashReport() {
+  const d = dashState();
+  return buildReport({ staff: data.staff, cafe: data.cafe, shifts: data.schedule.shifts, gaps: data.schedule.gaps, entries: data.entries, from: d.from, to: d.to, station: d.station, status: d.status });
+}
+function xlsxHref(purpose) {
+  const d = dashState();
+  const q = new URLSearchParams({ purpose, lang: ui.lang === "en" ? "en" : "zh", from: d.from, to: d.to, station: d.station, status: d.status, t: String(Date.now()) });
+  return `/api/report.xlsx?${q}`;
+}
+function renderDashboard() {
+  const d = dashState();
+  const rep = dashReport();
+  const k = rep.kpis;
+  let h = `<h2 id="h-dashboard" tabindex="-1">${esc(tr("dashH"))}</h2><p class="muted">${esc(tr("dashIntro"))}</p>`;
+  const opt = (v, label, cur) => `<option value="${v}"${v === cur ? " selected" : ""}>${esc(label)}</option>`;
+  h += `<div class="filters" role="group" aria-label="${esc(tr("fStatus"))}">
+    <div><label for="f-from">${esc(tr("fFrom"))}</label><input type="date" id="f-from" value="${d.from}"></div>
+    <div><label for="f-to">${esc(tr("fTo"))}</label><input type="date" id="f-to" value="${d.to}"></div>
+    <div><label for="f-robot">${esc(tr("fRobot"))}</label><select id="f-robot">${opt("all", tr("robotAll"), d.station)}${data.cafe.stations.map((st) => opt(st.id, L(st.name), d.station)).join("")}</select></div>
+    <div><label for="f-status">${esc(tr("fStatus"))}</label><select id="f-status">${["all", "missing", "late", "overcap", "training"].map((s) => opt(s, tr(`st_${s}`), d.status)).join("")}</select></div></div>`;
+  const tile = (label, value, calc) => `<li class="kpi"><span class="kpi-label">${esc(label)}</span><span class="kpi-value">${calcBtn(value, calc)}</span></li>`;
+  const done = rep.rows.reduce((n, r) => n + r.trainingDone, 0);
+  const all = rep.rows.reduce((n, r) => n + r.trainingAll, 0);
+  h += `<ul class="kpis" aria-label="${esc(tr("dashH"))}">
+    ${tile(tr("kHours"), fmtDur(k.totalMinutes), tr("kHoursCalc", { n: k.people, v: fmtDur(k.totalMinutes) }))}
+    ${tile(tr("kPay"), `¥${yuan(k.payFen)}`, tr("kPayCalc", { n: k.people, v: yuan(k.payFen) }))}
+    ${tile(tr("kOver"), tr("kOverVal", { n: k.overPeople }), tr("kOverCalc", { n: k.overPeople, v: fmtDur(k.overMinutes) }))}
+    ${tile(tr("kMissing"), tr("kMissingVal", { n: k.missingOut + k.missedIn }), tr("kMissingCalc", { out: k.missingOut, in: k.missedIn, late: k.late }))}
+    ${tile(tr("kGaps"), tr("kGapsVal", { n: k.gaps }), tr("kGapsCalc", { n: k.gaps, t: fmtDur(k.gapMinutes) }))}
+    ${tile(tr("kTraining"), `${k.trainingPct}%`, tr("kTrainingCalc", { done, all, pct: k.trainingPct }))}</ul>`;
+  h += `<div class="card export"><h3>${esc(tr("exportH"))}</h3><p class="muted">${esc(tr("exportIntro"))}</p><div class="row">
+    <a id="x-pay" class="btnlink" href="${esc(xlsxHref("pay"))}" download>${esc(tr("xPay"))}</a>
+    <a id="x-hours" class="btnlink" href="${esc(xlsxHref("hours"))}" download>${esc(tr("xHours"))}</a>
+    <a id="x-issues" class="btnlink" href="${esc(xlsxHref("issues"))}" download>${esc(tr("xIssues"))}</a></div></div>`;
+  h += `<div class="dash-grid"><div class="dash-table">`;
+  if (!rep.rows.length) h += `<p>${esc(tr("noRows"))}</p>`;
+  else {
+    const cols = ["thName", "thTotal", "thPay", "thShifts", "thLate", "thMissing", "thOver", "thTraining"];
+    h += `<table class="rtable" id="dash-table"><caption>${esc(tr("dashCaption", { from: fmtDate(d.from), to: fmtDate(d.to) }))}</caption><thead><tr>${cols.map((c, i) => `<th scope="col"${i ? ' class="num"' : ""}>${esc(tr(c))}</th>`).join("")}</tr></thead><tbody>`;
+    for (const r of rep.rows) {
+      const s = data.staff.find((x) => x.id === r.staffId);
+      const flag = (n) => (n ? `<strong class="gap">${n}</strong>` : "0");
+      const cells = [esc(fmtDur(r.totalMinutes)), esc(`¥${yuan(r.payFen)}`), esc(String(r.shifts)), flag(r.late), flag(r.missingOut + r.missedIn), r.overMinutes ? `<strong class="gap">${esc(fmtDur(r.overMinutes))}</strong>` : "0", esc(tr("trainingOf", { done: r.trainingDone, all: r.trainingAll }))];
+      h += `<tr class="${d.person === r.staffId ? "me-row" : ""}"><th scope="row"><button type="button" class="person" id="p-${r.staffId}" data-person="${r.staffId}" aria-pressed="${d.person === r.staffId}">${esc(L(s.name))}</button></th>${cells.map((c, i) => `<td class="num" data-label="${esc(tr(cols[i + 1]))}">${c}</td>`).join("")}</tr>`;
+    }
+    h += `</tbody></table>`;
+  }
+  h += `</div><aside class="card drill" id="drill" aria-labelledby="drill-h">${renderDrill(rep)}</aside></div>`;
+  return h;
+}
+function renderDrill(rep) {
+  const d = dashState();
+  const row = rep.rows.find((r) => r.staffId === d.person);
+  if (!row) return `<h3 id="drill-h" tabindex="-1">${esc(tr("drillShifts"))}</h3><p class="muted">${esc(tr("pickPerson"))}</p>`;
+  const s = data.staff.find((x) => x.id === row.staffId);
+  let h = `<h3 id="drill-h" tabindex="-1">${esc(tr("drillH", { name: L(s.name) }))}</h3><h4>${esc(tr("drillShifts"))}</h4><ul class="plain">`;
+  for (const c of row.checks) {
+    const state = c.state === "ok" ? tr("chkOk") : c.state === "late" ? tr("chkLate", { m: c.lateMin }) : c.state === "noRecord" ? tr("chkNoRecord") : tr("chkUpcoming");
+    h += `<li><strong>${esc(`${tr(c.shift.day)} ${fmtDate(c.shift.date)}`)}</strong> ${esc(range(c.shift.start, c.shift.end))} · ${esc(stationName(c.shift.station))} · <span class="${c.state === "late" || c.state === "noRecord" ? "gap" : ""}">${esc(state)}</span></li>`;
+  }
+  if (!row.checks.length) h += `<li>${esc(tr("noShifts"))}</li>`;
+  h += `</ul><h4>${esc(tr("drillRecords"))}</h4><ul class="plain">`;
+  for (const e of row.entries) {
+    const what = e.kind === "shift" ? tr("recShift") : tr("recTraining", { module: moduleName(e.moduleId) });
+    const when = e.end ? `${range(fmtClock(Date.parse(e.start)), fmtClock(Date.parse(e.end)))}${tr("comma")}${fmtDur(Math.round((Date.parse(e.end) - Date.parse(e.start)) / 60000))}` : `${fmtClock(Date.parse(e.start))}${tr("comma")}${tr("chkOpen")}`;
+    h += `<li><strong>${esc(fmtDate(shanghaiDate(Date.parse(e.start))))}</strong> ${esc(what)}${esc(tr("colon"))}${esc(when)}</li>`;
+  }
+  if (!row.entries.length) h += `<li>${esc(tr("noRecords"))}</li>`;
+  return `${h}</ul>`;
+}
+
+// ---------- guided tour (rule 12): one step at a time, on the sample data; skippable; "Show me how" replays it ----------
+const TOUR = [
+  { target: "#me", tab: null, me: "s01" },
+  { target: "#tab-shifts", tab: "shifts" },
+  { target: "#btn-clock-in", tab: "clock" },
+  { target: "#tab-pay", tab: "pay" },
+  { target: "#tab-dashboard", tab: "dashboard" },
+  { target: "#x-pay", tab: "dashboard" },
+];
+let tourAt = -1;
+function highlightTour() {
+  document.querySelectorAll(".tour-target").forEach((el) => el.classList.remove("tour-target"));
+  const step = TOUR[tourAt];
+  const el = step && document.querySelector(step.target);
+  if (el) { el.classList.add("tour-target"); el.scrollIntoView({ block: "center", behavior: "instant" }); }
+}
+function showTour(i) {
+  tourAt = i;
+  const step = TOUR[i];
+  if (step.me && ui.me !== step.me) { ui.me = step.me; store.set("me", ui.me); }
+  if (step.tab) ui.tab = step.tab;
+  render();
+  $("tour").hidden = false;
+  $("tour-step").textContent = tr("tourOf", { i: i + 1, n: TOUR.length });
+  $("tour-title").textContent = tr(`tour${i + 1}T`);
+  $("tour-body").textContent = tr(`tour${i + 1}B`);
+  $("tour-back").hidden = i === 0;
+  $("tour-next").textContent = tr(i === TOUR.length - 1 ? "tourDone" : "tourNext");
+  highlightTour();
+  $("tour-next").focus();
+}
+function endTour() {
+  if (tourAt < 0) return;
+  tourAt = -1;
+  $("tour").hidden = true;
+  document.querySelectorAll(".tour-target").forEach((el) => el.classList.remove("tour-target"));
+  store.set("toured", "1");
+  $("tour-btn").focus();
 }
 
 function coverageText() {
@@ -411,7 +548,7 @@ function selectTab(id, focus) {
   if (focus === "heading") $(`h-${id}`)?.focus();
 }
 function setLarge(on) { ui.large = on; store.set("large", on ? "1" : "0"); render(); }
-function setLang(l) { ui.lang = l; store.set("lang", l); render(); }
+function setLang(l) { ui.lang = l; store.set("lang", l); render(); if (tourAt >= 0) showTour(tourAt); }
 
 async function doAction(action) {
   switch (action) {
@@ -614,14 +751,43 @@ function wire() {
     if (b.id === "btn-clock-in") r = await clock("in");
     else if (b.id === "btn-clock-out") r = await clock("out");
     else if (b.dataset.module) r = await training(b.dataset.module, b.dataset.action);
+    else if (b.dataset.person) {
+      dashState().person = b.dataset.person;
+      render();
+      $("drill-h")?.focus();
+      return;
+    }
     else if (b.id === "btn-rebuild") {
-      const j = await post("/api/schedule/rebuild", {});
+      const j = await post("/api/schedule/rebuild", optValues());
+      if (j?.ok) ui.optDraft = null;
       if (!j) return;
       if (j.data) { data = j.data; lastJson = JSON.stringify(j.data); render(); }
       r = j.ok ? { msg: tr("rebuilt", { n: data.schedule.shifts.length, gaps: data.schedule.gaps.length }) } : { msg: errText(j.code), error: true };
     }
     if (r) announce(r.msg, !!r.error);
   });
+
+  // Schedule options and dashboard filters: remember the choice, redraw (focus stays on the control).
+  $("main").addEventListener("change", (e) => {
+    const el = e.target;
+    const id = el.id;
+    if (id === "opt-peak") ui.optDraft = { ...ui.optDraft, peakRobot: el.checked };
+    else if (id === "opt-daily") ui.optDraft = { ...ui.optDraft, maxDailyHours: Number(el.value) };
+    else if (id === "opt-min") ui.optDraft = { ...ui.optDraft, minShiftHours: Number(el.value) };
+    else if (id === "opt-max") ui.optDraft = { ...ui.optDraft, maxShiftHours: Number(el.value) };
+    else if (id === "f-from" && el.value) dashState().from = el.value;
+    else if (id === "f-to" && el.value) dashState().to = el.value;
+    else if (id === "f-robot") dashState().station = el.value;
+    else if (id === "f-status") dashState().status = el.value;
+    else return;
+    render();
+  });
+  $("main").addEventListener("toggle", (e) => { if (e.target.id === "opt-more") ui.optMore = e.target.open; }, true);
+  $("tour-btn").addEventListener("click", (e) => { if (e.detail <= 1) showTour(0); });
+  $("tour-next").addEventListener("click", (e) => { if (e.detail > 1) return; if (tourAt >= TOUR.length - 1) endTour(); else showTour(tourAt + 1); });
+  $("tour-back").addEventListener("click", (e) => { if (e.detail <= 1 && tourAt > 0) showTour(tourAt - 1); });
+  $("tour-skip").addEventListener("click", endTour);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && tourAt >= 0 && !$("calc-dlg").open) endTour(); });
 
   // Keep "worked so far" current without re-rendering the page under a screen reader.
   setInterval(() => { const el = $("clock-status"); if (el && data) el.textContent = statusText(); }, 30_000);
@@ -653,5 +819,8 @@ async function start() {
   if (!data.staff.some((s) => s.id === ui.me)) ui.me = data.staff[0].id;
   wire();
   render();
+  // First visit with no settings in the address: start the guided tour (sample data is already loaded).
+  if ((FIRST_VISIT_PLAIN && store.get("toured") !== "1") || params.get("tour") === "1") showTour(0);
 }
+const FIRST_VISIT_PLAIN = location.search === "";
 start();
