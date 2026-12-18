@@ -25,9 +25,13 @@ async function body(req: IncomingMessage): Promise<any> {
   let raw = "";
   for await (const c of req) {
     raw += c;
-    if (raw.length > 20000) throw new Error("too large");
+    if (raw.length > 20000) throw Object.assign(new Error("too large"), { status: 413 });
   }
-  return raw ? JSON.parse(raw) : {};
+  try {
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    throw Object.assign(new Error("bad json"), { status: 400 });
+  }
 }
 
 // Owner-only actions: fail closed unless the shop has a key and the request carries the same key.
@@ -144,7 +148,9 @@ const server = createServer(async (req, res) => {
       }
     }
     return err(res, 404, "页面不存在", "Not found");
-  } catch (e) {
+  } catch (e: any) {
+    if (e?.status === 413) return err(res, 413, "内容太长了，请缩短后再试。", "That's too long — please shorten it and try again.");
+    if (e?.status === 400) return err(res, 400, "请求格式不对。", "Malformed request.");
     console.error(p, e);
     return err(res, 500, "出错了，请再试一次。", "Something went wrong — please try again.");
   }

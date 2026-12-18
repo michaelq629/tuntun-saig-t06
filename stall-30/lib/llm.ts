@@ -41,6 +41,7 @@ export async function grok(messages: Msg[], opts: { model?: string; json?: boole
     const data: any = await res.json();
     const u = data.usage ?? {};
     usageLog.push({ model: opts.model ?? FAST, prompt: u.prompt_tokens ?? 0, cached: u.prompt_tokens_details?.cached_tokens ?? 0, completion: u.completion_tokens ?? 0 });
+    if (usageLog.length > 1000) usageLog.splice(0, usageLog.length - 1000); // bounded in the long-running server
     return String(data.choices?.[0]?.message?.content ?? "");
   } finally {
     clearTimeout(timer);

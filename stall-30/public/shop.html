@@ -167,7 +167,7 @@ async function loadOwner() {
       <form class="card stack" data-oq="${i}">
         <b>${escHtml(x.q)}</b>
         <input type="text" maxlength="300" placeholder="${escHtml(t("ownerAnsPh"))}" data-i-ph="ownerAnsPh">
-        <button type="submit" class="primary" data-i="save">${t("save")}</button>
+        <button type="submit" class="primary" data-act="owner-save" data-i="save">${t("save")}</button>
       </form>`).join("") : `<p class="small" data-i="ownerNone">${t("ownerNone")}</p>`;
     $("ownerList").querySelectorAll("form").forEach((f, i) => f.addEventListener("submit", async (e) => {
       e.preventDefault();
