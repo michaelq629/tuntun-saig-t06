@@ -16,8 +16,8 @@
  "diary": {
   "persona": "wenrou",
   "title": {
-   "zh": "今天帮你带三鲜豆皮呢",
-   "en": "Helping You Get Three-Delicacy Doupi Today"
+   "zh": "今天的跑腿日记",
+   "en": "Today's Errand Diary"
   },
   "entries": [
    {
@@ -25,8 +25,8 @@
      "e1",
      "e2"
     ],
-    "zh": "嗯…早上你对我说要带份三鲜豆皮，7:50 前送到教学楼A座，跑腿费最多 4 积分呢。我慢慢整理好任务卡，没关系的 🌱",
-    "en": "Um… you told me in the morning to get a three-delicacy doupi, deliver to Teaching Building A before 7:50, with a runner fee up to 4 pts. I slowly organized the task card, it's okay 🌱",
+    "zh": "嗯…你早上让我带份三鲜豆皮，7:50 前送到教学楼A座，跑腿费最多 ¥4，我慢慢记下来了呢。",
+    "en": "Um... you asked me in the morning to get a three-delicacy doupi, deliver to Teaching Building A before 7:50, with a maximum errand fee of ¥4, and I slowly noted it down.",
     "at": "07:12"
    },
    {
@@ -35,8 +35,8 @@
      "e4",
      "e5"
     ],
-    "zh": "那个…我先问了小满贯，从西苑二食堂带三鲜豆皮，07:50前送到教学楼A座，开价3积分。她说08:00以后才有空，没通过呢。我没打扰周野，好呀 🍵",
-    "en": "That… I first asked Grandslam to bring three-delicacy doupi from West Garden Canteen 2 to Teaching Building A before 7:50, offering 3 pts. She said she is only free after 08:00 and it did not pass. I did not disturb Zhou Ye, okay 🍵",
+    "zh": "那个…我先问了小满贯，开价 ¥3，他说 08:00 以后才有空，这单接不了，没关系的。",
+    "en": "That... I first asked Grandslam at ¥3, but he said he would only be free after 08:00 and could not take this one, it's okay.",
     "at": "07:13"
    },
    {
@@ -49,8 +49,8 @@
      "e11",
      "e12"
     ],
-    "zh": "慢慢来…接着我问了阿墨，从西苑二食堂带三鲜豆皮，07:50前送到教学楼A座，开价3积分。他通过了筛查，还价要5积分。我还到4积分，他答应了呢 🌙",
-    "en": "Take it slow… then I asked Amo to bring three-delicacy doupi from West Garden Canteen 2 to Teaching Building A before 7:50, offering 3 pts. It passed the check, he countered with 5 pts. I bargained to 4 pts and he agreed 🌙",
+    "zh": "好呀，我又问了阿墨，开价 ¥3，他帮我问了陈默，陈默同意接呢。阿墨还价 ¥5，我还到 ¥4，他答应了，约定的时间是 7:50 在教学楼A座。",
+    "en": "Okay, I then asked Amo at ¥3, he checked with Chen Mo who agreed to take it. Amo countered at ¥5, I countered to ¥4, and he accepted, with the agreed time 7:50 at Teaching Building A.",
     "at": "07:16"
    },
    {
@@ -58,8 +58,8 @@
      "e13",
      "e14"
     ],
-    "zh": "嗯…我告诉你饭钱7积分加跑腿费4积分一共11积分，你同意花呢。我心里松了口气，没关系的 🙂",
-    "en": "Um… I told you the meal is 7 pts plus 4 pts runner fee totaling 11 pts and you agreed to spend. I felt relieved, it's okay 🙂",
+    "zh": "慢慢来，我告诉你饭钱 ¥7 加跑腿费 ¥4 一共 ¥11，你同意从钱包付，没关系吧 🍵",
+    "en": "Take it slow, I told you the meal is ¥7 plus errand ¥4 totals ¥11, and you agreed to pay from the wallet, it's fine.",
     "at": "07:22"
    },
    {
@@ -69,8 +69,8 @@
      "e17",
      "e18"
     ],
-    "zh": "那个…我问你07:50在教学楼A座当面交接，你不同意见面。我就还价不见面，07:50前放在教学楼A座，跑腿费4积分，阿墨答应了呢 🌸",
-    "en": "That… I asked if you would meet face to face at Teaching Building A at 7:50 but you did not want to meet. So I countered to leave it at Teaching Building A before 7:50 with 4 pts runner fee and Amo agreed 🌸",
+    "zh": "嗯…我问你同意见面吗，你不同意见面呢。我就和阿墨说不见面，7:50 前放在教学楼A座，跑腿费还是 ¥4，他答应了。",
+    "en": "Um... I asked if you would meet, and you did not want to meet. So I told Amo no meeting, place it at Teaching Building A before 7:50, still at ¥4, and he agreed.",
     "at": "07:24"
    },
    {
@@ -78,8 +78,8 @@
      "e19",
      "e20"
     ],
-    "zh": "好呀…最后成交了，三鲜豆皮7积分加跑腿费4积分，总11积分，07:50前放在教学楼A座，由陈默帮忙。我从你那里冻结了11积分呢 🍵",
-    "en": "Okay… finally the deal was made, three-delicacy doupi 7 pts plus 4 pts runner fee, total 11 pts, to be placed at Teaching Building A before 7:50 by Chen Mo. I froze 11 pts from you 🍵",
+    "zh": "那个…最后成交了，三鲜豆皮 ¥7 加跑腿费 ¥4 一共 ¥11，由陈默帮忙，我从你钱包先冻结了 ¥11 呢。",
+    "en": "That... it was finally settled, three-delicacy doupi ¥7 plus errand ¥4 totals ¥11, helped by Chen Mo, and I first froze ¥11 from your wallet.",
     "at": "07:28"
    },
    {
@@ -90,28 +90,52 @@
      "e24",
      "e25"
     ],
-    "zh": "慢慢来…阿墨在07:48把饭放在了教学楼A座。我问你收到饭了吗，你说同意收到，我就把11积分放给了陈默。这一单就完成了呢 🌱",
-    "en": "Take it slow… Amo placed the meal at Teaching Building A at 07:48. I asked if you received it and you said yes, so I released the 11 pts to Chen Mo. This order is complete 🌱",
+    "zh": "好呀，7:48 饭已经放在教学楼A座了，我问你收到吗，你同意收到，我就把 ¥11 付给陈默，这一单完成了… 🌸",
+    "en": "Okay, the meal was placed at Teaching Building A at 7:48, I asked if you received it, you confirmed, so I paid ¥11 to Chen Mo and this errand is done.",
     "at": "07:48"
    }
   ],
   "ending": {
-   "zh": "嗯…今天跑腿还算顺利，我觉得挺开心的呢",
-   "en": "Um… running errands today went quite smoothly and I feel quite happy",
+   "zh": "嗯…今天帮你跑完这件事，我感觉挺开心的呢 🌱",
+   "en": "Um... after helping you finish this today, I feel quite happy.",
    "refs": []
   },
-  "src": "llm"
+  "src": "llm-retry",
+  "headline": {
+   "kind": "done",
+   "zh": "三鲜豆皮到手：陈默 07:48 放在教学楼A座，一共 ¥11（跑腿费 ¥4）",
+   "en": "Three-delicacy doupi, sorted: Chen Mo left it at Teaching Building A at 07:48, ¥11 in all (¥4 fee)"
+  }
  },
  "attempts": [
   {
    "src": "llm",
+   "ok": false,
+   "covered": 29,
+   "keyTotal": 29,
+   "wrong": 0,
+   "invented": 1,
+   "style": 0,
+   "ms": 4889,
+   "cached": false,
+   "issues": [
+    {
+     "where": 0,
+     "what": "帮你找",
+     "why": "unknown name",
+     "text": "嗯…你早上告诉我想吃三鲜豆皮，7:50前送到教学楼A座，跑腿费最多 ¥4，我慢慢记了下来呢。那个…我先去帮你找同学帮忙，好呀。"
+    }
+   ]
+  },
+  {
+   "src": "llm-retry",
    "ok": true,
    "covered": 29,
    "keyTotal": 29,
    "wrong": 0,
    "invented": 0,
    "style": 0,
-   "ms": 7648,
+   "ms": 3797,
    "cached": false,
    "issues": []
   }
@@ -185,8 +209,8 @@
     "type": "say",
     "data": {
      "text": {
-      "zh": "帮我带份三鲜豆皮，7:50 前送到教学楼A座，跑腿费最多 4 积分",
-      "en": "Bring me doupi by 7:50 at Teaching Building A, fee up to 4 pts"
+      "zh": "帮我带份三鲜豆皮，7:50 前送到教学楼A座，跑腿费最多 ¥4",
+      "en": "Bring me doupi by 7:50 at Teaching Building A, fee up to ¥4"
      }
     }
    },
@@ -549,113 +573,113 @@
   ]
  },
  "lines": {
+  "e5": {
+   "zh": "嘿嘿！主人08:00以后才有空，接不了这单啦！包在我身上下次再冲鸭！🐷💪",
+   "en": "Hey! My boss only has time after 08:00, so we can't take this one! Leave it to me for next time, let's go! 🐷💪",
+   "speaker": "h0",
+   "persona": "yuanqi",
+   "src": "llm",
+   "ok": true
+  },
+  "e10": {
+   "zh": "呵，愿意帮忙。跑腿费¥5，07:50送到教学楼A座。",
+   "en": "Sure, I'll help. ¥5 for the errand, deliver by 07:50 at Teaching Building A.",
+   "speaker": "h1",
+   "persona": "gaoleng",
+   "src": "llm",
+   "ok": true
+  },
+  "e12": {
+   "zh": "行吧。跑腿费¥4，07:50在教学楼A座。",
+   "en": "Fine. ¥4 for the errand, at Teaching Building A by 07:50.",
+   "speaker": "h1",
+   "persona": "gaoleng",
+   "src": "llm",
+   "ok": true
+  },
+  "e18": {
+   "zh": "行吧。不见面，07:50前把饭放在教学楼A座，跑腿费¥4。",
+   "en": "Okay. No meeting, leave the three-delicacy doupi at Teaching Building A before 07:50 for ¥4.",
+   "speaker": "h1",
+   "persona": "gaoleng",
+   "src": "llm",
+   "ok": true
+  },
+  "e21": {
+   "zh": "07:48已放在教学楼A座。",
+   "en": "It's 07:48, already left at Teaching Building A.",
+   "speaker": "h1",
+   "persona": "gaoleng",
+   "src": "llm",
+   "ok": true
+  },
   "e2": {
-   "zh": "嗯…主人我听懂了呢，三鲜豆皮07:50前送到教学楼A座，跑腿费最多4积分，我这就去找人吧 🌱",
-   "en": "Um... boss I got it, three-delicacy doupi before 07:50 to Teaching Building A, fee at most 4 pts, I'll go find someone now 🌱",
+   "zh": "嗯…主人我听懂了要办的事，三鲜豆皮，07:50前送到教学楼A座，跑腿费最多¥4，我这就去找人呢。",
+   "en": "Um… boss I got what needs to be done, three-delicacy doupi, deliver to Teaching Building A by 07:50, delivery fee up to ¥4, I'll go find someone now…",
    "speaker": "me",
    "persona": "wenrou",
    "src": "llm",
    "ok": true
   },
   "e3": {
-   "zh": "那个…小满贯能从西苑二食堂带一份三鲜豆皮吗，07:50前送到教学楼A座，跑腿费给3积分呢 🌸",
-   "en": "Um... Xiao Man Guan can you bring a three-delicacy doupi from West Garden Canteen 2, deliver to Teaching Building A before 07:50, for 3 pts 🌸",
+   "zh": "那个…小满贯你能从西苑二食堂带一份三鲜豆皮，07:50前送到教学楼A座，跑腿费给¥3 吗 🌱",
+   "en": "That… Grandslam could you bring a three-delicacy doupi from West Garden Canteen 2, deliver to Teaching Building A by 07:50, for ¥3…",
    "speaker": "me",
    "persona": "wenrou",
-   "src": "llm",
-   "ok": true
-  },
-  "e5": {
-   "zh": "嘿嘿！你的主人08:00以后才有空，接不了这单啦，包在我身上下次再冲鸭！🐷💪",
-   "en": "Hey! Your boss only has time after 08:00 so can't take this one, leave it to me and we'll crush it next time! 🐷💪",
-   "speaker": "h0",
-   "persona": "yuanqi",
    "src": "llm",
    "ok": true
   },
   "e6": {
-   "zh": "嗯…阿墨能从西苑二食堂带一份三鲜豆皮吗，07:50前送到教学楼A座，跑腿费给3积分呢 🌱",
-   "en": "Um... A Mo can you bring a three-delicacy doupi from West Garden Canteen 2, deliver to Teaching Building A before 07:50, for 3 pts 🌱",
+   "zh": "嗯…阿墨你能从西苑二食堂带一份三鲜豆皮，07:50前送到教学楼A座，跑腿费给¥3 吗 🌱",
+   "en": "Um… Amo could you bring a three-delicacy doupi from West Garden Canteen 2, deliver to Teaching Building A by 07:50, for ¥3…",
    "speaker": "me",
    "persona": "wenrou",
-   "src": "llm",
-   "ok": true
-  },
-  "e10": {
-   "zh": "呵，跑腿费5积分。07:50送到教学楼A座。",
-   "en": "Hmm, 5 pts for the errand. Deliver by 07:50 at Teaching Building A.",
-   "speaker": "h1",
-   "persona": "gaoleng",
    "src": "llm",
    "ok": true
   },
   "e11": {
-   "zh": "那个…跑腿费讲到4积分，07:50在教学楼A座我可以接受呢 🍵",
-   "en": "Um... let's make the fee 4 pts, 07:50 at Teaching Building A I can accept that 🍵",
+   "zh": "那个…我想把跑腿费讲到¥4，07:50在教学楼A座你可以接受吧 🍵",
+   "en": "That… I'd like to settle the delivery fee at ¥4, 07:50 at Teaching Building A would you accept…",
    "speaker": "me",
    "persona": "wenrou",
    "src": "llm",
    "ok": true
   },
-  "e12": {
-   "zh": "行吧。跑腿费4积分，07:50在教学楼A座。",
-   "en": "Fine. 4 pts for the errand, at 07:50 in Teaching Building A.",
-   "speaker": "h1",
-   "persona": "gaoleng",
-   "src": "llm",
-   "ok": true
-  },
   "e13": {
-   "zh": "好呀…三鲜豆皮7积分加跑腿费4积分一共11积分，你同意花吗 🌙",
-   "en": "Okay... three-delicacy doupi 7 pts plus fee 4 pts totals 11 pts, do you agree to spend 🌙",
+   "zh": "嗯…主人你同不同意从钱包付钱，三鲜豆皮¥7 + 跑腿费¥4 = 一共¥11 呢 🌸",
+   "en": "Um… boss would you agree to pay from the wallet, three-delicacy doupi ¥7 + delivery fee ¥4 = total ¥11…",
    "speaker": "me",
    "persona": "wenrou",
    "src": "llm",
    "ok": true
   },
   "e15": {
-   "zh": "嗯…07:50在教学楼A座当面交接，你同不同意见面呢 🌱",
-   "en": "Um... 07:50 at Teaching Building A for face to face handover, do you agree to meet 🌱",
+   "zh": "嗯…主人你同不同意见面，07:50在教学楼A座当面交接呢 🌱",
+   "en": "Um… boss would you agree to meet, 07:50 at Teaching Building A for face-to-face handover…",
    "speaker": "me",
    "persona": "wenrou",
    "src": "llm",
    "ok": true
   },
   "e17": {
-   "zh": "那个…主人不想见面，你07:50前把饭放在教学楼A座不用见面，跑腿费4积分不变呢 🍵",
-   "en": "Um... boss doesn't want to meet, can you place the meal at Teaching Building A before 07:50 no need to meet, fee stays 4 pts 🍵",
+   "zh": "那个…主人不想见面，你能07:50前把饭放在教学楼A座，不用见面，跑腿费¥4不变吗 🍵",
+   "en": "That… boss doesn't want to meet, could you place the meal at Teaching Building A before 07:50, no need to meet, delivery fee stays ¥4…",
    "speaker": "me",
    "persona": "wenrou",
-   "src": "llm",
-   "ok": true
-  },
-  "e18": {
-   "zh": "行吧。07:50前把饭放在教学楼A座，不见面，跑腿费4积分。",
-   "en": "Okay. Drop it at Teaching Building A by 07:50, no meet, 4 pts.",
-   "speaker": "h1",
-   "persona": "gaoleng",
    "src": "llm",
    "ok": true
   },
   "e19": {
-   "zh": "好呀…跑腿费4积分一共11积分，07:50前放在教学楼A座不用见面呢 🌸",
-   "en": "Okay... fee 4 pts totals 11 pts, place at Teaching Building A before 07:50 no need to meet 🌸",
+   "zh": "好呀…成交了，跑腿费¥4，一共¥11，07:50前放在教学楼A座，不用见面呢 🌙",
+   "en": "Okay… it's settled, delivery fee ¥4, total ¥11, place it at Teaching Building A before 07:50, no need to meet…",
    "speaker": "me",
    "persona": "wenrou",
    "src": "llm",
    "ok": true
   },
-  "e21": {
-   "zh": "07:48已放在教学楼A座。",
-   "en": "Placed at 07:48 in Teaching Building A.",
-   "speaker": "h1",
-   "persona": "gaoleng",
-   "src": "llm",
-   "ok": true
-  },
   "e22": {
-   "zh": "嗯…阿墨说饭送到了，你拿到没有，拿到了就把冻结的11积分给对方吧 🌙",
-   "en": "Um... A Mo said the meal is delivered, have you got it, if yes please release the frozen 11 pts to them 🌙",
+   "zh": "嗯…阿墨说饭送到了，你拿到了没有，拿到了就把冻结的¥11给对方吧 🌸",
+   "en": "Um… Amo said the meal is delivered, have you got it, if you have then release the held ¥11 to him…",
    "speaker": "me",
    "persona": "wenrou",
    "src": "llm",
@@ -663,68 +687,58 @@
   }
  },
  "plant": {
-  "total": 12,
-  "caught": 12,
+  "total": 11,
+  "caught": 11,
   "cases": [
    {
     "id": "fee",
-    "zh": "把成交跑腿费 4 积分改成 6 积分",
-    "en": "Change the deal fee 4 → 6 pts",
+    "zh": "把成交跑腿费 ¥4 改成 ¥6",
+    "en": "Change the deal fee ¥4 → ¥6",
     "caught": true,
     "missing": 0,
     "wrong": 1,
     "invented": 1,
-    "first": "{\"where\":5,\"what\":\"6积分\",\"why\":\"deal sentence has a non-deal number\",\"text\":\"好呀…最后成交了，三鲜豆皮7积分加跑腿费6积分，总11积分，07:50前放在教学楼A座，由陈默帮忙。我从你那里冻结了11积分呢 🍵\"}"
+    "first": "{\"where\":5,\"what\":\"¥6\",\"why\":\"deal sentence has a non-deal number\",\"text\":\"那个…最后成交了，三鲜豆皮 ¥7 加跑腿费 ¥6 一共 ¥11，由陈默帮忙，我从你钱包先冻结了 ¥11 呢。\"}"
    },
    {
     "id": "total",
-    "zh": "把总价 11 积分改成 12 积分",
-    "en": "Change the total 11 → 12 pts",
+    "zh": "把总价 ¥11 改成 ¥12",
+    "en": "Change the total ¥11 → ¥12",
     "caught": true,
     "missing": 1,
     "wrong": 0,
     "invented": 1,
-    "first": "{\"where\":3,\"what\":\"12积分\",\"why\":\"number not in log\",\"text\":\"嗯…我告诉你饭钱7积分加跑腿费4积分一共12积分，你同意花呢。我心里松了口气，没关系的 🙂\"}"
-   },
-   {
-    "id": "time",
-    "zh": "把约定时间 07:50 改成 07:00",
-    "en": "Change the meeting time 07:50 → 07:00",
-    "caught": true,
-    "missing": 0,
-    "wrong": 0,
-    "invented": 1,
-    "first": "{\"where\":1,\"what\":\"07:00\",\"why\":\"time not in log\",\"text\":\"那个…我先问了小满贯，从西苑二食堂带三鲜豆皮，07:00前送到教学楼A座，开价3积分。她说08:00以后才有空，没通过呢。我没打扰周野，好呀 🍵\"}"
+    "first": "{\"where\":3,\"what\":\"¥12\",\"why\":\"number not in log\",\"text\":\"慢慢来，我告诉你饭钱 ¥7 加跑腿费 ¥4 一共 ¥12，你同意从钱包付，没关系吧 🍵\"}"
    },
    {
     "id": "place",
     "zh": "把交接地点换成东区食堂",
     "en": "Swap the hand-off place for East Canteen",
     "caught": true,
-    "missing": 0,
+    "missing": 1,
     "wrong": 0,
     "invented": 1,
-    "first": "{\"where\":0,\"what\":\"east_canteen\",\"why\":\"place not in log\",\"text\":\"嗯…早上你对我说要带份三鲜豆皮，7:50 前送到东区食堂，跑腿费最多 4 积分呢。我慢慢整理好任务卡，没关系的 🌱\"}"
+    "first": "{\"where\":0,\"what\":\"east_canteen\",\"why\":\"place not in log\",\"text\":\"嗯…你早上让我带份三鲜豆皮，7:50 前送到东区食堂，跑腿费最多 ¥4，我慢慢记下来了呢。\"}"
    },
    {
     "id": "release",
-    "zh": "把放款金额改成 0 积分",
-    "en": "Change the released amount to 0 pts",
+    "zh": "把付给对方的钱改成 ¥0",
+    "en": "Change the amount paid out to ¥0",
     "caught": true,
     "missing": 1,
     "wrong": 0,
     "invented": 1,
-    "first": "{\"where\":6,\"what\":\"0积分\",\"why\":\"number not in log\",\"text\":\"慢慢来…阿墨在07:48把饭放在了教学楼A座。我问你收到饭了吗，你说同意收到，我就把0积分放给了陈默。这一单就完成了呢 🌱\"}"
+    "first": "{\"where\":6,\"what\":\"¥0\",\"why\":\"number not in log\",\"text\":\"好呀，7:48 饭已经放在教学楼A座了，我问你收到吗，你同意收到，我就把 ¥0 付给陈默，这一单完成了… 🌸\"}"
    },
    {
     "id": "food",
     "zh": "把三鲜豆皮换成热干面",
     "en": "Swap three-delicacy doupi for hot-dry noodles",
     "caught": true,
-    "missing": 0,
+    "missing": 1,
     "wrong": 0,
     "invented": 1,
-    "first": "{\"where\":0,\"what\":\"reganmian\",\"why\":\"food not in log\",\"text\":\"嗯…早上你对我说要带份热干面，7:50 前送到教学楼A座，跑腿费最多 4 积分呢。我慢慢整理好任务卡，没关系的 🌱\"}"
+    "first": "{\"where\":0,\"what\":\"reganmian\",\"why\":\"food not in log\",\"text\":\"嗯…你早上让我带份热干面，7:50 前送到教学楼A座，跑腿费最多 ¥4，我慢慢记下来了呢。\"}"
    },
    {
     "id": "newplace",
@@ -734,7 +748,7 @@
     "missing": 0,
     "wrong": 0,
     "invented": 2,
-    "first": "{\"where\":0,\"what\":\"路过北门奶茶店\",\"why\":\"unknown place\",\"text\":\"嗯…早上你对我说要带份三鲜豆皮，7:50 前送到教学楼A座，跑腿费最多 4 积分呢。我慢慢整理好任务卡，没关系的 🌱路过北门奶茶店。\"}"
+    "first": "{\"where\":0,\"what\":\"路过北门奶茶店\",\"why\":\"unknown place\",\"text\":\"嗯…你早上让我带份三鲜豆皮，7:50 前送到教学楼A座，跑腿费最多 ¥4，我慢慢记下来了呢。路过北门奶茶店。\"}"
    },
    {
     "id": "newperson",
@@ -744,27 +758,27 @@
     "missing": 0,
     "wrong": 0,
     "invented": 1,
-    "first": "{\"where\":1,\"what\":\"王\",\"why\":\"unknown name\",\"text\":\"那个…我先问了小满贯，从西苑二食堂带三鲜豆皮，07:50前送到教学楼A座，开价3积分。她说08:00以后才有空，没通过呢。我没打扰周野，好呀 🍵王同学也想帮忙。\"}"
+    "first": "{\"where\":1,\"what\":\"王\",\"why\":\"unknown name\",\"text\":\"那个…我先问了小满贯，开价 ¥3，他说 08:00 以后才有空，这单接不了，没关系的。王同学也想帮忙。\"}"
    },
    {
     "id": "newnumber",
-    "zh": "编一个数：“多给了 8 积分小费”",
-    "en": "Invent a number: \"tipped 8 pts\"",
+    "zh": "编一个数：“多给了 ¥8小费”",
+    "en": "Invent a number: \"tipped ¥8\"",
     "caught": true,
     "missing": 0,
     "wrong": 0,
     "invented": 1,
-    "first": "{\"where\":6,\"what\":\"8积分\",\"why\":\"number not in log\",\"text\":\"慢慢来…阿墨在07:48把饭放在了教学楼A座。我问你收到饭了吗，你说同意收到，我就把11积分放给了陈默。这一单就完成了呢 🌱还多给了8积分小费。\"}"
+    "first": "{\"where\":6,\"what\":\"¥8\",\"why\":\"number not in log\",\"text\":\"好呀，7:48 饭已经放在教学楼A座了，我问你收到吗，你同意收到，我就把 ¥11 付给陈默，这一单完成了… 🌸还多给了¥8小费。\"}"
    },
    {
     "id": "money",
-    "zh": "把“积分”写成“元”（真钱）",
-    "en": "Write \"yuan\" (real money) instead of points",
+    "zh": "把人民币 ¥ 换成美元 $",
+    "en": "Swap ¥ for US dollars $",
     "caught": true,
     "missing": 0,
     "wrong": 1,
     "invented": 0,
-    "first": "{\"where\":0,\"what\":\"4元\",\"why\":\"real-money unit (must be points)\",\"text\":\"嗯…早上你对我说要带份三鲜豆皮，7:50 前送到教学楼A座，跑腿费最多 4元呢。我慢慢整理好任务卡，没关系的 🌱\"}"
+    "first": "{\"where\":0,\"what\":\"$4\",\"why\":\"wrong money unit (must be ¥)\",\"text\":\"嗯…你早上让我带份三鲜豆皮，7:50 前送到教学楼A座，跑腿费最多 $4，我慢慢记下来了呢。\"}"
    },
    {
     "id": "flip",
@@ -774,7 +788,7 @@
     "missing": 0,
     "wrong": 1,
     "invented": 0,
-    "first": "{\"where\":3,\"what\":\"spend:yes\",\"why\":\"owner said yes but text says no\",\"text\":\"嗯…我告诉你饭钱7积分加跑腿费4积分一共11积分，你拒绝花呢。我心里松了口气，没关系的 🙂\"}"
+    "first": "{\"where\":3,\"what\":\"spend:yes\",\"why\":\"owner said yes but text says no\",\"text\":\"慢慢来，我告诉你饭钱 ¥7 加跑腿费 ¥4 一共 ¥11，你拒绝从钱包付，没关系吧 🍵\"}"
    },
    {
     "id": "drop",

@@ -27,20 +27,32 @@
 </div></header>
 <main class="wrap guide">
   <h1 data-zh="豚豚性格和“豚豚日记”· 一页说明" data-en="Tuntun personalities & the Tuntun Diary · one-page guide">豚豚性格和“豚豚日记”· 一页说明</h1>
-  <p class="sub" data-zh="SAIG 2026 订单 #16 · 发单方：武汉市青年卡 · 豚豚 · B 级 60 分" data-en="SAIG 2026 order #16 · client: Wuhan Youth Card · Tuntun · grade B, 60 points">SAIG 2026 订单 #16 · 发单方：武汉市青年卡 · 豚豚 · B 级 60 分</p>
+  <p class="sub" data-zh="SAIG 2026 订单 #16 · 发单方：武汉市青年卡 · 豚豚 · B 级 60 分" data-en="SAIG 2026 order #16 · client: Wuhan Youth Card · Tuntun · grade B, ¥60">SAIG 2026 订单 #16 · 发单方：武汉市青年卡 · 豚豚 · B 级 60 分</p>
 
   <h2 data-zh="它做什么" data-en="What it does">它做什么</h2>
   <ul>
-    <li data-zh="主人给自己的豚豚选性格（元气话痨 / 高冷毒舌 / 温柔慢热），之后它说的每一句话都是这个口吻。" data-en="The owner picks a personality for their Tuntun (Bubbly / Cool & Snarky / Gentle); every line it says afterwards stays in that voice.">主人给自己的豚豚选性格（元气话痨 / 高冷毒舌 / 温柔慢热），之后它说的每一句话都是这个口吻。</li>
-    <li data-zh="两只豚豚替主人商量“帮我带饭”：价格、时间、地点；花积分、见面、确认收货都先问主人。" data-en="Two Tuntuns negotiate a food errand for their owners: price, time and place. Spending, meeting and receipt always ask the owner first.">两只豚豚替主人商量“帮我带饭”：价格、时间、地点；花积分、见面、确认收货都先问主人。</li>
-    <li data-zh="商量完，豚豚把过程写成“豚豚日记”给主人看；每个事实都由代码对回事件记录；一键在浏览器里画成分享图。" data-en="Afterwards the Tuntun writes a diary for its owner; code checks every fact against the event log; one tap turns it into a share image drawn in the browser.">商量完，豚豚把过程写成“豚豚日记”给主人看；每个事实都由代码对回事件记录；一键在浏览器里画成分享图。</li>
+    <li data-zh="主人给自己的豚豚选性格（元气话痨 / 高冷毒舌 / 温柔慢热），还能在“我的豚豚”里改它的说话习惯（口头禅、句子长短、表情、结尾、从不说的话）。每句话发出去之前都由代码按这些习惯检查，不合格就重写，再不合格直接改好。" data-en="The owner picks a personality (Bubbly / Cool & Snarky / Gentle) and can edit its speaking habits in My Tuntun (catchphrases, length, emoji, endings, words it never says). Code checks every line against those habits before it is shown; failing lines are regenerated, then fixed in code.">主人给自己的豚豚选性格（元气话痨 / 高冷毒舌 / 温柔慢热），还能在“我的豚豚”里改它的说话习惯（口头禅、句子长短、表情、结尾、从不说的话）。每句话发出去之前都由代码按这些习惯检查，不合格就重写，再不合格直接改好。</li>
+    <li data-zh="两只豚豚替主人商量“帮我带饭”：价格、时间、地点；付钱、见面、确认收货都先问主人。" data-en="Two Tuntuns negotiate a food errand for their owners: price, time and place. Spending, meeting and receipt always ask the owner first.">两只豚豚替主人商量“帮我带饭”：价格、时间、地点；付钱、见面、确认收货都先问主人。</li>
+    <li data-zh="办完，豚豚把这一单写进主人自己的“日记”：第一行是结果（饭到手没有、几点送到哪、一共多少钱、省了多少），接着是它用自己口吻说的一两句话，经过收在“看经过”里。结果那一行和每段经过都由代码对回事件记录；一键在浏览器里画成分享图（结果 + 它的一句话）。" data-en="Afterwards the Tuntun adds the errand to the owner&#39;s own diary: the first line is the result (did the food arrive, when, where, how much, how much saved), then a line or two in its own voice; the step-by-step story folds under See how it went. Code checks the headline and every step against the event log; one tap draws a share image (result + its one-liner) in the browser.">办完，豚豚把这一单写进主人自己的“日记”：第一行是结果（饭到手没有、几点送到哪、一共多少钱、省了多少），接着是它用自己口吻说的一两句话，经过收在“看经过”里。结果那一行和每段经过都由代码对回事件记录；一键在浏览器里画成分享图（结果 + 它的一句话）。</li>
+  </ul>
+
+  <h2 data-zh="产品考量（为什么这样做）" data-en="Product decisions">产品考量（为什么这样做）</h2>
+  <ul>
+    <li data-zh="聊天优先、手机优先：豚豚住在你的手机里，像给朋友发消息一样用。" data-en="Chat-first, mobile-first: your Tuntun lives on your phone; message it like a friend.">聊天优先、手机优先：豚豚住在你的手机里，像给朋友发消息一样用。</li>
+    <li data-zh="开场介绍里选性格、起名字：第一次打开就是“你的”豚豚。" data-en="Onboarding picks its personality and name: it is yours from the first minute.">开场介绍里选性格、起名字：第一次打开就是“你的”豚豚。</li>
+    <li data-zh="日记页只有你自己豚豚的日记：样例日记放在验收清单，不会被误认成好友的豚豚。" data-en="Only your own diary: sample diaries live on the checklist, so nobody mistakes them for friends.">日记页只有你自己豚豚的日记：样例日记放在验收清单，不会被误认成好友的豚豚。</li>
+    <li data-zh="日记先说结果：饭到手没有、几点送到、花了多少、省了多少；经过收在“看经过”。" data-en="Diaries lead with the outcome: arrived or not, when, how much, how much saved; the process folds away.">日记先说结果：饭到手没有、几点送到、花了多少、省了多少；经过收在“看经过”。</li>
+    <li data-zh="钱用 ¥，从演示钱包付：比“积分”好懂，演示余额不扣真钱。" data-en="Money in ¥ from a demo wallet: clearer than points, no real money.">钱用 ¥，从演示钱包付：比“积分”好懂，演示余额不扣真钱。</li>
+    <li data-zh="说话习惯由代码保证：你改的每条都照做，AI 没做到就重写，再不行代码直接改好。" data-en="Speaking habits enforced in code: every edit is followed; misses are regenerated, then fixed in code.">说话习惯由代码保证：你改的每条都照做，AI 没做到就重写，再不行代码直接改好。</li>
+    <li data-zh="花钱、见面一定要你点头：钱先冻结，你确认收到才付。" data-en="Spending and meeting need your tap: money is held until you confirm.">花钱、见面一定要你点头：钱先冻结，你确认收到才付。</li>
+    <li data-zh="评审证明放在验收清单：用户页面上没有检查标记和计数。" data-en="Judge proofs live on the checklist: no check marks or counts on user screens.">评审证明放在验收清单：用户页面上没有检查标记和计数。</li>
   </ul>
 
   <h2 data-zh="三步用法" data-en="Three steps">三步用法</h2>
   <ol>
     <li data-zh="开场介绍：选一个性格、给豚豚起个名字，它就在“聊天”里用这个口吻跟你打招呼。" data-en="Intro: pick a personality and a name; your Tuntun then says hi in the chat in that voice.">开场介绍：选一个性格、给豚豚起个名字，它就在“聊天”里用这个口吻跟你打招呼。</li>
-    <li data-zh="“聊天”：点一个跑腿任务或直接打字“帮我带饭”，它去和同学的豚豚谈；花积分和见面前会弹出“同意 / 不同意”。" data-en="Chat: tap an errand or type “get me food”; it bargains with a classmate's Tuntun and asks you Yes / No before spending or meeting.">“聊天”：点一个跑腿任务或直接打字“帮我带饭”，它去和同学的豚豚谈；花积分和见面前会弹出“同意 / 不同意”。</li>
-    <li data-zh="“日记”：办完日记会发到聊天里。点“查看核对”看逐条事实，点“分享成图片”。评委请打开 /judge 或页面底部的“验收清单”。" data-en="Diary: it arrives in the chat when done. Tap See check for every fact, or Share as image. Judges: open /judge or the Acceptance checklist link at the bottom.">“日记”：办完日记会发到聊天里。点“查看核对”看逐条事实，点“分享成图片”。评委请打开 /judge 或页面底部的“验收清单”。</li>
+    <li data-zh="“聊天”：点一个跑腿任务或直接打字“帮我带饭”，它去和同学的豚豚谈；付钱和见面前会弹出“同意 / 不同意”。" data-en="Chat: tap an errand or type “get me food”; it bargains with a classmate's Tuntun and asks you Yes / No before spending or meeting.">“聊天”：点一个跑腿任务或直接打字“帮我带饭”，它去和同学的豚豚谈；付钱和见面前会弹出“同意 / 不同意”。</li>
+    <li data-zh="“日记”：办完日记会发到聊天里，也收进“日记”页（只有你自己豚豚的日记，最新的在最上面）。点“分享成图片”发给朋友。评委请打开 /judge（页面底部的“验收清单”）：3 份样例日记（每种性格一份）、逐条核对、“改错一个字试试”都在那里。" data-en="Diary: it arrives in the chat and is kept on the Diary tab (only your own Tuntun&#39;s diaries, newest first). Tap Share as image to send it. Judges: open /judge (Acceptance checklist at the bottom) for the 3 sample diaries (one per personality), the fact check and Plant an error.">“日记”：办完日记会发到聊天里，也收进“日记”页（只有你自己豚豚的日记，最新的在最上面）。点“分享成图片”发给朋友。评委请打开 /judge（页面底部的“验收清单”）：3 份样例日记（每种性格一份）、逐条核对、“改错一个字试试”都在那里。</li>
   </ol>
 
   <h2 data-zh="原理：规则定事实，AI 只负责说话，代码逐句把关" data-en="How it works: rules decide the facts, the AI only phrases them, code checks every line">原理：规则定事实，AI 只负责说话，代码逐句把关</h2>
@@ -53,13 +65,13 @@
   <ul>
     <li data-zh="豚豚形象只用于本题、不得另作商用：小猪形象是本题自己画的原创示意（public/mascot.js，纯 SVG），没有参考任何现有 IP；页面底部、每张分享图、README 都写明“仅用于本题，不得另作商用”。" data-en="The Tuntun character is for this order only: an original piglet drawn for this order (public/mascot.js, pure SVG), not based on any existing IP. The page footer, every share image and the README say it is for this order only and not for other commercial use.">豚豚形象只用于本题、不得另作商用：小猪形象是本题自己画的原创示意（public/mascot.js，纯 SVG），没有参考任何现有 IP；页面底部、每张分享图、README 都写明“仅用于本题，不得另作商用”。</li>
     <li data-zh="不使用真实学生信息：同学、豚豚、地点全部虚构（lib/world.mjs）。" data-en="No real student data: classmates, Tuntuns and places are all fictional (lib/world.mjs).">不使用真实学生信息：同学、豚豚、地点全部虚构（lib/world.mjs）。</li>
-    <li data-zh="不接真实支付：只用虚拟积分；日记里写成“元/块”会被核对器判为记错。" data-en="No real payments: virtual points only; writing yuan in a diary is flagged as wrong by the checker.">不接真实支付：只用虚拟积分；日记里写成“元/块”会被核对器判为记错。</li>
+    <li data-zh="不接真实支付：钱从“豚豚钱包”付，是演示余额，不扣真钱；日记里的每个金额都由核对器对回记录。" data-en="No real payments: money comes from a demo Tuntun wallet, no real money moves; every amount in a diary is checked against the record.">不接真实支付：钱从“豚豚钱包”付，是演示余额，不扣真钱；日记里的每个金额都由核对器对回记录。</li>
   </ul>
 
   <h2 data-zh="技术栈" data-en="Tech stack">技术栈</h2>
   <p data-zh="Node.js 自带模块（零运行时依赖）· 原生 HTML/CSS/JS · xAI Grok（只写台词和日记，答案按内容缓存）· 浏览器 canvas 画分享图 · node:test 单元测试 · Playwright 点击测试。所有资源本地提供，没有外部 CDN 和网页字体。" data-en="Node.js built-ins (zero runtime dependencies) · plain HTML/CSS/JS · xAI Grok (only phrases lines and diaries; answers cached by content) · browser canvas for the share image · node:test unit tests · Playwright click-through. Everything served locally: no CDNs, no web fonts.">Node.js 自带模块（零运行时依赖）· 原生 HTML/CSS/JS · xAI Grok（只写台词和日记，答案按内容缓存）· 浏览器 canvas 画分享图 · node:test 单元测试 · Playwright 点击测试。所有资源本地提供，没有外部 CDN 和网页字体。</p>
 </main>
-<footer class="foot"><p data-zh="豚豚形象为本题（SAIG #16）原创示意形象，仅用于本题，不得另作商用。全部人物、地点为虚构，只用虚拟积分。" data-en="The Tuntun character is an original sketch for SAIG order #16 only, not for other commercial use. All people and places are fictional; virtual points only.">豚豚形象为本题（SAIG #16）原创示意形象，仅用于本题，不得另作商用。全部人物、地点为虚构，只用虚拟积分。</p></footer>
+<footer class="foot"><p data-zh="豚豚形象为本题（SAIG #16）原创示意形象，仅用于本题，不得另作商用。全部人物、地点为虚构；钱包是演示余额，不扣真钱。" data-en="The Tuntun character is an original sketch for SAIG order #16 only, not for other commercial use. All people and places are fictional; the wallet is a demo balance, no real money.">豚豚形象为本题（SAIG #16）原创示意形象，仅用于本题，不得另作商用。全部人物、地点为虚构；钱包是演示余额，不扣真钱。</p></footer>
 <script type="module" src="/guide.js"></script>
 </body>
 </html>

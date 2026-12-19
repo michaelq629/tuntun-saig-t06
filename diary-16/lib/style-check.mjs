@@ -1,17 +1,21 @@
-import { PERSONAS, PERSONA_IDS } from './personas.mjs';
+import { PERSONAS, PERSONA_IDS, specOf } from './personas.mjs';
 
 export const IDENTIFY_WEIGHTS = { catchphrase: 3, signature: 2, emoji: 2, length: 1, bannedPenalty: 3, otherCatchphrasePenalty: 1 };
 
 const EMOJI = /\p{Extended_Pictographic}/gu;
-const PUNCT = /[\s，。！？；：、“”‘’（）《》…～,.!?;:'"()\-—~·]/gu;
+const PUNCT = /[\s，。！？；：、“”‘’（）《》…～,.!?;:'"()\-—~·¥￥+=]/gu;
 
-const emojisOf = (s) => (String(s).match(EMOJI) || []);
 export const lenOf = (s) => String(s).replace(EMOJI, '').replace(/️|‍/g, '').replace(PUNCT, '').length;
 const clausesOf = (s) => String(s).replace(EMOJI, '').split(/[，。！？；…～,.!?;]+/).map((x) => x.replace(PUNCT, '')).filter(Boolean);
 
-export function checkLine(text, personaId, opts = {}) {
-  const p = PERSONAS[personaId];
-  if (!p) throw new Error(`unknown persona ${personaId}`);
+export const emojisOf = (s) => (String(s).match(EMOJI) || []);
+export const isAllowedEmoji = (e, set) => set.some((x) => x.startsWith(e) || e.startsWith(x));
+export const emojiOk = (list, set, min, max) => list.length >= min && list.length <= max && list.every((e) => isAllowedEmoji(e, set));
+
+export function checkLine(text, personaOrSpec, opts = {}) {
+  const p = specOf(personaOrSpec);
+  if (!p) throw new Error(`unknown persona ${personaOrSpec}`);
+  const personaId = p.id;
   const s = String(text || '').trim();
   const em = emojisOf(s);
   const len = lenOf(s);
@@ -19,16 +23,17 @@ export function checkLine(text, personaId, opts = {}) {
   const lenOk = opts.kind === 'diary' ? true : len >= p.len[0] && len <= p.len[1];
   const longestClause = Math.max(0, ...clausesOf(s).map((c) => c.length));
   const clauseOk = opts.kind === 'diary' || !p.maxClause || longestClause <= p.maxClause;
-  const emojiMax = opts.kind === 'diary' ? p.emoji.max * 2 : p.emoji.max;
+  const emojiMax = p.emoji.max;
   const emojiMin = opts.kind === 'diary' ? 0 : p.emoji.min;
-  const emojiOk = em.length >= emojiMin && em.length <= emojiMax && em.every((e) => p.emoji.set.some((x) => x.startsWith(e) || e.startsWith(x)));
+  const emojiFine = emojiOk(em, p.emoji.set, emojiMin, emojiMax);
   const mustOk = p.mustHave.every((re) => re.test(s));
+  const catchOk = !p.alwaysCatchphrase || !!catchHit;
   const bannedHits = p.banned.filter((b) => b.re.test(s)).map((b) => ({ zh: b.zh, en: b.en, match: (s.match(b.re) || [''])[0] }));
-  const pass = s.length > 0 && lenOk && clauseOk && emojiOk && mustOk && bannedHits.length === 0;
+  const pass = s.length > 0 && lenOk && clauseOk && emojiFine && mustOk && catchOk && bannedHits.length === 0;
   return {
     persona: personaId, text: s, pass,
     len, lenRange: p.len, lenOk, longestClause, clauseOk,
-    emojis: em.length, emojiOk, catchHit, mustOk, bannedHits, banned: bannedHits.length,
+    emojis: em.length, emojiOk: emojiFine, catchHit, catchOk, mustOk, bannedHits, banned: bannedHits.length,
   };
 }
 

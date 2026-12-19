@@ -25,7 +25,7 @@ for (const id of PERSONA_IDS) {
     const batch = EVAL_PROMPTS.slice(i, i + 12);
     const sys = `${personaPrompt(id)}\n\n下面每个情境，你各说一句话（中文 zh，严格按上面的说话规格），再给同一句的自然英文（en，同样的性格味道）。只输出 JSON：{"lines":[{"zh":"…","en":"…"}]}，顺序与情境一致，一共 ${batch.length} 句。`;
     const user = batch.map((p, k) => `${k + 1}. ${p.zh}`).join('\n');
-    const r = await askJson({ system: sys, user, model: FAST, temperature: 0.9, cacheKey: keyOf('eval-gen', 'v1', id, user), timeoutMs: 40000, maxTokens: 2500 });
+    const r = await askJson({ system: sys, user, model: FAST, temperature: 0.9, cacheKey: keyOf('eval-gen', 'v2', id, user), timeoutMs: 40000, maxTokens: 2500 });
     batch.forEach((p, k) => { const l = r.data.lines?.[k] || {}; gen[id].push({ prompt: { id: p.id, kind: p.kind, zh: p.zh, en: p.en }, text: String(l.zh || '').trim(), en: String(l.en || '').trim() }); });
   }
   log('generated', id, gen[id].length);

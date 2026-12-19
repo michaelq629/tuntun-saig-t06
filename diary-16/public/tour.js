@@ -1,19 +1,18 @@
 import { $, L, writePref } from '/ui.js';
 
 const STEPS = [
-  { tab: 'chat', el: '#chat', zh: '① 这是你和豚豚的聊天。它用你选的性格说话，每句下面的小 ✓ 表示口吻和事实都检查过了。', en: '① This is your chat with your Tuntun. It talks in the personality you picked; the small ✓ under a line means its voice and facts were checked.' },
-  { tab: 'chat', el: '#quick', zh: '② 点一个任务，或者直接打字“帮我带饭”。它会去找同学的豚豚谈价格、时间、地点，谈的过程收在一张可以展开的卡片里。', en: '② Tap an errand, or just type "get me food". It bargains with a classmate\'s Tuntun; the back-and-forth sits in a card you can expand.' },
-  { tab: 'chat', el: '.composer', zh: '③ 花积分、见面、确认收货，它都会停下来问你，弹出大大的“同意 / 不同意”。办完它会把日记直接发到聊天里。', en: '③ Before spending, meeting or paying, it stops and asks you with big Yes / No buttons. When it\'s done, the diary arrives right in the chat.' },
-  { tab: 'diary', el: '#diaryCard', zh: '④ 这是豚豚日记。这里先放了 3 篇样例，都是不同性格的豚豚写的。', en: '④ This is the Tuntun diary. Three samples are here already, each by a different personality.' },
-  { tab: 'diary', el: '#truthLine', zh: '⑤ 日记里每个数字、时间、地点都对回原始对话。点“查看核对”看逐条结果，还能自己改错一个字试试。', en: '⑤ Every number, time and place is checked against the original conversation. Tap "See check" for the details, or plant an error yourself.' },
-  { tab: 'diary', el: '#btnShare', zh: '⑥ 一键分享成图片，在你的设备上直接画出来，不上传。评委请点页面底部或右上角菜单里的“验收清单”。', en: '⑥ One tap turns it into an image, drawn on your device and never uploaded. Judges: open "Acceptance checklist" at the bottom of the page or in the top-right menu.' },
+  { tab: 'chat', el: '#chat', zh: '① 这是你和豚豚的聊天。它用你选的性格和说话习惯跟你说话。', en: '① This is your chat with your Tuntun. It talks in the personality and habits you chose.' },
+  { tab: 'chat', el: '#quick', zh: '② 点一个任务，或者直接打字“帮我带饭”。它会去找同学的豚豚谈价格、时间、地点，谈的过程收在一张可以展开的卡片里。', en: '② Tap an errand, or just type "get me food". It sorts out price, time and place with a classmate\'s Tuntun; the back-and-forth sits in a card you can expand.' },
+  { tab: 'chat', el: '.composer', zh: '③ 付钱、见面、确认收货，它都会停下来问你。钱从豚豚钱包付，是演示余额，不扣真钱。办完它把日记发到聊天里。', en: '③ Before paying, meeting or releasing money it stops and asks you. Money comes from the Tuntun wallet, a demo balance with no real money. When it\'s done, the diary arrives in the chat.' },
+  { tab: 'diary', el: '#journal', zh: '④ 日记：它帮你办的每件事都记在这里，最新的在最上面。点“看经过”看它是怎么谈的，点“分享成图片”发给朋友。', en: '④ Diary: everything it does for you is kept here, newest first. Tap "See how it went" for the details, or "Share as image" to send it to a friend.' },
+  { tab: 'me', el: '#specCard', zh: '⑤ 在“我的豚豚”里可以改它的说话习惯：口头禅、句子长短、表情、结尾和从不说的话。改完它聊天、谈价、写日记都照这个来。', en: '⑤ In My Tuntun you can change how it talks: catchphrases, length, emoji, endings and words it never says. Chats, bargaining and diaries all follow your edits.' },
 ];
 let i = -1, box, ring, app;
 const visible = (el) => el && !el.hidden && el.getClientRects().length && el.getBoundingClientRect().width > 0;
 function show() {
   const s = STEPS[i]; if (!s || !box) return;
   if (app.S.tab !== s.tab) app.go(s.tab);
-  const ready = () => s.tab !== 'diary' || $('#diaryCard .dc-title');
+  const ready = () => s.tab !== 'diary' || $('#journal .jr, #journal .jr-empty');
   const t0 = Date.now();
   const wait = () => (ready() || Date.now() - t0 > 3000 ? place() : setTimeout(wait, 100));
   const place = () => {

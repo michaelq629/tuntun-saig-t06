@@ -17,8 +17,8 @@
  "diary": {
   "persona": "gaoleng",
   "title": {
-   "zh": "今天的跑腿日记",
-   "en": "Today's Errand Log"
+   "zh": "今天替你跑奶茶的事。",
+   "en": "Today I ran an errand for your milk tea."
   },
   "entries": [
    {
@@ -26,8 +26,8 @@
      "e1",
      "e2"
     ],
-    "zh": "你让我从后街带杯奶茶。22:00 前送到 3 号宿舍楼下，跑腿费最多 5 积分。我整理好任务卡。呵，就这点事。",
-    "en": "You asked me to get a cup of milk tea from Back Street snack lane. Deliver to Dorm 3 front door before 22:00, errand fee up to 5 pts. I organized the task card. Just this.",
+    "zh": "你说要从后街带杯奶茶。22:00 前送到 3 号宿舍楼下，跑腿费最多 ¥5。我记下了。",
+    "en": "You asked me to get a cup of milk tea from Back Street snack lane. Deliver to Dorm 3 front door before 22:00, with a maximum errand fee of ¥5. I noted it down.",
     "at": "21:18"
    },
    {
@@ -39,8 +39,8 @@
      "e7",
      "e8"
     ],
-    "zh": "我问可乐从后街小吃街带奶茶。22:00 前送到 3 号宿舍楼下，开价 3 积分。可乐筛过规则后问唐果。唐果同意接单。可乐还价 4 积分。我答应 4 积分。凑合吧。",
-    "en": "I asked Cola to bring milk tea from Back Street snack lane. Deliver to Dorm 3 front door before 22:00 at 3 pts. After screening rules Cola asked Tang Guo. Tang Guo agreed to take the order. Cola countered with 4 pts. I accepted 4 pts. Fine.",
+    "zh": "我问可乐从后街小吃街带奶茶。22:00 前送到 3 号宿舍楼下，开价 ¥3。可乐先看了唐果的时间和地点都合适。唐果同意接单。可乐还价到 ¥4。我答应了跑腿费 ¥4。",
+    "en": "I asked Cola to bring milk tea from Back Street snack lane. Deliver to Dorm 3 front door before 22:00, offered ¥3. Cola checked Tang Guo's availability and location, both suitable. Tang Guo agreed to take the order. Cola countered with ¥4. I accepted the errand fee of ¥4.",
     "at": "21:19"
    },
    {
@@ -52,8 +52,8 @@
      "e13",
      "e14"
     ],
-    "zh": "我问你饭钱 13 积分加跑腿费 4 积分共 17 积分。你不同意花积分。我还价跑腿费 3 积分。可乐答应 3 积分。我再问你 13 加 3 共 16 积分。你同意花积分。别磨叽。",
-    "en": "I asked you if 13 pts for milk tea plus 4 pts errand totaling 17 pts was ok. You disagreed to spend. I countered with 3 pts errand fee. Cola accepted 3 pts. I asked again if 13 plus 3 totaling 16 pts was ok. You agreed to spend. Stop dawdling.",
+    "zh": "我问你饭钱 ¥13 加跑腿费 ¥4 共 ¥17，从钱包付，你不同意。你嫌贵。我还价到跑腿费 ¥3。可乐答应了。我再问你 ¥13 加 ¥3 共 ¥16，你同意付钱。",
+    "en": "I asked you if ¥13 for the milk tea plus ¥4 errand fee totaling ¥17 from your wallet was okay, you disagreed. You thought it was expensive. I countered with an errand fee of ¥3. Cola agreed. I asked you again about ¥13 plus ¥3 totaling ¥16, and you agreed to pay.",
     "at": "21:24"
    },
    {
@@ -63,8 +63,8 @@
      "e17",
      "e18"
     ],
-    "zh": "我问你 22:00 在 3 号宿舍楼下当面交接。你同意见面。我问可乐唐果是否同意见面。唐果同意见面。行吧。",
-    "en": "I asked if you would meet face to face at Dorm 3 front door at 22:00. You agreed to meet. I asked if Tang Guo agreed to meet. Tang Guo agreed to meet. Okay.",
+    "zh": "我问你 22:00 在 3 号宿舍楼下当面交接，你同意见面。我让可乐问唐果，唐果也同意见面。",
+    "en": "I asked if you would meet face to face at Dorm 3 front door at 22:00, and you agreed to meet. I had Cola ask Tang Guo, who also agreed to meet.",
     "at": "21:30"
    },
    {
@@ -72,8 +72,8 @@
      "e19",
      "e20"
     ],
-    "zh": "最终成交奶茶 13 积分加跑腿费 3 积分共 16 积分。22:00 在 3 号宿舍楼下由唐果帮忙。我从你那里冻结 16 积分。呵，事情办妥。",
-    "en": "Final deal milk tea 13 pts plus 3 pts errand totaling 16 pts. 22:00 at Dorm 3 front door with Tang Guo helping. I froze 16 pts from you. Task settled.",
+    "zh": "最后成交了奶茶 ¥13 加跑腿费 ¥3 共 ¥16，22:00 在 3 号宿舍楼下，由唐果帮忙。从你钱包里冻结了 ¥16。",
+    "en": "It finally closed at milk tea ¥13 plus errand fee ¥3 totaling ¥16, at 22:00 at Dorm 3 front door, with Tang Guo helping. ¥16 was frozen from your wallet.",
     "at": "21:34"
    },
    {
@@ -84,28 +84,49 @@
      "e24",
      "e25"
     ],
-    "zh": "21:58 送到 3 号宿舍楼下。我问你收到饭了吗。你同意收到。我把 16 积分放给唐果。这一单完成。凑合。",
-    "en": "Delivered to Dorm 3 front door at 21:58. I asked if you received it. You confirmed receipt. I released 16 pts to Tang Guo. This order is done. Passable.",
+    "zh": "21:58 奶茶送到 3 号宿舍楼下。我问你收到没有。你同意收到。我就把 ¥16 付给了唐果。这一单完成了。",
+    "en": "The milk tea was delivered to Dorm 3 front door at 21:58. I asked if you received it. You confirmed receipt. I then paid ¥16 to Tang Guo. This order is complete.",
     "at": "21:58"
    }
   ],
   "ending": {
-   "zh": "下次别让我费这么多口舌。",
-   "en": "Next time do not make me waste so much breath.",
+   "zh": "呵，就这。凑合办完了。",
+   "en": "Huh, that's it. Managed to get it done.",
    "refs": []
   },
-  "src": "llm"
+  "src": "llm-retry",
+  "headline": {
+   "kind": "done",
+   "zh": "奶茶到手：唐果 21:58 送到3号宿舍楼下，一共 ¥16（跑腿费 ¥3，比你定的上限省了 ¥2）",
+   "en": "Milk tea, sorted: Tang Guo brought it to Dorm 3 front door at 21:58, ¥16 in all (¥3 fee, ¥2 under your limit)"
+  }
  },
  "attempts": [
   {
    "src": "llm",
+   "ok": false,
+   "covered": 25,
+   "keyTotal": 26,
+   "wrong": 0,
+   "invented": 0,
+   "style": 0,
+   "ms": 3803,
+   "cached": false,
+   "issues": [
+    {
+     "missing": "e3:fee:3"
+    }
+   ]
+  },
+  {
+   "src": "llm-retry",
    "ok": true,
    "covered": 26,
    "keyTotal": 26,
    "wrong": 0,
    "invented": 0,
    "style": 0,
-   "ms": 6874,
+   "ms": 4466,
    "cached": false,
    "issues": []
   }
@@ -179,8 +200,8 @@
     "type": "say",
     "data": {
      "text": {
-      "zh": "帮我从后街带杯奶茶，22:00 前送到 3号宿舍楼下，跑腿费最多 5 积分",
-      "en": "Get me a milk tea from Back Street to the Dorm 3 front door by 22:00, fee up to 5 pts"
+      "zh": "帮我从后街带杯奶茶，22:00 前送到 3号宿舍楼下，跑腿费最多 ¥5",
+      "en": "Get me a milk tea from Back Street to the Dorm 3 front door by 22:00, fee up to ¥5"
      }
     }
    },
@@ -534,100 +555,100 @@
   ]
  },
  "lines": {
+  "e7": {
+   "zh": "嘿嘿！我愿意帮忙带奶茶，但跑腿费想要 ¥4，22:00 送到 3 号宿舍楼下，超级靠谱！💪✨",
+   "en": "Hey hey! I'm happy to help with the milk tea but I want ¥4 for the errand fee, delivered by 22:00 at Dorm 3 front door, super reliable! 💪✨",
+   "speaker": "h0",
+   "persona": "yuanqi",
+   "src": "llm",
+   "ok": true
+  },
+  "e12": {
+   "zh": "耶！我答应啦，跑腿费 ¥3，22:00 在 3 号宿舍楼下，包在我身上冲鸭！🎉🐷",
+   "en": "Yay! I agree, errand fee ¥3, by 22:00 at Dorm 3 front door, leave it to me, let's go! 🎉🐷",
+   "speaker": "h0",
+   "persona": "yuanqi",
+   "src": "llm",
+   "ok": true
+  },
+  "e21": {
+   "zh": "冲鸭！21:58 奶茶已经送到 3 号宿舍楼下了，你快来拿呀超级准时！🥳🏃",
+   "en": "Let's go! At 21:58 the milk tea has already been delivered to Dorm 3 front door, come get it super on time! 🥳🏃",
+   "speaker": "h0",
+   "persona": "yuanqi",
+   "src": "llm",
+   "ok": true
+  },
   "e2": {
-   "zh": "呵，奶茶，22:00前送到3号宿舍楼下，跑腿费最多5积分。你这就去找人。",
-   "en": "Milk tea, by 22:00 at Dorm 3 front door, leg fee max 5 pts. I'll go find someone.",
+   "zh": "呵，奶茶 22:00 前送到 3 号宿舍楼，下，跑腿费最多 ¥5。你这就去找人。",
+   "en": "Got it. Milk tea by 22:00 at Dorm 3 front door, fee up to ¥5. I'll find someone now.",
    "speaker": "me",
    "persona": "gaoleng",
    "src": "llm",
    "ok": true
   },
   "e3": {
-   "zh": "呵，从后街小吃街带奶茶。22:00前送到3号宿舍楼下，3积分。",
-   "en": "From Back Street snack lane, get some milk tea. Deliver to Dorm 3 front door before 22:00, 3 pts.",
+   "zh": "行吧。从后街小吃街带奶茶，22:00 前送到 3 号宿舍楼下，跑腿费 ¥3。",
+   "en": "Hey Cola, can you grab milk tea from Back Street snack lane and deliver by 22:00 to Dorm 3 front door for ¥3?",
    "speaker": "me",
    "persona": "gaoleng",
-   "src": "llm-retry",
-   "ok": true
-  },
-  "e7": {
-   "zh": "嘿嘿！我愿意帮忙带奶茶，跑腿费想要4积分，22:00送到3号宿舍楼下，包在我身上！💪✨",
-   "en": "Hey hey! I'm happy to help grab the milk tea, but I want 4 pts for the errand, delivered by 22:00 at Dorm 3 front door, leave it to me! 💪✨",
-   "speaker": "h0",
-   "persona": "yuanqi",
    "src": "llm",
    "ok": true
   },
   "e8": {
-   "zh": "行吧。跑腿费 4 积分，22:00 在 3 号宿舍楼下。",
-   "en": "Fine. 4 pts fee, 22:00 at Dorm 3 front door.",
+   "zh": "行吧。跑腿费 ¥4，22:00 在 3 号宿舍楼下。",
+   "en": "Fine. Fee ¥4, 22:00 at Dorm 3 front door.",
    "speaker": "me",
    "persona": "gaoleng",
    "src": "llm",
    "ok": true
   },
   "e9": {
-   "zh": "奶茶 13 积分加跑腿费 4 积分，一共 17 积分。你同意花吗？",
-   "en": "Milk tea 13 pts plus 4 pts fee totals 17 pts. You agree to spend?",
+   "zh": "奶茶 ¥13 加跑腿费 ¥4 一共 ¥17。从钱包付，同意吗？",
+   "en": "Milk tea ¥13 plus fee ¥4 totals ¥17. Pay from wallet, you agree?",
    "speaker": "me",
    "persona": "gaoleng",
    "src": "llm",
    "ok": true
   },
   "e11": {
-   "zh": "主人嫌贵。你这里降到 3 积分，22:00 在 3 号宿舍楼下。",
-   "en": "Boss thought it was expensive. Drop to 3 pts, 22:00 at Dorm 3 front door.",
+   "zh": "主人嫌贵。跑腿费降到 ¥3，22:00 在 3 号宿舍楼下不变。",
+   "en": "Boss thinks it's pricey. Drop fee to ¥3, still 22:00 at Dorm 3 front door.",
    "speaker": "me",
    "persona": "gaoleng",
-   "src": "llm",
-   "ok": true
-  },
-  "e12": {
-   "zh": "耶！我答应啦，跑腿费3积分，22:00在3号宿舍楼下，超级稳妥冲鸭！🎉🐷",
-   "en": "Yay! I agree, 3 pts for the errand fee, 22:00 at Dorm 3 front door, super reliable let's go! 🎉🐷",
-   "speaker": "h0",
-   "persona": "yuanqi",
    "src": "llm",
    "ok": true
   },
   "e13": {
-   "zh": "奶茶 13 积分加跑腿费 3 积分，一共 16 积分。你同意花吗？",
-   "en": "Milk tea 13 pts plus 3 pts fee totals 16 pts. You agree to spend?",
-   "speaker": "me",
-   "persona": "gaoleng",
-   "src": "llm",
-   "ok": true
-  },
-  "e19": {
-   "zh": "成交了。跑腿费 3 积分，一共 16 积分，22:00 在 3 号宿舍楼下。",
-   "en": "Deal done. 3 pts fee, total 16 pts, 22:00 at Dorm 3 front door.",
-   "speaker": "me",
-   "persona": "gaoleng",
-   "src": "llm",
-   "ok": true
-  },
-  "e21": {
-   "zh": "冲鸭！21:58奶茶已经送到3号宿舍楼下啦，你快检查下超级棒！🥳🏃",
-   "en": "Let's go! The milk tea has already been delivered at 21:58 to Dorm 3 front door, check it out it's awesome! 🥳🏃",
-   "speaker": "h0",
-   "persona": "yuanqi",
-   "src": "llm",
-   "ok": true
-  },
-  "e22": {
-   "zh": "可乐说饭送到了。你拿到没有，拿到就把 16 积分给对方。",
-   "en": "Kele says the delivery arrived. Did you get it? If yes release the 16 pts.",
+   "zh": "奶茶 ¥13 加跑腿费 ¥3 一共 ¥16。从钱包付，同意吗？",
+   "en": "Milk tea ¥13 plus fee ¥3 totals ¥16. Pay from wallet, you agree?",
    "speaker": "me",
    "persona": "gaoleng",
    "src": "llm",
    "ok": true
   },
   "e15": {
-   "zh": "别磨叽。22:00，3号宿舍楼下，当面拿。去不去？",
-   "en": "22:00, Dorm 3 front door, hand-off in person. Going?",
+   "zh": "22:00 在 3 号宿舍楼下当面交，接，同意见面吗？",
+   "en": "Meet at 22:00 for handover at Dorm 3 front door, you okay with that?",
    "speaker": "me",
    "persona": "gaoleng",
-   "src": "tpl",
+   "src": "llm",
+   "ok": true
+  },
+  "e19": {
+   "zh": "成交了。跑腿费 ¥3，一共 ¥16，22:00 在 3 号宿舍楼下。",
+   "en": "Deal done. Fee ¥3, total ¥16 at 22:00 in Dorm 3 front door.",
+   "speaker": "me",
+   "persona": "gaoleng",
+   "src": "llm",
+   "ok": true
+  },
+  "e22": {
+   "zh": "可乐说送到了。你拿到没有，拿到了就把 ¥16 给对方。",
+   "en": "Cola says it's delivered. Did you get the milk tea? If yes, release the ¥16.",
+   "speaker": "me",
+   "persona": "gaoleng",
+   "src": "llm",
    "ok": true
   }
  },
@@ -637,18 +658,18 @@
   "cases": [
    {
     "id": "fee",
-    "zh": "把成交跑腿费 3 积分改成 5 积分",
-    "en": "Change the deal fee 3 → 5 pts",
+    "zh": "把成交跑腿费 ¥3 改成 ¥5",
+    "en": "Change the deal fee ¥3 → ¥5",
     "caught": true,
-    "missing": 0,
-    "wrong": 1,
-    "invented": 1,
-    "first": "{\"where\":4,\"what\":\"15积分\",\"why\":\"deal sentence has a non-deal number\",\"text\":\"最终成交奶茶 15 积分加跑腿费 3 积分共 16 积分。22:00 在 3 号宿舍楼下由唐果帮忙。我从你那里冻结 16 积分。呵，事情办妥。\"}"
+    "missing": 1,
+    "wrong": 2,
+    "invented": 0,
+    "first": "{\"where\":4,\"what\":\"¥5\",\"why\":\"number belongs to another step\",\"text\":\"最后成交了奶茶 ¥13 加跑腿费 ¥5 共 ¥16，22:00 在 3 号宿舍楼下，由唐果帮忙。从你钱包里冻结了 ¥16。\"}"
    },
    {
     "id": "total",
-    "zh": "把总价 16 积分改成 17 积分",
-    "en": "Change the total 16 → 17 pts",
+    "zh": "把总价 ¥16 改成 ¥17",
+    "en": "Change the total ¥16 → ¥17",
     "caught": true,
     "missing": 1,
     "wrong": 0,
@@ -663,17 +684,17 @@
     "missing": 0,
     "wrong": 0,
     "invented": 1,
-    "first": "{\"where\":0,\"what\":\"22:10\",\"why\":\"time not in log\",\"text\":\"你让我从后街带杯奶茶。22:10 前送到 3 号宿舍楼下，跑腿费最多 5 积分。我整理好任务卡。呵，就这点事。\"}"
+    "first": "{\"where\":0,\"what\":\"22:10\",\"why\":\"time not in log\",\"text\":\"你说要从后街带杯奶茶。22:10 前送到 3 号宿舍楼下，跑腿费最多 ¥5。我记下了。\"}"
    },
    {
     "id": "release",
-    "zh": "把放款金额改成 0 积分",
-    "en": "Change the released amount to 0 pts",
+    "zh": "把付给对方的钱改成 ¥0",
+    "en": "Change the amount paid out to ¥0",
     "caught": true,
     "missing": 1,
     "wrong": 0,
     "invented": 1,
-    "first": "{\"where\":5,\"what\":\"0积分\",\"why\":\"number not in log\",\"text\":\"21:58 送到 3 号宿舍楼下。我问你收到饭了吗。你同意收到。我把 0积分放给唐果。这一单完成。凑合。\"}"
+    "first": "{\"where\":5,\"what\":\"¥0\",\"why\":\"number not in log\",\"text\":\"21:58 奶茶送到 3 号宿舍楼下。我问你收到没有。你同意收到。我就把 ¥0 付给了唐果。这一单完成了。\"}"
    },
    {
     "id": "food",
@@ -683,7 +704,7 @@
     "missing": 0,
     "wrong": 0,
     "invented": 1,
-    "first": "{\"where\":0,\"what\":\"reganmian\",\"why\":\"food not in log\",\"text\":\"你让我从后街带杯热干面。22:00 前送到 3 号宿舍楼下，跑腿费最多 5 积分。我整理好任务卡。呵，就这点事。\"}"
+    "first": "{\"where\":0,\"what\":\"reganmian\",\"why\":\"food not in log\",\"text\":\"你说要从后街带杯热干面。22:00 前送到 3 号宿舍楼下，跑腿费最多 ¥5。我记下了。\"}"
    },
    {
     "id": "newplace",
@@ -693,7 +714,7 @@
     "missing": 0,
     "wrong": 0,
     "invented": 1,
-    "first": "{\"where\":0,\"what\":\"路过北门奶茶店\",\"why\":\"unknown place\",\"text\":\"你让我从后街带杯奶茶。22:00 前送到 3 号宿舍楼下，跑腿费最多 5 积分。我整理好任务卡。呵，就这点事。路过北门奶茶店。\"}"
+    "first": "{\"where\":0,\"what\":\"路过北门奶茶店\",\"why\":\"unknown place\",\"text\":\"你说要从后街带杯奶茶。22:00 前送到 3 号宿舍楼下，跑腿费最多 ¥5。我记下了。路过北门奶茶店。\"}"
    },
    {
     "id": "newperson",
@@ -703,27 +724,27 @@
     "missing": 0,
     "wrong": 0,
     "invented": 1,
-    "first": "{\"where\":1,\"what\":\"王\",\"why\":\"unknown name\",\"text\":\"我问可乐从后街小吃街带奶茶。22:00 前送到 3 号宿舍楼下，开价 3 积分。可乐筛过规则后问唐果。唐果同意接单。可乐还价 4 积分。我答应 4 积分。凑合吧。王同学也想帮忙。\"}"
+    "first": "{\"where\":1,\"what\":\"王\",\"why\":\"unknown name\",\"text\":\"我问可乐从后街小吃街带奶茶。22:00 前送到 3 号宿舍楼下，开价 ¥3。可乐先看了唐果的时间和地点都合适。唐果同意接单。可乐还价到 ¥4。我答应了跑腿费 ¥4。王同学也想帮忙。\"}"
    },
    {
     "id": "newnumber",
-    "zh": "编一个数：“多给了 7 积分小费”",
-    "en": "Invent a number: \"tipped 7 pts\"",
+    "zh": "编一个数：“多给了 ¥7小费”",
+    "en": "Invent a number: \"tipped ¥7\"",
     "caught": true,
     "missing": 0,
     "wrong": 0,
     "invented": 1,
-    "first": "{\"where\":5,\"what\":\"7积分\",\"why\":\"number not in log\",\"text\":\"21:58 送到 3 号宿舍楼下。我问你收到饭了吗。你同意收到。我把 16 积分放给唐果。这一单完成。凑合。还多给了7积分小费。\"}"
+    "first": "{\"where\":5,\"what\":\"¥7\",\"why\":\"number not in log\",\"text\":\"21:58 奶茶送到 3 号宿舍楼下。我问你收到没有。你同意收到。我就把 ¥16 付给了唐果。这一单完成了。还多给了¥7小费。\"}"
    },
    {
     "id": "money",
-    "zh": "把“积分”写成“元”（真钱）",
-    "en": "Write \"yuan\" (real money) instead of points",
+    "zh": "把人民币 ¥ 换成美元 $",
+    "en": "Swap ¥ for US dollars $",
     "caught": true,
     "missing": 0,
     "wrong": 1,
     "invented": 0,
-    "first": "{\"where\":0,\"what\":\"5元\",\"why\":\"real-money unit (must be points)\",\"text\":\"你让我从后街带杯奶茶。22:00 前送到 3 号宿舍楼下，跑腿费最多 5元。我整理好任务卡。呵，就这点事。\"}"
+    "first": "{\"where\":0,\"what\":\"$5\",\"why\":\"wrong money unit (must be ¥)\",\"text\":\"你说要从后街带杯奶茶。22:00 前送到 3 号宿舍楼下，跑腿费最多 $5。我记下了。\"}"
    },
    {
     "id": "flip",
@@ -733,7 +754,7 @@
     "missing": 0,
     "wrong": 1,
     "invented": 0,
-    "first": "{\"where\":2,\"what\":\"spend:yes\",\"why\":\"owner said yes but text says no\",\"text\":\"我问你饭钱 13 积分加跑腿费 4 积分共 17 积分。你拒绝花积分。我还价跑腿费 3 积分。可乐拒绝 3 积分。我再问你 13 加 3 共 16 积分。你拒绝花积分。别磨叽。\"}"
+    "first": "{\"where\":2,\"what\":\"spend:yes\",\"why\":\"owner said yes but text says no\",\"text\":\"我问你饭钱 ¥13 加跑腿费 ¥4 共 ¥17，从钱包付，你拒绝。你嫌贵。我还价到跑腿费 ¥3。可乐拒绝了。我再问你 ¥13 加 ¥3 共 ¥16，你拒绝付钱。\"}"
    },
    {
     "id": "drop",

@@ -5,11 +5,14 @@ import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { PERSONAS, PERSONA_IDS, personaPrompt } from './lib/personas.mjs';
+import { defaultStyle, EMOJI_PALETTE, ENDING_PALETTE, STYLE_LIMITS, LOCKED_NEVER } from './lib/style-spec.mjs';
+import { replyInStyle, previewInStyle } from './lib/chat.mjs';
+import { checkStyle } from './lib/style-guard.mjs';
 import { checkLine as styleCheck, identify } from './lib/style-check.mjs';
 import { SCENARIOS, customScenario, PLACES, FOODS, PEOPLE } from './lib/world.mjs';
 import { negotiate, cast as castOf, validateLog } from './lib/negotiate.mjs';
 import { voiceLog } from './lib/voice.mjs';
-import { makeDiary, receipt, verifyDiary } from './lib/diary.mjs';
+import { makeDiary, receipt, verifyDiary, diaryHeadline } from './lib/diary.mjs';
 import { describe } from './lib/story.mjs';
 import { keyFacts } from './lib/facts.mjs';
 import { plantErrors } from './lib/plant.mjs';
@@ -22,7 +25,7 @@ const PORT = Number(process.env.PORT || 5762);
 const HOST = process.env.HOST || '127.0.0.1';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.ico': 'image/x-icon' };
 const ROUTES = { '/': 'index.html', '/judge': 'index.html', '/lab': 'lab.html', '/guide': 'guide.html' };
-const LIB_OK = new Set(['personas.mjs', 'style-check.mjs']);
+const LIB_OK = new Set(['personas.mjs', 'style-check.mjs', 'style-spec.mjs', 'world.mjs']);
 
 const VERSION = (() => {
   const versionFile = path.join(here, 'VERSION');
@@ -50,7 +53,7 @@ const LIMITS = {
   entryZhChars: 1200,
   entryEnChars: 1600,
 };
-const TIMEOUTS_MS = { voice: 12000, say: 15000, liveConsistency: 20000, diary: 22000 };
+const TIMEOUTS_MS = { voice: 12000, say: 15000, liveConsistency: 20000, diary: 22000, preview: 12000 };
 const fail = (code, zh, en) => Object.assign(new Error(en || zh), { status: code, zh, en: en || zh });
 function send(res, code, body, { type = 'application/json; charset=utf-8', cache = 'no-store' } = {}) {
   let data = typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body);
@@ -112,12 +115,20 @@ function chips(log, sc) {
   return Object.fromEntries(log.events.map((e) => [e.id, { zh: describe(e, c, 'zh'), en: describe(e, c, 'en') }]));
 }
 
-function diaryView(sc, log, diary, extra = {}) {
+async function meSpecFrom(b, persona) {
+  if (!b.style) return null;
+  const verdict = await checkStyle(persona, b.style);
+  if (!verdict.ok) throw fail(400, `说话习惯没法用：${verdict.problems[0].zh}`, `These speaking habits can't be used: ${verdict.problems[0].en}`);
+  return verdict.isDefault ? null : verdict.spec;
+}
+
+function diaryView(sc, log, rawDiary, { meSpec = null, ...extra } = {}) {
   const c = castOf(sc);
-  const v = verifyDiary(diary, log, sc);
+  const diary = { ...rawDiary, headline: rawDiary.headline || diaryHeadline(log, sc) };
+  const v = verifyDiary(diary, log, sc, meSpec);
   const miss = new Set(v.zh.missing.map((m) => `${m.ev}:${m.k}:${m.v}`));
-  const LBL = { fee: ['跑腿费', 'fee'], amount: ['积分', 'points'], time: ['时间', 'time'], place: ['地点', 'place'], food: ['饭菜', 'food'], person: ['同学', 'classmate'], decision: ['主人决定', 'owner decision'] };
-  const fmt = (k, val, l) => (k === 'place' ? PLACES[val]?.[l] : k === 'food' ? FOODS[val]?.[l] : k === 'person' ? PEOPLE[val]?.[l] : k === 'decision' ? val.replace(':yes', l === 'zh' ? '：同意' : ': yes').replace(':no', l === 'zh' ? '：不同意' : ': no').replace(/^spend/, l === 'zh' ? '花积分' : 'spend').replace(/^meet/, l === 'zh' ? '见面' : 'meet').replace(/^receive/, l === 'zh' ? '收货' : 'receipt') : (k === 'fee' || k === 'amount') ? `${val} ${l === 'zh' ? '积分' : 'pts'}` : val);
+  const LBL = { fee: ['跑腿费', 'fee'], amount: ['金额', 'amount'], time: ['时间', 'time'], place: ['地点', 'place'], food: ['饭菜', 'food'], person: ['同学', 'classmate'], decision: ['主人决定', 'owner decision'] };
+  const fmt = (k, val, l) => (k === 'place' ? PLACES[val]?.[l] : k === 'food' ? FOODS[val]?.[l] : k === 'person' ? PEOPLE[val]?.[l] : k === 'decision' ? val.replace(':yes', l === 'zh' ? '：同意' : ': yes').replace(':no', l === 'zh' ? '：不同意' : ': no').replace(/^spend/, l === 'zh' ? '付钱' : 'payment').replace(/^meet/, l === 'zh' ? '见面' : 'meet').replace(/^receive/, l === 'zh' ? '收货' : 'receipt') : (k === 'fee' || k === 'amount') ? `¥${val}` : val);
   const ROLE = { maxFee: ['跑腿费上限', 'fee limit'], open: ['开价', 'opening offer'] };
   const keys = keyFacts(log, c).map((k) => ({ ev: k.ev, k: k.k, v: k.v, covered: !miss.has(`${k.ev}:${k.k}:${k.v}`), zh: `${(ROLE[k.role] || LBL[k.k])[0]} ${fmt(k.k, k.v, 'zh')}`, en: `${(ROLE[k.role] || LBL[k.k])[1]} ${fmt(k.k, k.v, 'en')}` }));
   return { diary, check: summarizeCheck(v), keys, receipt: receipt(log, sc), cast: castView(sc), log, chips: chips(log, sc), sc: { id: sc.id, date: sc.date, title: sc.title }, ...extra };
@@ -128,8 +139,9 @@ async function run(b, req) {
   const answers = answersFrom(b);
   const log = negotiate(sc, answers, { auto: !!b.auto });
   const useLlm = b.llm !== false;
+  const meSpec = await meSpecFrom(b, sc.me.persona);
   if (useLlm) limit(req);
-  const lines = await voiceLog(log, sc, { llm: useLlm, timeoutMs: TIMEOUTS_MS.voice });
+  const lines = await voiceLog(log, sc, { llm: useLlm, timeoutMs: TIMEOUTS_MS.voice, meSpec });
   const summary = { lines: Object.keys(lines).length, llm: Object.values(lines).filter((l) => l.src !== 'tpl').length, stylePass: Object.values(lines).filter((l) => l.check.style.pass).length, factsOk: Object.values(lines).filter((l) => l.check.facts.ok && l.check.factsEn.ok).length };
   const slim = Object.fromEntries(Object.entries(lines).map(([id, l]) => [id, { zh: l.zh, en: l.en, speaker: l.speaker, persona: l.persona, src: l.src, style: { pass: l.check.style.pass, len: l.check.style.len, lenRange: l.check.style.lenRange, emojis: l.check.style.emojis, catchHit: l.check.style.catchHit, mustOk: l.check.style.mustOk, banned: l.check.style.bannedHits.map((x) => x.match) }, facts: { ok: l.check.facts.ok && l.check.factsEn.ok, missing: l.check.facts.missing.length, wrong: l.check.facts.wrong.length + l.check.factsEn.wrong.length, invented: l.check.facts.invented.length + l.check.factsEn.invented.length } }]));
   return { sc: { id: sc.id, date: sc.date, title: sc.title, say: sc.say, request: sc.request }, cast: castView(sc), log, logErrors: validateLog(log), lines: slim, chips: chips(log, sc), receipt: receipt(log, sc), summary, keyFacts: keyFacts(log, castOf(sc)).length };
@@ -146,10 +158,11 @@ function meta() {
   const ev = evalReport();
   return {
     version: VERSION,
-    personas: Object.fromEntries(PERSONA_IDS.map((id) => { const p = PERSONAS[id]; return [id, { id, zh: p.zh, en: p.en, tagline: p.tagline, catchphrases: p.catchphrases, catchEn: p.catchEn, len: p.len, maxClause: p.maxClause || null, emoji: p.emoji, mustHave: p.mustHaveDesc, banned: p.banned.map((b) => ({ zh: b.zh, en: b.en })), examples: p.examples, examplesEn: p.examplesEn, color: p.color, tint: p.tint, preview: (ev?.consistency?.[id]?.sample || []).slice(0, 8) }]; })),
+    personas: Object.fromEntries(PERSONA_IDS.map((id) => { const p = PERSONAS[id]; return [id, { id, zh: p.zh, en: p.en, tagline: p.tagline, catchphrases: p.catchphrases, catchEn: p.catchEn, len: p.len, maxClause: p.maxClause || null, emoji: p.emoji, mustHave: p.mustHaveDesc, banned: p.banned.map((b) => ({ zh: b.zh, en: b.en })), examples: p.examples, examplesEn: p.examplesEn, color: p.color, tint: p.tint, style: defaultStyle(id), preview: (ev?.consistency?.[id]?.sample || []).slice(0, 8) }]; })),
     scenarios: Object.fromEntries(Object.entries(SCENARIOS).map(([id, s]) => [id, { id, title: s.title, say: s.say, me: s.me, helpers: s.helpers.map((h) => ({ person: h.person, persona: h.persona })), script: s.script || null, date: s.date }])),
     places: Object.fromEntries(Object.entries(PLACES).filter(([k]) => !['east_canteen', 'west_canteen', 'snack_street'].includes(k)).map(([k, v]) => [k, v])),
     foods: FOODS, people: PEOPLE,
+    styleOptions: { emoji: EMOJI_PALETTE, endings: ENDING_PALETTE, limits: STYLE_LIMITS, locked: LOCKED_NEVER.map((x) => ({ zh: x.zh, en: x.en })) },
     eval: ev ? { at: ev.at, consistency: Object.fromEntries(PERSONA_IDS.map((id) => [id, { ...ev.consistency[id], results: undefined, sample: undefined }])), blind: ev.blind ? { ...ev.blind, items: undefined } : null, diary: ev.diary, plant: ev.plant ? { ...ev.plant, cases: undefined } : null, share: ev.share || null } : null,
   };
 }
@@ -158,17 +171,19 @@ async function say(b, req) {
   const persona = PERSONAS[b.persona] ? b.persona : 'yuanqi';
   const text = String(b.text || '').trim().slice(0, LIMITS.sayChars);
   if (!text) throw fail(400, '先输入一句话', 'Type something first');
+  const spec = (await meSpecFrom(b, persona)) || PERSONAS[persona];
   limit(req);
-  const sys = `${personaPrompt(persona)}\n\n你是主人的豚豚，主人刚跟你说了一句话，你回一句（只回一句，符合上面的全部说话规格）。不透露主人的手机号、宿舍号、课表等隐私；不答应任何花钱或见面的事，这些都要等主人在页面上确认。只输出 JSON：{"zh":"中文回复","en":"same reply in natural English with the same personality"}`;
-  let last = null;
-  for (let i = 0; i < 2; i++) {
-    const r = await askJson({ system: sys, user: i ? `${text}\n\n（上一次的回复不符合规格：${last.why}。请重写。）` : text, noCache: true, timeoutMs: TIMEOUTS_MS.say, temperature: 0.9 });
-    const zh = String(r.data.zh || '').trim();
-    const st = styleCheck(zh, persona);
-    last = { zh, en: String(r.data.en || '').trim(), style: st, tries: i + 1, ms: r.ms, why: [!st.lenOk ? `长度${st.len}应在${st.lenRange.join('–')}` : '', !st.clauseOk ? '小句太长' : '', !st.emojiOk ? '表情不对' : '', !st.mustOk ? `缺${PERSONAS[persona].mustHaveDesc.zh}` : '', ...st.bannedHits.map((x) => `用了“${x.match}”`)].filter(Boolean).join('，') };
-    if (st.pass) break;
-  }
-  return { persona, ...last, guess: identify(last.zh) };
+  const out = await replyInStyle({ spec, text, timeoutMs: TIMEOUTS_MS.say });
+  return { persona, ...out, guess: identify(out.zh) };
+}
+
+async function stylePreview(b, req) {
+  const persona = PERSONAS[b.persona] ? b.persona : 'yuanqi';
+  const verdict = await checkStyle(persona, b.style || defaultStyle(persona));
+  if (!verdict.ok) return { ok: false, problems: verdict.problems };
+  if (b.llm !== false) limit(req);
+  const out = await previewInStyle({ persona, spec: verdict.spec, llm: b.llm !== false, timeoutMs: TIMEOUTS_MS.preview });
+  return { ok: true, isDefault: verdict.isDefault, ...out };
 }
 
 async function liveConsistency(b, req) {
@@ -208,11 +223,14 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/diary') {
       const sc = scenarioFrom(b); const log = negotiate(sc, answersFrom(b), { auto: !!b.auto });
       if (log.outcome === 'pending') throw fail(409, '还有一步等主人确认，确认完再写日记', 'One step still needs the owner\'s answer');
+      const meSpec = await meSpecFrom(b, sc.me.persona);
       if (b.llm !== false) limit(req);
-      const r = await makeDiary(log, sc, { llm: b.llm !== false, timeoutMs: TIMEOUTS_MS.diary });
-      return send(res, 200, diaryView(sc, log, r.diary, { attempts: r.attempts, params: { scenario: b.scenario, custom: b.custom, mePersona: sc.me.persona, helperPersona: b.helperPersona, answers: answersFrom(b) } }));
+      const r = await makeDiary(log, sc, { llm: b.llm !== false, timeoutMs: TIMEOUTS_MS.diary, meSpec });
+      return send(res, 200, diaryView(sc, log, r.diary, { attempts: r.attempts, params: { scenario: b.scenario, custom: b.custom, mePersona: sc.me.persona, helperPersona: b.helperPersona, answers: answersFrom(b), style: meSpec ? b.style : undefined }, meSpec }));
     }
     if (p === '/api/say') return send(res, 200, await say(b, req));
+    if (p === '/api/style/check') { const persona = PERSONAS[b.persona] ? b.persona : 'yuanqi'; const v = await checkStyle(persona, b.style); return send(res, 200, { ok: v.ok, isDefault: !!v.isDefault, problems: v.problems || [] }); }
+    if (p === '/api/style/preview') return send(res, 200, await stylePreview(b, req));
     if (p === '/api/identify') { const t = String(b.text || '').slice(0, LIMITS.identifyChars); return send(res, 200, { text: t, guess: identify(t), checks: Object.fromEntries(PERSONA_IDS.map((id) => [id, styleCheck(t, id)])) }); }
     if (p === '/api/judge/consistency') return send(res, 200, await liveConsistency(b, req));
     if (p === '/api/judge/diary') {
@@ -228,8 +246,9 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/check-diary') {
       const sc = scenarioFrom(b); const log = negotiate(sc, answersFrom(b), {});
       const d = b.diary; if (!d || !Array.isArray(d.entries) || d.entries.length > LIMITS.diaryEntriesMax) throw fail(400, '没有日记内容', 'No diary');
-      const clean = { ...d, entries: d.entries.map((x) => ({ refs: (x.refs || []).slice(0, LIMITS.entryRefsMax).map(String), zh: String(x.zh || '').slice(0, LIMITS.entryZhChars), en: String(x.en || '').slice(0, LIMITS.entryEnChars), at: x.at })) };
-      return send(res, 200, diaryView(sc, log, clean, { params: { scenario: b.scenario, custom: b.custom, mePersona: sc.me.persona, helperPersona: b.helperPersona, answers: answersFrom(b) } }));
+      const meSpec = await meSpecFrom(b, sc.me.persona);
+      const clean = { ...d, headline: undefined, entries: d.entries.map((x) => ({ refs: (x.refs || []).slice(0, LIMITS.entryRefsMax).map(String), zh: String(x.zh || '').slice(0, LIMITS.entryZhChars), en: String(x.en || '').slice(0, LIMITS.entryEnChars), at: x.at })) };
+      return send(res, 200, diaryView(sc, log, clean, { params: { scenario: b.scenario, custom: b.custom, mePersona: sc.me.persona, helperPersona: b.helperPersona, answers: answersFrom(b), style: meSpec ? b.style : undefined }, meSpec }));
     }
     return send(res, 404, { error: 'not found' });
   } catch (e) {

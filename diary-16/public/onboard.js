@@ -67,7 +67,7 @@ export function openOnboarding({ personas, persona, takenNames, onDone }) {
     () => `<h2>${L('它会帮你做这些', 'What it does for you')}</h2>
       <ul class="ob-list">
         <li><span class="ob-ico" aria-hidden="true">${ICONS.talk}</span><span><b>${L('替你去谈', 'Talks for you')}</b>${L('找同学的豚豚商量价格、时间和地点。', 'Bargains price, time and place with classmates\' Tuntuns.')}</span></li>
-        <li><span class="ob-ico" aria-hidden="true">${ICONS.ask}</span><span><b>${L('大事先问你', 'Asks before it acts')}</b>${L('花积分、跟人见面之前，一定先问你同不同意。', 'It always asks you before spending points or meeting anyone.')}</span></li>
+        <li><span class="ob-ico" aria-hidden="true">${ICONS.ask}</span><span><b>${L('大事先问你', 'Asks before it acts')}</b>${L('花钱、跟人见面之前，一定先问你同不同意。', 'It always asks you before spending moints or meeting anyone.')}</span></li>
         <li><span class="ob-ico" aria-hidden="true">${ICONS.diary}</span><span><b>${L('给你写日记', 'Writes you a diary')}</b>${L('办完用自己的口吻写成日记，每个数字都对得上。', 'Afterwards it writes it up in its own voice, with every number right.')}</span></li>
       </ul>`,
     () => `<div class="ob-art" style="background:${personas[chosen].tint}">${pig(chosen, 160)}</div>

@@ -5,6 +5,13 @@ import { derivedNumbers } from './facts.mjs';
 const FIRST_INVENTED_NUMBER = 7;
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const idxWith = (d, re) => d.entries.findIndex((e) => re.test(e.zh));
+const amountRe = (n) => new RegExp(`[¥￥]\\s?${n}(?!\\d)|(?<!\\d)${n}\\s?(?:元|块)`);
+function swapAmount(d, i, from, to) {
+  if (i < 0) return false;
+  const e = d.entries[i]; const next = e.zh.replace(amountRe(from), `¥${to}`);
+  if (next === e.zh) return false;
+  e.zh = next; return true;
+}
 
 export function plantErrors(diary, log, sc) {
   const deal = log.events.find((e) => e.type === 'deal')?.data;
@@ -27,18 +34,18 @@ export function plantErrors(diary, log, sc) {
   const rep = (d, i, from, to) => { if (i < 0 || !d.entries[i].zh.includes(from)) return false; d.entries[i].zh = d.entries[i].zh.replace(from, to); return true; };
 
   if (deal) {
-    add('fee', `把成交跑腿费 ${deal.fee} 积分改成 ${deal.fee + 2} 积分`, `Change the deal fee ${deal.fee} → ${deal.fee + 2} pts`, (d) => { const i = idxWith(d, /成交|谈好|谈妥|搞定/); return rep(d, i, `${deal.fee}积分`, `${deal.fee + 2}积分`) || rep(d, i, `${deal.fee} 积分`, `${deal.fee + 2} 积分`); });
-    add('total', `把总价 ${deal.total} 积分改成 ${deal.total + 1} 积分`, `Change the total ${deal.total} → ${deal.total + 1} pts`, (d) => { const i = d.entries.findIndex((e) => new RegExp(`${deal.total}\\s?积分`).test(e.zh)); return rep(d, i, `${deal.total}积分`, `${deal.total + 1}积分`) || rep(d, i, `${deal.total} 积分`, `${deal.total + 1} 积分`); });
+    add('fee', `把成交跑腿费 ¥${deal.fee} 改成 ¥${deal.fee + 2}`, `Change the deal fee ¥${deal.fee} → ¥${deal.fee + 2}`, (d) => swapAmount(d, idxWith(d, /成交|谈好|谈妥|搞定/), deal.fee, deal.fee + 2));
+    add('total', `把总价 ¥${deal.total} 改成 ¥${deal.total + 1}`, `Change the total ¥${deal.total} → ¥${deal.total + 1}`, (d) => swapAmount(d, d.entries.findIndex((e) => amountRe(deal.total).test(e.zh)), deal.total, deal.total + 1));
     const t2 = `${deal.time.slice(0, 3)}${String((Number(deal.time.slice(3)) + 10) % 60).padStart(2, '0')}`;
     add('time', `把约定时间 ${deal.time} 改成 ${t2}`, `Change the meeting time ${deal.time} → ${t2}`, (d) => { const i = d.entries.findIndex((e) => e.zh.includes(deal.time)); return rep(d, i, deal.time, t2); });
     add('place', `把交接地点换成${PLACES[otherPlace].zh}`, `Swap the hand-off place for ${PLACES[otherPlace].en}`, (d) => { const i = d.entries.findIndex((e) => e.zh.includes(PLACES[deal.place].zh)); return rep(d, i, PLACES[deal.place].zh, PLACES[otherPlace].zh); });
-    add('release', '把放款金额改成 0 积分', 'Change the released amount to 0 pts', (d) => { const i = d.entries.length - 1; const e = d.entries[i]; const m = e.zh.match(new RegExp(`${deal.total}\\s?积分(?!.*${deal.total}\\s?积分)`)); if (!m) return false; e.zh = e.zh.slice(0, m.index) + '0积分' + e.zh.slice(m.index + m[0].length); return true; });
+    add('release', '把付给对方的钱改成 ¥0', 'Change the amount paid out to ¥0', (d) => { const i = d.entries.length - 1; const all = [...d.entries[i].zh.matchAll(new RegExp(amountRe(deal.total).source, 'g'))]; const m = all[all.length - 1]; if (!m) return false; const e = d.entries[i]; e.zh = e.zh.slice(0, m.index) + '¥0' + e.zh.slice(m.index + m[0].length); return true; });
   }
   add('food', `把${FOODS[task.food].zh}换成${FOODS[otherFood].zh}`, `Swap ${FOODS[task.food].en} for ${FOODS[otherFood].en}`, (d) => { const i = d.entries.findIndex((e) => e.zh.includes(FOODS[task.food].zh)); return rep(d, i, FOODS[task.food].zh, FOODS[otherFood].zh); });
   add('newplace', '编一个地点“北门奶茶店”', 'Invent a place: "North Gate tea shop"', (d) => { d.entries[0].zh += '路过北门奶茶店。'; });
   add('newperson', '编一个同学“王同学”', 'Invent a classmate "Wang"', (d) => { d.entries[Math.min(1, d.entries.length - 1)].zh += '王同学也想帮忙。'; });
-  add('newnumber', `编一个数：“多给了 ${freshN} 积分小费”`, `Invent a number: "tipped ${freshN} pts"`, (d) => { d.entries[d.entries.length - 1].zh += `还多给了${freshN}积分小费。`; });
-  add('money', '把“积分”写成“元”（真钱）', 'Write "yuan" (real money) instead of points', (d) => { const i = d.entries.findIndex((e) => /\d\s?积分/.test(e.zh)); if (i < 0) return false; d.entries[i].zh = d.entries[i].zh.replace(/(\d)\s?积分/, '$1元'); });
+  add('newnumber', `编一个数：“多给了 ¥${freshN}小费”`, `Invent a number: "tipped ¥${freshN}"`, (d) => { d.entries[d.entries.length - 1].zh += `还多给了¥${freshN}小费。`; });
+  add('money', '把人民币 ¥ 换成美元 $', 'Swap ¥ for US dollars $', (d) => { const i = d.entries.findIndex((e) => /[¥￥]\s?\d/.test(e.zh)); if (i < 0) return false; d.entries[i].zh = d.entries[i].zh.replace(/[¥￥]\s?(\d+)/, '$$$1'); });
   add('flip', '把主人的“同意”改成“拒绝”', 'Flip the owner\'s "yes" into "refused"', (d) => {
     const yes = log.events.find((e) => e.type === 'owner_reply' && e.data.who === 'me' && e.data.decision === 'yes' && e.data.kind === 'spend');
     if (!yes) return false;

@@ -6,7 +6,7 @@ import { checkLine, identify, summarize, lenOf } from '../lib/style-check.mjs';
 import { SCENARIOS, customScenario } from '../lib/world.mjs';
 import { negotiate, validateLog } from '../lib/negotiate.mjs';
 import { voiceLog } from '../lib/voice.mjs';
-import { templateDiary, verifyDiary } from '../lib/diary.mjs';
+import { templateDiary, verifyDiary, diaryHeadline } from '../lib/diary.mjs';
 import { extract, checkDiary, keyFacts } from '../lib/facts.mjs';
 import { cast } from '../lib/negotiate.mjs';
 import { plantErrors } from '../lib/plant.mjs';
@@ -104,11 +104,13 @@ test('模板日记：所有场景 × 性格 × 回答路径，事实 100% 覆盖
 });
 
 test('事实抽取：时间、地点、货币单位、中文数字', () => {
-  const x = extract('嗯…12点15在3 号宿舍楼下，一点都没花，给了5块钱，还有七点五十');
+  const x = extract('嗯…12点15在3 号宿舍楼下，一点都没花，给了5块钱，跑腿费 ¥4，还有七点五十，多给了3积分');
   assert.deepEqual(x.times.sort(), ['07:50', '12:15']);
   assert.ok(x.places.includes('dorm3')); assert.equal(x.badUnits.length, 1);
-  const e = extract('Left at Dorm 3 front door by 12:15, 5 pts, 10 yuan', 'en');
+  assert.deepEqual(x.nums.filter((n) => n.unit === '¥').map((n) => n.v).sort(), [4, 5]);
+  const e = extract('Left at Dorm 3 front door by 12:15, ¥5 fee, 10 yuan in all, 3 pts', 'en');
   assert.ok(e.places.includes('dorm3')); assert.deepEqual(e.times, ['12:15']); assert.equal(e.badUnits.length, 1);
+  assert.deepEqual(e.nums.filter((n) => n.unit === '¥').map((n) => n.v).sort(), [10, 5]);
   assert.ok(extract('路过北门奶茶店').unknownPlaces.length === 1);
   assert.ok(extract('王同学也来了').unknownNames.includes('王'));
 });
@@ -120,7 +122,7 @@ test('核对器：漏写、记错、编造分别被抓出', () => {
   const k = keyFacts(log, c); assert.ok(k.length >= 20);
   const bad = structuredClone(good); bad.entries.splice(1, 1);
   assert.ok(checkDiary(bad, log, c).missing.length > 0);
-  const inv = structuredClone(good); inv.entries[0].zh += '另外给了 99 积分小费。';
+  const inv = structuredClone(good); inv.entries[0].zh += '另外给了 ¥99 小费。';
   assert.ok(checkDiary(inv, log, c).invented.length > 0);
 });
 
@@ -135,11 +137,24 @@ test('埋雷：3 份样例日记上每一处故意改错都被抓出', () => {
   }
 });
 
-test('红线：豚豚形象声明、虚构数据、只用虚拟积分', () => {
+test('红线：豚豚形象声明、虚构数据、演示钱包不扣真钱', () => {
   const footer = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   assert.match(footer, /仅用于本题，不得另作商用/);
   assert.match(fs.readFileSync(new URL('../public/share.js', import.meta.url), 'utf8'), /仅用于本题，不得另作商用/);
   assert.match(fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8'), /仅用于本题/);
   const world = fs.readFileSync(new URL('../lib/world.mjs', import.meta.url), 'utf8');
   assert.doesNotMatch(world, /\d{11}/);
+});
+
+test('日记第一行“结果”由代码生成，也逐条核对：改一个数就被抓', () => {
+  for (const ans of [['yes', 'yes', 'yes'], ['yes', 'no', 'yes'], ['yes', 'yes', 'no'], ['no', 'no', 'no']]) {
+    const sc = SCENARIOS.lunch; const log = negotiate(sc, ans, {});
+    const d = { ...templateDiary(log, sc), headline: diaryHeadline(log, sc) };
+    assert.ok(verifyDiary(d, log, sc).ok, `${ans} ${d.headline.zh}`);
+    assert.doesNotMatch(d.headline.zh + d.headline.en, /积分|pts/);
+    const bad = structuredClone(d); bad.headline.zh = bad.headline.zh.replace(/¥(\d+)/, (m, n) => `¥${Number(n) + 7}`);
+    if (bad.headline.zh !== d.headline.zh) assert.equal(verifyDiary(bad, log, sc).ok, false, bad.headline.zh);
+  }
+  const done = diaryHeadline(negotiate(SCENARIOS.lunch, ['yes', 'yes', 'yes'], {}), SCENARIOS.lunch);
+  assert.match(done.zh, /^热干面到手：.+ \d{2}:\d{2} 送到3号宿舍楼下，一共 ¥\d+（跑腿费 ¥\d+/);
 });

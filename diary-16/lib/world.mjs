@@ -39,7 +39,7 @@ export const SCENARIOS = {
   lunch: {
     id: 'lunch', date: '2026-12-18',
     title: { zh: '午饭：帮我带一份热干面', en: 'Lunch: bring me hot-dry noodles' },
-    say: { zh: '帮我带一份热干面，12:10 前送到 3号宿舍楼下，跑腿费最多 6 积分', en: 'Bring me hot-dry noodles at the Dorm 3 front door by 12:10, fee up to 6 pts' },
+    say: { zh: '帮我带一份热干面，12:10 前送到 3号宿舍楼下，跑腿费最多 ¥6', en: 'Bring me hot-dry noodles at the Dorm 3 front door by 12:10, fee up to ¥6' },
     me: { person: 'xiaoman', persona: 'yuanqi' },
     request: { food: 'reganmian', from: 'east_canteen', place: 'dorm3', deadline: '12:10', maxFee: 6, latest: '12:20', postedAt: '11:32', places: ['dorm3', 'dorm3_rack'] },
     helpers: [
@@ -50,7 +50,7 @@ export const SCENARIOS = {
   latenight: {
     id: 'latenight', date: '2026-12-18',
     title: { zh: '夜宵：帮我带一杯奶茶', en: 'Late night: bring me a milk tea' },
-    say: { zh: '帮我从后街带杯奶茶，22:00 前送到 3号宿舍楼下，跑腿费最多 5 积分', en: 'Get me a milk tea from Back Street to the Dorm 3 front door by 22:00, fee up to 5 pts' },
+    say: { zh: '帮我从后街带杯奶茶，22:00 前送到 3号宿舍楼下，跑腿费最多 ¥5', en: 'Get me a milk tea from Back Street to the Dorm 3 front door by 22:00, fee up to ¥5' },
     me: { person: 'chenmo', persona: 'gaoleng' },
     request: { food: 'naicha', from: 'snack_street', place: 'dorm3', deadline: '22:00', maxFee: 5, latest: '22:10', postedAt: '21:18', places: ['dorm3', 'dorm3_rack'] },
     helpers: [
@@ -61,7 +61,7 @@ export const SCENARIOS = {
   breakfast: {
     id: 'breakfast', date: '2026-12-19',
     title: { zh: '早八：帮我带豆皮', en: '8 a.m. class: bring me doupi' },
-    say: { zh: '帮我带份三鲜豆皮，7:50 前送到教学楼A座，跑腿费最多 4 积分', en: 'Bring me doupi by 7:50 at Teaching Building A, fee up to 4 pts' },
+    say: { zh: '帮我带份三鲜豆皮，7:50 前送到教学楼A座，跑腿费最多 ¥4', en: 'Bring me doupi by 7:50 at Teaching Building A, fee up to ¥4' },
     me: { person: 'xiaxia', persona: 'wenrou' },
     request: { food: 'doupi', from: 'west_canteen', place: 'teachA', deadline: '07:50', maxFee: 4, latest: '07:55', postedAt: '07:12', places: ['teachA', 'library'] },
     helpers: [
@@ -87,7 +87,7 @@ export function customScenario({ food = 'reganmian', place = 'dorm3', deadline =
   return {
     id: 'custom', date: '2026-12-18',
     title: { zh: `自定义：帮我带${f.zh}`, en: `Custom: bring me ${f.en}` },
-    say: { zh: `帮我带一份${f.zh}，${deadline} 前送到${PLACES[place].zh}，跑腿费最多 ${maxFee} 积分`, en: `Bring me ${f.en} at ${PLACES[place].en} by ${deadline}, fee up to ${maxFee} pts` },
+    say: { zh: `帮我带一份${f.zh}，${deadline} 前送到${PLACES[place].zh}，跑腿费最多 ¥${maxFee}`, en: `Bring me ${f.en} at ${PLACES[place].en} by ${deadline}, fee up to ¥${maxFee}` },
     me: { person: 'xiaoman', persona: mePersona },
     request: { food, from: 'east_canteen', place, deadline, maxFee, latest: toHHMM(dl + CUSTOM_TIMING.lateToleranceMin), postedAt: toHHMM(dl - CUSTOM_TIMING.postedBeforeMin), places: [place, place === 'dorm3' ? 'dorm3_rack' : 'dorm3'] },
     helpers: [

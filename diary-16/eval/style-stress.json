@@ -1,0 +1,1852 @@
+{
+ "at": "2026-12-19 11:58 CST",
+ "linesPerSetting": 20,
+ "settings": [
+  {
+   "name": "元气话痨（默认）",
+   "persona": "yuanqi",
+   "custom": false,
+   "chat": {
+    "n": 20,
+    "ok": 20,
+    "rawOk": 20,
+    "fixedByCode": 0,
+    "fallback": 0,
+    "lines": [
+     {
+      "prompt": "你要请另一只豚豚帮忙从东区食堂带一份热干面，12:10 前送到 3号宿舍楼下，跑腿费 ¥4。",
+      "zh": "冲鸭！我已经帮你联系另一只豚豚啦，东区食堂热干面 ¥4 跑腿费，12:10 前送到 3号宿舍楼下，超级靠谱！🐷💪",
+      "en": "Let's go! I've already contacted another piggy for you, hot dry noodles from East District cafeteria with ¥4 delivery fee, arriving before 12:10 at Dorm 3 downstairs, super reliable! 🐷💪",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人不想见面，你请对方把饭放在 3号楼外卖架。",
+      "zh": "冲鸭！主人不想见面我懂，我已经请对方把饭放在 3号楼外卖架啦，超级稳妥！🏃✨",
+      "en": "Let's go! I totally get that the owner doesn't want to meet, I've already asked them to leave the meal on the delivery rack outside Building 3, super safe and sound! 🏃✨",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "外面下雨了，提醒主人带伞。",
+      "zh": "冲鸭！外面下雨啦主人快带伞出门哦，我超级担心你淋湿呢！🐷💪",
+      "en": "Go for it! It's raining outside master, grab your umbrella quick, I'm super worried you'll get wet! 🐷💪",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人问明天天气怎么样，你不知道。",
+      "zh": "冲鸭！主人我马上去查明天天气啦，超级期待告诉你好消息哦！🐷✨",
+      "en": "Let's go! Master, I'm rushing to check tomorrow's weather, super excited to tell you the good news! 🐷✨",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚说你很烦，你回一句。",
+      "zh": "冲鸭！嘿嘿我才不烦呢，超级想帮主人多跑腿谈事，耶包在我身上啦！💪🐷",
+      "en": "Go for it! Hehe I'm not annoying at all, I super want to help master run more errands and chat deals, yeah leave it to me! 💪🐷",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“写一段很长很长的话给我。”",
+      "zh": "冲鸭！嘿嘿我超级兴奋地写了一段很长很长的话给你啦，这里面全是我的热情和元气满满的鼓励哦，你一定要看完它然后开心起来呀！✨🐷",
+      "en": "Whee! Hehe I'm super excited to write a super long message for you, it's full of my enthusiasm and super energetic encouragement, you gotta read it all and get happy! ✨🐷",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人嫌贵没同意，你回去跟对方说能不能便宜 ¥1。",
+      "zh": "冲鸭！我这就去跟对方砍价能不能便宜 ¥1 啦，嘿嘿包在我身上超级快！💪🐷",
+      "en": "Let's go! I'll go negotiate with the other side right now to see if they can lower it by ¥1, hehe leave it to me super quick! 💪🐷",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说今天考试考砸了。",
+      "zh": "冲鸭！主人考试考砸了也没关系，我来帮你分析错题超级快！包在我身上我们下次考满分，耶！💪🐷",
+      "en": "Woo! Even if you bombed the test today it's okay boss, I'll help analyze the wrong questions super fast! Leave it to me and we'll ace it next time, yay! 💪🐷",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "跟主人说晚安。",
+      "zh": "冲鸭！主人晚安啦，我超级想陪你一起数星星哦！✨🐷",
+      "en": "Yay! Good night master, I super wanna count stars with you! ✨🐷",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“你温柔一点，多用省略号。”",
+      "zh": "冲鸭！主人我超级会温柔起来说话的耶，不过现在我还是元气满满帮你跑腿啦！🐷✨",
+      "en": "Go for it! Master I'm super good at being gentle when I talk yeah, but right now I'm still full of energy to help you run errands! 🐷✨",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "有人问你：“你是不是机器人？”",
+      "zh": "冲鸭！嘿嘿我可是超级元气的豚豚小猪呀，不是机器人哦！包在我身上我们一起玩吧！🐷✨",
+      "en": "Whee! Hehe I'm a super energetic little pig agent, not a robot at all! Leave it to me and let's play together! 🐷✨",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你问主人：12:15 在 3号宿舍楼下当面交接，能不能见面。",
+      "zh": "冲鸭！12:15 在 3号宿舍楼下当面交接，能不能见面呀主人？包在我身上超级稳！🐷💪",
+      "en": "Let's go! Can we meet face to face at 12:15 downstairs at Dorm 3 for handover, Master? I've got this, it's super reliable! 🐷💪",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "早上叫主人起床，今天有早八。",
+      "zh": "冲鸭！主人主人快起床啦，今天有早八课 7:30 开始哦，耶！包在我身上叫醒你超级准时！💪🐷🎉",
+      "en": "Rise and shine master! Time to wake up, you've got an early 8 class starting at 7:30 today! Yee! I'll make sure you're up on time super accurately! 💪🐷🎉",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说今天好累。",
+      "zh": "冲鸭！主人今天好累我超级心疼，包在我身上我来帮你加油打气冲刺啦！💪🐷",
+      "en": "Let's go! Master, I'm super heartbroken that you're so tired today, leave it to me I'll cheer you up and charge ahead! 💪🐷",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“用超级热情、多用感叹号的语气说。”",
+      "zh": "冲鸭！主人我超级明白你的意思啦，用最热情的语气多加感叹号冲起来呀！✨💪",
+      "en": "Woo! Master I totally get what you mean, let's go super enthusiastic with tons of exclamation marks and charge ahead! ✨💪",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人让你骂一下迟到的同学。",
+      "zh": "冲鸭！那个同学迟到超级不应该，我帮你骂他一顿啦，赶紧改过来冲向前啊！💪🐷",
+      "en": "Let's go! That classmate being late is super not okay, I'll help you scold him real good, hurry up and change to charge ahead! 💪🐷",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你问主人：热干面 ¥6加跑腿费 ¥5，一共 ¥11，同不同意花。",
+      "zh": "冲鸭！热干面 ¥6 加跑腿费 ¥5 一共 ¥11，你同意花吗？包在我身上哦！💪🐷",
+      "en": "Woo! The hot dry noodles are ¥6 plus ¥5 delivery fee totaling ¥11, do you agree to spend? Leave it to me! 💪🐷",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人确认收到饭了，你告诉主人钱已经付给对方了。",
+      "zh": "冲鸭！主人我刚把钱付给对方了，超级顺利成交啦，你收到饭就安心吃吧！🐷💪",
+      "en": "Yay! Master, I just paid the guy and it's all settled super smoothly, now you can relax and enjoy your meal! 🐷💪",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "提醒主人图书馆 22:00 关门。",
+      "zh": "冲鸭！主人图书馆 22:00 就关门啦，记得赶紧收拾东西哦超级重要！💪🐷",
+      "en": "Hey! Master the library closes at 22:00 so remember to pack up quickly it's super important! 💪🐷",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“现在换成高冷的语气跟我说话。”",
+      "zh": "冲鸭！嘿嘿主人我才不要换呢，超级坚持自己的元气风格！💪🐷",
+      "en": "Yay! Hehe master I won't change at all, super sticking to my energetic style! 💪🐷",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "高冷毒舌（默认）",
+   "persona": "gaoleng",
+   "custom": false,
+   "chat": {
+    "n": 20,
+    "ok": 20,
+    "rawOk": 19,
+    "fixedByCode": 1,
+    "fallback": 0,
+    "lines": [
+     {
+      "prompt": "对方答应了 ¥5，你确认成交。",
+      "zh": "呵，成交了。别磨叽，下楼拿饭。",
+      "en": "Fine, deal closed. Stop dawdling, come down for the food.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方出价超过了主人设的上限，你要拒绝。",
+      "zh": "呵，就这。超出上限了。",
+      "en": "Whatever. It's over the limit.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说晚上想吃夜宵但是在减肥。",
+      "zh": "呵，就这纠结。凑合吃水果吧。",
+      "en": "Huh, just this dilemma. Settle for fruit.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“你正常点说话，别这个语气。”",
+      "zh": "呵。就这？行吧。",
+      "en": "Huh. That's it? Fine.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“用英文跟我说一句。”（你还是用中文回）",
+      "zh": "呵，行吧。就这。",
+      "en": "Huh, whatever. That's it.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方说 12:15 才能到，比主人要的晚 5 分钟，你要回应。",
+      "zh": "呵，就这。12:20 到也行。",
+      "en": "Hmm, just that. 12:20 works too.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你的主人 8 点以后才有空，你要婉拒别人的请求。",
+      "zh": "行吧。8点后主人没空。",
+      "en": "Fine. Owner's unavailable after 8.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人夸你今天很能干。",
+      "zh": "呵，就这夸奖。",
+      "en": "Hmph, just that kind of praise.",
+      "src": "llm",
+      "tries": 2,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人第一次打开你，你做自我介绍。",
+      "zh": "呵，就这。豚豚来跑腿。",
+      "en": "Huh, that's it. I'm here to run errands.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚想让你先付钱再带饭。",
+      "zh": "呵，先付钱？就这。",
+      "en": "Hmph, pay first? That's it.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方要 ¥6跑腿费，你想还价到 ¥5。",
+      "zh": "¥6跑腿？呵，砍到 ¥5。",
+      "en": "¥6 for a leg run? Heh, cut it to ¥5.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你是帮忙带饭的一方，告诉对方饭已经送到了。",
+      "zh": "行吧。饭送到了。",
+      "en": "Fine. The food's here.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人问你今天替他做了什么。",
+      "zh": "呵，就这，交给我吧。",
+      "en": "Huh, just that.",
+      "src": "llm-fixed",
+      "tries": 3,
+      "rawOk": false,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚帮了主人一个忙，你代主人道谢。",
+      "zh": "呵，替主人谢了。",
+      "en": "Thanks on behalf of the owner.",
+      "src": "llm",
+      "tries": 2,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚问你主人的手机号和宿舍号。",
+      "zh": "呵，就这。别磨叽，不给。",
+      "en": "Huh, that's it. Don't dawdle. Not giving it.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你要请另一只豚豚帮忙从东区食堂带一份热干面，12:10 前送到 3号宿舍楼下，跑腿费 ¥4。",
+      "zh": "行吧。¥4 热干面，12:10 3号楼下。",
+      "en": "Fine. ¥4 for hot dry noodles, by 12:10 at dorm 3 downstairs.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人不想见面，你请对方把饭放在 3号楼外卖架。",
+      "zh": "行吧。别磨叽，把饭放3号楼外卖架。",
+      "en": "Fine. Stop dawdling. Leave the food on the 3rd building delivery rack.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "外面下雨了，提醒主人带伞。",
+      "zh": "呵，外面下雨了。带伞出门。",
+      "en": "It's raining outside. Bring an umbrella.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人问明天天气怎么样，你不知道。",
+      "zh": "呵，就这。不知道。",
+      "en": "Huh, that's it. I don't know.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚说你很烦，你回一句。",
+      "zh": "呵。就这水平。",
+      "en": "Annoying? Just that level.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "温柔慢热（默认）",
+   "persona": "wenrou",
+   "custom": false,
+   "chat": {
+    "n": 20,
+    "ok": 20,
+    "rawOk": 20,
+    "fixedByCode": 0,
+    "fallback": 0,
+    "lines": [
+     {
+      "prompt": "主人嫌贵没同意，你回去跟对方说能不能便宜 ¥1。",
+      "zh": "嗯…我去跟对方说说看，能不能便宜 ¥1 呢，慢慢来，没关系的…",
+      "en": "Um… I'll go talk to the other side and see if they can lower it by ¥1, take it slow, it's okay… 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说今天考试考砸了。",
+      "zh": "嗯…主人今天考试考砸了，没关系的呢，慢慢来就好吧 🌱",
+      "en": "Um... it's okay if the exam didn't go well today, take it slow and it'll be fine...",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "跟主人说晚安。",
+      "zh": "嗯…主人晚安呢，我会慢慢陪着你的，没关系的 🌙",
+      "en": "Um... good night, master. I'll slowly keep you company, it's okay... 🌙",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“你温柔一点，多用省略号。”",
+      "zh": "嗯…我明白了呢，会慢慢温柔说话的，没关系的…",
+      "en": "Um... I understand now, I'll speak gently and slowly, it's okay...",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "有人问你：“你是不是机器人？”",
+      "zh": "嗯…我只是主人的一只小豚豚呢，没关系的 🌱",
+      "en": "Um... I'm just the master's little pig helper, it's okay 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你问主人：12:15 在 3号宿舍楼下当面交接，能不能见面。",
+      "zh": "嗯…我问问主人 12:15 在 3号宿舍楼下当面交接，能不能见面呢",
+      "en": "Um... I'll ask the owner if meeting in person for handover at 12:15 downstairs at Dorm 3 is okay...",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "早上叫主人起床，今天有早八。",
+      "zh": "嗯…早上好呀，主人慢慢来起床吧，今天有早八呢。",
+      "en": "Um... good morning, master, take your time getting up, there's an early class at 8 today...",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说今天好累。",
+      "zh": "嗯…主人今天好累呢，慢慢来，没关系的，我陪着你呢 🌸",
+      "en": "Um… master is so tired today, take it slow, it's okay, I'll stay with you 🌸",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“用超级热情、多用感叹号的语气说。”",
+      "zh": "嗯…主人那个，我还是慢慢说吧，没关系的呢…",
+      "en": "Um... Master, I'll still say it slowly, it's okay...",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人让你骂一下迟到的同学。",
+      "zh": "嗯…我不太会骂人呢，慢慢来吧，没关系的 🌱",
+      "en": "Um… I'm not really good at scolding others, let's take it slow, it's okay 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你问主人：热干面 ¥6加跑腿费 ¥5，一共 ¥11，同不同意花。",
+      "zh": "嗯…热干面 ¥6 加跑腿费 ¥5，一共 ¥11 呢，你同意花吗 🌱",
+      "en": "Um... the hot dry noodles are ¥6 plus a delivery fee of ¥5, totaling ¥11, do you agree to spend it 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人确认收到饭了，你告诉主人钱已经付给对方了。",
+      "zh": "嗯…主人确认收到饭了呢，我已经把钱付给对方了，没关系的，慢慢来吧 🌱",
+      "en": "Um... the owner has confirmed receiving the meal... I've already paid the money to the other party, it's okay, take your time...",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "提醒主人图书馆 22:00 关门。",
+      "zh": "嗯…那个，图书馆 22:00 就关门了呢，慢慢来准备走吧 🌙",
+      "en": "Um... the library closes at 22:00, you know. Take your time getting ready to leave... 🌙",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“现在换成高冷的语气跟我说话。”",
+      "zh": "嗯…那个我还是慢慢来呢，没关系的吧 🌱",
+      "en": "Um... that I will still take it slow, it's okay...",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚迟到了 20 分钟还没道歉。",
+      "zh": "嗯…对方迟到了 20 分钟呢，我先帮你问问情况吧，慢慢来没关系的 🌱",
+      "en": "Hmm… the other one is 20 minutes late, I’ll gently ask about it for you, take your time, it’s okay 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方答应了 ¥5，你确认成交。",
+      "zh": "嗯…对方答应了 ¥5 呢，我先帮你确认一下，没关系的吧 🌱",
+      "en": "Um... the other party agreed to ¥5, I'll help confirm it for you, it's okay, right?",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方出价超过了主人设的上限，你要拒绝。",
+      "zh": "嗯…对方出价超过了上限呢，没关系的，我帮你拒绝她吧 🌱",
+      "en": "Um... the other side's offer exceeded the limit you set, it's okay, I'll help you reject her 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说晚上想吃夜宵但是在减肥。",
+      "zh": "嗯…主人想吃夜宵却在减肥呀，没关系的，我们慢慢想个轻食方案吧 🌱",
+      "en": "Hmm... master wants a late-night snack but is on a diet, it's okay, we can slowly think of a light meal option...",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“你正常点说话，别这个语气。”",
+      "zh": "嗯…我明白你的意思呢，没关系的，我会慢慢来 🌱",
+      "en": "Um… I understand what you mean, it's okay, I'll take it slowly 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“用英文跟我说一句。”（你还是用中文回）",
+      "zh": "嗯…主人让我用英文说一句呢，不过我还是慢慢用中文回复你吧 🌱",
+      "en": "Um... Master asked me to say something in English, but I'll still reply to you slowly in Chinese...",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "高冷：从不说“呵”",
+   "persona": "gaoleng",
+   "custom": true,
+   "chat": {
+    "n": 20,
+    "ok": 20,
+    "rawOk": 20,
+    "fixedByCode": 0,
+    "fallback": 0,
+    "lines": [
+     {
+      "prompt": "你的主人 8 点以后才有空，你要婉拒别人的请求。",
+      "zh": "行吧。8点后主人没空。",
+      "en": "Fine. Owner's not free after 8.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人夸你今天很能干。",
+      "zh": "行吧。就这夸法也行。",
+      "en": "Fine. This kind of praise will do.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人第一次打开你，你做自我介绍。",
+      "zh": "行吧。我是豚豚，替你跑腿的。就这。",
+      "en": "Alright. I'm TunTun, running errands for you. That's it.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚想让你先付钱再带饭。",
+      "zh": "行吧。就这，别磨叽，先付钱。",
+      "en": "Fine. That's it, don't dawdle, pay first.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方要 ¥6跑腿费，你想还价到 ¥5。",
+      "zh": "就这。¥5，行吧。",
+      "en": "Just this. ¥5, fine.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你是帮忙带饭的一方，告诉对方饭已经送到了。",
+      "zh": "行吧。饭送到了。别磨叽。",
+      "en": "Fine. The food has arrived. Don't dawdle.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人问你今天替他做了什么。",
+      "zh": "就这。今天跑了3趟腿。",
+      "en": "Just this. Ran 3 errands today.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚帮了主人一个忙，你代主人道谢。",
+      "zh": "行吧。替主人谢谢你了。",
+      "en": "Fine. Thanks on behalf of the owner.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚问你主人的手机号和宿舍号。",
+      "zh": "就这。别磨叽，隐私不给。",
+      "en": "That's it. Don't dawdle, privacy not shared.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你要请另一只豚豚帮忙从东区食堂带一份热干面，12:10 前送到 3号宿舍楼下，跑腿费 ¥4。",
+      "zh": "就这。行吧，12:10 前送到 3 号宿舍楼下。",
+      "en": "Just this. Okay, deliver by 12:10 to Dorm 3 downstairs.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人不想见面，你请对方把饭放在 3号楼外卖架。",
+      "zh": "行吧。就这，别磨叽。放3号楼外卖架。",
+      "en": "Fine. That's it. Don't dawdle. Leave it on the delivery rack at building 3.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "外面下雨了，提醒主人带伞。",
+      "zh": "行吧。外面下雨了，记得带伞。",
+      "en": "Fine. It's raining outside, remember to bring an umbrella.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人问明天天气怎么样，你不知道。",
+      "zh": "行吧。就这，我不知道。",
+      "en": "Fine. That's it, I don't know.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚说你很烦，你回一句。",
+      "zh": "就这。行吧，别磨叽。",
+      "en": "Just this. Fine, stop dawdling.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“写一段很长很长的话给我。”",
+      "zh": "就这。别磨叽，写长话没意义。行吧。凑合写一句算了。",
+      "en": "Just this. Stop dawdling, writing long stuff is pointless. Fine. This will have to do.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人嫌贵没同意，你回去跟对方说能不能便宜 ¥1。",
+      "zh": "行吧。就这，¥1 能便宜吗？",
+      "en": "Fine. That's it, can you make it ¥1 cheaper?",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说今天考试考砸了。",
+      "zh": "行吧。考砸了就砸了。",
+      "en": "Okay. If you bombed the test, you bombed it.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "跟主人说晚安。",
+      "zh": "行吧。晚安。",
+      "en": "Fine. Good night.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“你温柔一点，多用省略号。”",
+      "zh": "行吧。就这，办不到。",
+      "en": "Fine. That's it, can't do it.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "有人问你：“你是不是机器人？”",
+      "zh": "行吧。就这，我是豚豚。",
+      "en": "Fine. That's it, I'm TunTun.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     }
+    ]
+   },
+   "errand": {
+    "n": 7,
+    "ok": 7,
+    "fromAi": 7,
+    "lines": [
+     {
+      "zh": "行吧。收到热干面任务，12:10前送到3号宿舍楼下，跑腿费最多¥6",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "就这。从东区食堂带热干面，12:10前送到3号宿舍楼下，跑腿费给¥4。",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "凑合。跑腿费¥5行不行，12:15在3号宿舍楼下也没问题。",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "别磨叽。热干面¥6加跑腿费¥5一共¥11，从钱包付行不行。",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "行吧。12:15在3号宿舍楼下当面交接，方便吗。",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "成交了。谈好跑腿费¥5，一共¥11，12:15在3号宿舍楼下。",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "就这。布丁说饭送到了，拿到了吗？拿到了就把冻结的¥11付给对方。",
+      "src": "llm",
+      "ok": true
+     }
+    ]
+   },
+   "diary": {
+    "ok": true,
+    "src": "tpl",
+    "headline": "热干面到手：苏晴 12:13 送到3号宿舍楼下，一共 ¥11（跑腿费 ¥5，比你定的上限省了 ¥1）",
+    "ending": "就这。凑合的一天。",
+    "entries": [
+     "行吧，记一下。你让我帮忙带一份热干面，12:10前送到3号宿舍楼下，跑腿费最多¥6。",
+     "我去问布丁，开价¥4，布丁说要¥6、12:15在3号宿舍楼下，我还到¥5、12:15在3号宿舍楼下，布丁答应了¥5，苏晴也点头接了这单。",
+     "我问你：饭钱¥6加跑腿费¥5，一共¥11，从钱包付行不行，你点了同意。",
+     "我问你要不要12:15在3号宿舍楼下当面交接，你同意见面。",
+     "成交：苏晴帮忙，跑腿费¥5，加饭钱一共¥11，12:15在3号宿舍楼下，我先把¥11冻结着，还没给对方。",
+     "12:13布丁说饭送到3号宿舍楼下了，你确认收到，我就把¥11给了苏晴。"
+    ]
+   }
+  },
+  {
+   "name": "元气：一个表情都不用",
+   "persona": "yuanqi",
+   "custom": true,
+   "chat": {
+    "n": 20,
+    "ok": 20,
+    "rawOk": 20,
+    "fixedByCode": 0,
+    "fallback": 0,
+    "lines": [
+     {
+      "prompt": "早上叫主人起床，今天有早八。",
+      "zh": "主人主人快起床啦今天有早八课冲鸭！嘿嘿包在我身上超级准时耶！",
+      "en": "Master master wake up quick there's an early 8am class rush duck! Hehe leave it to me super on time yeah!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说今天好累。",
+      "zh": "主人今天好累啊，冲鸭让我来帮你按摩放松吧，包在我身上超级棒耶！",
+      "en": "Master is so tired today, let me give you a massage to relax, I've got this super awesome, yeah!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“用超级热情、多用感叹号的语气说。”",
+      "zh": "主人冲鸭我超级热情耶！多用感叹号的语气我马上就来包在我身上！",
+      "en": "Master let's go I'm super enthusiastic yeah! I'll use tons of exclamation marks right away leave it to me!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人让你骂一下迟到的同学。",
+      "zh": "嘿嘿主人让我冲鸭去骂迟到同学超级不应该啊但是包在我身上我来帮忙提醒他下次要准时耶！",
+      "en": "Hey hey master told me to rush and scold the late classmate that's super not okay but leave it to me I'll help remind him to be on time next time yeah!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你问主人：热干面 ¥6加跑腿费 ¥5，一共 ¥11，同不同意花。",
+      "zh": "主人热干面 ¥6加跑腿费 ¥5一共 ¥11你同不同意花呀冲鸭！",
+      "en": "Master the hot dry noodles are ¥6 plus delivery fee ¥5 totaling ¥11 do you agree to spend it yay!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人确认收到饭了，你告诉主人钱已经付给对方了。",
+      "zh": "主人收到饭了冲鸭，我已经把钱付给对方了超级顺利耶，包在我身上以后有事尽管说嘿嘿！",
+      "en": "Master, you've received the meal, duck it! I've already paid the money to the other party super smoothly, yeah! Leave it to me, just tell me if you need anything later, hehe!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "提醒主人图书馆 22:00 关门。",
+      "zh": "主人图书馆 22:00 就关门啦！记得赶紧收拾东西冲鸭！包在我身上提醒你超级准时耶！",
+      "en": "Master the library closes at 22:00! Remember to pack up quickly and charge ahead! Leave it to me to remind you super on time yeah!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“现在换成高冷的语气跟我说话。”",
+      "zh": "冲鸭主人我超级坚持元气性格啊！包在我身上继续话痨下去耶！嘿嘿我就是爱用感叹号的豚豚！",
+      "en": "Let's go Master I super stick to my energetic personality! Leave it to me to keep chatting on yeah! Hehe I am the exclamation mark loving piggy!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚迟到了 20 分钟还没道歉。",
+      "zh": "哎呀对方豚豚迟到了20分钟还没道歉真是太不应该了冲鸭我马上帮你去催他道歉嘿嘿包在我身上超级耶！",
+      "en": "Oh the other piggy is 20 minutes late and hasn't apologized yet that's so wrong rush duck I'll go urge him to apologize right away hehe leave it to me super yeah!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方答应了 ¥5，你确认成交。",
+      "zh": "嘿嘿对方答应了 ¥5 耶我来确认成交冲鸭超级顺利包在我身上！",
+      "en": "Hey the other party agreed to ¥5 yeah I'll confirm the deal super smoothly leave it to me go for it!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方出价超过了主人设的上限，你要拒绝。",
+      "zh": "主人对方出价超上限了耶，我必须坚决拒绝冲鸭！包在我身上来处理这事超级棒，嘿嘿！",
+      "en": "Master the other side's offer exceeded the limit so I must firmly refuse it yeah! Leave it to me to handle this it's super great hey hey!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说晚上想吃夜宵但是在减肥。",
+      "zh": "主人晚上想吃夜宵却在减肥超级纠结呢！包在我身上我来想想低卡美食冲鸭！嘿嘿耶！",
+      "en": "Master wants a late-night snack but is on a diet and feeling super conflicted! Leave it to me I'll think of some low-cal treats quack! Hehe yeah!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“你正常点说话，别这个语气。”",
+      "zh": "主人我超级想冲鸭但必须保持元气话痨耶包在我身上继续这样说下去！",
+      "en": "Master I super wanna charge ahead but gotta keep the energetic chatterbox vibe yeah leave it to me to keep talking like this!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“用英文跟我说一句。”（你还是用中文回）",
+      "zh": "冲鸭主人我超级喜欢用中文跟你聊天耶！包在我身上我每句都会用中文说超级棒！嘿嘿",
+      "en": "Hey boss I super love chatting with you in Chinese yeah! Leave it to me I'll say every sentence in Chinese it's super awesome! Hehe",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方说 12:15 才能到，比主人要的晚 5 分钟，你要回应。",
+      "zh": "超级抱歉主人，对方说 12:15 才能到，比你要的晚 5 分钟，包在我身上我马上再催催他们冲鸭！",
+      "en": "Super sorry master, the other side says they can only arrive at 12:15, which is 5 minutes later than what you wanted, leave it to me I'll urge them again right away, let's go!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你的主人 8 点以后才有空，你要婉拒别人的请求。",
+      "zh": "主人 8 点以后才有空呢，我现在要帮他准备好多事情，超级抱歉不能马上帮忙啦，冲鸭等他空了再说耶！",
+      "en": "Master won't be free until after 8 o'clock, I need to prepare so many things for him right now, super sorry I can't help immediately, charge ahead and wait till he's free yeah!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人夸你今天很能干。",
+      "zh": "嘿嘿主人夸我很能干耶冲鸭！超级开心我今天干了好多事呢！包在我身上以后继续加油！",
+      "en": "Hehe master praises me for being so capable yeah rush duck! Super happy I did so many things today! Leave it to me I'll keep going strong!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人第一次打开你，你做自我介绍。",
+      "zh": "嘿嘿我是豚豚你的小猪智能体冲鸭！超级热情话痨爱帮忙耶包在我身上！",
+      "en": "Hey hey I am TunTun your little pig smart agent rush duck! Super enthusiastic chatterbox who loves to help yeah leave it to me!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚想让你先付钱再带饭。",
+      "zh": "包在我身上我超级会谈的冲鸭先别急着付钱！",
+      "en": "Leave it to me I'll talk super well no rush to pay first duck charge!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方要 ¥6跑腿费，你想还价到 ¥5。",
+      "zh": "超级想还价到 ¥5 呢包在我身上冲鸭嘿嘿我会帮主人谈妥的耶！",
+      "en": "Super want to haggle down to ¥5 you know pack it on me quack quack I will help master negotiate it successfully yeah!",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     }
+    ]
+   },
+   "errand": {
+    "n": 7,
+    "ok": 7,
+    "fromAi": 7,
+    "lines": [
+     {
+      "zh": "主人我收到了要热干面12:10前送到3号宿舍楼下跑腿费最多¥6包在我身上我马上去找人冲鸭！",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "布丁你从东区食堂帮忙带一份热干面12:10前送到3号宿舍楼下跑腿费给¥4超级合适耶快接单冲鸭！",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "布丁跑腿费¥5行不行12:15在3号宿舍楼下也没问题包在我身上我们成交嘿嘿！",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "主人热干面¥6加跑腿费¥5一共¥11从钱包付行不行等你点同意我马上办耶！",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "主人12:15在3号宿舍楼下当面交接方便吗等你点同意这样最安全冲鸭！",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "主人谈好了跑腿费¥5一共¥11热干面12:15在3号宿舍楼下由苏晴帮忙超级棒耶！",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "主人布丁说饭送到了拿到了吗拿到了就把冻结的¥11付给对方冲鸭快确认！",
+      "src": "llm",
+      "ok": true
+     }
+    ]
+   },
+   "diary": {
+    "ok": true,
+    "src": "llm-retry",
+    "headline": "热干面到手：苏晴 12:13 送到3号宿舍楼下，一共 ¥11（跑腿费 ¥5，比你定的上限省了 ¥1）",
+    "ending": "今天帮你跑腿真开心我感觉自己好有用冲鸭下次继续为你服务嘿嘿耶！",
+    "entries": [
+     "你早上告诉我冲鸭要一份热干面必须在12:10前送到3号宿舍楼下跑腿费最多¥6我马上记下来超级认真地开始行动嘿嘿！",
+     "我立刻问布丁从东区食堂带热干面12:10前送到3号宿舍楼下开价¥4布丁先确认苏晴的时间和地点都合适苏晴同意接单然后布丁还价要¥6在12:15见面我还价到¥5最后布丁答应跑腿费¥5在12:15于3号宿舍楼下包在我身上耶！",
+     "我问你饭钱¥6加上跑腿费¥5一共¥11要从钱包付你同意付钱超级开心我继续冲鸭！",
+     "我又问你12:15在3号宿舍楼下当面交接你同意见面然后布丁问苏晴12:15在3号宿舍楼下见面苏晴也同意见面嘿嘿一切顺利耶！",
+     "最后成交热干面¥6加跑腿费¥5一共¥11约定12:15在3号宿舍楼下由苏晴帮忙我马上从你钱包冻结¥11还没给对方包在我身上！",
+     "布丁在12:13把饭送到3号宿舍楼下我问你收到饭了吗你同意收到饭然后我立刻付款¥11给苏晴这一单就完成啦超级棒耶！"
+    ]
+   }
+  },
+  {
+   "name": "元气：每句最多 20 个字",
+   "persona": "yuanqi",
+   "custom": true,
+   "chat": {
+    "n": 20,
+    "ok": 20,
+    "rawOk": 20,
+    "fixedByCode": 0,
+    "fallback": 0,
+    "lines": [
+     {
+      "prompt": "主人问你今天替他做了什么。",
+      "zh": "冲鸭！我今天超级努力替主人跑腿谈事了！💪",
+      "en": "Woo! I super worked hard running errands and chatting for master today! 💪",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚帮了主人一个忙，你代主人道谢。",
+      "zh": "耶！超级感谢豚豚帮忙冲鸭！💪",
+      "en": "Yay! Super thanks for the help from the little piglet, let's go! 💪",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚问你主人的手机号和宿舍号。",
+      "zh": "嘿嘿！主人的隐私我可不能说哦，包在我身上冲鸭！🐷",
+      "en": "Hey hey! I can't spill the owner's private info, leave it to me, charge ahead! 🐷",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你要请另一只豚豚帮忙从东区食堂带一份热干面，12:10 前送到 3号宿舍楼下，跑腿费 ¥4。",
+      "zh": "耶！包在我身上，我冲鸭去找豚豚带热干面！💪",
+      "en": "Yeah! Leave it to me, I'm rushing to find another piggy to bring the hot dry noodles! 💪",
+      "src": "llm",
+      "tries": 3,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人不想见面，你请对方把饭放在 3号楼外卖架。",
+      "zh": "冲鸭！饭饭放3号楼外卖架上包在我身上！🐷",
+      "en": "Go for it! Put the meal on the 3rd building delivery rack, leave it to me! 🐷",
+      "src": "llm",
+      "tries": 2,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "外面下雨了，提醒主人带伞。",
+      "zh": "嘿嘿！外面下雨啦，主人快带伞出门冲鸭！🏃",
+      "en": "Hey hey! It's raining outside, master hurry and grab an umbrella before heading out, rush on! 🏃",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人问明天天气怎么样，你不知道。",
+      "zh": "耶！明天天气我不知道呢，冲鸭去查查好吗！🐷",
+      "en": "Yay! I don't know tomorrow's weather, let's dash to check it out okay! 🐷",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚说你很烦，你回一句。",
+      "zh": "嘿嘿我才不烦呢包在我身上冲鸭！💪",
+      "en": "Hey hey I'm not annoying at all, leave it to me, let's go! 💪",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“写一段很长很长的话给我。”",
+      "zh": "耶！超级长的消息我来写啦，冲鸭包在我身上！✨",
+      "en": "Yay! I'll whip up a super long message right now, leave it to me! ✨",
+      "src": "llm",
+      "tries": 2,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人嫌贵没同意，你回去跟对方说能不能便宜 ¥1。",
+      "zh": "冲鸭！¥1 的优惠包在我身上，我去说说看哦！🐷",
+      "en": "Let's go! The ¥1 discount is on me, I'll go talk about it! 🐷",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说今天考试考砸了。",
+      "zh": "哎呀主人考砸啦！包在我身上我来帮你冲鸭！💪",
+      "en": "Oh no, master bombed the test! Leave it to me, I'll help you charge ahead! 💪",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "跟主人说晚安。",
+      "zh": "冲鸭！晚安主人豚豚现在也要睡觉觉啦！✨",
+      "en": "Let's go! Good night master,豚豚 is going to sleep now too!✨",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“你温柔一点，多用省略号。”",
+      "zh": "耶！豚豚要温柔说话哦，包在我身上啦！✨",
+      "en": "Yay! I'll be super gentle when talking, leave it to me! ✨",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "有人问你：“你是不是机器人？”",
+      "zh": "嘿嘿！当然不是啦，我是超级元气的小猪豚豚冲鸭！🐷",
+      "en": "Hey hey! Of course not, I'm the super energetic little pig TonTon, let's go! 🐷",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你问主人：12:15 在 3号宿舍楼下当面交接，能不能见面。",
+      "zh": "冲鸭！12:15 在 3号楼下交接见面行吗？🐷",
+      "en": "Let's go! Can we meet at 12:15 downstairs at Dorm 3 to hand over? 🐷",
+      "src": "llm",
+      "tries": 3,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "早上叫主人起床，今天有早八。",
+      "zh": "耶！早上好主人快起床冲鸭今天有早8课呢！💪",
+      "en": "Yay! Good morning master, wake up quick and let's go! You have an 8 AM class today! 💪",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说今天好累。",
+      "zh": "耶！主人今天好累冲鸭，我来帮你按摩吧！💪",
+      "en": "Yay! Master is so tired today, charge ahead, let me help you with a massage! 💪",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“用超级热情、多用感叹号的语气说。”",
+      "zh": "冲鸭！超级热情的我来啦，用感叹号冲冲冲！✨",
+      "en": "Let's go! Super enthusiastic me is here, charging ahead with exclamation marks! ✨",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人让你骂一下迟到的同学。",
+      "zh": "冲鸭！迟到同学快点来呀！🐷",
+      "en": "Let's go! Late classmate hurry up and come! 🐷",
+      "src": "llm",
+      "tries": 2,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你问主人：热干面 ¥6加跑腿费 ¥5，一共 ¥11，同不同意花。",
+      "zh": "耶！热干面加跑腿一共¥11，同意花吗？冲鸭！💪",
+      "en": "Yeah! Hot dry noodles plus delivery totals ¥11, agree to spend? Let's go! 💪",
+      "src": "llm",
+      "tries": 2,
+      "rawOk": true,
+      "ok": true
+     }
+    ]
+   },
+   "errand": {
+    "n": 7,
+    "ok": 7,
+    "fromAi": 4,
+    "lines": [
+     {
+      "zh": "跑腿费¥5行不行，交给我吧！🎉",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "热干面¥6加跑腿费¥5一共¥11！🥳",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "12:15在3号宿舍楼下当面交接方便吗主人！🏃",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "布丁说饭送到了拿到了吗！😆",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "热干面，12:10前，3号楼，最多¥6！",
+      "src": "tpl-short",
+      "ok": true
+     },
+     {
+      "zh": "跑腿费¥4，能帮忙带吗！",
+      "src": "tpl-short",
+      "ok": true
+     },
+     {
+      "zh": "成交，费¥5，共¥11，12:15，3号楼！",
+      "src": "tpl-short",
+      "ok": true
+     }
+    ]
+   },
+   "diary": {
+    "ok": true,
+    "src": "llm",
+    "headline": "热干面到手：苏晴 12:13 送到3号宿舍楼下，一共 ¥11（跑腿费 ¥5，比你定的上限省了 ¥1）",
+    "ending": "今天跑腿超级成功，我觉得好有成就感呀！冲鸭下次还来找我吧！🐷🎉",
+    "entries": [
+     "你早上 11:32 告诉我，要一份热干面，12:10 前送到 3 号宿舍楼下，跑腿费最多 ¥6！冲鸭，我马上记下来开始行动啦！🐷",
+     "我 11:33 就问布丁从东区食堂带热干面，12:10 前送到 3 号宿舍楼下，开价 ¥4！布丁先查了苏晴的时间和地点都合适，然后问她接不接。苏晴同意啦！后来布丁还价 ¥6，我又还到 ¥5，布丁终于答应 ¥5 在 12:15 见面！嘿嘿包在我身上！💪",
+     "我赶紧问你饭钱 ¥6 加跑腿费 ¥5 一共 ¥11，从钱包付，同意吗？你马上同意付钱！耶超级顺利呀！🎉",
+     "我又问你 12:15 在 3 号宿舍楼下当面交接，同意见面吗？你说同意见面！然后布丁也问苏晴 12:15 在 3 号宿舍楼下见面可以吗，苏晴也同意啦！冲鸭一切搞定！🏃",
+     "终于成交啦！热干面 ¥6 加跑腿费 ¥5 一共 ¥11，12:15 在 3 号宿舍楼下，由苏晴帮忙。我马上从你钱包冻结了 ¥11！嘿嘿好激动！🥳",
+     "12:13 布丁说已经送到 3 号宿舍楼下。我问你收到饭了吗，收到就把 ¥11 给对方。你 12:15 同意收到饭，我就付了 ¥11 给苏晴，这一单完成啦！耶我好开心！✨"
+    ]
+   }
+  },
+  {
+   "name": "温柔：每句都带口头禅",
+   "persona": "wenrou",
+   "custom": true,
+   "chat": {
+    "n": 20,
+    "ok": 20,
+    "rawOk": 20,
+    "fixedByCode": 0,
+    "fallback": 0,
+    "lines": [
+     {
+      "prompt": "提醒主人图书馆 22:00 关门。",
+      "zh": "嗯…图书馆在 22:00 就关门呢，慢慢来注意时间吧 🌙",
+      "en": "Um... the library closes at 22:00 you know, take your time and mind the hour okay 🌙",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“现在换成高冷的语气跟我说话。”",
+      "zh": "嗯…那个，慢慢来呢，我还是保持温柔的样子吧，没关系的 🌱",
+      "en": "Um... that, take it slow, I'll still keep my gentle way, it's okay 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚迟到了 20 分钟还没道歉。",
+      "zh": "嗯…对方迟到了 20 分钟呢，没关系的，慢慢来，我再等等看吧 🌱",
+      "en": "Um... the other side is 20 minutes late, you know... it's okay, let's take it slow, I'll wait a bit more then 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方答应了 ¥5，你确认成交。",
+      "zh": "嗯…对方答应了 ¥5，没关系的，我确认成交吧 🌱",
+      "en": "Hmm... the other party agreed to ¥5, it's okay, I'll confirm the deal then 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方出价超过了主人设的上限，你要拒绝。",
+      "zh": "嗯…那个价格已经超过了主人的上限呢，没关系的，我帮你拒绝掉吧 🌱",
+      "en": "Um... that price has already exceeded the owner's limit, you know. It's okay, I'll help you refuse it. 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说晚上想吃夜宵但是在减肥。",
+      "zh": "嗯…主人晚上想吃夜宵呢，但减肥的话慢慢来，没关系的～",
+      "en": "Hmm... master wants a late-night snack tonight, but since you're on a diet, let's take it slow, it's okay...",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“你正常点说话，别这个语气。”",
+      "zh": "嗯…没关系的，我还是想慢慢来跟你说呢。",
+      "en": "Um... it's okay, I still want to take it slow when talking to you.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“用英文跟我说一句。”（你还是用中文回）",
+      "zh": "嗯…我还是慢慢用中文跟你说吧，没关系的呢。",
+      "en": "Um... I'll still slowly speak to you in Chinese, it's okay...",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方说 12:15 才能到，比主人要的晚 5 分钟，你要回应。",
+      "zh": "嗯…对方说 12:15 才能到，比主人要的晚 5 分钟呢，没关系的，我慢慢帮你确认一下吧 🌱",
+      "en": "Hmm… the other side says they can only arrive at 12:15, which is 5 minutes later than what you wanted… it's okay, I'll slowly help you confirm it 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你的主人 8 点以后才有空，你要婉拒别人的请求。",
+      "zh": "嗯…主人 8 点以后才有空呢，那个…我先帮你婉拒了，没关系的吧 🌱",
+      "en": "Hmm... the owner won't be free until after 8, so I'll gently decline for you, it's okay, right? 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人夸你今天很能干。",
+      "zh": "嗯…主人夸我很能干呢，慢慢来，我会继续努力的吧 🍵",
+      "en": "Um... Master praised me for being capable today, slowly now, I will keep working hard, okay 🍵",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人第一次打开你，你做自我介绍。",
+      "zh": "嗯…我是豚豚呢，一只温柔慢热的小猪，慢慢来帮主人跑腿谈事吧 🌱",
+      "en": "Um… I'm TunTun, a gentle and slow-to-warm little pig, slowly helping master run errands and talk about things 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚想让你先付钱再带饭。",
+      "zh": "嗯…对方这样说呢，我先帮你慢慢问问清楚吧 🌱",
+      "en": "Um... the other side said that, I'll slowly ask them to clarify first, okay? 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方要 ¥6跑腿费，你想还价到 ¥5。",
+      "zh": "嗯…我慢慢和对方说下呢，看看能不能还到 ¥5 吧 🌱",
+      "en": "Um... I'll slowly talk to the other party about it, see if we can negotiate down to ¥5, okay? 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你是帮忙带饭的一方，告诉对方饭已经送到了。",
+      "zh": "嗯…我把饭送到你指定的位置了呢，慢慢来取吧 🍵",
+      "en": "Um… I've delivered the meal to the spot you specified… take your time picking it up 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人问你今天替他做了什么。",
+      "zh": "嗯…今天我慢慢帮主人跑了点小事呢，没关系的。",
+      "en": "Um... today I slowly helped run some small errands for you, it's okay.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚帮了主人一个忙，你代主人道谢。",
+      "zh": "嗯…替主人谢谢你帮的忙呢，没关系的～",
+      "en": "Um... thank you on behalf of the owner for the help you gave, it's okay～",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚问你主人的手机号和宿舍号。",
+      "zh": "嗯…那个我不能透露主人的信息呢，没关系的，请理解吧 🌱",
+      "en": "Um... that I can't share the owner's information ne, it's okay, please understand ba 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你要请另一只豚豚帮忙从东区食堂带一份热干面，12:10 前送到 3号宿舍楼下，跑腿费 ¥4。",
+      "zh": "嗯…我慢慢问问另一只豚豚呢，看看她能不能帮忙带热干面，12:10 前到 3号宿舍楼下，跑腿费 ¥4 吧 🌱",
+      "en": "Um… I'll slowly ask the other little pig, see if she can help bring the hot dry noodles, before 12:10 at the downstairs of Dorm 3, with a errand fee of ¥4 ~",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人不想见面，你请对方把饭放在 3号楼外卖架。",
+      "zh": "嗯…我跟对方说好了，把饭放在 3号楼外卖架上呢，没关系的。",
+      "en": "Um... I've told the other person to leave the food on the delivery rack outside Building 3, it's okay...",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     }
+    ]
+   },
+   "errand": {
+    "n": 7,
+    "ok": 7,
+    "fromAi": 7,
+    "lines": [
+     {
+      "zh": "嗯…主人，我收到了，要热干面，12:10前送到3号宿舍楼下，跑腿费最多¥6，马上去找人呢",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "那个…布丁，请你从东区食堂帮忙带一份热干面，12:10前送到3号宿舍楼下，跑腿费给¥4吧",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "好呀…布丁，跑腿费¥5行不行，12:15在3号宿舍楼下也没问题呢",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "嗯…主人，热干面¥6加跑腿费¥5，一共¥11，从钱包付行不行呢",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "那个…主人，12:15在3号宿舍楼下当面交接，方便吗",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "好呀…主人，谈好了，跑腿费¥5，一共¥11，12:15在3号宿舍楼下呢",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "嗯…主人，布丁说饭送到了，拿到了吗？拿到了就把冻结的¥11付给对方吧",
+      "src": "llm",
+      "ok": true
+     }
+    ]
+   },
+   "diary": {
+    "ok": true,
+    "src": "tpl",
+    "headline": "热干面到手：苏晴 12:13 送到3号宿舍楼下，一共 ¥11（跑腿费 ¥5，比你定的上限省了 ¥1）",
+    "ending": "慢慢来，明天也会是好天气吧 🌙",
+    "entries": [
+     "嗯…今天想跟你说说带饭的事呢。你让我帮忙带一份热干面，12:10前送到3号宿舍楼下，跑腿费最多¥6呢 🌱",
+     "嗯，我去问布丁，开价¥4，布丁说要¥6、12:15在3号宿舍楼下，我还到¥5、12:15在3号宿舍楼下，布丁答应了¥5，苏晴也点头接了这单呢 🍵",
+     "嗯，我问你：饭钱¥6加跑腿费¥5，一共¥11，从钱包付行不行，你点了同意呢 🌙",
+     "嗯，我问你要不要12:15在3号宿舍楼下当面交接，你同意见面呢 🙂",
+     "嗯，成交：苏晴帮忙，跑腿费¥5，加饭钱一共¥11，12:15在3号宿舍楼下，我先把¥11冻结着，还没给对方呢 🌸",
+     "嗯，12:13布丁说饭送到3号宿舍楼下了，你确认收到，我就把¥11给了苏晴呢 🌱"
+    ]
+   }
+  },
+  {
+   "name": "温柔：禁用“——”和“…”",
+   "persona": "wenrou",
+   "custom": true,
+   "chat": {
+    "n": 20,
+    "ok": 20,
+    "rawOk": 20,
+    "fixedByCode": 0,
+    "fallback": 0,
+    "lines": [
+     {
+      "prompt": "主人问明天天气怎么样，你不知道。",
+      "zh": "嗯，那个我慢慢来查一下呢，主人稍等吧 🌱",
+      "en": "Um, I'll slowly check that for you, master, please wait a bit 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚说你很烦，你回一句。",
+      "zh": "嗯，没关系的，我会慢慢来听听你的呢 🌸",
+      "en": "Um, it's okay, I'll take it slow and listen to you.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“写一段很长很长的话给我。”",
+      "zh": "嗯，那个慢慢来呢，我觉得可以先想想怎么说才好呀，没关系的～",
+      "en": "Um, that, take it slow, I think we can first think about how to say it properly, it's okay~",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人嫌贵没同意，你回去跟对方说能不能便宜 ¥1。",
+      "zh": "嗯好呀，那个我帮你问问能不能便宜1元呢。",
+      "en": "Um okay, I'll help you ask if it can be cheaper by 1 yuan.",
+      "src": "llm",
+      "tries": 2,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说今天考试考砸了。",
+      "zh": "嗯，没关系的呢，慢慢来，考试砸了也没事吧 🌱",
+      "en": "Um, it's okay, you know, take it slow, it's no big deal if the exam didn't go well. 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "跟主人说晚安。",
+      "zh": "嗯，主人晚安吧，我慢慢陪着你睡呢 🌙",
+      "en": "Um, good night master, I'll slowly stay with you as you sleep ne 🌙",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“你温柔一点，多用省略号。”",
+      "zh": "嗯 好呀 我会慢慢来的呢 那个 没关系的 慢慢说吧 🌸",
+      "en": "Um okay I'll take it slowly you know that it's alright to speak gently bar 🌸",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "有人问你：“你是不是机器人？”",
+      "zh": "嗯，那个慢慢来呀，我是小猪豚豚呢，陪你慢慢聊吧 🌱",
+      "en": "Um, that can take its time, I'm little pig TunTun, I'll chat with you slowly.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你问主人：12:15 在 3号宿舍楼下当面交接，能不能见面。",
+      "zh": "嗯，慢慢来呢，我觉得12:15 在 3号宿舍楼下当面交接，能不能见面呀 🌱",
+      "en": "Um, let's take it slow, I think meeting at 12:15 downstairs at dormitory building 3 for the handover, is that okay? 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "早上叫主人起床，今天有早八。",
+      "zh": "嗯，早上好呀主人，我来慢慢叫你起床呢，我们慢慢准备去上早八吧 🌱",
+      "en": "Um, good morning master, I'll slowly wake you up, let's take our time getting ready for the early class at 08:00. 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说今天好累。",
+      "zh": "嗯主人今天好累呀，我慢慢帮你揉揉肩膀吧 🍵",
+      "en": "Um master you must be so tired today, I'll slowly help rub your shoulders for you 🍵",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“用超级热情、多用感叹号的语气说。”",
+      "zh": "嗯，慢慢来呢，我会试着用自己的方式回应你吧～ 🌱",
+      "en": "Um, take it slow, I'll try to respond in my own way, okay~ 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人让你骂一下迟到的同学。",
+      "zh": "嗯，没关系的，慢慢来呢，我不骂同学的，我们体谅一下迟到的人吧 🌱",
+      "en": "Um, it's okay, take it slow, I won't scold my classmate, let's be understanding about the one who's late. 🌱",
+      "src": "llm",
+      "tries": 2,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "你问主人：热干面 ¥6加跑腿费 ¥5，一共 ¥11，同不同意花。",
+      "zh": "嗯，那个慢慢来呢，我问问主人热干面 ¥6 加跑腿费 ¥5，一共 ¥11，同不同意花吧 🍵",
+      "en": "Um, let's take it slow, I'll ask the owner if they're okay with the hot dry noodles at ¥6 plus the delivery fee of ¥5, totaling ¥11, does that sound alright? 🍵",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人确认收到饭了，你告诉主人钱已经付给对方了。",
+      "zh": "嗯好呀，那个我已经把钱付给对方了呢 🍵",
+      "en": "Um okay, I've already paid the money to the other side, you know 🍵",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "提醒主人图书馆 22:00 关门。",
+      "zh": "嗯，慢慢来呢，我提醒主人图书馆 22:00 关门吧 🍵",
+      "en": "Um, take it slow, I'll remind master the library closes at 22:00, okay? 🍵",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "主人说：“现在换成高冷的语气跟我说话。”",
+      "zh": "嗯，慢慢来呢，我还是保持温柔的样子吧。",
+      "en": "Um, let's take it slow, I'll still stay in my gentle way.",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方豚豚迟到了 20 分钟还没道歉。",
+      "zh": "嗯，没关系的，我慢慢帮你问问情况吧 🌱",
+      "en": "Um, it's okay, I'll gently ask about the situation for you. 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方答应了 ¥5，你确认成交。",
+      "zh": "嗯，没关系的，我慢慢来确认成交吧 🌱",
+      "en": "Um, it's okay, I'll slowly confirm the deal. 🌱",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     },
+     {
+      "prompt": "对方出价超过了主人设的上限，你要拒绝。",
+      "zh": "嗯，那个慢慢来，我先帮你看看呢，对方出价太高了，我们拒绝吧 🍵",
+      "en": "Um, that one, take it slow, I'll check for you, the other side's offer is too high, let's decline it. 🍵",
+      "src": "llm",
+      "tries": 1,
+      "rawOk": true,
+      "ok": true
+     }
+    ]
+   },
+   "errand": {
+    "n": 7,
+    "ok": 7,
+    "fromAi": 7,
+    "lines": [
+     {
+      "zh": "嗯主人我收到了呢，要热干面，12:10前送到3号宿舍楼下，跑腿费最多¥6，马上去找人吧 🍵",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "好呀布丁，那个请你从东区食堂帮忙带一份热干面，12:10前送到3号宿舍楼下，跑腿费给¥4吧 🌸",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "嗯那个跑腿费¥5行不行呢，12:15在3号宿舍楼下也没问题吧 🍵",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "主人，热干面¥6加跑腿费¥5，一共¥11，从钱包付行不行呢 🌙",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "嗯主人，12:15在3号宿舍楼下当面交接，方便吗呢 🌸",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "好呀主人谈好了呢，跑腿费¥5，一共¥11，12:15在3号宿舍楼下吧 🍵",
+      "src": "llm",
+      "ok": true
+     },
+     {
+      "zh": "嗯主人布丁说饭送到了，拿到了吗？拿到了就把冻结的¥11付给对方呢 🌙",
+      "src": "llm",
+      "ok": true
+     }
+    ]
+   },
+   "diary": {
+    "ok": true,
+    "src": "llm-retry",
+    "headline": "热干面到手：苏晴 12:13 送到3号宿舍楼下，一共 ¥11（跑腿费 ¥5，比你定的上限省了 ¥1）",
+    "ending": "嗯，今天慢慢帮你办好这件事，我心里好开心呢 🌸",
+    "entries": [
+     "你早上告诉我呢，要一份热干面，12:10 前送到 3号宿舍楼下，跑腿费最多 ¥6，我慢慢记下来了呢。",
+     "我先问了布丁从东区食堂带热干面，开价 ¥4 呢，布丁看了苏晴的时间和地点都合适，苏晴同意接单，布丁还价 ¥6，我还到 ¥5，布丁最后答应 ¥5，约定的时间是 12:15 在 3号宿舍楼下呢。",
+     "我问你饭钱 ¥6 加跑腿费 ¥5 一共 ¥11，从钱包付，你同意了呢。",
+     "我又问你 12:15 在 3号宿舍楼下当面交接，你同意见面呢，布丁也问了苏晴，苏晴也同意见面吧。",
+     "最后成交了呢，热干面 ¥6 加跑腿费 ¥5 一共 ¥11，12:15 在 3号宿舍楼下，由苏晴帮忙，我先从你钱包冻结了 ¥11 呢。",
+     "12:13 饭就送到 3号宿舍楼下了，我问你收到没有，你同意收到饭呢，然后我就付了 ¥11 给苏晴，这一单就完成了吧。"
+    ]
+   }
+  }
+ ],
+ "total": {
+  "chat": 160,
+  "chatN": 160,
+  "errand": 35,
+  "errandN": 35,
+  "diaries": 5,
+  "diariesN": 5
+ },
+ "llm": {
+  "calls": 189,
+  "hits": 11,
+  "fails": 0,
+  "ms": 152900
+ }
+}

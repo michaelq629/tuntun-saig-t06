@@ -68,6 +68,7 @@ function cnNum(s) {
   return n + cur;
 }
 const CNN = '[零〇一二两三四五六七八九十百]+';
+const YUAN = '¥';
 const ALIASES_ZH = { dorm3: ['3号宿舍楼', '3号楼下', '3号楼楼下', '三号宿舍楼下', '三号楼下', '3号楼', '三号楼'], dorm3_rack: ['外卖架'], teachA: ['A座'], east_canteen: ['东食堂'], west_canteen: ['二食堂', '西苑食堂'], snack_street: ['后街', '小吃街'], dorm7: ['7号楼'], library: [], south_gate: [], field: [] };
 const ALIASES_EN = { dorm3: ['Dorm 3'], dorm3_rack: ['delivery rack'], teachA: ['Building A'], east_canteen: [], west_canteen: ['West Garden Canteen', 'Canteen 2'], snack_street: ['Back Street'], dorm7: ['Dorm 7'], library: ['library'], south_gate: ['South Gate'], field: ['sports field'] };
 const PL_ZH = Object.entries(PLACES).flatMap(([k, p]) => [[k, p.zh], ...(ALIASES_ZH[k] || []).map((a) => [k, a])]).sort((a, b) => b[1].length - a[1].length);
@@ -102,9 +103,11 @@ export function extract(text, lang = 'zh') {
       const H = cnNum(h); let M = 0; if (tail === '半') M = 30; else if (mm) M = cnNum(mm);
       if (!Number.isNaN(H) && !Number.isNaN(M)) out.times.push(toHHMM(H * 60 + M)); return '⏱';
     });
-    for (const m of s.matchAll(/(\d+|[零一二两三四五六七八九十]+)\s*(元|块钱|块|人民币)|[¥￥]\s*\d+/g)) out.badUnits.push(m[0]);
-    for (const m of s.matchAll(/(\d+(?:\.\d+)?)\s*(积分|分钟|分|轮|次|位|个|份|杯|碗|只|号)?/g)) { if (m[2] === '号') continue; out.nums.push({ v: Number(m[1]), unit: m[2] || '', raw: m[0] }); }
-    for (const m of s.matchAll(new RegExp(`(${CNN})\\s*(积分|分钟|轮|次|位)`, 'g'))) out.nums.push({ v: cnNum(m[1]), unit: m[2], raw: m[0] });
+    for (const m of s.matchAll(/积分|美元|\$\s*\d+|USD/g)) out.badUnits.push(m[0]);
+    s = s.replace(/[¥￥]\s*(\d+)|(\d+)\s*(?:元|块钱|块(?!儿))/g, (raw, a, b) => { out.nums.push({ v: Number(a ?? b), unit: YUAN, raw }); return '₪'; });
+    s = s.replace(new RegExp(`(${CNN})\\s*(?:元|块钱|块(?!儿))`, 'g'), (raw, n) => { out.nums.push({ v: cnNum(n), unit: YUAN, raw }); return '₪'; });
+    for (const m of s.matchAll(/(\d+(?:\.\d+)?)\s*(分钟|轮|次|位|个|份|杯|碗|只|号)?/g)) { if (m[2] === '号') continue; out.nums.push({ v: Number(m[1]), unit: m[2] || '', raw: m[0] }); }
+    for (const m of s.matchAll(new RegExp(`(${CNN})\\s*(分钟|轮|次|位)`, 'g'))) out.nums.push({ v: cnNum(m[1]), unit: m[2], raw: m[0] });
     out.yes = decisionWords.zh.yes.test(text); out.no = decisionWords.zh.no.test(text);
   } else {
     for (const [k, p] of Object.entries(PEOPLE)) for (const n of [p.en, p.tuntun.en]) if (s.includes(n)) { out.persons.push(k); s = s.split(n).join('@'); }
@@ -113,8 +116,9 @@ export function extract(text, lang = 'zh') {
     for (const [k, f] of Object.entries(FOODS)) { const re = new RegExp(f.en.replace(/-/g, '[- ]?'), 'gi'); if (re.test(s) || (k === 'doupi' && /doupi/i.test(s))) { out.foods.push(k); s = s.replace(re, '§').replace(/doupi/gi, '§'); } }
     for (const f of OTHER_FOODS_EN) if (new RegExp(`\\b${f}`, 'i').test(s)) out.unknownFoods.push(f);
     s = s.replace(/\b(\d{1,2}):(\d{2})\s*(a\.?m\.?|p\.?m\.?)?/gi, (_, h, m, ap) => { let H = Number(h); if (ap && /p/i.test(ap) && H < 12) H += 12; out.times.push(toHHMM(H * 60 + Number(m))); return 'T'; });
-    for (const m of s.matchAll(/(\d+)\s*(yuan|RMB|dollars?|bucks?)\b|[¥$]\s*\d+/gi)) out.badUnits.push(m[0]);
-    for (const m of s.matchAll(/(\d+(?:\.\d+)?)\s*(points?|pts?|minutes?|mins?|rounds?|times?)?/gi)) out.nums.push({ v: Number(m[1]), unit: (m[2] || '').toLowerCase(), raw: m[0] });
+    for (const m of s.matchAll(/\d+\s*(?:points?|pts?|dollars?|bucks?)\b|\bpts\b|\$\s*\d+|\bUSD\b/gi)) out.badUnits.push(m[0]);
+    s = s.replace(/[¥￥]\s*(\d+)|(\d+)\s*(?:yuan|RMB|CNY)\b/gi, (raw, a, b) => { out.nums.push({ v: Number(a ?? b), unit: YUAN, raw }); return '₪'; });
+    for (const m of s.matchAll(/(\d+(?:\.\d+)?)\s*(minutes?|mins?|rounds?|times?)?/gi)) out.nums.push({ v: Number(m[1]), unit: (m[2] || '').toLowerCase(), raw: m[0] });
     out.yes = decisionWords.en.yes.test(text); out.no = decisionWords.en.no.test(text);
   }
   out.persons = [...new Set(out.persons)]; out.places = [...new Set(out.places)]; out.foods = [...new Set(out.foods)];
@@ -137,7 +141,7 @@ export function checkDiary(diary, log, cast, lang = 'zh') {
   const covered = new Set();
 
   const all = ev.map((e) => e.id);
-  const pieces = [...(diary.entries || []).map((x, i) => ({ ...x, idx: i })), ...(diary.ending ? [{ ...diary.ending, refs: diary.ending.refs?.length ? diary.ending.refs : all, idx: 'end', global: true }] : []), ...(diary.title ? [{ ...diary.title, refs: all, idx: 'title', global: true }] : [])];
+  const pieces = [...(diary.entries || []).map((x, i) => ({ ...x, idx: i })), ...(diary.ending ? [{ ...diary.ending, refs: diary.ending.refs?.length ? diary.ending.refs : all, idx: 'end', global: true }] : []), ...(diary.title ? [{ ...diary.title, refs: all, idx: 'title', global: true }] : []), ...(diary.headline ? [{ ...diary.headline, refs: all, idx: 'headline', global: true }] : [])];
   for (const p of pieces) {
     const text = p[lang] || '';
     const x = extract(text, lang);
@@ -156,7 +160,7 @@ export function checkDiary(diary, log, cast, lang = 'zh') {
       if (isCount) { if (!derived.has(n.v) && !allNums.has(n.v)) flag(invented, n.raw, 'count not in log'); continue; }
       if (rNums.has(n.v) || (!n.unit && derived.has(n.v))) continue;
       if (allNums.has(n.v)) flag(wrong, n.raw, 'number belongs to another step');
-      else if (derived.has(n.v) && /积分|分|point|pt/.test(n.unit)) continue;
+      else if (derived.has(n.v) && n.unit === YUAN) continue;
       else flag(invented, n.raw, 'number not in log');
     }
     for (const t of x.times) { if (rTimes.has(t)) continue; if (allTimes.has(t)) flag(wrong, t, 'time belongs to another step'); else flag(invented, t, 'time not in log'); }
@@ -166,14 +170,14 @@ export function checkDiary(diary, log, cast, lang = 'zh') {
     for (const f of x.unknownFoods) flag(invented, f, 'unknown food');
     for (const pr of x.persons) if (!castPersons.has(pr)) flag(invented, pr, 'person not in this story');
     for (const nm of x.unknownNames) flag(invented, nm, 'unknown name');
-    for (const u of x.badUnits) flag(wrong, u, 'real-money unit (must be points)');
+    for (const u of x.badUnits) flag(wrong, u, 'wrong money unit (must be ¥)');
 
     if (deal && (deal.seq >= lo - 1 && deal.seq <= hi + 1 || where === 'end' || where === 'title')) {
       for (const sent of text.split(/[。！？!?\n]|(?<=\.)\s/)) {
         if (!/成交|谈妥|说定|敲定|最后定|最终|deal was|settled|agreed on|final/i.test(sent)) continue;
         const sx = extract(sent, lang);
         const okN = new Set([deal.data.fee, deal.data.total, deal.data.foodPrice]);
-        for (const n of sx.nums) if (/积分|point|pt/.test(n.unit) && !okN.has(n.v) && !derived.has(n.v)) flag(wrong, n.raw, 'deal sentence has a non-deal number');
+        for (const n of sx.nums) if (n.unit === YUAN && !okN.has(n.v) && !derived.has(n.v)) flag(wrong, n.raw, 'deal sentence has a non-deal number');
         for (const t of sx.times) if (t !== deal.data.time && !rTimes.has(t)) flag(wrong, t, 'deal sentence has a non-deal time');
       }
     }
@@ -184,7 +188,7 @@ export function checkDiary(diary, log, cast, lang = 'zh') {
       if (e.data.decision === 'no' && !x.no) flag(wrong, `${e.data.kind}:no`, 'owner said no but text does not say so');
     }
 
-    for (const kf of keys) {
+    for (const kf of p.global ? [] : keys) {
       const e = byId[kf.ev];
       if (e.seq < lo - 1 || e.seq > hi + 1) continue;
       const hit =

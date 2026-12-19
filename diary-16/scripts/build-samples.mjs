@@ -40,7 +40,7 @@ for (const p of PLAN) {
   fs.writeFileSync(path.join(out, `diary-${p.id}.json`), JSON.stringify(s, null, 1));
   const md = [
     `# 豚豚日记样例 ${p.id}：${sc.title.zh}`, '',
-    `> ${sc.date} · 我的豚豚：${cast.me.tuntun.zh}（${p.mePersona}）· 主人：${cast.me.owner.zh} · 全部人物虚构，只用虚拟积分。豚豚形象为本题原创示意，仅用于本题，不得另作商用。`, '',
+    `> ${sc.date} · 我的豚豚：${cast.me.tuntun.zh}（${p.mePersona}）· 主人：${cast.me.owner.zh} · 全部人物虚构，钱包为演示余额，不扣真钱。豚豚形象为本题原创示意，仅用于本题，不得另作商用。`, '',
     `## ${r.diary.title.zh}`, '',
     ...r.diary.entries.map((e) => `- **${e.at || ''}** ${e.zh}  \n  <sub>引用事件 ${e.refs.join(', ')}</sub>`), '',
     r.diary.ending?.zh || '', '',

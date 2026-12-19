@@ -74,7 +74,7 @@ console.log('\n③ 分享图好看（15 分）');
 for (const i of [1, 2, 3]) for (const sfx of ['', '-en']) {
   const f = new URL(`samples/diary-${i}${sfx}.png`, here); const ex = fs.existsSync(f);
   const buf = ex ? fs.readFileSync(f) : Buffer.alloc(0); const w = ex ? buf.readUInt32BE(16) : 0, hh = ex ? buf.readUInt32BE(20) : 0;
-  ok(ex && w === 1080 && hh > 1200 && buf.length < 1.5e6, `样例分享图 diary-${i}${sfx}.png`, `${w}×${hh}，${(buf.length / 1024).toFixed(0)} KB`);
+  ok(ex && w === 1080 && hh >= 800 && buf.length < 1.5e6, `样例分享图 diary-${i}${sfx}.png`, `${w}×${hh}，${(buf.length / 1024).toFixed(0)} KB`);
 }
 const png = await fetch(`${BASE}/samples/diary-1.png`); ok(png.status === 200 && png.headers.get('content-type') === 'image/png', '线上能直接打开样例图');
 

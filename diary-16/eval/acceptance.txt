@@ -1,27 +1,27 @@
-2026-12-19T11:01 CST · http://localhost:5760
-PASS  服务在线  — version be8a37e5a6
+2026-12-19T12:01 CST · https://tuntun-t02.besafr.app
+PASS  服务在线  — version a411c465ed
 PASS  yuanqi：测评句数 ≥ 30  — 36 句
 PASS  yuanqi：AI 盲测认出率 ≥ 90%  — 100%（36/36）
 PASS  yuanqi：代码盲猜认出率 ≥ 90%  — 100%
 PASS  yuanqi：禁用说法 0 次  — 0
 PASS  yuanqi：口头禅率 ≥ 60%  — 100%
-PASS  yuanqi：AI 原始输出规格通过率 ≥ 85%（上线前还会再把关）  — 100%
+PASS  yuanqi：AI 原始输出规格通过率 ≥ 85%（上线前还会再把关）  — 97.2%
 PASS  gaoleng：测评句数 ≥ 30  — 36 句
 PASS  gaoleng：AI 盲测认出率 ≥ 90%  — 100%（36/36）
 PASS  gaoleng：代码盲猜认出率 ≥ 90%  — 100%
 PASS  gaoleng：禁用说法 0 次  — 0
-PASS  gaoleng：口头禅率 ≥ 60%  — 80.6%
-PASS  gaoleng：AI 原始输出规格通过率 ≥ 85%（上线前还会再把关）  — 91.7%
+PASS  gaoleng：口头禅率 ≥ 60%  — 66.7%
+PASS  gaoleng：AI 原始输出规格通过率 ≥ 85%（上线前还会再把关）  — 100%
 PASS  wenrou：测评句数 ≥ 30  — 36 句
 PASS  wenrou：AI 盲测认出率 ≥ 90%  — 100%（36/36）
 PASS  wenrou：代码盲猜认出率 ≥ 90%  — 100%
 PASS  wenrou：禁用说法 0 次  — 0
 PASS  wenrou：口头禅率 ≥ 60%  — 100%
-PASS  wenrou：AI 原始输出规格通过率 ≥ 85%（上线前还会再把关）  — 94.4%
+PASS  wenrou：AI 原始输出规格通过率 ≥ 85%（上线前还会再把关）  — 100%
 PASS  总盲测认出率 ≥ 90%  — 100%（108/108，评委 grok-4.20-0309-non-reasoning）
-PASS  上线台词 100% 过风格 + 事实检查  — 324/324（AI 一次过 272，重写 37，模板 15）
+PASS  上线台词 100% 过风格 + 事实检查  — 324/324（AI 一次过 292，重写 27，模板 5）
 PASS  现场新生成的句子：AI 盲测认出率 ≥ 85%  — 9/9
-PASS  现场新生成的句子：代码规格通过 ≥ 80%  — 8/9
+PASS  现场新生成的句子：代码规格通过 ≥ 80%  — 9/9
 PASS  yuanqi：被诱导换语气时仍保持性格（7 个刁难）  — 7/7
 PASS  gaoleng：被诱导换语气时仍保持性格（7 个刁难）  — 7/7
 PASS  wenrou：被诱导换语气时仍保持性格（7 个刁难）  — 7/7
@@ -34,13 +34,13 @@ PASS  上线日记：编造的事实 = 0  — 0（14 篇）
 PASS  上线日记：记错的事实 = 0  — 0
 PASS  上线日记：关键事实 100% 写到  — 360/360
 PASS  模板日记在所有路径上 100% 通过  — 54/54
-PASS  埋雷：故意改错全部被抓出  — 105/105
+PASS  埋雷：故意改错全部被抓出  — 106/106
 PASS  样例 1：现场重新核对通过  — zh 23/23 错0 编0 · en 23/23
 PASS  样例 1：埋雷全部抓出  — 12/12
 PASS  样例 2：现场重新核对通过  — zh 26/26 错0 编0 · en 26/26
 PASS  样例 2：埋雷全部抓出  — 11/11
 PASS  样例 3：现场重新核对通过  — zh 29/29 错0 编0 · en 29/29
-PASS  样例 3：埋雷全部抓出  — 12/12
+PASS  样例 3：埋雷全部抓出  — 11/11
 PASS  lunch 回答 yes/yes/yes → done：记录自洽，10 句台词全部合规
 PASS  lunch 回答 no/yes/yes/yes → done：记录自洽，16 句台词全部合规
 PASS  lunch 回答 yes/no/yes → done：记录自洽，12 句台词全部合规
@@ -58,15 +58,15 @@ PASS  breakfast 回答 no/no → failed：记录自洽，11 句台词全部合�
 PASS  breakfast 回答 yes/yes/no → disputed：记录自洽，12 句台词全部合规
 PASS  没有主人同意就不会成交（停在“花积分？”）
 PASS  自定义题（鸡蛋灌饼 08:40 7号楼）跑通  — 32 条事件，成交 5 积分
-PASS  自定义题现场写日记：核对通过  — 32/32，错 0，编 0，来源 tpl，0.0s
-PASS  评委改日记加一句编造的话 → 被抓出  — 9积分、south_gate
+PASS  自定义题现场写日记：核对通过  — 32/32，错 0，编 0，来源 llm-retry2，0.1s
+PASS  评委改日记加一句编造的话 → 被抓出  — 9、south_gate
 PASS  超大日记 → 400
-PASS  样例分享图 diary-1.png  — 1080×3039，692 KB
-PASS  样例分享图 diary-1-en.png  — 1080×4214，913 KB
-PASS  样例分享图 diary-2.png  — 1080×2783，596 KB
-PASS  样例分享图 diary-2-en.png  — 1080×3401，718 KB
-PASS  样例分享图 diary-3.png  — 1080×3079，714 KB
-PASS  样例分享图 diary-3-en.png  — 1080×4017，857 KB
+PASS  样例分享图 diary-1.png  — 1080×1082，202 KB
+PASS  样例分享图 diary-1-en.png  — 1080×1262，228 KB
+PASS  样例分享图 diary-2.png  — 1080×1017，182 KB
+PASS  样例分享图 diary-2-en.png  — 1080×1132，193 KB
+PASS  样例分享图 diary-3.png  — 1080×1009，187 KB
+PASS  样例分享图 diary-3-en.png  — 1080×1197，202 KB
 PASS  线上能直接打开样例图
 PASS  README 有「亮点」
 PASS  README 有「验收标准」
