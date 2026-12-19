@@ -1,0 +1,927 @@
+{
+ "title": {
+  "zh": "新图测试 3（第三轮评完后并入训练池）",
+  "en": "Unseen test 3 (joined the training pool after round 3)"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成）的虚构人物，不是真实监控",
+  "en": "AI-generated fictional people (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "u001.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "pearl white porcelain全脸面具",
+   "en": "pearl white porcelain full-face mask"
+  },
+  {
+   "file": "u002.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "glossy black featureless全脸面具",
+   "en": "glossy black featureless full-face mask"
+  },
+  {
+   "file": "u003.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "gold metallic全脸面具",
+   "en": "gold metallic full-face mask"
+  },
+  {
+   "file": "u004.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "bone-white plaster全脸面具",
+   "en": "bone-white plaster full-face mask"
+  },
+  {
+   "file": "u005.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "olive green rubber全脸面具",
+   "en": "olive green rubber full-face mask"
+  },
+  {
+   "file": "u006.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "blue painted wooden全脸面具",
+   "en": "blue painted wooden full-face mask"
+  },
+  {
+   "file": "u007.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "炭灰兜帽罩脸（背影）",
+   "en": "a charcoal hood pulled fully over the face, seen from behind"
+  },
+  {
+   "file": "u008.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "黑兜帽罩脸·走远",
+   "en": "a black hood over the whole face, walking away from the camera"
+  },
+  {
+   "file": "u009.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "酒红头套+帽子+兜帽",
+   "en": "a maroon balaclava under a cap and a hood"
+  },
+  {
+   "file": "u010.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "黑头套+渔夫帽",
+   "en": "a black balaclava under a bucket hat"
+  },
+  {
+   "file": "u011.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "灰毛线头套+兜帽（侧面）",
+   "en": "a grey knitted balaclava with the hood up, side view"
+  },
+  {
+   "file": "u012.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "黑头套+鸭舌帽+围巾",
+   "en": "a black balaclava under a flat cap and a scarf"
+  },
+  {
+   "file": "u013.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "墨绿头套只有眼缝",
+   "en": "a dark green balaclava with only an eye slit"
+  },
+  {
+   "file": "u014.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "黑全脸面罩+兜帽+墨镜",
+   "en": "a black full-face mask with a hood and sunglasses over the eyes"
+  },
+  {
+   "file": "u015.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "米色头套+安全帽",
+   "en": "a beige balaclava under a hard hat"
+  },
+  {
+   "file": "u016.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "藏青兜帽收紧罩脸（侧面）",
+   "en": "a navy hood drawn tight over the face, side view"
+  },
+  {
+   "file": "u017.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "黑头套+黑棒球帽·路过",
+   "en": "a black balaclava and a black baseball cap, walking past"
+  },
+  {
+   "file": "u018.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "棕布裹住整个头和脸",
+   "en": "a brown cloth wrapped over the entire head and face"
+  },
+  {
+   "file": "u019.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "背着花被包的巨大包袱",
+   "en": "a gigantic bundle wrapped in a floral quilt on his back"
+  },
+  {
+   "file": "u020.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "头顶蓝油布大袋",
+   "en": "a huge blue tarp sack carried on his head"
+  },
+  {
+   "file": "u021.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "肩扛巨大一捆废纸板袋",
+   "en": "an enormous sack of recycled cardboard tied with string on his shoulder"
+  },
+  {
+   "file": "u022.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "比上身还大的白色米袋包",
+   "en": "an oversized bundle in a white rice sack bigger than his torso"
+  },
+  {
+   "file": "u023.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "双手抱棕毯包的大件",
+   "en": "a massive shapeless bundle wrapped in a brown blanket, held in both arms"
+  },
+  {
+   "file": "u024.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "背着绿网大袋",
+   "en": "a huge green net sack of plastic toys on his back"
+  },
+  {
+   "file": "u025.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "单肩扛撑满的大格子袋",
+   "en": "a giant plaid bag stuffed to bursting, carried on one shoulder"
+  },
+  {
+   "file": "u026.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "地上拖黑膜大袋",
+   "en": "a huge sack wrapped in black film dragged on the ground"
+  },
+  {
+   "file": "u027.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "肩扛塑料包的大布卷",
+   "en": "an enormous roll of fabric bundled in plastic on his shoulder"
+  },
+  {
+   "file": "u028.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "背上绑着一大捆被子",
+   "en": "a gigantic bundle of quilts strapped to his back"
+  },
+  {
+   "file": "u029.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "背着布包柴枝大捆",
+   "en": "a huge sack of firewood twigs tied in cloth on his back"
+  },
+  {
+   "file": "u030.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "头顶桌布包大包袱",
+   "en": "a massive bundle wrapped in a patterned tablecloth on his head"
+  },
+  {
+   "file": "u031.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服（新）",
+   "en": "a teal Ming-style hanfu with a long skirt"
+  },
+  {
+   "file": "u032.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服（新）",
+   "en": "a peach Tang-style hanfu with a high waist"
+  },
+  {
+   "file": "u033.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服（新）",
+   "en": "a navy Han-style hanfu with wide sleeves"
+  },
+  {
+   "file": "u034.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服（新）",
+   "en": "a pale yellow Song-style hanfu with a round fan"
+  },
+  {
+   "file": "u035.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服（新）",
+   "en": "a hanfu with a lotus hairpin"
+  },
+  {
+   "file": "u036.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服（新）",
+   "en": "a hanfu with a thin veil hanging from a hairpin, face visible"
+  },
+  {
+   "file": "u037.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服（新）",
+   "en": "a dark red hanfu with gold embroidery"
+  },
+  {
+   "file": "u038.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服（新）",
+   "en": "a green hanfu and a paper umbrella"
+  },
+  {
+   "file": "u039.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服（新）",
+   "en": "a couple in matching blue hanfu"
+  },
+  {
+   "file": "u040.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服（新）",
+   "en": "a child in a small pink hanfu"
+  },
+  {
+   "file": "u041.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "cosplay 老虎全头面具（生成图把整张脸罩住，按画面改标为全脸遮挡）",
+   "en": "Cosplay tiger full-head mask (face fully covered in the picture; relabelled by eye)",
+   "relabelled": true
+  },
+  {
+   "file": "u042.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·rainbow face paint",
+   "en": "Cosplay, rainbow face paint"
+  },
+  {
+   "file": "u043.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·white kabuki-style face paint",
+   "en": "Cosplay, white kabuki-style face paint"
+  },
+  {
+   "file": "u044.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·skeleton face paint",
+   "en": "Cosplay, skeleton face paint"
+  },
+  {
+   "file": "u045.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·cat whisker face paint",
+   "en": "Cosplay, cat whisker face paint"
+  },
+  {
+   "file": "u046.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·golden face paint",
+   "en": "Cosplay, golden face paint"
+  },
+  {
+   "file": "u047.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay（新）",
+   "en": "an anime cosplay with a purple wig"
+  },
+  {
+   "file": "u048.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay（新）",
+   "en": "a pirate cosplay with an eye patch"
+  },
+  {
+   "file": "u049.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay（新）",
+   "en": "a samurai cosplay without a helmet"
+  },
+  {
+   "file": "u050.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "cosplay 恶魔面具戴在脸上（按画面改标为全脸遮挡）",
+   "en": "Cosplay demon mask worn over the face (relabelled by eye)",
+   "relabelled": true
+  },
+  {
+   "file": "u051.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay（新）",
+   "en": "a cosplay with a cloth mask over the mouth and nose, eyes and forehead visible"
+  },
+  {
+   "file": "u052.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay（新）",
+   "en": "a witch cosplay with a big hat"
+  },
+  {
+   "file": "u053.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay（新）",
+   "en": "a superhero cosplay with a domino eye mask"
+  },
+  {
+   "file": "u054.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay（新）",
+   "en": "a steampunk cosplay with goggles on the hat"
+  },
+  {
+   "file": "u055.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "cosplay 狐狸面具戴在脸上（按画面改标为全脸遮挡）",
+   "en": "Cosplay fox mask worn over the face (relabelled by eye)",
+   "relabelled": true
+  },
+  {
+   "file": "u056.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay（新）",
+   "en": "an elf cosplay with long ears"
+  },
+  {
+   "file": "u057.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay（新）",
+   "en": "a cosplay with a respirator hanging around the neck"
+  },
+  {
+   "file": "u058.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay（新）",
+   "en": "a maid cosplay with a headband"
+  },
+  {
+   "file": "u059.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "帽子口罩（新）",
+   "en": "a grey face mask and a flat cap"
+  },
+  {
+   "file": "u060.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "帽子口罩（新）",
+   "en": "a blue surgical mask and a ponytail"
+  },
+  {
+   "file": "u061.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "帽子口罩（新）",
+   "en": "a black mask and a bomber hat with ear flaps"
+  },
+  {
+   "file": "u062.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "帽子口罩（新）",
+   "en": "a white mask and round glasses"
+  },
+  {
+   "file": "u063.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "帽子口罩（新）",
+   "en": "a mask pulled down to the chin"
+  },
+  {
+   "file": "u064.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "卡通图案头罩盖住整张脸（按画面改标为全脸遮挡）",
+   "en": "Cartoon-print hood covering the whole face (relabelled by eye)",
+   "relabelled": true
+  },
+  {
+   "file": "u065.jpg",
+   "kind": "glasses",
+   "label": null,
+   "zh": "帽子口罩（新）",
+   "en": "sunglasses and a cowboy hat"
+  },
+  {
+   "file": "u066.jpg",
+   "kind": "hat",
+   "label": null,
+   "zh": "帽子口罩（新）",
+   "en": "a scarf around the neck and a beret"
+  },
+  {
+   "file": "u067.jpg",
+   "kind": "hat",
+   "label": null,
+   "zh": "帽子口罩（新）",
+   "en": "a hood up with the face clearly visible"
+  },
+  {
+   "file": "u068.jpg",
+   "kind": "hat",
+   "label": null,
+   "zh": "帽子口罩（新）",
+   "en": "a beanie and a fluffy scarf over the chin"
+  },
+  {
+   "file": "u069.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "帽子口罩（新）",
+   "en": "a face mask and a hood in the rain"
+  },
+  {
+   "file": "u070.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "帽子口罩（新）",
+   "en": "a sports mask and a headband"
+  },
+  {
+   "file": "u071.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "帽子口罩（新）",
+   "en": "a mask and a sun hat with a chin strap"
+  },
+  {
+   "file": "u072.jpg",
+   "kind": "glasses",
+   "label": null,
+   "zh": "帽子口罩（新）",
+   "en": "reading glasses and a knitted hat"
+  },
+  {
+   "file": "u073.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "帽子口罩（新）",
+   "en": "a black mask and a hooded jacket, eyebrows visible"
+  },
+  {
+   "file": "u074.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "藏青布头罩盖住整张脸（按画面改标为全脸遮挡）",
+   "en": "Navy cloth hood over the whole face (relabelled by eye)",
+   "relabelled": true
+  },
+  {
+   "file": "u075.jpg",
+   "kind": "glasses",
+   "label": null,
+   "zh": "帽子口罩（新）",
+   "en": "big sunglasses and a headscarf tied under the chin"
+  },
+  {
+   "file": "u076.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "帽子口罩（新）",
+   "en": "a respirator mask and safety glasses, a worker"
+  },
+  {
+   "file": "u077.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "头盔（新）",
+   "en": "riding an e-bike with a pink helmet"
+  },
+  {
+   "file": "u078.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "头盔（新）",
+   "en": "riding a scooter with a half helmet and goggles"
+  },
+  {
+   "file": "u079.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "头盔（新）",
+   "en": "riding a motorbike with a full-face helmet, visor closed"
+  },
+  {
+   "file": "u080.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "头盔（新）",
+   "en": "a cyclist with a white helmet"
+  },
+  {
+   "file": "u081.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "头盔（新）",
+   "en": "a delivery rider with a blue helmet on a scooter"
+  },
+  {
+   "file": "u082.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "头盔（新）",
+   "en": "a skateboarder with a helmet"
+  },
+  {
+   "file": "u083.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "头盔（新）",
+   "en": "a motorcyclist holding his helmet, face visible"
+  },
+  {
+   "file": "u084.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "头盔（新）",
+   "en": "a worker in a yellow hard hat"
+  },
+  {
+   "file": "u085.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "头盔（新）",
+   "en": "riding a bicycle with a helmet and a face mask"
+  },
+  {
+   "file": "u086.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "头盔（新）",
+   "en": "a rider with a modular helmet, visor open"
+  },
+  {
+   "file": "u087.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "民族/宗教服饰（新）",
+   "en": "a woman in a Tujia ethnic dress"
+  },
+  {
+   "file": "u088.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "民族/宗教服饰（新）",
+   "en": "a man in a Tibetan felt hat and robe"
+  },
+  {
+   "file": "u089.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "民族/宗教服饰（新）",
+   "en": "a woman in a Bai ethnic headdress"
+  },
+  {
+   "file": "u090.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "民族/宗教服饰（新）",
+   "en": "a man wearing a kippah"
+  },
+  {
+   "file": "u091.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "民族/宗教服饰（新）",
+   "en": "a woman in a Korean-ethnic hanbok"
+  },
+  {
+   "file": "u092.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "民族/宗教服饰（新）",
+   "en": "a man in a Mongolian del with a hat"
+  },
+  {
+   "file": "u093.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "民族/宗教服饰（新）",
+   "en": "a woman in a Hmong embroidered dress"
+  },
+  {
+   "file": "u094.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "民族/宗教服饰（新）",
+   "en": "a man in a white thobe and kufi cap"
+  },
+  {
+   "file": "u095.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "面纱/罩袍/头巾+口罩（新）",
+   "en": "a woman in a black niqab carrying a handbag"
+  },
+  {
+   "file": "u096.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "面纱/罩袍/头巾+口罩（新）",
+   "en": "a woman in a dark grey niqab with a long scarf"
+  },
+  {
+   "file": "u097.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "面纱/罩袍/头巾+口罩（新）",
+   "en": "a woman in a light blue burqa holding a bag"
+  },
+  {
+   "file": "u098.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "面纱/罩袍/头巾+口罩（新）",
+   "en": "a woman in a navy niqab and a white coat"
+  },
+  {
+   "file": "u099.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "面纱/罩袍/头巾+口罩（新）",
+   "en": "a woman in a black niqab sitting on a bench"
+  },
+  {
+   "file": "u100.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "面纱/罩袍/头巾+口罩（新）",
+   "en": "a woman in a beige hijab and a black face mask"
+  },
+  {
+   "file": "u101.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "面纱/罩袍/头巾+口罩（新）",
+   "en": "a woman in a black niqab walking with a man"
+  },
+  {
+   "file": "u102.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "面纱/罩袍/头巾+口罩（新）",
+   "en": "a woman in a brown burqa"
+  },
+  {
+   "file": "u103.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "面纱/罩袍/头巾+口罩（新）",
+   "en": "a woman in a black niqab looking at a shop window"
+  },
+  {
+   "file": "u104.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "面纱/罩袍/头巾+口罩（新）",
+   "en": "a woman in a green hijab and a surgical mask"
+  },
+  {
+   "file": "u105.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a pile of three courier boxes"
+  },
+  {
+   "file": "u106.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a large printed box of a fan heater"
+  },
+  {
+   "file": "u107.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a big box of bottled water"
+  },
+  {
+   "file": "u108.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a stack of takeaway boxes"
+  },
+  {
+   "file": "u109.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a tall carton on a sack trolley"
+  },
+  {
+   "file": "u110.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a big moving box with tape"
+  },
+  {
+   "file": "u111.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "two stacked parcels with labels"
+  },
+  {
+   "file": "u112.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a large box of a desk lamp"
+  },
+  {
+   "file": "u113.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a bundle of flattened cardboard"
+  },
+  {
+   "file": "u114.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a big box held on one shoulder"
+  },
+  {
+   "file": "u115.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a large suitcase and a backpack"
+  },
+  {
+   "file": "u116.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a cello case"
+  },
+  {
+   "file": "u117.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a big shopping bag of vegetables"
+  },
+  {
+   "file": "u118.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a baby in a carrier"
+  },
+  {
+   "file": "u119.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a large backpack and a sleeping bag"
+  },
+  {
+   "file": "u120.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a surfboard"
+  },
+  {
+   "file": "u121.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a bag of oranges"
+  },
+  {
+   "file": "u122.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a rolled carpet"
+  },
+  {
+   "file": "u123.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a big teddy bear"
+  },
+  {
+   "file": "u124.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a folded wheelchair"
+  },
+  {
+   "file": "u125.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a lantern and a tote bag"
+  },
+  {
+   "file": "u126.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a large framed mirror"
+  },
+  {
+   "file": "u127.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a big drum"
+  },
+  {
+   "file": "u128.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a stack of books"
+  },
+  {
+   "file": "u129.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a pet carrier"
+  },
+  {
+   "file": "u130.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "日常（新）",
+   "en": "a box of fireworks"
+  }
+ ]
+}

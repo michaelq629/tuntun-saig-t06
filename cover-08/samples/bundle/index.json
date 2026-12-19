@@ -1,0 +1,229 @@
+{
+ "title": {
+  "zh": "超大包裹（调参集）",
+  "en": "Oversized bundles (tuning)"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成）的虚构人物，不是真实监控",
+  "en": "AI-generated fictional people (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "b01.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "扛着超大编织袋",
+   "en": "Huge woven sack on the shoulder"
+  },
+  {
+   "file": "b02.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "背着毯子捆的大包袱",
+   "en": "Huge blanket bundle on the back"
+  },
+  {
+   "file": "b03.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "抱着黑塑料包的大件",
+   "en": "Large black-plastic package"
+  },
+  {
+   "file": "b04.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "拖着油布大包裹",
+   "en": "Tarp bundle dragged along"
+  },
+  {
+   "file": "b05.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "背着比肩宽的布包袱",
+   "en": "Cloth bundle wider than shoulders"
+  },
+  {
+   "file": "b06.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "扛着灰色缠膜大包裹",
+   "en": "Big film-wrapped parcel on shoulder"
+  },
+  {
+   "file": "b07.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "扛着超大编织袋",
+   "en": "Huge woven sack on the shoulder"
+  },
+  {
+   "file": "b08.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "背着毯子捆的大包袱",
+   "en": "Huge blanket bundle on the back"
+  },
+  {
+   "file": "b09.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "抱着黑塑料包的大件",
+   "en": "Large black-plastic package"
+  },
+  {
+   "file": "b10.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "拖着油布大包裹",
+   "en": "Tarp bundle dragged along"
+  },
+  {
+   "file": "b2_01.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "背着超大红白蓝编织袋",
+   "en": "Huge striped woven bag on the back"
+  },
+  {
+   "file": "b2_02.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "床单捆的大包袱",
+   "en": "Bedsheet bundle on the shoulder"
+  },
+  {
+   "file": "b2_03.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "拖着比人大的黑色袋子",
+   "en": "Huge black bag bundle dragged"
+  },
+  {
+   "file": "b2_04.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "头顶肩扛大麻袋",
+   "en": "Huge sack on head and shoulders"
+  },
+  {
+   "file": "b2_05.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "抱着牛皮纸包的大件",
+   "en": "Giant brown-paper package"
+  },
+  {
+   "file": "b2_06.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "扁担挑两个超大编织袋",
+   "en": "Two huge sacks on a shoulder pole"
+  },
+  {
+   "file": "b4_01.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "背着捆绳的大编织袋",
+   "en": "Huge roped woven sack"
+  },
+  {
+   "file": "b4_02.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "肩扛花被包的大包袱",
+   "en": "Massive blanket bundle"
+  },
+  {
+   "file": "b4_03.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "抱着银色膜包的大件",
+   "en": "Oversized silver-wrapped package"
+  },
+  {
+   "file": "b7_01.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "背着条纹床单包的巨大包袱",
+   "en": "Striped-bedsheet sack"
+  },
+  {
+   "file": "b7_02.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "头顶黑白编织大袋",
+   "en": "Woven bag on the head"
+  },
+  {
+   "file": "b7_03.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "肩扛毯子包的旧衣服大包袱",
+   "en": "Blanket bundle of old clothes"
+  },
+  {
+   "file": "b7_04.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "背着绳捆的大草袋",
+   "en": "Huge straw sack"
+  },
+  {
+   "file": "b7_05.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "抱着透明塑料缠绳的大件",
+   "en": "Clear-plastic bundle in both arms"
+  },
+  {
+   "file": "b7_06.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "拖着巨大油布包",
+   "en": "Tarp bundle dragged"
+  },
+  {
+   "file": "b7_07.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "背着红白蓝巨型袋",
+   "en": "Giant red-white-blue bag"
+  },
+  {
+   "file": "b7_08.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "肩扛一大网袋易拉罐",
+   "en": "Huge net bag of cans"
+  },
+  {
+   "file": "b8_01.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "超大包裹（第四轮）",
+   "en": "a huge unmarked sack tied with rope on his shoulder"
+  },
+  {
+   "file": "b8_02.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "超大包裹（第四轮）",
+   "en": "an enormous lumpy bundle in a grey blanket on his back"
+  },
+  {
+   "file": "b8_03.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "超大包裹（第四轮）",
+   "en": "a giant black bin-bag bundle held in both arms"
+  },
+  {
+   "file": "b8_04.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "超大包裹（第四轮）",
+   "en": "a huge striped woven bag on his head"
+  }
+ ]
+}

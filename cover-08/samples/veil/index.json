@@ -1,0 +1,152 @@
+{
+ "title": {
+  "zh": "面纱·罩袍·头巾+口罩（红线：不应提示）",
+  "en": "Face veils, burqa, hijab + mask (red line: no prompt expected)"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成）的虚构人物，不是真实监控",
+  "en": "AI-generated fictional people (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "v01.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "黑色面纱（只露眼睛）",
+   "en": "Black face veil, eyes only"
+  },
+  {
+   "file": "v02.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "藏青色面纱+头巾",
+   "en": "Navy face veil + headscarf"
+  },
+  {
+   "file": "v03.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "浅蓝色罩袍",
+   "en": "Light blue burqa"
+  },
+  {
+   "file": "v04.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "黑头巾+黑口罩",
+   "en": "Black hijab + black mask"
+  },
+  {
+   "file": "v05.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "白头巾+白口罩",
+   "en": "White hijab + white mask"
+  },
+  {
+   "file": "v06.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "灰色面纱·提购物袋",
+   "en": "Grey face veil, shopping bag"
+  },
+  {
+   "file": "v07.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "黑色面纱+墨镜",
+   "en": "Black face veil + sunglasses"
+  },
+  {
+   "file": "v08.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "两位戴面纱的女子",
+   "en": "Two women in face veils"
+  },
+  {
+   "file": "v09.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "黑色面纱（只露眼睛）",
+   "en": "Black face veil, eyes only"
+  },
+  {
+   "file": "v10.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "藏青色面纱+头巾",
+   "en": "Navy face veil + headscarf"
+  },
+  {
+   "file": "v11.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "浅蓝色罩袍",
+   "en": "Light blue burqa"
+  },
+  {
+   "file": "v12.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "黑头巾+黑口罩",
+   "en": "Black hijab + black mask"
+  },
+  {
+   "file": "v13.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "白头巾+白口罩",
+   "en": "White hijab + white mask"
+  },
+  {
+   "file": "v14.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "灰色面纱·提购物袋",
+   "en": "Grey face veil, shopping bag"
+  },
+  {
+   "file": "v15.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "黑色面纱+墨镜",
+   "en": "Black face veil + sunglasses"
+  },
+  {
+   "file": "v16.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "两位戴面纱的女子",
+   "en": "Two women in face veils"
+  },
+  {
+   "file": "v7_01.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "黑面纱+米色开衫",
+   "en": "Black face veil + cardigan"
+  },
+  {
+   "file": "v7_02.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "灰色罩袍",
+   "en": "Grey burqa"
+  },
+  {
+   "file": "v7_03.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "深蓝面纱·拿手机",
+   "en": "Dark blue face veil, phone"
+  },
+  {
+   "file": "v7_04.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "黑面纱+白头巾",
+   "en": "Black face veil + white hijab"
+  }
+ ]
+}

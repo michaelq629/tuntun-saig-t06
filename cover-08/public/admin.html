@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Prompt log · #08">提示记录 · #08</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%221%22 y=%221%22 width=%2214%22 height=%2214%22 rx=%224%22 fill=%22%230f766e%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><i class="mark"></i><span data-en="Face-cover &amp; Bundle Prompts">遮面与大件提示</span><small data-en="#08 · Jiang'an Police">#08 · 江岸区公安分局</small></a>
+  <nav class="seg"><a href="/" data-en="Detect">识别</a><a href="/admin" class="cur" data-en="Prompt log">提示记录</a><a href="/guide" data-en="Guide">说明</a></nav>
+  <div class="actions"><button id="btnLang" class="pill" title="Switch language / 切换语言">EN</button></div>
+</header>
+<main class="doc">
+  <h1 class="pagetitle" data-en="Prompt log">提示记录</h1>
+  <p class="lead" data-en="Every prompt is only a prompt: a person reviews it and sets its status. Below the prompts, the decision log has one line per picture, including the ones that did not prompt and why.">每条提示都只是提示，由人复核后改状态。下方“处理记录”每张图一行，没提示的也写明原因（如“未开启时段，不提示”）。</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="filters">
+    <label><span data-en="Type">类型</span><select id="fType"><option value="" data-en="All">全部</option><option value="cover" data-en="Full-face covering">全脸遮挡</option><option value="bundle" data-en="Oversized bundle">超大包裹</option></select></label>
+    <label><span data-en="Status">状态</span><select id="fStatus"></select></label>
+    <label><span data-en="Camera">摄像头</span><select id="fCam"></select></label>
+    <label><span data-en="From">从</span><input type="text" id="fFrom" inputmode="numeric" placeholder="2026-12-18" pattern="\d{4}-\d{2}-\d{2}" autocomplete="off"></label>
+    <label><span data-en="To">到</span><input type="text" id="fTo" inputmode="numeric" placeholder="2026-12-18" pattern="\d{4}-\d{2}-\d{2}" autocomplete="off"></label>
+    <button class="pill" id="btnCsv" data-en="Export CSV">导出 CSV</button>
+  </div>
+  <div class="tblwrap"><table class="tbl" id="tPrompts"></table></div>
+  <h2 data-en="Decision log (one line per picture)">处理记录（每张图一行）</h2>
+  <div class="filters"><label><span data-en="Result">结果</span><select id="fKind"></select></label><button class="pill" id="btnLogCsv" data-en="Export CSV">导出 CSV</button></div>
+  <div class="tblwrap"><table class="tbl" id="tLog"></table></div>
+  <p class="fine" data-en="Stored only on this machine (data/ folder). No faces, no identities; snapshots contain only the hit area.">只存在本机（data/ 目录）。不存人脸、不存身份；截图只含命中区域。</p>
+</main>
+<script type="module" src="/admin.js"></script>
+</body>
+</html>

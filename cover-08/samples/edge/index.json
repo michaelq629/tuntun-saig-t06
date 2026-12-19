@@ -1,0 +1,148 @@
+{
+ "title": {
+  "zh": "边界条件",
+  "en": "Edge conditions"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成）的虚构人物，不是真实监控",
+  "en": "AI-generated fictional people (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "g_back.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "背影·头套",
+   "en": "Seen from behind · balaclava",
+   "cond": "back"
+  },
+  {
+   "file": "g_bundle_far.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "远处·扛编织袋",
+   "en": "Far away · woven sack",
+   "cond": "bundle_far"
+  },
+  {
+   "file": "g_bundle_left.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "无人看管的大包裹",
+   "en": "Unattended bundle, nobody near",
+   "cond": "bundle_left"
+  },
+  {
+   "file": "g_cosarmor.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "cosplay 全盔盔甲",
+   "en": "Cosplay armour with closed helmet",
+   "cond": "cosarmor"
+  },
+  {
+   "file": "g_cosmask.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "cosplay 全头玩偶面具",
+   "en": "Cosplay full-head mascot mask",
+   "cond": "cosmask"
+  },
+  {
+   "file": "g_flowers.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "超大花束",
+   "en": "Huge bouquet",
+   "cond": "flowers"
+  },
+  {
+   "file": "g_moving.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "搬家抬沙发",
+   "en": "Movers carrying a sofa",
+   "cond": "moving"
+  },
+  {
+   "file": "g_occl.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "被行人挡住·头套",
+   "en": "Partly blocked · balaclava",
+   "cond": "occl"
+  },
+  {
+   "file": "g_side.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "侧面·白色面具",
+   "en": "Side view · white mask",
+   "cond": "side"
+  },
+  {
+   "file": "g_small.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "远处小目标·头套",
+   "en": "Small, far away · balaclava",
+   "cond": "small"
+  },
+  {
+   "file": "x_fog_holdout__h2c02.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "雾天·灰色全脸头套",
+   "en": "Fog · Grey balaclava",
+   "cond": "fog"
+  },
+  {
+   "file": "x_fog_holdout__hh01.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "雾天·明制汉服·发饰",
+   "en": "Fog · Ming-style hanfu",
+   "cond": "fog"
+  },
+  {
+   "file": "x_lowres_holdout__h2c05.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "低清 JPEG·黑色网纱全脸面罩",
+   "en": "Low-res JPEG · Black mesh full-face mask",
+   "cond": "lowres"
+  },
+  {
+   "file": "x_night_holdout__hb03.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "夜间·抱着黑塑料包的大件",
+   "en": "Night · Large black-plastic package",
+   "cond": "night"
+  },
+  {
+   "file": "x_night_holdout__hc01.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "夜间·黑色头套只露眼睛",
+   "en": "Night · Black balaclava",
+   "cond": "night"
+  },
+  {
+   "file": "x_night_holdout__hm01.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "夜间·医用口罩+棒球帽",
+   "en": "Night · Surgical mask + cap",
+   "cond": "night"
+  },
+  {
+   "file": "x_rain_holdout__hc04.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "雨天·兜帽加全脸布面罩",
+   "en": "Rain · Hood + full fabric face mask",
+   "cond": "rain"
+  }
+ ]
+}

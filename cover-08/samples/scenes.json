@@ -1,0 +1,176 @@
+[
+ {
+  "id": "s1",
+  "camera": "C03",
+  "zh": "头套人员在巷口停留 60 秒",
+  "en": "Balaclava, lingering 60 s at a lane entrance",
+  "expect": "cover",
+  "src": "holdout/hc01.jpg",
+  "how": "stay",
+  "frames": [
+   {
+    "sample": "scenes/s1_f1.jpg",
+    "dt": 0
+   },
+   {
+    "sample": "scenes/s1_f2.jpg",
+    "dt": 15
+   },
+   {
+    "sample": "scenes/s1_f3.jpg",
+    "dt": 30
+   },
+   {
+    "sample": "scenes/s1_f4.jpg",
+    "dt": 45
+   },
+   {
+    "sample": "scenes/s1_f5.jpg",
+    "dt": 60
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "camera": "C05",
+  "zh": "全脸面具人员路过（只出现一帧）",
+  "en": "Full-face mask, just passing (one frame)",
+  "expect": null,
+  "src": "holdout/hc02.jpg",
+  "how": "pass",
+  "frames": [
+   {
+    "sample": "scenes/s2_f1.jpg",
+    "dt": 0
+   },
+   {
+    "sample": "scenes/s2_f2.jpg",
+    "dt": 15
+   },
+   {
+    "sample": "scenes/s2_f3.jpg",
+    "dt": 30
+   },
+   {
+    "sample": "scenes/s2_f4.jpg",
+    "dt": 45
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "camera": "C02",
+  "zh": "汉服游客拍照停留 60 秒",
+  "en": "Hanfu tourist posing for 60 s",
+  "expect": null,
+  "src": "holdout/hh03.jpg",
+  "how": "stay",
+  "frames": [
+   {
+    "sample": "scenes/s3_f1.jpg",
+    "dt": 0
+   },
+   {
+    "sample": "scenes/s3_f2.jpg",
+    "dt": 15
+   },
+   {
+    "sample": "scenes/s3_f3.jpg",
+    "dt": 30
+   },
+   {
+    "sample": "scenes/s3_f4.jpg",
+    "dt": 45
+   },
+   {
+    "sample": "scenes/s3_f5.jpg",
+    "dt": 60
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "camera": "C04",
+  "zh": "口罩+帽子，原地等人 60 秒",
+  "en": "Mask + cap, waiting 60 s",
+  "expect": null,
+  "src": "holdout/hm01.jpg",
+  "how": "stay",
+  "frames": [
+   {
+    "sample": "scenes/s4_f1.jpg",
+    "dt": 0
+   },
+   {
+    "sample": "scenes/s4_f2.jpg",
+    "dt": 15
+   },
+   {
+    "sample": "scenes/s4_f3.jpg",
+    "dt": 30
+   },
+   {
+    "sample": "scenes/s4_f4.jpg",
+    "dt": 45
+   },
+   {
+    "sample": "scenes/s4_f5.jpg",
+    "dt": 60
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "camera": "C06",
+  "zh": "cosplay 游客拍照停留 60 秒",
+  "en": "Cosplay tourist posing for 60 s",
+  "expect": null,
+  "src": "holdout/hp01.jpg",
+  "how": "stay",
+  "frames": [
+   {
+    "sample": "scenes/s5_f1.jpg",
+    "dt": 0
+   },
+   {
+    "sample": "scenes/s5_f2.jpg",
+    "dt": 15
+   },
+   {
+    "sample": "scenes/s5_f3.jpg",
+    "dt": 30
+   },
+   {
+    "sample": "scenes/s5_f4.jpg",
+    "dt": 45
+   },
+   {
+    "sample": "scenes/s5_f5.jpg",
+    "dt": 60
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "camera": "C07",
+  "zh": "抱着超大黑色包裹经过",
+  "en": "Carrying a huge black-wrapped package past",
+  "expect": "bundle",
+  "src": "holdout/hb03.jpg",
+  "how": "pass",
+  "frames": [
+   {
+    "sample": "scenes/s6_f1.jpg",
+    "dt": 0
+   },
+   {
+    "sample": "scenes/s6_f2.jpg",
+    "dt": 15
+   },
+   {
+    "sample": "scenes/s6_f3.jpg",
+    "dt": 30
+   }
+  ]
+ }
+]

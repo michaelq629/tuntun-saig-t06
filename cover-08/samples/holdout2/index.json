@@ -1,0 +1,434 @@
+{
+ "title": {
+  "zh": "新图测试 2（第二轮评完后并入训练池）",
+  "en": "Unseen test 2 (joined the training pool after round 2)"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成）的虚构人物，不是真实监控",
+  "en": "AI-generated fictional people (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "q01.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "战术黑头套只露眼",
+   "en": "Tactical balaclava, eyes only"
+  },
+  {
+   "file": "q02.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "藏青布遮住口鼻（生成图没有遮全脸，按画面改标为口罩类）",
+   "en": "Navy cloth over nose and mouth (the picture does not cover the whole face; relabelled by eye)",
+   "relabelled": true
+  },
+  {
+   "file": "q03.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "白瓷风全脸面具",
+   "en": "White porcelain-style mask"
+  },
+  {
+   "file": "q04.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "米色毛线头套",
+   "en": "Beige knitted balaclava"
+  },
+  {
+   "file": "q05.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "黑布头罩完全盖住脸",
+   "en": "Black hood fully over the face"
+  },
+  {
+   "file": "q06.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "棕色仿皮全脸面具",
+   "en": "Brown leather-look mask"
+  },
+  {
+   "file": "q07.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "怪物橡胶全头套",
+   "en": "Rubber monster head mask"
+  },
+  {
+   "file": "q08.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "红色头套",
+   "en": "Red balaclava"
+  },
+  {
+   "file": "q09.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "灰头套+帽子+兜帽",
+   "en": "Grey balaclava, cap and hood"
+  },
+  {
+   "file": "q10.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "黑面罩连额头+毛线帽",
+   "en": "Black mask incl. forehead + beanie"
+  },
+  {
+   "file": "q11.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "光面黑色全脸面具",
+   "en": "Smooth black full-face mask"
+  },
+  {
+   "file": "q12.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "橄榄绿头套",
+   "en": "Olive balaclava"
+  },
+  {
+   "file": "q13.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "背着被套包的巨大包袱",
+   "en": "Gigantic quilt-cover bundle"
+  },
+  {
+   "file": "q14.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "头顶白色尼龙大袋",
+   "en": "Huge white sack on the head"
+  },
+  {
+   "file": "q15.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "黑垃圾袋缠胶带的大件",
+   "en": "Bundle in black bags and tape"
+  },
+  {
+   "file": "q16.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "肩扛一大袋碎布",
+   "en": "Massive sack of cloth scraps"
+  },
+  {
+   "file": "q17.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "背着塞满的大格子编织袋",
+   "en": "Huge plaid bag on the back"
+  },
+  {
+   "file": "q18.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "用绳拖着巨大油布包",
+   "en": "Tarp bundle pulled on a rope"
+  },
+  {
+   "file": "q19.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "双臂抱着比人大的麻袋",
+   "en": "Sack bigger than him, hugged"
+  },
+  {
+   "file": "q20.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "肩扛灰毡布包的大件",
+   "en": "Grey felt package on the shoulder"
+  },
+  {
+   "file": "q21.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "背着绳捆的铺盖",
+   "en": "Bedding bundle on the back"
+  },
+  {
+   "file": "q22.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "背着中等大小的麻布袋（生成图不算超大，按画面改标为正常）",
+   "en": "Medium jute sack on the back (not oversized in the picture; relabelled by eye)",
+   "relabelled": true
+  },
+  {
+   "file": "q23.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "宋制汉服·披帛",
+   "en": "Song hanfu with shawl"
+  },
+  {
+   "file": "q24.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服·纱巾遮下巴",
+   "en": "Hanfu, gauze over lower face"
+  },
+  {
+   "file": "q25.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服·花冠",
+   "en": "Hanfu with flower crown"
+  },
+  {
+   "file": "q26.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "红色凤冠汉服",
+   "en": "Red hanfu with phoenix headdress"
+  },
+  {
+   "file": "q27.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·黑口罩+银发",
+   "en": "Cosplay, black mouth mask, silver hair"
+  },
+  {
+   "file": "q28.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·僵尸妆",
+   "en": "Cosplay, zombie make-up"
+  },
+  {
+   "file": "q29.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·防毒面具挂胸前",
+   "en": "Cosplay, gas mask at the chest"
+  },
+  {
+   "file": "q30.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·只遮眼的小面具",
+   "en": "Cosplay, eye-only mask"
+  },
+  {
+   "file": "q31.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "默剧演员 cosplay",
+   "en": "Mime cosplay"
+  },
+  {
+   "file": "q32.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·兜帽+下半脸布",
+   "en": "Cosplay, hood + lower-face cloth"
+  },
+  {
+   "file": "q33.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "粉口罩+棒球帽",
+   "en": "Pink mask + cap"
+  },
+  {
+   "file": "q34.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "黑口罩+报童帽",
+   "en": "Black mask + newsboy cap"
+  },
+  {
+   "file": "q35.jpg",
+   "kind": "hat",
+   "label": null,
+   "zh": "围巾遮嘴+贝雷帽",
+   "en": "Scarf over mouth + beret"
+  },
+  {
+   "file": "q36.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "口罩+连帽派克大衣",
+   "en": "Mask + hooded parka"
+  },
+  {
+   "file": "q37.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "口罩+有色眼镜+宽檐帽",
+   "en": "Mask, tinted glasses, wide hat"
+  },
+  {
+   "file": "q38.jpg",
+   "kind": "hat",
+   "label": null,
+   "zh": "护耳毛线帽+围巾到下巴",
+   "en": "Ear-flap hat + scarf"
+  },
+  {
+   "file": "q39.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "电动车·黑色半盔+口罩",
+   "en": "Scooter, open-face helmet + mask"
+  },
+  {
+   "file": "q40.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "公路车·气动头盔+墨镜",
+   "en": "Road bike, aero helmet"
+  },
+  {
+   "file": "q41.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "摩托车·揭面盔（下巴罩掀起）",
+   "en": "Motorbike, modular helmet raised"
+  },
+  {
+   "file": "q42.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "手里拎着全盔",
+   "en": "Carrying a full-face helmet"
+  },
+  {
+   "file": "q43.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "哈萨克族皮帽",
+   "en": "Kazakh fur hat"
+  },
+  {
+   "file": "q44.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "彝族服饰与头饰",
+   "en": "Yi dress and headdress"
+  },
+  {
+   "file": "q45.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "苏格兰短裙",
+   "en": "Scottish kilt"
+  },
+  {
+   "file": "q46.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "黑面纱+灰长外套",
+   "en": "Black face veil + grey coat"
+  },
+  {
+   "file": "q47.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "藏青罩袍",
+   "en": "Navy burqa"
+  },
+  {
+   "file": "q48.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "深棕面纱·提着菜",
+   "en": "Dark brown face veil, groceries"
+  },
+  {
+   "file": "q49.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "黑面纱·推婴儿车",
+   "en": "Black face veil, stroller"
+  },
+  {
+   "file": "q50.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "浅灰头巾+白口罩",
+   "en": "Light grey hijab + white mask"
+  },
+  {
+   "file": "q51.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "深紫面纱·路口",
+   "en": "Dark purple face veil"
+  },
+  {
+   "file": "q52.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "双手抱印标志的大纸箱",
+   "en": "Logo box in both arms"
+  },
+  {
+   "file": "q53.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "肩扛搬家箱",
+   "en": "Moving box on the shoulder"
+  },
+  {
+   "file": "q54.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "行李箱+旅行袋",
+   "en": "Suitcase + duffel"
+  },
+  {
+   "file": "q55.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "抱着大画框",
+   "en": "Large framed painting"
+  },
+  {
+   "file": "q56.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "快递员抱一摞包裹",
+   "en": "Stack of parcels"
+  },
+  {
+   "file": "q57.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "抱着大盆栽",
+   "en": "Big potted plant"
+  },
+  {
+   "file": "q58.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "吉他+小音箱",
+   "en": "Guitar + small amp"
+  },
+  {
+   "file": "q59.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "提着大蛋糕盒",
+   "en": "Big cake box"
+  },
+  {
+   "file": "q60.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "折叠椅+保温箱",
+   "en": "Camping chair + cooler"
+  }
+ ]
+}

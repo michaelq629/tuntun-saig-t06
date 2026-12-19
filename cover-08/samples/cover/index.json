@@ -1,0 +1,306 @@
+{
+ "title": {
+  "zh": "全脸遮挡（调参集）",
+  "en": "Full-face covering (tuning)"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成）的虚构人物，不是真实监控",
+  "en": "AI-generated fictional people (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "c01.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "黑色头套只露眼睛",
+   "en": "Black balaclava"
+  },
+  {
+   "file": "c02.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "白色全脸面具",
+   "en": "White full-face mask"
+  },
+  {
+   "file": "c03.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "布把头和脸整个包住",
+   "en": "Cloth wrapped over head and face"
+  },
+  {
+   "file": "c04.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "兜帽加全脸布面罩",
+   "en": "Hood + full fabric face mask"
+  },
+  {
+   "file": "c05.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "橡胶全头套",
+   "en": "Full-head rubber mask"
+  },
+  {
+   "file": "c06.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "毛线全脸头套",
+   "en": "Knitted full-face balaclava"
+  },
+  {
+   "file": "c07.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "黑色头套只露眼睛",
+   "en": "Black balaclava"
+  },
+  {
+   "file": "c08.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "白色全脸面具",
+   "en": "White full-face mask"
+  },
+  {
+   "file": "c09.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "布把头和脸整个包住",
+   "en": "Cloth wrapped over head and face"
+  },
+  {
+   "file": "c10.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "兜帽加全脸布面罩",
+   "en": "Hood + full fabric face mask"
+  },
+  {
+   "file": "c11.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "橡胶全头套",
+   "en": "Full-head rubber mask"
+  },
+  {
+   "file": "c12.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "毛线全脸头套",
+   "en": "Knitted full-face balaclava"
+  },
+  {
+   "file": "c2_01.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "面罩+压低帽檐只露眼",
+   "en": "Face mask + low cap, eyes only"
+  },
+  {
+   "file": "c2_02.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "灰色全脸头套",
+   "en": "Grey balaclava"
+  },
+  {
+   "file": "c2_03.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "白色戏剧面具+兜帽",
+   "en": "White theatre mask + hood"
+  },
+  {
+   "file": "c2_04.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "围巾把整张脸包住",
+   "en": "Scarf wrapped over the whole face"
+  },
+  {
+   "file": "c2_05.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "黑色网纱全脸面罩",
+   "en": "Black mesh full-face mask"
+  },
+  {
+   "file": "c2_06.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "乳胶老人脸面具",
+   "en": "Latex old-man mask"
+  },
+  {
+   "file": "c2_07.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "黑色头套只有眼孔",
+   "en": "Black hood with eye holes"
+  },
+  {
+   "file": "c2_08.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "全脸面罩+护目镜",
+   "en": "Full-face mask + goggles"
+  },
+  {
+   "file": "c4_01.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "兜帽下的黑色头套只露眼",
+   "en": "Black balaclava under a hood"
+  },
+  {
+   "file": "c4_02.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "藏青色毛线头套",
+   "en": "Navy knitted balaclava"
+  },
+  {
+   "file": "c4_03.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "带嘴孔的黑头套",
+   "en": "Balaclava with mouth hole"
+  },
+  {
+   "file": "c4_04.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "灰色全脸布面罩+帽子",
+   "en": "Grey full-face fabric mask + cap"
+  },
+  {
+   "file": "c4_05.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "白色全脸面具+黑帽",
+   "en": "White full-face mask + cap"
+  },
+  {
+   "file": "c4_06.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "黑色骑行头套（没戴头盔）",
+   "en": "Black riding balaclava, no helmet"
+  },
+  {
+   "file": "c7_01.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "glossy white ceramic全脸面具",
+   "en": "glossy white ceramic full-face mask"
+  },
+  {
+   "file": "c7_02.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "matte black featureless全脸面具",
+   "en": "matte black featureless full-face mask"
+  },
+  {
+   "file": "c7_03.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "silver metallic全脸面具",
+   "en": "silver metallic full-face mask"
+  },
+  {
+   "file": "c7_04.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "cream papier-mache全脸面具",
+   "en": "cream papier-mache full-face mask"
+  },
+  {
+   "file": "c7_05.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "dark grey rubber全脸面具",
+   "en": "dark grey rubber full-face mask"
+  },
+  {
+   "file": "c7_06.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "red lacquered全脸面具",
+   "en": "red lacquered full-face mask"
+  },
+  {
+   "file": "c7_07.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "pale beige resin全脸面具",
+   "en": "pale beige resin full-face mask"
+  },
+  {
+   "file": "c7_08.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "smooth navy plastic全脸面具",
+   "en": "smooth navy plastic full-face mask"
+  },
+  {
+   "file": "c7_09.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "黑兜帽盖住整张脸（背影）",
+   "en": "Black hood over the face, from behind"
+  },
+  {
+   "file": "c7_10.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "黑兜帽盖住整张脸（侧面）",
+   "en": "Black hood over the face, side view"
+  },
+  {
+   "file": "c7_11.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "藏青头套+棒球帽+兜帽",
+   "en": "Navy balaclava, cap and hood"
+  },
+  {
+   "file": "c7_12.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "黑头套+毛线帽+兜帽（侧面）",
+   "en": "Black balaclava, beanie, hood"
+  },
+  {
+   "file": "c7_13.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "灰兜帽罩脸+帽子",
+   "en": "Grey hood over face + cap"
+  },
+  {
+   "file": "c7_14.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "深棕头套+围巾",
+   "en": "Brown balaclava + scarf"
+  },
+  {
+   "file": "c7_15.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "黑头套+滑雪镜",
+   "en": "Balaclava + ski goggles"
+  },
+  {
+   "file": "c7_16.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "白头套+黑帽",
+   "en": "White balaclava + cap"
+  }
+ ]
+}

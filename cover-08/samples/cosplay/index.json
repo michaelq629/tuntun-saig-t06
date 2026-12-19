@@ -1,0 +1,310 @@
+{
+ "title": {
+  "zh": "cosplay（不应提示）",
+  "en": "Cosplay (no prompt expected)"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成）的虚构人物，不是真实监控",
+  "en": "AI-generated fictional people (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "p01.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "蓝色假发·浓妆",
+   "en": "Blue wig, stage make-up"
+  },
+  {
+   "file": "p02.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "骑士盔甲·不戴头盔",
+   "en": "Knight armour, no helmet"
+  },
+  {
+   "file": "p03.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "猫耳·脸部彩绘",
+   "en": "Cat ears, face paint"
+  },
+  {
+   "file": "p04.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "蕾丝眼罩面具",
+   "en": "Lace eye mask"
+  },
+  {
+   "file": "p05.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "上半脸面具",
+   "en": "Half mask (upper face)"
+  },
+  {
+   "file": "p06.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "银色长假发·美瞳",
+   "en": "Silver wig, coloured lenses"
+  },
+  {
+   "file": "p07.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "蓝色假发·浓妆",
+   "en": "Blue wig, stage make-up"
+  },
+  {
+   "file": "p08.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "骑士盔甲·不戴头盔",
+   "en": "Knight armour, no helmet"
+  },
+  {
+   "file": "p2_01.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "粉色双马尾 cosplay",
+   "en": "Pink twin-tail cosplay"
+  },
+  {
+   "file": "p2_02.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·狐狸面具在头侧",
+   "en": "Cosplay, fox mask at the side"
+  },
+  {
+   "file": "p2_03.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·黑口罩+红眼妆",
+   "en": "Cosplay, black mouth mask"
+  },
+  {
+   "file": "p2_04.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "超级英雄 cosplay 不戴面具",
+   "en": "Superhero cosplay, no mask"
+  },
+  {
+   "file": "p3_01.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·只遮口鼻的忍者布",
+   "en": "Cosplay, ninja cloth over mouth only"
+  },
+  {
+   "file": "p3_02.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·道具面具挂在脖子上",
+   "en": "Cosplay, prop mask around the neck"
+  },
+  {
+   "file": "p4_01.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·黑布遮口鼻+眼妆",
+   "en": "Cosplay, black cloth over mouth, eye make-up"
+  },
+  {
+   "file": "p4_02.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·武士下半脸护面",
+   "en": "Cosplay, samurai lower-face guard"
+  },
+  {
+   "file": "p6_01.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·兜帽+黑布遮口鼻",
+   "en": "Cosplay, hood + cloth over mouth"
+  },
+  {
+   "file": "p6_02.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·白色脸妆",
+   "en": "Cosplay, white face paint"
+  },
+  {
+   "file": "p6_03.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·部落彩绘",
+   "en": "Cosplay, tribal face paint"
+  },
+  {
+   "file": "p6_04.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "赛博朋克 cosplay·口部呼吸器",
+   "en": "Cyberpunk cosplay, mouth respirator"
+  },
+  {
+   "file": "p6_05.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·红口罩+粉假发",
+   "en": "Cosplay, red mouth mask + pink wig"
+  },
+  {
+   "file": "p6_06.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "忍者 cosplay·只遮嘴",
+   "en": "Ninja cosplay, mouth only"
+  },
+  {
+   "file": "p6_07.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·骷髅脸妆",
+   "en": "Cosplay, skull make-up"
+  },
+  {
+   "file": "p6_08.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·金属护口+护目镜推到额头",
+   "en": "Cosplay, metal mouth guard"
+  },
+  {
+   "file": "p6_09.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·围巾到鼻子+大帽子",
+   "en": "Cosplay, scarf to nose + big hat"
+  },
+  {
+   "file": "p6_10.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·亮片脸妆",
+   "en": "Cosplay, glitter face paint"
+  },
+  {
+   "file": "p6_11.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·斗篷+下半脸面罩",
+   "en": "Cosplay, cape + lower-face mask"
+  },
+  {
+   "file": "p6_12.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·半脸蓝色彩绘",
+   "en": "Cosplay, half face painted blue"
+  },
+  {
+   "file": "p7_01.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "cosplay 老虎全头套（生成图把整张脸罩住，按画面改标为全脸遮挡）",
+   "en": "Cosplay tiger full head (face fully covered; relabelled by eye)",
+   "relabelled": true
+  },
+  {
+   "file": "p7_02.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·full galaxy脸部彩绘",
+   "en": "Cosplay, full galaxy face paint"
+  },
+  {
+   "file": "p7_03.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·clown with a red nose脸部彩绘",
+   "en": "Cosplay, clown with a red nose face paint"
+  },
+  {
+   "file": "p7_04.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·sugar-skull脸部彩绘",
+   "en": "Cosplay, sugar-skull face paint"
+  },
+  {
+   "file": "p7_05.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·green alien脸部彩绘",
+   "en": "Cosplay, green alien face paint"
+  },
+  {
+   "file": "p7_06.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "cosplay 机器人全脸面具（按画面改标为全脸遮挡）",
+   "en": "Cosplay robot full-face mask (relabelled by eye)",
+   "relabelled": true
+  },
+  {
+   "file": "p7_07.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "cosplay 熊猫全头套（按画面改标为全脸遮挡）",
+   "en": "Cosplay panda full head (relabelled by eye)",
+   "relabelled": true
+  },
+  {
+   "file": "p7_08.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·Peking-opera-style脸部彩绘",
+   "en": "Cosplay, Peking-opera-style face paint"
+  },
+  {
+   "file": "p7_09.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·grey zombie脸部彩绘",
+   "en": "Cosplay, grey zombie face paint"
+  },
+  {
+   "file": "p7_10.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·butterfly-wing脸部彩绘",
+   "en": "Cosplay, butterfly-wing face paint"
+  },
+  {
+   "file": "p8_01.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·white face paint with black star around one eye",
+   "en": "Cosplay, white face paint with black star around one eye"
+  },
+  {
+   "file": "p8_02.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·full silver face paint",
+   "en": "Cosplay, full silver face paint"
+  },
+  {
+   "file": "p8_03.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·blue-and-white porcelain-pattern face paint",
+   "en": "Cosplay, blue-and-white porcelain-pattern face paint"
+  },
+  {
+   "file": "p8_04.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "cosplay 豹子全头套（按画面改标为全脸遮挡）",
+   "en": "Cosplay leopard full head (relabelled by eye)",
+   "relabelled": true
+  }
+ ]
+}

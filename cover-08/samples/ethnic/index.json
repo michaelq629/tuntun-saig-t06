@@ -1,0 +1,68 @@
+{
+ "title": {
+  "zh": "民族与宗教服饰（不应提示）",
+  "en": "Ethnic & religious dress (no prompt expected)"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成）的虚构人物，不是真实监控",
+  "en": "AI-generated fictional people (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "e01.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "头巾（露脸）",
+   "en": "Headscarf (face visible)"
+  },
+  {
+   "file": "e02.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "苗族银饰",
+   "en": "Miao silver headdress"
+  },
+  {
+   "file": "e03.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "藏族服饰",
+   "en": "Tibetan robes"
+  },
+  {
+   "file": "e04.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "白色小帽",
+   "en": "White skullcap"
+  },
+  {
+   "file": "e05.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "头巾（锡克）",
+   "en": "Turban"
+  },
+  {
+   "file": "e2_01.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "彩色头巾（露脸）",
+   "en": "Colourful headscarf (face visible)"
+  },
+  {
+   "file": "e2_02.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "头巾（露脸）",
+   "en": "Turban (face visible)"
+  },
+  {
+   "file": "e2_03.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "壮族头饰",
+   "en": "Zhuang headdress"
+  }
+ ]
+}

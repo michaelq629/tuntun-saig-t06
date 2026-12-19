@@ -1,0 +1,89 @@
+{
+ "title": {
+  "zh": "汉服（不应提示）",
+  "en": "Hanfu (no prompt expected)"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成）的虚构人物，不是真实监控",
+  "en": "AI-generated fictional people (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "h01.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "明制汉服·发饰",
+   "en": "Ming-style hanfu"
+  },
+  {
+   "file": "h02.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "宋制汉服·团扇",
+   "en": "Song-style hanfu with fan"
+  },
+  {
+   "file": "h03.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "唐制汉服·发簪",
+   "en": "Tang-style hanfu with hairpins"
+  },
+  {
+   "file": "h04.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服·薄面纱遮下半脸",
+   "en": "Hanfu with a sheer lower-face veil"
+  },
+  {
+   "file": "h05.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉制汉服",
+   "en": "Han-style robe"
+  },
+  {
+   "file": "h06.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服·狐狸面具推在头侧",
+   "en": "Hanfu with a fox mask pushed aside"
+  },
+  {
+   "file": "h07.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "明制汉服·发饰",
+   "en": "Ming-style hanfu"
+  },
+  {
+   "file": "h08.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "宋制汉服·团扇",
+   "en": "Song-style hanfu with fan"
+  },
+  {
+   "file": "h2_01.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "明制汉服·马面裙",
+   "en": "Ming hanfu, horse-face skirt"
+  },
+  {
+   "file": "h2_02.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服·帷帽薄纱",
+   "en": "Hanfu with a veiled hat"
+  },
+  {
+   "file": "h2_03.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "白色汉服·油纸伞",
+   "en": "White hanfu, paper umbrella"
+  }
+ ]
+}

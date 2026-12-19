@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Guide · #08">说明 · #08</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%221%22 y=%221%22 width=%2214%22 height=%2214%22 rx=%224%22 fill=%22%230f766e%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><i class="mark"></i><span data-en="Face-cover &amp; Bundle Prompts">遮面与大件提示</span><small data-en="#08 · Jiang'an Police">#08 · 江岸区公安分局</small></a>
+  <nav class="seg"><a href="/" data-en="Detect">识别</a><a href="/admin" data-en="Prompt log">提示记录</a><a href="/guide" class="cur" data-en="Guide">说明</a></nav>
+  <div class="actions"><button id="btnLang" class="pill" title="Switch language / 切换语言">EN</button></div>
+</header>
+<main class="doc">
+  <h1 class="pagetitle" data-en="Face-cover &amp; bundle prompts: how it works">遮面与大件提示 · 说明</h1>
+  <p class="lead" data-en="Old-street visitors in cosplay, hanfu and photo outfits are normal. This tool flags only two things a person should look at: a face completely covered (balaclava, full-face mask) that stays for a while, and an oversized unidentified bundle. Prompts are off by default and only fire in the periods the duty officer switches on. Everything runs offline on one computer; every output is a prompt for human review.">老街上的 cosplay、汉服、拍照造型都属于正常游玩。本工具只提示两种需要人工看一眼的情况：整张脸被遮住（头套、全脸面具）并持续停留；携带超大件不明包裹。提示默认关闭，只在值班人员开启的时段内生成。全部在一台电脑上离线运行，所有输出都只是提示，进入人工复核。</p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <h2 data-en="How it works">工作原理</h2>
+  <div class="card">
+    <svg class="flow" viewBox="0 0 1000 300" role="img" aria-label="pipeline">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#87929a"/></marker></defs>
+      <g font-size="14" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle">
+        <rect x="10" y="40" width="130" height="80" rx="14" fill="#eef1f1"/><text x="75" y="75" data-en="Picture">图片</text><text x="75" y="97" font-size="12" fill="#48535a" data-en="+ camera + time">＋摄像头＋时间</text>
+        <rect x="175" y="40" width="150" height="80" rx="14" fill="#e3f3f0"/><text x="250" y="75">YOLOX-s</text><text x="250" y="97" font-size="12" fill="#48535a" data-en="find people only">只找“人”的位置</text>
+        <rect x="360" y="10" width="160" height="60" rx="14" fill="#e3f3f0"/><text x="440" y="36" data-en="Head crop">头部局部图</text><text x="440" y="56" font-size="12" fill="#48535a" data-en="top of the person box">人框顶部</text>
+        <rect x="360" y="90" width="160" height="60" rx="14" fill="#e3f3f0"/><text x="440" y="116" data-en="Body crop">身体局部图</text><text x="440" y="136" font-size="12" fill="#48535a" data-en="whole person, widened">整个人，左右放宽</text>
+        <rect x="555" y="40" width="170" height="80" rx="14" fill="#e3f3f0"/><text x="640" y="68">Chinese-CLIP</text><text x="640" y="88" font-size="12" fill="#48535a" data-en="image tower fp32 → 512-d">图像塔 fp32 → 512 维</text><text x="640" y="106" font-size="12" fill="#48535a" data-en="+ 2 heads blended with zero-shot">＋2 个判断头（混合零样本）</text>
+        <rect x="760" y="10" width="230" height="60" rx="14" fill="#fdf1e2"/><text x="875" y="36" fill="#b45309" data-en="P(face fully covered)">P(整张脸被遮住)</text><text x="875" y="56" font-size="12" fill="#48535a" data-en="≥ threshold, then must last N s">≥阈值，且持续满 N 秒</text>
+        <rect x="760" y="90" width="230" height="60" rx="14" fill="#fdf1e2"/><text x="875" y="116" fill="#b45309" data-en="P(oversized bundle)">P(超大件不明包裹)</text><text x="875" y="136" font-size="12" fill="#48535a" data-en="≥ threshold">≥阈值</text>
+        <rect x="175" y="200" width="300" height="80" rx="14" fill="#eef1f1"/><text x="325" y="232" data-en="Three gates">三道门</text><text x="325" y="256" font-size="12" fill="#48535a" data-en="① switch on ② Beijing time in a period ③ the case itself">① 开关打开 ② 北京时间在时段内 ③ 情况本身成立</text>
+        <rect x="530" y="200" width="220" height="80" rx="14" fill="#fdf1e2"/><text x="640" y="232" fill="#b45309" data-en="Prompt">提示</text><text x="640" y="256" font-size="12" fill="#48535a" data-en="awaiting human review → board">待人工复核 → 统一看板</text>
+        <rect x="780" y="200" width="210" height="80" rx="14" fill="#eef1f1"/><text x="885" y="232" data-en="Log one line">记录一行原因</text><text x="885" y="256" font-size="12" fill="#48535a" data-en="e.g. outside period, no prompt">如“未开启时段，不提示”</text>
+      </g>
+      <g stroke="#87929a" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+        <path d="M140 80 H172"/><path d="M325 70 L357 42"/><path d="M325 90 L357 118"/><path d="M520 40 L552 68"/><path d="M520 120 L552 95"/>
+        <path d="M725 70 L757 42"/><path d="M725 90 L757 118"/><path d="M875 150 C 875 185, 520 170, 480 205"/><path d="M475 240 H527"/><path d="M475 260 C 600 300, 760 300, 778 262"/>
+      </g>
+    </svg>
+    <p class="hint" data-en="No face detector, no face features, no identity matching anywhere. The head crop answers one question only — is the whole face hidden? — and is thrown away. “Lingering” links person boxes that overlap between frames of the same camera (box position only) and needs ≥3 frames, ≥70% of them covered and the set duration; it never looks at the face or asks who it is.">全程没有人脸检测器、没有人脸特征、没有身份比对。头部局部图只回答一个问题——“整张脸是不是被盖住了”，用完即丢。“持续停留”只把同一摄像头相邻画面里重叠的人框连成轨迹（只看框的位置），要求 ≥3 帧、其中 ≥70% 遮面、并满设定时长；从不看脸、不判断是谁。</p>
+  </div>
+
+  <h2 data-en="Why a trained head, not just text prompts">为什么要训练判断头，而不是只用中文描述</h2>
+  <div class="card" id="zsCard"></div>
+
+  <h2 data-en="Before and after the red-line fix">红线修正前后对比</h2>
+  <div class="card">
+    <p data-en="Measured on the first unseen test (123 pictures) plus the 16 tuning face-veil pictures, before round 2. The first version (int8 image tower, no face-veil negatives) flagged most eye-only face veils as “full-face covering” — a red-line breach. The current version adds face-veil / burqa / hijab + mask pictures as an explicit “do not prompt” class, uses the fp32 tower and blends in zero-shot scores.">在第一批新图测试（123 张）+ 16 张调参集面纱图上实测（第二轮之前）。第一版（int8 图像塔、没有面纱负样本）把大部分只露眼睛的面纱当成了“全脸遮挡”——触碰红线。现在的版本把面纱/罩袍/头巾+口罩作为明确的“不提示”类别训练，改用 fp32 图像塔，并混合零样本分数。</p>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th data-en="Measure">指标</th><th class="n" data-en="First version (int8)">第一版（int8）</th><th class="n" data-en="Current (fp32 + veil negatives)">现在（fp32＋面纱负样本）</th></tr>
+      <tr><td data-en="Full-face covering found (first unseen test)">全脸遮挡识别（第一批新图）</td><td class="n">16/20</td><td class="n good">19/20</td></tr>
+      <tr><td data-en="Oversized bundle found (first unseen test)">超大包裹识别（第一批新图）</td><td class="n">15/16</td><td class="n">15/16</td></tr>
+      <tr><td data-en="False alarms (first unseen test)">误报（第一批新图负样本）</td><td class="n bad">13/87</td><td class="n">6/87</td></tr>
+      <tr><td data-en="Face veils / burqa / hijab + mask flagged (red line)">面纱/罩袍/头巾+口罩被识别（红线）</td><td class="n bad">20/28</td><td class="n good">0/28</td></tr>
+    </table></div>
+  </div>
+
+  <h2 data-en="Accuracy self-test">准确率自测</h2>
+  <p class="hint" id="evalMeta"></p>
+  <h3 data-en="Detection (both cases)">识别（两类情况）</h3>
+  <div class="tblwrap"><table class="tbl" id="tDetect"></table></div>
+  <h3 data-en="Every unseen test, with the model scored on it">历次新图测试（每次都在训练和选择之后只评一次）</h3>
+  <div class="tblwrap"><table class="tbl" id="tHistory"></table></div>
+  <h3 data-en="False alarms by kind (should never prompt)">误报（按类别，这些都不应提示）</h3>
+  <div class="tblwrap"><table class="tbl" id="tFalse"></table></div>
+  <h3 data-en="Scenes (lingering rule, end to end)">场景序列（“持续停留”规则，端到端）</h3>
+  <div class="tblwrap"><table class="tbl" id="tScenes"></table></div>
+  <h3 data-en="Every miss and every false alarm">每一张漏报和误报</h3>
+  <div class="tblwrap"><table class="tbl" id="tErrors"></table></div>
+  <h3 data-en="Threshold sweep (unseen test 2)">阈值扫描（新图测试 2）</h3>
+  <div class="tblwrap"><table class="tbl" id="tSweep"></table></div>
+
+  <h2 data-en="Edge cases (honest weak spots)">边界测试（如实标出薄弱点）</h2>
+  <div class="tblwrap"><table class="tbl" id="tEdge"></table></div>
+  <div class="tblwrap" style="margin-top:12px"><table class="tbl" id="tEdgeGen"></table></div>
+  <div class="card"><b data-en="What to do about the weak spots">薄弱点的对策</b><ul>
+    <li data-en="Night: use the cameras' infrared / lit night mode; synthetic darkening plus noise removes the face detail the model needs. Training on darkened pictures was tried and rejected (it raised false alarms on normal pictures).">夜间：使用摄像头的红外/补光夜视模式；合成的“压暗+噪声”把判断所需的脸部细节抹掉了。用压暗图训练试过，会让正常图片误报上升，没有采用。</li>
+    <li data-en="Blur, low resolution, small distant people: choose camera positions where a head is at least ~40 pixels tall (people over ~8% of frame height); the system never guesses below that.">虚焦、低清、远处小目标：选择头部至少约 40 像素高的机位（人高超过画面约 8%）；低于这个尺寸系统不判断、不猜。</li>
+    <li data-en="These conditions mostly cause misses; on degraded pictures large everyday carried items also produce some false alarms (see the false-alarm column above), so the system must not be relied on in them.">这些条件下主要是漏；画面变差后，大件日常物品也会产生少量误报（见上表误报列），所以在这些条件下不能依赖它。</li>
+  </ul></div>
+
+  <h2 data-en="Models and licences">模型与许可证</h2>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th data-en="Part">部分</th><th data-en="What">内容</th><th data-en="Licence">许可证</th><th data-en="Size">大小</th></tr>
+    <tr><td data-en="Find people">找人</td><td>YOLOX-s (Megvii, COCO) ONNX</td><td>Apache-2.0</td><td class="n">36 MB</td></tr>
+    <tr><td data-en="Image features">图像特征</td><td data-en="Chinese-CLIP ViT-B/16 image tower (OFA-Sys), fp32. We first used our own int8 version; measured on 123 pictures, dynamic int8 scores differed between the Mac (ARM) and an x86 server by up to 0.43 and changed 4 decisions, so we switched to fp32 (identical on both: difference < 0.001, 0 decisions changed).">Chinese-CLIP ViT-B/16 图像塔（OFA-Sys），fp32。最初用的是自己量化的 int8 版；在 123 张图上实测：动态 int8 在 Mac（ARM）和 x86 服务器上同一张图最多差 0.43，4 张图的决定翻转，所以换成 fp32（两台机器结果一致：差值 < 0.001，没有决定翻转）。</td><td>Apache-2.0</td><td class="n">345 MB</td></tr>
+    <tr><td data-en="Text tower (build time only)">文本塔（仅构建时）</td><td data-en="Chinese-CLIP text tower: encodes the Chinese descriptions once (incl. explicit “do not prompt” classes such as face veils and helmets)">Chinese-CLIP 文本塔：把中文描述编码一次（含面纱、头盔等明确的“不提示”类别）</td><td>Apache-2.0</td><td class="n" data-en="not loaded at run time">运行时不加载</td></tr>
+    <tr><td data-en="Two judgement heads">两个判断头</td><td data-en="Logistic regression on the 512-d features, trained on the tuning set only, blended with the zero-shot score (weight α and thresholds chosen by prompt-grouped cross-validation; lib/heads.json)">512 维特征上的逻辑回归，只用调参集训练，与零样本分数混合（权重 α 和阈值由按“生成描述”分组的交叉验证选出；lib/heads.json）</td><td data-en="ours, MIT">自有，MIT</td><td class="n">10 KB</td></tr>
+    <tr><td data-en="Runtime">运行时</td><td>onnxruntime-node (CPU), jpeg-js</td><td>MIT / Apache-2.0</td><td class="n">—</td></tr>
+    <tr><td data-en="Test pictures">测试图片</td><td data-en="AI-generated fictional people (xAI Grok image API, build time). No real surveillance, no public face dataset.">AI 生成的虚构人物（xAI Grok 图像接口，构建时生成）。没有真实监控画面，没有使用公开人脸数据集。</td><td data-en="generated for this project">本项目生成</td><td class="n" id="nPics">—</td></tr>
+  </table></div>
+
+  <h2 data-en="Stack and the tools we made">技术栈与自制工具</h2>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th data-en="Piece">部分</th><th data-en="Choice and why">选择与原因</th></tr>
+    <tr><td data-en="Server">服务器</td><td data-en="Plain Node.js http (no framework): one file, starts in a second, nothing to install but two packages">纯 Node.js http（不用框架）：一个文件、一秒启动，只依赖两个包</td></tr>
+    <tr><td data-en="Inference">推理</td><td data-en="onnxruntime-node on CPU, ≤4 threads, one job at a time (shared machine)">onnxruntime-node CPU，最多 4 线程，同一时刻只跑一个推理（共享机器）</td></tr>
+    <tr><td data-en="Web page">网页</td><td data-en="Plain HTML/CSS/ES modules, no CDN, no web fonts (works in China without a VPN); every JS/CSS URL carries ?v=&lt;content hash&gt;">原生 HTML/CSS/ES 模块，无 CDN、无网络字体（国内直接打开）；所有 JS/CSS 地址带 ?v=内容哈希</td></tr>
+    <tr><td><code>scripts/gen-samples.mjs</code></td><td data-en="Our generator for the AI test pictures: positives, many look-alike negatives, a separate held-out batch">自制：生成 AI 测试图（正样本、大量易混负样本、独立的留出批次）</td></tr>
+    <tr><td><code>scripts/dump-features.mjs</code></td><td data-en="Runs the image model once per picture and caches the features, so tuning never re-runs the model">自制：每张图只跑一次图像模型、缓存特征，调参时不再跑模型</td></tr>
+    <tr><td><code>scripts/train-heads.mjs</code></td><td data-en="Trains the two heads on the training pool (tuning set + first unseen test); leave-one-description-out cross-validation (pictures from the same generation prompt are held out together) picks the zero-shot weight and the thresholds by a fixed rule">自制：在训练池（调参集＋第一批新图测试）上训练两个判断头；按“生成描述”分组留一交叉验证（同一句描述生成的图一起留出），按固定规则选零样本权重和阈值</td></tr>
+    <tr><td><code>scripts/make-scenes.py</code></td><td data-en="Builds timed one-camera scenes (lingering / passing) from first-unseen-test pictures">自制：用第一批新图测试的图片做“同一摄像头、带时间”的场景（停留 / 路过）</td></tr>
+    <tr><td><code>scripts/edge-augment.py</code></td><td data-en="Night, rain, fog, blur, low-res versions of unseen-test-2 pictures for the edge test. We also tried training on degraded tuning pictures (--tuning): false alarms on clean pictures rose (held-out 1/63 → 7/63), so it is not used.">自制：把新图测试 2 的图片合成夜间、雨、雾、虚焦、低清版本，做边界测试。也试过用调参集的合成版训练判断头（--tuning）：干净图片上的误报明显上升（留出集 1/63 → 7/63），所以没有采用。</td></tr>
+    <tr><td><code>scripts/eval.mjs</code></td><td data-en="The self-test on this page: runs every picture and scene through the real server code path and writes eval/results.json">自制：本页的自测——每张图和每个场景都走真实的服务器代码，写出 eval/results.json</td></tr>
+  </table></div>
+
+  <h2 data-en="Code map">代码地图</h2>
+  <pre class="map">cover-08/
+├─ server.mjs            <span data-en="HTTP + the three gates per camera (switch, period, lingering), prompt log">HTTP 服务 + 每个摄像头的三道门（开关、时段、持续停留）、提示记录</span>
+├─ lib/detect.mjs        <span data-en="YOLOX-s people → head/body crops → Chinese-CLIP → two heads">YOLOX-s 找人 → 头部/身体局部图 → Chinese-CLIP → 两个判断头</span>
+├─ lib/heads.json        <span data-en="the two trained heads (512 weights each)">两个训练好的判断头（各 512 个权重）</span>
+├─ lib/store.mjs         <span data-en="settings.json, log.jsonl, prompts.jsonl, optional forward to the #10 board">settings.json、log.jsonl、prompts.jsonl，可选转发 #10 看板</span>
+├─ public/rules.js       <span data-en="shared pure rules: periods (Beijing time), lingering, decision — unit-tested">共用纯函数：时段（北京时间）、持续停留、决定——有单元测试</span>
+├─ public/app.js         <span data-en="detect page: switch, periods, scenes, upload, result">识别页：开关、时段、场景、上传、结果</span>
+├─ public/settings.js    <span data-en="periods &amp; settings sheet">时段与设置面板</span>
+├─ public/judge.js       <span data-en="judge demo, one step per acceptance line">评审演示，每条验收标准一步</span>
+├─ public/admin.*        <span data-en="prompt log for the duty supervisor">值班主管的提示记录</span>
+├─ scripts/              <span data-en="our tools (see above)">自制工具（见上）</span>
+└─ tests/unit.test.mjs   <span data-en="rules, periods across midnight, lingering, red-line checks">规则、跨午夜时段、持续停留、红线检查</span></pre>
+
+  <h2 data-en="Hardware">硬件要求</h2>
+  <div class="card"><ul>
+    <li data-en="Any 64-bit computer from the last ~6 years: 4 CPU cores, 4 GB free RAM (the server uses about 1.5 GB), 1.5 GB disk. No GPU, no internet.">近 6 年的任意 64 位电脑：4 核 CPU、4 GB 可用内存（服务约占 1.5 GB）、1.5 GB 硬盘。不需要显卡，不需要联网。</li>
+    <li data-en="Tested on Linux (x86-64) and macOS (Apple silicon); Node.js 20+. One command: ./run-mac.sh (Mac) or npm start.">已在 Linux（x86-64）和 macOS（Apple 芯片）上运行；Node.js 20+。一条命令：<code>./run-mac.sh</code>（Mac）或 <code>npm start</code>。</li>
+    <li id="hwTiming" data-en="Speed: see the self-test above.">速度：见上方自测。</li>
+    <li data-en="Mac packages: &lt;a href=&quot;/dl/cover08-full.tgz&quot;&gt;full (with models, ~400 MB)&lt;/a&gt; · &lt;a href=&quot;/dl/cover08-update.tgz&quot;&gt;update (no models)&lt;/a&gt;. Unpack, then ./run-mac.sh.">Mac 安装包：<a href="/dl/cover08-full.tgz">完整包（含模型，约 400 MB）</a> · <a href="/dl/cover08-update.tgz">更新包（不含模型）</a>。解压后运行 <code>./run-mac.sh</code>。</li>
+  </ul></div>
+
+  <h2 data-en="Implementation SOP">实施 SOP</h2>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th data-en="Phase">阶段</th><th data-en="Who">谁</th><th data-en="What">做什么</th><th data-en="Acceptance">验收</th><th data-en="Days">天数</th></tr>
+    <tr><td data-en="1 Install">1 安装</td><td data-en="Us + station IT">我方 + 分局信息科</td><td data-en="Install on one internal PC, no internet; set the cameras' names">在一台内网电脑安装，不联网；配置摄像头编号</td><td data-en="Self-test page opens offline">离线打开自测页</td><td class="n">1</td></tr>
+    <tr><td data-en="2 Periods">2 时段</td><td data-en="Duty supervisor">值班主管</td><td data-en="Set periods (e.g. 22:00–06:00), duration, who may switch on">设定时段（如 22:00–06:00）、持续时长、谁可以开启</td><td data-en="Switch + period demo passes">开关与时段演示通过</td><td class="n">0.5</td></tr>
+    <tr><td data-en="3 Local check">3 本地核验</td><td data-en="Both sides">双方</td><td data-en="One week with prompts on, reviewers mark each prompt; we tune thresholds from the “reviewed normal” rate">开启一周，复核员给每条提示改状态；我方根据“复核为正常”的比例调阈值</td><td data-en="Real false-alarm rate ≤5%">实际误报 ≤5%</td><td class="n">7</td></tr>
+    <tr><td data-en="4 Hand-over">4 交接</td><td data-en="Us">我方</td><td data-en="Train duty officers (30 min): switch, periods, review, export">培训值班人员（30 分钟）：开关、时段、复核、导出</td><td data-en="Officer completes the tour unaided">值班员独立完成引导</td><td class="n">0.5</td></tr>
+  </table></div>
+
+  <h2 data-en="Red lines">红线承诺</h2>
+  <div class="card"><ul>
+    <li data-en="No face recognition, no identity matching, no identity output.">不做人脸识别、不做身份比对、不输出身份信息。</li>
+    <li data-en="Every result is a prompt for human review; nothing is decided or acted on automatically.">结果只作“提示”进入人工复核，不自动定性、不自动处置。</li>
+    <li data-en="Nothing is uploaded to any third-party cloud; runs offline on one computer.">不上传任何第三方云端；一台电脑离线运行。</li>
+    <li data-en="No labels by clothing style, ethnic dress or religious dress: the heads output only “face fully covered” and “oversized bundle” probabilities; ethnic and religious dress are in the test set as negatives to prove they do not prompt.">不按服装风格、民族服饰、宗教服饰给人打标签：判断头只输出“整张脸被遮住”和“超大包裹”两个概率；民族和宗教服饰放进测试集作为负样本，证明它们不会触发提示。</li>
+    <li data-en="Prompts are off by default and only fire inside periods a duty officer switched on; outside them only a one-line reason is logged.">提示默认关闭，只在值班人员开启的时段内生成；时段外只记一行原因。</li>
+  </ul></div>
+</main>
+<script type="module" src="/guide.js"></script>
+</body>
+</html>

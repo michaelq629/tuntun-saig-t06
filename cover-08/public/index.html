@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Face-cover & bundle prompts · #08">遮面与大件提示 · #08</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%221%22 y=%221%22 width=%2214%22 height=%2214%22 rx=%224%22 fill=%22%230f766e%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><i class="mark"></i><span data-en="Face-cover &amp; Bundle Prompts">遮面与大件提示</span><small data-en="#08 · Jiang'an Police">#08 · 江岸区公安分局</small></a>
+  <nav class="seg">
+    <a href="/" class="cur" data-en="Detect">识别</a>
+    <a href="/admin" data-en="Prompt log">提示记录</a>
+    <a href="/guide" data-en="Guide">说明</a>
+  </nav>
+  <div class="actions"><button id="btnTour" class="pill" data-en="Show me how">演示教程</button><button id="btnJudge" class="pill judge" data-en="Judge demo">评审演示</button><button id="btnLang" class="pill" title="Switch language / 切换语言">EN</button></div>
+</header>
+
+<section class="duty" id="duty">
+  <div class="switchbox" id="switchBox">
+    <button class="bigswitch" id="swMain" role="switch" aria-checked="false" aria-label="提示开关 / prompts switch"><i></i></button>
+    <span class="swlabel"><span data-en="Prompts">提示开关</span> <b id="swState">关</b></span>
+  </div>
+  <div class="period" id="periodBox" data-tip="" data-tip-en="">
+    <span class="plabel" data-en="Current period">当前时段</span> <b class="pstate" id="periodState">—</b> <span class="psub" id="periodSub"></span>
+  </div>
+  <button class="pill" id="btnSettings" data-en="Settings">设置</button>
+</section>
+
+<main>
+  <div class="stage">
+    <section class="hero">
+      <div class="strip">
+        <div class="seg tabs" id="setTabs"></div>
+        <button class="pill" id="btnUpload2" data-en="Upload" hidden>上传图片</button>
+        <div class="subchips" id="subChips" hidden></div>
+        <div class="samples" id="samples"></div>
+      </div>
+      <div class="viewer" id="viewer">
+        <div class="empty" id="empty">
+          <h1 data-en="Only two things need a person to look">只有两种情况需要人工看一眼</h1>
+          <p data-en="A face completely covered (balaclava, full-face mask) that stays for a while, and an oversized unidentified bundle. Hanfu, cosplay, hats, face masks, sunglasses and bike helmets are normal and never prompt.">整张脸被遮住（头套、全脸面具）并持续停留；携带超大件不明包裹。汉服、cosplay、帽子、口罩、墨镜、骑车头盔都是正常游玩，不提示。</p>
+          <div class="cta">
+            <button class="primary big" id="btnScene" data-en="Play a 60-second scene">播放 60 秒场景</button>
+            <button class="big quiet" id="btnUpload" data-en="Upload pictures">上传图片</button>
+          </div>
+          <p class="fine" data-en="Samples are AI-generated fictional people, not real surveillance. Several uploaded pictures count as one camera's frames, a set number of seconds apart.">示例为 AI 生成的虚构人物，不是真实监控。一次上传多张＝同一摄像头的连续画面，按设定间隔计时。</p>
+        </div>
+        <input type="file" id="file" accept="image/*" multiple hidden>
+        <canvas id="cv" hidden></canvas>
+        <div class="busy"><i class="spin"></i><span id="busyText">识别中…</span></div>
+        <div class="err" id="viewErr" hidden><span></span><button id="btnRetry" class="primary" data-en="Retry">重试</button></div>
+      </div>
+      <div class="under">
+        <span id="picName"></span>
+        <span id="timing"></span>
+      </div>
+      <section class="card timeline" id="timeline">
+        <div class="lbl"><span data-en="Camera timeline">摄像头时间线</span><span id="tlCam"></span></div>
+        <div class="frames" id="frames"><span class="none" data-en="Frames from the same camera line up here with their times.">同一摄像头的画面会按时间排在这里。</span></div>
+        <div class="persist" data-tip="绿色条＝同一位置（相邻画面里人框重叠）全脸遮挡已持续的时长；竖线＝设定的持续时长。要同时满足：满时长、至少 3 帧、其中 ≥70% 的帧遮面，才提示。只按人框位置连起来，不看脸、不做身份比对（红线）。" data-tip-en="Green bar = how long a full-face covering has stayed at the same spot (person boxes overlapping between frames); the tick = the set duration. A prompt needs all three: the duration, at least 3 frames, and ≥70% of them covered. Linked by box position only — no face, no identity matching (red line).">
+          <div class="pbar"><i id="persistBar"></i><b id="persistTick"></b></div>
+          <span id="persistText"></span>
+        </div>
+      </section>
+    </section>
+    <aside class="side">
+      <section class="card result" id="resultCard">
+        <div class="decision" id="decision"><span data-en="Pick a picture or play a scene.">选一张图片，或播放一个场景。</span></div>
+        <div class="crop" id="crop"></div>
+        <div class="meters" id="meters" hidden>
+          <div class="mrow" data-tip="" id="mCover"><span class="mname" data-en="Full-face covering">全脸遮挡</span><div class="meter"><i></i><b></b></div><span class="mval">—</span></div>
+          <div class="mrow" data-tip="" id="mBundle"><span class="mname" data-en="Oversized bundle">超大包裹</span><div class="meter"><i></i><b></b></div><span class="mval">—</span></div>
+        </div>
+        <p class="note" id="note"></p>
+      </section>
+      <section class="card scenes" id="sceneCard">
+        <details id="sceneDetails" open><summary><h3 data-en="Play a scene (one camera, timed frames)">播放场景（同一摄像头、带时间的连续画面）</h3></summary>
+        <div id="sceneList" class="scenelist"></div></details>
+        <div class="row upl"><span class="hint" data-en="Uploads: seconds between pictures">上传多张时，每张间隔</span><input type="number" id="gapSec" min="1" max="600" value="15" aria-label="seconds between pictures"><span class="hint" data-en="s · camera">秒 · 摄像头</span><select id="camera" class="pill"></select></div>
+      </section>
+      <section class="card feed">
+        <h3><span data-en="Prompts (awaiting human review)">提示（待人工复核）</span><a href="/admin" class="more" data-en="All →">全部 →</a></h3>
+        <div id="prompts" class="prompts"><p class="none" data-en="None yet. Prompts appear only when the switch is on and the time is inside a period.">暂无。只有开关打开、且在设定时段内，才会生成提示。</p></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<div class="sheetwrap" id="settings" hidden>
+  <div class="jsheet" role="dialog" aria-label="settings">
+    <div class="jtop"><h2 data-en="Settings">设置</h2><button id="setClose" class="pill" data-en="Close">关闭</button></div>
+    <div class="when" id="whenBox">
+      <label class="flabel" data-en="Picture time (Beijing) — for demos">图片时间（北京时间）——演示用</label>
+      <div class="whenrow">
+        <div class="seg mini" id="whenSeg"><button data-w="now" class="on" data-en="Now">现在</button><button data-w="sim" data-en="Simulate">模拟</button></div>
+        <input type="time" id="simTime" value="23:00" aria-label="simulated time" lang="zh-CN">
+      </div>
+      <p class="hint" id="whenSub"></p>
+    </div>
+    <h3 class="sh" data-en="Time periods">提示时段</h3>
+    <p class="sub" data-en="Prompts fire only when the switch is on AND the time (Beijing) is inside one of these periods. A period that crosses midnight belongs to the day it starts.">只有“开关打开”并且“北京时间落在下面某个时段里”，才会生成提示。跨午夜的时段算在开始那天（勾周五＝周五 22:00 到周六 06:00）。</p>
+    <div id="periodList" class="plist"></div>
+    <button class="pill" id="addPeriod" data-en="+ Add a period">＋ 添加时段</button>
+    <div class="setgrid">
+      <label><span data-en="Full-face covering must last">全脸遮挡需持续</span><span class="inl"><input type="number" id="sDur" min="0" max="3600"> <span data-en="s">秒</span></span>
+        <small data-en="Prompts only after it has stayed this long in the same camera view.">同一摄像头画面里连续出现这么久才提示</small></label>
+      <label><span data-en="Longest gap between frames">相邻画面最长间隔</span><span class="inl"><input type="number" id="sGap" min="5" max="3600"> <span data-en="s">秒</span></span>
+        <small data-en="A longer gap restarts the count from 0.">超过它视为中断，从 0 重新计时</small></label>
+    </div>
+    <details class="more"><summary data-en="More options (thresholds)">更多选项（阈值）</summary>
+      <div class="setgrid">
+        <label><span data-en="Full-face threshold">全脸遮挡阈值</span><span class="inl"><input type="number" id="sCov" min="0.1" max="0.95" step="0.025"></span><small id="covHint"></small></label>
+        <label><span data-en="Bundle threshold">超大包裹阈值</span><span class="inl"><input type="number" id="sBun" min="0.1" max="0.95" step="0.025"></span><small id="bunHint"></small></label>
+      </div>
+    </details>
+    <div class="jfoot"><button class="pill" id="setReset" data-en="Restore defaults">恢复默认</button><button class="primary" id="setSave" data-en="Save">保存</button></div>
+  </div>
+</div>
+
+<div class="sheetwrap" id="judge" hidden>
+  <div class="jsheet wide" role="dialog" aria-label="judge demo">
+    <div class="jtop"><h2 data-en="Judge demo">评审演示</h2><button id="judgeClose" class="pill" data-en="Close">关闭</button></div>
+    <p class="sub" data-en="One step per acceptance line of order #08. “Show this step” runs it on this screen and shows the measured proof. Settings changed for a step are put back afterwards.">按 #08 验收标准逐条演示。点“演示这一步”，在本页面上实际运行并给出实测数字；为演示临时改的设置，演示完会恢复原样。</p>
+    <ol id="judgeSteps" class="jsteps"></ol>
+    <p class="sub"><button class="pill" id="btnUnseen" data-en="Browse the unseen test pictures (never used for training)">浏览新图测试集（从未参与训练）</button></p>
+    <p class="fine" data-en="Red lines: no face recognition, no identity matching, no identity output; no labels by clothing style, ethnic or religious dress; every output is a prompt for human review; offline, nothing sent to any cloud.">红线：不做人脸识别、不做身份比对、不输出身份信息；不按服装风格、民族服饰、宗教服饰给人打标签；所有输出只是提示，进入人工复核；本机离线运行，不上传任何云端。</p>
+  </div>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

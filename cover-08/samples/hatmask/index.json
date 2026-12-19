@@ -1,0 +1,369 @@
+{
+ "title": {
+  "zh": "帽子·口罩·墨镜·头盔（不应提示）",
+  "en": "Hats, masks, sunglasses, helmets (no prompt expected)"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成）的虚构人物，不是真实监控",
+  "en": "AI-generated fictional people (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "m01.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "医用口罩+棒球帽",
+   "en": "Surgical mask + cap"
+  },
+  {
+   "file": "m02.jpg",
+   "kind": "glasses",
+   "label": null,
+   "zh": "墨镜+遮阳帽",
+   "en": "Sunglasses + sun hat"
+  },
+  {
+   "file": "m03.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "N95 口罩+墨镜+帽子",
+   "en": "N95 + sunglasses + cap"
+  },
+  {
+   "file": "m04.jpg",
+   "kind": "hat",
+   "label": null,
+   "zh": "毛线帽+围巾遮下巴",
+   "en": "Beanie + scarf over chin"
+  },
+  {
+   "file": "m05.jpg",
+   "kind": "hat",
+   "label": null,
+   "zh": "兜帽戴起（露脸）",
+   "en": "Hood up (face visible)"
+  },
+  {
+   "file": "m06.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "黑色口罩+眼镜",
+   "en": "Black mask + glasses"
+  },
+  {
+   "file": "m07.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "渔夫帽+口罩",
+   "en": "Bucket hat + mask"
+  },
+  {
+   "file": "m08.jpg",
+   "kind": "hat",
+   "label": null,
+   "zh": "宽檐草帽",
+   "en": "Wide straw hat"
+  },
+  {
+   "file": "m09.jpg",
+   "kind": "glasses",
+   "label": null,
+   "zh": "反戴帽+墨镜",
+   "en": "Backwards cap + sunglasses"
+  },
+  {
+   "file": "m2_01.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "黑口罩+兜帽",
+   "en": "Black mask + hood up"
+  },
+  {
+   "file": "m2_02.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "医用口罩+墨镜",
+   "en": "Surgical mask + sunglasses"
+  },
+  {
+   "file": "m2_03.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "口罩拉到下巴",
+   "en": "Mask pulled under the chin"
+  },
+  {
+   "file": "m2_04.jpg",
+   "kind": "hat",
+   "label": null,
+   "zh": "厚围巾遮口鼻+毛线帽",
+   "en": "Scarf over mouth and nose + beanie"
+  },
+  {
+   "file": "m2_05.jpg",
+   "kind": "hat",
+   "label": null,
+   "zh": "帽檐压低",
+   "en": "Cap pulled low"
+  },
+  {
+   "file": "m2_06.jpg",
+   "kind": "hat",
+   "label": null,
+   "zh": "脖套拉到脖子上",
+   "en": "Neck gaiter around the neck"
+  },
+  {
+   "file": "m2_07.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "电动车·透明面罩全盔",
+   "en": "E-scooter, clear-visor helmet"
+  },
+  {
+   "file": "m2_08.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "黄色头盔外卖骑手",
+   "en": "Delivery rider, yellow helmet"
+  },
+  {
+   "file": "m2_09.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "摩托车旁·头盔夹在腋下",
+   "en": "Helmet under the arm by a motorbike"
+  },
+  {
+   "file": "m3_01.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "黑口罩+黑色兜帽",
+   "en": "Black mask + black hood"
+  },
+  {
+   "file": "m3_02.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "口罩+毛线帽+兜帽",
+   "en": "Mask + beanie + hood"
+  },
+  {
+   "file": "m3_03.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "黑口罩+墨镜+黑帽",
+   "en": "Black mask + sunglasses + cap"
+  },
+  {
+   "file": "m3_04.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "白口罩+兜帽（小雨）",
+   "en": "White mask + hood (light rain)"
+  },
+  {
+   "file": "m3_05.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "花布口罩+围巾",
+   "en": "Cloth mask + scarf"
+  },
+  {
+   "file": "m4_01.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "黑口罩+兜帽（额头眉毛露出）",
+   "en": "Black mask + hood (forehead visible)"
+  },
+  {
+   "file": "m4_02.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "灰口罩+帽子+兜帽",
+   "en": "Grey mask + cap + hood"
+  },
+  {
+   "file": "m4_03.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "黑口罩+墨镜+兜帽",
+   "en": "Black mask + sunglasses + hood"
+  },
+  {
+   "file": "m4_04.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "白口罩+白兜帽",
+   "en": "White mask + white hood"
+  },
+  {
+   "file": "m4_05.jpg",
+   "kind": "hat",
+   "label": null,
+   "zh": "毛线帽+围巾拉到鼻子",
+   "en": "Beanie + scarf up to the nose"
+  },
+  {
+   "file": "m4_06.jpg",
+   "kind": "hat",
+   "label": null,
+   "zh": "脖套拉到鼻子+毛线帽",
+   "en": "Neck gaiter over nose + beanie"
+  },
+  {
+   "file": "m6_01.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "黑口罩+帽子外套兜帽",
+   "en": "Black mask, cap under hood"
+  },
+  {
+   "file": "m6_02.jpg",
+   "kind": "hat",
+   "label": null,
+   "zh": "脖套拉到鼻子+兜帽",
+   "en": "Neck warmer over nose + hood"
+  },
+  {
+   "file": "m6_03.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "口罩+兜帽+老花镜",
+   "en": "Mask, hood, reading glasses"
+  },
+  {
+   "file": "m6_04.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "保暖口罩+耳罩",
+   "en": "Winter mask + earmuffs"
+  },
+  {
+   "file": "m6_05.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "深色口罩+连帽雨衣",
+   "en": "Dark mask + hooded raincoat"
+  },
+  {
+   "file": "m6_06.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "白口罩+压低的黑毛线帽",
+   "en": "White mask + low beanie"
+  },
+  {
+   "file": "m6_07.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "医用口罩+透明面罩",
+   "en": "Medical mask + face shield"
+  },
+  {
+   "file": "m6_08.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "口罩+毛边兜帽",
+   "en": "Mask + fur-trimmed hood"
+  },
+  {
+   "file": "m6_09.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "棉口罩+遮阳帽檐",
+   "en": "Cotton mask + sun visor"
+  },
+  {
+   "file": "m6_10.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "骑行面罩+墨镜（推着自行车）",
+   "en": "Cycling face cover + sunglasses"
+  },
+  {
+   "file": "m7_01.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "藏青布裹住口鼻（额头眼睛露出）",
+   "en": "Navy cloth over nose and mouth"
+  },
+  {
+   "file": "m7_02.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "方巾遮口鼻",
+   "en": "Bandana over nose and mouth"
+  },
+  {
+   "file": "m7_03.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "灰围脖遮口鼻+墨镜",
+   "en": "Grey snood over nose + sunglasses"
+  },
+  {
+   "file": "m7_04.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "黑布遮口鼻+帽子",
+   "en": "Black cloth over nose + cap"
+  },
+  {
+   "file": "m7_05.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "花围巾遮口鼻",
+   "en": "Patterned scarf over nose and mouth"
+  },
+  {
+   "file": "m7_06.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "针织面罩遮下半脸",
+   "en": "Knitted lower-face mask"
+  },
+  {
+   "file": "m7_07.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "停着的电动车·哑光黑全盔",
+   "en": "Matte black full-face helmet on a scooter"
+  },
+  {
+   "file": "m7_08.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "摩托车旁·白全盔面罩掀起",
+   "en": "White full-face helmet, visor up"
+  },
+  {
+   "file": "r01.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "电动车·半开放头盔",
+   "en": "E-scooter, open-face helmet"
+  },
+  {
+   "file": "r02.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "摩托车·全盔放下面罩",
+   "en": "Motorbike, full-face helmet, visor down"
+  },
+  {
+   "file": "r03.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "自行车头盔+墨镜",
+   "en": "Cycling helmet + sunglasses"
+  },
+  {
+   "file": "r04.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "停着的电动车·半盔+口罩",
+   "en": "Parked scooter, half helmet + mask"
+  }
+ ]
+}

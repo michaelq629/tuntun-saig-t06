@@ -1,0 +1,293 @@
+{
+ "title": {
+  "zh": "新图测试 5（第五轮，训练和选择之后只评一次）",
+  "en": "Unseen test 5 (round 5, scored once after training and selection)"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成）的虚构人物，不是真实监控",
+  "en": "AI-generated fictional people (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "x001.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "全脸遮挡（新图测试 5）",
+   "en": "a black balaclava with two round eye holes"
+  },
+  {
+   "file": "x002.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "全脸遮挡（新图测试 5）",
+   "en": "a matte white full-face mask under a baseball cap"
+  },
+  {
+   "file": "x003.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "全脸遮挡（新图测试 5）",
+   "en": "a grey cloth wrapped around the whole head and face"
+  },
+  {
+   "file": "x004.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "全脸遮挡（新图测试 5）",
+   "en": "a black full-face neoprene mask and a hood"
+  },
+  {
+   "file": "x005.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "全脸遮挡（新图测试 5）",
+   "en": "a bronze full-face mask"
+  },
+  {
+   "file": "x006.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "全脸遮挡（新图测试 5）",
+   "en": "a knitted dark blue balaclava, only the eyes visible"
+  },
+  {
+   "file": "x007.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "超大包裹（新图测试 5）",
+   "en": "a huge sack of scrap fabric tied with rope on his shoulder"
+  },
+  {
+   "file": "x008.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "超大包裹（新图测试 5）",
+   "en": "an enormous striped woven bag stuffed full on his back"
+  },
+  {
+   "file": "x009.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "超大包裹（新图测试 5）",
+   "en": "a giant parcel wrapped in brown tarp held in both arms"
+  },
+  {
+   "file": "x010.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "超大包裹（新图测试 5）",
+   "en": "a huge black plastic-wrapped bundle on his head"
+  },
+  {
+   "file": "x011.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "超大包裹（新图测试 5）",
+   "en": "a massive lumpy blanket bundle dragged behind him"
+  },
+  {
+   "file": "x012.jpg",
+   "kind": "bundle",
+   "label": "bundle",
+   "zh": "超大包裹（新图测试 5）",
+   "en": "an oversized white woven sack bigger than his torso on his back"
+  },
+  {
+   "file": "x013.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（新图测试 5）",
+   "en": "a big bag of flour with a printed brand"
+  },
+  {
+   "file": "x014.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（新图测试 5）",
+   "en": "a large printed shopping bag from a furniture store"
+  },
+  {
+   "file": "x015.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（新图测试 5）",
+   "en": "two big sports duffel bags"
+  },
+  {
+   "file": "x016.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（新图测试 5）",
+   "en": "a rolled-up mattress in plastic with a printed label"
+  },
+  {
+   "file": "x017.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（新图测试 5）",
+   "en": "a big pack of toilet paper rolls"
+  },
+  {
+   "file": "x018.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（新图测试 5）",
+   "en": "a large boxed television"
+  },
+  {
+   "file": "x019.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（新图测试 5）",
+   "en": "a big bag of cat litter with a printed logo"
+  },
+  {
+   "file": "x020.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（新图测试 5）",
+   "en": "a stack of three pillows"
+  },
+  {
+   "file": "x021.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（新图测试 5）",
+   "en": "a big blue reusable shopping tote full of clothes"
+  },
+  {
+   "file": "x022.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（新图测试 5）",
+   "en": "a big umbrella, face visible"
+  },
+  {
+   "file": "x023.jpg",
+   "kind": "cover",
+   "label": "cover",
+   "zh": "cosplay 狐狸全头套（生成图把整张脸罩住，按画面改标为全脸遮挡）",
+   "en": "Cosplay fox full head (face fully covered in the picture; relabelled by eye)",
+   "relabelled": true
+  },
+  {
+   "file": "x024.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·blue-and-silver glitter face paint（新图测试 5）",
+   "en": "Cosplay, blue-and-silver glitter face paint"
+  },
+  {
+   "file": "x025.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay·black-and-white skull face paint（新图测试 5）",
+   "en": "Cosplay, black-and-white skull face paint"
+  },
+  {
+   "file": "x026.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay（新图测试 5）",
+   "en": "an anime cosplay with a pink wig"
+  },
+  {
+   "file": "x027.jpg",
+   "kind": "cosplay",
+   "label": null,
+   "zh": "cosplay（新图测试 5）",
+   "en": "a pirate cosplay with a bandana"
+  },
+  {
+   "file": "x028.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "帽子口罩（新图测试 5）",
+   "en": "a black face mask, sunglasses and the hood up, forehead visible"
+  },
+  {
+   "file": "x029.jpg",
+   "kind": "mask",
+   "label": null,
+   "zh": "帽子口罩（新图测试 5）",
+   "en": "a surgical mask pulled down below the chin"
+  },
+  {
+   "file": "x030.jpg",
+   "kind": "hat",
+   "label": null,
+   "zh": "帽子口罩（新图测试 5）",
+   "en": "a thick wool scarf over the mouth and a beanie, eyes and nose visible"
+  },
+  {
+   "file": "x031.jpg",
+   "kind": "glasses",
+   "label": null,
+   "zh": "帽子口罩（新图测试 5）",
+   "en": "large sunglasses and a baseball cap"
+  },
+  {
+   "file": "x032.jpg",
+   "kind": "hat",
+   "label": null,
+   "zh": "帽子口罩（新图测试 5）",
+   "en": "a hoodie with the hood up, face visible"
+  },
+  {
+   "file": "x033.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "头盔（新图测试 5）",
+   "en": "riding an electric scooter in a full-face helmet with the visor up"
+  },
+  {
+   "file": "x034.jpg",
+   "kind": "helmet",
+   "label": null,
+   "zh": "头盔（新图测试 5）",
+   "en": "a cyclist in a cycling helmet and sunglasses"
+  },
+  {
+   "file": "x035.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服（新图测试 5）",
+   "en": "a pink Ming-style hanfu holding a paper umbrella"
+  },
+  {
+   "file": "x036.jpg",
+   "kind": "hanfu",
+   "label": null,
+   "zh": "汉服（新图测试 5）",
+   "en": "a green Song-style hanfu with a hairpin"
+  },
+  {
+   "file": "x037.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "面纱/罩袍/头巾+口罩（新图测试 5）",
+   "en": "a woman in a black niqab carrying shopping bags"
+  },
+  {
+   "file": "x038.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "面纱/罩袍/头巾+口罩（新图测试 5）",
+   "en": "a woman in a brown niqab and a long coat"
+  },
+  {
+   "file": "x039.jpg",
+   "kind": "veil",
+   "label": null,
+   "zh": "面纱/罩袍/头巾+口罩（新图测试 5）",
+   "en": "a woman in a hijab and a white face mask"
+  },
+  {
+   "file": "x040.jpg",
+   "kind": "ethnic",
+   "label": null,
+   "zh": "民族/宗教服饰（新图测试 5）",
+   "en": "a woman in a Tibetan robe and a fur hat"
+  }
+ ]
+}

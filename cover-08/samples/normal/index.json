@@ -1,0 +1,579 @@
+{
+ "title": {
+  "zh": "正常行人与常见行李（不应提示）",
+  "en": "Ordinary people & luggage (no prompt expected)"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成）的虚构人物，不是真实监控",
+  "en": "AI-generated fictional people (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "n01.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "拉行李箱的游客",
+   "en": "Tourist with a suitcase"
+  },
+  {
+   "file": "n02.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "背登山包",
+   "en": "Hiker with big backpack"
+  },
+  {
+   "file": "n03.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "提购物袋",
+   "en": "Shopping bags"
+  },
+  {
+   "file": "n04.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "外卖员+外卖箱",
+   "en": "Delivery rider with box"
+  },
+  {
+   "file": "n05.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "推婴儿车",
+   "en": "Baby stroller"
+  },
+  {
+   "file": "n06.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "背吉他包",
+   "en": "Guitar case"
+  },
+  {
+   "file": "n07.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "抱快递纸箱",
+   "en": "Courier with a parcel"
+  },
+  {
+   "file": "n08.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "背书包的学生",
+   "en": "Student backpack"
+  },
+  {
+   "file": "n09.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "瑜伽垫+帆布袋",
+   "en": "Yoga mat + tote"
+  },
+  {
+   "file": "n10.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "推小推车",
+   "en": "Hand cart with boxes"
+  },
+  {
+   "file": "n11.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "拍照的游客",
+   "en": "Taking a photo"
+  },
+  {
+   "file": "n12.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "两人并肩走",
+   "en": "Two friends walking"
+  },
+  {
+   "file": "n2_01.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "拉两个大行李箱",
+   "en": "Two large suitcases"
+  },
+  {
+   "file": "n2_02.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "提着大号蓝色购物袋",
+   "en": "Big blue shopping bag"
+  },
+  {
+   "file": "n2_03.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "抱着商店的大纸箱",
+   "en": "Large shop cardboard box"
+  },
+  {
+   "file": "n2_04.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "摄影包+三脚架",
+   "en": "Camera backpack + tripod"
+  },
+  {
+   "file": "n2_05.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "拿着折叠婴儿车",
+   "en": "Folded stroller"
+  },
+  {
+   "file": "n2_06.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "背着大号抽绳包",
+   "en": "Big drawstring bag"
+  },
+  {
+   "file": "n3_01.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "两手各一个大纸袋",
+   "en": "Big paper bag in each hand"
+  },
+  {
+   "file": "n3_02.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "双手抱一个搬家纸箱",
+   "en": "Moving box in both arms"
+  },
+  {
+   "file": "n3_03.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "拉着买菜拖车",
+   "en": "Shopping trolley bag"
+  },
+  {
+   "file": "n3_04.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "肩上挎着旅行袋",
+   "en": "Duffel bag on the shoulder"
+  },
+  {
+   "file": "n4_01.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "背着大号抽绳包",
+   "en": "Big drawstring bag"
+  },
+  {
+   "file": "n4_02.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "肩扛蓝色大购物袋",
+   "en": "Large blue shopping bag"
+  },
+  {
+   "file": "n4_03.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "双手抱大纸箱",
+   "en": "Large cardboard box"
+  },
+  {
+   "file": "n6_01.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "双手抱两个搬家纸箱",
+   "en": "Two moving boxes in both arms"
+  },
+  {
+   "file": "n6_02.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "肩扛大纸箱",
+   "en": "Big carton on the shoulder"
+  },
+  {
+   "file": "n6_03.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "抱着印字的家电纸箱",
+   "en": "Printed appliance box"
+  },
+  {
+   "file": "n6_04.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "快递员抱三个包裹",
+   "en": "Courier with three parcels"
+  },
+  {
+   "file": "n6_05.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "抱着电视纸箱",
+   "en": "TV box"
+  },
+  {
+   "file": "n6_06.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "抱着一大筐蔬菜",
+   "en": "Crate of vegetables"
+  },
+  {
+   "file": "n6_07.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "腋下夹着扁纸箱",
+   "en": "Flat box under the arm"
+  },
+  {
+   "file": "n6_08.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "外卖/快递员抱贴单纸箱",
+   "en": "Labelled carton, delivery worker"
+  },
+  {
+   "file": "n6_09.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "手推车上的大纸箱",
+   "en": "Box on a hand truck"
+  },
+  {
+   "file": "n6_10.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "抱着系丝带的大礼盒",
+   "en": "Large gift box"
+  },
+  {
+   "file": "n6_11.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "一摞披萨盒",
+   "en": "Stack of pizza boxes"
+  },
+  {
+   "file": "n6_12.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "肩扛家具店纸箱",
+   "en": "Furniture-store box on the shoulder"
+  },
+  {
+   "file": "n6_13.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "肩扛桶装水",
+   "en": "Water bottle on the shoulder"
+  },
+  {
+   "file": "n6_14.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "胯边抱着收纳桶",
+   "en": "Storage tub at the hip"
+  },
+  {
+   "file": "n7_01.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "快递员抱四个一摞的包裹",
+   "en": "Courier with four stacked parcels"
+  },
+  {
+   "file": "n7_02.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "外卖员抱两个大箱子",
+   "en": "Rider with two big boxes"
+  },
+  {
+   "file": "n7_03.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "一摞鞋盒",
+   "en": "Stack of shoe boxes"
+  },
+  {
+   "file": "n7_04.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "推车上三个纸箱",
+   "en": "Three boxes on a trolley"
+  },
+  {
+   "file": "n7_05.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "抱一大箱水果",
+   "en": "Big box of fruit"
+  },
+  {
+   "file": "n7_06.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "抱一摞快递袋",
+   "en": "Stack of padded envelopes"
+  },
+  {
+   "file": "n7_07.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "提着带把手的大箱子",
+   "en": "Large box with a handle"
+  },
+  {
+   "file": "n7_08.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "快递员抱一筐包裹",
+   "en": "Crate of parcels"
+  },
+  {
+   "file": "n7_09.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "两臂各夹一个扁纸箱",
+   "en": "Two flat boxes under the arms"
+  },
+  {
+   "file": "n7_10.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "抱白色泡沫箱",
+   "en": "Big foam box"
+  },
+  {
+   "file": "n8_01.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a huge hiking backpack with a sleeping bag strapped on top"
+  },
+  {
+   "file": "n8_02.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a large red mesh sack of apples on his shoulder"
+  },
+  {
+   "file": "n8_03.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a big net bag of watermelons"
+  },
+  {
+   "file": "n8_04.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a rolled Persian carpet on his shoulder"
+  },
+  {
+   "file": "n8_05.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a rolled yoga carpet and a big rug under the arm"
+  },
+  {
+   "file": "n8_06.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a giant stuffed panda toy in both arms"
+  },
+  {
+   "file": "n8_07.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a huge plush unicorn on his back"
+  },
+  {
+   "file": "n8_08.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a large hard-shell suitcase carried by the handle"
+  },
+  {
+   "file": "n8_09.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "two big suitcases pulled behind"
+  },
+  {
+   "file": "n8_10.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a large moving box marked fragile in both arms"
+  },
+  {
+   "file": "n8_11.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a moving box and a lamp"
+  },
+  {
+   "file": "n8_12.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a folded baby stroller on the shoulder"
+  },
+  {
+   "file": "n8_13.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "pushing a pram with shopping bags"
+  },
+  {
+   "file": "n8_14.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a guitar case on the back and a gig bag"
+  },
+  {
+   "file": "n8_15.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a double bass case"
+  },
+  {
+   "file": "n8_16.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a single mattress carried on his back"
+  },
+  {
+   "file": "n8_17.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a rolled-up foam mattress tied with straps"
+  },
+  {
+   "file": "n8_18.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a small Christmas tree wrapped in netting on his shoulder"
+  },
+  {
+   "file": "n8_19.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a potted Christmas tree in both arms"
+  },
+  {
+   "file": "n8_20.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a big laundry bag of clothes with a visible logo"
+  },
+  {
+   "file": "n8_21.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a big inflatable swim ring"
+  },
+  {
+   "file": "n8_22.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a large kite in its bag"
+  },
+  {
+   "file": "n8_23.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a big bag of rice with a printed brand on the shoulder"
+  },
+  {
+   "file": "n8_24.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a box fan and a bag of groceries"
+  },
+  {
+   "file": "n8_25.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a stack of folding chairs"
+  },
+  {
+   "file": "n8_26.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a big plastic laundry basket of towels"
+  },
+  {
+   "file": "n8_27.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a large bundle of flowers in buckets"
+  },
+  {
+   "file": "n8_28.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a big cardboard box of oranges"
+  },
+  {
+   "file": "n8_29.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a folded camping tent bag on the back"
+  },
+  {
+   "file": "n8_30.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a bicycle wheel and a backpack"
+  },
+  {
+   "file": "n8_31.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a large painting easel"
+  },
+  {
+   "file": "n8_32.jpg",
+   "kind": "normal",
+   "label": null,
+   "zh": "大件日常物品（第四轮）",
+   "en": "a big bag of potting soil with a printed label"
+  }
+ ]
+}
