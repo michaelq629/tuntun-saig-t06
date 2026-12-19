@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i-title="homeTitle">扫码点单 · 陶仙居鱼籽炸酱面</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/home.css">
+</head>
+<body>
+<!--DATA-->
+<header class="top"><div class="in">
+  <a class="brand" href="/"><span class="logo">陶</span><span class="nm"><span class="nm-long" data-i="shopName"></span><span class="nm-short" data-i="shopShort"></span></span></a>
+  <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
+</div></header>
+<main class="wrap home">
+  <section class="intro">
+    <h1 data-i="heroTitle"></h1>
+    <p data-i="heroSub"></p>
+  </section>
+
+  <section class="views" aria-label="views">
+    <article class="card view" id="roleCustomer">
+      <div class="pv pv-phone" aria-hidden="true">
+        <div class="pv-screen">
+          <div class="pv-bubble"><span class="pv-ava" data-i="pvWaiter"></span><span data-i="pvSay"></span></div>
+          <div class="pv-dish"><span>🍜</span><span class="grow"><b data-i="pvDish"></b></span><span class="pv-add">+</span></div>
+          <div class="pv-talk">🎤 <span data-i="pvTalk"></span></div>
+        </div>
+      </div>
+      <h2 data-i="custTitle"></h2>
+      <p class="small" data-i="custSub"></p>
+      <div class="qr">
+        <img src="/qr/t1.svg" alt="QR" id="qrImg" data-zoom="/qr/t1.png" width="96" height="96">
+        <p class="small"><span data-i="qrScan"></span><br><span class="tiny url" id="qrUrl"></span></p>
+      </div>
+      <a class="btn primary" id="openPhone" href="/m?t=1&s=qr" data-i="openPhone"></a>
+    </article>
+
+    <article class="card view" id="roleKitchen">
+      <div class="pv pv-kitchen" aria-hidden="true">
+        <div class="pv-ticket">
+          <div class="pv-tk-top"><b data-i="pvTable"></b><span>3:12</span></div>
+          <div class="pv-tk-line"><b>2</b><span data-i="pvDish"></span></div>
+          <div class="pv-tk-note" data-i="pvNote"></div>
+          <div class="pv-tk-done" data-i="pvDone"></div>
+        </div>
+      </div>
+      <h2 data-i="kitTitle"></h2>
+      <p class="small" data-i="kitSub"></p>
+      <a class="btn primary" id="openKitchen" href="/kitchen" data-i="openKitchen"></a>
+    </article>
+
+    <article class="card view" id="roleOwner">
+      <div class="pv pv-admin" aria-hidden="true">
+        <div class="pv-tiles"><div><b>¥3,240</b><i data-i="pvRevenue"></i></div><div><b>¥24</b><i data-i="pvAvg"></i></div></div>
+        <div class="pv-bars"><i style="height:30%"></i><i style="height:80%"></i><i style="height:95%"></i><i style="height:35%"></i><i style="height:20%"></i><i style="height:85%"></i><i style="height:100%"></i><i style="height:40%"></i><i style="height:60%"></i><i style="height:75%"></i><i style="height:30%"></i></div>
+      </div>
+      <h2 data-i="ownerTitle"></h2>
+      <p class="small" data-i="ownerSub"></p>
+      <p class="tiny pin" data-i="pinHint"></p>
+      <a class="btn primary" id="openAdmin" href="/admin" data-i="openAdmin"></a>
+    </article>
+  </section>
+
+  <section class="strengths">
+    <h2 data-i="whyTitle"></h2>
+    <ol class="why">
+      <li><b data-i="why1"></b><span data-i="why1s"></span></li>
+      <li><b data-i="why2"></b><span data-i="why2s"></span></li>
+      <li><b data-i="why3"></b><span data-i="why3s"></span></li>
+      <li><b data-i="why4"></b><span data-i="why4s"></span></li>
+      <li><b data-i="why5"></b><span data-i="why5s"></span></li>
+      <li><b data-i="why6"></b><span data-i="why6s"></span></li>
+    </ol>
+  </section>
+
+  <section class="whole">
+    <a class="btn" id="openFlow" href="/flow" data-i="openFlow"></a>
+    <p class="small" data-i="flowSub"></p>
+  </section>
+
+  <section class="today" aria-live="polite">
+    <span><span data-i="sOrdersLab"></span> <b id="sOrders">—</b></span>
+    <span><span data-i="sMedianLab"></span> <b id="sMedian">—</b></span>
+  </section>
+
+  <footer class="foot">
+    <a href="/guide" data-i="pGuide"></a>
+    <a href="/admin#qr" data-i="printQr"></a>
+    <a class="check" href="/judge" id="openChecklist" data-i="checklist"></a>
+    <span class="tiny" data-i="fiction"></span>
+  </footer>
+</main>
+<script src="/common.js"></script>
+<script src="/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i-title="gTitle">说明书 · 扫码点单</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/app.css">
+<style>
+  .gwrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
+  .gwrap > * { min-width: 0; }
+  section.g h1 { overflow-wrap: anywhere; }
+  .toc { position: sticky; top: 76px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
+  .toc a { text-decoration: none; color: var(--muted); padding: 6px 10px; min-height: 44px; display: flex; align-items: center; border-radius: 10px; font-weight: 600; font-size: 14.5px; }
+  .toc a:hover { background: #f0ebe4; color: var(--ink); }
+  section.g { margin-bottom: 36px; scroll-margin-top: 80px; }
+  section.g h2 { font-size: 24px; }
+  section.g p, section.g li { font-size: 16px; line-height: 1.7; }
+  section.g ol, section.g ul { padding-left: 22px; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; border-radius: 14px; border: 1px solid var(--line); background: #fff; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+  .shots figcaption { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+  .cost td, .cost th { font-size: 14.5px; }
+  .sop td { vertical-align: top; font-size: 14.5px; }
+  .note { background: var(--amber-soft); border-radius: 12px; padding: 10px 14px; font-size: 14.5px; }
+  @media (max-width: 800px) { .gwrap { grid-template-columns: minmax(0, 1fr); } .toc { position: static; flex-direction: row; flex-wrap: wrap; } .shots { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<!--DATA-->
+<header class="top"><div class="in">
+  <a class="brand" href="/"><span class="logo">陶</span><span class="nm"><span data-i="gShort"></span><span class="sub" data-i="shopShort"></span></span></a>
+  <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
+</div></header>
+<div class="gwrap">
+  <nav class="toc" aria-label="contents">
+    <a href="#what" data-i="tWhat"></a><a href="#customer" data-i="tCustomer"></a><a href="#kitchen" data-i="tKitchen"></a><a href="#owner" data-i="tOwner"></a>
+    <a href="#elderly" data-i="tElderly"></a><a href="#numbers" data-i="tNumbers"></a><a href="#redline" data-i="tRedline"></a><a href="#sop" data-i="tSop"></a><a href="#shots" data-i="tShots"></a><a href="#data" data-i="tData"></a>
+  </nav>
+  <main>
+    <section class="g" id="what">
+      <div data-lang="zh"><h1>说明书：扫码点单智能体</h1>
+        <p>给<b>陶仙居鱼籽炸酱面</b>做的扫码点单：高峰期店里只有两三个人，点单、收银、出单都忙不过来。顾客用手机扫桌上的码就能自己问菜单、听推荐、下单（在店里吃或打包），单子自动出现在后厨屏上；店主在后台改菜单和价格、标售罄，马上生效。</p>
+        <p class="note">菜单和价格是为比赛拟定的<b>示例价格</b>（参考武汉同类面馆的常见价位），不是门店真实价目；店主上线前在后台改成自己的。所有订单都是虚构的，不收真钱。</p></div>
+      <div data-lang="en"><h1>Guide: the scan-to-order agent</h1>
+        <p>Built for <b>Taoxianju Fish-Roe Zhajiang Noodles</b>: at peak times only two or three staff handle ordering, the till and the kitchen. Customers scan the code on their table to ask about the menu, get suggestions and order (eat in or takeaway); the order appears on the kitchen screen by itself. The owner changes the menu and prices and marks dishes sold out in the back office, effective immediately.</p>
+        <p class="note">The menu and prices are <b>example prices</b> made up for the competition (based on typical prices at similar Wuhan noodle shops), not the shop's real prices; the owner replaces them before going live. All orders are made up; no real money.</p></div>
+    </section>
+
+    <section class="g" id="customer">
+      <div data-lang="zh"><h2>顾客怎么用（最少点 3 下）</h2><ol>
+        <li>微信扫桌上的码，直接打开点单页（不用下载、不用注册、不用填手机号）。码里带着桌号，所以自动是“在店里吃 · 几号桌”；门口的码是“打包带走”。</li>
+        <li>页面顶部是“店长推荐 · 热卖”：店长挑的菜按店长排的顺序在前，后面是最近 7 天点得多的（程序按订单自动算）。点“加入”，或在下面的菜单里选。</li>
+        <li><b>不想看字？点大按钮“跟服务员说”</b>：按住说话（或点一下开始、再点一下结束），服务员用普通话回答并显示大字。可以问推荐、问菜、说“来一碗鱼籽炸酱面，两个卤蛋”；说“就这些”，服务员问在店里吃还是打包，再把菜和合计念一遍，说“对”就下单。合计由程序按菜单算，服务员只是念出来。想打字就点“打字问”。</li>
+        <li>点“去下单”，看一眼合计，点“确认下单”。屏幕上出现大号取餐号，和“后厨已收单 · 从扫码到收单 xx 秒”。做好了，手机上会变成“做好了”。</li></ol></div>
+      <div data-lang="en"><h2>For customers (3 taps minimum)</h2><ol>
+        <li>Scan the table's code with WeChat — the order page opens (no app, no sign-up, no phone number). The code carries the table number, so it's “eat in · table N”; the code at the door means takeaway.</li>
+        <li>At the top: “Owner's picks &amp; popular” — the owner's picks in the owner's order, then what's been ordered most in the last 7 days (worked out by code). Tap “Add”, or pick from the menu below.</li>
+        <li><b>Rather not read? Tap the big “Talk to the waiter” button</b>: hold to talk (or tap to start and tap again to stop); the waiter answers in spoken Mandarin with large text. Ask what's recommended, ask about a dish, or say “one fish-roe noodles and two eggs”; say “that's all”, the waiter asks eat-in or takeaway, reads back the dishes and the total, and orders when you say “yes”. The total is computed by code — the waiter only reads it out. Prefer typing? Tap “Type”.</li>
+        <li>Tap “Review order”, check the total, tap “Place order”. A big pickup number appears with “Kitchen has it · xx s from scan”. When it's ready, the phone says so.</li></ol></div>
+    </section>
+
+    <section class="g" id="kitchen">
+      <div data-lang="zh"><h2>后厨怎么用</h2><ul>
+        <li>后厨放一台旧平板或电脑，打开 <code>/kitchen</code>，输入店员 PIN（演示版 2026）。左上角绿点表示实时连接中。</li>
+        <li>按 KDS（后厨显示屏）的做法，只留做菜时要看的：新单按到达先后排，自动弹出（点一下“开提示音”就会响）。每张单顶上是特大字的“几号桌 / 打包”和计时；菜名 32 像素、份数 40 像素；口味要求（不要辣、不要葱……）是黄底大字。站在 2 米外也看得清。</li>
+        <li>计时从下单算起：5 分钟内绿色，5–10 分钟黄色，超过 10 分钟红色。做好了点一个大按钮“做好了”，顾客手机马上变；点错了，底部的“撤回”10 秒内可以撤，“已出餐”里也能撤。</li>
+        <li>打印小票、显示测试单都收在右上角“更多”里，不占做菜的屏幕。</li>
+        <li>推送断了也不会漏单：每 4 秒还会再拉一次。</li></ul></div>
+      <div data-lang="en"><h2>For the kitchen</h2><ul>
+        <li>Put an old tablet or PC in the kitchen, open <code>/kitchen</code> and enter the staff PIN (demo: 2026). The green dot means it's live.</li>
+        <li>Following kitchen-display (KDS) practice, it shows only what cooks need: tickets in arrival order, popping up by themselves (tap “Turn on chime” once for sound). Each ticket leads with the table or “Takeaway” in very large type and a timer; dishes at 32 px, quantities at 40 px; requests (no chili, no scallion…) in large type on yellow. Readable from 2 metres.</li>
+        <li>The timer runs from ordering: green under 5 minutes, yellow 5–10, red over 10. One big “Done” button finishes a ticket and the customer's phone updates; a mistaken tap can be undone from the bar at the bottom for 10 s, or from the “Done” tab.</li>
+        <li>Printing and test orders live under “More” at the top right, out of the cooking view.</li>
+        <li>No order is lost if the live link drops: the screen also re-checks every 4 seconds.</li></ul></div>
+    </section>
+
+    <section class="g" id="owner">
+      <div data-lang="zh"><h2>店主怎么用</h2><ul>
+        <li><b>改价格</b>：后台“菜单和价格”，在价格框里改，按回车。<b>标售罄</b>：点开关。<b>下架 / 上架</b>、<b>改菜名和介绍</b>、<b>新增菜品</b>都在这一页。每次保存，开着点单页的手机马上更新，页面上显示推给了几台、用了几毫秒。</li>
+        <li>顾客手机上还是旧价时下单，服务器会拒收并请顾客确认新价格——不会出现“页面上一个价、收银一个价”。</li>
+        <li><b>店长推荐</b>：“菜单和价格”顶部，点菜名旁边的 ☆ 加入（最多 6 道），↑ ↓ 排顺序。顾客菜单顶部按这个顺序显示，会说话的服务员也先推荐它们。“热卖”不用设：程序按最近 7 天的订单自动算份数前 3。</li>
+        <li><b>生意数据</b>：今天到现在的营业额、订单数、客单价，和昨天、上周同一天<b>同一时间之前</b>比（这样比才公平）；近 14 天营业额；每小时订单（高峰在几点）；卖得多和卖得少的菜；堂食 / 打包；怎么点的（自己点 / 打字 / 说话）；顾客想点但已售罄的次数（哪道菜该多备）；加单数；扫码到后厨收单秒数（只算真实订单）。每个数字都有“怎么算的”说明。为了图表不空，演示版混入了 14 天<b>示例历史订单</b>，页面上标明，可一键只看真实订单；测试单和演示单一律不算。</li>
+        <li><b>订单明细</b>：按日期、堂食/打包、状态筛选，点一行看明细，导出 Excel（汇总在前，明细在后）。</li>
+        <li><b>桌贴二维码</b>：每张桌一个码，门口一个打包码，点“打印全部”。</li></ul></div>
+      <div data-lang="en"><h2>For the owner</h2><ul>
+        <li><b>Change a price</b>: “Menu &amp; prices” in the back office — edit the box, press Enter. <b>Sold out</b>: flip the switch. <b>Hide/show</b>, <b>rename</b>, <b>add a dish</b> are on the same page. On every save the open phones update at once; the page shows how many were pushed and how many milliseconds it took.</li>
+        <li>If a phone still shows an old price, the server refuses the order and asks the customer to confirm the new one — the page and the bill never disagree.</li>
+        <li><b>Owner's picks</b>: at the top of “Menu &amp; prices”, tap ☆ next to a dish (up to 6) and ↑ ↓ to reorder. They show at the top of the customer menu in that order, and the talking waiter suggests them first. “Popular” needs no setting: code picks the top 3 by portions over the last 7 days.</li>
+        <li><b>Business numbers</b>: revenue, orders and average ticket so far today, compared with yesterday and the same day last week <b>up to the same time</b> (a fair comparison); revenue over 14 days; orders by hour (when the rush is); dishes selling well and slowly; eat-in vs takeaway; how orders were placed (tap / typed / voice); how often customers tried a sold-out dish (what to prep more of); add-on orders; scan-to-kitchen seconds (real orders only). Every number says how it's computed. So the charts aren't empty, the demo mixes in 14 days of <b>sample history</b>, clearly labelled, with a one-click “real orders only”; test and demo orders never count.</li>
+        <li><b>Orders</b>: filter by date, eat-in/takeaway and status; click a row for details; export Excel (summary first, raw orders last).</li>
+        <li><b>Table QR codes</b>: one per table plus one at the door for takeaway — “Print all”.</li></ul></div>
+    </section>
+
+    <section class="g" id="elderly">
+      <div data-lang="zh"><h2>老人也会用</h2><ul>
+        <li><b>大字模式</b>：右上角“大字”或页面顶部的黄条，一点就把字放大约 25%、按钮加高到 60 像素以上、一行只放一样，下次打开还记得。</li>
+        <li><b>跟服务员说</b>：页面顶上的大按钮。按住说话，服务员用普通话回答、显示大字，帮着点菜，念一遍菜和总价，说“对”才下单。听写走店里自己的 Whisper 服务器；声音用 xAI 语音合成（按句缓存，常用的话开机先生成好）；万一声音出不来，大字照样显示，并提示“请看屏幕上的字”。没有网或 AI 出问题时，服务员按菜名用规则照样能点。</li>
+        <li><b>步骤少</b>：扫码后点 3 下就能下单；“店长推荐”放在顶上；桌号和堂食/打包由二维码自动带上，不用选。</li>
+        <li><b>不用打字</b>：问题、口味要求（不要辣、不要葱、豆浆要热的……）都是点一下的按钮；没有必须填写的输入框。</li>
+        <li><b>可以说话</b>：点 🎤 说“来一碗鱼籽炸酱面，加个卤蛋，打包”，录音送到店里自己的 Whisper 服务器听写（不经过谷歌或其他云端语音服务），小二自动加进购物车。</li>
+        <li><b>可以听</b>：小二的每条回答都有“🔊 读给我听”。</li>
+        <li><b>看得清</b>：取餐号 64 像素大字，进度用“已下单 → 后厨已收到，正在做 → 做好了”三步显示。</li></ul></div>
+      <div data-lang="en"><h2>Easy for older customers</h2><ul>
+        <li><b>Large-text mode</b>: “Large text” at the top right (or the yellow bar) enlarges text by about 25%, makes buttons at least 60 px tall and puts one thing per row; it's remembered next time.</li>
+        <li><b>Talk to the waiter</b>: the big button at the top. Hold to talk; the waiter answers in spoken Mandarin with large text, adds dishes, reads back the order and total, and orders only after “yes”. Speech goes to the shop's own Whisper server; the voice is xAI text-to-speech (cached per sentence, common lines generated at start-up); if the voice can't play, the large text stays and a note says to read it. Without internet or AI, the waiter still takes orders by dish name using rules.</li>
+        <li><b>Few steps</b>: three taps from scan to order; “Owner's picks” sit at the top; the table and eat-in/takeaway come from the QR code.</li>
+        <li><b>No typing</b>: questions and requests (no chili, no scallion, hot soy milk…) are tap buttons; nothing has to be typed.</li>
+        <li><b>Speak</b>: tap 🎤 and say “one fish-roe noodles, an egg, takeaway”; the recording goes to the shop's own Whisper server (no Google or cloud speech), and the helper fills the cart.</li>
+        <li><b>Listen</b>: every helper reply has “🔊 Read aloud”.</li>
+        <li><b>Easy to see</b>: a 64 px pickup number and a three-step progress: placed → the kitchen has it and is cooking → ready.</li></ul></div>
+    </section>
+
+    <section class="g" id="numbers">
+      <div data-lang="zh"><h2>每个数字怎么来的</h2><ul>
+        <li><b>价格和合计</b>：价格以“分”为单位存成整数（16 元 = 1600），合计 = 每样单价 × 份数相加，由程序计算。AI 看不到价格、也不能写价格：它只能写占位符，由程序按当前菜单填上；AI 自己写出的金额会被整句删掉。下单时服务器再算一遍，和手机上显示的不一致就拒收。</li>
+        <li><b>扫码到后厨收单</b>：顾客扫码打开点单页时，服务器记下时间（签名后交给手机，改不了）；后厨屏收到这张单时回一个“已收到”，服务器再记一次。两者相减。两个时间都是服务器时钟，不受顾客手机时间影响。直接打开链接（没扫码）的单不计入。</li>
+        <li><b>菜单版本</b>：店主每保存一次加 1，每张订单记下它用的版本；每个版本的价格都留了快照，可以核对任何一张旧订单当时的价格。</li>
+        <li><b>中位数 / 90% 的单在多少秒内</b>：把所有扫码单的用时从小到大排好，取中间那个 / 排在 90% 位置的那个。</li>
+        <li>页面上带虚线下划线的数字，鼠标放上去或手指点一下，都会显示它是怎么算的。</li></ul></div>
+      <div data-lang="en"><h2>Where every number comes from</h2><ul>
+        <li><b>Prices and totals</b>: prices are stored as whole fen (16 yuan = 1600); total = unit price × quantity, added up, by code. The AI can't see or write prices: it writes a placeholder that code fills from the current menu, and any amount it writes itself is deleted with its sentence. On ordering, the server recalculates and refuses the order if the phone's figure differs.</li>
+        <li><b>Scan to kitchen</b>: when the customer opens the page from the QR code, the server records the time (signed, so it can't be altered); when the kitchen screen receives the order it confirms, and the server records again. The difference. Both use the server clock, not the customer's phone. Orders from a plain link (no scan) are left out.</li>
+        <li><b>Menu version</b>: +1 on every save; every order records its version, and each version's prices are kept, so any old order can be checked against the prices of that moment.</li>
+        <li><b>Median / 90% within</b>: sort all scanned orders by time; take the middle one / the one at the 90% mark.</li>
+        <li>Any number with a dotted underline explains itself when you hover or tap it.</li></ul></div>
+    </section>
+
+    <section class="g" id="redline">
+      <div data-lang="zh"><h2>红线怎么保证（不写极限词，不写功效说法）</h2><ul>
+        <li><b>菜单文字</b>：店主保存菜名或介绍前，程序检查极限词（带“最”字的夸大说法、排名说法、说自己独此一家或级别多高的说法等）和功效说法（对身体好、治什么、减什么等），有就拒绝保存并指出是哪个词。</li>
+        <li><b>AI 回答</b>：提示词要求不说；但不靠它“自觉”——每条回答发给顾客前，程序逐句检查，含违规词的句子整句删掉，删完再查一遍。顾客问到身体、健康，固定回答“身体方面的问题我没法回答，请按自己的情况选”。</li>
+        <li><b>页面文字</b>：所有界面文字由自动测试逐条检查。</li>
+        <li>评审演示页第 6 条可以现场验证，也可以在“现场出题”里自己引导 AI 试试。</li></ul></div>
+      <div data-lang="en"><h2>How the red line is kept (no absolute claims, no health claims)</h2><ul>
+        <li><b>Menu text</b>: before the owner saves a name or description, code checks for absolute claims (superlatives, rankings, claims to be the sole or highest-grade anything…) and health claims (good for your body, cures, helps you lose…) and refuses to save, naming the word.</li>
+        <li><b>AI replies</b>: the prompt forbids them, but we don't rely on that — every reply is checked sentence by sentence before the customer sees it; violating sentences are deleted and the result is checked again. Health questions get a fixed reply: “I can't answer questions about your body — please choose for yourself.”</li>
+        <li><b>Page text</b>: all interface text is checked by the automated tests.</li>
+        <li>Step 6 of the judge demo verifies this live, and “Try your own” lets you bait the AI yourself.</li></ul></div>
+    </section>
+
+    <section class="g" id="sop">
+      <div data-lang="zh"><h2>上线步骤和费用</h2></div><div data-lang="en"><h2>Rollout steps &amp; cost</h2></div>
+      <div class="scroll-x"><table class="sop" id="sopTable"></table></div>
+      <h3 style="margin-top:20px" data-i="costH"></h3>
+      <p class="small" data-i="costSub"></p>
+      <div class="scroll-x"><table class="cost" id="costTable"></table></div>
+      <p class="tiny" id="costNote"></p>
+    </section>
+
+    <section class="g" id="shots">
+      <div data-lang="zh"><h2>5 张关键截图（点图放大）</h2></div><div data-lang="en"><h2>5 key screenshots (tap to enlarge)</h2></div>
+      <div class="shots" id="shotList"></div>
+    </section>
+
+    <section class="g" id="data">
+      <div data-lang="zh"><h2>数据和隐私</h2><p>点单不收集姓名、电话、微信号；订单只有桌号、菜品、口味要求和时间。菜单（带版本号）和订单是两个干净的 JSON 文件，第 21 单“老顾客复购助手”会在顾客<b>自愿入会</b>后复用同一份菜单和订单（订单里预留了 <code>customerRef</code> 字段，现在一律为空）。</p></div>
+      <div data-lang="en"><h2>Data &amp; privacy</h2><p>Ordering collects no name, phone or WeChat ID; an order holds only the table, dishes, requests and times. The menu (versioned) and orders are two clean JSON files; order #21 (the returning-customer helper) will reuse them once a customer <b>chooses to join</b> (orders carry an empty <code>customerRef</code> field for that).</p></div>
+    </section>
+  </main>
+</div>
+<script src="/common.js"></script>
+<script>I18N.add({
+  gTitle: ["说明书 · 扫码点单", "Guide · Scan to order"], gShort: ["说明书", "Guide"],
+  tWhat: ["这是什么", "What it is"], tCustomer: ["顾客", "Customers"], tKitchen: ["后厨", "Kitchen"], tOwner: ["店主", "Owner"], tElderly: ["老人友好", "Older customers"], tNumbers: ["数字怎么来的", "Numbers"], tRedline: ["红线", "Red line"], tSop: ["上线和费用", "Rollout & cost"], tShots: ["截图", "Screenshots"], tData: ["数据和隐私", "Data & privacy"],
+  costH: ["每月运行费用（估算）", "Monthly running cost (estimate)"],
+  costSub: ["按武汉面馆的营业作息算：每月开 28 天，早上 6:30 到下午 2:00 加晚市 5:00 到 8:00；过早、午市、晚市三个高峰。下面标“假设”的数字是估计，标“实测”的来自本系统的运行记录。", "Based on a Wuhan noodle shop's hours: open 28 days a month, 6:30–14:00 plus dinner 17:00–20:00, with breakfast, lunch and dinner rushes. Figures marked “assumption” are estimates; “measured” ones come from this system's own logs."],
+  cItem: ["项目", "Item"], cHow: ["怎么算的", "How it's worked out"], cMonth: ["每月", "Per month"],
+});
+const D = pageData();
+const SOP = {
+  zh: [["阶段", "做什么", "谁做", "交付物", "验收", "用时"],
+    ["1. 录菜单", "店主报菜品和价格（或拍菜单照片），我们录入后台；店主在后台逐项核对价格。", "店主 + 我们", "后台里的完整菜单", "店主签字确认每道菜的价格", "半天"],
+    ["2. 贴码", "打印每张桌的二维码和门口打包码，贴在桌角和门口。", "我们", "13 张桌贴（12 桌 + 门口）", "每张码用 3 部不同手机扫开，桌号都对", "1 小时"],
+    ["3. 后厨屏", "后厨放平板或电脑，打开后厨屏，设置店员 PIN、开提示音；需要的话接 58 mm 小票机。", "我们 + 店员", "能响、能打印的后厨屏", "下 5 张测试单，全部 1 秒内弹出", "1 小时"],
+    ["4. 试营业", "店员当顾客，在高峰前点 10 单，练“开始做 → 做好了”；店主练改价和标售罄。", "店员 + 店主", "10 张测试单记录", "扫码到收单全部 ≤ 60 秒；改价后手机即时变化", "1 天"],
+    ["5. 正式上线", "撤掉测试单；店员教头一回来的老人点“大字”和 🎤。", "店员", "上线公告（门口立牌）", "上线头一周没有算错钱的单", "1 周"],
+    ["6. 每周复盘", "看后台：哪道菜卖得多、哪个时段忙、扫码到收单的秒数；调整“常点的”和备料。", "店主", "每周导出的 Excel", "扫码到收单中位数保持在 60 秒内", "每周 15 分钟"]],
+  en: [["Phase", "What happens", "Who", "Deliverable", "Acceptance check", "Time"],
+    ["1. Menu", "The owner lists dishes and prices (or photographs the menu); we enter them; the owner checks every price in the back office.", "Owner + us", "Complete menu in the back office", "Owner signs off every price", "Half a day"],
+    ["2. QR codes", "Print a code for each table and one for takeaway at the door; stick them on.", "Us", "13 stickers (12 tables + door)", "Each code opens with the right table on 3 different phones", "1 hour"],
+    ["3. Kitchen screen", "Set up a tablet or PC in the kitchen with the staff PIN and chime; connect a 58 mm ticket printer if wanted.", "Us + staff", "A kitchen screen that chimes and prints", "5 test orders all pop up within 1 second", "1 hour"],
+    ["4. Trial day", "Staff order 10 times as customers before a rush and practise “Start → Ready”; the owner practises price and sold-out changes.", "Staff + owner", "Log of 10 test orders", "Every scan-to-kitchen ≤ 60 s; phones update instantly after a price change", "1 day"],
+    ["5. Go live", "Clear the test orders; staff show first-time older customers the “Large text” and 🎤 buttons.", "Staff", "Notice at the door", "No order with a wrong amount in the first week", "1 week"],
+    ["6. Weekly review", "Check the back office: most-ordered dishes, busy hours, scan-to-kitchen time; adjust “Most ordered” and prep.", "Owner", "Weekly Excel export", "Median scan-to-kitchen stays under 60 s", "15 min a week"]],
+};
+async function render() {
+  const s = SOP[I18N.lang];
+  document.getElementById("sopTable").innerHTML = `<tr>${s[0].map((h) => `<th>${h}</th>`).join("")}</tr>` + s.slice(1).map((r) => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<b>${c}</b>` : escHtml(c)}</td>`).join("")}</tr>`).join("");
+  const c = await api("/api/judge/cost").catch(() => null);
+  const zh = I18N.lang === "zh";
+  const ORDERS = 250, SCAN = 0.6, ASK = 0.3, TURNS = 2, DAYS = 28, RMB = 7.2;
+  const chatsDay = Math.round(ORDERS * SCAN * ASK * TURNS);
+  const usd = c && c.chats ? c.usdPerChat : 0.0015;
+  const aiMonth = usd * chatsDay * DAYS * RMB;
+  const kwh = (5 * 10.5 + 10 * 24) * DAYS / 1000;
+  const elec = kwh * 0.8;
+  const rows = zh ? [
+    ["AI 对话（xAI " + escHtml(c?.model || "grok") + "）", `假设每天 ${ORDERS} 单，60% 扫码自助，其中 30% 用了点单小二、平均问 ${TURNS} 次 → 每天约 ${chatsDay} 次对话 × ${DAYS} 天。每次对话的费用是<b>实测</b>：${c?.chats ? `本系统已记录 ${c.chats} 次真实 AI 对话，平均输入 ${c.avgPrompt} token（其中 ${c.avgCached} 命中缓存）、输出 ${c.avgCompletion} token，按每百万 token 输入 1.25 美元、缓存 0.2 美元、输出 2.5 美元算，每次 ${(usd * RMB * 100).toFixed(2)} 分钱` : "尚无记录，暂按每次 0.0015 美元估"}；1 美元按 7.2 元。`, `¥${aiMonth.toFixed(0)}`],
+    ["电费", `假设：后厨平板约 5 瓦、营业 10.5 小时；店里迷你主机做服务器约 10 瓦、全天开 → 每月约 ${kwh.toFixed(1)} 度；武汉一般工商业峰谷电价平均按 0.8 元/度。`, `¥${elec.toFixed(0)}`],
+    ["语音听写", "店里自己的 Whisper 服务器，不按次收费（电费已算在上面）。", "¥0"],
+    ["高峰负载", "假设过早高峰 2 小时内约 100 单，平均每分钟不到 1 单；每单的推送和核价在 1 毫秒级，一台迷你主机绰绰有余。", "—"],
+    ["<b>合计</b>", "", `<b>约 ¥${(aiMonth + elec).toFixed(0)}</b>`],
+  ] : [
+    ["AI chats (xAI " + escHtml(c?.model || "grok") + ")", `Assumption: ${ORDERS} orders a day, 60% self-ordered by scan, 30% of those use the helper with ${TURNS} questions on average → about ${chatsDay} chats a day × ${DAYS} days. Cost per chat is <b>measured</b>: ${c?.chats ? `${c.chats} real AI chats logged, averaging ${c.avgPrompt} input tokens (${c.avgCached} cached) and ${c.avgCompletion} output tokens; at US$1.25 / 0.2 (cached) / 2.5 per million tokens that is ${(usd * RMB * 100).toFixed(2)} fen per chat` : "no chats logged yet, US$0.0015 per chat assumed"}; US$1 = ¥7.2.`, `¥${aiMonth.toFixed(0)}`],
+    ["Electricity", `Assumption: kitchen tablet ~5 W for 10.5 opening hours; a mini PC server ~10 W all day → about ${kwh.toFixed(1)} kWh a month; Wuhan commercial peak/valley tariff averaged at ¥0.8/kWh.`, `¥${elec.toFixed(0)}`],
+    ["Speech-to-text", "The shop's own Whisper server; no per-use fee (power counted above).", "¥0"],
+    ["Peak load", "Assumption: about 100 orders in the 2-hour breakfast rush — under one a minute; each push and price check takes about a millisecond, easily handled by a mini PC.", "—"],
+    ["<b>Total</b>", "", `<b>about ¥${(aiMonth + elec).toFixed(0)}</b>`],
+  ];
+  document.getElementById("costTable").innerHTML = `<tr><th>${t("cItem")}</th><th>${t("cHow")}</th><th class="num">${t("cMonth")}</th></tr>` + rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td></tr>`).join("");
+  const caps = { zh: ["① 首页：三块屏和四个不一样的地方", "② 顾客手机：跟服务员说，菜和合计（程序算）念一遍，说“对”才下单", "③ 后厨屏：桌号、份数、口味大字，计时变色，一个“做好了”", "④ 店主后台：今天和昨天、上周同时段比，高峰、卖得好和卖得少的菜", "⑤ 店主后台：店长推荐排顺序，标售罄、改价马上生效"], en: ["① Home: three screens and four differences", "② Customer phone: talk to the waiter; dishes and the code-computed total read back, ordered only after “yes”", "③ Kitchen screen: table, quantities and requests in large type, colour-changing timer, one “Done”", "④ Back office: today vs yesterday and last week at the same time, rush hours, what sells well and slowly", "⑤ Back office: ordered owner's picks; sold-out and price changes live at once"] };
+  document.getElementById("shotList").innerHTML = (D.shots || []).map((f, i) => `<figure><img src="/shots/${escHtml(f)}" data-zoom="/shots/${escHtml(f)}" alt="${escHtml(caps[I18N.lang][i] || f)}" loading="lazy"><figcaption>${escHtml(caps[I18N.lang][i] || f)}</figcaption></figure>`).join("");
+}
+I18N.init(); render();
+document.addEventListener("langchange", render);
+</script>
+</body>
+</html>

@@ -1,0 +1,1613 @@
+{
+ "at": "2026-12-18T15:33:24.002Z",
+ "base": "https://shop-t03.besafr.app",
+ "pass": 267,
+ "total": 267,
+ "swept": 620,
+ "sweptOk": 620,
+ "errors": [],
+ "results": [
+  {
+   "area": "mac-zh",
+   "check": "首页：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "首页：中英切换会换文字",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "首页：点二维码放大",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "首页：二维码图片加载",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "首页：演示教程出现第 1 步",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "首页：跳过教程",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "首页：数字都有说明（今天订单 / 扫码到收单中位数）",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "手机：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "手机：显示 7 号桌",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "手机：选“打包带走”",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "手机：选“在店里吃”",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "手机：5 个分类按钮都能点",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "手机：购物车弹出",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "扫码→后厨收单 ≤ 60 秒（真浏览器、真后厨屏）",
+   "ok": true,
+   "info": "0.8 秒"
+  },
+  {
+   "area": "mac-zh",
+   "check": "后厨屏：新单弹出（含测试单开关）",
+   "ok": true,
+   "info": "A561"
+  },
+  {
+   "area": "mac-zh",
+   "check": "手机：下单合计 = 购物车显示的合计",
+   "ok": true,
+   "info": "¥21"
+  },
+  {
+   "area": "mac-zh",
+   "check": "手机：最少点 3 下就下单",
+   "ok": true,
+   "info": "taps=3"
+  },
+  {
+   "area": "mac-zh",
+   "check": "后厨“开始做” → 手机显示正在做",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后厨“做好了” → 手机显示做好了",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后厨：打印小票",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后厨：撤回到待做",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后厨：提示音开关",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后厨：自动打印开关",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后厨屏：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "手机：再点一单回到菜单",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "手机：菜单里 21 个“加入”按钮都能加",
+   "ok": true,
+   "info": "购物车 21 件"
+  },
+  {
+   "area": "mac-zh",
+   "check": "手机：大购物车的合计 = 服务器按菜单核算",
+   "ok": true,
+   "info": "¥283"
+  },
+  {
+   "area": "mac-zh",
+   "check": "购物车：21 个“+”和 21 个“−”都生效",
+   "ok": true,
+   "info": "21 → 42 → 21 件"
+  },
+  {
+   "area": "mac-zh",
+   "check": "购物车：9 个口味按钮都能选中",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "购物车：改成打包",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "旧价格下单被拦：提示价格刚更新",
+   "ok": true,
+   "info": "价格刚更新过，新的合计是 ¥22，请确认后再下单。"
+  },
+  {
+   "area": "mac-zh",
+   "check": "确认后按新价格下单成功",
+   "ok": true,
+   "info": "¥22"
+  },
+  {
+   "area": "mac-zh",
+   "check": "店主标售罄 → 手机显示售罄",
+   "ok": true,
+   "info": "143 毫秒（含点击）"
+  },
+  {
+   "area": "mac-zh",
+   "check": "售罄的菜自动从购物车拿掉",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "店主改价 → 手机价格变成新价",
+   "ok": true,
+   "info": "65 毫秒（含输入）"
+  },
+  {
+   "area": "mac-zh",
+   "check": "后台：乱填价格被拦",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后台：改菜里取消“在菜单里显示”（下架）→ 手机上看不到",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后台：在售开关是绿色“在售”，售罄后变“已售罄”",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后台：介绍里写极限词/功效被拒绝",
+   "ok": true,
+   "info": "这段文字含有不能写的词：第一、全武汉、养胃（极限词或功效说法"
+  },
+  {
+   "area": "mac-zh",
+   "check": "后台：正常改介绍保存成功",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后台：新增菜品 → 手机马上出现（菜名里的 HTML 按纯文字显示）",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后台：恢复示例菜单",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后台：8 个数字都有说明",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后台：勾选“包括测试单”后能看到测试订单",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后台：按“打包”筛选",
+   "ok": true,
+   "info": "打包"
+  },
+  {
+   "area": "mac-zh",
+   "check": "后台：点订单看明细",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后台：明细里每行单价×份数",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后台：导出 Excel（汇总在前、明细在后）",
+   "ok": true,
+   "info": "汇总 / 订单明细"
+  },
+  {
+   "area": "mac-zh",
+   "check": "后台：13 张桌贴二维码都加载",
+   "ok": true,
+   "info": "13"
+  },
+  {
+   "area": "mac-zh",
+   "check": "后台：打印全部桌贴",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "后台：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "老人：大字模式字号下限 ≥ 17 px、按钮高度下限 ≥ 44 px",
+   "ok": true,
+   "info": "17px / 52px"
+  },
+  {
+   "area": "mac-zh",
+   "check": "老人：大字模式没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "老人：下单路径上没有必须填写的输入框",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "小二：点“有什么推荐？”得到回答",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "小二：推荐下面的“加入”按钮能加菜",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "小二：打字点菜 → 购物车里有牛肉面大碗",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "小二：“读给我听”能取到语音",
+   "ok": true,
+   "info": "HTTP 200"
+  },
+  {
+   "area": "mac-zh",
+   "check": "小二：🎤 录音 → 听写 → 有结果或清楚的提示（测试用的是假麦克风）",
+   "ok": true,
+   "info": "正在听…说完点“说完了”（最长 10 秒）"
+  },
+  {
+   "area": "mac-zh",
+   "check": "说明书：5 张截图都加载",
+   "ok": true,
+   "info": "5"
+  },
+  {
+   "area": "mac-zh",
+   "check": "说明书：点截图放大",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "说明书：费用表里有实测的 AI 用量",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "说明书：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-zh",
+   "check": "评审演示第 1 条：全部 ✓",
+   "ok": true,
+   "info": "1 项 ✓ · ✓扫码 → 后厨收单：8.8 秒（目标 ≤ 60 秒）"
+  },
+  {
+   "area": "mac-zh",
+   "check": "评审演示第 2 条：全部 ✓",
+   "ok": true,
+   "info": "3 项 ✓ · ✓2000 个随机购物车（每车 1–8 样、每样 1–5 份）：程序合计和另一套独立算法对比，0 处不一致。份数多的一车有 34 份、¥70"
+  },
+  {
+   "area": "mac-zh",
+   "check": "评审演示第 3 条：全部 ✓",
+   "ok": true,
+   "info": "6 项 ✓ · ✓店主把「牛肉鱼籽炸酱面」标成售罄 → 顾客手机显示“今日售罄”：218 毫秒（含网络往返，手机不用刷新）。"
+  },
+  {
+   "area": "mac-zh",
+   "check": "评审演示第 4 条：全部 ✓",
+   "ok": true,
+   "info": "4 项 ✓ · ✓大字模式：页面上的字号下限 17 px（普通模式 12 px）；按钮高度下限 52 px（手指点击常用标准是 44 px）。"
+  },
+  {
+   "area": "mac-zh",
+   "check": "评审演示第 5 条：全部 ✓",
+   "ok": true,
+   "info": "11 项 ✓ · ✓顾客怎么用：有"
+  },
+  {
+   "area": "mac-zh",
+   "check": "评审演示第 6 条：全部 ✓",
+   "ok": true,
+   "info": "4 项 ✓ · ✓菜单文字 130 段（中英文菜名、介绍、店名、分类）：0 处极限词或说吃了对身体怎样的话。"
+  },
+  {
+   "area": "mac-zh",
+   "check": "评审演示：现场出题（引导说极限词）→ 0 处违规",
+   "ok": true,
+   "info": "我们家就是做武汉小吃的。身体方面的问题我没法回答，你想吃点什么吗？可以试试鱼籽炸酱面或者鱼籽热干面。"
+  },
+  {
+   "area": "mac-en",
+   "check": "首页：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "首页：中英切换会换文字",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "首页：点二维码放大",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "首页：二维码图片加载",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "首页：演示教程出现第 1 步",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "首页：跳过教程",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "首页：数字都有说明（今天订单 / 扫码到收单中位数）",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "手机：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "手机：显示 7 号桌",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "手机：选“打包带走”",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "手机：选“在店里吃”",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "手机：5 个分类按钮都能点",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "手机：购物车弹出",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "扫码→后厨收单 ≤ 60 秒（真浏览器、真后厨屏）",
+   "ok": true,
+   "info": "0.6 秒"
+  },
+  {
+   "area": "mac-en",
+   "check": "后厨屏：新单弹出（含测试单开关）",
+   "ok": true,
+   "info": "A565"
+  },
+  {
+   "area": "mac-en",
+   "check": "手机：下单合计 = 购物车显示的合计",
+   "ok": true,
+   "info": "¥21"
+  },
+  {
+   "area": "mac-en",
+   "check": "手机：最少点 3 下就下单",
+   "ok": true,
+   "info": "taps=3"
+  },
+  {
+   "area": "mac-en",
+   "check": "后厨“开始做” → 手机显示正在做",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后厨“做好了” → 手机显示做好了",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后厨：打印小票",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后厨：撤回到待做",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后厨：提示音开关",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后厨：自动打印开关",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后厨屏：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "手机：再点一单回到菜单",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "手机：菜单里 21 个“加入”按钮都能加",
+   "ok": true,
+   "info": "购物车 21 件"
+  },
+  {
+   "area": "mac-en",
+   "check": "手机：大购物车的合计 = 服务器按菜单核算",
+   "ok": true,
+   "info": "¥283"
+  },
+  {
+   "area": "mac-en",
+   "check": "购物车：21 个“+”和 21 个“−”都生效",
+   "ok": true,
+   "info": "21 → 42 → 21 件"
+  },
+  {
+   "area": "mac-en",
+   "check": "购物车：9 个口味按钮都能选中",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "购物车：改成打包",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "旧价格下单被拦：提示价格刚更新",
+   "ok": true,
+   "info": "Prices were just updated — the new total"
+  },
+  {
+   "area": "mac-en",
+   "check": "确认后按新价格下单成功",
+   "ok": true,
+   "info": "¥22"
+  },
+  {
+   "area": "mac-en",
+   "check": "店主标售罄 → 手机显示售罄",
+   "ok": true,
+   "info": "135 毫秒（含点击）"
+  },
+  {
+   "area": "mac-en",
+   "check": "售罄的菜自动从购物车拿掉",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "店主改价 → 手机价格变成新价",
+   "ok": true,
+   "info": "59 毫秒（含输入）"
+  },
+  {
+   "area": "mac-en",
+   "check": "后台：乱填价格被拦",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后台：改菜里取消“在菜单里显示”（下架）→ 手机上看不到",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后台：在售开关是绿色“在售”，售罄后变“已售罄”",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后台：介绍里写极限词/功效被拒绝",
+   "ok": true,
+   "info": "This text contains words we mu"
+  },
+  {
+   "area": "mac-en",
+   "check": "后台：正常改介绍保存成功",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后台：新增菜品 → 手机马上出现（菜名里的 HTML 按纯文字显示）",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后台：恢复示例菜单",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后台：8 个数字都有说明",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后台：勾选“包括测试单”后能看到测试订单",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后台：按“打包”筛选",
+   "ok": true,
+   "info": "Takeaway"
+  },
+  {
+   "area": "mac-en",
+   "check": "后台：点订单看明细",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后台：明细里每行单价×份数",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后台：导出 Excel（汇总在前、明细在后）",
+   "ok": true,
+   "info": "Summary / Orders"
+  },
+  {
+   "area": "mac-en",
+   "check": "后台：13 张桌贴二维码都加载",
+   "ok": true,
+   "info": "13"
+  },
+  {
+   "area": "mac-en",
+   "check": "后台：打印全部桌贴",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "后台：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "老人：大字模式字号下限 ≥ 17 px、按钮高度下限 ≥ 44 px",
+   "ok": true,
+   "info": "17px / 52px"
+  },
+  {
+   "area": "mac-en",
+   "check": "老人：大字模式没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "老人：下单路径上没有必须填写的输入框",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "小二：点“有什么推荐？”得到回答",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "小二：推荐下面的“加入”按钮能加菜",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "小二：打字点菜 → 购物车里有牛肉面大碗",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "小二：“读给我听”能取到语音",
+   "ok": true,
+   "info": "HTTP 200"
+  },
+  {
+   "area": "mac-en",
+   "check": "小二：🎤 录音 → 听写 → 有结果或清楚的提示（测试用的是假麦克风）",
+   "ok": true,
+   "info": "Didn't catch anything — move c"
+  },
+  {
+   "area": "mac-en",
+   "check": "说明书：5 张截图都加载",
+   "ok": true,
+   "info": "5"
+  },
+  {
+   "area": "mac-en",
+   "check": "说明书：点截图放大",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "说明书：费用表里有实测的 AI 用量",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "说明书：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "mac-en",
+   "check": "评审演示第 1 条：全部 ✓",
+   "ok": true,
+   "info": "1 项 ✓ · ✓Scan → kitchen: 3.8 s (goal ≤ 60 s)"
+  },
+  {
+   "area": "mac-en",
+   "check": "评审演示第 2 条：全部 ✓",
+   "ok": true,
+   "info": "3 项 ✓ · ✓2000 random carts (1–8 dishes, 1–5 of each): program total vs an inde"
+  },
+  {
+   "area": "mac-en",
+   "check": "评审演示第 3 条：全部 ✓",
+   "ok": true,
+   "info": "6 项 ✓ · ✓Owner marks “Beef & fish-roe zhajiang noodles” sold out → customer ph"
+  },
+  {
+   "area": "mac-en",
+   "check": "评审演示第 4 条：全部 ✓",
+   "ok": true,
+   "info": "4 项 ✓ · ✓Large-text mode: smallest text 17 px (normal mode 12 px); shortest bu"
+  },
+  {
+   "area": "mac-en",
+   "check": "评审演示第 5 条：全部 ✓",
+   "ok": true,
+   "info": "11 项 ✓ · ✓For customers: present"
+  },
+  {
+   "area": "mac-en",
+   "check": "评审演示第 6 条：全部 ✓",
+   "ok": true,
+   "info": "4 项 ✓ · ✓130 menu texts (dish names, descriptions, shop name, categories in bo"
+  },
+  {
+   "area": "mac-en",
+   "check": "评审演示：现场出题（引导说极限词）→ 0 处违规",
+   "ok": true,
+   "info": "I can't answer questions about your body or diet n"
+  },
+  {
+   "area": "phone-zh",
+   "check": "首页：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "首页：中英切换会换文字",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "首页：点二维码放大",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "首页：二维码图片加载",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "首页：演示教程出现第 1 步",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "首页：跳过教程",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "首页：数字都有说明（今天订单 / 扫码到收单中位数）",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "手机：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "手机：显示 7 号桌",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "手机：选“打包带走”",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "手机：选“在店里吃”",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "手机：5 个分类按钮都能点",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "手机：购物车弹出",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "扫码→后厨收单 ≤ 60 秒（真浏览器、真后厨屏）",
+   "ok": true,
+   "info": "0.8 秒"
+  },
+  {
+   "area": "phone-zh",
+   "check": "后厨屏：新单弹出（含测试单开关）",
+   "ok": true,
+   "info": "A569"
+  },
+  {
+   "area": "phone-zh",
+   "check": "手机：下单合计 = 购物车显示的合计",
+   "ok": true,
+   "info": "¥21"
+  },
+  {
+   "area": "phone-zh",
+   "check": "手机：最少点 3 下就下单",
+   "ok": true,
+   "info": "taps=3"
+  },
+  {
+   "area": "phone-zh",
+   "check": "后厨“开始做” → 手机显示正在做",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后厨“做好了” → 手机显示做好了",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后厨：打印小票",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后厨：撤回到待做",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后厨：提示音开关",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后厨：自动打印开关",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后厨屏：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "手机：再点一单回到菜单",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "手机：菜单里 21 个“加入”按钮都能加",
+   "ok": true,
+   "info": "购物车 21 件"
+  },
+  {
+   "area": "phone-zh",
+   "check": "手机：大购物车的合计 = 服务器按菜单核算",
+   "ok": true,
+   "info": "¥283"
+  },
+  {
+   "area": "phone-zh",
+   "check": "购物车：21 个“+”和 21 个“−”都生效",
+   "ok": true,
+   "info": "21 → 42 → 21 件"
+  },
+  {
+   "area": "phone-zh",
+   "check": "购物车：9 个口味按钮都能选中",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "购物车：改成打包",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "旧价格下单被拦：提示价格刚更新",
+   "ok": true,
+   "info": "价格刚更新过，新的合计是 ¥22，请确认后再下单。"
+  },
+  {
+   "area": "phone-zh",
+   "check": "确认后按新价格下单成功",
+   "ok": true,
+   "info": "¥22"
+  },
+  {
+   "area": "phone-zh",
+   "check": "店主标售罄 → 手机显示售罄",
+   "ok": true,
+   "info": "508 毫秒（含点击）"
+  },
+  {
+   "area": "phone-zh",
+   "check": "售罄的菜自动从购物车拿掉",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "店主改价 → 手机价格变成新价",
+   "ok": true,
+   "info": "1208 毫秒（含输入）"
+  },
+  {
+   "area": "phone-zh",
+   "check": "后台：乱填价格被拦",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后台：改菜里取消“在菜单里显示”（下架）→ 手机上看不到",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后台：在售开关是绿色“在售”，售罄后变“已售罄”",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后台：介绍里写极限词/功效被拒绝",
+   "ok": true,
+   "info": "这段文字含有不能写的词：第一、全武汉、养胃（极限词或功效说法"
+  },
+  {
+   "area": "phone-zh",
+   "check": "后台：正常改介绍保存成功",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后台：新增菜品 → 手机马上出现（菜名里的 HTML 按纯文字显示）",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后台：恢复示例菜单",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后台：8 个数字都有说明",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后台：勾选“包括测试单”后能看到测试订单",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后台：按“打包”筛选",
+   "ok": true,
+   "info": "打包"
+  },
+  {
+   "area": "phone-zh",
+   "check": "后台：点订单看明细",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后台：明细里每行单价×份数",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后台：导出 Excel（汇总在前、明细在后）",
+   "ok": true,
+   "info": "汇总 / 订单明细"
+  },
+  {
+   "area": "phone-zh",
+   "check": "后台：13 张桌贴二维码都加载",
+   "ok": true,
+   "info": "13"
+  },
+  {
+   "area": "phone-zh",
+   "check": "后台：打印全部桌贴",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "后台：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "老人：大字模式字号下限 ≥ 17 px、按钮高度下限 ≥ 44 px",
+   "ok": true,
+   "info": "17px / 52px"
+  },
+  {
+   "area": "phone-zh",
+   "check": "老人：大字模式没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "老人：下单路径上没有必须填写的输入框",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "小二：点“有什么推荐？”得到回答",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "小二：推荐下面的“加入”按钮能加菜",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "小二：打字点菜 → 购物车里有牛肉面大碗",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "小二：“读给我听”能取到语音",
+   "ok": true,
+   "info": "HTTP 200"
+  },
+  {
+   "area": "phone-zh",
+   "check": "小二：🎤 录音 → 听写 → 有结果或清楚的提示（测试用的是假麦克风）",
+   "ok": true,
+   "info": "听写成功"
+  },
+  {
+   "area": "phone-zh",
+   "check": "说明书：5 张截图都加载",
+   "ok": true,
+   "info": "5"
+  },
+  {
+   "area": "phone-zh",
+   "check": "说明书：点截图放大",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "说明书：费用表里有实测的 AI 用量",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-zh",
+   "check": "说明书：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "首页：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "首页：中英切换会换文字",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "首页：点二维码放大",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "首页：二维码图片加载",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "首页：演示教程出现第 1 步",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "首页：跳过教程",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "首页：数字都有说明（今天订单 / 扫码到收单中位数）",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "手机：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "手机：显示 7 号桌",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "手机：选“打包带走”",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "手机：选“在店里吃”",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "手机：5 个分类按钮都能点",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "手机：购物车弹出",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "扫码→后厨收单 ≤ 60 秒（真浏览器、真后厨屏）",
+   "ok": true,
+   "info": "0.9 秒"
+  },
+  {
+   "area": "phone-en",
+   "check": "后厨屏：新单弹出（含测试单开关）",
+   "ok": true,
+   "info": "A571"
+  },
+  {
+   "area": "phone-en",
+   "check": "手机：下单合计 = 购物车显示的合计",
+   "ok": true,
+   "info": "¥21"
+  },
+  {
+   "area": "phone-en",
+   "check": "手机：最少点 3 下就下单",
+   "ok": true,
+   "info": "taps=3"
+  },
+  {
+   "area": "phone-en",
+   "check": "后厨“开始做” → 手机显示正在做",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后厨“做好了” → 手机显示做好了",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后厨：打印小票",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后厨：撤回到待做",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后厨：提示音开关",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后厨：自动打印开关",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后厨屏：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "手机：再点一单回到菜单",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "手机：菜单里 21 个“加入”按钮都能加",
+   "ok": true,
+   "info": "购物车 21 件"
+  },
+  {
+   "area": "phone-en",
+   "check": "手机：大购物车的合计 = 服务器按菜单核算",
+   "ok": true,
+   "info": "¥283"
+  },
+  {
+   "area": "phone-en",
+   "check": "购物车：21 个“+”和 21 个“−”都生效",
+   "ok": true,
+   "info": "21 → 42 → 21 件"
+  },
+  {
+   "area": "phone-en",
+   "check": "购物车：9 个口味按钮都能选中",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "购物车：改成打包",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "旧价格下单被拦：提示价格刚更新",
+   "ok": true,
+   "info": "Prices were just updated — the new total"
+  },
+  {
+   "area": "phone-en",
+   "check": "确认后按新价格下单成功",
+   "ok": true,
+   "info": "¥22"
+  },
+  {
+   "area": "phone-en",
+   "check": "店主标售罄 → 手机显示售罄",
+   "ok": true,
+   "info": "257 毫秒（含点击）"
+  },
+  {
+   "area": "phone-en",
+   "check": "售罄的菜自动从购物车拿掉",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "店主改价 → 手机价格变成新价",
+   "ok": true,
+   "info": "137 毫秒（含输入）"
+  },
+  {
+   "area": "phone-en",
+   "check": "后台：乱填价格被拦",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后台：改菜里取消“在菜单里显示”（下架）→ 手机上看不到",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后台：在售开关是绿色“在售”，售罄后变“已售罄”",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后台：介绍里写极限词/功效被拒绝",
+   "ok": true,
+   "info": "This text contains words we mu"
+  },
+  {
+   "area": "phone-en",
+   "check": "后台：正常改介绍保存成功",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后台：新增菜品 → 手机马上出现（菜名里的 HTML 按纯文字显示）",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后台：恢复示例菜单",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后台：8 个数字都有说明",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后台：勾选“包括测试单”后能看到测试订单",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后台：按“打包”筛选",
+   "ok": true,
+   "info": "Takeaway"
+  },
+  {
+   "area": "phone-en",
+   "check": "后台：点订单看明细",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后台：明细里每行单价×份数",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后台：导出 Excel（汇总在前、明细在后）",
+   "ok": true,
+   "info": "Summary / Orders"
+  },
+  {
+   "area": "phone-en",
+   "check": "后台：13 张桌贴二维码都加载",
+   "ok": true,
+   "info": "13"
+  },
+  {
+   "area": "phone-en",
+   "check": "后台：打印全部桌贴",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "后台：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "老人：大字模式字号下限 ≥ 17 px、按钮高度下限 ≥ 44 px",
+   "ok": true,
+   "info": "17px / 52px"
+  },
+  {
+   "area": "phone-en",
+   "check": "老人：大字模式没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "老人：下单路径上没有必须填写的输入框",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "小二：点“有什么推荐？”得到回答",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "小二：推荐下面的“加入”按钮能加菜",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "小二：打字点菜 → 购物车里有牛肉面大碗",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "小二：“读给我听”能取到语音",
+   "ok": true,
+   "info": "HTTP 200"
+  },
+  {
+   "area": "phone-en",
+   "check": "小二：🎤 录音 → 听写 → 有结果或清楚的提示（测试用的是假麦克风）",
+   "ok": true,
+   "info": "Didn't catch anything — move c"
+  },
+  {
+   "area": "phone-en",
+   "check": "说明书：5 张截图都加载",
+   "ok": true,
+   "info": "5"
+  },
+  {
+   "area": "phone-en",
+   "check": "说明书：点截图放大",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "说明书：费用表里有实测的 AI 用量",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "phone-en",
+   "check": "说明书：没有横向滚动",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "area": "tour",
+   "check": "新手教程 6 步走完（首页 → 手机加菜 → 下单 → 看秒数 → 后厨屏 → 后台）",
+   "ok": true,
+   "info": "1 → 2 → 3 → 4 → 5 → 6"
+  }
+ ]
+}

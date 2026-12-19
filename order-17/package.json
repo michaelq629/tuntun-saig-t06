@@ -1,0 +1,27 @@
+{
+  "name": "order-17",
+  "private": true,
+  "type": "module",
+  "description": "SAIG order #17: scan-to-order agent for 陶仙居鱼籽炸酱面 (QR menu, AI recommendations, kitchen screen, owner back office)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --import tsx server.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "accept": "node --import tsx scripts/accept.ts",
+    "clicks": "node --import tsx scripts/clicks.ts",
+    "shots": "node --import tsx scripts/shots.ts"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "opencc-js": "^1.4.2",
+    "qrcode": "^1.5.4",
+    "tsx": "^4.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "playwright-core": "^1.65.2"
+  }
+}

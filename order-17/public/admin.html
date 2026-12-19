@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i-title="aTitle">店主后台 · 陶仙居</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<!--DATA-->
+<header class="top noprint"><div class="in">
+  <a class="brand" href="/"><span class="logo">陶</span><span class="nm"><span data-i="aTitleShort"></span><span class="sub" data-i="shopShort"></span></span></a>
+  <button data-act="tour" data-i="tourBtn"></button>
+  <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
+</div></header>
+<div id="gate"></div>
+<main class="wrap" id="app" hidden>
+  <nav class="atabs noprint" role="tablist">
+    <button data-tab="menu" class="on" data-i="tMenu"></button>
+    <button data-tab="orders" data-i="tOrders"></button>
+    <button data-tab="qr" data-i="tQr"></button>
+  </nav>
+
+  <section id="tab-menu">
+    <div class="card live-card">
+      <div class="grow"><h2 data-i="liveTitle"></h2><p class="small" data-i="liveSub"></p></div>
+      <div class="live-nums"><div><b id="mPhones">—</b><span class="small" data-i="mPhones"></span></div></div>
+    </div>
+    <div class="card rec-card" id="recCard">
+      <div><h2 data-i="recTitle"></h2><p class="small" data-i="recSub"></p></div>
+      <ol class="rec-list" id="recList"></ol>
+      <p class="small" id="hotLine"></p>
+    </div>
+    <div class="row toolbar">
+      <button class="primary" id="addDish" data-i="addDish"></button>
+      <button id="resetMenu" data-i="resetMenu"></button>
+      <span class="grow"></span>
+      <span class="example-tag" data-i="exampleTag"></span>
+    </div>
+    <div id="menuList"></div>
+    <p class="tiny" id="menuFoot"></p>
+  </section>
+
+  <section id="tab-orders" hidden>
+    <div class="card sample-note" id="sampleNote">
+      <p class="small grow" id="sampleTxt"></p>
+      <label class="chk"><input type="checkbox" id="withSample" checked> <span data-i="withSample"></span></label>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div class="two">
+      <div class="card"><h2 data-i="dailyTitle"></h2><p class="tiny" data-i="dailySub"></p><div class="bars days" id="dayBars"></div><div class="bars-x days" id="dayX"></div></div>
+      <div class="card"><h2 data-i="hoursTitle"></h2><p class="tiny" id="hoursSub"></p><div class="bars" id="bars"></div><div class="bars-x" id="hoursX"></div></div>
+    </div>
+    <div class="two">
+      <div class="card"><h2 data-i="itemsTitle"></h2><p class="tiny" data-i="itemsSub"></p><div class="scroll-x"><table id="itemsTable"></table></div>
+        <h3 class="sub-h" data-i="worstTitle"></h3><p class="tiny" data-i="worstSub"></p><div class="scroll-x"><table id="worstTable"></table></div></div>
+      <div class="card"><h2 data-i="moreTitle"></h2><dl class="facts" id="facts"></dl></div>
+    </div>
+    <h2 class="sec-h2" data-i="ordersTitle"></h2>
+    <div class="filters card">
+      <label><span data-i="fFrom"></span><input type="date" id="fFrom"></label>
+      <label><span data-i="fTo"></span><input type="date" id="fTo"></label>
+      <label><span data-i="fMode"></span><select id="fMode"><option value="" data-i="all"></option><option value="dine" data-i="dine"></option><option value="take" data-i="take"></option></select></label>
+      <label><span data-i="fStatus"></span><select id="fStatus"><option value="" data-i="all"></option><option value="new" data-i="stNew"></option><option value="cooking" data-i="stCooking"></option><option value="ready" data-i="stReady"></option><option value="cancelled" data-i="stCancelled"></option></select></label>
+      <label class="chk"><input type="checkbox" id="fTest"> <span data-i="fTest"></span></label>
+      <button id="fToday" data-i="fToday"></button>
+      <button class="primary" id="export" data-i="export"></button>
+    </div>
+    <div class="card" style="margin-top:16px"><p class="tiny" data-i="ordersSub"></p><div class="scroll-x"><table id="ordersTable"></table></div></div>
+  </section>
+
+  <section id="tab-qr" hidden>
+    <div class="row toolbar noprint"><div class="grow"><h2 data-i="qrTitle"></h2><p class="small" data-i="qrSub"></p></div><button class="primary" id="printQr" data-i="printQr"></button></div>
+    <div class="qrgrid" id="qrgrid"></div>
+  </section>
+</main>
+
+<dialog id="dlg"><div class="dh"><h2 id="dlgH"></h2><button class="ghost" data-close-dlg data-i="close"></button></div><div class="db" id="dlgB"></div></dialog>
+
+<script src="/common.js"></script>
+<script src="/tour.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>

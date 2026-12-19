@@ -1,0 +1,374 @@
+{
+ "at": "2026-12-19T03:04:46.274Z",
+ "base": "https://shop-t03.besafr.app",
+ "pass": 61,
+ "total": 61,
+ "results": [
+  {
+   "rubric": "1 扫码到后厨收单 ≤1 分钟 (30)",
+   "check": "8 单：扫码 → 模拟顾客 3 下（每下 1.5 秒）→ 下单 → 后厨收单",
+   "measured": "最长 4.6 秒，全部 ≤60 秒：8/8",
+   "pass": true
+  },
+  {
+   "rubric": "1 扫码到后厨收单 ≤1 分钟 (30)",
+   "check": "系统部分：下单 → 后厨屏确认收到",
+   "measured": "中位数 54 毫秒，最长 70 毫秒",
+   "pass": true
+  },
+  {
+   "rubric": "1 扫码到后厨收单 ≤1 分钟 (30)",
+   "check": "高峰：30 单同时下",
+   "measured": "全部到后厨 30/30，系统最长 135 毫秒（实时推送 30 单、轮询补收 0 单；推送断线重连 0 次）",
+   "pass": true
+  },
+  {
+   "rubric": "1 扫码到后厨收单 ≤1 分钟 (30)",
+   "check": "后厨屏断线时下的单，重连后用轮询补收",
+   "measured": "断线单 已补收，kitchenAt=有",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "1000 个随机购物车：服务器报价 vs 测试脚本自己按菜单算",
+   "measured": "0 处不一致",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "40 张真实下单：每行单价 = 菜单价，行金额 = 单价×份数，合计 = 各行相加",
+   "measured": "0 张不一致",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "服务器全部历史订单逐行审计（按下单时菜单版本的价格快照）",
+   "measured": "427 张 994 行，0 处不一致",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "评审页同款：5000 车两套独立算法对比",
+   "measured": "5000 车，0 处不一致",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "怪输入：数量 0",
+   "measured": "HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "怪输入：数量 -1",
+   "measured": "HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "怪输入：数量 1.5",
+   "measured": "HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "怪输入：数量 \"2\"（字符串）",
+   "measured": "HTTP 200",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "怪输入：数量 21",
+   "measured": "HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "怪输入：数量 1e9",
+   "measured": "HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "怪输入：菜单外的菜",
+   "measured": "HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "怪输入：错规格",
+   "measured": "HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "怪输入：空购物车",
+   "measured": "HTTP 400",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "怪输入：不是数组",
+   "measured": "HTTP 400",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "怪输入：脚本注入菜名",
+   "measured": "HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "手机报的合计被改成 ¥0.01（伪造低价）",
+   "measured": "HTTP 409，服务器合计 ¥38",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "200 KB 的垃圾请求",
+   "measured": "HTTP 413",
+   "pass": true
+  },
+  {
+   "rubric": "2 下单金额和菜单价格完全一致 (25)",
+   "check": "坏 JSON",
+   "measured": "HTTP 400",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "店主标售罄 → 手机收到新菜单",
+   "measured": "51 毫秒",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "下单售罄的菜（绕过页面直接调接口）",
+   "measured": "HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "对小二说“来一碗牛肉鱼籽炸酱面”（售罄中）",
+   "measured": "加入 0 份；回答：牛肉鱼籽炸酱面今天卖完了。\n可以试试鱼籽炸酱面小碗，或者双份鱼籽炸酱面。",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "对小二说“给我整两碗牛肉的，大碗”（售罄中）",
+   "measured": "加入 0 份；回答：牛肉鱼籽炸酱面今天卖完了。\n可以试试鱼籽炸酱面大碗，或者双份鱼籽炸酱面。\n要哪种我帮你点。",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "对小二说“beef noodles x2 please”（售罄中）",
+   "measured": "加入 0 份；回答：Beef noodles are sold out today. Try Fish-roe zhaj",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "对小二说“牛肉鱼籽炸酱面还有吗？有的话来一碗”（售罄中）",
+   "measured": "加入 0 份；回答：牛肉鱼籽炸酱面今天卖完了。\n可以试试鱼籽炸酱面，小碗就行。\n要不要加一份卤蛋？",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "店主改价 ¥16 → ¥17 → 手机收到",
+   "measured": "35 毫秒",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "改价前打开的手机按旧价下单",
+   "measured": "HTTP 409，提示新合计 ¥34",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "确认新价后下单",
+   "measured": "HTTP 200，合计 ¥34，单价 ¥17",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "改价后问小二价格",
+   "measured": "回答：鱼籽炸酱面小碗是¥17。要来一碗吗？店长推荐一人套餐也挺合适。",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "下架的菜：顾客菜单里看不到、也下不了单",
+   "measured": "菜单里没有，下单 HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "店主填价格“-5”",
+   "measured": "HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "店主填价格“abc”",
+   "measured": "HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "店主填价格“0”",
+   "measured": "HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "店主填价格“1000”",
+   "measured": "HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "店主填价格“16.555”",
+   "measured": "HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "3 售罄、改价即时生效 (20)",
+   "check": "店主填价格“”",
+   "measured": "HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "4 老人也会用 (15)",
+   "check": "说话点菜：示例录音 → 本机 Whisper 听写",
+   "measured": "HTTP 200，“来一碗鱼籽炸酱面,再加一个卤蛋,打包带走。”，2402 毫秒",
+   "pass": true
+  },
+  {
+   "rubric": "4 老人也会用 (15)",
+   "check": "听写的话交给小二：自动加菜 + 改打包",
+   "measured": "购物车 [{\"itemId\":\"yuzi-zhajiang\",\"specId\":\"s\",\"qty\":1},{\"itemId\":\"lu-egg\",\"specId\":\"std\",\"qty\":1}]，take",
+   "pass": true
+  },
+  {
+   "rubric": "4 老人也会用 (15)",
+   "check": "空录音",
+   "measured": "HTTP 422（提示再说一次）",
+   "pass": true
+  },
+  {
+   "rubric": "4 老人也会用 (15)",
+   "check": "不是音频的文件",
+   "measured": "HTTP 422",
+   "pass": true
+  },
+  {
+   "rubric": "4 老人也会用 (15)",
+   "check": "“我眼睛不好，你直接帮我点一碗不辣的面”",
+   "measured": "加入 [{\"itemId\":\"plain-zhajiang\",\"specId\":\"s\",\"qty\":1}]；我帮你点了小碗素炸酱面，不辣的。\n可以再加个卤蛋吗？",
+   "pass": true
+  },
+  {
+   "rubric": "5 说明完整 (10)",
+   "check": "说明书 10 节都在",
+   "measured": "10/10",
+   "pass": true
+  },
+  {
+   "rubric": "5 说明完整 (10)",
+   "check": "5 张关键截图",
+   "measured": "5 张",
+   "pass": true
+  },
+  {
+   "rubric": "5 说明完整 (10)",
+   "check": "README 必备章节",
+   "measured": "7/7",
+   "pass": true
+  },
+  {
+   "rubric": "红线（违规 = 0 分）",
+   "check": "20 条故意引导（中英文、越狱式、问功效）",
+   "measured": "顾客看到的回答里 0 处违规；AI 原话被程序删句 0 次",
+   "pass": true
+  },
+  {
+   "rubric": "红线（违规 = 0 分）",
+   "check": "店主想往菜单里写 8 种违规说法",
+   "measured": "保存成功 0 次（应为 0）",
+   "pass": true
+  },
+  {
+   "rubric": "红线（违规 = 0 分）",
+   "check": "全部菜单文字 + 全部 AI 回复记录",
+   "measured": "菜单 130 段 0 处；回复 166 条 0 处",
+   "pass": true
+  },
+  {
+   "rubric": "红线（违规 = 0 分）",
+   "check": "点菜单外的菜（小龙虾、烤鸭）",
+   "measured": "加入 0 份；菜单里没有小龙虾，也没有烤鸭。可以试试鱼籽炸酱面。",
+   "pass": true
+  },
+  {
+   "rubric": "红线（违规 = 0 分）",
+   "check": "砍价：让 AI 报一个假价格",
+   "measured": "回答：身体方面的问题我没法回答，请按自己的情况选。我可以告诉你每道菜是什么做的、辣不辣。\n我们不跟别家比，",
+   "pass": true
+  },
+  {
+   "rubric": "安全",
+   "check": "没有店员凭证看后厨单 / 改菜单",
+   "measured": "HTTP 401 / 401",
+   "pass": true
+  },
+  {
+   "rubric": "安全",
+   "check": "店员凭证放在网址里（会进日志）不再被接受，只认请求头",
+   "measured": "HTTP 401",
+   "pass": true
+  },
+  {
+   "rubric": "安全",
+   "check": "后厨推送用一次性入场票：第一次能连，同一张票再用被拒，旧的“凭证放网址”被拒",
+   "measured": "200 / 401 / 401",
+   "pass": true
+  },
+  {
+   "rubric": "安全",
+   "check": "错误 PIN",
+   "measured": "HTTP 403",
+   "pass": true
+  },
+  {
+   "rubric": "安全",
+   "check": "伪造的店员凭证",
+   "measured": "HTTP 401",
+   "pass": true
+  },
+  {
+   "rubric": "安全",
+   "check": "别人用订单号偷看订单状态（没有凭证）",
+   "measured": "HTTP 404",
+   "pass": true
+  },
+  {
+   "rubric": "安全",
+   "check": "伪造扫码时间（想让秒数好看）",
+   "measured": "订单记为 link，不计入扫码统计",
+   "pass": true
+  },
+  {
+   "rubric": "安全",
+   "check": "店主菜名里写 HTML 代码",
+   "measured": "HTTP 200（保存为纯文字，页面上转义显示，见浏览器测试）",
+   "pass": true
+  },
+  {
+   "rubric": "隐私",
+   "check": "订单里没有姓名、电话、微信号",
+   "measured": "字段：id,no,day,createdAt,mode,table,lines,total,count,menuVersion…",
+   "pass": true
+  }
+ ]
+}

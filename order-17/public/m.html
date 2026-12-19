@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf7f2">
+<title data-i-title="mTitle">扫码点单 · 陶仙居鱼籽炸酱面</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/m.css">
+</head>
+<body class="phone">
+<!--DATA-->
+<header class="top"><div class="in">
+  <div class="brand"><span class="logo">陶</span><span class="nm"><span class="nm-long" data-i="shopName"></span><span class="nm-short" data-i="shopShort"></span><span class="sub" id="where"></span></span></div>
+  <button id="bigBtn" class="soft" aria-pressed="false" data-i="bigBtn"></button>
+  <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
+</div></header>
+
+<main id="menuView" class="mwrap">
+  <div class="layout">
+    <div class="maincol">
+      <button class="bigbanner" id="bigBanner" hidden><span class="aa" aria-hidden="true">Aa</span><span class="grow" data-i="bigBanner"></span><span aria-hidden="true">›</span></button>
+      <div class="here">
+        <span class="here-table"><span class="small" data-i="hereLabel"></span> <b id="hereTable"></b></span>
+        <span class="here-steps" data-i="howSteps"></span>
+      </div>
+      <section class="waiter-card" id="askCard">
+        <button class="waiter-go" id="waiterBtn"><span class="w-ava" aria-hidden="true" data-i="wAva"></span><span class="grow"><b data-i="wTitle"></b><span class="small" data-i="wSub"></span></span><span class="w-mic-ico" aria-hidden="true">🎤</span></button>
+        <button class="ghost type-link" id="typeMain"><span aria-hidden="true">⌨️</span> <span data-i="typeIt"></span></button>
+      </section>
+      <div class="seg" role="radiogroup" aria-label="mode">
+        <button id="modeDine" role="radio" aria-checked="true"><span aria-hidden="true">🍜</span> <span data-i="dine"></span></button>
+        <button id="modeTake" role="radio" aria-checked="false"><span aria-hidden="true">🥡</span> <span data-i="take"></span></button>
+      </div>
+
+      <section class="quick" id="quickSec">
+        <div class="row sec-h"><h2 data-i="quickTitle" id="quickTitle" tabindex="0"></h2><span class="example-tag" id="exTag" data-i="exampleTag"></span></div>
+        <div class="quick-grid" id="quick"></div>
+      </section>
+
+
+      <nav class="cats" id="cats" aria-label="categories"></nav>
+      <div id="items"></div>
+      <p class="tiny menu-note" id="menuNote"></p>
+    </div>
+    <aside class="sidecol" id="side"></aside>
+  </div>
+</main>
+
+<div class="cartbar" id="cartbar" hidden>
+  <button class="cartbtn" id="openCart">
+    <span class="cart-ico" aria-hidden="true">🛒<b id="cartCount">0</b></span>
+    <span class="grow cart-sum"><span id="cartTotal" class="cart-total"></span><span class="tiny" id="cartHint"></span></span>
+    <span class="go" data-i="goOrder"></span>
+  </button>
+</div>
+
+<div class="sheet" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cartH" hidden>
+  <div class="sheet-in">
+    <div class="sheet-h"><h2 id="cartH" data-i="cartTitle"></h2><button class="ghost" data-close="cartSheet" data-i="close"></button></div>
+    <div class="sheet-b">
+      <div class="seg small-seg" role="radiogroup" aria-label="mode">
+        <button data-mode="dine" role="radio"><span aria-hidden="true">🍜</span> <span data-i="dine"></span></button>
+        <button data-mode="take" role="radio"><span aria-hidden="true">🥡</span> <span data-i="take"></span></button>
+      </div>
+      <div id="cartLines"></div>
+      <h3 class="notes-h" data-i="notesTitle"></h3>
+      <div class="chips" id="noteChips"></div>
+      <div class="total-row"><span data-i="total"></span><b id="sheetTotal" class="big-total"></b></div>
+      <p class="tiny" data-i="payNote"></p>
+      <div id="orderErr" class="err hidden" role="alert"></div>
+    </div>
+    <div class="sheet-f"><button class="primary big block" id="placeOrder"></button></div>
+  </div>
+</div>
+
+<div class="sheet" id="chatSheet" role="dialog" aria-modal="true" aria-labelledby="chatH" hidden>
+  <div class="sheet-in chat-in">
+    <div class="sheet-h"><h2 id="chatH" data-i="askTitle"></h2><button class="ghost" data-close="chatSheet" data-i="close"></button></div>
+    <div class="sheet-b" id="log" aria-live="polite"></div>
+    <div class="chips chat-chips" id="chatChips"></div>
+    <div class="composer">
+      <button class="mic" id="mic" data-i-aria="micTap"><span aria-hidden="true">🎤</span></button>
+      <input type="text" id="q" maxlength="200" data-i-ph="askPh" enterkeyhint="send" autocomplete="off">
+      <button class="primary" id="send" data-i="send"></button>
+    </div>
+    <p class="tiny mic-state" id="micState" role="status"></p>
+  </div>
+</div>
+
+<div class="sheet waiter" id="waiterSheet" role="dialog" aria-modal="true" aria-labelledby="wH" hidden>
+  <div class="sheet-in w-in">
+    <div class="sheet-h"><h2 id="wH" data-i="wTitle"></h2><button class="ghost" data-close="waiterSheet" data-i="close"></button></div>
+    <div class="sheet-b w-body">
+      <div class="w-say-row"><span class="w-ava" aria-hidden="true" data-i="wAva"></span><p class="w-say" id="wSay" aria-live="polite"></p></div>
+      <p class="w-heard" id="wHeard"></p>
+      <p class="w-note" id="wNote" role="status"></p>
+      <div class="w-sug" id="wSug"></div>
+      <div class="w-cart" id="wCart"></div>
+    </div>
+    <div class="w-foot">
+      <div class="w-chips" id="wChips"></div>
+      <button class="w-talk" id="wTalk"><span aria-hidden="true">🎤</span> <span id="wTalkTxt"></span></button>
+      <p class="w-hint" id="wHint"></p>
+    </div>
+  </div>
+</div>
+
+<main id="doneView" class="mwrap" hidden>
+  <div class="done card">
+    <div class="done-check" aria-hidden="true">✓</div>
+    <h1 data-i="doneTitle"></h1>
+    <p class="done-no"><span data-i="pickNo"></span><b id="doneNo"></b></p>
+    <p class="done-where" id="doneWhere"></p>
+    <ol class="progress" id="progress"></ol>
+    <div class="timing" id="doneTiming"></div>
+    <div id="doneLines"></div>
+    <p class="tiny" data-i="payNote"></p>
+    <button class="primary big block" id="again" data-i="again"></button>
+  </div>
+</main>
+
+<script src="/common.js"></script>
+<script src="/m.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+node_modules/
+.env
+.DS_Store
+*.log
+*.orig-strip
+data/
+*.bak*
+*.orig
+.scratch/
+.env.*
+!.env.example
+data-staging/
+test-results/
+scripts/promote.sh
+scripts/staging.sh

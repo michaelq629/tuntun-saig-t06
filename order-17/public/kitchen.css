@@ -1,0 +1,71 @@
+body.k { background: #141210; color: #f5f1ea; }
+body.k .top { background: rgba(20, 18, 16, .94); border-color: #2e2a25; }
+body.k .brand { color: #fff; }
+body.k .top .in { flex-wrap: wrap; row-gap: 8px; }
+body.k .top button, body.k .more summary { background: #2a2622; color: #f5f1ea; border: 1px solid #3a352f; white-space: nowrap; font-size: 16px; min-height: 44px; border-radius: 10px; padding: 8px 16px; }
+body.k .top button[aria-pressed=true] { background: var(--green); border-color: var(--green); color: #fff; }
+body.k .gate { color: var(--ink); }
+@media (max-width: 560px) { body.k .brand .nm { display: none; } body.k .conn span { display: none; } body.k .top button, body.k .more summary { padding: 8px 12px; } }
+.conn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #bdb5aa; white-space: nowrap; }
+.conn i { width: 12px; height: 12px; border-radius: 50%; background: #d64545; display: inline-block; }
+.conn.on i { background: #3ccf6e; box-shadow: 0 0 0 4px rgba(60, 207, 110, .2); }
+.more { position: relative; }
+.more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; }
+.more summary::-webkit-details-marker { display: none; }
+.more-panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; background: #2a2622; border: 1px solid #3a352f; border-radius: 16px; padding: 16px; display: grid; gap: 12px; width: min(320px, calc(100vw - 32px)); }
+.more-panel .chk { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; }
+.more-panel .chk input { width: 22px; height: 22px; }
+.more-panel .tiny { color: #bdb5aa; margin: 0; }
+.kbar { max-width: 1600px; margin: 0 auto; padding: 16px 16px 0; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.tabs { display: flex; gap: 8px; background: #2a2622; padding: 4px; border-radius: 14px; }
+.tabs button { background: transparent; border: none; color: #bdb5aa; min-height: 52px; font-size: 20px; font-weight: 600; padding: 8px 20px; }
+.tabs button.on { background: #f5f1ea; color: #141210; }
+.legend { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #bdb5aa; flex-wrap: wrap; }
+.legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; margin-left: 8px; }
+.legend .g { background: #2f9e5b; } .legend .a { background: #e0a100; } .legend .r { background: #e5484d; }
+.soldbar { max-width: 1600px; margin: 0 auto; padding: 12px 16px 0; font-size: 16px; color: #f0b9a8; }
+.soldbar:empty { display: none; }
+.board { max-width: 1600px; margin: 0 auto; padding: 16px 16px 120px; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; align-items: start; }
+.ticket { background: #fffdf9; color: var(--ink); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.ticket.fresh { animation: arrive 1.6s ease; }
+@keyframes arrive { 0% { transform: scale(.95); box-shadow: 0 0 0 8px var(--accent); } 100% { transform: none; box-shadow: none; } }
+.tk-top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #fff; background: #2f9e5b; }
+.ticket.age-warn .tk-top { background: #e0a100; color: #1c1300; }
+.ticket.age-late .tk-top { background: #e5484d; }
+.ticket.ready .tk-top { background: #6b635b; }
+.tk-where { font-size: 40px; font-weight: 600; line-height: 1.1; }
+.tk-timer { margin-left: auto; font-size: 32px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tk-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 16px 0; font-size: 16px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tk-meta b { color: var(--ink); font-size: 20px; }
+.tk-lines { list-style: none; padding: 0 16px; margin: 8px 0; }
+.tk-lines li { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.tk-lines li:last-child { border-bottom: none; }
+.tk-lines .q { font-size: 40px; font-weight: 600; color: var(--accent-press); text-align: center; font-variant-numeric: tabular-nums; }
+.tk-lines .nm { font-size: 32px; font-weight: 600; line-height: 1.2; }
+.tk-lines .sp { display: block; font-size: 20px; color: var(--muted); font-weight: 400; }
+.tk-notes { margin: 0 16px 12px; padding: 12px 16px; background: #ffe58a; color: #3d2c00; border-radius: 12px; font-size: 24px; font-weight: 600; line-height: 1.3; }
+.tk-done { margin: auto 16px 16px; min-height: 72px; font-size: 32px; font-weight: 600; border-radius: 14px; background: var(--green); border-color: var(--green); color: #fff; }
+.tk-done:hover { filter: brightness(1.06); }
+.tk-done:active { transform: scale(.98); }
+.tk-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: auto 16px 16px; }
+.tk-row button { min-height: 56px; font-size: 20px; border-radius: 14px; }
+.empty { grid-column: 1 / -1; text-align: center; color: #a39a8f; padding: 64px 0; font-size: 24px; }
+.undo-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 40; background: #f5f1ea; color: #141210; border-radius: 16px; padding: 12px 12px 12px 24px; display: flex; align-items: center; gap: 16px; font-size: 20px; font-weight: 600; box-shadow: 0 8px 30px rgba(0, 0, 0, .4); width: max-content; max-width: calc(100vw - 32px); }
+.undo-bar button { min-height: 56px; font-size: 20px; padding: 8px 24px; background: #141210; color: #fff; border-color: #141210; border-radius: 12px; }
+#print { display: none; }
+@media print {
+  @page { size: 58mm auto; margin: 2mm; }
+  body * { visibility: hidden; }
+  #print, #print * { visibility: visible; }
+  #print { display: block; position: absolute; left: 0; top: 0; width: 54mm; font: 12px/1.4 monospace; color: #000; }
+  #print h1 { font-size: 22px; margin: 0; } #print hr { border: none; border-top: 1px dashed #000; }
+}
+@media (max-width: 600px) {
+  .board { grid-template-columns: 1fr; }
+  .tk-where { font-size: 32px; }
+  .tk-lines .nm { font-size: 24px; }
+  .tk-lines .q { font-size: 32px; }
+  .tk-lines li { grid-template-columns: 48px 1fr; }
+  .tk-done { font-size: 24px; min-height: 64px; }
+  .tabs button { font-size: 16px; padding: 8px 12px; }
+}
