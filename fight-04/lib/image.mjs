@@ -1,0 +1,38 @@
+import jpeg from 'jpeg-js';
+
+export function decodeJpeg(buf) {
+  const img = jpeg.decode(buf, { useTArray: true, formatAsRGBA: true, maxResolutionInMP: 40, maxMemoryUsageInMB: 512 });
+  return { w: img.width, h: img.height, rgba: img.data };
+}
+
+const PAD_GREY = [124, 116, 104];
+const AREA_AVERAGE_ABOVE_SCALE = 1.5;
+
+export function resample(src, [x, y, w, h], W, H, fill = PAD_GREY) {
+  const out = new Uint8ClampedArray(W * H * 4);
+  const sx = w / W, sy = h / H;
+  const px = (ix, iy, c) => (ix < 0 || iy < 0 || ix >= src.w || iy >= src.h ? fill[c] : src.rgba[(iy * src.w + ix) * 4 + c]);
+  for (let oy = 0; oy < H; oy++) {
+    for (let ox = 0; ox < W; ox++) {
+      const o = (oy * W + ox) * 4;
+      if (sx > AREA_AVERAGE_ABOVE_SCALE || sy > AREA_AVERAGE_ABOVE_SCALE) {
+        for (let c = 0; c < 3; c++) {
+          let s = 0;
+          for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) s += px(Math.floor(x + (ox + (i + 0.5) / 3) * sx), Math.floor(y + (oy + (j + 0.5) / 3) * sy), c);
+          out[o + c] = s / 9;
+        }
+      } else {
+        const fx = x + (ox + 0.5) * sx - 0.5, fy = y + (oy + 0.5) * sy - 0.5;
+        const ix = Math.floor(fx), iy = Math.floor(fy), wx = fx - ix, wy = fy - iy;
+        for (let c = 0; c < 3; c++) out[o + c] = (px(ix, iy, c) * (1 - wx) + px(ix + 1, iy, c) * wx) * (1 - wy) + (px(ix, iy + 1, c) * (1 - wx) + px(ix + 1, iy + 1, c) * wx) * wy;
+      }
+      out[o + 3] = 255;
+    }
+  }
+  return { w: W, h: H, rgba: out };
+}
+
+export function iou(a, b) {
+  const x1 = Math.max(a[0], b[0]), y1 = Math.max(a[1], b[1]), x2 = Math.min(a[0] + a[2], b[0] + b[2]), y2 = Math.min(a[1] + a[3], b[1] + b[3]);
+  const intersection = Math.max(0, x2 - x1) * Math.max(0, y2 - y1); return intersection / (a[2] * a[3] + b[2] * b[3] - intersection || 1);
+}

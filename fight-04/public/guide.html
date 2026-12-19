@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Guide · #04">说明 · #04</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%221%22 y=%221%22 width=%2214%22 height=%2214%22 rx=%224%22 fill=%22%23d9480f%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><i class="mark"></i><span data-en="Conflict Alert">冲突早发现</span><small data-en="#04 · Jiang'an Police">#04 · 江岸区公安分局</small></a>
+  <nav class="seg">
+    <a href="/" data-en="Detect">识别</a>
+    <a href="/admin" data-en="Prompt log">提示记录</a>
+    <a href="/guide" class="cur" data-en="Guide">说明</a>
+  </nav>
+  <div class="actions"><button id="btnLang" class="pill" title="Switch language / 切换语言">EN</button></div>
+</header>
+<p class="redline" data-en="Every result is only a prompt for human review — the system never decides or acts. No face recognition, no identity matching. Runs offline on this machine.">所有结果只是“提示”，进入人工复核，系统不自动定性、不自动处置。不做人脸识别、不做身份比对。全部在本机离线运行。</p>
+<main class="doc">
+  <h1 class="pagetitle" data-en="How it works and how well">说明：怎么做的、做得怎样</h1>
+  <p class="lead" data-en="SAIG order #04 for Jiang'an Police: spot violent physical conflict between two or more people early, tell it apart from horseplay, hugs, dancing and performances, and prompt with the 5 snapshots before and after. Pictures only; one ordinary computer, offline.">SAIG 订单 #04（江岸区公安分局）：尽早发现两人或多人激烈肢体冲突，分清打闹、拥抱、跳舞、表演，提示时附前后各 5 张抓拍。只处理图片；一台普通电脑、离线运行。</p>
+  <nav class="toc">
+    <a class="pill extra" href="#rubric" data-en="Acceptance">验收对照</a><a class="pill" href="#how" data-en="How it works">工作原理</a><a class="pill" href="#acc" data-en="Self-test">准确率自测</a><a class="pill" href="#edge" data-en="Edge cases">边界条件</a><a class="pill extra" href="#models" data-en="Models &amp; licences">模型与许可证</a><a class="pill extra" href="#data" data-en="Test data">测试数据</a><a class="pill extra" href="#code" data-en="Code map">代码地图</a><a class="pill extra" href="#stack" data-en="Stack &amp; tools">技术栈与工具</a><a class="pill extra" href="#hw" data-en="Hardware">硬件要求</a><a class="pill" href="#red" data-en="Red lines">红线</a><a class="pill extra" href="#sop" data-en="Deployment SOP">部署 SOP</a>
+  </nav>
+
+  <h2 id="rubric" data-en="Acceptance lines → measured">验收标准 → 实测</h2>
+  <p class="hint" id="modelNote"></p>
+  <div class="kpis" id="kpis"><p class="hint" data-en="Loading self-test results…">正在读取自测结果…</p></div>
+
+  <h2 id="how" data-en="How it works">工作原理</h2>
+  <div class="flow">
+    <div class="st"><span class="no">0</span><b data-en="Snapshots">连续抓拍</b><span data-en="One camera, a picture every 0.5 s (or uploaded pictures in file-name order).">同一摄像头每 0.5 秒一张（或按文件名排序的上传图片）。</span></div>
+    <div class="st"><span class="no">①</span><b data-en="Find people, group them">找人、分组</b><span data-en="YOLOX-tiny finds people; people close together and of similar size form a group. A fight needs ≥2 people.">YOLOX-tiny 找人；挨得近、大小相近的人归成一组。打架至少两个人。</span></div>
+    <div class="st"><span class="no">②</span><b data-en="Score the group in its setting">看这组人和周围场合</b><span data-en="Chinese-CLIP (fp32) encodes one crop 1.8× the group (action + surroundings). Score = 50% zero-shot (fight vs horseplay, hug, dance, performance, sparring, normal descriptions) + 50% a small classifier on the same vector. No close group → no model run.">Chinese-CLIP（fp32）给以这组人为中心、1.8 倍大小的局部图（动作 + 周围场合）编码。冲突分＝零样本描述（打架 vs 打闹、拥抱、跳舞、表演、体育对练、正常）50% + 同一向量上的小分类器 50%。没有挨在一起的人群就不跑模型。</span></div>
+    <div class="st"><span class="no">③</span><b data-en="Confirm over pictures">连续几张确认</b><span data-en="Prompt when 3 of the last 4 pictures score ≥60%. The card is centred on the picture where the conflict starts: 5 before, 5 after.">最近 4 张里 3 张 ≥60% 才提示。提示卡以冲突开始的那一张为触发帧，带前 5 张、后 5 张。</span></div>
+  </div>
+  <p data-en="Why two stages: a general detector knows 'person' but not 'fight'; an image–text model knows 'fight' vs 'hug' without special training, but looks at the whole street unless told where the people are. Why several pictures: a hug or a high-five can look like grappling in one picture, but a real fight keeps looking like one.">为什么分两阶段：通用检测模型认得“人”，不认得“打架”；图文模型不用专门训练就能分“打架”和“拥抱”，但不告诉它人在哪，它看的是整条街。为什么要连续几张：拥抱、击掌在某一张里可能像扭打，真打架会一直像。</p>
+  <p data-en="How it was tuned. Version 2 used only the zero-shot descriptions on an int8 image tower. Round three found that int8 gives different scores on Mac (ARM) and an x86 server, up to 0.24, so both the online demo and the offline package now use fp32, which is bit-identical on both machines. A small classifier (logistic regression on the fp32 vectors, 513 numbers, trained on the tuning set + held-out sets 1 and 2) is blended 50/50 with the zero-shot score; the blend and the 60%, 3-of-4 rule were chosen by 6-fold cross-validation by sequence. Held-out set 3 (25 new sequences) was generated afterwards and scored once: it decided whether to ship. Tried and dropped: averaged prompt templates, a laughing-vs-angry upper-body cue, a stronger second threshold.">怎么调出来的：第二版只用零样本描述 + int8 图像塔。第三轮发现 int8 在 Mac（ARM）和 x86 服务器上分数不同（最多差 0.24），所以线上演示和离线包都改用 fp32（两台机器逐位一致）。再加一个小分类器（fp32 向量上的逻辑回归，513 个数，用调整集 + 留出集 1、2 训练），与零样本各占一半；混合方式和“≥60%、4 张中 3 张”用按序列 6 折交叉验证选定。之后才新生成留出集 3（25 段），只跑一次，用来决定是否上线。试过但没用：模板平均的描述、上半身“笑闹还是愤怒”线索、第二道强阈值。</p>
+
+  <h2 id="acc" data-en="Accuracy self-test">准确率自测</h2>
+  <p id="method"></p>
+  <h3 data-en="By split">按测试集</h3>
+  <div class="tblwrap"><table class="tbl" id="tSplit"></table></div>
+  <h3 data-en="False alarms by look-alike kind">按易混类别的误报</h3>
+  <div class="tblwrap"><table class="tbl" id="tConf"></table></div>
+  <h3 data-en="Threshold sweep (all sequences)">阈值扫描（全部序列）</h3>
+  <div class="tblwrap"><table class="tbl" id="tSweep"></table></div>
+  <h3 data-en="Timing">耗时</h3>
+  <p id="timing"></p>
+  <h3 data-en="Every sequence">逐段结果</h3>
+  <div class="tblwrap"><table class="tbl" id="tSeq"></table></div>
+
+  <h2 id="edge" data-en="Edge cases">边界条件</h2>
+  <p data-en="Two kinds of test: ① conflicts generated directly in hard conditions (night, rain, fog, far away, crowd occlusion); ② the same conflict and look-alike sequences degraded on purpose (scripts/edge-augment.py, fixed random seed). Weak spots are marked, not hidden.">两种测试：① 直接生成的困难场景冲突（夜间、雨、雾、远处、人群遮挡）；② 把同一批冲突和易混序列人为退化（scripts/edge-augment.py，固定随机种子）。薄弱点如实标出。</p>
+  <div class="tblwrap"><table class="tbl" id="tEdge"></table></div>
+  <ul id="weak"></ul>
+
+  <h2 id="models" data-en="Models &amp; licences">模型与许可证</h2>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th data-en="Model">模型</th><th data-en="Used for">用途</th><th data-en="Licence">许可证</th><th data-en="Size">大小</th></tr></thead>
+    <tbody>
+      <tr><td>YOLOX-tiny (Megvii, COCO)</td><td data-en="Find people (class 'person' only), 416×416">找人（只用“人”这一类），416×416</td><td>Apache-2.0</td><td>20 MB</td></tr>
+      <tr><td>Chinese-CLIP ViT-B/16 (OFA-Sys) — <span data-en="image tower, fp32 (online + offline)">图像塔，fp32（线上 + 离线包）</span></td><td data-en="Encode the group crop; fp32 because int8 gives different scores on ARM (Mac) and x86 server">人群局部图编码；用 fp32 是因为 int8 在 ARM（Mac）和 x86 服务器上分数不同</td><td>Apache-2.0</td><td>345 MB</td></tr>
+      <tr><td data-en="Small classifier (ours)">小分类器（我们训练）</td><td data-en="Logistic regression on the fp32 vectors, blended 50/50 with zero-shot (lib/head-fp32.json)">fp32 向量上的逻辑回归，与零样本各占一半（lib/head-fp32.json）</td><td>MIT</td><td>&lt; 5 KB</td></tr>
+      <tr><td>Chinese-CLIP ViT-B/16 (OFA-Sys) — <span data-en="image tower, int8 (version 2, kept as fallback)">图像塔，int8（第二版，保留作备用）</span></td><td data-en="Score group crops against Chinese descriptions">人群局部图与中文描述打分</td><td>Apache-2.0</td><td>89 MB</td></tr>
+      <tr><td>Chinese-CLIP ViT-B/16 — <span data-en="text tower">文本塔</span></td><td data-en="Build time only: turn the descriptions into vectors (lib/prompt-embeds.json)">只在构建时用：把中文描述编码成向量</td><td>Apache-2.0</td><td data-en="not shipped">不随程序发布</td></tr>
+      <tr><td>ONNX Runtime 1.22 (Microsoft)</td><td data-en="Runs the models on the CPU">在 CPU 上运行模型</td><td>MIT</td><td>—</td></tr>
+      <tr><td>jpeg-js</td><td data-en="Decode pictures in pure JavaScript">纯 JS 解码图片</td><td>BSD-3-Clause</td><td>—</td></tr>
+    </tbody></table></div>
+  <p class="hint" data-en="No face model, no re-identification model, no cloud API at run time.">不含人脸模型、不含行人重识别模型，运行时不调用任何云接口。</p>
+
+  <h2 id="data" data-en="Test data">测试数据</h2>
+  <p data-en="Order rule: no material provided, no real surveillance pictures. All sequences are AI-generated: 8-second clips from xAI Grok Imagine (video), cut at 2 frames per second into 16 pictures, generated once at build time (scripts/gen-sequences.mjs; every prompt is saved in samples/*/index.json). Four splits: tuning; held-out 1 and 2 (different people, places and wording; used for choices and, in round three, to train the small classifier); held-out 3 (25 sequences generated in round three, labels checked by eye, scored once after every choice and the training). Generation terms: xAI's API terms give the user the output; pictures are used here only for testing and the demo.">按题目要求：不提供素材、不使用任何真实监控图片。全部序列为 AI 生成：xAI Grok Imagine 生成的 8 秒视频，每秒取 2 帧切成 16 张，构建时一次性生成（scripts/gen-sequences.mjs；每段的生成提示词都保存在 samples/*/index.json）。分四组：调整集；留出集 1、2（换人物、场景、措辞；参与了选择，第三轮还用来训练小分类器）；留出集 3（第三轮新生成的 25 段，逐段目视核对标签，所有选择和训练完成后只跑一次）。生成条款：按 xAI API 条款输出归使用者，这里只用于测试和演示。</p>
+  <div class="gallery" id="gallery"></div>
+
+  <h2 id="code" data-en="Code map">代码地图</h2>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th data-en="File">文件</th><th data-en="What it does">作用</th></tr></thead><tbody>
+    <tr><td><code>server.mjs</code></td><td data-en="Local HTTP service: pages, analyse a frame (sample by name, cached; or upload), prompt log, ?v=&lt;content hash&gt; on every asset">本机 HTTP 服务：页面、单帧识别（样例按名称并缓存，或上传）、提示记录、所有资源带 ?v=内容哈希</td></tr>
+    <tr><td><code>lib/detect.mjs</code></td><td data-en="Two stages: YOLOX decode, grouping people, CLIP crops and scores">两阶段识别：YOLOX 解码、人员分组、CLIP 局部图打分</td></tr>
+    <tr><td><code>lib/prompts.mjs</code> · <code>lib/prompt-embeds.json</code></td><td data-en="Chinese descriptions per kind and their vectors">各类中文描述及其向量</td></tr>
+    <tr><td><code>lib/alerts.mjs</code></td><td data-en="Validate and store prompts with 11 snapshots; forward to the #10 board">校验并保存带 11 张抓拍的提示；转发 #10 看板</td></tr>
+    <tr><td><code>public/rules.js</code></td><td data-en="Frame score, k-of-m confirmation, 5 before / 5 after — shared by page, server and self-test">单帧分、连续确认、前后 5 张——网页、服务、自测共用</td></tr>
+    <tr><td><code>public/app.js</code> · <code>judge.js</code> · <code>tour.js</code></td><td data-en="Detect page, judge demo, first-visit tour">识别页、评审演示、首次引导</td></tr>
+    <tr><td><code>public/admin.js</code> · <code>guide.js</code></td><td data-en="Prompt log (filters, drill-down, CSV), this page">提示记录（筛选、展开、导出）、本页</td></tr>
+    <tr><td><code>scripts/</code></td><td data-en="Generate test sequences, synthesise edge cases, dump features, train the head, self-test">生成测试序列、合成边界条件、导出特征、训练线性头、自测、预发布/发布</td></tr>
+    <tr><td><code>tests/</code></td><td data-en="Unit tests and a click-every-button browser test">单元测试、逐个按钮点击的浏览器测试</td></tr>
+  </tbody></table></div>
+
+  <h2 id="stack" data-en="Stack &amp; tools">技术栈与工具</h2>
+  <ul>
+    <li data-en="Run time: Node.js 20+, ONNX Runtime (CPU), jpeg-js, plain HTML/CSS/JS — no framework, no build step, no web fonts, no CDN.">运行时：Node.js 20+、ONNX Runtime（CPU）、jpeg-js、原生 HTML/CSS/JS——无框架、无构建、无网络字体、无 CDN。</li>
+    <li data-en="Build time: xAI Grok Imagine (test videos), ffmpeg (cut frames), Python + Pillow (edge-case synthesis).">构建时：xAI Grok Imagine（测试视频）、ffmpeg（切帧）、Python + Pillow（边界条件合成）。</li>
+    <li data-en="Tools we made: gen-sequences.mjs (video → labelled snapshot sequences), edge-augment.py (night/rain/fog/blur/low-res/occlusion), dump-features.mjs (score every frame once, reuse for tuning), eval.mjs (recall, false alarms per kind, before/after coverage, timing → eval/results.json), tests/e2e.mjs (clicks every button in both languages).">我们自己写的工具：gen-sequences.mjs（视频→带标签的抓拍序列）、edge-augment.py（夜/雨/雾/模糊/低清/遮挡）、dump-features.mjs（每帧只算一次，调参复用）、eval.mjs（召回、分类误报、前后抓拍覆盖、耗时 → eval/results.json）、promote.sh（冻结副本发布，版本号＝内容哈希）、tests/e2e.mjs（中英文逐个点击每个按钮）。</li>
+    <li data-en="AI-assisted coding (Claude); every number on these pages comes from eval/results.json, produced by npm run eval.">AI 辅助编程（Claude）；页面上每个数字都来自 eval/results.json（npm run eval 生成）。</li>
+  </ul>
+
+  <h2 id="hw" data-en="Hardware">硬件要求</h2>
+  <ul>
+    <li data-en="Any 4-core x86-64 or Apple Silicon CPU, 2 GB free memory, 1.5 GB disk. No graphics card.">任意 4 核 x86-64 或 Apple 芯片 CPU，2 GB 空闲内存，1.5 GB 磁盘。不需要显卡。</li>
+    <li data-en="macOS 12+, Linux, or Windows 10+ with Node.js 20+. One command: ./run-mac.sh (Mac) or npm start.">macOS 12+、Linux 或 Windows 10+，装 Node.js 20+。一条命令：./run-mac.sh（Mac）或 npm start。</li>
+    <li id="hwTiming"></li>
+  </ul>
+
+  <h2 id="red" data-en="Red lines">红线承诺</h2>
+  <ul>
+    <li data-en="No face recognition, no identity matching, no identity output: person boxes are only used to find who is close to whom; nothing about a person is stored except the snapshot pictures of the prompt.">不做人脸识别、不做身份比对、不输出身份信息：人框只用来判断谁和谁挨在一起；除了提示的抓拍图，不保存任何关于人的信息。</li>
+    <li data-en="Only a prompt: every result is “awaiting human review”; there is no code path that confirms, closes or acts on a prompt.">只作提示：所有结果状态固定为“待人工复核”，代码里没有任何自动确认、自动结案或自动处置的路径。</li>
+    <li data-en="No third-party cloud: at run time the only network request is the optional POST to the #10 board on the same machine. xAI was used only at build time to create test pictures.">不上传第三方云端：运行时唯一的网络请求是可选地发往本机 #10 看板。xAI 只在构建时用来生成测试图。</li>
+    <li data-en="Runs locally offline: unplug the network and everything works, including the pages (no CDN or web fonts).">本地离线：拔掉网线一切照常，包括页面（没有 CDN、没有网络字体）。</li>
+  </ul>
+
+  <h2 id="sop" data-en="Deployment SOP">部署 SOP</h2>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th data-en="Phase">阶段</th><th data-en="Who · what">谁 · 做什么</th><th data-en="Acceptance">验收</th><th data-en="Time">时长</th></tr></thead><tbody>
+    <tr><td data-en="1 Install">1 安装</td><td data-en="Vendor: install on the duty-room PC, offline; police IT: pick 1–3 cameras with snapshot feeds">我方：在值班室电脑离线安装；分局信息科：选 1–3 路有抓拍的摄像头</td><td data-en="Self-test page shows the same numbers as here">说明页自测数字与本页一致</td><td data-en="1 day">1 天</td></tr>
+    <tr><td data-en="2 Local re-test">2 本地复测</td><td data-en="Both: re-test with consented, staged local pictures (colleagues acting out horseplay, hugs, shoving) — never real incident footage">双方：用本地同意拍摄的摆拍图复测（同事演打闹、拥抱、推搡），不用真实案事件画面</td><td data-en="Recall ≥80%, false alarms ≤10% on ≥30 sequences">≥30 段上召回 ≥80%、误报 ≤10%</td><td data-en="3 days">3 天</td></tr>
+    <tr><td data-en="3 Tune per camera">3 按摄像头调整</td><td data-en="Vendor: set threshold / confirmation per camera (night cameras lower threshold)">我方：按摄像头设阈值和确认方式（夜间摄像头阈值调低）</td><td data-en="Signed threshold sheet">阈值确认单</td><td data-en="2 days">2 天</td></tr>
+    <tr><td data-en="4 Trial run">4 试运行</td><td data-en="Duty officers review every prompt on the #10 board, mark false alarms">值班民警在 #10 看板复核每条提示、标记误报</td><td data-en="Weekly false-alarm count agreed">每周误报数达成一致</td><td data-en="2 weeks">2 周</td></tr>
+  </tbody></table></div>
+</main>
+<script type="module" src="/guide.js"></script>
+</body>
+</html>

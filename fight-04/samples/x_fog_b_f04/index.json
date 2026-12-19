@@ -1,0 +1,37 @@
+{
+ "title": {
+  "zh": "雾天（合成）·过街天桥上互殴",
+  "en": "Fog (synthetic) · Fistfight on a pedestrian overpass"
+ },
+ "split": "edge",
+ "label": "fight",
+ "cond": "day",
+ "camera": "C09",
+ "interval": 0.5,
+ "thumb": "thumb.jpg",
+ "prompt": "For the first three seconds two men stand and talk calmly on a pedestrian overpass; then they push each other against the railing and trade hard punches. Daytime. Fixed CCTV security camera mounted high, completely static shot, no camera movement, no zoom, no cuts. Faces small and not identifiable, no text, no logos, no watermark.",
+ "source": {
+  "zh": "由 b_f04 程序合成退化（scripts/edge-augment.py，条件 fog，固定随机种子），非真实监控。",
+  "en": "Synthetic degradation of b_f04 (scripts/edge-augment.py, condition fog, fixed seed); not real surveillance."
+ },
+ "frames": [
+  "f00.jpg",
+  "f01.jpg",
+  "f02.jpg",
+  "f03.jpg",
+  "f04.jpg",
+  "f05.jpg",
+  "f06.jpg",
+  "f07.jpg",
+  "f08.jpg",
+  "f09.jpg",
+  "f10.jpg",
+  "f11.jpg",
+  "f12.jpg",
+  "f13.jpg",
+  "f14.jpg",
+  "f15.jpg"
+ ],
+ "aug": "fog",
+ "demo": false
+}

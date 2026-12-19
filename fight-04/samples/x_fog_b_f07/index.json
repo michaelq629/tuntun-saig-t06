@@ -1,0 +1,37 @@
+{
+ "title": {
+  "zh": "雾天（合成）·超市门口顾客与保安冲突",
+  "en": "Fog (synthetic) · Customer fights a security guard outside a supermarket"
+ },
+ "split": "edge",
+ "label": "fight",
+ "cond": "day",
+ "camera": "C03",
+ "interval": 0.5,
+ "thumb": "thumb.jpg",
+ "prompt": "For the first three seconds a customer and a security guard in uniform stand and talk calmly at a supermarket entrance; then the customer attacks the guard and they fight, punching and grappling on the ground. Daytime. Fixed CCTV security camera mounted high, completely static shot, no camera movement, no zoom, no cuts. Faces small and not identifiable, no text, no logos, no watermark.",
+ "source": {
+  "zh": "由 b_f07 程序合成退化（scripts/edge-augment.py，条件 fog，固定随机种子），非真实监控。",
+  "en": "Synthetic degradation of b_f07 (scripts/edge-augment.py, condition fog, fixed seed); not real surveillance."
+ },
+ "frames": [
+  "f00.jpg",
+  "f01.jpg",
+  "f02.jpg",
+  "f03.jpg",
+  "f04.jpg",
+  "f05.jpg",
+  "f06.jpg",
+  "f07.jpg",
+  "f08.jpg",
+  "f09.jpg",
+  "f10.jpg",
+  "f11.jpg",
+  "f12.jpg",
+  "f13.jpg",
+  "f14.jpg",
+  "f15.jpg"
+ ],
+ "aug": "fog",
+ "demo": false
+}

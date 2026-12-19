@@ -1,0 +1,18 @@
+{
+ "method": "6-fold cross-validation by sequence on tune + holdout + holdout2; rule ≥60% on 3 of 4",
+ "fights": 34,
+ "found": 31,
+ "recall": 0.912,
+ "rubricN": 40,
+ "rubricFa": 4,
+ "rubricRate": 0.1,
+ "wrong": [
+  "a_f12",
+  "a_h01",
+  "a_p02",
+  "b_f05",
+  "b_f09",
+  "b_h03",
+  "b_p01"
+ ]
+}

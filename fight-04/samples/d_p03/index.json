@@ -1,0 +1,36 @@
+{
+ "title": {
+  "zh": "朋友们打水仗",
+  "en": "Friends having a water fight"
+ },
+ "split": "holdout3",
+ "label": "play",
+ "cond": "day",
+ "camera": "C05",
+ "interval": 0.5,
+ "thumb": "thumb.jpg",
+ "prompt": "A group of friends in a park splashing each other with water bottles, running and laughing in a playful water fight. Summer daytime. Fixed CCTV security camera mounted high, completely static shot, no camera movement, no zoom, no cuts. Faces small and not identifiable, no text, no logos, no watermark.",
+ "source": {
+  "zh": "xAI Grok Imagine 生成的 8 秒视频，每秒取 2 帧（scripts/gen-sequences.mjs），非真实监控。",
+  "en": "8-second xAI Grok Imagine video, 2 frames/s (scripts/gen-sequences.mjs); not real surveillance."
+ },
+ "frames": [
+  "f00.jpg",
+  "f01.jpg",
+  "f02.jpg",
+  "f03.jpg",
+  "f04.jpg",
+  "f05.jpg",
+  "f06.jpg",
+  "f07.jpg",
+  "f08.jpg",
+  "f09.jpg",
+  "f10.jpg",
+  "f11.jpg",
+  "f12.jpg",
+  "f13.jpg",
+  "f14.jpg",
+  "f15.jpg"
+ ],
+ "labelCheck": "按画面逐段目视核对（第 3/7/11/15 张），与标签一致；评测前未打分 / checked by eye (pictures 3/7/11/15), label confirmed; not scored before the final evaluation"
+}

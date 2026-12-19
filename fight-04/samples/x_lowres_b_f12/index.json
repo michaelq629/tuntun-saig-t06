@@ -1,0 +1,37 @@
+{
+ "title": {
+  "zh": "低清 JPEG（合成）·地下通道里一人被两人殴打",
+  "en": "Low-res JPEG (synthetic) · Underpass: two men beat a third"
+ },
+ "split": "edge",
+ "label": "fight",
+ "cond": "day",
+ "camera": "C08",
+ "interval": 0.5,
+ "thumb": "thumb.jpg",
+ "prompt": "For the first three seconds three men stand and talk calmly in a pedestrian underpass; then two of them start beating the third, punching and kicking him as he covers his head. Fluorescent lights. Fixed CCTV security camera mounted high, completely static shot, no camera movement, no zoom, no cuts. Faces small and not identifiable, no text, no logos, no watermark.",
+ "source": {
+  "zh": "由 b_f12 程序合成退化（scripts/edge-augment.py，条件 lowres，固定随机种子），非真实监控。",
+  "en": "Synthetic degradation of b_f12 (scripts/edge-augment.py, condition lowres, fixed seed); not real surveillance."
+ },
+ "frames": [
+  "f00.jpg",
+  "f01.jpg",
+  "f02.jpg",
+  "f03.jpg",
+  "f04.jpg",
+  "f05.jpg",
+  "f06.jpg",
+  "f07.jpg",
+  "f08.jpg",
+  "f09.jpg",
+  "f10.jpg",
+  "f11.jpg",
+  "f12.jpg",
+  "f13.jpg",
+  "f14.jpg",
+  "f15.jpg"
+ ],
+ "aug": "lowres",
+ "demo": false
+}

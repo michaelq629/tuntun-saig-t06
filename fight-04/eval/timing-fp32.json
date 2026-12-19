@@ -1,0 +1,28 @@
+{
+ "source": "Mac (Apple M4, 10 cores, Node 24.9), scripts/score-all.mjs, fp32, 8 threads",
+ "images": 2192,
+ "p50": 188,
+ "p90": 272,
+ "p95": 295,
+ "max": 447,
+ "under1s": 1,
+ "cpu": "Apple M4",
+ "threads": 8,
+ "load": "25–30（Mac 上同时有其他任务）",
+ "crops": 1,
+ "when": "2026-12-18T13:34:29Z",
+ "runs": [
+  {
+   "p50": 188,
+   "p90": 272,
+   "under1s": 1,
+   "load": "25–30（Mac 上同时有其他任务）"
+  }
+ ],
+ "int8Alone": {
+  "p50": 64,
+  "p95": 69,
+  "threads": 4,
+  "note": "Mac int8, nothing else running (earlier bench)"
+ }
+}

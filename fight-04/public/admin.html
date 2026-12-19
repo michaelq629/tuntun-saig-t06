@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Prompt log · #04">提示记录 · #04</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%221%22 y=%221%22 width=%2214%22 height=%2214%22 rx=%224%22 fill=%22%23d9480f%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><i class="mark"></i><span data-en="Conflict Alert">冲突早发现</span><small data-en="#04 · Jiang'an Police">#04 · 江岸区公安分局</small></a>
+  <nav class="seg">
+    <a href="/" data-en="Detect">识别</a>
+    <a href="/admin" class="cur" data-en="Prompt log">提示记录</a>
+    <a href="/guide" data-en="Guide">说明</a>
+  </nav>
+  <div class="actions"><button id="btnLang" class="pill" title="Switch language / 切换语言">EN</button></div>
+</header>
+<p class="redline" data-en="Every result is only a prompt for human review — the system never decides or acts. No face recognition, no identity matching. Runs offline on this machine.">所有结果只是“提示”，进入人工复核，系统不自动定性、不自动处置。不做人脸识别、不做身份比对。全部在本机离线运行。</p>
+<main class="doc">
+  <h1 class="pagetitle" data-en="Prompt log">提示记录</h1>
+  <p class="lead" data-en="Every prompt this system created, newest first, each with its trigger picture and the 5 snapshots before and after. Confirming, rejecting and handling happen on the unified alert board by duty officers; this system never acts on its own.">本系统生成的全部提示，最新的在前，每条带触发帧和前后各 5 张抓拍。确认、误报、处置由值班民警在统一预警看板上完成，本系统不自动处置。</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="row" style="flex-wrap:wrap;margin-bottom:12px">
+    <select id="fDays" class="pill" aria-label="date range"><option value="1" data-en="Today">今天</option><option value="7" data-en="Last 7 days" selected>近 7 天</option><option value="0" data-en="All time">全部</option></select>
+    <select id="fCam" class="pill" aria-label="camera"></select>
+    <select id="fLevel" class="pill" aria-label="level"><option value="" data-en="Any level">任意级别</option><option value="red" data-en="Red (≥80%)">红色（≥80%）</option><option value="orange" data-en="Orange (&lt;80%)">橙色（&lt;80%）</option></select>
+    <button id="btnCsv" class="pill" data-en="Export CSV">导出 CSV</button>
+  </div>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th data-en="Sheet">拼图</th><th data-en="Time">时间</th><th data-en="Camera">摄像头</th><th data-en="Source">来源</th><th class="num" data-en="Confidence">置信度</th><th class="num" data-en="Snapshots">抓拍</th><th data-en="Status">状态</th><th data-en="Board">看板</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="hint" data-en="Click a row to see all 11 snapshots. Confidence = highest single-picture conflict score in the event (red ≥80%, otherwise orange). Board ✓ = received by the #10 unified alert board on this machine.">点一行展开全部 11 张抓拍。置信度＝事件内最高的单张冲突分（≥80% 记红色，其余橙色）。看板 ✓＝本机 #10 统一预警看板已收到。</p>
+</main>
+<script type="module" src="/admin.js"></script>
+</body>
+</html>

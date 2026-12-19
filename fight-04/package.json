@@ -1,0 +1,21 @@
+{
+  "name": "fight-04",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SAIG #04 打架斗殴（激烈肢体冲突）识别 — local offline ONNX Runtime (YOLOX-tiny + Chinese-CLIP ViT-B/16 fp32, Apache-2.0)",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "eval": "nice -n 19 node scripts/eval.mjs"
+  },
+  "dependencies": {
+    "jpeg-js": "^0.4.4",
+    "onnxruntime-node": "^1.22.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.57.0"
+  },
+  "license": "MIT"
+}

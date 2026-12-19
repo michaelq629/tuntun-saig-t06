@@ -1,0 +1,35 @@
+{
+ "title": {
+  "zh": "饭店门口四人群殴",
+  "en": "Four men brawl outside a restaurant"
+ },
+ "split": "tune",
+ "label": "fight",
+ "cond": "crowd",
+ "camera": "C03",
+ "interval": 0.5,
+ "thumb": "thumb.jpg",
+ "prompt": "For the first three seconds four young men stand and talk calmly outside a small restaurant; then a brawl breaks out, all four punching, kicking and pulling each other, one is pushed against the wall. Evening street. Fixed CCTV security camera mounted high, completely static shot, no camera movement, no zoom, no cuts. Faces small and not identifiable, no text, no logos, no watermark.",
+ "source": {
+  "zh": "xAI Grok Imagine 生成的 8 秒视频，每秒取 2 帧（scripts/gen-sequences.mjs），非真实监控。",
+  "en": "8-second xAI Grok Imagine video, 2 frames/s (scripts/gen-sequences.mjs); not real surveillance."
+ },
+ "frames": [
+  "f00.jpg",
+  "f01.jpg",
+  "f02.jpg",
+  "f03.jpg",
+  "f04.jpg",
+  "f05.jpg",
+  "f06.jpg",
+  "f07.jpg",
+  "f08.jpg",
+  "f09.jpg",
+  "f10.jpg",
+  "f11.jpg",
+  "f12.jpg",
+  "f13.jpg",
+  "f14.jpg",
+  "f15.jpg"
+ ]
+}

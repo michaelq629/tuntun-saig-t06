@@ -1,0 +1,37 @@
+{
+ "title": {
+  "zh": "雨天（合成）·大学生宿舍楼下嬉闹",
+  "en": "Rain (synthetic) · University students horsing around"
+ },
+ "split": "edge",
+ "label": "play",
+ "cond": "day",
+ "camera": "C09",
+ "interval": 0.5,
+ "thumb": "thumb.jpg",
+ "prompt": "Two university students horsing around outside a dormitory, playfully grabbing each other and pretending to box, both laughing loudly. Daytime. Fixed CCTV security camera mounted high, completely static shot, no camera movement, no zoom, no cuts. Faces small and not identifiable, no text, no logos, no watermark.",
+ "source": {
+  "zh": "由 b_p01 程序合成退化（scripts/edge-augment.py，条件 rain，固定随机种子），非真实监控。",
+  "en": "Synthetic degradation of b_p01 (scripts/edge-augment.py, condition rain, fixed seed); not real surveillance."
+ },
+ "frames": [
+  "f00.jpg",
+  "f01.jpg",
+  "f02.jpg",
+  "f03.jpg",
+  "f04.jpg",
+  "f05.jpg",
+  "f06.jpg",
+  "f07.jpg",
+  "f08.jpg",
+  "f09.jpg",
+  "f10.jpg",
+  "f11.jpg",
+  "f12.jpg",
+  "f13.jpg",
+  "f14.jpg",
+  "f15.jpg"
+ ],
+ "aug": "rain",
+ "demo": false
+}
