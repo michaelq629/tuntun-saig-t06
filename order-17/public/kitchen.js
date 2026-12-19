@@ -177,17 +177,33 @@ function printTicket(o) {
     ${o.notes.map((n) => `<div>** ${t(`note-${n}`)}</div>`).join("")}<div>${t("total")} ${money(o.total)}</div>`;
   window.print();
 }
-async function act(id, body) {
-  try {
-    const v = await api("/api/kitchen/act", { k: K, id, ...body });
-    orders.set(v.id, v); render();
-    if (body.op === "serve") toast(t(v.mode === "take" ? "calledToast" : "servedToast", { no: v.no }));
-    if (body.op === "call") toast(t("calledToast", { no: v.no }));
-  } catch (e) {
-    if (e.data?.order) { orders.set(e.data.order.id, e.data.order); render(); }
-    toast(e.message); if (e.status === 401) relogin();
-  }
+const inFlight = new Map(), queues = new Map();
+function guess(o, body) {
+  if (body.op === "rush") return { ...o, rush: body.rush };
+  if (body.op === "line") return { ...o, status: o.status === "new" ? "cooking" : o.status, doneLines: o.lines.map((_, i) => (i === body.index ? body.done : !!o.doneLines?.[i])) };
+  return o;
 }
+function settle(id, v) { inFlight.set(id, (inFlight.get(id) || 1) - 1); if (!inFlight.get(id)) { inFlight.delete(id); if (v) orders.set(v.id, v); render(); } }
+function act(id, body) {
+  const o = orders.get(id);
+  if (o) { orders.set(id, guess(o, body)); render(); }
+  inFlight.set(id, (inFlight.get(id) || 0) + 1);
+  const run = async () => {
+    try {
+      const v = await api("/api/kitchen/act", { k: K, id, ...body });
+      settle(id, v);
+      if (body.op === "serve") toast(t(v.mode === "take" ? "calledToast" : "servedToast", { no: v.no }));
+      if (body.op === "call") toast(t("calledToast", { no: v.no }));
+    } catch (e) {
+      settle(id, e.data?.order);
+      toast(e.message); if (e.status === 401) relogin();
+    }
+  };
+  const next = (queues.get(id) || Promise.resolve()).then(run);
+  queues.set(id, next);
+  next.then(() => { if (queues.get(id) === next) queues.delete(id); });
+}
+const takeServer = (o) => { if (!inFlight.has(o.id)) orders.set(o.id, o); };
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
@@ -214,7 +230,7 @@ async function poll() {
     menu = r.menu;
     const seen = new Set(r.orders.map((o) => o.id));
     for (const id of [...orders.keys()]) if (!seen.has(id)) orders.delete(id);
-    for (const o of r.orders) { const had = orders.has(o.id); orders.set(o.id, o); if (!o.kitchenAt) { if (!had) onNew(o); else ack(o); } }
+    for (const o of r.orders) { const had = orders.has(o.id); takeServer(o); if (!o.kitchenAt) { if (!had) onNew(o); else ack(o); } }
     render();
   } catch (e) { if (e.status === 401) relogin(); }
 }
@@ -228,7 +244,7 @@ async function openStream() {
   const on = (ev, fn) => es.addEventListener(ev, (e) => { try { fn(JSON.parse(e.data)); } catch (x) { setConn(false); } });
   on("hello", (h) => { if (h.at) clockSkew = h.at - Date.now(); });
   on("order", onNew);
-  on("update", (o) => { orders.set(o.id, o); render(); });
+  on("update", (o) => { takeServer(o); render(); });
   on("menu", (m) => { menu = m; render(); });
   on("cleared", (c) => removeIds(c.ids || []));
 }

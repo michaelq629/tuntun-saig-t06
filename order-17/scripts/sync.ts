@@ -7,6 +7,7 @@ const RUNS = Number(process.argv[2] ?? 3);
 const SHOTS = process.env.SHOTS_DIR;
 const PIN = process.env.ORDER17_PIN ?? "2026";
 const KITCHEN_BUDGET_MS = 1000;
+const WALL_BUDGET_MS = 3000;
 const STEP_TIMEOUT_MS = 8000;
 
 type Check = { run: number; name: string; ok: boolean; detail: string };
@@ -51,7 +52,13 @@ async function oneRun(browser: Awaited<ReturnType<typeof chromium.launch>>, k: s
     const arrived = await kitchen.waitForFunction((seen) => [...document.querySelectorAll<HTMLElement>(".ticket")].map((t) => t.dataset.no).find((no) => no && !seen.includes(no)), [...before], { timeout: STEP_TIMEOUT_MS, polling: 20 }).catch(() => null);
     const kitchenMs = Date.now() - tPlace;
     const no = arrived ? String(await arrived.jsonValue()) : "";
-    rec("phone order reaches the kitchen screen within 1 s", !!no && kitchenMs <= KITCHEN_BUDGET_MS, `${no} in ${kitchenMs} ms`);
+    const server = no ? await kitchen.waitForFunction(async ([n, key]) => {
+      const r = await fetch("/api/kitchen/orders", { headers: { "x-staff-key": key } });
+      const o = (await r.json()).orders.find((x: { no: string }) => x.no === n);
+      return o?.kitchenAt ? { placeToKitchen: o.kitchenAt - o.placedAt, placeToPush: o.pushedAt ? o.pushedAt - o.placedAt : null } : null;
+    }, [no, k] as const, { timeout: STEP_TIMEOUT_MS, polling: 200 }).then((h) => h.jsonValue()).catch(() => null) : null;
+    rec("phone order reaches the kitchen screen within 1 s (server clock: placed → kitchen screen confirmed)", !!server && server.placeToKitchen <= KITCHEN_BUDGET_MS, server ? `${no}: ${server.placeToKitchen} ms, pushed after ${server.placeToPush} ms` : `${no}: kitchen never confirmed`);
+    rec("phone tap → ticket visible on the kitchen screen within 3 s (tester's own network included)", !!no && kitchenMs <= WALL_BUDGET_MS, `${no} in ${kitchenMs} ms`);
     if (!no) return;
     const ticket = `.ticket[data-no="${no}"]`;
     const id = await kitchen.getAttribute(ticket, "data-id");

@@ -93,7 +93,25 @@ function liveNums() {
   if (phones != null) { $("mPhones").textContent = t("mPhonesN", { n: phones }); $("mPhones").dataset.tip = t("tipPhones"); }
   if (menu) { $("menuFoot").textContent = t("menuFoot", { v: menu.version, t: new Date(menu.updatedAt).toLocaleString(I18N.lang === "zh" ? "zh-CN" : "en-GB", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) }); $("menuFoot").dataset.tip = t("menuFootTip"); }
 }
-function saved(r) { menu = r.menu; phones = r.phones; renderMenu(); renderToday(); liveNums(); toast(t("savedV", { n: r.phones })); }
+const soldWant = new Map(), soldQueue = new Map();
+const overlaySold = (m) => (m && soldWant.size ? { ...m, items: m.items.map((i) => (soldWant.has(i.id) ? { ...i, soldOut: soldWant.get(i.id).want } : i)) } : m);
+function toggleSold(id) {
+  const it = menu.items.find((i) => i.id === id); if (!it) return;
+  const want = !it.soldOut;
+  const w = soldWant.get(id) || { want, n: 0 };
+  w.want = want; w.n++; soldWant.set(id, w);
+  menu = overlaySold(menu); renderMenu(); renderToday(); liveNums();
+  const run = async () => {
+    let r = null;
+    try { r = await call("/api/admin/item", { id, patch: { soldOut: want } }); } catch (e) { toast(e.message, 5000); }
+    if (--w.n === 0) soldWant.delete(id);
+    if (r) saved(r); else if (!w.n) loadLive();
+  };
+  const next = (soldQueue.get(id) || Promise.resolve()).then(run);
+  soldQueue.set(id, next);
+  next.then(() => { if (soldQueue.get(id) === next) soldQueue.delete(id); });
+}
+function saved(r) { menu = overlaySold(r.menu); phones = r.phones; renderMenu(); renderToday(); liveNums(); toast(t("savedV", { n: r.phones })); }
 
 async function saveRecs(ids) { try { saved(await call("/api/admin/recommend", { ids })); } catch (e) { toast(e.message, 5000); } }
 function toggleRec(id) {
@@ -193,7 +211,7 @@ $("resetMenu").onclick = async () => {
 };
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.sold) { const it = menu.items.find((i) => i.id === b.dataset.sold); patch(it.id, { soldOut: !it.soldOut }); }
+  if (b.dataset.sold) toggleSold(b.dataset.sold);
   if (b.dataset.edit) editDish(b.dataset.edit);
   if (b.dataset.rec) toggleRec(b.dataset.rec);
   if (b.dataset.recmove) { const [id, step] = b.dataset.recmove.split("|"); moveRec(id, Number(step)); }
@@ -244,7 +262,7 @@ async function loadLive() {
     const r = await staffGet(`/api/admin/live${isDemoView ? "?demo=1" : ""}`);
     clockSkew = r.now - Date.now();
     liveOrders = new Map(r.orders.map((o) => [o.id, o]));
-    menu = r.menu; phones = r.phones;
+    menu = overlaySold(r.menu); phones = r.phones;
     renderMenu(); renderToday(); liveNums();
   } catch { setOwnerConn(false); }
 }
@@ -261,7 +279,7 @@ async function openOwnerStream() {
   on("hello", (h) => { if (h.at) clockSkew = h.at - Date.now(); });
   on("order", upsertLive);
   on("update", upsertLive);
-  on("menu", (m) => { menu = m; renderMenu(); renderToday(); liveNums(); });
+  on("menu", (m) => { menu = overlaySold(m); renderMenu(); renderToday(); liveNums(); });
   on("cleared", (c) => { for (const id of c.ids || []) liveOrders.delete(id); renderToday(); });
 }
 

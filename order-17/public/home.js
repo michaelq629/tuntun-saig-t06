@@ -43,9 +43,8 @@ document.getElementById("qrUrl").textContent = D.qr;
 async function stats() {
   try {
     const tm = await api("/api/judge/timing");
-    const show = (id, value, tip) => { const el = document.getElementById(id); el.textContent = value; el.dataset.tip = t(tip); el.tabIndex = 0; };
-    show("sOrders", tm.today ? String(tm.today) : t("noneYet"), "tipOrders");
-    show("sMedian", tm.real.median != null ? `${secs(tm.real.median)} ${t("sec")}` : t("noneYet"), "tipMedian");
+    document.getElementById("sOrders").textContent = tm.today ? String(tm.today) : t("noneYet");
+    document.getElementById("sMedian").textContent = tm.real.median != null ? `${secs(tm.real.median)} ${t("sec")}` : t("noneYet");
     return true;
   } catch { return false; }
 }

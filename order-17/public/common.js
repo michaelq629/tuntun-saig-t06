@@ -98,6 +98,14 @@ function toast(msg, ms = 2600) {
   addEventListener("scroll", hide, { passive: true });
 })();
 
+const IMG_RETRY_MS = 1500;
+document.addEventListener("error", (e) => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || img.dataset.retried || !img.src) return;
+  img.dataset.retried = "1";
+  setTimeout(() => { const u = new URL(img.src, location.href); u.searchParams.set("r", String(Date.now())); img.src = u.toString(); }, IMG_RETRY_MS);
+}, true);
+
 document.addEventListener("click", (e) => {
   const img = e.target.closest?.("img[data-zoom]");
   if (!img) return;
@@ -130,14 +138,25 @@ const STAFF = {
   },
 };
 
+const LIVE_RETRY_MS = 1000, LIVE_RETRY_MAX_MS = 15000;
 function live(url, handlers, onState) {
-  let es = null, closed = false;
+  let es = null, closed = false, timer = 0, wait = LIVE_RETRY_MS;
   const open = () => {
+    if (closed) return;
+    clearTimeout(timer);
+    es?.close();
     es = new EventSource(url);
-    es.onopen = () => onState?.(true);
-    es.onerror = () => { onState?.(false); };
+    es.onopen = () => { wait = LIVE_RETRY_MS; onState?.(true); };
+    es.onerror = () => {
+      onState?.(false);
+      if (closed || es.readyState !== EventSource.CLOSED) return;
+      clearTimeout(timer); timer = setTimeout(open, wait); wait = Math.min(wait * 2, LIVE_RETRY_MAX_MS);
+    };
     for (const [ev, fn] of Object.entries(handlers)) es.addEventListener(ev, (e) => { try { fn(JSON.parse(e.data)); } catch (x) { console.error(x); } });
   };
+  const wake = () => { if (!closed && document.visibilityState === "visible" && es?.readyState === EventSource.CLOSED) { wait = LIVE_RETRY_MS; open(); } };
+  document.addEventListener("visibilitychange", wake);
+  addEventListener("online", wake);
   open();
-  return { close() { closed = true; es?.close(); } };
+  return { close() { closed = true; clearTimeout(timer); es?.close(); document.removeEventListener("visibilitychange", wake); removeEventListener("online", wake); } };
 }

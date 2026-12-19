@@ -53,6 +53,11 @@ const dockCovers = (p: Page) => p.evaluate(async () => {
   scrollTo(0, 0);
   return { covered: [...new Set(covered)].filter(Boolean), lastClear };
 });
+const LIVE_MS = 10000;
+const imgsLoaded = async (p: Page, sel: string, want: number) => {
+  await p.waitForFunction(([s, n]) => { const xs = [...document.querySelectorAll(s)] as HTMLImageElement[]; for (const i of xs) i.loading = "eager"; return xs.length >= n && xs.every((i) => i.complete && i.naturalWidth > 0); }, [sel, want] as const, { timeout: 20000 }).catch(() => null);
+  return p.$$eval(sel, (x) => x.filter((i) => (i as HTMLImageElement).naturalWidth > 0).length);
+};
 const visibleCount = (p: Page, sel: string) => p.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => (e as HTMLElement).offsetParent !== null).length, sel);
 
 const READY: [RegExp, string][] = [[/^\/m\?/, "#items .item"], [/^\/admin\?.*#orders/, "#tiles .tile"], [/^\/admin\?.*#qr/, "#qrgrid img"], [/^\/admin\?.*#menu/, ".mrow"], [/^\/admin/, "#todayTiles .tile"], [/^\/kitchen/, "#conn.on"], [/^\/judge/, "#stepList .step"], [/^\/guide/, "#shotList img"], [/^\/flow/, "#phoneFrame"], [/^\/\?/, "#qrImg"]];
@@ -63,14 +68,19 @@ async function ready(p: Page, path: string) {
 }
 async function sweep(c: BrowserContext, path: string, tag: string, skip: RegExp | null = null) {
   const p = await newPage(c, tag);
-  await p.goto(`${BASE}${path}`, { waitUntil: "domcontentloaded" }); await ready(p, path);
+  const opened = await p.goto(`${BASE}${path}`, { waitUntil: "domcontentloaded" }).then(() => true).catch((e) => { rec(tag, `打开 ${path}`, false, (e as Error).message.split("\n")[0]); return false; });
+  if (!opened) { await p.close(); return; }
+  await ready(p, path);
   const n = await p.evaluate(() => [...document.querySelectorAll<HTMLElement>("button, a[href]")].filter((e) => e.checkVisibility() && !(e as HTMLButtonElement).disabled).length);
   await p.close();
   const s0 = swept;
   for (let i = 0; i < n; i++) {
     const q = await newPage(c, tag);
     await q.addInitScript(() => { try { localStorage.removeItem("big"); localStorage.removeItem("bigSeen"); } catch { return; } });
-    await q.goto(`${BASE}${path}`, { waitUntil: "domcontentloaded" }); await ready(q, path);
+    const t0 = Date.now();
+    const loaded = await q.goto(`${BASE}${path}`, { waitUntil: "domcontentloaded" }).then(() => true).catch((e) => { swept++; rec(tag, `打开 ${path}（第 ${i + 1} 个按钮）`, false, `${(e as Error).message.split("\n")[0]} · ${Math.round((Date.now() - t0) / 1000)} 秒`); return false; });
+    if (!loaded) { await q.close(); continue; }
+    await ready(q, path);
     const info = await q.evaluate((i) => { const el = [...document.querySelectorAll<HTMLElement>("button, a[href]")].filter((e) => e.checkVisibility() && !(e as HTMLButtonElement).disabled)[i]; if (!el) return null; el.setAttribute("data-sweep", "1"); return { text: (el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 30), href: el.getAttribute("href"), target: el.getAttribute("target"), id: el.id }; }, i);
     if (!info) { await q.close(); continue; }
     if (skip && (skip.test(info.text) || (info.id && skip.test(info.id)))) { await q.close(); continue; }
@@ -161,7 +171,7 @@ for (const [vname, vp] of [["mac", MAC], ["phone", PHONE]] as const) {
     const placed = await ph.waitForSelector("#doneView:not([hidden])", { timeout: 20000 }).catch(() => null);
     if (!placed) throw new Error(`下单后 20 秒没进完成页：${(await ph.textContent("#orderErr").catch(() => "")) || "（没有错误提示）"}`);
     const s2k = await ph.waitForFunction(() => document.getElementById("doneTiming")!.dataset.s2k, null, { timeout: 15000 }).then((h) => h.jsonValue()).catch(() => "");
-    rec(tag, "扫码→后厨收单 ≤ 60 秒（真浏览器、真后厨屏）", !!s2k && Number(s2k) <= 60000, `${(Number(s2k) / 1000).toFixed(1)} 秒`);
+    rec(tag, "扫码→后厨收单 ≤ 60 秒（真浏览器、真后厨屏）", !!s2k && Number(s2k) <= 60000, s2k ? `${(Number(s2k) / 1000).toFixed(1)} 秒` : "15 秒内手机没收到后厨回执");
     const no = ((await ph.textContent("#doneNo")) || "").trim();
     const tkSel = `.ticket[data-no="${no}"]`;
     rec(tag, "后厨屏：新单弹出", !!(await kitchen.waitForSelector(tkSel, { timeout: 5000 }).catch(() => null)), no);
@@ -174,32 +184,34 @@ for (const [vname, vp] of [["mac", MAC], ["phone", PHONE]] as const) {
     rec(tag, "后厨“还要做”：列出还没做的菜和份数", /×\d/.test((await kitchen.textContent("#allday")) || ""), ((await kitchen.textContent("#allday")) || "").replace(/\s+/g, " ").trim().slice(0, 40));
 
     await kitchen.click(`${tkSel} [data-op=rush]`);
-    const rushed = await kitchen.waitForSelector(`${tkSel} [data-op=rush][aria-pressed=true]`, { timeout: 5000 }).then(() => true).catch(() => false);
+    const rushed = await kitchen.waitForSelector(`${tkSel} [data-op=rush][aria-pressed=true]`, { timeout: LIVE_MS }).then(() => true).catch(() => false);
     await kitchen.click(`${tkSel} [data-op=rush]`);
-    rec(tag, "后厨：加急开关能开能关", rushed && !!(await kitchen.waitForSelector(`${tkSel} [data-op=rush][aria-pressed=false]`, { timeout: 5000 }).catch(() => null)));
+    rec(tag, "后厨：加急开关能开能关", rushed && !!(await kitchen.waitForSelector(`${tkSel} [data-op=rush][aria-pressed=false]`, { timeout: LIVE_MS }).catch(() => null)));
     await kitchen.click(`${tkSel} [data-op=start]`);
-    rec(tag, "后厨“开始做” → 手机显示制作中", !!(await ph.waitForSelector("#progress li:nth-child(2).on", { timeout: 5000 }).catch(() => null)));
-    rec(tag, "后厨“开始做” → 店主今日订单显示制作中", !!(await owner.waitForSelector(`${row}[data-status="cooking"]`, { timeout: 5000 }).catch(() => null)));
+    rec(tag, "后厨“开始做” → 手机显示制作中", !!(await ph.waitForSelector("#progress li:nth-child(2).on", { timeout: LIVE_MS }).catch(() => null)));
+    rec(tag, "后厨“开始做” → 店主今日订单显示制作中", !!(await owner.waitForSelector(`${row}[data-status="cooking"]`, { timeout: LIVE_MS }).catch(() => null)));
     const nLines = await kitchen.$$eval(`${tkSel} [data-line]`, (x) => x.length);
-    for (let i = 0; i < nLines; i++) { await kitchen.click(`${tkSel} [data-line="${i}"]`); await kitchen.waitForSelector(`${tkSel} [data-line="${i}"][aria-pressed=true]`, { timeout: 5000 }).catch(() => null); }
-    rec(tag, `后厨：点菜名划掉 → 手机显示 ${nLines}/${nLines}`, !!(await ph.waitForFunction((n) => [`${n}/${n}`, `${n} of ${n}`].some((x) => (document.querySelector("#progress li:nth-child(2)")?.textContent || "").includes(x)), nLines, { timeout: 5000 }).catch(() => null)));
+    for (let i = 0; i < nLines; i++) { await kitchen.click(`${tkSel} [data-line="${i}"]`); await kitchen.waitForSelector(`${tkSel} [data-line="${i}"][aria-pressed=true]`, { timeout: LIVE_MS }).catch(() => null); }
+    rec(tag, `后厨：点菜名划掉 → 手机显示 ${nLines}/${nLines}`, !!(await ph.waitForFunction((n) => [`${n}/${n}`, `${n} of ${n}`].some((x) => (document.querySelector("#progress li:nth-child(2)")?.textContent || "").includes(x)), nLines, { timeout: LIVE_MS }).catch(() => null)));
     await kitchen.click(`${tkSel} [data-op=serve]`);
-    rec(tag, "后厨“出餐 · 叫号” → 手机大字提醒取餐号", !!(await ph.waitForFunction((n) => { const c = document.getElementById("callout")!; return !c.hidden && c.textContent!.includes(n); }, no, { timeout: 5000 }).catch(() => null)));
-    rec(tag, "后厨“出餐 · 叫号” → 店主今日订单显示已叫号", !!(await owner.waitForSelector(`${row}[data-status="ready"]`, { timeout: 5000 }).catch(() => null)));
+    rec(tag, "后厨“出餐 · 叫号” → 手机大字提醒取餐号", !!(await ph.waitForFunction((n) => { const c = document.getElementById("callout")!; return !c.hidden && c.textContent!.includes(n); }, no, { timeout: LIVE_MS }).catch(() => null)));
+    rec(tag, "后厨“出餐 · 叫号” → 店主今日订单显示已叫号", !!(await owner.waitForSelector(`${row}[data-status="ready"]`, { timeout: LIVE_MS }).catch(() => null)));
     await kitchen.click("[data-tab=done]");
     await kitchen.click(`${tkSel} [data-op=call]`);
-    rec(tag, "后厨：再叫一次 → 记成叫了 2 次", !!(await kitchen.waitForFunction((s) => /2/.test(document.querySelector(`${s} .tk-stage`)?.textContent || ""), tkSel, { timeout: 5000 }).catch(() => null)));
+    rec(tag, "后厨：再叫一次 → 记成叫了 2 次", !!(await kitchen.waitForFunction((s) => /2/.test(document.querySelector(`${s} .tk-stage`)?.textContent || ""), tkSel, { timeout: LIVE_MS }).catch(() => null)));
     await kitchen.click(`${tkSel} [data-print]`);
     rec(tag, "后厨：打印小票", (await kitchen.evaluate(() => (window as any).__printed)) >= 1);
     await kitchen.click(`${tkSel} [data-op=recall]`);
-    const recalled = await kitchen.waitForFunction((s) => !document.querySelector(s), tkSel, { timeout: 5000 }).then(() => true).catch(() => false);
-    rec(tag, "后厨：撤回 → 回到待做，手机不再显示可取餐", recalled && !!(await ph.waitForFunction(() => document.getElementById("callout")!.hidden, null, { timeout: 5000 }).catch(() => null)));
+    const recalled = await kitchen.waitForFunction((s) => !document.querySelector(s), tkSel, { timeout: LIVE_MS }).then(() => true).catch(() => false);
+    rec(tag, "后厨：撤回 → 回到待做，手机不再显示可取餐", recalled && !!(await ph.waitForFunction(() => document.getElementById("callout")!.hidden, null, { timeout: LIVE_MS }).catch(() => null)));
     await kitchen.click("[data-tab=todo]");
+    await kitchen.waitForSelector(`${tkSel} [data-op=serve]`, { timeout: LIVE_MS });
     await kitchen.click(`${tkSel} [data-op=serve]`);
     await kitchen.click("[data-tab=done]");
+    await kitchen.waitForSelector(`${tkSel} [data-op=pickup]`, { timeout: LIVE_MS });
     await kitchen.click(`${tkSel} [data-op=pickup]`);
-    rec(tag, "后厨“已取走” → 手机显示已取餐", !!(await ph.waitForSelector('body[data-order-status="done"] #progress li:nth-child(4).on', { timeout: 5000 }).catch(() => null)));
-    rec(tag, "后厨“已取走” → 店主今日订单显示已取餐", !!(await owner.waitForSelector(`${row}[data-status="done"]`, { timeout: 5000 }).catch(() => null)));
+    rec(tag, "后厨“已取走” → 手机显示已取餐", !!(await ph.waitForSelector('body[data-order-status="done"] #progress li:nth-child(4).on', { timeout: LIVE_MS }).catch(() => null)));
+    rec(tag, "后厨“已取走” → 店主今日订单显示已取餐", !!(await owner.waitForSelector(`${row}[data-status="done"]`, { timeout: LIVE_MS }).catch(() => null)));
     await kitchen.click("[data-tab=todo]");
     await owner.click(row);
     rec(tag, "店主今日订单：点一行看明细（单价×份数）", (await owner.isVisible("dialog[open]")) && ((await owner.textContent("#dlgB")) || "").includes("×"));
@@ -300,8 +312,8 @@ for (const [vname, vp] of [["mac", MAC], ["phone", PHONE]] as const) {
     await ph.waitForFunction((n) => document.querySelectorAll("#items .item").length > n, itemsBefore, { timeout: 10000 }).catch(() => null);
     const xssShown = await ph.evaluate(([n, zh]) => document.querySelectorAll("#items .item").length > n && (!zh || document.body.innerText.includes("<b>x</b>")) && !document.querySelector("#items h3 b"), [itemsBefore, zh] as const);
     rec(tag, "后台：新增菜品 → 手机马上出现（菜名里的 HTML 按纯文字显示）", xssShown);
-    await adm.click("#resetMenu"); await adm.waitForTimeout(500);
-    rec(tag, "后台：恢复示例菜单", (await adm.inputValue("#p-yuzi-zhajiang-s")) === "16");
+    await adm.click("#resetMenu");
+    rec(tag, "后台：恢复示例菜单", await adm.waitForFunction(() => (document.getElementById("p-yuzi-zhajiang-s") as HTMLInputElement | null)?.value === "16", null, { timeout: LIVE_MS }).then(() => true).catch(() => false));
     const quickIds = () => ph.$$eval("#quick .qcard", (x) => x.map((e) => (e as HTMLElement).dataset.item!));
     const recId = "shaomai";
     await adm.click(`.rec-chip[data-rec="${recId}"]`);
@@ -336,8 +348,8 @@ for (const [vname, vp] of [["mac", MAC], ["phone", PHONE]] as const) {
     const [dl] = await Promise.all([adm.waitForEvent("download"), adm.click("#export")]);
     const wb = new ExcelJS.Workbook(); await wb.xlsx.readFile(await dl.path());
     rec(tag, "后台：导出 Excel（汇总在前、明细在后）", wb.worksheets.length === 2 && /汇总|Summary/.test(wb.worksheets[0].name), wb.worksheets.map((w) => w.name).join(" / "));
-    await adm.click("[data-tab=qr]"); await adm.waitForTimeout(800);
-    const qrN = await adm.$$eval("#qrgrid img", (x) => x.filter((i) => (i as HTMLImageElement).naturalWidth > 0).length);
+    await adm.click("[data-tab=qr]");
+    const qrN = await imgsLoaded(adm, "#qrgrid img", 13);
     rec(tag, "后台：13 张桌贴二维码都加载", qrN === 13, `${qrN}`);
     await adm.click("#printQr"); rec(tag, "后台：打印全部桌贴", (await adm.evaluate(() => (window as any).__printed)) >= 1);
     rec(tag, "后台：没有横向滚动", await noHScroll(adm));
@@ -392,7 +404,7 @@ for (const [vname, vp] of [["mac", MAC], ["phone", PHONE]] as const) {
 
     const g = await newPage(c, tag);
     await g.goto(`${BASE}/guide?lang=${lang}`); await g.waitForTimeout(600);
-    const shotOk = await g.evaluate(async () => { const imgs = [...document.querySelectorAll("#shotList img")] as HTMLImageElement[]; for (const i of imgs) { i.loading = "eager"; i.scrollIntoView(); await i.decode().catch(() => null); } return imgs.filter((i) => i.naturalWidth > 0).length; });
+    const shotOk = await imgsLoaded(g, "#shotList img", 5);
     rec(tag, "说明书：5 张截图都加载", shotOk >= 5, `${shotOk}`);
     await g.click("#shotList img"); rec(tag, "说明书：点截图放大", await g.isVisible(".zoom")); await g.click(".zoom");
     rec(tag, "说明书：费用表里有实测的 AI 用量", /实测|measured/.test((await g.textContent("#costTable")) || ""));

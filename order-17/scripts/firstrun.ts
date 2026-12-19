@@ -33,7 +33,8 @@ try {
     await p.waitForURL(/\/admin/); await p.waitForSelector(".tour-phone iframe"); await p.waitForTimeout(2500);
     await p.screenshot({ path: `${OUT}/owner-${vn}-3-soldout.png` });
     await p.click("[data-tour=primary]");
-    await p.waitForFunction(() => /4 \/ 5/.test(document.querySelector(".tour-tip")?.textContent ?? ""), null, { timeout: 10000 }); await p.waitForTimeout(1500);
+    await p.waitForFunction(() => /4 \/ 5/.test(document.querySelector(".tour-tip")?.textContent ?? ""), null, { timeout: 10000 });
+    await p.frameLocator(".tour-phone iframe").locator(".item.out").first().waitFor({ timeout: 10000 }).catch(() => null);
     const phoneShowsSold = await p.frameLocator(".tour-phone iframe").locator(".item.out").count();
     rec(`owner tour ${vn}: customer phone shows sold out`, phoneShowsSold > 0);
     await p.screenshot({ path: `${OUT}/owner-${vn}-4-phone.png` });
