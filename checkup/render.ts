@@ -3,6 +3,7 @@ import { POWER, RATE_BASIS, SOURCES, TOKENS, combinedMonthly, dayRate, socialSha
 import { WAGE_SOURCE } from "./industry.ts";
 import { TEST_DAYS, TEST_MAX, TEST_MIN, type Report } from "./report.ts";
 import { includes, sopStep } from "./sop.ts";
+import { buildCalc, buildTotalCalc, combinedCalc, dayRateCalc, monthDaysCalc, monthlyLineCalc, monthlyTotalCalc, runsCalc, weeksCalc, type Calc } from "./calc.ts";
 
 const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -29,7 +30,18 @@ function profileBlock(r: Report): string {
 <div class="tw"><table class="facts"><thead><tr><th>参数</th><th>取值</th><th>来源</th><th>依据和算法</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+// 带算式的数字：虚线下划线，悬停、键盘聚焦或点一下显示算式。算式的低值、高值必须等于显示的数字，否则不加算式
+export function tipper() {
+  let n = 0;
+  return (text: string, c: Calc | null | undefined, shown: readonly [number, number]) => {
+    if (!c || c.ends[0] !== shown[0] || c.ends[1] !== shown[1]) return text;
+    const id = `calc${++n}`;
+    return `<span class="calc" tabindex="0" aria-describedby="${id}">${text}</span><span class="calc-src" id="${id}" hidden>${esc(c.lines.join("\n"))}</span>`;
+  };
+}
+
 export function renderReport(r: Report): string {
+  const tip = tipper();
   const [lo, hi] = dayRate();
   const list = (items: string[]) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
   const minutes = r.startedAt ? Math.max(1, Math.round((Date.parse(r.createdAt) - Date.parse(r.startedAt)) / 60000)) : null;
@@ -51,14 +63,14 @@ export function renderReport(r: Report): string {
       const e = a.estimate;
       const rows = e.lines.map((l) => `<tr><td>${esc(l.item)}</td><td class="how">${esc(includes(l.info, a.scope.platform === "diy"))}</td><td class="num">${range(l.days)}</td></tr>`).join("");
       const monthRows = e.monthlyLines
-        .map((l) => `<tr><td>${esc(l.item)}</td><td class="how">${esc(l.how)}${l.source ? `<br>来源：${link(l.source)}` : ""}</td><td class="num">${range(l.cost, "元")}/月</td></tr>`)
+        .map((l) => `<tr><td>${esc(l.item)}</td><td class="how">${esc(l.how)}${l.source ? `<br>来源：${link(l.source)}` : ""}</td><td class="num">${tip(range(l.cost, "元"), monthlyLineCalc(l, a.scope, a.load), l.cost)}/月</td></tr>`)
         .join("");
       return `<section class="agent">
   <div class="agent-head"><span class="badge b${i}">${i + 1}</span><div><h3>${esc(a.name)} <span class="tag">${{ nocode: "零代码搭建", diy: "自己动手", custom: "定制开发" }[a.scope.platform]}${a.scope.onPrem && a.scope.platform === "custom" ? "，本地部署" : ""}</span></h3><p class="lead">${esc(a.oneLiner)}</p></div></div>
   <div class="price">
-    <div><b>${a.scope.platform === "diy" ? "不付开发费" : range(e.build, "元")}</b><span>${a.scope.platform === "diy" ? `贵方员工约${range(e.days)}人天` : `开发费用 = ${range(e.days)}人天 × 每人天${range(e.dayRate, "元")}`}</span></div>
-    <div><b>${range(e.weeks, "周")}</b><span>${a.scope.platform === "custom" ? `工期 = ${range(e.days)}人天 ÷ ${RATE_BASIS.teamSize}人 ÷ 每周5天，加1周试运行` : `工期 = ${range(e.days)}人天 ÷ 1人 ÷ 每周5天`}</span></div>
-    <div><b>${range(e.monthly, "元")}/月</b><span>每月运行费用，算法见下表</span></div>
+    <div><b>${a.scope.platform === "diy" ? "不付开发费" : tip(range(e.build, "元"), buildCalc(e, a.scope.platform), e.build)}</b><span>${a.scope.platform === "diy" ? `贵方员工约${range(e.days)}人天` : `开发费用 = ${range(e.days)}人天 × 每人天${range(e.dayRate, "元")}`}</span></div>
+    <div><b>${tip(range(e.weeks, "周"), weeksCalc(e, a.scope.platform), e.weeks)}</b><span>${a.scope.platform === "custom" ? `工期 = ${range(e.days)}人天 ÷ ${RATE_BASIS.teamSize}人 ÷ 每周5天，加1周试运行` : `工期 = ${range(e.days)}人天 ÷ 1人 ÷ 每周5天`}</span></div>
+    <div><b>${tip(range(e.monthly, "元"), monthlyTotalCalc(e) ?? (e.monthlyLines.length === 1 ? monthlyLineCalc(e.monthlyLines[0]!, a.scope, a.load) : null), e.monthly)}/月</b><span>每月运行费用，算法见下表</span></div>
   </div>
   <dl>
     ${a.pain ? `<dt>要解决的问题</dt><dd>${esc(a.pain)}</dd>` : ""}
@@ -70,16 +82,16 @@ export function renderReport(r: Report): string {
     <dt>第一版先不做</dt><dd>${esc(a.notNow)}</dd>
     <dt>上线前怎么验证</dt><dd>${esc(a.successCheck)}<br><span class="sub">测试样本：最近约${a.testSize}个。算法：每个工作日约${num(a.load.perDay)}次 × ${TEST_DAYS}个工作日（约两周的量）${a.testSize === TEST_MIN ? `，不足${TEST_MIN}个按${TEST_MIN}个，太少看不出问题` : a.testSize === TEST_MAX ? `，超过${TEST_MAX}个按${TEST_MAX}个，人工打分太费时` : ""}；上下限是我们的经验值。</span></dd>
     ${a.risks.length ? `<dt>主要风险</dt><dd>${esc(a.risks[0])}</dd>` : ""}
-    <dt>运行量</dt><dd>${a.load.origin ? `<span class="src ${a.load.origin === "default" ? "def" : "ans"}">${{ answer: "来自回答", default: "行业默认", batch: "定时汇总" }[a.load.origin]}</span>` : ""}每天约${num(a.load.perDay)}次 × 每月${a.load.days}天 = 每月${num(a.scope.runsPerMonth)}次，运行时段${a.load.start === a.load.end ? "全天24小时" : `${a.load.start}至${a.load.end}`}。${esc(a.load.basis)}</dd>
+    <dt>运行量</dt><dd>${a.load.origin ? `<span class="src ${a.load.origin === "default" ? "def" : "ans"}">${{ answer: "来自回答", default: "行业默认", batch: "定时汇总" }[a.load.origin]}</span>` : ""}每天约${num(a.load.perDay)}次 × 每月${tip(`${a.load.days}天`, monthDaysCalc(r.schedule.daysPerWeek, a.load.days), [a.load.days, a.load.days])} = 每月${tip(`${num(a.scope.runsPerMonth)}次`, runsCalc(a.load.perDay, a.load.days, a.scope.runsPerMonth), [a.scope.runsPerMonth, a.scope.runsPerMonth])}，运行时段${a.load.start === a.load.end ? "全天24小时" : `${a.load.start}至${a.load.end}`}。${esc(a.load.basis)}</dd>
     ${e.workload ? `<dt>现在的人工投入</dt><dd>每月约${num(e.workload.hours)}小时，约${yuan(e.workload.cost)}<br><span class="sub">${esc(e.workload.how)}</span></dd>` : ""}
   </dl>
   <h4>开发明细（人天是同类小项目的常见工作量，属于我们的经验估计，签约前按贵方样例复核）</h4>
   <div class="tw"><table><thead><tr><th>工作内容</th><th>包括什么</th><th class="num">人天</th></tr></thead><tbody>${rows}
-  <tr class="sum">${a.scope.platform === "diy" ? `<td colspan="2">合计：${range(e.days)}人天，由贵方员工完成</td><td class="num">不付开发费</td>` : `<td colspan="2">合计：${range(e.days)}人天 × 每人天${range(e.dayRate, "元")}（取整到${a.scope.platform === "custom" ? "千" : "五百"}元）</td><td class="num">${range(e.build, "元")}</td>`}</tr>
+  <tr class="sum">${a.scope.platform === "diy" ? `<td colspan="2">合计：${range(e.days)}人天，由贵方员工完成</td><td class="num">不付开发费</td>` : `<td colspan="2">合计：${range(e.days)}人天 × 每人天${range(e.dayRate, "元")}（取整到${a.scope.platform === "custom" ? "千" : "五百"}元）</td><td class="num">${tip(range(e.build, "元"), buildCalc(e, a.scope.platform), e.build)}</td>`}</tr>
   </tbody></table></div>
   <h4>每月运行费用</h4>
   <div class="tw"><table><thead><tr><th>项目</th><th>怎么算的</th><th class="num">每月</th></tr></thead><tbody>${monthRows}
-  <tr class="sum"><td colspan="2">合计</td><td class="num">${range(e.monthly, "元")}/月</td></tr></tbody></table></div>
+  <tr class="sum"><td colspan="2">合计</td><td class="num">${tip(range(e.monthly, "元"), monthlyTotalCalc(e) ?? (e.monthlyLines.length === 1 ? monthlyLineCalc(e.monthlyLines[0]!, a.scope, a.load) : null), e.monthly)}/月</td></tr></tbody></table></div>
 </section>`;
     })
     .join("");
@@ -89,7 +101,7 @@ export function renderReport(r: Report): string {
   const summaryRows = r.agents
     .map(
       (a, i) =>
-        `<tr><td>${i + 1}. ${esc(a.name)}</td><td class="num">${a.scope.platform === "diy" ? "不付开发费" : range(a.estimate.build, "元")}</td><td class="num">${range(a.estimate.weeks, "周")}</td><td class="num">${range(a.estimate.monthly, "元")}/月</td>` +
+        `<tr><td>${i + 1}. ${esc(a.name)}</td><td class="num">${a.scope.platform === "diy" ? "不付开发费" : tip(range(a.estimate.build, "元"), buildCalc(a.estimate, a.scope.platform), a.estimate.build)}</td><td class="num">${tip(range(a.estimate.weeks, "周"), weeksCalc(a.estimate, a.scope.platform), a.estimate.weeks)}</td><td class="num">${tip(range(a.estimate.monthly, "元"), monthlyTotalCalc(a.estimate) ?? (a.estimate.monthlyLines.length === 1 ? monthlyLineCalc(a.estimate.monthlyLines[0]!, a.scope, a.load) : null), a.estimate.monthly)}/月</td>` +
         (budget !== null ? `<td class="num">${fits(a) ? "在预算内" : "超出预算，可以放到后面做"}</td>` : "") +
         `</tr>`,
     )
@@ -97,9 +109,9 @@ export function renderReport(r: Report): string {
   const nFit = r.agents.filter(fits).length;
   const together = combinedMonthly(r.agents.map((a) => a.estimate));
   const buildTotal: [number, number] = [r.agents.reduce((x, a) => x + a.estimate.build[0], 0), r.agents.reduce((x, a) => x + a.estimate.build[1], 0)];
-  const totalLine = `<p class="note">3个全做，开发费用合计${range(buildTotal, "元")}（3个开发费用相加）${budget !== null ? (buildTotal[1] <= budget ? "，在您的预算内" : buildTotal[0] <= budget ? "，低值在预算内、高值超出预算，建议先做第1个，看效果再定后两个" : "，超出您的预算，建议先做第1个，后两个放到下一期") : ""}。</p>`;
+  const totalLine = `<p class="note">3个全做，开发费用合计${tip(range(buildTotal, "元"), buildTotalCalc(r.agents.map((a) => a.estimate.build)), buildTotal)}（3个开发费用相加）${budget !== null ? (buildTotal[1] <= budget ? "，在您的预算内" : buildTotal[0] <= budget ? "，低值在预算内、高值超出预算，建议先做第1个，看效果再定后两个" : "，超出您的预算，建议先做第1个，后两个放到下一期") : ""}。</p>`;
   const togetherLine = together.sharedKinds.length
-    ? `<p class="note">3个智能体都上线后，每月运行费用合计${range(together.total, "元")}：调用费各算各的，${together.sharedKinds.join("、")}可以共用，只算一次（取3个里最高的一份）。</p>`
+    ? `<p class="note">3个智能体都上线后，每月运行费用合计${tip(range(together.total, "元"), combinedCalc(r.agents.map((a) => a.estimate)), together.total)}：调用费各算各的，${together.sharedKinds.join("、")}可以共用，只算一次（取3个里最高的一份）。</p>`
     : "";
   const budgetLine =
     budget === null
@@ -135,7 +147,7 @@ export function renderReport(r: Report): string {
 body{margin:0;background:#fff;color:var(--ink);font:15px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
 .page{max-width:820px;margin:0 auto;padding:32px 24px 48px}
 header{border-bottom:3px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
-header .kicker{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:700}
+header .kicker{font-size:13px;letter-spacing:0;color:var(--accent);font-weight:600}
 header h1{margin:4px 0 6px;font-size:28px;line-height:1.3}
 header p{margin:0;color:var(--muted);font-size:13px}
 .ailabel{display:inline-block;margin-top:8px;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 8px}
@@ -201,7 +213,10 @@ table.sop td{vertical-align:top;font-size:12px}
 .answers dd{color:var(--muted);margin-bottom:6px}
 footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 @media (max-width:640px){.page{padding:24px 16px 40px}.cols,.price,.stages{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr}dt{margin-top:6px}.tl-row{grid-template-columns:1fr}.agent{padding:14px}.agent-head{flex-wrap:wrap}table.sop th,table.sop td{min-width:6em}.tw th:first-child:not(.num),.tw td:first-child:not(.num){min-width:5.5em}th.num,td.num{min-width:0;width:1%}tr.sum td.num{white-space:normal;min-width:6em}table.sop td,td.how{font-size:13px}}
-@media print{.page{padding:0}.tw{overflow:visible}}
+.calc{border-bottom:1px dotted currentColor;cursor:help;outline-offset:2px}
+.calc:focus-visible{outline:2px solid var(--accent);border-radius:2px}
+.calc-pop{position:fixed;z-index:50;display:none;max-width:min(420px,calc(100vw - 16px));background:#1d2433;color:#fff;font-size:12px;line-height:1.6;font-weight:400;text-align:left;white-space:pre-line;padding:7px 10px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
+@media print{.page{padding:0}.tw{overflow:visible}.calc{border-bottom:0}.calc-pop{display:none!important}}
 @page{size:A4;margin:16mm 14mm}
 </style></head><body><div class="page">
 <header><div class="kicker">企业AI转型快速诊断报告</div><h1>${esc(r.company)}</h1>
@@ -242,7 +257,7 @@ ${sop}
 
 <h2>五、价格是怎么算出来的</h2>
 <div class="basis">
-<p><b>人天单价${range([lo, hi], "元")}</b> = 月薪 × ${RATE_BASIS.overhead} ÷ 每月${RATE_BASIS.workdaysPerMonth}个计薪日，取整到百元。</p>
+<p><b>人天单价${tip(range([lo, hi], "元"), dayRateCalc(), [lo, hi])}</b> = 月薪 × ${RATE_BASIS.overhead} ÷ 每月${RATE_BASIS.workdaysPerMonth}个计薪日，取整到百元。</p>
 <p>月薪：国家统计局公布的2024年信息传输、软件和信息技术服务业平均工资，私营单位每年${yuan(RATE_BASIS.salaryYearly[0])}（÷12 = 每月${yuan(RATE_BASIS.salaryMonthly[0])}，按小型工作室算，取低值），非私营单位每年${yuan(RATE_BASIS.salaryYearly[1])}（÷12 = 每月${yuan(RATE_BASIS.salaryMonthly[1])}，按成熟公司算，取高值）。来源：${link(SOURCES.salary)}</p>
 <p>× ${RATE_BASIS.overhead}：工资之外，单位要缴社保和公积金，按武汉现行单位缴费比例合计${socialShare()}%：养老${RATE_BASIS.social.pension}%（${link(SOURCES.pension)}）、医保含生育${RATE_BASIS.social.medical}%（${link(SOURCES.medical)}）、失业${RATE_BASIS.social.unemployment}%（2025年底前的降费比例，2026年是否延续未查到，按此假设）、工伤${RATE_BASIS.social.injury}%（软件和办公类最低档）、住房公积金按最低${RATE_BASIS.social.housingFund}%（${link(SOURCES.housingFund)}）。其余约${Math.round((RATE_BASIS.overhead - 1) * 100 - socialShare())}%是办公场地、电脑和软件、项目管理和利润，这部分是我们的经验值。</p>
 <p>${RATE_BASIS.workdaysPerMonth}天：(365天 − 104个休息日) ÷ 12个月。来源：${link(SOURCES.workdays)}</p>
@@ -261,5 +276,24 @@ ${r.assumptions.length ? `<h4>我们做的假设</h4>${list(r.assumptions)}` : "
 <h2>六、您的回答（报告的依据）</h2>
 <dl class="answers">${answers}</dl>
 <footer>${AI_LABEL}</footer>
-</div></body></html>`;
+</div>${TIP_JS}</body></html>`;
 }
+
+// 算式浮层：桌面悬停或键盘聚焦显示，手机点一下显示、再点或点别处关闭；按 Esc 关闭。不用任何库
+const TIP_JS = `<script>(function(){
+var pop=document.createElement("div");pop.className="calc-pop";pop.setAttribute("aria-hidden","true");document.body.appendChild(pop);
+var cur=null,touch=false;
+function show(el){var src=document.getElementById(el.getAttribute("aria-describedby"));if(!src)return;cur=el;pop.textContent=src.textContent;pop.style.display="block";
+var r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,x=Math.min(Math.max(8,r.left+r.width/2-w/2),window.innerWidth-w-8),y=r.top-h-8;if(y<8)y=r.bottom+8;
+pop.style.left=x+"px";pop.style.top=y+"px";}
+function hide(){cur=null;pop.style.display="none";}
+function at(e){return e.target&&e.target.closest?e.target.closest(".calc"):null;}
+document.addEventListener("pointerdown",function(e){touch=e.pointerType!=="mouse";});
+document.addEventListener("pointerover",function(e){if(e.pointerType!=="mouse")return;var el=at(e);if(el)show(el);});
+document.addEventListener("pointerout",function(e){if(e.pointerType!=="mouse")return;var el=at(e);if(el&&!el.contains(e.relatedTarget)&&document.activeElement!==el)hide();});
+document.addEventListener("focusin",function(e){var el=at(e);if(el&&!touch)show(el);});
+document.addEventListener("focusout",function(e){if(at(e)===cur&&!touch)hide();});
+document.addEventListener("click",function(e){var el=at(e);if(!el){if(touch)hide();return;}if(touch){if(cur===el)hide();else show(el);}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")hide();});
+function again(){if(cur)show(cur);}window.addEventListener("scroll",again,true);window.addEventListener("resize",again);
+})();</script>`;

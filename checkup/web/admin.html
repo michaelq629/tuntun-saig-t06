@@ -30,7 +30,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
 input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;font-size:16px;margin-bottom:8px}
 .hint{font-size:14px;color:var(--muted);margin:0 0 16px}
-.err{color:var(--red);font-size:14px;min-height:24px;margin:0 0 8px}
+.err,.gate .err{color:var(--red);font-size:14px;min-height:24px;margin:0 0 8px}
 .gate button{width:100%}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:24px}
 .top h1{font-size:24px;line-height:1.25;margin:0;flex:1;min-width:200px}
@@ -66,6 +66,25 @@ tbody tr:last-child td{border-bottom:0}
 @media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){main{padding:16px 16px 48px}.tile{padding:16px}.tile b{font-size:24px}.panel h2{padding:16px}.top .primary{width:100%}.hide-sm{display:none}thead{display:none}table,tbody,tr,td{display:block}tr{padding:16px;border-bottom:1px solid var(--line)}tbody tr:last-child{border-bottom:0}td,tbody tr:last-child td{padding:0;border:0;margin-bottom:4px}td.num{text-align:left}td[data-label]::before{content:attr(data-label) "：";color:var(--muted)}html[lang=en] td[data-label]::before{content:attr(data-label) ": "}td.agents{margin-top:8px}}
 @media (min-width:1440px){.bar,main{padding-left:48px;padding-right:48px}}
+
+/* ---- 通用组件：一个提示条(toast) + 一个确认框(dialog)，全站复用 ---- */
+.toast{position:fixed;left:50%;top:72px;transform:translate(-50%,-16px);z-index:50;max-width:min(440px,calc(100vw - 32px));background:#1d1d1f;color:#fff;font-size:15px;line-height:1.5;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgb(0 0 0/.18);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s cubic-bezier(.22,1,.36,1)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:#8c1d18}
+.dlg-back{position:fixed;inset:0;z-index:60;background:rgb(20 24 33/.4);display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg-back[hidden]{display:none}
+.dlg{background:#fff;color:#1d1d1f;border-radius:14px;max-width:420px;width:100%;padding:24px;box-shadow:0 16px 48px rgb(0 0 0/.2)}
+.dlg h2{font-size:18px;font-weight:600;margin:0 0 8px;line-height:1.35}
+.dlg p{margin:0 0 20px;color:#6e6e73;font-size:15px;line-height:1.6}
+.dlg .acts{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.dlg .acts button{min-height:44px;border-radius:10px;padding:10px 18px;font:inherit;font-size:15px;cursor:pointer;border:1px solid #e5e5ea;background:#fff;color:#1d1d1f}
+.dlg .acts .ok{background:#0071e3;border-color:#0071e3;color:#fff;font-weight:600}
+.dlg .acts .ok.danger{background:#b3261e;border-color:#b3261e}
+.dlg .acts button:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+@media (max-width:520px){.dlg-back{align-items:flex-end;padding:0}.dlg{border-radius:16px 16px 0 0;padding:24px 16px calc(16px + env(safe-area-inset-bottom))}.dlg .acts{flex-direction:column-reverse}.dlg .acts button{width:100%}}
+.spin{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:uispin .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes uispin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}.spin{animation-duration:2s}}
 </style>
 </head>
 <body>
@@ -75,7 +94,61 @@ tbody tr:last-child td{border-bottom:0}
   <button class="lang" id="lang" type="button"></button>
 </div></header>
 <main id="main"></main>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="dlg-back" id="dlgBack" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP"><h2 id="dlgT"></h2><p id="dlgP"></p><div class="acts"><button type="button" id="dlgNo"></button><button type="button" class="ok" id="dlgOk"></button></div></div></div>
 <script>
+// ---- 通用组件：提示条 toast(文字, 是否出错) 约3秒自动消失；确认框 confirmDialog({...}) 返回 true/false ----
+const UI = (() => {
+  let tt = 0, last = null, done = null;
+  const el = (id) => document.getElementById(id);
+  function toast(msg, bad = false) {
+    const e = el("toast");
+    e.textContent = msg;
+    e.classList.toggle("bad", !!bad);
+    e.setAttribute("role", bad ? "alert" : "status");
+    e.classList.add("on");
+    clearTimeout(tt);
+    tt = setTimeout(() => e.classList.remove("on"), bad ? 5000 : 3000);
+  }
+  function close(v) {
+    el("dlgBack").hidden = true;
+    document.removeEventListener("keydown", key, true);
+    if (last && last.focus) last.focus();
+    const d = done; done = null; if (d) d(v);
+  }
+  function key(e) {
+    if (e.key === "Escape") { e.preventDefault(); return close(false); }
+    if (e.key !== "Tab") return;
+    const f = [el("dlgNo"), el("dlgOk")].filter((b) => b.offsetParent);
+    const i = f.indexOf(document.activeElement);
+    e.preventDefault();
+    f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }
+  function confirmDialog({ title, body = "", ok, cancel, danger = false }) {
+    if (done) close(false);
+    last = document.activeElement;
+    el("dlgT").textContent = title;
+    el("dlgP").textContent = body;
+    el("dlgP").hidden = !body;
+    el("dlgOk").textContent = ok;
+    el("dlgNo").textContent = cancel;
+    el("dlgOk").classList.toggle("danger", danger);
+    el("dlgBack").hidden = false;
+    document.addEventListener("keydown", key, true);
+    el("dlgNo").onclick = () => close(false);
+    el("dlgOk").onclick = () => close(true);
+    el("dlgBack").onclick = (e) => { if (e.target === el("dlgBack")) close(false); };
+    el("dlgOk").focus();
+    return new Promise((r) => (done = r));
+  }
+  // 按钮忙时：转圈 + 禁用；结束后恢复原文字
+  function busy(btn, on, label) {
+    if (on) { btn.dataset.label = btn.textContent; btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.innerHTML = `<span class="spin" aria-hidden="true"></span>${label || btn.dataset.label}`; }
+    else { btn.disabled = false; btn.removeAttribute("aria-busy"); btn.textContent = btn.dataset.label || btn.textContent; }
+  }
+  return { toast, confirmDialog, busy };
+})();
+
 const T = {
   zh: {
     brand: "企业AI转型快速诊断 · 顾问后台", lang: "EN", gateTitle: "顾问后台", gateLead: "查看客户做完诊断后留下的线索，导出Excel跟进。", pinLabel: "后台PIN", demoPin: (p) => `演示PIN：${p}`, enter: "进入后台", wrong: "PIN不对，请再输一次。", net: "没连上服务器，请检查网络后再试。",
@@ -90,7 +163,7 @@ const T = {
     min: "分钟", times: "次",
     leads: "线索", cols: { time: "时间", company: "公司", industry: "行业 · 规模", budget: "预算上限", agents: "推荐的3个智能体", quote: "报价区间" },
     colTips: { industry: "行业由报告根据回答判断；规模取自「团队有多少人」的回答", budget: "客户回答的预算，取上限换算成元", quote: "3个智能体的开发费用相加：低值合计至高值合计，和报告里的合计一致" },
-    none: "这个时间范围还没有报告。换个时间范围看看。", noBudget: "未说", open: "点一行打开那份报告",
+    exported: (n) => `已导出${n}条线索，文件在浏览器的下载里。`, none: "这个时间范围还没有报告。换个时间范围看看。", noBudget: "未说", open: "点一行打开那份报告",
   },
   en: {
     brand: "AI Check-up · Consultant admin", lang: "中文", gateTitle: "Consultant admin", gateLead: "See the leads clients leave after a check-up and export them to Excel.", pinLabel: "Admin PIN", demoPin: (p) => `Demo PIN: ${p}`, enter: "Open admin", wrong: "Wrong PIN. Please try again.", net: "Can't reach the server. Check your connection and try again.",
@@ -105,7 +178,7 @@ const T = {
     min: "min", times: "",
     leads: "Leads", cols: { time: "Created", company: "Company", industry: "Industry · size", budget: "Budget cap", agents: "3 recommended agents", quote: "Quoted range" },
     colTips: { industry: "Industry is judged by the report from the answers; size comes from the 'how many people' answer", budget: "The budget the client gave, upper bound in yuan", quote: "The 3 agents' build costs added up: sum of lows to sum of highs, same as the report's total" },
-    none: "No reports in this range yet. Try another range.", noBudget: "Not given", open: "Click a row to open that report",
+    exported: (n) => `Exported ${n} leads. The file is in your browser downloads.`, none: "No reports in this range yet. Try another range.", noBudget: "Not given", open: "Click a row to open that report",
   },
 };
 const KIND_EN = { "报价询价": "Quoting", "客服答疑": "Customer Q&A", "跟单催货": "Order follow-up", "财务票据": "Bookkeeping", "文案营销": "Content & marketing", "资料整理": "Records & search" };
@@ -148,7 +221,9 @@ function paintGate() {
     <label for="pin">${t().pinLabel}</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" required>
     ${demoPin ? `<p class="hint">${t().demoPin(esc(demoPin))}</p>` : ""}<p class="err" id="err">${esc(gateError)}</p>
     <button class="primary" type="submit">${t().enter}</button></form>`;
-  $("gate").onsubmit = (e) => { e.preventDefault(); pin = $("pin").value.trim(); gateError = ""; load(); };
+  if (gateError) $("pin").setAttribute("aria-invalid", "true");
+  $("pin").setAttribute("aria-describedby", "err");
+  $("gate").onsubmit = (e) => { e.preventDefault(); pin = $("pin").value.trim(); gateError = ""; UI.busy($("gate").querySelector("button"), true); load(); };
   $("pin").focus();
 }
 
@@ -195,8 +270,7 @@ function paintDashboard() {
 
 async function exportXlsx() {
   const btn = $("export");
-  btn.disabled = true;
-  btn.textContent = t().exporting;
+  UI.busy(btn, true, t().exporting);
   try {
     const res = await post("/api/admin/export");
     if (!res.ok) throw new Error();
@@ -206,10 +280,11 @@ async function exportXlsx() {
     a.download = `checkup-leads-${new Date().toISOString().slice(0, 10)}.xlsx`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    UI.toast(t().exported(data.leads.length));
   } catch {
-    alert(t().net);
+    UI.toast(t().net, true);
   }
-  btn.disabled = false;
+  UI.busy(btn, false);
   btn.textContent = t().export;
 }
 

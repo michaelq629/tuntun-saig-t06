@@ -159,9 +159,17 @@ async function fullRun(browser: Browser) {
     return `${new Set(hrefs).size}个链接：${[...new Set(hrefs.map((h) => new URL(h).host))].join("、")}`;
   });
 
-  await step("重新诊断：回到首页", async () => {
+  await step("重新诊断：先弹确认框，取消留在报告，确认后回到首页", async () => {
     await page.click(`#result button:has-text("重新诊断")`);
+    await page.waitForSelector("#dlgBack", { state: "visible", timeout: 5000 });
+    must((await page.textContent("#dlg"))!.includes("重新开始诊断"), "dialog title");
+    await page.keyboard.press("Escape");
+    await page.waitForSelector("#dlgBack", { state: "hidden", timeout: 5000 });
+    must(await page.isVisible("#result iframe"), "report still shown after cancel");
+    await page.click(`#result button:has-text("重新诊断")`);
+    await page.click("#dlgOk");
     await page.waitForSelector("#start", { state: "visible", timeout: 10_000 });
+    return "Esc取消 → 报告还在；确认 → 首页";
   });
 
   await step("页面没有脚本错误", async () => must(!errors.length, errors.join("; ")));
@@ -230,7 +238,7 @@ async function errorPath(browser: Browser) {
   }
   await step("报告失败时显示中文错误和重试按钮", async () => {
     await page.waitForSelector(`#writing button:has-text("重试")`, { timeout: 10_000 });
-    must((await page.textContent("#writing"))!.includes("测试用的错误"), "error text");
+    must((await page.textContent("#toast"))!.includes("测试用的错误"), "error text in toast");
   });
   await step("重试按钮会重新发请求", async () => {
     await page.click(`#writing button:has-text("重试")`);

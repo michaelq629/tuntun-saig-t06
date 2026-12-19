@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>企业AI转型快速诊断</title>
 <style>
-:root{--ink:#1d2433;--muted:#5d6678;--line:#e3e6ec;--soft:#f5f6f9;--accent:#2f5bd3;--accent-soft:#e9effc;--ok:#0f8a6a;--bg:#fbfbfd}
+:root{--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--ease:cubic-bezier(.22,1,.36,1);--ink:#1d2433;--muted:#5d6678;--line:#e3e6ec;--soft:#f5f6f9;--accent:#2f5bd3;--accent-soft:#e9effc;--ok:#0f8a6a;--bg:#fbfbfd}
 *{box-sizing:border-box}
 html{height:100%}
 /* 整页高度跟着“可见视口”走（iOS弹出键盘时变小），输入框永远钉在底部；聊天区在 #scroller 里单独滚动 */
@@ -13,30 +13,89 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system
 header{flex:none;z-index:2;background:rgba(251,251,253,.96);border-bottom:1px solid var(--line)}
 #scroller{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .bar{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
-.brand{font-weight:700;letter-spacing:.01em}
+.brand{font-weight:600;letter-spacing:0}
 .brand small{display:block;font-weight:500;color:var(--muted);font-size:12px}
 .spacer{flex:1}
-.timer{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted);display:none}
+.timer{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);display:none}
 .timer b{color:var(--ink)}
 main{width:100%;max-width:760px;margin:0 auto;padding:16px 16px 0}
-.intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:12px}
-.intro h1{font-size:26px;line-height:1.25;margin:0 0 8px}
-.intro p{margin:6px 0;color:var(--muted)}
-.intro ul{margin:14px 0 18px;padding-left:20px}
-.intro li{margin:4px 0}
+/* ---- 首页（落地页）：只作用于 #intro ---- */
+#scroller{overflow-x:hidden}
+.intro{--w:min(1120px,calc(100vw - 32px));--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--ease:cubic-bezier(.22,1,.36,1);width:var(--w);margin-left:calc(50% - var(--w)/2);padding:48px 0 32px}
+.intro .hero{display:grid;gap:48px;align-items:center}
+.intro .eyebrow{font:13px/1.4 var(--mono);letter-spacing:.02em;color:var(--muted);margin:0 0 16px}
+.intro h1{font-size:36px;line-height:1.2;font-weight:600;margin:0 0 16px;max-width:12em}
+.intro h1 em{font-style:normal;color:var(--accent)}
+.intro h1 .l{display:block}
+body:has(#intro:not([style*="none"])) .bar{max-width:1152px}
+@media (max-width:1151px){body:has(#intro:not([style*="none"])) .bar{max-width:none}}
+.intro .sub{font-size:17px;line-height:1.7;color:var(--muted);margin:0 0 32px;max-width:30em}
+.intro .cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.intro .cta .primary{padding:12px 24px;transition:transform .14s var(--ease),background .14s}
+.intro .cta .primary:active{transform:scale(.97)}
+.intro .cta .meta{font:13px/1.4 var(--mono);color:var(--muted)}
+.intro .note{font-size:13px;color:var(--muted);margin:16px 0 0;max-width:34em}
+.primary:focus-visible,.intro a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover){.primary:hover{background:#2549ad}}
+/* 样例报告预览：真实样例数据，裁切显示 */
+.paper{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px rgb(0 0 0/.06);padding:24px;overflow:hidden;max-height:540px;text-decoration:none;color:inherit;display:block;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.paper::after{content:"";position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(rgb(255 255 255/0),#fff 80%)}
+@media (hover:hover){.paper:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgb(0 0 0/.04),0 16px 40px rgb(0 0 0/.08)}}
+.paper .ph{display:flex;justify-content:space-between;gap:12px;font:12px/1.4 var(--mono);color:var(--muted);padding-bottom:16px;border-bottom:1px solid var(--line)}
+.paper h3{font-size:20px;font-weight:600;margin:16px 0 4px}
+.paper .lede{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 16px}
+.paper .agent{border:1px solid var(--line);border-radius:10px;padding:16px}
+.paper .agent+.agent{margin-top:12px}
+.paper .agent b{display:block;font-weight:600;margin-bottom:4px}
+.paper .agent p{margin:0 0 12px;font-size:14px;color:var(--muted);line-height:1.6}
+.paper dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:0}
+.paper dt{font-size:12px;color:var(--muted)}
+.paper dd{white-space:nowrap;margin:4px 0 0;font:600 16px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.paper .src{font:12px/1.5 var(--mono);color:var(--muted);margin:12px 0 0}
+.paper .tag{position:absolute;z-index:1;left:24px;bottom:16px;font-size:14px;color:var(--accent);font-weight:600}
+/* 分区 */
+.intro section{margin-top:96px;max-width:740px}
+.intro h2{font-size:22px;line-height:1.3;font-weight:600;margin:0 0 24px}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:40px 1fr;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.rows .n{font:13px/1.7 var(--mono);color:var(--muted);grid-row:span 2}
+.rows b{font-weight:600}
+.rows span{color:var(--muted);font-size:15px;line-height:1.7}
+.samplelist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.samplelist a{display:flex;align-items:center;gap:16px;min-height:56px;padding:12px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;transition:background .14s,padding .2s var(--ease)}
+.samplelist a span{font:13px/1.4 var(--mono);color:var(--muted)}
+.samplelist a i{margin-left:auto;font-style:normal;color:var(--accent);font-size:14px;white-space:nowrap}
+@media (hover:hover){.samplelist a:hover{background:var(--soft);padding-left:12px}}
+.intro .foot{margin:96px 0 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font:13px/1.4 var(--mono);color:var(--muted)}
+.intro .foot a{color:var(--muted)}
+/* 入场：一次，上移8px */
+.intro .rise{animation:rise .5s var(--ease) both}
+.intro .rise:nth-child(2){animation-delay:.05s}.intro .rise:nth-child(3){animation-delay:.1s}.intro .rise:nth-child(4){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.intro .rise{animation:none}.paper,.samplelist a{transition:none}}
+@media (min-width:900px){
+  .intro{padding-top:96px}
+  .intro .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px}
+  .intro h1{font-size:52px;line-height:1.15}
+  .intro h2{font-size:28px}
+  .intro section{margin-top:128px;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:64px;align-items:start}
+  .intro section h2{position:sticky;top:24px}
+}
+@media (max-width:520px){.paper{padding:16px;max-height:500px}.paper dl{gap:8px}.paper dd{font-size:13px}.paper .tag{left:16px}.intro .foot{flex-direction:column}}
 .primary{min-height:44px;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer}
 .primary:disabled{opacity:.5;cursor:default}
 .ghost{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
-.samples{margin-top:18px;font-size:14px;color:var(--muted)}
-.foot{margin:24px 0 0;font-size:14px}
-.foot a{color:var(--muted)}
-.samples a{color:var(--accent);margin-right:12px;white-space:nowrap;display:inline-block}
 .chat{display:flex;flex-direction:column;gap:10px;padding:8px 0 16px}
-.msg{max-width:86%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.msg{animation:msgin .3s var(--ease) both;max-width:86%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
 .bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
 .me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
 .me.skip{background:var(--soft);color:var(--muted);font-style:italic}
-.step{display:block;font-size:12px;color:var(--accent);font-weight:700;margin-bottom:2px}
+.step{display:block;font:600 12px/1.6 var(--mono);color:var(--accent);margin-bottom:4px}
+@keyframes msgin{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.msg{animation:none}}
+.chips button:focus-visible,textarea:focus-visible,.ghost:focus-visible,.skipbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips button:active,.ghost:active{transform:scale(.97)}
+.chips button{transition:border-color .14s,color .14s,transform .14s var(--ease)}
 .follow{border-left:3px solid #c2621a}
 .follow .step{color:#9a4c12}
 .typing{color:var(--muted);letter-spacing:.2em}
@@ -50,7 +109,7 @@ textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padd
 textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
 .skipbtn{min-height:44px;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;padding:0 4px}
 .writing{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:8px 0 20px;display:none}
-.writing h2{font-size:18px;margin:0 0 4px}
+.writing h2{font-size:20px;font-weight:600;margin:0 0 4px}
 .writing p{margin:0 0 12px;color:var(--muted);font-size:14px}
 .steps{list-style:none;padding:0;margin:0}
 .steps li{padding:6px 0 6px 28px;position:relative;color:var(--muted)}
@@ -62,12 +121,30 @@ textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .result{display:none;margin:8px 0 24px}
 .result .head{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}
-.result h2{margin:0 0 4px;font-size:20px}
+.result h2{margin:0 0 4px;font-size:20px;font-weight:600}
 .result p{margin:0 0 12px;color:var(--muted)}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
 iframe{width:100%;height:78vh;border:1px solid var(--line);border-radius:14px;background:#fff}
-.error{color:#b3261e;margin-top:10px}
-@media (max-width:520px){.intro{padding:18px}.intro h1{font-size:22px}.msg{max-width:92%}.brand small{display:none}}
+@media (max-width:520px){.msg{max-width:92%}.brand small{display:none}}
+
+/* ---- 通用组件：一个提示条(toast) + 一个确认框(dialog)，全站复用 ---- */
+.toast{position:fixed;left:50%;top:72px;transform:translate(-50%,-16px);z-index:50;max-width:min(440px,calc(100vw - 32px));background:#1d2433;color:#fff;font-size:15px;line-height:1.5;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgb(0 0 0/.18);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s cubic-bezier(.22,1,.36,1)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:#8c1d18}
+.dlg-back{position:fixed;inset:0;z-index:60;background:rgb(20 24 33/.4);display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg-back[hidden]{display:none}
+.dlg{background:#fff;color:#1d2433;border-radius:14px;max-width:420px;width:100%;padding:24px;box-shadow:0 16px 48px rgb(0 0 0/.2)}
+.dlg h2{font-size:18px;font-weight:600;margin:0 0 8px;line-height:1.35}
+.dlg p{margin:0 0 20px;color:#5d6678;font-size:15px;line-height:1.6}
+.dlg .acts{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.dlg .acts button{min-height:44px;border-radius:10px;padding:10px 18px;font:inherit;font-size:15px;cursor:pointer;border:1px solid #e3e6ec;background:#fff;color:#1d2433}
+.dlg .acts .ok{background:#2f5bd3;border-color:#2f5bd3;color:#fff;font-weight:600}
+.dlg .acts .ok.danger{background:#b3261e;border-color:#b3261e}
+.dlg .acts button:focus-visible{outline:2px solid #2f5bd3;outline-offset:2px}
+@media (max-width:520px){.dlg-back{align-items:flex-end;padding:0}.dlg{border-radius:16px 16px 0 0;padding:24px 16px calc(16px + env(safe-area-inset-bottom))}.dlg .acts{flex-direction:column-reverse}.dlg .acts button{width:100%}}
+.spin{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:uispin .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes uispin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}.spin{animation-duration:2s}}
 </style>
 </head>
 <body>
@@ -93,15 +170,80 @@ iframe{width:100%;height:78vh;border:1px solid var(--line);border-radius:14px;ba
   <button class="skipbtn" id="skip"></button>
 </div></div>
 
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="dlg-back" id="dlgBack" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP"><h2 id="dlgT"></h2><p id="dlgP"></p><div class="acts"><button type="button" id="dlgNo"></button><button type="button" class="ok" id="dlgOk"></button></div></div></div>
 <script>
+// ---- 通用组件：提示条 toast(文字, 是否出错) 约3秒自动消失；确认框 confirmDialog({...}) 返回 true/false ----
+const UI = (() => {
+  let tt = 0, last = null, done = null;
+  const el = (id) => document.getElementById(id);
+  function toast(msg, bad = false) {
+    const e = el("toast");
+    e.textContent = msg;
+    e.classList.toggle("bad", !!bad);
+    e.setAttribute("role", bad ? "alert" : "status");
+    e.classList.add("on");
+    clearTimeout(tt);
+    tt = setTimeout(() => e.classList.remove("on"), bad ? 5000 : 3000);
+  }
+  function close(v) {
+    el("dlgBack").hidden = true;
+    document.removeEventListener("keydown", key, true);
+    if (last && last.focus) last.focus();
+    const d = done; done = null; if (d) d(v);
+  }
+  function key(e) {
+    if (e.key === "Escape") { e.preventDefault(); return close(false); }
+    if (e.key !== "Tab") return;
+    const f = [el("dlgNo"), el("dlgOk")].filter((b) => b.offsetParent);
+    const i = f.indexOf(document.activeElement);
+    e.preventDefault();
+    f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }
+  function confirmDialog({ title, body = "", ok, cancel, danger = false }) {
+    if (done) close(false);
+    last = document.activeElement;
+    el("dlgT").textContent = title;
+    el("dlgP").textContent = body;
+    el("dlgP").hidden = !body;
+    el("dlgOk").textContent = ok;
+    el("dlgNo").textContent = cancel;
+    el("dlgOk").classList.toggle("danger", danger);
+    el("dlgBack").hidden = false;
+    document.addEventListener("keydown", key, true);
+    el("dlgNo").onclick = () => close(false);
+    el("dlgOk").onclick = () => close(true);
+    el("dlgBack").onclick = (e) => { if (e.target === el("dlgBack")) close(false); };
+    el("dlgOk").focus();
+    return new Promise((r) => (done = r));
+  }
+  // 按钮忙时：转圈 + 禁用；结束后恢复原文字
+  function busy(btn, on, label) {
+    if (on) { btn.dataset.label = btn.textContent; btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.innerHTML = `<span class="spin" aria-hidden="true"></span>${label || btn.dataset.label}`; }
+    else { btn.disabled = false; btn.removeAttribute("aria-busy"); btn.textContent = btn.dataset.label || btn.textContent; }
+  }
+  return { toast, confirmDialog, busy };
+})();
+
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+addEventListener("pageshow", () => { scrollTo(0, 0); const s = document.getElementById("scroller"); if (s && document.getElementById("intro")?.style.display !== "none") s.scrollTop = 0; });
 const t = {
   brand: "企业AI转型快速诊断<small>20分钟内出诊断报告</small>",
-  title: "回答10个问题，20分钟内拿到AI诊断报告",
+  eyebrow: "企业AI转型快速诊断",
+  title: "<span class=\"l\">回答10个问题，</span><span class=\"l\"><em>20分钟</em>拿到可落地的</span><span class=\"l\">AI诊断报告</span>",
+  sub: "说说您的业务，系统给出3个能落地的智能体方案：怎么运作、接哪些系统、要花多少钱。",
+  meta: "10个问题 · 约20分钟 · 可下载PDF",
+  previewTag: "看完整样例报告 →",
+  proofH: "报告里的每个数字都有来源",
+  proofs: [["按行业算，不拍脑袋", "人工成本、业务量、电价，按您的行业和地区公开数据计算。"], ["严格的10题访谈", "答得含糊会追问；答不上来记为未知，报告里写明哪些是假设。"], ["价格是¥区间，附出处", "每个智能体都给工期和价格区间，并附计算过程和来源链接。"]],
+  howH: "怎么用",
+  how: [["回答10个问题", "像和顾问聊天，可以跳过不确定的题。"], ["系统写报告", "一般10到30秒，按价目表计算价格和工期。"], ["下载PDF", "带去和团队讨论，或交给顾问报价。"]],
+  samplesH: "三份样例报告",
+  view: "查看 →",
   lead: "我会按顺序问您10个关于业务的问题。答完后，系统会写一份可以下载的诊断报告，包括：",
   points: ["公司现在用AI的情况，有哪些有利条件和障碍", "3个能落地的智能体建议：怎么运作、接哪些系统、哪一步由人把关", "每个智能体的工期和价格区间，并写明价格是怎么算出来的"],
   note: "报告只估算开发和运行成本，不承诺任何收益数字。报告内容由AI生成，仅供参考。",
   start: "开始诊断",
-  samples: "样例报告：",
   admin: "顾问后台",
   send: "发送",
   skip: "跳过这题",
@@ -123,6 +265,10 @@ const t = {
   again: "重新诊断",
   fail: "报告没有生成成功，请再试一次。",
   retry: "重试",
+  againT: "重新开始诊断？",
+  againP: "会回到首页，本页的回答会清空。这份报告的链接仍然可以打开，可以先点「在新页面打开」保存链接。",
+  againOk: "重新诊断",
+  cancel: "取消",
   elapsed: "用时",
 };
 
@@ -133,10 +279,35 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 function paint() {
   $("brand").innerHTML = t.brand;
-  $("intro").innerHTML = `<h1>${t.title}</h1><p>${t.lead}</p><ul>${t.points.map((p) => `<li>${p}</li>`).join("")}</ul>
-    <button class="primary" id="start">${t.start}</button><p style="margin-top:14px;font-size:14px">${t.note}</p>
-    <div class="samples">${t.samples} ${SAMPLES.map((s) => `<a href="/samples/${s.slug}.pdf" target="_blank" rel="noopener">${esc(s.name)}</a>`).join("")}</div>
-    <p class="foot"><a href="/admin">${t.admin}</a></p>`;
+  const nm = (n) => { const m = String(n).match(/^(.*?)（(.*)）$/); return m ? [m[1], m[2]] : [n, ""]; };
+  $("intro").innerHTML = `<div class="hero">
+    <div>
+      <p class="eyebrow rise">${t.eyebrow}</p>
+      <h1 class="rise">${t.title}</h1>
+      <p class="sub rise">${t.sub}</p>
+      <div class="cta rise"><button class="primary" id="start">${t.start}</button><span class="meta">${t.meta}</span></div>
+      <p class="note">${t.note}</p>
+    </div>
+    <a class="paper rise" href="/samples/mingxin-accounting.html" target="_blank" rel="noopener" aria-label="${t.previewTag}">
+      <div class="ph"><span>诊断报告 · 样例</span><span>信息完整度 92%</span></div>
+      <h3>明信财税 · 代理记账</h3>
+      <p class="lede">18人，12个会计服务300家小微企业。月初催票据、微信群里反复答同样的问题，占掉大量时间。</p>
+      <div class="agent"><b>智能体 1 · 微信群问题回复助手</b>
+        <p>员工把客户问题复制给它，它起草规范回复，会计检查后再发。</p>
+        <dl><div><dt>工期</dt><dd>2至3周</dd></div><div><dt>开发</dt><dd>¥6,500至2.5万</dd></div><div><dt>每月运行</dt><dd>¥29至55</dd></div></dl>
+        <p class="src">电价出处：国网湖北2026年6月代理购电价格</p>
+      </div>
+      <div class="agent" aria-hidden="true"><b>智能体 2 · 票据催收整理助手</b>
+        <p>每月提醒客户交票据，帮会计汇总已收票据的进度。</p>
+        <dl><div><dt>工期</dt><dd>1至2周</dd></div><div><dt>开发</dt><dd>¥4,000至1.6万</dd></div><div><dt>每月运行</dt><dd>共用服务器</dd></div></dl>
+      </div>
+      <span class="tag">${t.previewTag}</span>
+    </a>
+  </div>
+  <section><h2>${t.proofH}</h2><ol class="rows">${t.proofs.map(([a, b], k) => `<li><span class="n">0${k + 1}</span><b>${a}</b><span>${b}</span></li>`).join("")}</ol></section>
+  <section><h2>${t.howH}</h2><ol class="rows">${t.how.map(([a, b], k) => `<li><span class="n">0${k + 1}</span><b>${a}</b><span>${b}</span></li>`).join("")}</ol></section>
+  <section><h2>${t.samplesH}</h2><ul class="samplelist samples">${SAMPLES.map((s) => { const [a, b] = nm(s.name); return `<li><a href="/samples/${s.slug}.pdf" target="_blank" rel="noopener">${esc(a)}<span>${esc(b)}</span><i>${t.view}</i></a></li>`; }).join("")}</ul></section>
+  <footer class="foot"><span>企业AI转型快速诊断 · 2026</span><a href="/admin">${t.admin}</a></footer>`;
   $("start").onclick = start;
   $("send").textContent = t.send;
   $("skip").textContent = t.skip;
@@ -225,6 +396,7 @@ function answer(skip) {
 
 async function checkThen(q, f) {
   busy = true;
+  UI.busy($("send"), true);
   const dots = bubble("bot typing", "···");
   let res = { ok: true };
   try {
@@ -235,6 +407,7 @@ async function checkThen(q, f) {
   }
   dots.remove();
   busy = false;
+  UI.busy($("send"), false);
   if (res.ok) return next();
   if (res.giveUp) {
     bubble("bot follow", `<span class="step">${t.unknownTag}</span>${esc(res.ask)}`);
@@ -294,7 +467,8 @@ async function finish() {
   } catch (err) {
     clearInterval(anim);
     const msg = /[\u4e00-\u9fff]/.test(err.message || "") ? err.message : "网络连接出了问题。";
-    w.innerHTML = `<h2>${t.fail}</h2><p class="error">${esc(msg)}</p><button class="primary" id="retry">${t.retry}</button>`;
+    UI.toast(msg, true);
+    w.innerHTML = `<h2>${t.fail}</h2><button class="primary" id="retry">${t.retry}</button>`;
     $("retry").onclick = () => { w.style.display = "none"; finish(); };
   }
 }
@@ -308,7 +482,7 @@ function show(id, minutes, seconds) {
     <a class="ghost" href="/r/${id}" target="_blank" rel="noopener">${t.open}</a>
     <button class="ghost" id="again">${t.again}</button></div></div>
     <iframe src="/r/${id}" title="report"></iframe>`;
-  $("again").onclick = () => location.reload();
+  $("again").onclick = async () => { if (await UI.confirmDialog({ title: t.againT, body: t.againP, ok: t.againOk, cancel: t.cancel })) location.reload(); };
   toTop(r);
 }
 

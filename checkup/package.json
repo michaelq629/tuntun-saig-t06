@@ -7,7 +7,7 @@
   "engines": { "node": ">=22.13" },
   "scripts": {
     "start": "node --import tsx server.ts",
-    "test": "node --import tsx --test checkup.test.ts admin.test.ts industry.test.ts",
+    "test": "node --import tsx --test checkup.test.ts admin.test.ts industry.test.ts calc.test.ts",
     "samples": "node --import tsx make-samples.ts",
     "eval": "node --import tsx eval/run.ts"
   },

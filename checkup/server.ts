@@ -15,6 +15,8 @@ import { QUESTIONS, type Answers } from "./questions.ts";
 import { renderReport } from "./render.ts";
 import { checkUp, ID_RE, newId, type Report } from "./report.ts";
 import { SAMPLES } from "./samples/companies.ts";
+import { serveDl } from "./dl.ts";
+import { RESPONSE_ALREADY_SENT } from "@hono/node-server/utils/response";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const store = resolve(process.env.CHECKUP_DATA ?? resolve(here, "../../data/checkup-reports"));
@@ -214,6 +216,13 @@ app.get("/samples/:file", (c) => {
   if (!/^[a-z-]+\.(pdf|html)$/.test(file) || !existsSync(path)) return notFoundPage(c);
   const pdf = file.endsWith(".pdf");
   return c.body(new Uint8Array(readFileSync(path)), 200, { "Content-Type": pdf ? "application/pdf" : "text/html; charset=utf-8" });
+});
+
+// 演示视频：/dl/demo-31.html 与 mp4（文件放在 checkup/dl/，不进仓库）
+app.on(["GET", "HEAD"], "/dl/:file", (c) => {
+  const { incoming, outgoing } = c.env as { incoming: import("node:http").IncomingMessage; outgoing: import("node:http").ServerResponse };
+  if (!incoming || !serveDl(incoming, outgoing, resolve(here, "dl"), c.req.param("file"))) return notFoundPage(c);
+  return RESPONSE_ALREADY_SENT;
 });
 
 app.notFound((c) => notFoundPage(c));

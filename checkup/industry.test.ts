@@ -193,7 +193,8 @@ test("every number in the report adds up: lines, totals, runs, electricity, work
     }
     const together = combinedMonthly(r.agents.map((a) => a.estimate));
     assert.ok(together.total[0] <= r.agents.reduce((s, a) => s + a.estimate.monthly[0], 0));
-    const html = renderReport(r);
+    // 去掉悬停算式的标记，只看页面上显示的文字
+    const html = renderReport(r).replace(/<span class="calc" [^>]*>([^<]*)<\/span><span class="calc-src"[^>]*>[^<]*<\/span>/g, "$1");
     const sum = r.agents.reduce<[number, number]>((s, a) => [s[0] + a.estimate.build[0], s[1] + a.estimate.build[1]], [0, 0]);
     assert.ok(html.includes(`开发费用合计${sum[0].toLocaleString("en")}至${sum[1].toLocaleString("en")}元`));
   }

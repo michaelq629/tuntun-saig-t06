@@ -26,6 +26,7 @@
 ## 产品考量（为什么这样做）
 
 - **大模型不写价格**：价格和工期全部由代码计算，大模型只负责摘取回答里的原话和数量。这样价格经得起追问。
+- **报告里每个数字都能看到算式**：鼠标放上去（手机上点一下）就显示带真实数字的算式，比如「6.5人天 × 每人天900元 = 5,850元 → 取整到五百元 6,000元」。算式和数字出自同一段代码（`calc.ts`），页面会先核对算式结果等于显示的数字，对不上就不显示；测试把 27 份报告里的每一步重新算一遍。
 - **不承诺收益**：这是本单的红线。凡是提到营收、利润、回本、节省多少的句子，整句删掉。报告底部注明：价格只是成本。
 - **按中国的落地规则设计**：个人微信不接机器人，客户信息先脱敏，数据不能出公司就本地部署，发票只由财务在税务系统里开，医药问题转给执业药师，不做 AI 外呼。
 - **违法需求直接拒绝**：刷好评、虚开发票、“武汉第一”这类宣传，报告会写明违法，并改成合法的做法。
@@ -68,7 +69,7 @@
 cd checkup
 npm install
 npm start                                  # 打开 http://localhost:8731（写报告需要环境变量 XAI_API_KEY）
-npm test                                   # 32 个测试：行业参数、追问、默认项标注、数字重新加总、价格、电费、红线、后台
+npm test                                   # 35 个测试：行业参数、追问、默认项标注、数字重新加总、价格、电费、红线、后台、算式逐步复核
 npm run eval                               # 36 份报告评测
 node --import tsx buttons-check.ts <链接>   # 点遍每个按钮
 ```
@@ -111,4 +112,4 @@ node --import tsx buttons-check.ts <链接>   # 点遍每个按钮
 - Consultant admin at `/admin` (PIN from `ADMIN_PIN`, demo 2026): report count, median minutes to finish, PDF downloads, top agent type, a leads table that opens each report, date-range filter and a clean Excel export. Every number has a how-it's-computed tooltip.
 - Industry profiles (15 industries: days, hours, shifts, peaks, seasons, default volumes, NBS wages by sector and region, Hubei tariffs) drive every run, hour and cost figure; the company's own answers override them, and each figure says which it came from. Vague, evasive or implausible answers get up to two firm follow-ups (rules in code, the model only rewords them); unresolved items are marked unknown and shown in a completeness score.
 - AI use: all code was written by AI coding assistants; the player owned the product direction, trade-offs and acceptance. Reports use xAI Grok 4.20 (fallback grok-4.7); prices are computed by code from public sources (NBS wages, Wuhan social insurance, Aliyun prices, State Grid Hubei tariffs). All test companies are fictional.
-- Tests: `cd checkup && npm test` (32). Details are in [docs/DETAILS.md](docs/DETAILS.md).
+- Tests: `cd checkup && npm test` (35). Details are in [docs/DETAILS.md](docs/DETAILS.md).
