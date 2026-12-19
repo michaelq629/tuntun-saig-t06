@@ -38,11 +38,23 @@ function allowModel(req: IncomingMessage) {
 }
 
 const toSimplified = OpenCC.Converter({ from: "tw", to: "cn" });
+// 只接受浏览器录音的几种容器，并把格式写死给 ffmpeg：
+// 不让 ffmpeg 自动识别格式，否则上传一个播放列表文件就能让它去读本机文件或访问网址。
+function audioFormat(b: Buffer): string | null {
+  if (b.length < 12) return null;
+  if (b.readUInt32BE(0) === 0x1a45dfa3) return "matroska"; // webm / mkv (Chrome, Firefox)
+  if (b.toString("latin1", 0, 4) === "OggS") return "ogg";
+  if (b.toString("latin1", 4, 8) === "ftyp") return "mov"; // mp4 / m4a (Safari)
+  if (b.toString("latin1", 0, 4) === "RIFF" && b.toString("latin1", 8, 12) === "WAVE") return "wav";
+  return null;
+}
 async function transcribe(audio: Buffer): Promise<string> {
+  const fmt = audioFormat(audio);
+  if (!fmt) throw new Error("unsupported audio format");
   const dir = mkdtempSync(`${tmpdir()}/cafe34-stt-`);
   try {
     writeFileSync(`${dir}/in`, audio);
-    await new Promise<void>((ok, bad) => execFile("/usr/bin/ffmpeg", ["-loglevel", "error", "-y", "-i", `${dir}/in`, "-t", "15", "-ar", "16000", "-ac", "1", "-f", "wav", `${dir}/x.wav`], { timeout: 10_000 }, (e) => (e ? bad(e) : ok())));
+    await new Promise<void>((ok, bad) => execFile("/usr/bin/ffmpeg", ["-loglevel", "error", "-y", "-protocol_whitelist", "file", "-f", fmt, "-i", `${dir}/in`, "-t", "15", "-ar", "16000", "-ac", "1", "-f", "wav", `${dir}/x.wav`], { timeout: 10_000 }, (e) => (e ? bad(e) : ok())));
     const form = new FormData();
     form.append("file", new Blob([readFileSync(`${dir}/x.wav`)], { type: "audio/wav" }), "x.wav");
     form.append("response_format", "json");
