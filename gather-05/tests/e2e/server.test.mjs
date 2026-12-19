@@ -113,7 +113,7 @@ test('unknown sample sets are 404, including #01-only ones', async () => {
 });
 
 test('a #05 prompt is logged for human review and its snapshot is served', async () => {
-  const snapshot = `data:image/jpeg;base64,${fs.readFileSync(path.join(ROOT, 'shots', '05-gathering-surge.jpg')).subarray(0, 1000).toString('base64')}`;
+  const snapshot = `data:image/jpeg;base64,${fs.readFileSync(path.join(ROOT, 'shots', '05-home.jpg')).subarray(0, 1000).toString('base64')}`;
   const response = await postAlert({ source: '05', type: '长时间围聚', level: 'yellow', title: '围聚测试', count: 20, snapshot });
   assert.equal(response.status, 201);
   const alert = await response.json();
