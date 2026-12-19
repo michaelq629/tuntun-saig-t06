@@ -5,6 +5,8 @@ const safeStorage = (getArea) => ({
 });
 const LOCAL = safeStorage(() => localStorage);
 const SESSION = safeStorage(() => sessionStorage);
+try { history.scrollRestoration = "manual"; } catch {}
+addEventListener("pageshow", () => scrollTo(0, 0));
 const I18N = {
   lang: "zh",
   dict: {
@@ -84,6 +86,26 @@ function toast(msg, ms = 2800, action) {
   if (action) { const b = document.createElement("button"); b.type = "button"; b.textContent = action.label; b.addEventListener("click", () => { el.remove(); action.run(); }); el.append(b); }
   document.body.append(el);
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.remove(), ms);
+}
+function confirmDialog({ title, body, ok, danger }) {
+  return new Promise((resolve) => {
+    const d = document.createElement("dialog");
+    d.className = "confirm";
+    d.innerHTML = `<div class="dh"><h2></h2></div><div class="db"><p class="small" style="color:var(--ink)"></p><div class="row" style="margin-top:16px;justify-content:flex-end"><button type="button" class="ghost" data-no></button><button type="button" data-yes></button></div></div>`;
+    d.querySelector("h2").textContent = title;
+    d.querySelector("p").textContent = body;
+    const no = d.querySelector("[data-no]");
+    no.textContent = t("cancel");
+    const yes = d.querySelector("[data-yes]");
+    yes.textContent = ok;
+    if (danger) yes.className = "danger-fill";
+    const done = (v) => { d.close(); d.remove(); resolve(v); };
+    no.addEventListener("click", () => done(false));
+    yes.addEventListener("click", () => done(true));
+    d.addEventListener("cancel", (e) => { e.preventDefault(); done(false); });
+    document.body.append(d);
+    d.showModal();
+  });
 }
 
 (function tips() {

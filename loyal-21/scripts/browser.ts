@@ -11,7 +11,7 @@ function findChrome(): string | undefined {
   for (const d of readdirSync(root).filter((d) => d.startsWith("chromium-")).sort().reverse()) { const p = `${root}/${d}/chrome-linux64/chrome`; if (existsSync(p)) return p; }
 }
 export const BASE = (process.env.BASE ?? "http://localhost:5778").replace(/\/$/, "");
-export const TEST_KEY = (() => { const file = process.env.LOYAL_TEST_KEY_FILE; if (!file) return ""; try { return readFileSync(file, "utf8").trim(); } catch { return ""; } })();
+export const TEST_KEY = (() => { try { return readFileSync(process.env.LOYAL_TEST_KEY_FILE ?? `${process.env.HOME}/tuntun-public/data/loyal21-test-key`, "utf8").trim(); } catch { return ""; } })();
 export async function memGuard(minGb = 4) {
   for (let i = 0; i < 60; i++) {
     const kb = Number(execSync("awk '/MemAvailable/{print $2}' /proc/meminfo").toString().trim());

@@ -17,19 +17,15 @@
   .role .purpose { margin: 0; font-size: 16px; color: var(--muted); line-height: 1.7; flex: 1; }
   html[lang=en] .role .purpose { line-height: 1.5; }
   .role .btn { align-self: flex-start; }
-  .mock { background: #f5f5f7; border-radius: 12px; padding: 16px; height: 200px; display: flex; flex-direction: column; justify-content: center; }
-  .mock .screen { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .mock { background: color-mix(in srgb, var(--ink) 4%, var(--bg)); border-radius: 12px; padding: 16px; height: 200px; display: flex; flex-direction: column; justify-content: center; }
+  .mock .screen { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
   .cust .pts { font-size: 32px; font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; }
-  .cust .pts span { font-size: 16px; font-weight: 400; color: var(--muted); margin-left: 4px; }
-  .chip { display: inline-flex; align-items: center; min-height: 32px; margin-top: 8px; padding: 4px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-press); font-size: 16px; font-weight: 600; }
-  .own .bars { display: flex; flex-direction: column; gap: 10px; }
-  .own .kv { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--muted); }
-  .own .kv b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .own .track { display: block; height: 6px; margin-top: 4px; background: #f0f0f3; border-radius: 3px; }
-  .own .track i { display: block; height: 6px; border-radius: 3px; background: var(--accent); }
-  .strengths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 24px; margin: 40px 0 0; padding: 0; list-style: none; }
-  .strengths li { display: flex; align-items: flex-start; gap: 8px; font-size: 16px; font-weight: 600; line-height: 1.5; }
-  .strengths li::before { content: "✓"; flex: none; color: var(--accent-press); font-weight: 700; }
+  .chip { display: inline-flex; align-items: center; min-height: 32px; margin-top: 8px; margin-right: 8px; padding: 4px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-press); font-size: 16px; font-weight: 600; }
+  .own .kv { display: flex; justify-content: space-between; gap: 8px; min-height: 32px; align-items: center; font-size: 14px; color: var(--muted); }
+  .own .kv b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .strengths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 24px; margin: 48px 0 0; padding: 0; list-style: none; counter-reset: s; }
+  .strengths li { font-size: 16px; font-weight: 600; line-height: 1.5; }
+  .strengths li::before { counter-increment: s; content: counter(s, decimal-leading-zero); display: block; margin-bottom: 4px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; font-weight: 400; letter-spacing: .02em; color: var(--muted); }
   .home .foot { align-items: center; font-size: 14px; color: var(--muted); }
   .foot .quiet { color: var(--muted); font-weight: 400; }
   @media (max-width: 639px) {
@@ -43,27 +39,27 @@
 <body>
 <!--DATA-->
 <header class="top"><div class="in">
-  <a class="brand" href="/"><span class="logo">陶</span><span class="nm"><span data-i="shopName"></span><span class="sub" data-i="appName"></span></span></a>
+  <a class="brand" href="/"><img class="logo" src="/icon.svg" alt=""><span class="nm"><span data-i="shopName"></span><span class="sub" data-i="appName"></span></span></a>
   <button type="button" data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
 </div></header>
 <main class="wrap home">
   <h1 data-i="hH"></h1>
   <div class="roles">
-    <a class="card role" id="openPhone" href="/m">
-      <div class="mock cust" aria-hidden="true"><div class="screen"><div class="pts">128<span data-i="mockPts"></span></div><div class="chip" data-i="mockCoupon"></div></div></div>
-      <h2 data-i="custH"></h2>
-      <p class="purpose" data-i="custP"></p>
-      <span class="btn primary" data-i="custGo"></span>
-    </a>
     <a class="card role" href="/admin">
       <div class="mock own" aria-hidden="true"><div class="screen"><div class="bars">
-        <div><div class="kv"><span data-i="mockRep"></span><b>65%</b></div><span class="track"><i style="width:65%"></i></span></div>
-        <div><div class="kv"><span data-i="mockNew"></span><b>7</b></div><span class="track"><i style="width:35%"></i></span></div>
-        <div><div class="kv"><span data-i="mockBack"></span><b>29</b></div><span class="track"><i style="width:48%"></i></span></div>
+        <div class="kv"><span data-i="mockRep"></span><b id="liveRate">—</b></div>
+        <div class="kv"><span data-i="mockNew"></span><b id="liveWeek">—</b></div>
+        <div class="kv"><span data-i="mockBack"></span><b id="liveBack">—</b></div>
       </div></div></div>
       <h2 data-i="ownH"></h2>
       <p class="purpose" data-i="ownP"></p>
-      <span class="btn" data-i="ownGo"></span>
+      <span class="btn primary" data-i="ownGo"></span>
+    </a>
+    <a class="card role" id="openPhone" href="/m">
+      <div class="mock cust" aria-hidden="true"><div class="screen"><div class="pts">¥5</div><div class="chip" data-i="mockOff"></div><div class="chip" data-i="mockCoupon"></div></div></div>
+      <h2 data-i="custH"></h2>
+      <p class="purpose" data-i="custP"></p>
+      <span class="btn" data-i="custGo"></span>
     </a>
   </div>
   <ul class="strengths">
@@ -75,22 +71,23 @@
   <footer class="foot">
     <a class="quiet" href="/judge" data-i="acceptLink"></a>
     <a class="quiet" href="/guide" data-i="guideLink"></a>
-    <span data-i="footNote"></span>
+    <span class="sim-tag" data-i="simTag" data-i-tip="simTip"></span>
   </footer>
 </main>
 <script src="/common.js"></script>
 <script>
 I18N.add({
   hTitle: ["陶仙居 · 老顾客复购助手", "Taoxianju · Regulars' Return Helper"],
-  hH: ["你是顾客，还是店主？", "Customer, or the owner?"],
-  custH: ["我是顾客", "I'm a customer"],
-  custP: ["一点加入会员，看积分和券，一点退订。", "Join in one tap, see points and coupons, unsubscribe in one tap."],
-  custGo: ["打开会员页", "Open membership"],
+  hH: ["让老顾客常回来", "Bring your regulars back"],
+  custH: ["顾客那一端", "What customers see"],
+  custP: ["扫码点完单，一点入会；收到提醒，一点退订。", "After a QR order, one tap to join; one tap to unsubscribe from any reminder."],
+  custGo: ["看顾客页面", "See the customer side"],
   ownH: ["我是店主", "I'm the owner"],
   ownP: ["看会员、只提醒同意的人、核对复购率。", "Members, consent-only reminders, and the numbers."],
   ownGo: ["进入后台", "Open dashboard"],
-  mockPts: ["分", "pts"],
+  mockOff: ["满 ¥5 抵一次", "¥5 off each time"],
   mockCoupon: ["生日券 ¥10", "Birthday coupon ¥10"],
+  simTip: ["会员、订单和手机号都是虚构的示例。", "Members, orders and phone numbers are fictional."],
   mockRep: ["复购率", "Repeat rate"], mockNew: ["本周新会员", "New this week"], mockBack: ["提醒后回来", "Back after a reminder"],
   s1: ["一点入会", "One-tap join"],
   s2: ["一点退订", "One-tap unsubscribe"],
@@ -98,9 +95,13 @@ I18N.add({
   s4: ["复购率可以核对", "A repeat rate you can verify"],
   acceptLink: ["验收清单", "Acceptance checklist"],
   guideLink: ["一页说明", "One-page guide"],
-  footNote: ["会员、订单和手机号都是虚构的示例数据。", "Members, orders and phone numbers are fictional sample data."],
-});
+  });
 I18N.init();
+const pv = pageData().preview || {};
+const put = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+put("liveRate", pv.den ? `${Number(pv.rate).toFixed(1)}%` : "—");
+put("liveWeek", pv.week ?? "—");
+put("liveBack", pv.back ?? "—");
 </script>
 </body>
 </html>

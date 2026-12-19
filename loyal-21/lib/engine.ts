@@ -196,8 +196,8 @@ export class Shop {
     const capBlocks = Math.floor(Math.floor(afterCoupon * RULES.redeemMaxShare) / RULES.redeemValue);
     q.maxBlocks = Math.max(0, Math.min(Math.floor(bal / RULES.redeemBlock), capBlocks));
     const blocks = want.blocks === "max" ? q.maxBlocks : Number(want.blocks ?? 0);
-    if (!Number.isInteger(blocks) || blocks < 0) return { ...q, ok: false, zh: "积分数量不对", en: "Invalid points amount" };
-    if (blocks > q.maxBlocks) return { ...q, ok: false, zh: `这一单最多用 ${q.maxBlocks * RULES.redeemBlock} 分`, en: `You can use at most ${q.maxBlocks * RULES.redeemBlock} points on this order` };
+    if (!Number.isInteger(blocks) || blocks < 0) return { ...q, ok: false, zh: "抵扣数量不对", en: "That discount amount isn't valid" };
+    if (blocks > q.maxBlocks) return { ...q, ok: false, zh: `这一单最多抵 ¥${yuan(q.maxBlocks * RULES.redeemValue)}`, en: `You can take at most ¥${yuan(q.maxBlocks * RULES.redeemValue)} off this order` };
     q.pointsUsed = blocks * RULES.redeemBlock; q.pointsOff = pointsToFen(q.pointsUsed);
     q.paid = subtotal - q.couponOff - q.pointsOff;
     q.earned = Math.floor(q.paid / 100) * RULES.pointsPerYuan;
@@ -246,7 +246,7 @@ export class Shop {
     if (o.day !== dayOf(now)) return { ok: false, zh: "只能撤销当天的订单", en: "Only today's orders can be cancelled" };
     if (o.m && o.earned) {
       const lot = this.lots(o.m, now).find((l) => l.lot === o.id);
-      if (!lot || lot.left !== o.earned) return { ok: false, zh: "这一单送的积分已经用掉了，不能撤销", en: "The points from this order were already used — it can't be cancelled" };
+      if (!lot || lot.left !== o.earned) return { ok: false, zh: "这一单记入的钱已经用掉了，不能撤销", en: "The credit from this order was already used — it can't be cancelled" };
     }
     o.status = "cancelled"; o.cancelledAt = now;
     if (o.m) {
@@ -267,7 +267,7 @@ export class Shop {
     }
     if (kind === "points") {
       const s = this.expiringSoon(m.id, now);
-      return { zh: `${m.nick}，你有 ${s.pts} 分将在 ${s.first ? dayOf(s.first) : ""} 到期，满 100 分就能抵 ¥5，下次到店记得用。`, en: `You have ${s.pts} points expiring on ${s.first ? dayOf(s.first) : ""}. Every 100 points takes ¥5 off — use them on your next visit.` };
+      return { zh: `${m.nick}，你有 ¥${yuan(s.pts * 5)} 将在 ${s.first ? dayOf(s.first) : ""} 到期，满 ¥5 就能抵，下次到店记得用。`, en: `¥${yuan(s.pts * 5)} of your credit expires on ${s.first ? dayOf(s.first) : ""}. It can be used once it reaches ¥5 — bring it on your next visit.` };
     }
     return { zh: `${m.nick}，好久不见！鱼籽炸酱面还是老味道，这周有空来店里坐坐？`, en: `Long time no see! The fish-roe zhajiang noodles are waiting — drop by this week?` };
   }

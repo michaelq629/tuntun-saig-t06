@@ -11,7 +11,7 @@
 <body>
 <!--DATA-->
 <header class="top"><div class="in">
-  <a class="brand" href="/"><span class="logo">陶</span><span class="nm"><span data-i="shopShort"></span><span class="sub" data-i="appName"></span></span></a>
+  <a class="brand" href="/"><img class="logo" src="/icon.svg" alt=""><span class="nm"><span data-i="shopShort"></span><span class="sub" data-i="appName"></span></span></a>
   <button type="button" data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
 </div></header>
 <main class="wrap"><div class="card ubox" id="box"></div></main>
@@ -28,7 +28,7 @@ const D = pageData();
 function draw() {
   const ch = D.ch ? t(`ch${D.ch}`) : "";
   document.getElementById("box").innerHTML = D.ok
-    ? `<div class="tick">✓</div><h1>${t("uOk", { ch })}</h1><p class="small">${D.changed ? t("uOkS", { ch }) : t("uAlready", { ch })}</p><a class="btn" href="/m?tab=member">${t("uMember")}</a>`
+    ? `<div class="tick"></div><h1>${t("uOk", { ch })}</h1><p class="small">${D.changed ? t("uOkS", { ch }) : t("uAlready", { ch })}</p><a class="btn" href="/m?tab=member">${t("uMember")}</a>`
     : `<div class="tick bad">!</div><h1>${t("uBad")}</h1><p class="small">${t("uBadS")}</p><a class="btn" href="/m?tab=member">${t("uMember")}</a>`;
 }
 I18N.init(); draw();

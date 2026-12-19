@@ -1,57 +1,52 @@
 I18N.add({
   mTitle: ["陶仙居 · 会员", "Taoxianju · Members"], mSub: ["扫码点单 · 会员", "Order & membership"],
   tOrder: ["点单", "Order"], tMember: ["会员", "Membership"], tInbox: ["消息", "Messages"],
-  stripJoinB: ["加入会员：下单就积分", "Join: earn points on every order"], stripJoinS: ["生日还送 ¥10 券 · 点一下就加入", "Plus a ¥10 birthday coupon · one tap to join"],
-  stripMemB: ["{n} · 积分 {p}", "{n} · {p} points"], stripMemS: ["{c} 张可用券 · 点这里看会员卡", "{c} coupon(s) ready · tap for your card"],
+  stripJoinB: ["加入会员，消费记成能抵的钱", "Join, and spending becomes money off"], stripJoinS: ["生日还送 ¥10 券 · 点一下就加入", "Plus a ¥10 birthday coupon · one tap to join"],
+  stripMemB: ["{n} · ¥{y}", "{n} · ¥{y}"], stripMemS: ["{c} 张可用券 · 点这里看会员卡", "{c} coupon(s) ready · tap for your card"],
   checkout: ["去结算", "Checkout"], cartH: ["确认订单", "Your order"], dine: ["堂食", "Eat in"], take: ["打包", "Takeaway"],
-  cartHint: ["会员下单可积分", "Members earn points"], cartHintMem: ["本单约积 {e} 分", "About {e} points on this order"],
-  add: ["加一份", "Add one"], minus: ["减一份", "Remove one"],
+  cartHint: ["会员下单会记入可抵的钱", "Members earn money off"], cartHintMem: ["本单记入 ¥{y}", "This order adds ¥{y}"],
+  add: ["加一份", "Add one"], minus: ["减一份", "Remove one"], addWord: ["加", "Add"],
   place: ["下单 · {p}", "Place order · {p}"],
-  billSub: ["原价", "Subtotal"], billCoupon: ["生日券", "Birthday coupon"], billPts: ["积分抵扣（{n} 分）", "Points ({n})"], billPaid: ["实付", "To pay"],
-  billEarn: ["本单积分 +{n}", "Earn +{n} points"], billEarnNo: ["加入会员后，这一单也能积 {n} 分", "Join after ordering and this order still earns {n} points"],
-  tipEarn: ["实付每满 1 元积 1 分，不足 1 元的零头不积。例：实付 ¥21.5 积 21 分。", "1 point per full yuan paid; cents are dropped. E.g. ¥21.5 paid earns 21 points."],
-  tipPts: ["100 分抵 ¥5，按整 100 分用；每单最多抵掉（用券后）金额的一半。", "100 points = ¥5, used in whole hundreds; at most half of the order (after coupons)."],
+  billSub: ["原价", "Subtotal"], billCoupon: ["生日券", "Birthday coupon"], billPts: ["抵扣", "Off"], billPaid: ["实付", "To pay"],
+  billEarn: ["本单记入 ¥{y}", "This order adds ¥{y}"], billEarnNo: ["加入后，这一单记入 ¥{y}", "Join and this order adds ¥{y}"],
+  tipEarn: ["每消费满 ¥1 记入 ¥0.05，不足 ¥1 不记。例：实付 ¥21.5 记入 ¥1.05。满 ¥5 抵一次。", "Every full ¥1 spent adds ¥0.05. ¥21.5 paid adds ¥1.05. You can take ¥5 off once it reaches ¥5."],
+  tipPts: ["按 ¥5 一次来抵，每单最多抵掉用券后金额的一半。", "Taken off in steps of ¥5, and at most half the order after coupons."],
   tipCoupon: ["生日券 ¥10，满 ¥20 可用，生日前 7 天到生日后 7 天有效，一年一张，一单只能用一张。", "Birthday coupon: ¥10 off orders of ¥20+, valid from 7 days before to 7 days after your birthday, one a year, one per order."],
-  perkCoupon: ["用生日券 −¥{v}", "Use birthday coupon −¥{v}"], perkPts: ["用 {n} 分抵 ¥{y}", "Use {n} points for ¥{y} off"],
-  perkPtsNo: ["积分 {b}：满 100 分才能抵，还差 {d} 分", "{b} points: 100 needed to redeem, {d} to go"], perkPtsCap: ["这一单太小，积分最多抵一半，暂时用不了", "This order is too small — points can cover at most half"],
+  perkCoupon: ["用生日券 −¥{v}", "Use birthday coupon −¥{v}"], perkPts: ["抵扣 ¥{y}", "Take ¥{y} off"],
+  perkPtsNo: ["已记入 ¥{b}，满 ¥5 才能抵，还差 ¥{d}", "¥{b} so far. ¥5 needed to redeem, ¥{d} to go"], perkPtsCap: ["这一单太小，抵扣最多一半，暂时用不了", "This order is too small — a discount can cover at most half"],
   doneH: ["下单成功 · {no}", "Order placed · {no}"], doneSub: ["{mode} · 已发给后厨，请到柜台付款", "{mode} · sent to the kitchen. Pay at the counter."],
   again: ["再点一单", "Order something else"],
-  joinH: ["加入会员，这一单就积", "Join now and this order earns"], joinPts: ["{n} 分", "{n} pts"],
-  joinL1: ["每消费 1 元积 1 分，100 分抵 ¥5", "1 point per yuan, 100 points = ¥5 off"], joinL2: ["填生日，生日前后送 ¥10 券", "Add your birthday for a ¥10 coupon"], joinL3: ["到店提醒默认关闭，你想收才打开，随时一键退订", "Reminders are off unless you turn them on; unsubscribe any time in one tap"],
-  joinBtn: ["一键加入会员", "Join in one tap"], joinFine: ["不用填资料，不会自动给你发任何消息。", "No forms. We won't send you anything unless you say so."],
-  joinedH: ["已加入会员！", "You're a member!"], joinedS: ["这一单积了 {n} 分，会员码 {c}（到柜台报这个码就能用积分和券）。", "This order earned {n} points. Member code {c} — give it at the counter to use points and coupons."],
-  joinedS0: ["会员码 {c}（到柜台报这个码就能用积分和券）。", "Member code {c} — give it at the counter to use points and coupons."],
-  remindH: ["想收到店提醒吗？", "Want visit reminders?"], remindS: ["默认关闭。只按你打开的方式发，7 天最多 1 条；打开就是同意，关掉就是退订，各点一下。", "Off by default. We only use the way you switch on, at most one every 7 days. On = agree, off = unsubscribe — one tap each."],
+  joinH: ["这一单记入", "This order adds"], joinSub: ["满 ¥5 抵一次。生日另送 ¥10 券。", "¥5 off once it reaches that. A ¥10 birthday coupon as well."],
+  joinBtn: ["一键加入会员", "Join in one tap"], joinFine: ["不用填资料，不会自动发任何消息。", "No forms. Nothing is sent unless you ask."],
+  joinedH: ["已加入会员！", "You're a member!"], joinedS: ["这一单记入 ¥{y}。会员码 {c}，到柜台报这个码就能抵。", "This order added ¥{y}. Member code {c} — give it at the counter."],
+  joinedS0: ["会员码 {c}，到柜台报这个码就能抵。", "Member code {c} — give it at the counter."],
+  remindH: ["想收到店提醒吗？", "Want visit reminders?"], remindS: ["默认关闭。只按你打开的方式发，7 天最多 1 条。打开是同意，关掉是退订。", "Off by default. Only the way you switch on, at most one every 7 days. On means you agree, off means you unsubscribe."],
   chWechatS: ["免费，在微信“服务通知”里收", "Free, arrives in WeChat 'Service notices'"], chSmsS: ["发到你的手机号", "Sent to your mobile number"],
   smsPhone: ["手机号（只用来发提醒）", "Mobile number (used only for reminders)"], smsAgree: ["同意短信提醒", "Agree to SMS reminders"],
   smsConsent: ["点“同意”即表示你同意陶仙居按这个号码发到店提醒短信，回 T 即可退订。", "By tapping Agree you allow Taoxianju to text this number with visit reminders. Reply T to stop."],
   onSince: ["已同意 · {t}", "Agreed · {t}"], offSince: ["已关闭 · {t}", "Off · {t}"], offNever: ["未开启", "Not on"],
-  bdH: ["生日", "Birthday"], bdS: ["填了生日，生日前 7 天自动发 ¥10 券（满 ¥20 可用）。只能填一次。", "Add it and a ¥10 coupon (on ¥20+) arrives 7 days before. Can be set once."],
+  bdH: ["生日", "Birthday"], bdS: ["只能填一次。生日前 7 天送 ¥10 券，满 ¥20 可用。", "Set once. A ¥10 coupon (on ¥20+) arrives 7 days before."],
   bdMonth: ["月", "Month"], bdDay: ["日", "Day"], bdSave: ["保存生日", "Save birthday"], bdSet: ["{d}（已填，如需更改请找店员）", "{d} (set — ask the staff to change it)"],
   bdGot: ["生日券已发到你的会员卡", "Your birthday coupon is on your card"],
-  cardLvl: ["陶仙居会员", "Taoxianju member"], cardCode: ["会员码", "Member code"], cardPts: ["分", "pts"],
-  cardWorth: ["可抵 ¥{y}", "Worth ¥{y}"], cardNext: ["再 {n} 分可再抵 ¥5", "{n} more points for another ¥5"], cardNext0: ["再 {n} 分就能抵 ¥5", "{n} more points to get ¥5 off"],
-  tipBal: ["积分余额 = 获得的 − 用掉的 − 过期的。每一笔都在下面“积分明细”里。", "Balance = earned − used − expired. Every entry is in 'Points history' below."],
-  tipWorth: ["100 分抵 ¥5，不足 100 分的部分暂时不能抵。", "100 points = ¥5; leftovers under 100 can't be used yet."],
-  expiring: ["{n} 分将在 {d} 过期", "{n} points expire on {d}"],
-  couponsH: ["我的券", "My coupons"], noCoupons: ["还没有券。填了生日，生日前 7 天会自动发 ¥10 券。", "No coupons yet. Add your birthday and a ¥10 coupon arrives 7 days before it."],
+  cardLvl: ["陶仙居会员", "Taoxianju member"], cardCode: ["会员码", "Member code"],
+  cardNow: ["现在能抵", "Ready to use"], cardProg: ["抵扣进度", "Toward ¥5 off"],
+  cardMore: ["再记入 ¥{y}，可再抵 ¥5", "¥{y} more, then another ¥5 off"], cardNeed: ["满 ¥5 才能抵，还差 ¥{y}", "¥5 needed. ¥{y} to go"],
+  tipBal: ["现在能抵的钱。每消费 ¥1 记入 ¥0.05，满 ¥5 抵一次。每一笔在下面的明细里。", "What you can take off now. Every ¥1 spent adds ¥0.05, and ¥5 comes off once it reaches ¥5. Each entry is in the list below."],
+  expiring: ["¥{y} 将在 {d} 过期", "¥{y} expires on {d}"],
+  couponsH: ["我的券", "My coupons"], noCoupons: ["还没有券。填了生日，生日前 7 天会收到 ¥10 券。", "No coupons yet. Add your birthday and a ¥10 coupon arrives 7 days before."],
   cpBday: ["{y} 年生日券 · 满 ¥{m} 可用", "{y} birthday coupon · on ¥{m}+"], cpValid: ["{a} 至 {b}", "{a} to {b}"],
   cpopen: ["可用", "Ready"], cpused: ["已用", "Used"], cpexpired: ["已过期", "Expired"],
   remindH2: ["到店提醒", "Visit reminders"],
-  ledgerH: ["积分明细", "Points history"], lgearn: ["消费积分", "Earned"], lgredeem: ["抵扣", "Used"], lgexpire: ["过期", "Expired"],
-  rulesH: ["会员规则", "Membership rules"],
-  rule1: ["实付每满 1 元积 1 分（零头不积）。", "1 point per full yuan paid (cents dropped)."],
-  rule2: ["100 分抵 ¥5，每单最多抵（用券后）金额的一半。", "100 points = ¥5 off, up to half of the order after coupons."],
-  rule3: ["每笔积分 180 天后过期，用的时候先用最早的。", "Points expire 180 days after you earn them; the oldest are used first."],
-  rule4: ["生日券 ¥10，满 ¥20 可用；生日前 7 天发，生日后第 7 天到期；一年一张。", "Birthday coupon ¥10 on ¥20+; arrives 7 days before, ends 7 days after; one a year."],
-  rule5: ["下单后 2 小时内入会，这一单也积分。", "Join within 2 hours of ordering and that order counts too."],
-  rule6: ["到店提醒只按你打开的方式发，7 天最多 1 条，每条都能一键退订。", "Reminders only by the way you switched on, at most one every 7 days, each with one-tap unsubscribe."],
-  leaveBtn: ["退出会员", "Leave membership"], leftToast: ["已退出会员，所有提醒已关闭。积分保留，重新加入还能用。", "You've left. All reminders are off. Points are kept if you rejoin."],
-  notH: ["还不是会员", "Not a member yet"], notS: ["点一下就加入：下单积分、生日送券。不用填资料，默认不发任何消息。", "One tap to join: points on every order and a birthday coupon. No forms, and no messages unless you ask."],
-  leftH: ["你已退出会员", "You've left the membership"], leftS: ["积分还在。重新加入后，提醒仍是关闭的，要你自己再打开。", "Your points are kept. If you rejoin, reminders stay off until you turn them on."],
+  ledgerH: ["抵扣明细", "Credit history"], lgearn: ["记入", "Added"], lgredeem: ["抵扣", "Used"], lgexpire: ["过期", "Expired"],
+  leaveBtn: ["退出会员", "Leave membership"], leaveAsk: ["退出会员？", "Leave membership?"],
+  leaveBody: ["提醒会全部关闭。已经记入的钱还在，重新加入还能用。", "Reminders switch off. Credit you already earned stays, and is there if you rejoin."],
+  leftToast: ["已退出会员，提醒已关闭。记入的钱还在。", "You've left. Reminders are off. Your credit stays."],
+  notH: ["还不是会员", "Not a member yet"], notS: ["点一下加入。消费记成能抵的钱，生日送 ¥10 券。默认不发消息。", "One tap to join. Spending becomes money off, plus a ¥10 birthday coupon. No messages unless you ask."],
+  leftH: ["你已退出会员", "You've left the membership"], leftS: ["记入的钱还在。重新加入后，提醒仍是关闭的。", "Your credit stays. If you rejoin, reminders stay off until you turn them on."],
   rejoin: ["重新加入会员", "Rejoin"],
-  inboxH: ["店里发给你的消息", "Messages from the shop"], inboxSub: ["只有你在“会员”里打开了提醒，店里才能发给你。每条都能一键退订。", "The shop can only message you after you switch reminders on under Membership. Every message has one-tap unsubscribe."],
-  inboxEmpty: ["还没有消息。提醒默认是关的，所以店里不会给你发任何东西。", "No messages. Reminders are off by default, so the shop can't send you anything."],
+  inboxH: ["店里发给你的消息", "Messages from the shop"],
+  inboxEmpty: ["还没有消息。提醒默认是关的。", "No messages yet. Reminders are off unless you turn them on."],
+  inboxGo: ["去打开提醒", "Turn reminders on"],
   unsubBtn: ["退订", "Unsubscribe"], unsubDone: ["已退订", "Unsubscribed"],
   unsubToast: ["已退订{ch}，不会再收到。", "Unsubscribed from {ch}. You won't get these any more."],
   consentOnToast: ["已打开{ch}提醒", "{ch} reminders on"], consentOffToast: ["已关闭{ch}提醒（已退订）", "{ch} reminders off (unsubscribed)"],
@@ -103,7 +98,7 @@ function ctlHtml(k) {
   const [i] = k.split("|");
   const nm = I18N.pick(findItem(i).name);
   return q ? `<span class="stepper"><button type="button" data-dec="${k}" aria-label="${escHtml(t("minus"))} ${escHtml(nm)}">−</button><b>${q}</b><button type="button" data-inc="${k}" aria-label="${escHtml(t("add"))} ${escHtml(nm)}">+</button></span>`
-    : `<button type="button" class="addbtn" data-inc="${k}" aria-label="${escHtml(t("add"))} ${escHtml(nm)}">+</button>`;
+    : `<button type="button" class="addbtn" data-inc="${k}" aria-label="${escHtml(t("add"))} ${escHtml(nm)}">${t("addWord")}</button>`;
 }
 function renderCtls() { document.querySelectorAll("[data-ctl]").forEach((el) => { el.innerHTML = ctlHtml(el.dataset.ctl); }); }
 document.addEventListener("click", (e) => {
@@ -123,7 +118,7 @@ function renderCartBar() {
   $("cartbar").hidden = !n || state.tab !== "Order" || !$("doneView").hidden;
   $("cartCount").textContent = n;
   $("cartTotal").textContent = money(cartSum());
-  $("cartHint").textContent = state.me?.status === "active" ? t("cartHintMem", { e: Math.floor(cartSum() / 100) }) : t("cartHint");
+  $("cartHint").textContent = state.me?.status === "active" ? t("cartHintMem", { y: yuan(Math.floor(cartSum() / 100) * 5) }) : t("cartHint");
 }
 
 function openCart() { $("cartSheet").hidden = false; document.body.style.overflow = "hidden"; renderCart(); }
@@ -154,8 +149,8 @@ async function requote() {
     const c = q.coupons.find((x) => x.usable) || q.coupons[0];
     if (c) perks.push(`<div class="perk"><span class="grow"><b ${tipAttr(t("tipCoupon"))}>${t("perkCoupon", { v: yuan(c.value) })}</b>${c.usable ? "" : `<span class="small">${escHtml(I18N.pick(c.why))}</span>`}</span><button type="button" class="switch" role="switch" id="swCoupon" aria-checked="${!!q.couponId}" ${c.usable ? "" : "disabled"} aria-label="${escHtml(t("perkCoupon", { v: yuan(c.value) }))}"></button></div>`);
     const blocks = q.maxBlocks;
-    if (blocks > 0) perks.push(`<div class="perk"><span class="grow"><b ${tipAttr(t("tipPts"))}>${t("perkPts", { n: blocks * 100, y: yuan(blocks * 500) })}</b></span><button type="button" class="switch" role="switch" id="swPts" aria-checked="${q.pointsUsed > 0}" aria-label="${escHtml(t("perkPts", { n: blocks * 100, y: yuan(blocks * 500) }))}"></button></div>`);
-    else perks.push(`<div class="perk"><span class="grow small" ${tipAttr(t("tipPts"))}>${q.balance >= 100 ? t("perkPtsCap") : t("perkPtsNo", { b: q.balance, d: 100 - (q.balance % 100) })}</span></div>`);
+    if (blocks > 0) perks.push(`<div class="perk"><span class="grow"><b ${tipAttr(t("tipPts"))}>${t("perkPts", { y: yuan(blocks * 500) })}</b></span><button type="button" class="switch" role="switch" id="swPts" aria-checked="${q.pointsUsed > 0}" aria-label="${escHtml(t("perkPts", { y: yuan(blocks * 500) }))}"></button></div>`);
+    else perks.push(`<div class="perk"><span class="grow small" ${tipAttr(t("tipPts"))}>${q.balance >= 100 ? t("perkPtsCap") : t("perkPtsNo", { b: yuan(q.balance * 5), d: yuan((100 - (q.balance % 100)) * 5) })}</span></div>`);
   }
   $("perks").innerHTML = perks.join("");
   $("swCoupon")?.addEventListener("click", () => { state.useCoupon = !state.useCoupon; requote(); });
@@ -168,9 +163,9 @@ function billHtml(q, nonMember) {
   return `<div class="bill">
     <div class="l"><span>${t("billSub")}</span><span>${money(q.subtotal)}</span></div>
     ${q.couponOff ? `<div class="l off"><span>${t("billCoupon")}</span><span>−${money(q.couponOff)}</span></div>` : ""}
-    ${q.pointsOff ? `<div class="l off"><span>${t("billPts", { n: q.pointsUsed })}</span><span>−${money(q.pointsOff)}</span></div>` : ""}
+    ${q.pointsOff ? `<div class="l off"><span>${t("billPts")}</span><span>−${money(q.pointsOff)}</span></div>` : ""}
     <div class="l tot"><span>${t("billPaid")}</span><span>${money(q.paid)}</span></div>
-    <div class="l earn"><span ${tipAttr(t("tipEarn"))}>${nonMember ? t("billEarnNo", { n: Math.floor(q.paid / 100) }) : t("billEarn", { n: q.earned })}</span></div>
+    <div class="l earn"><span ${tipAttr(t("tipEarn"))}>${nonMember ? t("billEarnNo", { y: yuan(Math.floor(q.paid / 100) * 5) }) : t("billEarn", { y: yuan(q.earned * 5) })}</span></div>
   </div>`;
 }
 $("placeOrder").addEventListener("click", async () => {
@@ -206,10 +201,8 @@ function renderJoinBox() {
 function joinCardHtml(pts) {
   state.taps = 0; state.joinArmed = true;
   return `<div class="joincard" id="joinCard">
-    ${pts > 0 ? `<p class="small" style="margin:0">${t("joinH")}</p><div class="pts" ${tipAttr(t("tipEarn"))}>${t("joinPts", { n: pts })}</div>` : `<h2>${t("notH")}</h2>`}
-    <ul><li>${t("joinL1")}</li><li>${t("joinL2")}</li><li>${t("joinL3")}</li></ul>
-    <button type="button" class="primary big block" id="joinBtn">${t("joinBtn")}</button>
-    <p class="fine">${t("joinFine")}</p></div>`;
+    ${pts > 0 ? `<p class="small" style="margin:0">${t("joinH")}</p><div class="pts" ${tipAttr(t("tipEarn"))}>${money(pts * 5)}</div><p class="small">${t("joinSub")}</p>` : `<h2>${t("notH")}</h2><p class="small">${t("notS")}</p>`}
+    <button type="button" class="primary big block" id="joinBtn" ${tipAttr(t("joinFine"))}>${t("joinBtn")}</button></div>`;
 }
 function bindJoin() { $("joinBtn")?.addEventListener("click", join); }
 async function join() {
@@ -227,35 +220,38 @@ async function join() {
   } catch (e) { toast(e.message); if (btn) btn.disabled = false; }
 }
 function welcomeHtml(j) {
-  return `<div class="welcome" id="welcome"><h3>${t("joinedH")}</h3><p style="margin:0">${j.pts ? t("joinedS", { n: j.pts, c: j.code }) : t("joinedS0", { c: j.code })}</p></div>`;
+  return `<div class="welcome" id="welcome"><h3>${t("joinedH")}</h3><p style="margin:0">${j.pts ? t("joinedS", { y: yuan(j.pts * 5), c: j.code }) : t("joinedS0", { c: j.code })}</p></div>`;
 }
 $("againBtn").addEventListener("click", () => { state.justJoined = null; $("doneView").hidden = true; $("menuView").hidden = false; SESSION.remove("lastOrder"); renderStrip(); renderCartBar(); scrollTo({ top: 0 }); });
 
-function remindHtml() {
+function remindHtml(titleKey = "remindH") {
   const c = state.me.consent;
   const sub = (ch) => (c[ch].on ? t("onSince", { t: timeStr(c[ch].at) }) : c[ch].at ? t("offSince", { t: timeStr(c[ch].at) }) : t("offNever"));
-  return `<div class="sec-h"><h2>${t("remindH")}</h2></div><p class="small">${t("remindS")}</p>
+  return `<div class="sec-h"><h2 ${tipAttr(t("remindS"))}>${t(titleKey)}</h2></div>
   <div class="consent" id="consentBox">
     <div class="crow"><span class="grow"><b>${t("chwechat")}</b><span class="small">${t("chWechatS")} · <span id="stWechat">${sub("wechat")}</span></span></span>
       <button type="button" class="switch" role="switch" data-consent="wechat" aria-checked="${c.wechat.on}" aria-label="${escHtml(t("chwechat"))}"></button></div>
     <div class="crow"><span class="grow"><b>${t("chsms")}</b><span class="small">${t("chSmsS")}${state.me.phone ? ` ${escHtml(state.me.phone)}` : ""} · <span id="stSms">${sub("sms")}</span></span></span>
       <button type="button" class="switch" role="switch" data-consent="sms" aria-checked="${c.sms.on}" aria-label="${escHtml(t("chsms"))}"></button></div>
-    <div class="phonebox" id="phoneBox" hidden>
-      <label class="f" for="phoneIn">${t("smsPhone")}</label>
-      <input id="phoneIn" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="138 0000 0000">
+    <div class="phonebox" hidden>
+      <label class="f">${t("smsPhone")}
+      <input type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="138 0000 0000"></label>
       <p class="small" style="margin:8px 0 0">${t("smsConsent")}</p>
-      <div class="row"><button type="button" id="smsAgree">${t("smsAgree")}</button><button type="button" class="ghost" id="smsCancel">${t("cancel")}</button></div>
+      <div class="row"><button type="button" data-sms="agree">${t("smsAgree")}</button><button type="button" class="ghost" data-sms="cancel">${t("cancel")}</button></div>
     </div>
   </div>`;
 }
 function bindRemind() {
   document.querySelectorAll("[data-consent]").forEach((b) => b.addEventListener("click", async () => {
     const ch = b.dataset.consent, on = b.getAttribute("aria-checked") !== "true";
-    if (on && ch === "sms" && !state.me.phone) { $("phoneBox").hidden = false; $("phoneIn").focus(); return; }
+    const box = b.closest(".consent");
+    if (on && ch === "sms" && !state.me.phone) { const pb = box.querySelector(".phonebox"); pb.hidden = false; pb.querySelector("input").focus(); return; }
     await setConsent(ch, on);
   }));
-  $("smsAgree")?.addEventListener("click", () => setConsent("sms", true, $("phoneIn").value));
-  $("smsCancel")?.addEventListener("click", () => { $("phoneBox").hidden = true; });
+  document.querySelectorAll(".consent").forEach((box) => {
+    box.querySelector(".phonebox [data-sms=agree]")?.addEventListener("click", () => setConsent("sms", true, box.querySelector(".phonebox input").value));
+    box.querySelector(".phonebox [data-sms=cancel]")?.addEventListener("click", () => { box.querySelector(".phonebox").hidden = true; });
+  });
 }
 async function setConsent(ch, on, phone) {
   try {
@@ -274,8 +270,8 @@ function renderStrip() {
   const m = state.me, el = $("memberStrip");
   if (m?.status === "active") {
     const c = m.coupons.filter((x) => x.status === "open").length;
-    el.innerHTML = `<span class="ico">${t("tMember").slice(0, 2)}</span><span><b>${escHtml(t("stripMemB", { n: nickOf(m), p: m.points }))}</b><span class="small">${t("stripMemS", { c })}</span></span><span class="chev" aria-hidden="true">›</span>`;
-  } else el.innerHTML = `<span class="ico">${I18N.lang === "en" ? "VIP" : "会员"}</span><span><b>${t("stripJoinB")}</b><span class="small">${t("stripJoinS")}</span></span><span class="chev" aria-hidden="true">›</span>`;
+    el.innerHTML = `<img class="ico" src="/icon.svg" alt=""><span><b>${escHtml(t("stripMemB", { n: nickOf(m), y: yuan(m.points * 5) }))}</b><span class="small">${t("stripMemS", { c })}</span></span><span class="chev" aria-hidden="true">›</span>`;
+  } else el.innerHTML = `<img class="ico" src="/icon.svg" alt=""><span><b>${t("stripJoinB")}</b><span class="small">${t("stripJoinS")}</span></span><span class="chev" aria-hidden="true">›</span>`;
   renderCartBar();
 }
 $("memberStrip").addEventListener("click", () => tab("Member"));
@@ -287,36 +283,45 @@ function renderMember() {
       : joinCardHtml(0);
     bindJoin(); return;
   }
-  const worth = Math.floor(m.points / 100) * 5;
-  const pctNext = (m.points % 100);
+  const worthFen = Math.floor(m.points / 100) * 500;
+  const into = (m.points % 100) * 5;
+  const credit = m.points * 5;
   el.innerHTML = `
     ${state.justJoined && state.tab === "Member" ? welcomeHtml(state.justJoined) : ""}
     <div class="mcard" id="mcard">
       <div class="top2"><div><div class="nm">${escHtml(nickOf(m))}</div><div class="lvl">${t("cardLvl")}</div></div>
         <div class="code"><b id="memberCode">${m.code}</b><span>${t("cardCode")}</span></div></div>
-      <div class="pts"><span ${tipAttr(t("tipBal"))} id="ptsBal">${m.points}</span><small>${t("cardPts")}</small></div>
-      <div class="sub"><span ${tipAttr(t("tipWorth"))}>${worth ? `${t("cardWorth", { y: worth })}</span> · ${t("cardNext", { n: 100 - pctNext })}` : `${t("cardNext0", { n: 100 - pctNext })}</span>`}</div>
-      <div class="bar" aria-hidden="true"><i style="width:${pctNext}%"></i></div>
-      ${m.expiring.pts ? `<p class="sub" style="margin:8px 0 0">${t("expiring", { n: m.expiring.pts, d: dayStr(m.expiring.first) })}</p>` : ""}
+      <div class="pts"><span ${tipAttr(t("tipBal"))} id="ptsBal">${money(worthFen || credit)}</span><small>${worthFen ? t("cardNow") : t("cardProg")}</small></div>
+      <div class="sub">${worthFen ? t("cardMore", { y: yuan(500 - into) }) : t("cardNeed", { y: yuan(500 - credit) })}</div>
+      <div class="bar" aria-hidden="true"><i style="width:${m.points % 100}%"></i></div>
+      ${m.expiring.pts ? `<p class="sub" style="margin:8px 0 0">${t("expiring", { y: yuan(m.expiring.pts * 5), d: dayStr(m.expiring.first) })}</p>` : ""}
     </div>
     <div class="sec-h"><h2>${t("couponsH")}</h2></div>
     <div id="couponList">${m.coupons.length ? m.coupons.slice().reverse().map((c) => `<div class="coupon ${c.status === "open" ? "" : "off"}"><span class="v">¥${yuan(c.value)}</span><span class="grow"><b ${tipAttr(t("tipCoupon"))}>${t("cpBday", { y: c.year, m: yuan(c.min) })}</b><span class="small" style="display:block">${t("cpValid", { a: dayStr(c.from), b: dayStr(c.to) })}</span></span><span class="pill ${c.status === "open" ? "ok" : ""}">${t(`cp${c.status}`)}</span></div>`).join("") : `<p class="small">${t("noCoupons")}</p>`}</div>
-    ${remindHtml().replace(t("remindH"), t("remindH2"))}
+    ${remindHtml("remindH2")}
     <div class="sec-h"><h2>${t("bdH")}</h2></div>
     ${m.birthday ? `<p class="small">${t("bdSet", { d: m.birthday })}</p>` : `<p class="small">${t("bdS")}</p>
       <div class="bdbox"><div><label class="f" for="bdM">${t("bdMonth")}</label><select id="bdM">${Array.from({ length: 12 }, (_, i) => `<option value="${String(i + 1).padStart(2, "0")}">${i + 1}</option>`).join("")}</select></div>
-      <div><label class="f" for="bdD">${t("bdDay")}</label><select id="bdD">${Array.from({ length: 31 }, (_, i) => `<option value="${String(i + 1).padStart(2, "0")}">${i + 1}</option>`).join("")}</select></div>
+      <div><label class="f" for="bdD">${t("bdDay")}</label><select id="bdD"></select></div>
       <button type="button" id="bdSave">${t("bdSave")}</button></div>`}
-    <details class="more" style="margin-top:24px"><summary>${t("ledgerH")}</summary><div class="ledger">${m.ledger.length ? m.ledger.map((e) => `<div class="le"><span>${t(`lg${e.kind}`)}${e.order ? ` · ${escHtml(e.order)}` : ""}<span class="tiny" style="display:block">${timeStr(e.at)}</span></span><b class="${e.pts > 0 ? "plus" : ""}">${e.pts > 0 ? "+" : ""}${e.pts}</b></div>`).join("") : `<p class="small" style="padding:12px 0">—</p>`}</div></details>
-    <details class="more" style="margin-top:8px"><summary>${t("rulesH")}</summary><ul>${[1, 2, 3, 4, 5, 6].map((i) => `<li>${t(`rule${i}`)}</li>`).join("")}</ul></details>
+    <div class="sec-h"><h2>${t("ledgerH")}</h2></div>
+    <div class="ledger">${m.ledger.length ? m.ledger.map((e) => `<div class="le"><span>${t(`lg${e.kind}`)}${e.order ? ` · ${escHtml(e.order)}` : ""}<span class="tiny" style="display:block">${timeStr(e.at)}</span></span><b class="${e.pts > 0 ? "plus" : ""}">${e.pts > 0 ? "+" : "−"}${money(Math.abs(e.pts) * 5)}</b></div>`).join("") : `<p class="small" style="padding:12px 0">—</p>`}</div>
     <div class="leave"><button type="button" class="ghost" id="leaveBtn">${t("leaveBtn")}</button></div>`;
   bindRemind();
+  const dim = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const fillDays = () => {
+    const max = dim[Number($("bdM").value) - 1];
+    const cur = Math.min(Number($("bdD").value) || 1, max);
+    $("bdD").innerHTML = Array.from({ length: max }, (_, i) => `<option value="${String(i + 1).padStart(2, "0")}"${i + 1 === cur ? " selected" : ""}>${i + 1}</option>`).join("");
+  };
+  if ($("bdM")) { fillDays(); $("bdM").addEventListener("change", fillDays); }
   $("bdSave")?.addEventListener("click", async () => {
     const mm = $("bdM").value, dd = $("bdD").value;
     try { const r = await api("/api/me/birthday", { mmdd: `${mm}-${dd}` }, { headers: MEMBER.headers() }); state.me = r.member; if (r.coupon) toast(t("bdGot")); renderMember(); renderStrip(); }
     catch (e) { toast(e.message); }
   });
   $("leaveBtn").addEventListener("click", async () => {
+    if (!await confirmDialog({ title: t("leaveAsk"), body: t("leaveBody"), ok: t("leaveBtn"), danger: true })) return;
     try {
       const r = await api("/api/me/leave", {}, { headers: MEMBER.headers() });
       state.me = r.member; state.justJoined = null; renderMember(); renderStrip();
@@ -340,7 +345,8 @@ function renderInbox() {
     return `<div class="msg ${x.ch}" data-msg="${x.id}"><div class="mh"><span class="chi ${x.ch}">${x.ch === "wechat" ? (I18N.lang === "en" ? "WX" : "微信") : "SMS"}</span><span class="grow">${t(`ch${x.ch}`)} · ${t("msgFrom")}</span><span>${timeStr(x.at).slice(5)}</span></div>
       <div class="mt">${escHtml(I18N.pick(x.text))}</div>
       <div class="mf"><span class="tiny" ${tipAttr(t("tipVia"))}>${t("sentWithConsent")}</span><button type="button" data-unsub="${escHtml(x.unsub)}" data-ch="${x.ch}" ${stillOn ? "" : "disabled"}>${stillOn ? t("unsubBtn") : t("unsubDone")}</button></div></div>`;
-  }).join("") : `<div class="empty"><div class="ei" aria-hidden="true">✉️</div><p>${t("inboxEmpty")}</p></div>`;
+  }).join("") : `<div class="empty"><p>${t("inboxEmpty")}</p><button type="button" class="primary" id="inboxGo">${t("inboxGo")}</button></div>`;
+  $("inboxGo")?.addEventListener("click", () => tab("Member"));
   document.querySelectorAll("[data-unsub]").forEach((b) => b.addEventListener("click", async () => {
     b.disabled = true;
     try {

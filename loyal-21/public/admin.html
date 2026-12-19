@@ -11,7 +11,7 @@
 <body>
 <!--DATA-->
 <header class="top"><div class="in">
-  <a class="brand" href="/"><span class="logo">陶</span><span class="nm"><span data-i="aTitleShort"></span><span class="sub" data-i="shopShort"></span></span></a>
+  <a class="brand" href="/"><img class="logo" src="/icon.svg" alt=""><span class="nm"><span data-i="aTitleShort"></span><span class="sub" data-i="shopShort"></span></span></a>
   <button type="button" data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
 </div></header>
 <main class="wrap" id="app">
@@ -42,11 +42,10 @@
     <div class="card fpanel" id="fpanel" hidden>
       <div><label class="f" for="fFrom" data-i="fFrom"></label><input type="date" id="fFrom" min="2026-06-01"></div>
       <div><label class="f" for="fTo" data-i="fTo"></label><input type="date" id="fTo" min="2026-06-01"></div>
-      <div><label class="f" for="fSeg" data-i="fSeg"></label><select id="fSeg"><option value="" data-i="any"></option><option value="regular" data-i="segregular"></option><option value="frequent" data-i="segfrequent"></option><option value="occasional" data-i="segoccasional"></option><option value="trial" data-i="segtrial"></option></select></div>
+      <div><label class="f" for="fSeg" data-i="fSeg" data-i-tip="fNote"></label><select id="fSeg"><option value="" data-i="any"></option><option value="regular" data-i="segregular"></option><option value="frequent" data-i="segfrequent"></option><option value="occasional" data-i="segoccasional"></option><option value="trial" data-i="segtrial"></option></select></div>
       <div><label class="f" for="fCh" data-i="fCh"></label><select id="fCh"><option value="" data-i="any"></option><option value="wechat" data-i="chwechat"></option><option value="sms" data-i="chsms"></option><option value="none" data-i="chnone"></option></select></div>
       <div><label class="f" for="fSt" data-i="fSt"></label><select id="fSt"><option value="" data-i="any"></option><option value="active" data-i="stactive"></option><option value="left" data-i="stleft"></option></select></div>
       <div class="ck"><label><input type="checkbox" id="fDemo"> <span data-i="fDemo"></span></label></div>
-      <p class="small fnote" data-i="fNote"></p>
     </div>
 
     <section id="ov" class="pane"></section>

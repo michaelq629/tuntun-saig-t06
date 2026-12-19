@@ -158,7 +158,12 @@ const server = createServer(async (req, res) => {
   const p = url.pathname;
   try {
     if (req.method === "GET" || req.method === "HEAD") {
-      if (p === "/") return html(res, "index.html", { qr: `${BASE}/m?s=qr` });
+      if (p === "/") {
+        const t0 = now();
+        const d = dashboard(shop, { from: dayOf(t0 - 29 * DAY), to: dayOf(t0) }, t0);
+        const rep = d.repurchase;
+        return html(res, "index.html", { preview: { rate: rep.den ? Math.round(rep.rate * 1000) / 10 : 0, num: rep.num, den: rep.den, week: d.analytics.newMembers.thisWeek, back: d.analytics.remindedBack.customers } });
+      }
       if (p === "/m") return html(res, "m.html", { menu: MENU, demo: url.searchParams.get("demo") === "1" });
       if (p === "/admin") return html(res, "admin.html");
       if (p === "/judge") return html(res, "judge.html");

@@ -12,7 +12,7 @@
 <body class="phone">
 <!--DATA-->
 <header class="top"><div class="in">
-  <a class="brand" href="/"><span class="logo">陶</span><span class="nm"><span data-i="shopShort"></span><span class="sub" data-i="mSub"></span></span></a>
+  <a class="brand" href="/"><img class="logo" src="/icon.svg" alt=""><span class="nm"><span data-i="shopShort"></span><span class="sub" data-i="mSub"></span></span></a>
   <button type="button" data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
 </div></header>
 
@@ -25,7 +25,7 @@
     </div>
     <div id="doneView" hidden>
       <div class="done card">
-        <div class="tick" aria-hidden="true">✓</div>
+        <div class="tick" aria-hidden="true"></div>
         <h2 id="doneH"></h2>
         <p class="small" id="doneSub"></p>
         <div id="doneBill"></div>
@@ -37,7 +37,6 @@
   <section id="tabMember" class="tab" hidden></section>
   <section id="tabInbox" class="tab" hidden>
     <h2 data-i="inboxH"></h2>
-    <p class="small" data-i="inboxSub"></p>
     <div id="inboxList"></div>
   </section>
 </main>
@@ -51,9 +50,9 @@
 </div>
 
 <nav class="tabbar" aria-label="tabs">
-  <button type="button" data-tab="Order" aria-pressed="true"><span class="ti" aria-hidden="true">🍜</span><span data-i="tOrder"></span></button>
-  <button type="button" data-tab="Member" aria-pressed="false"><span class="ti" aria-hidden="true">🎫</span><span data-i="tMember"></span></button>
-  <button type="button" data-tab="Inbox" aria-pressed="false"><span class="ti" aria-hidden="true">✉️</span><span data-i="tInbox"></span><b class="badge" id="inboxBadge" hidden>0</b></button>
+  <button type="button" data-tab="Order" aria-pressed="true"><span data-i="tOrder"></span></button>
+  <button type="button" data-tab="Member" aria-pressed="false"><span data-i="tMember"></span></button>
+  <button type="button" data-tab="Inbox" aria-pressed="false"><span data-i="tInbox"></span><b class="badge" id="inboxBadge" hidden>0</b></button>
 </nav>
 
 <div class="sheet" id="cartSheet" hidden role="dialog" aria-modal="true" aria-labelledby="cartH">

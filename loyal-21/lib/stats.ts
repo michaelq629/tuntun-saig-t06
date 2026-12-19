@@ -194,15 +194,15 @@ export async function exportXlsx(shop: Shop, f: Filters, now: number, lang: "zh"
     [L("会员总数", "Members"), d.members.total, L(`其中在册 ${d.members.active}、已退会 ${d.members.left}`, `${d.members.active} active, ${d.members.left} left`)],
     [L("统计期新入会", "New members in period"), d.members.newIn, L("入会时间在统计期内", "Joined during the period")],
     [L("会员订单数", "Member orders"), d.orders.n, L("统计期内会员下的单，不含撤销单", "Member orders in the period, cancelled excluded")],
-    [L("会员实付合计（元）", "Members paid (yuan)"), Number(yuan(d.orders.paid)), L("扣掉券和积分抵扣以后", "After coupons and points")],
-    [L("积分抵扣（元）", "Points discounts (yuan)"), Number(yuan(d.orders.pointsOff)), L("100 分抵 5 元", "100 points = 5 yuan")],
+    [L("会员实付合计（元）", "Members paid (yuan)"), Number(yuan(d.orders.paid)), L("扣掉券和抵扣以后", "After coupons and the discount")],
+    [L("抵扣（元）", "Discount (yuan)"), Number(yuan(d.orders.pointsOff)), L("满 ¥5 抵一次", "¥5 off each time")],
     [L("生日券抵扣（元）", "Birthday coupons (yuan)"), Number(yuan(d.orders.couponOff)), L("每张 10 元，满 20 元可用", "10 yuan each, on orders of 20+")],
     [L("同意微信提醒（人）", "Agreed to WeChat reminders"), d.consent.wechat, L("在册会员里，最后一条记录是“同意”", "Active members whose latest record is 'agree'")],
     [L("同意短信提醒（人）", "Agreed to SMS reminders"), d.consent.sms, ""],
     [L("没同意任何提醒（人）", "Agreed to none"), d.consent.none, L("这些会员一条消息也不会收到", "These members receive no messages at all")],
     [L("已发提醒（条）", "Reminders sent"), d.messages.sent, L("每条都对得上发送那一刻的同意记录", "Each matches a consent record valid at the moment of sending")],
     [L("被拦下没发（次）", "Blocked (not sent)"), d.messages.blocked, Object.entries(d.messages.reasons).map(([k, v]) => `${k}: ${v}`).join("，")],
-    [L("未用积分折合（元）", "Unused points worth (yuan)"), Number(yuan(d.liability)), L("在册会员积分余额按 100 分 = 5 元折算（不足 100 分不折）", "Active members' balances at 100 points = 5 yuan (remainders under 100 not counted)")],
+    [L("还没抵掉的优惠（元）", "Unused discount (yuan)"), Number(yuan(d.liability)), L("只算已经满 ¥5 的部分，不足 ¥5 的零头不计入", "Only the part that has reached ¥5; amounts under ¥5 are not included")],
   ];
   rows.forEach((r) => s.addRow(r));
   band(s);
@@ -215,8 +215,8 @@ export async function exportXlsx(shop: Shop, f: Filters, now: number, lang: "zh"
   for (const r of cohorts(shop, f, now)) c.addRow([r.month, r.n, ...r.cells.map((x) => (x ? x.rate : ""))]);
   band(c);
   const mm = wb.addWorksheet(L("会员", "Members"));
-  head(mm, [{ h: L("会员码", "Code"), w: 10 }, { h: L("称呼", "Name"), w: 12 }, { h: L("入会日期", "Joined"), w: 12 }, { h: L("状态", "Status"), w: 8 }, { h: L("期内到店天数", "Days in period"), w: 14, right: true }, { h: L("累计到店天数", "Days in total"), w: 14, right: true }, { h: L("最近到店", "Last visit"), w: 12 }, { h: L("积分", "Points"), w: 8, right: true }, { h: L("30天内到期", "Expiring 30d"), w: 12, right: true }, { h: L("可用券", "Coupons"), w: 8, right: true }, { h: L("提醒方式", "Reminders"), w: 14 }]);
-  for (const r of members(shop, f, now)) mm.addRow([r.code, lang === "en" ? r.nickEn : r.nick, r.joined, r.status === "active" ? L("在册", "Active") : L("已退会", "Left"), r.visitsIn, r.visitsAll, r.last ?? "", r.points, r.expiring, r.coupons, r.channels.length ? r.channels.map((x) => (x === "wechat" ? L("微信", "WeChat") : L("短信", "SMS"))).join("+") : L("不提醒", "None")]);
+  head(mm, [{ h: L("会员码", "Code"), w: 10 }, { h: L("称呼", "Name"), w: 12 }, { h: L("入会日期", "Joined"), w: 12 }, { h: L("状态", "Status"), w: 8 }, { h: L("期内到店天数", "Days in period"), w: 14, right: true }, { h: L("累计到店天数", "Days in total"), w: 14, right: true }, { h: L("最近到店", "Last visit"), w: 12 }, { h: L("可抵进度（元）", "Credit (yuan)"), w: 14, fmt: "0.00", right: true }, { h: L("30天内到期（元）", "Expiring 30d (yuan)"), w: 16, fmt: "0.00", right: true }, { h: L("可用券", "Coupons"), w: 8, right: true }, { h: L("提醒方式", "Reminders"), w: 14 }]);
+  for (const r of members(shop, f, now)) mm.addRow([r.code, lang === "en" ? r.nickEn : r.nick, r.joined, r.status === "active" ? L("在册", "Active") : L("已退会", "Left"), r.visitsIn, r.visitsAll, r.last ?? "", r.points * 0.05, r.expiring * 0.05, r.coupons, r.channels.length ? r.channels.map((x) => (x === "wechat" ? L("微信", "WeChat") : L("短信", "SMS"))).join("+") : L("不提醒", "None")]);
   band(mm);
   const cs = wb.addWorksheet(L("同意记录", "Consent log"));
   head(cs, [{ h: L("时间", "Time"), w: 18 }, { h: L("会员码", "Code"), w: 10 }, { h: L("渠道", "Channel"), w: 10 }, { h: L("动作", "Action"), w: 10 }, { h: L("来源", "Source"), w: 14 }]);
@@ -225,8 +225,8 @@ export async function exportXlsx(shop: Shop, f: Filters, now: number, lang: "zh"
   head(ms, [{ h: L("时间", "Time"), w: 18 }, { h: L("会员码", "Code"), w: 10 }, { h: L("渠道", "Channel"), w: 10 }, { h: L("类型", "Type"), w: 12 }, { h: L("凭哪条同意", "Consent record"), w: 14 }, { h: L("内容", "Text"), w: 80 }]);
   for (const x of shop.gate.messages()) { if (!f.demo && x.demo) continue; ms.addRow([fmt(x.at), shop.members.get(x.m)?.code ?? x.m, x.ch, x.kind, x.consentId, lang === "en" ? x.text.en : x.text.zh]); }
   const os = wb.addWorksheet(L("原始订单", "Raw orders"));
-  head(os, [{ h: L("单号", "No."), w: 10 }, { h: L("时间", "Time"), w: 18 }, { h: L("会员码", "Code"), w: 10 }, { h: L("状态", "Status"), w: 10 }, { h: L("原价（元）", "Subtotal"), w: 12, fmt: "0.00", right: true }, { h: L("券（元）", "Coupon"), w: 10, fmt: "0.00", right: true }, { h: L("积分用掉", "Points used"), w: 10, right: true }, { h: L("积分抵（元）", "Points off"), w: 12, fmt: "0.00", right: true }, { h: L("实付（元）", "Paid"), w: 12, fmt: "0.00", right: true }, { h: L("本单积分", "Earned"), w: 10, right: true }]);
-  for (const o of shop.orders) { if (!o.m || o.test || (!f.demo && o.demo)) continue; os.addRow([o.no, fmt(o.at), shop.members.get(o.m)?.code ?? "", o.status === "done" ? L("完成", "Done") : L("已撤销", "Cancelled"), o.subtotal / 100, o.couponOff / 100, o.pointsUsed, o.pointsOff / 100, o.paid / 100, o.earned]); }
+  head(os, [{ h: L("单号", "No."), w: 10 }, { h: L("时间", "Time"), w: 18 }, { h: L("会员码", "Code"), w: 10 }, { h: L("状态", "Status"), w: 10 }, { h: L("原价（元）", "Subtotal"), w: 12, fmt: "0.00", right: true }, { h: L("券（元）", "Coupon"), w: 10, fmt: "0.00", right: true }, { h: L("抵扣（元）", "Discount"), w: 12, fmt: "0.00", right: true }, { h: L("实付（元）", "Paid"), w: 12, fmt: "0.00", right: true }, { h: L("本单记入（元）", "Added"), w: 14, fmt: "0.00", right: true }]);
+  for (const o of shop.orders) { if (!o.m || o.test || (!f.demo && o.demo)) continue; os.addRow([o.no, fmt(o.at), shop.members.get(o.m)?.code ?? "", o.status === "done" ? L("完成", "Done") : L("已撤销", "Cancelled"), o.subtotal / 100, o.couponOff / 100, o.pointsOff / 100, o.paid / 100, o.earned * 0.05]); }
   return Buffer.from(await wb.xlsx.writeBuffer());
 }
 const fmt = (ms: number) => `${dayOf(ms)} ${new Date(ms + 8 * 3600_000).toISOString().slice(11, 16)}`;

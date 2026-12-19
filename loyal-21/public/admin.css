@@ -14,7 +14,7 @@
 .fpanel .fnote { grid-column: 1 / -1; margin: 0; }
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .tiles + .tiles { margin-top: 16px; }
-.tile { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-width: 0; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-width: 0; }
 .tile .v { font-size: 32px; font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .tile .v small { font-size: 16px; font-weight: 400; color: var(--muted); margin-left: 4px; }
 .tile .l { font-size: 14px; color: var(--muted); margin-top: 4px; }
@@ -26,7 +26,7 @@
 .redline .grow { min-width: 0; }
 .redline button { font-size: 14px; min-height: 40px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
-.panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-width: 0; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-width: 0; }
 .panel h2 { font-size: 16px; margin-bottom: 4px; }
 .panel .small { margin-bottom: 12px; }
 .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
