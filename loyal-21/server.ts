@@ -6,7 +6,7 @@ import QRCode from "qrcode";
 import { load, save, saveNow, stripDemo, SECRET } from "./lib/store.ts";
 import { MENU, ROOT, priceCart } from "./lib/menu.ts";
 import { RULES, DAY, pointsToFen } from "./lib/rules.ts";
-import { dayOf } from "./lib/time.ts";
+import { dayOf, strictlyIncreasing } from "./lib/time.ts";
 import { Shop } from "./lib/engine.ts";
 import { FOOTER } from "./lib/gate.ts";
 import { dashboard, members as memberRows, memberRow, trend, cohorts, hours, readFilters, exportXlsx } from "./lib/stats.ts";
@@ -42,7 +42,8 @@ const DEMO_PIN = !process.env.LOYAL_PIN;
 const PIN = process.env.LOYAL_PIN ?? "2026";
 const TEST_KEY = (() => { const file = process.env.LOYAL_TEST_KEY_FILE; if (!file) return ""; try { return readFileSync(file, "utf8").trim(); } catch { return ""; } })();
 let shop: Shop = load();
-const now = () => Date.now();
+const lastEventAt = (s: Shop) => [...s.consents.all(), ...s.gate.messages()].reduce((t, e) => Math.max(t, e.at), 0);
+const now = strictlyIncreasing(Date.now, lastEventAt(shop));
 
 const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml", ".json": "application/json; charset=utf-8", ".ico": "image/x-icon" };
 const send = (res: ServerResponse, code: number, body: string | Buffer, type = "application/json; charset=utf-8", cache = "no-store") => {

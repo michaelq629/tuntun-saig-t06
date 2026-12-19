@@ -10,14 +10,22 @@ I18N.add({
   stactive: ["在册", "Active"], stleft: ["已退会", "Left"],
   tRep: ["复购率", "Repurchase rate"], tRepD: ["{n} / {d} 位会员来了 ≥ 2 天", "{n} of {d} members came on 2+ days"],
   tipRep: ["复购率 = 统计期内到店 ≥2 天的会员数 ÷ 统计期内到店 ≥1 天的会员数。同一天多单只算 1 天（加单不算复购）；撤销的单、自动测试单不算；只统计会员（非会员认不出是谁）。现在是 {n} ÷ {d} = {r}。", "Repurchase rate = members who came on 2+ different days in the period ÷ members who came at least once. Several orders on one day count as one day; cancelled and automated-test orders are excluded; members only (non-members can't be identified). Now {n} ÷ {d} = {r}."],
-  tVisited: ["来过的会员", "Members who came"], tipVisited: ["统计期内至少到店 1 天的会员人数（复购率的分母）。", "Members with at least one visit day in the period (the rate's denominator)."], tVisitedD: ["共 {t} 位会员，在册 {a}", "{t} members, {a} active"],
-  tOrders: ["会员订单", "Member orders"], tipOrders: ["统计期内会员下的单（不含撤销单）。实付 = 原价 − 生日券 − 积分抵扣。", "Member orders in the period (cancelled excluded). Paid = subtotal − coupon − points."], tOrdersD: ["实付 {p}，客单价 {a}", "Paid {p}, average {a}"],
-  tNew: ["新入会", "New members"], tipNew: ["入会时间在统计期内的会员人数。", "Members who joined during the period."], tNewD: ["会员计划 6 月 1 日上线", "Programme launched Jun 1"],
+  tOrders: ["会员订单", "Member orders"], tipOrders: ["统计期内会员下的单（不含撤销单）。实付 = 原价 − 生日券 − 积分抵扣。", "Member orders in the period (cancelled excluded). Paid = subtotal − coupon − points."], tOrdersD: ["实付 {p}", "Paid {p}"],
   tConsent: ["同意收提醒", "Agreed to reminders"], tipConsent: ["在册会员里，某个渠道的最后一条同意记录是“同意”的人数。一个人可以两个都同意。没同意的人，系统一条也不会发。", "Active members whose latest record for a channel is 'agree'. Someone can agree to both. Members who haven't agreed receive nothing."],
   tConsentD: ["微信 {w} · 短信 {s} · 不提醒 {n}", "WeChat {w} · SMS {s} · none {n}"],
   tSent: ["已发提醒", "Reminders sent"], tipSent: ["统计期内真正发出的提醒条数。每条都对得上发出那一刻的同意记录。", "Reminders actually sent in the period. Each matches a consent record valid at that moment."], tSentD: ["被拦下 {b} 次（没同意或 7 天内发过）", "{b} blocked (no consent, or messaged in last 7 days)"],
   tCoupon: ["生日券", "Birthday coupons"], tipCoupon: ["统计期内发出的生日券张数 / 统计期内被用掉的张数。每张 ¥10，满 ¥20 可用。", "Birthday coupons issued in the period / used in the period. ¥10 each, on orders of ¥20+."], tCouponD: ["发出 {i} 张，用掉 {u} 张", "{i} issued, {u} used"],
-  tLiab: ["未用积分折合", "Unused points worth"], tipLiab: ["在册会员积分余额按 100 分 = ¥5 折算（不足 100 分的零头不折）。这是店里欠会员的优惠，按此刻算，不受日期筛选影响。", "Active members' balances at 100 points = ¥5 (leftovers under 100 not counted). What the shop owes in discounts, as of now — not affected by the date filter."], tLiabD: ["积分抵扣已用 {p}", "{p} already redeemed in period"],
+  tLiab: ["未用积分折合", "Unused points worth"], tipLiab: ["在册会员积分余额按 100 分 = ¥5 折算（不足 100 分的零头不折）。这是店里欠会员的优惠，按此刻算，不受日期筛选影响。", "Active members' balances at 100 points = ¥5 (leftovers under 100 not counted). What the shop owes in discounts, as of now, and the date filter does not change it."], tLiabD: ["积分抵扣已用 {p}", "{p} already redeemed in period"],
+  anH: ["店里的数", "The shop's numbers"], anSample: ["示例数据", "Sample data"],
+  anS: ["按上面选的统计期算，新会员按自然周比。点任意一个数，看它怎么算。示例数据用固定种子生成，不是本店的真实账。", "Worked out for the period selected above; new members compare calendar weeks. Tap any number to see how it is worked out. Sample data comes from a fixed seed, not this shop's real books."],
+  anWeek: ["本周新会员", "New members this week"], anWeekD: ["上周 {n} 人", "Last week {n}"],
+  anWeekTip: ["本周 = 北京时间本周一到今天新入会的人数（{a} 至 {b}），上周 = 上周一到上周日（{c} 至 {d}）。不跟上面选的统计期走。现在本周 {t} 人，上周 {l} 人。", "This week = members who joined from Monday through today, Beijing time ({a} to {b}). Last week = the previous Monday through Sunday ({c} to {d}). This does not follow the period selected above. Now {t} this week, {l} last week."],
+  anBack: ["提醒后 7 天回来", "Back within 7 days of a reminder"], anBackD: ["收到提醒的 {d} 人", "Of {d} reminded"],
+  anBackTip: ["统计期内收到过提醒的会员里，有多少人在某条提醒之后的 7 天内有一笔完成的订单。撤销单不算，一个人只算一次。现在 {n} / {d}。", "Of members reminded during the period, how many had a completed order within 7 days of a reminder. Cancelled orders are excluded. Each person counts once. Now {n} / {d}."],
+  anUnsub: ["退订", "Unsubscribes"], anUnsubD: ["涉及 {p} 人", "{p} people"],
+  anUnsubTip: ["统计期内的退订笔数：关掉提醒、点消息里的退订、回短信退订、退出会员，都算一笔。现在 {e} 笔，{p} 人。", "Unsubscribe events in the period: switching a reminder off, tapping unsubscribe, replying to a text, or leaving. Now {e} events, {p} people."],
+  anSpend: ["会员客单价", "Member spend"], anSpendD: ["非会员 {g}（{n} 笔）", "Non-members {g} ({n} orders)"], anSpendD0: ["统计期内还没有非会员订单可比", "No non-member orders in this period to compare"],
+  anSpendTip: ["统计期内每笔完成订单的实付平均。会员 {ma}（{mn} 笔），没入会的客人 {ga}（{gn} 笔）。撤销单和测试单不算。", "Average paid on completed orders in the period. Members {ma} ({mn} orders), guests who never joined {ga} ({gn} orders). Cancelled and test orders are excluded."],
   redOk: ["红线自查：发件箱 {n} 条消息，逐条对上发出那一刻的同意记录，0 条违规。", "Red-line check: all {n} sent messages match a consent record valid at the moment of sending — 0 violations."],
   redBad: ["红线自查：发现 {v} 条消息对不上同意记录！", "Red-line check: {v} messages don't match a consent record!"], redGo: ["看发送记录", "See send log"],
   trendH: ["每月复购率", "Repurchase rate by month"], trendS: ["每个自然月单独算：当月来过的会员里，来了 ≥2 天的占比。", "Each calendar month on its own: of members who came that month, the share who came on 2+ days."],
@@ -125,17 +133,25 @@ async function loadOv() {
   const r = d.repurchase;
   const tile = (id, lab, v, det, tip, hero) => `<div class="tile ${hero ? "hero" : ""}" ${id ? `id="${id}"` : ""}><div class="v num"><span ${tipAttr(tip)}>${v}</span></div><div class="l">${lab}</div><div class="d">${det}</div></div>`;
   const reasonsTxt = (o) => Object.entries(o).map(([k, v]) => `${t(`rsn_${k}`)} ${v}`).join("，") || t("none");
+  const a = d.analytics;
+  const w = a.newMembers;
   $("ov").innerHTML = `
+    <section class="analytics" id="analytics">
+      <div class="head"><h2>${t("anH")}</h2><span class="sim-tag">${t("anSample")}</span></div>
+      <p class="small">${t("anS")}</p>
+      <div class="tiles analytics-tiles">
+        ${tile("tileRep", t("tRep"), r.den ? pct(r.rate) : "—", t("tRepD", { n: r.num, d: r.den }), t("tipRep", { n: r.num, d: r.den, r: pct(r.rate) }), true)}
+        ${tile("", t("anWeek"), w.thisWeek, t("anWeekD", { n: w.lastWeek }), t("anWeekTip", { a: w.thisFrom, b: w.thisTo, c: w.lastFrom, d: w.lastTo, t: w.thisWeek, l: w.lastWeek }))}
+        ${tile("", t("tCoupon"), `${a.coupons.issued} / ${a.coupons.redeemed}`, t("tCouponD", { i: a.coupons.issued, u: a.coupons.redeemed }), t("tipCoupon"))}
+        ${tile("", t("anBack"), a.remindedBack.customers, t("anBackD", { d: a.remindedBack.reminded }), t("anBackTip", { n: a.remindedBack.customers, d: a.remindedBack.reminded }))}
+        ${tile("", t("anUnsub"), a.unsubscribes.events, t("anUnsubD", { p: a.unsubscribes.people }), t("anUnsubTip", { e: a.unsubscribes.events, p: a.unsubscribes.people }))}
+        ${tile("", t("anSpend"), a.spend.memberOrders ? money(a.spend.memberAvg) : "—", a.spend.guestOrders ? t("anSpendD", { g: money(a.spend.guestAvg), n: a.spend.guestOrders }) : t("anSpendD0"), t("anSpendTip", { ma: money(a.spend.memberAvg), mn: a.spend.memberOrders, ga: money(a.spend.guestAvg), gn: a.spend.guestOrders }))}
+      </div>
+    </section>
     <div class="tiles">
-      ${tile("tileRep", t("tRep"), d.repurchase.den ? pct(r.rate) : "—", t("tRepD", { n: r.num, d: r.den }), t("tipRep", { n: r.num, d: r.den, r: pct(r.rate) }), true)}
-      ${tile("", t("tVisited"), r.den, t("tVisitedD", { t: d.members.total, a: d.members.active }), t("tipVisited"))}
-      ${tile("", t("tOrders"), d.orders.n, t("tOrdersD", { p: money(d.orders.paid), a: money(d.orders.avg) }), t("tipOrders"))}
-      ${tile("", t("tNew"), d.members.newIn, t("tNewD"), t("tipNew"))}
-    </div>
-    <div class="tiles">
+      ${tile("", t("tOrders"), d.orders.n, t("tOrdersD", { p: money(d.orders.paid) }), t("tipOrders"))}
       ${tile("", t("tConsent"), d.consent.wechat + d.consent.sms ? `${d.members.active - d.consent.none}<small>/ ${d.members.active}</small>` : "0", t("tConsentD", { w: d.consent.wechat, s: d.consent.sms, n: d.consent.none }), t("tipConsent"))}
       ${tile("", t("tSent"), d.messages.sent, `<span ${tipAttr(reasonsTxt(d.messages.reasons))}>${t("tSentD", { b: d.messages.blocked })}</span>`, t("tipSent"))}
-      ${tile("", t("tCoupon"), d.coupons.issued, t("tCouponD", { i: d.coupons.issued, u: d.coupons.used }), t("tipCoupon"))}
       ${tile("", t("tLiab"), money(d.liability), t("tLiabD", { p: money(d.orders.pointsOff) }), t("tipLiab"))}
     </div>
     <div class="redline ${d.audit.violations.length ? "bad" : ""}"><span class="grow">${d.audit.violations.length ? t("redBad", { v: d.audit.violations.length }) : t("redOk", { n: d.audit.messages })}</span><button type="button" id="goSend">${t("redGo")}</button></div>
@@ -145,7 +161,7 @@ async function loadOv() {
     </div>
     <div class="cohort"><h2>${t("cohortH")}</h2><p class="small">${t("cohortS")}</p>${cohortTable(d.cohorts)}</div>`;
   $("goSend").addEventListener("click", () => pane("send"));
-  if (TOUR.cur === 5) TOUR.show(5);
+  if (TOUR.cur) TOUR.show(TOUR.cur);
 }
 function trendSvg(rows) {
   const W = 520, H = 200, pad = 28, bw = Math.min(48, (W - pad) / rows.length - 12);
@@ -303,8 +319,8 @@ async function look(confirm = false) {
 }
 
 function relogin() { LOCAL.remove("staffK21"); $("main").hidden = true; STAFF.gate($("gate"), start); }
-function start() { $("main").hidden = false; pane(S.pane); }
+function start() { $("main").hidden = false; pane(S.pane); TOUR.afterPin(); }
 I18N.init();
 document.addEventListener("langchange", refresh);
-STAFF.gate($("gate"), start);
 TOUR.init();
+STAFF.gate($("gate"), start);

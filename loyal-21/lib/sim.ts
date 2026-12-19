@@ -2,7 +2,7 @@ import { Shop } from "./engine.ts";
 import { MENU } from "./menu.ts";
 import { DAY } from "./rules.ts";
 import { cst, dayOf, weekdayOf, dayStart, addDays } from "./time.ts";
-import type { Member, Seg, Channel } from "./types.ts";
+import type { Member, Seg, Channel, MsgKind } from "./types.ts";
 
 export const SIM = Object.freeze({ seed: 20261218, members: 240, start: "2026-06-01", end: cst(2026, 12, 18, 10, 0) });
 
@@ -19,6 +19,9 @@ export const SLOTS = [
   { from: 17 * 60, to: 19 * 60 + 30, w: 27, zh: "晚市 17:00–19:30", en: "Dinner 17:00–19:30" },
   { from: 19 * 60 + 30, to: 21 * 60, w: 3, zh: "晚上 19:30–21:00", en: "Evening 19:30–21:00" },
 ];
+const WALK_IN_BASE = 6;
+const WALK_IN_SPREAD = 5;
+const UNSUB_AFTER_REMINDER = 0.02;
 const SEGS: { seg: Seg; share: number; p: number }[] = [
   { seg: "regular", share: 0.15, p: 0.2 },
   { seg: "frequent", share: 0.25, p: 0.075 },
@@ -39,7 +42,7 @@ export function simulate(seed = SIM.seed) {
   type Plan = { idx: number; joinDay: string; seg: Seg; p: number; lapseAt: number; consent: Channel[]; revokeAt: number | null; bday: string | null; nick: [string, string]; m?: Member; key?: string };
   const plans: Plan[] = [];
   for (let i = 0; i < SIM.members; i++) {
-    const jd = days[Math.min(days.length - 8, Math.floor(Math.pow(r(), 1.7) * (days.length - 8)))];
+    const joinDay = days[Math.min(days.length - 1, Math.floor(Math.pow(r(), 1.7) * days.length))];
     let x = r(), s = SEGS[0];
     for (const g of SEGS) { if (x < g.share) { s = g; break; } x -= g.share; }
     const cx = r();
@@ -47,13 +50,22 @@ export function simulate(seed = SIM.seed) {
     const sur = pick(SURNAMES), tt = pick(TITLES);
     const enTitle = tt[1] ? `${tt[1]} ${sur[1]}` : `${sur[1]}`;
     plans.push({
-      idx: i, joinDay: jd, seg: s.seg, p: s.p * (0.7 + r() * 0.6),
-      lapseAt: r() < 0.25 ? dayStart(jd) + (30 + r() * 150) * DAY : Infinity,
-      consent, revokeAt: consent.length && r() < 0.08 ? dayStart(jd) + (10 + r() * 140) * DAY : null,
+      idx: i, joinDay, seg: s.seg, p: s.p * (0.7 + r() * 0.6),
+      lapseAt: r() < 0.25 ? dayStart(joinDay) + (30 + r() * 150) * DAY : Infinity,
+      consent, revokeAt: consent.length && r() < 0.08 ? dayStart(joinDay) + (10 + r() * 140) * DAY : null,
       bday: r() < 0.65 ? (() => { const mo = 1 + Math.floor(r() * 12); const dd = 1 + Math.floor(r() * [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1]); return `${String(mo).padStart(2, "0")}-${String(dd).padStart(2, "0")}`; })() : null,
       nick: [`${sur[0]}${tt[0]}`, enTitle],
     });
   }
+  const planOf = new Map<string, Plan>();
+  const remind = (now: number, kind: MsgKind, ids: string[], audience: string) => {
+    for (const x of shop.campaign(now, kind, ids, { audience, by: "sim" }).results) {
+      const pl = planOf.get(x.m);
+      if (!x.r.ok || !pl || r() >= UNSUB_AFTER_REMINDER) continue;
+      const at = Math.floor(now + (1 + r() * 2) * DAY);
+      if (pl.revokeAt === null || pl.revokeAt > at) pl.revokeAt = at;
+    }
+  };
   const timeIn = (day: string) => { const s = wpick(SLOTS); return dayStart(day) + (s.from + Math.floor(r() * (s.to - s.from))) * 60_000 + Math.floor(r() * 60) * 1000; };
   const noodles = MENU.items.filter((i) => i.cat === "noodle" || i.cat === "set");
   const sides = MENU.items.filter((i) => i.cat === "snack" || i.cat === "drink" || i.cat === "extra");
@@ -79,7 +91,7 @@ export function simulate(seed = SIM.seed) {
           const o = shop.placeOrder(t, { lines: basket(), src: "sim", mode: r() < 0.75 ? "dine" : "take" });
           if (!o.ok) return;
           const j = shop.join(t + (2 + Math.floor(r() * 10)) * 60_000, { claim: o.order.claim!, src: "sim", taps: 1, nick: pl.nick[0], nickEn: pl.nick[1], seg: pl.seg });
-          pl.m = j.member; pl.key = j.key;
+          pl.m = j.member; pl.key = j.key; planOf.set(j.member.id, pl);
           const t2 = t + 15 * 60_000;
           for (const ch of pl.consent) shop.setConsent(j.member, ch, true, t2, "member", ch === "sms" ? `1${pick(["35", "36", "37", "38", "39", "58", "86", "88"])}${String(Math.floor(r() * 1e8)).padStart(8, "0")}` : undefined);
           if (pl.bday) shop.setBirthday(j.member, pl.bday, t2 + 60_000);
@@ -116,22 +128,30 @@ export function simulate(seed = SIM.seed) {
       }
       if (d0 >= pl.lapseAt && r() < 0.0015) evs.push({ at: d0 + 20 * 3600_000, run: () => shop.leave(m, d0 + 20 * 3600_000) });
     }
+    const walkIns = WALK_IN_BASE + Math.floor(r() * WALK_IN_SPREAD);
+    for (let k = 0; k < walkIns; k++) {
+      const t = timeIn(day);
+      evs.push({ at: t, run: () => {
+        const placed = shop.placeOrder(t, { lines: basket(), src: "sim", mode: r() < 0.75 ? "dine" : "take" });
+        if (placed.ok) placed.order.claim = null;
+      } });
+    }
     const wd = weekdayOf(d0);
     const active = () => plans.filter((p) => p.m && p.m.status === "active").map((p) => p.m!);
     if (wd === 2) evs.push({ at: d0 + 10.5 * 3600_000, run: () => {
       const now = d0 + 10.5 * 3600_000;
       const ids = active().filter((m) => { const v = [...shop.visitDays(m.id)].sort().at(-1); return v && dayStart(v) <= now - 21 * DAY; }).map((m) => m.id);
-      if (ids.length) shop.campaign(now, "comeback", ids, { audience: "lapsed-21", by: "sim" });
+      if (ids.length) remind(now, "comeback", ids, "lapsed-21");
     } });
     evs.push({ at: d0 + 10 * 3600_000, run: () => {
       const now = d0 + 10 * 3600_000;
       const ids = shop.coupons.filter((c) => c.kind === "bday" && c.status === "open" && dayOf(c.issuedAt) === day).map((c) => c.m);
-      if (ids.length) shop.campaign(now, "birthday", ids, { audience: "bday-new", by: "sim" });
+      if (ids.length) remind(now, "birthday", ids, "bday-new");
     } });
     if (day.endsWith("-01") || day.endsWith("-15")) evs.push({ at: d0 + 16.5 * 3600_000, run: () => {
       const now = d0 + 16.5 * 3600_000;
       const ids = active().filter((m) => shop.expiringSoon(m.id, now).pts >= 50).map((m) => m.id);
-      if (ids.length) shop.campaign(now, "points", ids, { audience: "points-expiring", by: "sim" });
+      if (ids.length) remind(now, "points", ids, "points-expiring");
     } });
     evs.sort((a, b) => a.at - b.at);
     for (const e of evs) if (e.at < SIM.end) e.run();

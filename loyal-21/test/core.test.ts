@@ -4,8 +4,8 @@ import { Shop } from "../lib/engine.ts";
 import { simulate, SIM, mulberry32, SLOTS } from "../lib/sim.ts";
 import { judgeScenario, judgeBirthday, judgeFuzz, planted, judgeRepurchase, judgeLedgerAudit } from "../lib/judge.ts";
 import { replayPoints, repurchaseIndependent } from "../lib/check.ts";
-import { repurchase, readFilters, cohorts, hours } from "../lib/stats.ts";
-import { cst, dayOf, hourOf } from "../lib/time.ts";
+import { repurchase, readFilters, cohorts, hours, dashboard } from "../lib/stats.ts";
+import { cst, dayOf, hourOf, strictlyIncreasing } from "../lib/time.ts";
 import { createHash } from "node:crypto";
 
 const sim = simulate();
@@ -101,6 +101,32 @@ test("红线：“同意”只能来自顾客本人（src=member），别的来�
   const s = new Shop(mulberry32(7)); const m = s.join(T).member;
   for (const src of ["owner", "unsub-link", "sms-reply", "leave", "import"]) assert.throws(() => s.consents.record(m.id, "wechat", "grant", src as any, T));
 });
+test("红线：同一毫秒里发送和退订分不清先后，对账按违规算", () => {
+  const s = new Shop(mulberry32(11));
+  const m = s.join(T).member;
+  s.setConsent(m, "wechat", true, T);
+  assert.equal(s.gate.send({ m: m.id, ch: "wechat", kind: "comeback", text: { zh: "来坐坐", en: "Drop by" }, campaign: "t" }, T).ok, true);
+  s.setConsent(m, "wechat", false, T, "unsub-link");
+  assert.equal(s.gate.audit().violations.length, 1);
+});
+test("红线：服务器时钟每次都比上一次大，发送和退订不会落在同一毫秒", () => {
+  const frozen = strictlyIncreasing(() => T);
+  const a = frozen(), b = frozen(), c = frozen();
+  assert.ok(a < b && b < c);
+  let wall = T + 5000;
+  const backwards = strictlyIncreasing(() => wall, T + 9000);
+  const first = backwards();
+  wall = T;
+  assert.ok(first > T + 9000 && backwards() > first);
+  const s = new Shop(mulberry32(11));
+  const now = strictlyIncreasing(() => T);
+  const m = s.join(now()).member;
+  s.setConsent(m, "wechat", true, now());
+  assert.equal(s.gate.send({ m: m.id, ch: "wechat", kind: "comeback", text: { zh: "来坐坐", en: "Drop by" }, campaign: "t" }, now()).ok, true);
+  s.setConsent(m, "wechat", false, now(), "unsub-link");
+  assert.equal(s.gate.audit().violations.length, 0);
+  assert.equal(s.gate.send({ m: m.id, ch: "wechat", kind: "comeback", text: { zh: "来坐坐", en: "Drop by" }, campaign: "t" }, now() + 8 * 86_400_000).ok, false);
+});
 test("红线：发件箱只读——拿到的副本和消息都改不了", () => {
   const s = new Shop(mulberry32(8)); const m = s.join(T).member;
   s.setConsent(m, "wechat", true, T);
@@ -155,5 +181,17 @@ test("复购率：筛选（会员类型）后仍和独立算法一致", () => {
 test("留存表和小时分布：合计对得上", () => {
   const f = readFilters(new URLSearchParams({ from: "2026-06-01", to: "2026-12-18" }), SIM.end);
   assert.equal(cohorts(sim, f, SIM.end).reduce((s, r) => s + r.n, 0), sim.members.size);
-  assert.equal(hours(sim, f, SIM.end).reduce((a, b) => a + b, 0), sim.orders.filter((o) => o.status === "done").length);
+  assert.equal(hours(sim, f, SIM.end).reduce((a, b) => a + b, 0), sim.orders.filter((o) => o.status === "done" && o.m).length);
+});
+test("看板分析：本周与上周新会员、券、提醒回店、退订、会员和非会员客单价都有数", () => {
+  const f = readFilters(new URLSearchParams({ from: "2026-06-01", to: "2026-12-18" }), SIM.end);
+  const d = dashboard(sim, f, SIM.end);
+  assert.ok(d.analytics.sample);
+  assert.ok(d.analytics.newMembers.thisWeek > 0 && d.analytics.newMembers.lastWeek > 0, JSON.stringify(d.analytics.newMembers));
+  assert.ok(d.analytics.coupons.issued > 0 && d.analytics.coupons.redeemed > 0, JSON.stringify(d.analytics.coupons));
+  assert.ok(d.analytics.remindedBack.customers > 0 && d.analytics.remindedBack.reminded >= d.analytics.remindedBack.customers, JSON.stringify(d.analytics.remindedBack));
+  assert.ok(d.analytics.unsubscribes.events > 0 && d.analytics.unsubscribes.people > 0, JSON.stringify(d.analytics.unsubscribes));
+  assert.ok(d.analytics.spend.memberOrders > 0 && d.analytics.spend.guestOrders > 0, JSON.stringify(d.analytics.spend));
+  assert.ok(d.analytics.spend.memberAvg > 0 && d.analytics.spend.guestAvg > 0);
+  assert.ok(d.repurchase.den > 0);
 });

@@ -1,7 +1,7 @@
 import ExcelJS from "exceljs";
 import { Shop } from "./engine.ts";
 import { RULES, pointsToFen } from "./rules.ts";
-import { dayOf, monthOf, hourOf, addDays, isDay } from "./time.ts";
+import { dayOf, monthOf, hourOf, addDays, isDay, weekdayOf, dayStart } from "./time.ts";
 import { yuan } from "./menu.ts";
 import type { Member, Order, Seg, Channel } from "./types.ts";
 
@@ -62,6 +62,12 @@ export function trend(shop: Shop, f: Filters, now: number) {
 }
 const nextMonth = (m: string) => { const [y, mo] = m.split("-").map(Number); return mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, "0")}`; };
 const lastDay = (m: string) => addDays(`${nextMonth(m)}-01`, -1);
+const WEEK_MS = 7 * 86_400_000;
+const mondayOf = (day: string) => {
+  const wd = weekdayOf(dayStart(day));
+  return addDays(day, wd === 0 ? -6 : 1 - wd);
+};
+const avgPaid = (orders: Order[]) => orders.length ? Math.round(orders.reduce((s, o) => s + o.paid, 0) / orders.length) : 0;
 
 export function cohorts(shop: Shop, f: Filters, now: number) {
   const rows: { month: string; n: number; cells: ({ k: number; num: number; rate: number } | null)[] }[] = [];
@@ -124,7 +130,19 @@ export function dashboard(shop: Shop, f: Filters, now: number) {
   const orders = shop.orders.filter((o) => counts(o, f) && ids.has(o.m!) && o.day >= f.from && o.day <= f.to);
   const usedCoupons = shop.coupons.filter((c) => ids.has(c.m) && c.status === "used" && c.usedAt && inRange(c.usedAt) && (f.demo || !c.demo));
   const issued = shop.coupons.filter((c) => ids.has(c.m) && inRange(c.issuedAt) && (f.demo || !c.demo));
-  const back = msgs.filter((x) => shop.orders.some((o) => o.m === x.m && counts(o, f) && o.at > x.at && o.at - x.at <= 7 * 86_400_000)).length;
+  const backHits = msgs.filter((x) => shop.orders.some((o) => o.m === x.m && counts(o, f) && o.at > x.at && o.at - x.at <= WEEK_MS));
+  const back = backHits.length;
+  const remindedIds = new Set(msgs.map((x) => x.m));
+  const backMembers = new Set(backHits.map((x) => x.m));
+  const today = dayOf(now);
+  const thisFrom = mondayOf(today);
+  const lastFrom = addDays(thisFrom, -7);
+  const lastTo = addDays(thisFrom, -1);
+  const joinedBetween = (a: string, b: string) => ms.filter((m) => { const d = dayOf(m.joinedAt); return d >= a && d <= b; }).length;
+  const revokes = shop.consents.all().filter((c) => c.act === "revoke" && ids.has(c.m) && inRange(c.at) && (f.demo || !c.demo));
+  const doneInPeriod = shop.orders.filter((o) => o.status === "done" && !o.test && (f.demo || !o.demo) && o.day >= f.from && o.day <= f.to);
+  const memberOrders = doneInPeriod.filter((o) => o.m !== null && ids.has(o.m));
+  const guestOrders = doneInPeriod.filter((o) => o.m === null);
   const reasons: Record<string, number> = {};
   for (const b of blocked) reasons[b.reason] = (reasons[b.reason] ?? 0) + 1;
   return {
@@ -135,6 +153,15 @@ export function dashboard(shop: Shop, f: Filters, now: number) {
     consent: byCh,
     messages: { sent: msgs.length, wechat: msgs.filter((x) => x.ch === "wechat").length, sms: msgs.filter((x) => x.ch === "sms").length, blocked: blocked.length, reasons, back },
     coupons: { issued: issued.length, used: usedCoupons.length },
+    analytics: {
+      sample: true,
+      repurchase: rep,
+      newMembers: { thisWeek: joinedBetween(thisFrom, today), lastWeek: joinedBetween(lastFrom, lastTo), thisFrom, thisTo: today, lastFrom, lastTo },
+      coupons: { issued: issued.length, redeemed: usedCoupons.length },
+      remindedBack: { customers: backMembers.size, reminded: remindedIds.size },
+      unsubscribes: { events: revokes.length, people: new Set(revokes.map((c) => c.m)).size },
+      spend: { memberAvg: avgPaid(memberOrders), memberOrders: memberOrders.length, guestAvg: avgPaid(guestOrders), guestOrders: guestOrders.length },
+    },
     liability,
     audit: shop.gate.audit(),
   };
@@ -159,6 +186,11 @@ export async function exportXlsx(shop: Shop, f: Filters, now: number, lang: "zh"
   const rows: [string, string | number, string][] = [
     [L("统计期", "Period"), `${f.from} ~ ${f.to}`, L("北京时间，含首尾两天", "Beijing time, both days included")],
     [L("复购率", "Repurchase rate"), pct(d.repurchase.rate), L(`统计期内到店 ≥2 天的会员 ${d.repurchase.num} 人 ÷ 到店 ≥1 天的会员 ${d.repurchase.den} 人；同一天多单算一天，撤销单不算`, `${d.repurchase.num} members who came on 2+ days ÷ ${d.repurchase.den} who came at least once; several orders on one day count as one day; cancelled orders excluded`)],
+    [L("本周新入会", "New members this week"), d.analytics.newMembers.thisWeek, L(`北京时间 ${d.analytics.newMembers.thisFrom} 至 ${d.analytics.newMembers.thisTo}；上周（${d.analytics.newMembers.lastFrom} 至 ${d.analytics.newMembers.lastTo}）${d.analytics.newMembers.lastWeek} 人。不跟统计期走`, `Beijing time ${d.analytics.newMembers.thisFrom} to ${d.analytics.newMembers.thisTo}; last week (${d.analytics.newMembers.lastFrom} to ${d.analytics.newMembers.lastTo}) ${d.analytics.newMembers.lastWeek}. Not tied to the selected period`)],
+    [L("生日券发出 / 用掉", "Coupons issued / redeemed"), `${d.analytics.coupons.issued} / ${d.analytics.coupons.redeemed}`, L("统计期内发出的张数 / 统计期内核销的张数", "Issued in the period / redeemed in the period")],
+    [L("提醒后 7 天内回来的人", "Back within 7 days of a reminder"), d.analytics.remindedBack.customers, L(`统计期内收到提醒的 ${d.analytics.remindedBack.reminded} 人里，提醒之后 7 天内有完成订单的人数，每人只算一次`, `Of ${d.analytics.remindedBack.reminded} people reminded in the period, how many had a completed order within 7 days; each person once`)],
+    [L("退订笔数", "Unsubscribes"), d.analytics.unsubscribes.events, L(`涉及 ${d.analytics.unsubscribes.people} 人。关掉开关、点退订、回短信退订、退会都算`, `${d.analytics.unsubscribes.people} people. Switching off, tapping unsubscribe, replying to a text, or leaving all count`)],
+    [L("会员客单价（元）", "Member average spend (yuan)"), Number(yuan(d.analytics.spend.memberAvg)), L(`会员 ${d.analytics.spend.memberOrders} 笔；非会员 ${d.analytics.spend.guestOrders} 笔，客单价 ${yuan(d.analytics.spend.guestAvg)} 元。撤销单不算`, `${d.analytics.spend.memberOrders} member orders; ${d.analytics.spend.guestOrders} non-member orders averaging ${yuan(d.analytics.spend.guestAvg)} yuan. Cancelled orders excluded`)],
     [L("会员总数", "Members"), d.members.total, L(`其中在册 ${d.members.active}、已退会 ${d.members.left}`, `${d.members.active} active, ${d.members.left} left`)],
     [L("统计期新入会", "New members in period"), d.members.newIn, L("入会时间在统计期内", "Joined during the period")],
     [L("会员订单数", "Member orders"), d.orders.n, L("统计期内会员下的单，不含撤销单", "Member orders in the period, cancelled excluded")],

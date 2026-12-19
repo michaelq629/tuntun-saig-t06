@@ -7,7 +7,7 @@ I18N.add({
   tally: ["已通过 {p} / {n} 项检查", "{p} / {n} checks passed"],
   go: ["演示这一步", "Run this step"], running: ["正在演示…", "Running…"], pts: ["分", "pts"], red: ["红线", "Red line"],
   phoneH: ["顾客手机（真实 390 像素宽）", "Customer phone (real 390 px)"], newCust: ["换一位新顾客", "New customer"],
-  phoneNote: ["这是真的手机页（/m），评审也可以直接在里面点。用自己的手机扫首页的码，效果一样。", "This is the real phone page (/m) — feel free to tap it. Scanning the code on the home page with your own phone works the same way."],
+  phoneNote: ["这是真的手机页（/m），可以直接在里面点。用自己的手机打开首页，选「我是顾客」，效果一样。", "This is the real phone page (/m). You can tap it here. On your own phone, open the home page and choose I'm a customer."],
   s1: ["入会和退订都一步完成", "Joining and unsubscribing each take one step"],
   s1d: ["新顾客点一碗面下单 → 点“一键加入会员” → 打开微信提醒 → 店主发一条提醒 → 顾客在消息里点“退订” → 店主再发被拦下。再测短信回复 T 退订、一键退会。每一步都数点了几下。", "A new customer orders → taps “Join in one tap” → turns on WeChat reminders → the owner sends one → the customer taps Unsubscribe on it → the owner's next send is blocked. Also SMS reply-T and one-tap leaving. Taps are counted at each step."],
   s2: ["积分和券核销正确", "Points and coupon redemption are correct"],

@@ -45,23 +45,23 @@
     <ul><li><b>顾客自愿入会</b>：下单完成页上一个“一键加入会员”，点一下就是会员，刚下的这单也积分。不填资料。</li>
     <li><b>积分和生日券</b>：实付 1 元积 1 分，100 分抵 5 元；填了生日，生日前 7 天自动发 ¥10 券（满 ¥20 可用），一年一张。</li>
     <li><b>只按顾客同意的方式提醒</b>：微信服务通知、短信两个开关，<b>默认都关</b>；打开就是同意，关上就是退订。每条消息都带一键退订。</li>
-    <li><b>店主看复购率</b>：后台首屏就是复购率（定义悬停可见），还有每月走势、入会月份留存表、会员表、筛选、详情、导出 Excel。</li></ul></div>
+    <li><b>店主看得到数</b>：后台首屏是复购率、本周和上周的新会员、券发出和用掉、提醒后 7 天内回来的人、退订、会员和非会员客单价。每个数都写了怎么算。第一次进后台有一段可跳过的导览。</li></ul></div>
   <div data-lang="en"><h2>What it does</h2>
     <ul><li><b>Customers choose to join</b>: one “Join in one tap” button on the order-complete screen. One tap and you're a member; the order you just placed earns points too. No forms.</li>
     <li><b>Points and a birthday coupon</b>: 1 point per yuan paid, 100 points = ¥5 off. Add a birthday and a ¥10 coupon (on ¥20+) arrives 7 days before it, once a year.</li>
     <li><b>Reminders only the way the customer agreed</b>: WeChat notice and SMS switches, <b>both off by default</b>. On = agree, off = unsubscribe. Every message carries one-tap unsubscribe.</li>
-    <li><b>The owner sees the repurchase rate</b>: the first thing on the dashboard (hover for the definition), plus monthly trend, retention by join month, member table, filters, drill-down and Excel export.</li></ul></div>
+    <li><b>The owner sees the numbers</b>: repurchase rate, new members this week and last week, coupons issued and redeemed, people back within 7 days of a reminder, unsubscribes, and average spend of members next to non-members. Each number says how it is worked out. The first time the dashboard opens, a short tour can be skipped.</li></ul></div>
 </section>
 
 <section id="g-try">
   <div data-lang="zh"><h2>三步试用</h2><ol>
-    <li>首页点“打开顾客手机页”（或用手机扫首页的码），点 + 加一碗面 →“去结算”→“下单”，再点<b>“一键加入会员”</b>。</li>
-    <li>在“会员”里打开“微信服务通知”；到店主后台 →“发提醒”发一条；回到手机“消息”，点那条消息上的<b>“退订”</b>。</li>
-    <li>店主后台“概览”最上面是<b>复购率</b>，鼠标放上去看定义；“评审演示”页逐条跑验收标准。</li></ol></div>
+    <li>首页选「我是顾客」，点 + 加一碗面，再点「去结算」和「下单」，然后点<b>「一键加入会员」</b>。</li>
+    <li>在「会员」里打开「微信服务通知」。首页选「我是店主」（PIN 2026），到「发提醒」发一条。回到手机「消息」，点那条上的<b>「退订」</b>。</li>
+    <li>店主后台「概览」最上面是店里的数（按所选统计期算），点数字看怎么算。第一次进来有导览，可点「跳过」或按 Esc。页脚「验收清单」逐条跑验收标准。</li></ol></div>
   <div data-lang="en"><h2>Try it in three steps</h2><ol>
-    <li>On the home page tap “Open the customer phone page” (or scan the code), add a bowl → Checkout → Place order, then tap <b>“Join in one tap”</b>.</li>
-    <li>Under Membership switch on WeChat notices; in the owner dashboard → Reminders send one; back on the phone, open Messages and tap <b>Unsubscribe</b> on it.</li>
-    <li>The dashboard Overview shows the <b>repurchase rate</b> first — hover for the definition. The Judge demo page runs every acceptance line.</li></ol></div>
+    <li>On the home page choose “I'm a customer”, add a bowl, then Checkout and Place order, then tap <b>Join in one tap</b>.</li>
+    <li>Under Membership switch on WeChat notices. On the home page choose “I'm the owner” (PIN 2026) and send one reminder. Back on the phone, open Messages and tap <b>Unsubscribe</b>.</li>
+    <li>The dashboard Overview leads with the shop's numbers for the selected period. Tap a number to see how it is worked out. The first visit offers a tour. Skip it, or press Esc. The footer link “Acceptance checklist” runs every acceptance line.</li></ol></div>
   <div class="flow" aria-hidden="true"><span data-i="f1"></span><i>→</i><span data-i="f2"></span><i>→</i><span data-i="f3"></span><i>→</i><span data-i="f4"></span><i>→</i><span data-i="f5"></span></div>
 </section>
 
@@ -131,14 +131,16 @@
   <li>四类会员（假设）：熟客约每周 1–2 次（15%）、常客每月 2–3 次（25%）、偶尔每月约 1 次（30%）、尝鲜只来一两次（30%）；约 25% 的人某天以后基本不再来。</li>
   <li>提醒方式（假设）：约 42% 只开微信、12% 只开短信、6% 两个都开、40% 都不开；约 8% 后来退订。</li>
   <li>店主的历史提醒：每周二 10:30 给 21 天没来的人发、生日券发出当天 10:00 通知、每月 1 日和 15 日 16:30 提醒积分快过期——名单里谁都选，是否发出由红线检查逐个决定。</li>
-  <li>“收到提醒后 7 天内来店概率 × 1.8”“手上有生日券 × 1.8”是模拟时的假设，不是实测效果。</li></ul></div>
+  <li>“收到提醒后 7 天内来店概率 × 1.8”“手上有生日券 × 1.8”是模拟时的假设，不是实测效果。</li>
+  <li>每天另有 6 到 10 位没入会的客人只点一碗就走。这些单用来和会员客单价对比，不进入复购率（认不出是谁）。</li></ul></div>
   <div data-lang="en"><h2>Simulated data (all fictional)</h2>
   <p>240 members and 6½ months of visits (2026-06-01 to the morning of 2026-12-18), generated from a fixed seed so it's identical every time. The simulation doesn't write results directly: it calls the real order, join, consent, coupon and reminder functions in time order, so the simulated data passes the same red-line checks.</p>
   <ul><li>Visit times follow a Wuhan noodle shop's day (assumption): breakfast 7–9 about 14%, <b>lunch 11:00–13:30 about 46%</b>, <b>dinner 17:00–19:30 about 27%</b>, the rest scattered; weekends × 1.25.</li>
   <li>Four member types (assumption): regulars ~1–2 visits a week (15%), frequent 2–3 a month (25%), occasional ~1 a month (30%), trial once or twice (30%); about 25% stop coming at some point.</li>
   <li>Reminder choices (assumption): ~42% WeChat only, 12% SMS only, 6% both, 40% neither; ~8% unsubscribe later.</li>
   <li>The owner's past reminders: Tuesdays 10:30 to members away 21+ days, 10:00 on the day a birthday coupon is issued, and 16:30 on the 1st and 15th for expiring points. Lists include everyone; the red-line check decides each send.</li>
-  <li>“×1.8 chance of visiting within 7 days of a reminder” and “×1.8 while holding a birthday coupon” are simulation assumptions, not measured effects.</li></ul></div>
+  <li>“×1.8 chance of visiting within 7 days of a reminder” and “×1.8 while holding a birthday coupon” are simulation assumptions, not measured effects.</li>
+  <li>Each day another 6 to 10 guests order without joining. Those orders are only there so member and non-member spend can be compared. They are not in the repurchase rate, because a guest cannot be recognised on the next visit.</li></ul></div>
 </section>
 
 <section id="g-rubric">
@@ -169,11 +171,11 @@
 <section id="g-cost">
   <div data-lang="zh"><h2>运行成本（估算）</h2>
   <ul><li>不调用 AI：积分、券、复购率、同意检查全部是普通代码，没有 AI 费用，也不会“算错一次”。</li>
-  <li>微信订阅消息：免费。短信：按常见报价约 ¥0.045 / 条（假设，以签约平台为准）。模拟数据里同意短信的在册会员 37 人，每人 7 天最多 1 条 → 每月最多约 37 × 4.3 ≈ 160 条 ≈ ¥7。</li>
+  <li>微信订阅消息：免费。短信：按常见报价约 ¥0.045 / 条（假设，以签约平台为准）。模拟数据里同意短信的在册会员 32 人，每人 7 天最多 1 条 → 每月最多约 32 × 4.3 ≈ 138 条 ≈ ¥6。</li>
   <li>服务器：单个 Node 进程，实测内存约 70 MB（systemd MemoryCurrent），可以和 #17 点单放同一台小服务器，不用单独加机器。</li></ul></div>
   <div data-lang="en"><h2>Running cost (estimate)</h2>
   <ul><li>No AI calls: points, coupons, the repurchase rate and consent checks are plain code — no AI cost and no “wrong once”.</li>
-  <li>WeChat subscription messages: free. SMS: about ¥0.045 per message at common rates (assumption — depends on the provider). 37 active members agreed to SMS in the simulated data; at most one per 7 days → at most ~37 × 4.3 ≈ 160 a month ≈ ¥7.</li>
+  <li>WeChat subscription messages: free. SMS: about ¥0.045 per message at common rates (assumption — depends on the provider). 32 active members agreed to SMS in the simulated data; at most one per 7 days → at most ~32 × 4.3 ≈ 138 a month ≈ ¥6.</li>
   <li>Server: one Node process, about 70 MB of memory measured (systemd MemoryCurrent); it can share the small server that runs #17 ordering.</li></ul></div>
 </section>
 
@@ -181,6 +183,33 @@
   <div data-lang="zh"><h2>5 张关键截图（点开看大图）</h2></div>
   <div data-lang="en"><h2>5 key screenshots (tap to enlarge)</h2></div>
   <div class="shots" id="shots"></div>
+</section>
+
+<section id="g-analytics">
+  <div data-lang="zh"><h2>首页、导览和后台数字</h2>
+  <ul>
+    <li>首页只有两张一样大的卡片：顾客去会员页，店主去后台。下面四句话：一点入会、一点退订、没同意不发、复购率可核对。</li>
+    <li>顾客页（/m）和退订页（/u）没有教程、没有自动播放。下一步就是页面上那个大按钮。</li>
+    <li>店主导览只在第一次输入 PIN 之后出现，三步，可跳过（跳过或 Esc），之后从「导览」再打开。</li>
+    <li>复购率 = 统计期内到店 ≥2 天的会员 ÷ 到店 ≥1 天的会员。</li>
+    <li>本周新会员 = 北京时间本周一到今天入会的人数，旁边是上周一到上周日。它不跟日期筛选走。</li>
+    <li>券 = 统计期内发出的张数 / 同期用掉的张数。</li>
+    <li>提醒后 7 天回来 = 统计期内收到提醒的人里，提醒之后 7 天内有完成订单的人数，每人一次。</li>
+    <li>退订 = 同期关掉开关、点退订、回短信退订或退会的笔数。示例数据里，每收到一条提醒，会员有 2% 的机会在 1 到 3 天后退订。</li>
+    <li>客单价 = 同期完成订单的实付平均，会员和非会员分开。标着「示例数据」。</li>
+  </ul></div>
+  <div data-lang="en"><h2>Home, tour and dashboard numbers</h2>
+  <ul>
+    <li>The home page is two equal cards: customers go to the membership page, the owner goes to the dashboard. Under them, four lines: one-tap join, one-tap unsubscribe, no message without consent, a repeat rate you can verify.</li>
+    <li>The customer page (/m) and the unsubscribe page (/u) have no tour and nothing plays by itself. The next step is the large button on the page.</li>
+    <li>The owner tour appears the first time the dashboard opens after the PIN. Three steps, skippable (Skip or Esc), and reopenable from Tour.</li>
+    <li>Repurchase rate = members who came on 2 or more days in the period ÷ members who came on at least one day.</li>
+    <li>New members this week = joins from Monday through today, Beijing time, beside last Monday through Sunday. It does not follow the date filter.</li>
+    <li>Coupons = issued in the period / redeemed in the period.</li>
+    <li>Back within 7 days = people reminded in the period who had a completed order within 7 days of a reminder, each person once.</li>
+    <li>Unsubscribes = times someone switched a reminder off, tapped unsubscribe, replied to a text, or left, during the period. In the sample data each reminder has a 2% chance of being followed by an unsubscribe 1 to 3 days later.</li>
+    <li>Average spend = mean amount paid on completed orders in the period, members and non-members separately. Marked as sample data.</li>
+  </ul></div>
 </section>
 
 <section id="g-code">
@@ -209,13 +238,13 @@ I18N.add({
   c1: ["红线守门：同意记录 + 唯一的发送口 + 对账", "Red line: consent log + the only way to send + reconciliation"],
   c2: ["会员引擎：入会退会、积分先进先出与过期、生日券、结账核销、提醒", "Member engine: join/leave, FIFO points and expiry, birthday coupons, checkout redemption, reminders"],
   c3: ["全部规则常量（页面、说明、测试都读它）", "All rule constants (pages, guide and tests read them)"],
-  c4: ["复购率、每月走势、留存表、看板数字、Excel 导出", "Repurchase rate, monthly trend, cohorts, dashboard numbers, Excel export"],
+  c4: ["复购率、本周新会员、券、提醒回店、退订、客单价、Excel 导出", "Repurchase rate, new members this week, coupons, return visits, unsubscribes, spend, Excel export"],
   c5: ["独立核对：只看订单重算积分、逐单算术、生日券、第二种复购率算法", "Independent checks: points replayed from orders, per-order arithmetic, coupons, a second repurchase method"],
   c6: ["固定种子的模拟数据（按午市晚市作息）", "Fixed-seed simulated data (lunch and dinner rushes)"],
   c7: ["接口和页面（纯 node:http，无框架）", "API and pages (plain node:http, no framework)"],
   c8: ["顾客手机页、店主后台、评审演示、本说明", "Phone page, dashboard, judge demo, this guide"],
   c9: ["单元测试、验收测试（每条标准带分数）、逐页点按钮的浏览器测试、截图", "Unit tests, acceptance test (each line with its points), click-every-button browser test, screenshots"],
-  toHome: ["首页", "Home"], toJudge: ["评审演示", "Judge demo"], toAdmin: ["店主后台", "Owner dashboard"],
+  toHome: ["首页", "Home"], toJudge: ["验收清单", "Acceptance checklist"], toAdmin: ["店主后台", "Owner dashboard"],
   shot1: ["① 下单完成页：一键加入会员", "① Order complete: join in one tap"], shot2: ["② 会员卡：积分、生日券、提醒开关", "② Member card: points, coupon, reminder switches"], shot3: ["③ 消息：每条都能一键退订", "③ Messages: one-tap unsubscribe on each"], shot4: ["④ 店主后台：复购率和留存表", "④ Dashboard: repurchase rate and cohorts"], shot5: ["⑤ 评审演示：逐条实测", "⑤ Judge demo: each line measured"],
   k1: ["入会和退订都一步完成（35）", "Join and unsubscribe in one step (35)"], k1h: ["手机页上实点：数点击次数；再测消息退订、短信回 T、关开关、退会", "Tapped on the real phone page and counted; plus message unsubscribe, SMS reply T, switch off, leave"], k1r: ["入会 1 下 · 退订 1 下（评审演示第 1 步现场数）", "Join 1 tap · unsubscribe 1 tap (counted live in Judge demo step 1)"],
   k2: ["积分和券核销正确（30）", "Points and coupon redemption correct (30)"], k2h: ["手算剧本 + 边界 + 随机压力 + 线上全量，对独立重放", "Hand-worked script + edge cases + random stress + full live audit, against an independent replay"],

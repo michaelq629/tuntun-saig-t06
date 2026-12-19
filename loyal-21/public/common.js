@@ -10,8 +10,8 @@ const I18N = {
   dict: {
     langBtn: ["EN", "中文"], langAria: ["Switch to English", "切换到中文"],
     shopName: ["陶仙居鱼籽炸酱面", "Taoxianju Fish-Roe Noodles"], shopShort: ["陶仙居鱼籽炸酱面", "Taoxianju"], appName: ["老顾客复购助手", "Regulars' Return Helper"],
-    tourBtn: ["演示教程", "Show me how"], tourStep: ["教程", "Step"], tourNext: ["下一步", "Next"], tourSkip: ["跳过", "Skip"],
-    tourDone: ["完成", "Done"], tourReplay: ["再看一遍", "Replay"],
+    tourBtn: ["导览", "Tour"], tourStep: ["导览", "Tour"], tourNext: ["下一步", "Next"], tourSkip: ["跳过", "Skip"],
+    tourDone: ["完成", "Done"],
     close: ["关闭", "Close"], cancel: ["取消", "Cancel"], undo: ["撤销", "Undo"],
     pinTitle: ["店员登录", "Staff sign-in"], pinNote: ["店主后台只给店里的人用，请输入店员 PIN。", "The owner's dashboard is for shop staff only — enter the staff PIN."],
     pinDemo: ["演示版 PIN：2026", "Demo PIN: 2026"], pinGo: ["进入后台", "Open dashboard"], pinLabel: ["店员 PIN", "Staff PIN"],

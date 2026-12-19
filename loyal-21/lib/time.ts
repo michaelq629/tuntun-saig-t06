@@ -9,3 +9,7 @@ export const addDays = (day: string, n: number) => dayOf(dayStart(day) + n * 86_
 export const yearOf = (ms: number) => Number(dayOf(ms).slice(0, 4));
 export const isLeap = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 export const isDay = (s: unknown): s is string => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && dayOf(dayStart(s)) === s;
+export const strictlyIncreasing = (read: () => number, floor = -Infinity) => {
+  let last = floor;
+  return () => (last = Math.max(read(), last + 1));
+};

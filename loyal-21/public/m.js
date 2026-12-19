@@ -1,7 +1,6 @@
 I18N.add({
   mTitle: ["陶仙居 · 会员", "Taoxianju · Members"], mSub: ["扫码点单 · 会员", "Order & membership"],
   tOrder: ["点单", "Order"], tMember: ["会员", "Membership"], tInbox: ["消息", "Messages"],
-  menuNote: ["菜单和价格与“扫码点单”是同一份（比赛演示用的示例价格）。所有会员和订单数据都是虚构的，不涉及真实付款。", "Same menu and prices as the scan-to-order app (example prices for this demo). All member and order data is fictional; no real payments."],
   stripJoinB: ["加入会员：下单就积分", "Join: earn points on every order"], stripJoinS: ["生日还送 ¥10 券 · 点一下就加入", "Plus a ¥10 birthday coupon · one tap to join"],
   stripMemB: ["{n} · 积分 {p}", "{n} · {p} points"], stripMemS: ["{c} 张可用券 · 点这里看会员卡", "{c} coupon(s) ready · tap for your card"],
   checkout: ["去结算", "Checkout"], cartH: ["确认订单", "Your order"], dine: ["堂食", "Eat in"], take: ["打包", "Takeaway"],
@@ -15,14 +14,13 @@ I18N.add({
   tipCoupon: ["生日券 ¥10，满 ¥20 可用，生日前 7 天到生日后 7 天有效，一年一张，一单只能用一张。", "Birthday coupon: ¥10 off orders of ¥20+, valid from 7 days before to 7 days after your birthday, one a year, one per order."],
   perkCoupon: ["用生日券 −¥{v}", "Use birthday coupon −¥{v}"], perkPts: ["用 {n} 分抵 ¥{y}", "Use {n} points for ¥{y} off"],
   perkPtsNo: ["积分 {b}：满 100 分才能抵，还差 {d} 分", "{b} points: 100 needed to redeem, {d} to go"], perkPtsCap: ["这一单太小，积分最多抵一半，暂时用不了", "This order is too small — points can cover at most half"],
-  doneH: ["下单成功 · {no}", "Order placed · {no}"], doneSub: ["{mode} · 已发给后厨，到柜台付款（演示，不真的收钱）", "{mode} · sent to the kitchen; pay at the counter (demo — no real payment)"],
+  doneH: ["下单成功 · {no}", "Order placed · {no}"], doneSub: ["{mode} · 已发给后厨，请到柜台付款", "{mode} · sent to the kitchen. Pay at the counter."],
   again: ["再点一单", "Order something else"],
   joinH: ["加入会员，这一单就积", "Join now and this order earns"], joinPts: ["{n} 分", "{n} pts"],
   joinL1: ["每消费 1 元积 1 分，100 分抵 ¥5", "1 point per yuan, 100 points = ¥5 off"], joinL2: ["填生日，生日前后送 ¥10 券", "Add your birthday for a ¥10 coupon"], joinL3: ["到店提醒默认关闭，你想收才打开，随时一键退订", "Reminders are off unless you turn them on; unsubscribe any time in one tap"],
   joinBtn: ["一键加入会员", "Join in one tap"], joinFine: ["不用填资料，不会自动给你发任何消息。", "No forms. We won't send you anything unless you say so."],
   joinedH: ["已加入会员！", "You're a member!"], joinedS: ["这一单积了 {n} 分，会员码 {c}（到柜台报这个码就能用积分和券）。", "This order earned {n} points. Member code {c} — give it at the counter to use points and coupons."],
   joinedS0: ["会员码 {c}（到柜台报这个码就能用积分和券）。", "Member code {c} — give it at the counter to use points and coupons."],
-  joinedTaps: ["入会只用了 {n} 步", "Joining took {n} tap(s)"],
   remindH: ["想收到店提醒吗？", "Want visit reminders?"], remindS: ["默认关闭。只按你打开的方式发，7 天最多 1 条；打开就是同意，关掉就是退订，各点一下。", "Off by default. We only use the way you switch on, at most one every 7 days. On = agree, off = unsubscribe — one tap each."],
   chWechatS: ["免费，在微信“服务通知”里收", "Free, arrives in WeChat 'Service notices'"], chSmsS: ["发到你的手机号", "Sent to your mobile number"],
   smsPhone: ["手机号（只用来发提醒）", "Mobile number (used only for reminders)"], smsAgree: ["同意短信提醒", "Agree to SMS reminders"],
@@ -58,7 +56,7 @@ I18N.add({
   unsubToast: ["已退订{ch}，不会再收到。", "Unsubscribed from {ch}. You won't get these any more."],
   consentOnToast: ["已打开{ch}提醒", "{ch} reminders on"], consentOffToast: ["已关闭{ch}提醒（已退订）", "{ch} reminders off (unsubscribed)"],
   msgFrom: ["陶仙居鱼籽炸酱面", "Taoxianju"],
-  viaConsent: ["凭同意记录 {id}", "Consent record {id}"], tipVia: ["每条消息发出前，系统都要查到你亲手点过的一条“同意”记录（这里是它的编号），查不到就不发。", "Before any message goes out, the system must find an 'agree' record you tapped yourself (this is its number). No record, no message."],
+  sentWithConsent: ["按你的同意发出", "Sent because you agreed"], tipVia: ["这条提醒发出前，系统查到了你亲手打开的同意。没有这条同意，店里发不出来。", "Before this reminder went out, the system found the consent you switched on. Without it, the shop cannot send it."],
 });
 const D = pageData();
 const MENU = D.menu;
@@ -229,7 +227,7 @@ async function join() {
   } catch (e) { toast(e.message); if (btn) btn.disabled = false; }
 }
 function welcomeHtml(j) {
-  return `<div class="welcome" id="welcome"><h3>${t("joinedH")}</h3><p style="margin:0">${j.pts ? t("joinedS", { n: j.pts, c: j.code }) : t("joinedS0", { c: j.code })}</p><p class="tiny" id="joinTaps" style="margin:4px 0 0">${t("joinedTaps", { n: j.taps })}</p></div>`;
+  return `<div class="welcome" id="welcome"><h3>${t("joinedH")}</h3><p style="margin:0">${j.pts ? t("joinedS", { n: j.pts, c: j.code }) : t("joinedS0", { c: j.code })}</p></div>`;
 }
 $("againBtn").addEventListener("click", () => { state.justJoined = null; $("doneView").hidden = true; $("menuView").hidden = false; SESSION.remove("lastOrder"); renderStrip(); renderCartBar(); scrollTo({ top: 0 }); });
 
@@ -341,7 +339,7 @@ function renderInbox() {
     const stillOn = c[x.ch]?.on;
     return `<div class="msg ${x.ch}" data-msg="${x.id}"><div class="mh"><span class="chi ${x.ch}">${x.ch === "wechat" ? (I18N.lang === "en" ? "WX" : "微信") : "SMS"}</span><span class="grow">${t(`ch${x.ch}`)} · ${t("msgFrom")}</span><span>${timeStr(x.at).slice(5)}</span></div>
       <div class="mt">${escHtml(I18N.pick(x.text))}</div>
-      <div class="mf"><span class="tiny" ${tipAttr(t("tipVia"))}>${t("viaConsent", { id: escHtml(x.consentId) })}</span><button type="button" data-unsub="${escHtml(x.unsub)}" data-ch="${x.ch}" ${stillOn ? "" : "disabled"}>${stillOn ? t("unsubBtn") : t("unsubDone")}</button></div></div>`;
+      <div class="mf"><span class="tiny" ${tipAttr(t("tipVia"))}>${t("sentWithConsent")}</span><button type="button" data-unsub="${escHtml(x.unsub)}" data-ch="${x.ch}" ${stillOn ? "" : "disabled"}>${stillOn ? t("unsubBtn") : t("unsubDone")}</button></div></div>`;
   }).join("") : `<div class="empty"><div class="ei" aria-hidden="true">✉️</div><p>${t("inboxEmpty")}</p></div>`;
   document.querySelectorAll("[data-unsub]").forEach((b) => b.addEventListener("click", async () => {
     b.disabled = true;
@@ -373,5 +371,4 @@ renderMenu();
   else if (state.lastOrder && new URLSearchParams(location.search).get("done") === "1") showDone();
   loadInbox();
   document.body.dataset.ready = "1";
-  TOUR.init();
 })();

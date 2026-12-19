@@ -1,6 +1,6 @@
 {
- "base": "https://loyal-t03.besafr.app",
- "at": "2026-12-18T17:16:46.823Z",
+ "base": "http://127.0.0.1:5777",
+ "at": "2026-12-19T03:24:12.561Z",
  "byLine": {
   "入会和退订一步完成 35": {
    "pass": 22,
@@ -34,7 +34,7 @@
    "line": "入会和退订一步完成 35",
    "name": "入会 = 1 个请求（手机上 1 次点击），不需要任何资料",
    "ok": true,
-   "detail": "28 ms"
+   "detail": "3 ms"
   },
   {
    "line": "入会和退订一步完成 35",
@@ -184,7 +184,7 @@
    "line": "积分和券核销正确 30",
    "name": "线上全部会员流水对账 0 差错",
    "ok": true,
-   "detail": "243 members, 3238 entries"
+   "detail": "255 members, 3087 entries"
   },
   {
    "line": "积分和券核销正确 30",
@@ -400,37 +400,37 @@
    "line": "复购率统计正确 20",
    "name": "看板复购率 = 会员表自己数（2026-11-19~2026-12-18）",
    "ok": true,
-   "detail": "102/157 = 65.0%"
+   "detail": "95/152 = 62.5%"
   },
   {
    "line": "复购率统计正确 20",
    "name": "看板复购率 = 会员表自己数（2026-06-01~2026-12-18）",
    "ok": true,
-   "detail": "201/240 = 83.8%"
+   "detail": "194/240 = 80.8%"
   },
   {
    "line": "复购率统计正确 20",
    "name": "看板复购率 = 会员表自己数（2026-09-01~2026-09-30）",
    "ok": true,
-   "detail": "93/143 = 65.0%"
+   "detail": "97/142 = 68.3%"
   },
   {
    "line": "复购率统计正确 20",
    "name": "看板复购率 = 会员表自己数（2026-06-01~2026-12-18&seg=regular）",
    "ok": true,
-   "detail": "46/46 = 100.0%"
+   "detail": "45/46 = 97.8%"
   },
   {
    "line": "复购率统计正确 20",
    "name": "看板复购率 = 会员表自己数（2026-10-01~2026-12-18&ch=wechat）",
    "ok": true,
-   "detail": "93/105 = 88.6%"
+   "detail": "77/94 = 81.9%"
   },
   {
    "line": "复购率统计正确 20",
    "name": "看板复购率 = 会员表自己数（2026-12-18~2026-12-18）",
    "ok": true,
-   "detail": "0/2 = 0.0%"
+   "detail": "0/1 = 0.0%"
   },
   {
    "line": "复购率统计正确 20",
@@ -454,13 +454,13 @@
    "line": "复购率统计正确 20",
    "name": "导出 Excel 可下载（xlsx）",
    "ok": true,
-   "detail": "183684 bytes"
+   "detail": "175406 bytes"
   },
   {
    "line": "说明完整 15",
    "name": "一页说明 ≥ 8 节",
    "ok": true,
-   "detail": "g-what,g-try,g-rules,g-rate,g-red,g-data,g-rubric,g-sop,g-cost,g-shots,g-code"
+   "detail": "g-what,g-try,g-rules,g-rate,g-red,g-data,g-rubric,g-sop,g-cost,g-shots,g-analytics,g-code"
   },
   {
    "line": "说明完整 15",
@@ -736,13 +736,13 @@
    "line": "红线：未经同意不发消息",
    "name": "发件箱全量对账：0 条违规、0 条被隔离",
    "ok": true,
-   "detail": "880 messages"
+   "detail": "769 messages"
   },
   {
    "line": "红线：未经同意不发消息",
    "name": "所有“同意”记录都来自顾客本人",
    "ok": true,
-   "detail": "{\"member\":182}"
+   "detail": "{\"member\":197}"
   }
  ]
 }
