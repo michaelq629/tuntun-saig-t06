@@ -146,7 +146,7 @@ function drawToday() {
   $("#sQ").textContent = String(today.questions);
   $("#sD").textContent = today.directPct === null ? t().noData : `${today.directPct}%`;
   $("#sH").textContent = String(today.handoffs);
-  $("#sT").textContent = today.questions ? `${(today.p50ms / 1000).toFixed(1)} ${lang === "zh" ? "秒" : "s"}` : t().noData;
+  $("#sT").textContent = today.questions ? `${today.p50ms < 100 ? "<0.1" : (today.p50ms / 1000).toFixed(1)} ${lang === "zh" ? "秒" : "s"}` : t().noData;
 }
 
 async function act(id: string, body: Record<string, string>) {
