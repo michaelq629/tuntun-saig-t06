@@ -9,6 +9,7 @@ import { generateShop, type Shop } from "./lib/generate.ts";
 import { answer, type Lang } from "./lib/agent.ts";
 import { getShop, saveShop, samples, logQuestion, questionsOf, ROOT } from "./lib/store.ts";
 import { dashboard, exportXlsx, type Filters } from "./lib/admin.ts";
+import { serveDl } from "./dl.ts";
 import { readOptions } from "./lib/generate.ts";
 
 // The market organiser's PIN for /admin. Set ADMIN_PIN in the environment. Without it the server runs in demo
@@ -143,6 +144,8 @@ const server = createServer(async (req, res) => {
         return json(res, 200, { questions: [...new Map(rows.map((r) => [r.q, r])).values()].slice(-30) });
       }
       if (p === "/healthz") return json(res, 200, { ok: true, base: BASE });
+      // 演示视频：/dl/demo-30.html 与 mp4（stall-30/dl/，不进仓库，支持 Range）
+      if (p.startsWith("/dl/") && serveDl(req, res, join(ROOT, "dl"), decodeURIComponent(p.slice(4)))) return;
       // Static files from public/ (and screenshots).
       const file = p.startsWith("/shots/") ? join(ROOT, p) : join(PUB, p);
       if (!file.startsWith(ROOT) || !existsSync(file) || !extname(file)) return send(res, 404, page("404.html"), TYPES[".html"]);

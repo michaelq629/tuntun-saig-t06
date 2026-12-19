@@ -2,3 +2,6 @@ node_modules
 data/
 eval/logs/
 *.log
+
+# 演示视频文件只放在服务器上，不进仓库
+dl/
