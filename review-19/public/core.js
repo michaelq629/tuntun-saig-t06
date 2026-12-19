@@ -42,7 +42,7 @@
 
   async function api(path, body, method) {
     try {
-      const r = await fetch(path, { method: method ?? (body ? "POST" : "GET"), headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
+      const r = await fetch(path, { method: method ?? (body ? "POST" : "GET"), headers: { ...(body ? { "content-type": "application/json" } : {}), ...(sessionStorage.getItem("r19-pin") ? { "x-admin-pin": sessionStorage.getItem("r19-pin") } : {}) }, body: body ? JSON.stringify(body) : undefined });
       const j = await r.json().catch(() => null);
       return { ok: r.ok, status: r.status, j };
     } catch {

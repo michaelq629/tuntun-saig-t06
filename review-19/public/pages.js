@@ -182,7 +182,7 @@
         <div><h1>${t("roleAdmin")}</h1><p class="admin-sub">${t("adminSentN", { n: list.length })}</p></div>
         <div class="admin-tools">
           <button class="btn primary" id="importBtn" type="button">${t("importBtn")}</button>
-          <a class="btn" href="/api/sent.csv" download>${t("exportCsv")}</a>
+          <a class="btn" href="/api/sent.csv?pin=${encodeURIComponent((() => { try { return sessionStorage.getItem("r19-pin") ?? ""; } catch { return ""; } })())}" download>${t("exportCsv")}</a>
         </div>
       </div>
       ${sentTable(list, "adminTable")}
@@ -195,7 +195,7 @@
     const input = $("#pinInput");
     if (!input) return;
     if (input.value.trim() === "2026") {
-      try { sessionStorage.setItem(ADMIN_KEY, "1"); } catch { /* private mode */ }
+      try { sessionStorage.setItem(ADMIN_KEY, "1"); sessionStorage.setItem("r19-pin", input.value.trim()); } catch { /* private mode */ }
       renderAdmin();
       return;
     }
@@ -209,7 +209,7 @@
     if (id === "importBtn") return openImport();
     if (id === "resetBtn") return resetData();
     if (id === "pinOut") {
-      try { sessionStorage.removeItem(ADMIN_KEY); } catch { /* private mode */ }
+      try { sessionStorage.removeItem(ADMIN_KEY); sessionStorage.removeItem("r19-pin"); } catch { /* private mode */ }
       renderAdmin();
     }
   });

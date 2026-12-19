@@ -174,7 +174,7 @@ async function ingest(raw, origin, { t0 = performance.now() } = {}) {
   store.addReview(item);
   let alert = null;
   if (item.cls.label === "差评") {
-    alert = { id: "a_" + randomUUID().slice(0, 6), reviewId: id, at: new Date().toISOString(), serverMs: classifiedMs, text: maskText(item.text, item).slice(0, 120), dish: item.dish, stars: item.stars, platform: item.platform, reason_zh: item.cls.reason_zh, reason_en: item.cls.reason_en, safety: item.cls.safety, text_en: item.cls.text_en };
+    alert = { id: "a_" + randomUUID().slice(0, 6), reviewId: id, at: new Date().toISOString(), serverMs: classifiedMs, text: maskText(item.text, item).slice(0, 120), dish: item.dish, stars: item.stars, platform: item.platform, reason_zh: item.cls.reason_zh, reason_en: item.cls.reason_en, safety: item.cls.safety, text_en: maskText(item.cls.text_en ?? "", item) };
     store.state.alerts.unshift(alert);
     store.state.alerts.length = Math.min(store.state.alerts.length, 200);
     store.save();
@@ -308,13 +308,14 @@ function light(r) {
   return {
     ...r,
     text: maskText(r.text, r),
+    cls: r.cls ? { ...r.cls, text_en: maskText(r.cls.text_en ?? "", r), points: (r.cls.points ?? []).map((x) => (x && typeof x === "object" ? { ...x, quote: maskText(x.quote ?? "", r) } : x)) } : r.cls,
     tags: issueTags(r.text),
     draft: d ? { text: d.text, body: d.body ?? d.text, text_en: d.text_en, addressed: d.addressed, source: d.source, notes: d.notes, checks: d.checks, specific: d.specific, tone: d.tone, length: d.length, variant: d.variant, edits: d.edits ?? [], bannedHits: d.bannedHits ?? [], hasCustomerInfo: scanPII(d.text, r).length > 0 } : null,
   };
 }
 
 function themesNow() {
-  return weeklyThemes(visible().map((r) => ({ id: r.id, stars: r.stars, label: r.cls?.label, text: r.text, textMasked: maskText(r.text, r), textEn: r.cls?.text_en ?? "", arrivedAt: r.arrivedAt })));
+  return weeklyThemes(visible().map((r) => ({ id: r.id, stars: r.stars, label: r.cls?.label, text: r.text, textMasked: maskText(r.text, r), textEn: maskText(r.cls?.text_en ?? "", r), arrivedAt: r.arrivedAt })));
 }
 
 function cleanWordList(value) {
@@ -362,8 +363,11 @@ async function relabel(r, label) {
 }
 
 
-const csvCell = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+const csvCell = (v) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 
+const ADMIN_PIN = process.env.REVIEW_PIN || "2026";
+const ADMIN_ROUTES = new Set(["GET /api/sent.csv", "POST /api/reset", "POST /api/import", "GET /api/audit"]);
+const adminOk = (req, url) => req.headers["x-admin-pin"] === ADMIN_PIN || url.searchParams.get("pin") === ADMIN_PIN;
 const routes = {
   "GET /api/state": () => { keepSampleFresh(); return { reviews: visible().map(light), sent: store.sent.filter((x) => !x.judge).slice(0, 300).map((x) => ({ ...x, reviewText: maskText(x.reviewText) })), alerts: store.state.alerts.slice(0, 20), settings: { ...store.state.settings, voice: voiceOf(store.state.settings) }, dash: dashboard(), shop: SHOP, tones: TONES, lengths: LENGTHS, quickEdits: QUICK_EDITS, issueTags: ISSUE_TAGS.map(({ key, zh, en }) => ({ key, zh, en })), version: VERSION, model: FAST }; },
   "GET /api/themes": () => themesNow(),
@@ -447,6 +451,7 @@ const server = http.createServer(async (req, res) => {
       req.on("close", () => clients.delete(res));
       return;
     }
+    if (ADMIN_ROUTES.has(`${req.method} ${p}`) && !adminOk(req, url)) return send(res, 401, { error: "pin", zh: "请先输入后台 PIN", en: "Enter the back-office PIN first" });
     if (p === "/api/sent.csv") {
       const head = ["发出时间", "平台", "分类", "顾客评价", "回复", "店主改过", "确认人"];
       const rows = store.sent.filter((s) => !s.judge).map((s) => [s.approvedAt, s.platform, s.label, maskText(s.reviewText), s.text, s.edited ? "是" : "否", s.approvedBy]);
