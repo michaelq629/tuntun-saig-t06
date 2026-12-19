@@ -66,6 +66,14 @@ XAI_TOKEN_FILE=/path/to/xai-key node server.mjs   # 打开 http://localhost:5762
 - 不接真实支付：钱包是演示余额，不扣真钱。
 - 毒舌 ≠ 骂人：骂人的话永远禁用，不能取消。
 
+## AI 使用与引用
+
+- **AI 辅助开发声明：本项目全部代码由 AI 编程助手编写。** 选手负责产品方向、需求取舍、性格与谈判规则的设计、验收和测试标准；AI 编程助手负责实现、重构和编写测试。
+- **模型：** xAI Grok `grok-4.20-0309-non-reasoning`（官方 API 调用），只用于豚豚的台词、日记措辞、预览句和 AI 盲测评委；价格、时间、地点由确定性规则决定，不由模型决定。
+- **测试数据：** 同学、豚豚、地点、饭菜和 36 个测评情境全部虚构（`lib/world.mjs`、`lib/prompts.mjs`），没有外部数据集、没有真人信息。
+- **技术来源：** Node.js 内置模块（零运行时依赖）、浏览器 canvas 本地画分享图；测试用 `node:test` 和 Playwright（`playwright-core`，Apache-2.0）；代码 MIT 许可。豚豚形象为本题原创，不参考任何现有 IP。
+- **参考文献：** 本项目不引用外部论文或数据集；每个规则和阈值“是什么、为什么”都写在 [docs/DETAILS.md](docs/DETAILS.md)，事件记录格式见 [docs/event-log.md](docs/event-log.md)。
+
 ## 已知不足
 
 - 字数上限很短（如 20 字）时，谈价台词常用精简模板，读起来偏干。
@@ -80,4 +88,5 @@ XAI_TOKEN_FILE=/path/to/xai-key node server.mjs   # 打开 http://localhost:5762
 - Three personalities, blind-test 108/108; owners can edit speaking habits, enforced in code (regenerate up to twice, then fixed deterministically): 8 settings (3 defaults + 5 adversarial) × 20 live lines, 160/160 compliant, plus 35/35 negotiation lines and 5/5 diaries.
 - Diaries: deterministic negotiation, LLM only phrases it; the code-made headline and every step are checked against the event log: 360/360 facts, 0 wrong, 0 invented; 106/106 planted errors caught.
 - Money in ¥ from a demo wallet, no real money. Share image drawn locally.
+- AI use: all code was written by AI coding assistants; the player owned product direction, trade-offs and acceptance testing. Runtime wording uses xAI Grok (grok-4.20-0309-non-reasoning); all people, places and prompts are fictional.
 - Details: [docs/DETAILS.md](docs/DETAILS.md). The Tuntun character is original and for this order only, not for other commercial use.
