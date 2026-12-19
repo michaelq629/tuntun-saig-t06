@@ -196,3 +196,7 @@ dialog.desk select{display:block;width:100%;margin-top:5px;border:1px solid var(
 dialog.desk .row2{display:flex;gap:10px}dialog.desk .row2 label{flex:1}
 dialog.desk .ctrip{display:block;font-size:14px;font-weight:600;color:#2F7BF6;margin:0 0 14px;text-decoration:none}
 .bot .deskbtn+.deskbtn{margin-left:8px}
+/* Call screen: captions fill the bubble's width (no balanced half-width lines), and the chips line up under the bubble's left edge. */
+.caps p{text-wrap:pretty}
+.callacts{justify-content:flex-start;padding:12px 18px 0}
+@media (min-width:900px){#call .callacts{width:100%;max-width:560px;margin:0 auto;padding:14px 0 0}}
