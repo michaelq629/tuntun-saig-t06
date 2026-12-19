@@ -1,0 +1,20 @@
+{
+  "name": "books-18",
+  "private": true,
+  "type": "module",
+  "description": "SAIG order #18: voice bookkeeping and next-day prep suggestions for 陶仙居鱼籽炸酱面",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "lint": "node scripts/check-no-comments.js",
+    "eval:text": "node scripts/eval-voice.js --text",
+    "eval:voice": "node scripts/eval-voice.js --voice",
+    "audio": "node scripts/make-audio.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "opencc-js": "^1.4.2"
+  }
+}

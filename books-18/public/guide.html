@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i-title="gTitle">使用说明 · 店主语音记账</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<style>
+.guide { max-width: 720px; }
+.guide section { margin-top: 48px; }
+.guide h2 { margin-bottom: 16px; }
+.guide p, .guide li { margin-bottom: 8px; }
+.guide ol, .guide ul { padding-left: 24px; margin: 0; }
+.guide .formula { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; font-weight: 600; }
+</style>
+<!--BOOT-->
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="/"><img src="/icon.svg" alt=""><span><b data-i="brand"></b><small data-i="brandSub"></small></span></a>
+    <a class="btn" href="/" data-i="gBack"></a>
+    <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
+  </div>
+</header>
+<main class="wrap guide">
+<div data-lang="zh">
+  <h1>使用说明</h1>
+  <p class="muted" style="margin-top:8px">陶仙居鱼籽炸酱面 · 店主语音记账和备料建议（SAIG #18）。所有店名以外的数据都是虚构的演示数据。</p>
+
+  <section><h2>1. 三步用法</h2>
+    <ol>
+      <li><b>收工说一句。</b>点“记账”页的红色话筒，说今天卖了什么、进了什么货，说完再点一下。例如：“鱼籽炸酱面小碗卖了五十二碗，大碗三十一碗，进了三十斤碱水面，九十块。”没有麦克风可以点示例录音，或者直接打字。</li>
+      <li><b>核对一下再记。</b>系统把这句话拆成一条条账目：卖出还是进货、什么菜或什么货、大碗小碗、多少、金额。可以改，有问题会用黄色或红色提醒。点“记入账本”。</li>
+      <li><b>看报表和明天备料。</b>“日报”“周报”自动更新，可以导出 Excel；“明天备料”告诉你明天每样备多少、为什么。</li>
+    </ol>
+  </section>
+
+  <section><h2>2. 每个数字怎么来的</h2>
+    <ul>
+      <li><b>卖出金额</b> = 菜单价 × 份数。菜单和价格与 #17 扫码点单是同一份（示例价格），记账时不能改价，避免账和菜单对不上。</li>
+      <li><b>进货金额</b> = 店主说的总价；只说了单价就用 单价 × 数量。重量统一换算成斤（1 公斤 = 2 斤，1 两 = 0.1 斤）。</li>
+      <li><b>营业额</b> = 当天所有卖出金额相加；<b>进货支出</b> = 当天所有进货金额相加；<b>结余</b> = 营业额 − 进货（粗算，没算房租、人工、水电）。</li>
+      <li><b>卖出面（份）</b>：按配方折算，一碗面 1 份，一人套餐 1 份，双人套餐 2 份，加面 0.5 份。</li>
+      <li><b>周报</b>：周一到周日每天相加；日均营业额 = 本周营业额 ÷ 有记账的天数；和上周比用日均比，本周没过完也公平。周报页会让浏览器把原始流水重新一条条加一遍核对。</li>
+    </ul>
+  </section>
+
+  <section><h2>3. 明天备多少：公式和理由</h2>
+    <p class="formula">建议量 = 近 4 个同一星期几的平均 × 天气系数 × 趋势系数 × 气温系数 × (1 + 余量)，向上取整</p>
+    <ul>
+      <li><b>同一星期几的平均</b>：比如明天周六，就取最近 4 个周六各卖了多少份，求平均。周末和平时差很多，所以按星期几算。</li>
+      <li><b>天气系数</b>：店里过去有 3 天以上同样天气时，用实测：这些天卖的面 ÷ 同一星期几的平均。不够 3 天时用经验值（晴/多云 1.00，阴 0.97，小雨 0.90，大雨 0.75）。</li>
+      <li><b>趋势系数</b>：最近 7 天平均每天卖的面 ÷ 再往前 7 天的平均，限制在 0.90–1.10，防止一两天的异常把建议带偏。</li>
+      <li><b>气温系数</b>：只影响饮品（≤3°C 热饮多、绿豆汤少；≥30°C 反过来），是经验假设。</li>
+      <li><b>余量</b>：默认多备 10%，防止卖断货，可以在“更多选项”里改。面还会换算成大约几斤生面（每份 0.3 斤，假设）。</li>
+      <li>天气是<b>模拟预报</b>（按日期生成，演示用，不是真实预报），可以点选改成你知道的天气，建议立刻重算。</li>
+    </ul>
+    <p>每张备料卡片都有一句理由，例如：“周六 + 晴：近 4 个周六平均 201.9 份 × 天气 1.04 × 趋势 0.95 × 余量 1.1 → 建议备面 220 份（约 66 斤）”。点“怎么算的”能看到那 4 个周六各是多少。</p>
+  </section>
+
+  <section><h2>4. 账目只在店主自己的账户里（红线）</h2>
+    <ul>
+      <li>每位店主一个账本文件，用店主自己的密码算出的钥匙加密（AES-256-GCM）。服务器上存的是乱码，没有密码打不开。</li>
+      <li>读账本只认店主的登录凭证；没有“所有店主”的汇总，也没有能看别人账的管理员后台。评审演示第 5 步会现场开一个临时账本去读陶仙居的账，全部被拦住。</li>
+      <li>发给 AI 的只有刚说的那一句话的文字，不带店名、账户、历史账目。录音只交给店里自己的服务器（Whisper）听写，听完就删，不用谷歌或浏览器的语音服务。</li>
+      <li>店主随时可以在“我的账本”里导出全部数据，或者删除账本。</li>
+    </ul>
+  </section>
+
+  <section><h2>5. 说话的小技巧和准确率</h2>
+    <ul>
+      <li>一句话可以说好几样，卖出和进货也可以混着说；先说菜名再说数量、或者先说数量再说菜名都行。</li>
+      <li>大碗小碗要说出来，没说就先按小碗记，并提醒你改。</li>
+      <li>进货请带上价钱：“一共九十块”“十六块一斤”“一箱一百二”都能听懂。</li>
+      <li>实测：38 句标准测试句全流程（录音 → Whisper → 账目）全部记对；另外 16 句没参与调参的保留句第一次测对了 15 句。详细结果在代码仓库 eval/results.json。</li>
+    </ul>
+  </section>
+
+  <section><h2>6. 常见问题</h2>
+    <ul>
+      <li><b>说错了怎么办？</b>记之前在核对卡片里改；记了以后在“今天已经记的”里删掉重说。</li>
+      <li><b>忘了密码？</b>账本是用密码加密的，忘了就打不开了，所以请记好密码。演示账本密码是 1818。</li>
+      <li><b>演示数据从哪来？</b>按菜单、星期几、模拟天气和随机波动生成的 30 天流水（截止到昨天），今天留空给你现场说。“我的账本”里可以重置。</li>
+    </ul>
+  </section>
+</div>
+
+<div data-lang="en">
+  <h1>Guide</h1>
+  <p class="muted" style="margin-top:8px">Taoxianju Fish-Roe Noodles · voice bookkeeping and next-day prep (SAIG #18). Apart from the shop name, all data is fictional demo data.</p>
+
+  <section><h2>1. Three steps</h2>
+    <ol>
+      <li><b>Say it after closing.</b> Tap the red microphone on the Record tab, say what sold and what stock came in, and tap again. For example: “鱼籽炸酱面小碗卖了五十二碗，大碗三十一碗，进了三十斤碱水面，九十块。” No microphone? Tap a sample recording, or type.</li>
+      <li><b>Check, then record.</b> The sentence is split into lines: sale or purchase, which dish or item, size, quantity, amount. You can edit anything; problems are flagged in amber or red. Tap “Record”.</li>
+      <li><b>Read the reports and tomorrow's prep.</b> Daily and weekly reports update at once and export to Excel; “Prep” says how much of each item to prepare tomorrow, and why.</li>
+    </ol>
+  </section>
+
+  <section><h2>2. Where every number comes from</h2>
+    <ul>
+      <li><b>Sale amount</b> = menu price x quantity. The menu and its example prices are the same as the #17 ordering app; prices cannot be changed while recording, so the books always match the menu.</li>
+      <li><b>Purchase amount</b> = the total the owner said, or unit price x quantity. Weights are converted to jin (1 kg = 2 jin, 1 liang = 0.1 jin).</li>
+      <li><b>Revenue</b> = sum of sales that day; <b>purchases</b> = sum of purchases that day; <b>net</b> = revenue - purchases (rough: no rent, wages or utilities).</li>
+      <li><b>Noodle portions</b>: from the recipes - one bowl = 1, set for one = 1, set for two = 2, extra noodles = 0.5.</li>
+      <li><b>Weekly report</b>: Monday to Sunday added up; daily average = revenue / days with records; compared with last week by daily average so a week in progress is fair. The weekly page has your browser re-add the raw ledger lines as a check.</li>
+    </ul>
+  </section>
+
+  <section><h2>3. How much to prepare: the formula and the reason</h2>
+    <p class="formula">Suggestion = average of the last 4 same weekdays x weather x trend x temperature x (1 + buffer), rounded up</p>
+    <ul>
+      <li><b>Same-weekday average</b>: if tomorrow is Saturday, take the last 4 Saturdays and average them. Weekends differ a lot from weekdays, so it goes by weekday.</li>
+      <li><b>Weather factor</b>: when the shop has 3 or more past days with that weather, it is measured: noodles sold on those days / the usual for that weekday. Otherwise an assumed value (sunny/cloudy 1.00, overcast 0.97, light rain 0.90, heavy rain 0.75).</li>
+      <li><b>Trend factor</b>: average noodles per day over the last 7 days / the 7 days before, kept within 0.90–1.10 so one odd day cannot swing it.</li>
+      <li><b>Temperature factor</b>: drinks only (hot drinks up and mung-bean soup down at ≤3°C, the reverse at ≥30°C) - an assumption.</li>
+      <li><b>Buffer</b>: 10% extra by default so you do not sell out; change it under “More options”. Noodles are also shown as roughly how many jin of raw noodles (0.3 jin per portion, an assumption).</li>
+      <li>The weather is a <b>simulated forecast</b> (generated from the date for the demo, not a real forecast). Pick the weather you expect and the suggestions update at once.</li>
+    </ul>
+  </section>
+
+  <section><h2>4. The books stay in the owner's own account (red line)</h2>
+    <ul>
+      <li>Each owner has one ledger file, encrypted with a key derived from that owner's PIN (AES-256-GCM). The server holds scrambled bytes it cannot read without the PIN.</li>
+      <li>A ledger can only be read with its owner's sign-in. There is no all-owners table and no admin screen that can see someone else's books. Step 5 of the judge demo creates a temporary ledger live and tries to read 陶仙居's books with it - every attempt is refused.</li>
+      <li>The AI only receives the text of the one sentence just said - no shop name, account or past records. Audio is transcribed by our own server (Whisper) and deleted right after; no Google or browser speech service.</li>
+      <li>Owners can export all their data or delete their ledger at any time under “My ledger”.</li>
+    </ul>
+  </section>
+
+  <section><h2>5. Speaking tips and measured accuracy</h2>
+    <ul>
+      <li>One sentence can hold several items, sales and purchases mixed, dish before or after the quantity.</li>
+      <li>Say the size (大碗/小碗); if not, it is recorded as small and flagged so you can change it.</li>
+      <li>Give purchase prices: “一共九十块”, “十六块一斤”, “一箱一百二” are all understood.</li>
+      <li>Measured: all 38 test sentences recorded correctly end to end (audio → Whisper → ledger); 15 of 16 held-out sentences, never used for tuning, were right on their first run. Details in eval/results.json in the code repository.</li>
+    </ul>
+  </section>
+
+  <section><h2>6. Questions</h2>
+    <ul>
+      <li><b>Something was misheard?</b> Fix it on the check card before recording, or delete it under “Recorded today” and say it again.</li>
+      <li><b>Forgot the PIN?</b> The ledger is encrypted with it, so it cannot be opened - keep it safe. The demo PIN is 1818.</li>
+      <li><b>Where does the demo data come from?</b> 30 days generated from the menu, the weekday, simulated weather and random variation (up to yesterday); today is left empty for you to speak. Reset it under “My ledger”.</li>
+    </ul>
+  </section>
+</div>
+</main>
+<script src="/common.js"></script>
+<script>
+I18N.add({ gTitle: ['使用说明 · 店主语音记账', 'Guide · Voice bookkeeping'], gBack: ['回到记账', 'Back to the app'] });
+I18N.init();
+</script>
+</body>
+</html>

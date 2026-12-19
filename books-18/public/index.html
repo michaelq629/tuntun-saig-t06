@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i-title="pageTitle">陶仙居 · 店主语音记账</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<!--BOOT-->
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="/"><img src="/icon.svg" alt=""><span><b data-i="brand"></b><small data-i="brandSub"></small></span></a>
+    <button data-act="tour" data-i="tourBtn"></button>
+    <button id="accountBtn" hidden></button>
+    <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="loginView" class="login stack" hidden>
+    <div class="card stack">
+      <h1 data-i="loginTitle"></h1>
+      <p class="muted" data-i="loginLead"></p>
+      <button class="primary block" id="demoLogin"></button>
+      <p class="small" data-i="demoNote"></p>
+      <p class="lock" data-i="lockNote"></p>
+    </div>
+    <details class="card" id="ownBox">
+      <summary data-i="ownSummary"></summary>
+      <div class="stack" style="margin-top:16px">
+        <label class="field"><span data-i="shopName"></span><input id="nameInput" autocomplete="organization" maxlength="20"></label>
+        <label class="field"><span data-i="pinLabel"></span><input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8"><span class="help" data-i="pinHelp"></span></label>
+        <p class="err" id="loginErr" hidden></p>
+        <div class="row"><button id="signupBtn" data-i="signupBtn"></button><button id="loginBtn" data-i="loginBtn"></button></div>
+      </div>
+    </details>
+  </section>
+
+  <section id="appView" hidden>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="record" data-i="tabRecord"></button>
+      <button role="tab" data-tab="day" data-i="tabDay"></button>
+      <button role="tab" data-tab="week" data-i="tabWeek"></button>
+      <button role="tab" data-tab="prep" data-i="tabPrep"></button>
+    </nav>
+
+    <div data-panel="record">
+      <div class="cols">
+        <div class="stack">
+          <div class="card mic-card">
+            <h2 data-i="sayTitle"></h2>
+            <button class="mic" id="micBtn" data-i-aria="micAria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+            <p class="mic-status" id="micStatus" data-i="micIdle"></p>
+            <p class="small" data-i="micHint"></p>
+            <div class="or" data-i="orSample"></div>
+            <div class="chips" id="sampleChips"></div>
+            <div class="or" data-i="orType"></div>
+            <label class="field" style="text-align:left"><span data-i="typeLabel"></span><textarea id="textInput" data-i-ph="typePh" maxlength="300"></textarea></label>
+            <div class="row" style="margin-top:8px;justify-content:flex-end"><button id="parseBtn" data-i="parseBtn"></button></div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card stack" id="confirmCard" hidden></div>
+          <div class="card stack" id="todayCard"></div>
+        </div>
+      </div>
+    </div>
+
+    <div data-panel="day" hidden></div>
+    <div data-panel="week" hidden></div>
+    <div data-panel="prep" hidden></div>
+  </section>
+</main>
+
+<a class="btn fab" href="/judge" id="judgeFab" data-i="judgeBtn"></a>
+
+<script src="/common.js"></script>
+<script src="/app.js"></script>
+<script src="/tour.js"></script>
+</body>
+</html>

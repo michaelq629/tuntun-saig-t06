@@ -1,0 +1,22 @@
+.jwrap { max-width: 960px; }
+.step-h { display: flex; gap: 16px; align-items: flex-start; }
+.pts { flex: none; width: 56px; height: 56px; border-radius: 14px; background: var(--accent-soft); color: var(--accent-press); display: grid; place-items: center; text-align: center; font-weight: 600; font-size: 20px; line-height: 1.1; }
+.pts small { display: block; font-size: 12px; }
+.pts.red { background: var(--red-soft); color: var(--red); font-size: 14px; }
+.step-h p { margin-top: 4px; }
+.res { display: grid; gap: 8px; margin-top: 16px; }
+.res .line { display: flex; gap: 8px; align-items: baseline; padding: 8px 12px; border-radius: 10px; background: var(--soft); font-size: 14px; }
+.res .line.ok { background: var(--green-soft); }
+.res .line.bad { background: var(--red-soft); }
+.res .line .mk { font-weight: 600; flex: none; }
+.res .line.ok .mk { color: var(--green); }
+.res .line.bad .mk { color: var(--red); }
+.res .big { font-size: 20px; font-weight: 600; }
+.res table td, .res table th { font-size: 14px; vertical-align: top; }
+.res table td.ok { color: var(--green); font-weight: 600; }
+.res table td.bad { color: var(--red); font-weight: 600; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.shots img { width: 100%; border-radius: 10px; border: 1px solid var(--line); cursor: zoom-in; }
+.zoom { position: fixed; inset: 0; z-index: 1300; background: rgba(0, 0, 0, .85); display: grid; place-items: center; padding: 16px; cursor: zoom-out; }
+.zoom img { max-width: 100%; max-height: 100%; border-radius: 10px; background: #fff; }
+.play { min-height: 44px; min-width: 44px; padding: 0; }

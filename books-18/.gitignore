@@ -1,0 +1,16 @@
+node_modules/
+data/
+data-staging/
+.env
+*.log
+.DS_Store
+*.tmp
+*.bak*
+*.orig
+.cache/
+.scratch/
+models/
+coverage/
+test-results/
+scripts/promote.sh
+scripts/staging.sh

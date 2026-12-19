@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i-title="jTitle">评审演示 · 店主语音记账</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/judge.css">
+<!--BOOT-->
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="/"><img src="/icon.svg" alt=""><span><b data-i="jTitleShort"></b><small data-i="brandSub"></small></span></a>
+    <a class="btn" href="/" data-i="backApp"></a>
+    <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
+  </div>
+</header>
+<main class="wrap jwrap">
+  <section class="stack">
+    <div>
+      <h1 data-i="jH"></h1>
+      <p class="muted" style="margin-top:8px" data-i="jSub"></p>
+    </div>
+    <div class="row"><button class="primary" id="runAll" data-i="runAll"></button><span class="small" id="scoreLine" data-i="score"></span></div>
+    <div id="steps" class="stack"></div>
+    <div class="card stack" id="liveCard">
+      <h2 data-i="liveH"></h2>
+      <p class="small" data-i="liveSub"></p>
+      <div class="chips" id="liveChips"></div>
+      <label class="field"><span data-i="liveLabel"></span><textarea id="liveInput" maxlength="300" data-i-ph="livePh"></textarea></label>
+      <div class="row" style="justify-content:flex-end"><a class="btn" href="/#record" data-i="liveSpeak"></a><button id="liveGo" data-i="liveGo"></button></div>
+      <div id="liveOut" class="res"></div>
+    </div>
+  </section>
+</main>
+<script src="/common.js"></script>
+<script src="/judge.js"></script>
+</body>
+</html>

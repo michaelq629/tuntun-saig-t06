@@ -1,0 +1,301 @@
+{
+ "about": "Held-out sentences written after the parser was built and never used for tuning. Same format as sentences.json.",
+ "sentences": [
+  {
+   "id": "h01",
+   "text": "热干面今天走了四十二碗",
+   "judge": false,
+   "voice": "eve",
+   "expect": [
+    {
+     "kind": "sale",
+     "itemId": "reganmian-yuzi",
+     "specId": "std",
+     "qty": 42,
+     "unit": "碗",
+     "amount": 58800
+    }
+   ]
+  },
+  {
+   "id": "h02",
+   "text": "小碗炸酱面卖了三十八碗，大碗的二十六碗",
+   "judge": false,
+   "voice": "leo",
+   "expect": [
+    {
+     "kind": "sale",
+     "itemId": "yuzi-zhajiang",
+     "specId": "s",
+     "qty": 38,
+     "unit": "碗",
+     "amount": 60800
+    },
+    {
+     "kind": "sale",
+     "itemId": "yuzi-zhajiang",
+     "specId": "l",
+     "qty": 26,
+     "unit": "碗",
+     "amount": 49400
+    }
+   ]
+  },
+  {
+   "id": "h03",
+   "text": "早上进了二十五斤面，七十五块",
+   "judge": false,
+   "voice": "eve",
+   "expect": [
+    {
+     "kind": "purchase",
+     "itemId": "noodle",
+     "specId": null,
+     "qty": 25,
+     "unit": "斤",
+     "amount": 7500
+    }
+   ]
+  },
+  {
+   "id": "h04",
+   "text": "藕夹卖了二十份，卤蛋三十个",
+   "judge": false,
+   "voice": "leo",
+   "expect": [
+    {
+     "kind": "sale",
+     "itemId": "lotus-sandwich",
+     "specId": "std",
+     "qty": 20,
+     "unit": "份",
+     "amount": 20000
+    },
+    {
+     "kind": "sale",
+     "itemId": "lu-egg",
+     "specId": "std",
+     "qty": 30,
+     "unit": "个",
+     "amount": 9000
+    }
+   ]
+  },
+  {
+   "id": "h05",
+   "text": "肉末买了四斤，一斤十五块五",
+   "judge": false,
+   "voice": "eve",
+   "expect": [
+    {
+     "kind": "purchase",
+     "itemId": "pork",
+     "specId": null,
+     "qty": 4,
+     "unit": "斤",
+     "amount": 6200
+    }
+   ]
+  },
+  {
+   "id": "h06",
+   "text": "豆浆今天卖了五十杯",
+   "judge": false,
+   "voice": "leo",
+   "expect": [
+    {
+     "kind": "sale",
+     "itemId": "soy-milk",
+     "specId": "std",
+     "qty": 50,
+     "unit": "杯",
+     "amount": 20000
+    }
+   ]
+  },
+  {
+   "id": "h07",
+   "text": "买了三公斤鱼籽，一共一百六十八块",
+   "judge": false,
+   "voice": "eve",
+   "expect": [
+    {
+     "kind": "purchase",
+     "itemId": "roe",
+     "specId": null,
+     "qty": 6,
+     "unit": "斤",
+     "amount": 16800
+    }
+   ]
+  },
+  {
+   "id": "h08",
+   "text": "双人套餐卖了九份",
+   "judge": false,
+   "voice": "leo",
+   "expect": [
+    {
+     "kind": "sale",
+     "itemId": "set-duo",
+     "specId": "std",
+     "qty": 9,
+     "unit": "份",
+     "amount": 46800
+    }
+   ]
+  },
+  {
+   "id": "h09",
+   "text": "鸡蛋进了一箱，一百一十五块",
+   "judge": false,
+   "voice": "eve",
+   "expect": [
+    {
+     "kind": "purchase",
+     "itemId": "egg",
+     "specId": null,
+     "qty": 1,
+     "unit": "箱",
+     "amount": 11500
+    }
+   ]
+  },
+  {
+   "id": "h10",
+   "text": "绿豆汤卖了八杯，蛋花汤卖了十二碗",
+   "judge": false,
+   "voice": "leo",
+   "expect": [
+    {
+     "kind": "sale",
+     "itemId": "mung-bean",
+     "specId": "std",
+     "qty": 8,
+     "unit": "杯",
+     "amount": 4000
+    },
+    {
+     "kind": "sale",
+     "itemId": "seaweed-soup",
+     "specId": "std",
+     "qty": 12,
+     "unit": "碗",
+     "amount": 4800
+    }
+   ]
+  },
+  {
+   "id": "h11",
+   "text": "进了半斤香葱，两块五",
+   "judge": false,
+   "voice": "eve",
+   "expect": [
+    {
+     "kind": "purchase",
+     "itemId": "scallion",
+     "specId": null,
+     "qty": 0.5,
+     "unit": "斤",
+     "amount": 250
+    }
+   ]
+  },
+  {
+   "id": "h12",
+   "text": "烧麦卖了十五份，拍黄瓜卖了七份",
+   "judge": false,
+   "voice": "leo",
+   "expect": [
+    {
+     "kind": "sale",
+     "itemId": "shaomai",
+     "specId": "std",
+     "qty": 15,
+     "unit": "份",
+     "amount": 9000
+    },
+    {
+     "kind": "sale",
+     "itemId": "cucumber",
+     "specId": "std",
+     "qty": 7,
+     "unit": "份",
+     "amount": 4200
+    }
+   ]
+  },
+  {
+   "id": "h13",
+   "text": "牛肉进了三斤，一百二十六块",
+   "judge": false,
+   "voice": "eve",
+   "expect": [
+    {
+     "kind": "purchase",
+     "itemId": "beef",
+     "specId": null,
+     "qty": 3,
+     "unit": "斤",
+     "amount": 12600
+    }
+   ]
+  },
+  {
+   "id": "h14",
+   "text": "单人套餐卖了二十份",
+   "judge": false,
+   "voice": "leo",
+   "expect": [
+    {
+     "kind": "sale",
+     "itemId": "set-solo",
+     "specId": "std",
+     "qty": 20,
+     "unit": "份",
+     "amount": 42000
+    }
+   ]
+  },
+  {
+   "id": "h15",
+   "text": "进了两桶菜籽油，一桶一百三",
+   "judge": false,
+   "voice": "eve",
+   "expect": [
+    {
+     "kind": "purchase",
+     "itemId": "oil",
+     "specId": null,
+     "qty": 2,
+     "unit": "桶",
+     "amount": 26000
+    }
+   ]
+  },
+  {
+   "id": "h16",
+   "text": "素炸酱面大碗卖了五碗，小碗卖了三碗",
+   "judge": false,
+   "voice": "leo",
+   "expect": [
+    {
+     "kind": "sale",
+     "itemId": "plain-zhajiang",
+     "specId": "l",
+     "qty": 5,
+     "unit": "碗",
+     "amount": 7500
+    },
+    {
+     "kind": "sale",
+     "itemId": "plain-zhajiang",
+     "specId": "s",
+     "qty": 3,
+     "unit": "碗",
+     "amount": 3600
+    }
+   ]
+  }
+ ]
+}
