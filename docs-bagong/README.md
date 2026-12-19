@@ -6,9 +6,10 @@
 
 | What | Where |
 |---|---|
-| Guest Q&A page (phone), English and 中文 | https://tuntun.michaelque.com/bagong.html |
+| Guest Q&A page (phone), English and 中文 | https://bagong-t06.besafr.app |
 | Front desk screen (staff) | `/frontdesk?key=…`. Locked unless the server has a front desk key (8+ characters) |
-| Guest information sheet (住客须知, English and 中文; each rule says whether it comes from the hotel's Ctrip listing or is a sample) + history sources | https://tuntun.michaelque.com/bagong-rules.html |
+| Front desk admin (today's numbers and the request queue) | https://bagong-t06.besafr.app/admin.html (demo PIN 2026, set `ADMIN_PIN` to change) |
+| Guest information sheet (住客须知, English and 中文; each rule says whether it comes from the hotel's Ctrip listing or is a sample) + history sources | https://bagong-t06.besafr.app/bagong-rules.html |
 
 Run locally: `npm install && npm run build && npm start` → `http://localhost:8787/bagong.html`. The model needs `XAI_API_KEY` (or `XAI_TOKEN_CMD`) in `.env`.
 
@@ -55,6 +56,10 @@ Run locally: `npm install && npm run build && npm start` → `http://localhost:8
 - Facts are written in our own words and link back to their sources; no article text is copied.
 - Wikipedia facts are used under CC BY-SA 4.0, with attribution through the link on every answer.
 - The Tuntun mascot is an AI-generated image and is labelled "AI 生成形象 / AI-generated image" on the page. Answers are marked as AI-generated.
+
+## AI use
+
+- AI use: all code was written by AI coding assistants; the player owned the product direction, trade-offs (no ID data, front desk without a model, a source on every fact), the drafted house rules and the acceptance tests. Answers use xAI Grok 4.7 (backup Grok 4.20 non-reasoning, Grok speech for calls); facts come from Baidu Baike, Xinhua, Jiemian, CNR, Chinese Wikipedia (CC BY-SA 4.0), China Writers, ifeng, Ctrip and Trip.com, each linked from the answer. No real guest data.
 
 ## Rules checklist
 

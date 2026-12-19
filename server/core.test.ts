@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { addDownside, ask, citationsFrom, detectLang, dropCardCopy, dropUnfoundFigures, squeeze, zhPolish, type Deps } from "./answer.ts";
 import { AnswerCache } from "./cache.ts";
@@ -1014,7 +1014,7 @@ test("Amap place-search facts carry the address, Amap's own rating and stated ho
   assert.equal(amapApiFact({ name: "山海关路", api_name: "山海关路", district: "江岸区", address: "江岸区", kind: "sight" }), null);
 });
 
-test("every Amap place-search match is in the knowledge base, and none of the unmatched rows is", APP_DATA, () => {
+test("every Amap place-search match is in the knowledge base, and none of the unmatched rows is", existsSync(new URL("../data/phone/amap_api.jsonl", import.meta.url)) ? APP_DATA : { skip: "needs the raw Amap rows (data/phone/, not in the repository)" }, () => {
   const rows = readFileSync(new URL("../data/phone/amap_api.jsonl", import.meta.url), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as { name: string; api_name?: string });
   const ids = new Set(know.kb.facts.filter((f) => f.id.startsWith("amapi-")).map((f) => f.text));
   assert.ok(ids.size >= 140, String(ids.size));

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { existsSync } from "node:fs";
 import { BOOKING, HANDOFF, guestPolish } from "./answer.ts";
 import { Handoffs, hasIdNumber, redactIds } from "./handoff.ts";
 
@@ -109,7 +110,7 @@ test("front desk admin: PIN opens today's numbers, wrong PIN is refused and lock
   assert.match(ok.headers.get("cache-control") ?? "", /no-transform/);
 });
 
-test("the Bagong hostname serves the guest page at its root; other hosts keep their own root", async () => {
+test("the Bagong hostname serves the guest page at its root; other hosts keep their own root", existsSync(new URL("../web/dist/bagong.html", import.meta.url)) ? {} : { skip: "needs the built page (npm run build)" }, async () => {
   const { createApp } = await import("./index.ts");
   const { AnswerCache } = await import("./cache.ts");
   const { Caps } = await import("./caps.ts");
