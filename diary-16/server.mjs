@@ -229,7 +229,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, diaryView(sc, log, r.diary, { attempts: r.attempts, params: { scenario: b.scenario, custom: b.custom, mePersona: sc.me.persona, helperPersona: b.helperPersona, answers: answersFrom(b), style: meSpec ? b.style : undefined }, meSpec }));
     }
     if (p === '/api/say') return send(res, 200, await say(b, req));
-    if (p === '/api/style/check') { const persona = PERSONAS[b.persona] ? b.persona : 'yuanqi'; const v = await checkStyle(persona, b.style); return send(res, 200, { ok: v.ok, isDefault: !!v.isDefault, problems: v.problems || [] }); }
+    if (p === '/api/style/check') { limit(req, 2); const persona = PERSONAS[b.persona] ? b.persona : 'yuanqi'; const v = await checkStyle(persona, b.style); return send(res, 200, { ok: v.ok, isDefault: !!v.isDefault, problems: v.problems || [] }); }
     if (p === '/api/style/preview') return send(res, 200, await stylePreview(b, req));
     if (p === '/api/identify') { const t = String(b.text || '').slice(0, LIMITS.identifyChars); return send(res, 200, { text: t, guess: identify(t), checks: Object.fromEntries(PERSONA_IDS.map((id) => [id, styleCheck(t, id)])) }); }
     if (p === '/api/judge/consistency') return send(res, 200, await liveConsistency(b, req));
