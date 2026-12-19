@@ -1,3 +1,8 @@
+node_modules
 data/
 !data/.gitkeep
 node_modules/
+scripts/promote.sh
+scripts/staging.sh
+*.orig
+*.bak*

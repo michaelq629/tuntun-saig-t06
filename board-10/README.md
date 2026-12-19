@@ -156,6 +156,13 @@ POST /api/alerts  {"source":"01".."09","type":"驶入禁行区","level":"blue|ye
 - 模拟截图：xAI Grok Imagine，**仅构建时**生成一次，运行时从不调用。
 - **AI 辅助编程（Claude），全部代码经自动化测试**（API 50 项 + 浏览器 UI 117 项）。
 
+## AI 使用与引用
+
+- **AI 辅助开发声明：本项目全部代码由 AI 编程助手编写。** 选手负责产品方向、需求取舍（全部人工复核、只追加的记录链、日报不用 AI、Excel 无公式、大屏与手机同一套页面）、验收和测试标准；AI 编程助手负责实现、重构和编写测试。
+- **模型：** 看板运行时不使用任何 AI 模型，也没有人脸或视觉模型；提示来自 #01–#09 子系统，日报由代码按记录统计。
+- **测试数据：** 18 张模拟截图由 xAI Grok Imagine 仅在构建时生成（`scripts/gen-snaps.mjs`），标注“AI 生成·模拟画面”，不含真实监控图像；两天模拟提示由固定随机种子生成（`lib/seed.mjs`）。
+- **参考标准：** NIST FIPS 180-4 *Secure Hash Standard*（SHA-256，记录链指纹）；WHATWG HTML Living Standard · Server-sent events（实时推送）；ECMA-376 *Office Open XML*（自研 .xlsx 写出器）。
+
 ---
 
 ## English
@@ -168,3 +175,4 @@ POST /api/alerts  {"source":"01".."09","type":"驶入禁行区","level":"blue|ye
 - **Tests:** `node tests/api.test.mjs` → 50 passed, 0 failed (re-run 2026-12-18). `tests/ui.test.mjs` (Playwright, real browser) → 117 passed, 0 failed.
 - **Red lines:** no face / identity code or fields; no automatic confirm or close path on the server; zero outbound calls at runtime; all snapshots are AI-generated and labelled as simulated.
 - Built with AI-assisted coding (Claude); all code is covered by automated tests.
+- AI use: all code was written by AI coding assistants; the player owned product direction, trade-offs and acceptance testing. Simulated snapshots were generated with xAI Grok Imagine at build time only.
