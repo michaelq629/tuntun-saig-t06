@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Tuntun · two-phone live demo">豚豚 · 两部手机实时演示</title>
+<meta name="description" content="两部真手机、两只豚豚：一人发单，一人接单，各自在自己手机上点同意。全部虚构，演示余额不扣真钱。">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="duo-body">
+<header class="duo-top">
+  <a class="duo-brand" href="/" id="brand" data-al-en="Back to the single-screen demo" aria-label="回到单屏演示"><span class="logo" id="logo"></span><span data-en="Tuntun Errands">豚豚帮我带饭</span></a>
+  <span class="duo-live" id="live"><span class="dot live"></span><span data-en="Live">实时</span></span>
+  <button class="pill" id="btnLang">EN</button>
+</header>
+<main class="duo" id="duo">
+  <section class="duo-phone" id="phone" aria-live="polite">
+    <div class="duo-loading"><span class="dot live"></span><span data-en="Connecting…">正在连接…</span></div>
+  </section>
+</main>
+<script type="module" src="/duo.js"></script>
+</body>
+</html>

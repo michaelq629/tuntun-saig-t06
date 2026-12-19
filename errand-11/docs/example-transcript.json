@@ -1,0 +1,1865 @@
+{
+  "text": "谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5积分",
+  "publicKeys": {
+    "tt:c01": "o1LGn9nUUkHWscwf_5ot5E_iXbmt5D_JliEbOL8tj2nahklFqGG4RQ1wIZu42b-x.GcI3Lu3snz04OxTtXVkD9NDCmE8E7X3GD_8U1oJ9qvueI9fyh8h0freTm40f0nC4",
+    "owner:c01": "NqXqhEkZ3V0-ODTwvmtrb3fKBdZstXAeEIyVwNyHr1OQ88xKP9M-dqUTSpQfOduR.nJO29IDlyamCLdxbOOImSrMR32NGy35mBmbczy-wNmhkEfvOr0TaesrWLiDdDBHX",
+    "tt:c02": "-6W2BpjS-RD_PA6FIkdS2Ki2hULR0FfHWPFOXSKsqhEamJ_FVbVURRcWiSl76FB1.xlMOaQUVzBP0hL7PU4q6st7GF9b5DqGCNfZsEChl-RJuZCjmgcPV1L6JvWo8O0yL",
+    "owner:c02": "yJs3Mv8iSjZn0dWfKxLDsGf86VXvubwJDIc2lPfrlnvk4JjPOEWW9U47sxmw_FYb.sjr3N2ffw_dkqqWTOcHW0t8HJty6bDMiRYShP341vLJ3lb2_JHAUwcGluExRI5iS",
+    "tt:c03": "3W7d5qQnP-C97rXKwXS90UbsUTsDHHMNrLA1b0kXdJTdZcXp1Hy_YUzBF6FJ4ayk.ffJcnCRu8bw8cvuycDVOfshV-loGmJIDVlu5TOKYh7ar_D3jfcRO9dAXGH2CtQwV",
+    "owner:c03": "RzL0a-3Sr_yqAiSO5MFGIa9YLzulLUIXq3BilfcG1mtuFnUzWpPlc95uJnjcUxXL.GSoRZvCoPlJkgtaEkxd3dwYhQOuNIz1FTIhifDNvXSiNIKB5HJMGdDdeAf34rJks",
+    "tt:c04": "QSDpC43vaHC9OGFcr8EVhm3SAQmmc2LzlS43zQskNvsdpxANAvTuThn0li_7ZhYE.q1NkEKgfhNjx0lwd3IBCj9_8G1MNwKU4P9KkTLdJYUXArbAQEfq1F8LQZmrdOUrM",
+    "owner:c04": "efai8zFIS0i3jZ-C4SvIhOlpyJEIb1H9irp4DtflPaSBXBRKsDkOGXIXx1EnxR73.7-QCqhWHDzzGi2jVEqeh2SexjscvckHkmYwDysjiWWF_TClkozgE4nTF0ZjZyKZW",
+    "tt:c05": "Z79yTm9rvrBgrpNcSfmjmqA5tZfp4-3ruFB_Vorv3a1J6P-oPHFEvXxU-AB12G99.JR3IXvMUw2RtWxnMyFTUqmDcmGuMLZo9_XVsfzX8KjGgTz06sVFW9AHQdNOMDAmk",
+    "owner:c05": "D2khwr7a_SnyevriBlXSZs7N93Nsf7WFDyUbrxImH5NYhFjtLCYGM-6iAypp7S-f.5INrUrYP1XRPY5U_jvnJhPSZx-JHwWM79_9gASIOul7-IAQLmjQl6etYQkJ2Z-yw",
+    "tt:c06": "jPlNLyKAQ7ha0Rhdd_E1RS476jfEZU7mhNh1pXE9tOu0GXwfH3RMMt0ob1PGMDm4.gVBACPQwAAn4tEY-s4CmTDVhrSlZIbH_nubc5Le9PCCsCPqXOyS-I2-sb0iNJKrW",
+    "owner:c06": "0CAVQoPYMKmVvkS7wjz1r-kc8BPy172Jko5N0qS6opM-pHhA3upSeX2rhp4b11KV.gFYhSELurozNqaVIuNu8IrrsujfLEjDJw-tJ-QJfPYnfRFYQUySiqDgR440sX9AN",
+    "tt:c07": "F3TVe1WpP97glhfHHfT_F4PfcM9e-X-5Spss0fDrz6XfPCh7MGSQdw-8aVs3ChNl.RJxhhsM4r8qNuGgwgCk2dfS5vzboIlY5UxAeuZ3T8MXO0S_O1UGwpPNmjx6XUP0c",
+    "owner:c07": "XmJZF1LZBWrSeWEWic7MUepea4PFlbS8kvNSCb628Dm-X6jg6_7M5VX7VruQQX-k.4cem5Kr3D2lvQt193I_GUT9On1IxxYR-zcrwvxu2V0uqrhUJvrSXFKc0owSsK068",
+    "tt:c08": "UAOCweZXb9x9v7lnp_Dstp52_oQowYOLDKL0L4nAWs-BQGhkNSYRu0uatadqhcAO.T48F6Uyui2EJ4OrDufUr6hnVfbkfhXF-tI_N1L54_BxVULfieWpJDoAcR1mrzT8B",
+    "owner:c08": "4IlOjx9BMiJMONnYiYPDX81o3J-yMCyHd-hNrEaJzOcQXsnjHfNrJJqQy9uPvu34.CGnekAQCBCttTQZKkNp70V7qYIEk3dhEF1tWrN6i_zvf2x-457iBNQgCEPyqjJbw",
+    "tt:c09": "uhML_KfeDUMNmMiQBZ_sFFvOjx_TdnNb5fLCXu-p8tBbfWS3zF-wEh0EfK1ZWACJ.ElJc2WMLhX3ukbt_-aQq2_z2HyVTev3C2NcUg1EPHeyOTfHPHw4Y6vW9A5V-mglQ",
+    "owner:c09": "eU362XHzd4yjf6lxHcyYjXy1g783WFpEDW3VzgZbVAtzKru5d5GEiOpmO_k-QLLk.ILxFxkDKMFfbl0mHQYWcojjr1EH0od-B1AaZT3TVL-hp-nrLTc8aeMly_JDUkESr",
+    "tt:c10": "H8LW14mbKcdDf5vshMAyn7Les5IvO__VotHGXYyTyaMrCf8s_ykWepo7bNKuYQvu.KyrGoHxNFXasv9Au2fG5lqlgyltPPGRT1yalCI6HKX542lsLAFxWLNCAurYIY-XF",
+    "owner:c10": "9KNEVNtrocCXNzyf5nedDGiAxDJBBIWzq1SwXpIKImgGY_Y4Rvi4kh0zqJn_fxSG.xWsLm_HAMT5yNXU9C8T6ObwXUzuuDxECu4WFTbWrSNegTaUhdlxF0uRzhiP3afHc",
+    "tt:c11": "5JeNExm_DcTq6_btQC55XTi-K1JhPQrgGQaFVG7lDGF1E40WviMc3HLt6zAA11oy.e5BLQINjvfgugBK-6DetnpNJE6twE5a3VwpCT4ThXgtEolE3tvX0CDg_CkVVqsDw",
+    "owner:c11": "UUCV92mH2f0kGEhHmRVnEaRfbPEc7FfG8RPOiIqHDeJXVUG85npegcNO3ACy7kQI.3C6kyPz3_OOVAuf1KZTDpRUqaLPqtdJ0dmHzMDzEv6Bl7eZeUnnESm8rX_aPmrNi",
+    "tt:c12": "Pp0PnxgCsGSDz-9Wkpe2qsEQBDZOYE2cM7pe-S6NaATEGlm7JHDBTepAmfpFt1UM.cxHO7-krQt18GbgMYJTFI2LPPrsd3rQN5kOXcuqChZ_VW9EnA_GYsKmcCTFDvhjK",
+    "owner:c12": "5e-YDGajG-BcK1fq6kS8sWdp1l7R6TmbNMXs8exLbFuXJwYxqA2Q4UiPek-stcjh.6MMwV7euNTMvc1J_9PEoTih8LbnXOaj9bqjt8KxK4XUVJxB-rbpNgbWmVbK7Rs1t",
+    "tt:c13": "lt5oampD_L5YcDk0JKUKHv_FPtgL7yQjLFHgx36QehBJiorq0VKOnD9qQqHrTyca.xQhGWjH6UT-BjQs9z3Ux954kfbFHdo2fDoE5H0mI2Mmoa-GHptPUTSNw_3wotnU9",
+    "owner:c13": "VLXZTd-R1NjK-grGZAPSaJrUEE1buvoBVelP7WhZTRoorcsS--XbenOcuFl4HAEO.NtsP_SQEfVxHC1bFDB2neLBciFn3NyXixuylUQgk0xyE1UC_Zs4hpwVi97SRTNUu",
+    "tt:c14": "cP2z-UpPPezFfP0pZ2Pwk-ISzGDaiC7iBvTmX1rvTsV33JwdIU2uD7mPET5Fi3vu.Vw6qDLBLa3CEOuM_6M_6rbse7CLVP1SK27VWlrLwlTp_2H_evOy8wVf2SwqXoXxZ",
+    "owner:c14": "gRz7cPTNyC2dA33Usrvj-jTfi_1F82HNV6LfNSAfpSZvFeIWVfle5yB7kLZt3aXZ.cM0-5Gv8ZIRZ-43e005ugjOdXei60wlyNg1FhXjt6M__pNNUq34mhg52v1Lp1HFf",
+    "tt:c15": "CsBQE6CtoYaWJdTMH38wOEMv3Ead_mY__ykYIeFhibsXKhwtu_RtrAxnuQ8iVyal.SSbLoyisxIzG-ACiAG09TKnNefg4j196Iv-xhF_vOxLqBti_lrnKh3tsT3n9dcEX",
+    "owner:c15": "CdegjrHQqyVgijxK-q6H-hkLp0IzioGetNMyFN2aCv84i21lL58wTO5MVFNs51Z9.694lxmK0oZeTeuRDe8SBlIsWECbJgswwbv8IMa71PuEBBRHqY4JpSZuL-EQ2tCRp",
+    "tt:c16": "cPe9NKRGn9FzzUV15XkrGyleXfRAKcyQ-Xh4iseIAht64SRel83M1wrMJzlsO-Hn.AvEXchBwD5IAL--RLxOCLxtRk15Hdg7OVMmm2NlPB_kAjqfOcq6vq3AUEGtpfA5e",
+    "owner:c16": "1-1GEJKsYuRmyLXKscMWzmhuYJqsC4QDbeyvkYtNlugb2tiWuXajgByLFqv8UvJq.tTBZNEr8_FzRwzkNA4qHDzyLX8OI7HWekAEiC-SlvDGQPHfuqQaG0gAiqIoQlOar",
+    "tt:c17": "ZdSIr8TiDwzMPEBWALw7wtvqyjpq_H1WwWdNpGlxK0yV4ckgdFnv7f4fA3XSnR20.eKWc7k93MNGgC5G537rYdjrr_F8DHbWMEQBcfVLiKchdKV7cWzLZDFZAAuxYjJ7S",
+    "owner:c17": "kM7vDmf218UAWgXXEfiiJkLb90H_cBbuYcMIo0fFaoYdLJFPZ6BKcIhG8BvA2MhO.8I1f7c7W0IrD08CLw2SIyw2tP4YWj8QSLA7faOAFjOkBXkNsMlhqU15jLaxU0joZ",
+    "tt:c18": "SjekEPhudVw3eF2wMziVVnWXG4zRrHpb3ovC68gs15_xUJ9X_iqGTgVajVjUibAy.ypo0s1lt6BN7J3jtHrHuOBzMsNvp4YIFMjRb5jLY1A0C112OG-cp6riN3AOCgTpi",
+    "owner:c18": "PhveLtUlpuzjbhUAiklnzrVdSdy_k2lUyZLv_S2OPEKQtCXUfPI7fKcdsVlkS56w.4P2xvKIbZFT-39GYjCkgECpMDZKaooW54yYVRdI3LUw5TeJLQWb1fB_rFTgFcGU3",
+    "tt:c19": "CalUpSUjk0jWPw6XVcDYsFRNPEKA_e8YI7idM7PD5nVa_hSF_NpiEEgLEe52BilL.hw3nr8oTmNI8ZiGvw_OoLKk8fuV0oub5bt9VZqO0c9DldkicaGVbllQgYTnjXbR3",
+    "owner:c19": "eT9krQa7I-Fnb0kDcRG67PAeUEKIY2DH0omHKd53bSzLlgNfULdtT5xtRGVh6C29.4M5qL5_-C2MF6ERAnANqpBPUIJ4WW9AAa5DZejowYcVVW6WyePvcBurbPSSXF-IU",
+    "tt:c20": "KmtRRfuDuUB8vmO7WQYyy-bpuHX9LyMeL0KXQnN1t17X8xYyYwqKt8OGQmMJYlAQ.krf7AJ3GivOhp_nqIOeHGtVA9JvzAXT9Wv8fpvYQ0IDYC_QYOit58sGIWuW5xg7t",
+    "owner:c20": "jFtCZIFxw9Iy5tlR9pOlwE5swhSfBf65RiE5o84BID9Yx_hA-WmPqliiBIbrsHTJ.PqDAggLDCgwSy1AHHcClYh2uuCBT3sn2wu3rItmTqoLmQDRhdGI6feErbmjCTevW",
+    "tt:c21": "5jXOazhh3SUr-5-4Yz8mldY6yqlg9vLb3vwcJOoS-5-OFIrH8h_f-zvRe7N-hGQs.Y3zC1PL8rfQeGT-6l63TYHhDeVdIokrzRb1L6iZIz4O5YdJsmurEgKkqo2Atynpy",
+    "owner:c21": "uSCBzyYwcnDFG0RsHJ_OuhbkyIOtR6c5LGu3Y7-asTl6xC9IkW9eGwNlci9Cd17S.7SS9Mdl_DuI2cdr3n8OCzCkcL2uy2aExvLojGAxN--QNHTERAPUXalgNMXx7Zmzs",
+    "tt:c22": "fyYtB_UEOVl5EOX0G0sDV05_eOorKhh1_DntEyqJJb8Fbq6Lq0n2rmwZ74-PihGD.DzzG9qotRX3m6K0daS_lqJoaDSHQK-caIgUzOTsQwKq_HC-JQC6Xy-p5R6iKot3B",
+    "owner:c22": "Q6lpDu9J9RpIGY_73Mm7nTYanlitTsE4uuG3UR2o_pgY1EjKK864nG94LqEsla1D.rHcWGgu6WP-ivtPaUOh1W0SywNfw-5f0mHPIV0zUa3TGh6hv-FMfdDKCINN9dNqA",
+    "tt:c23": "NsOr76ncnqsjVreLTdvoVKCDIsv3G1czUg-bAkLLtcfc9A5oVbumbUOJVRbiZZeo.jHH0RpJZYIPfcocQBa3GTrAwTpl3pD7HYiWCPji6GLDxOaATMEg3OdkMtMTx3LAC",
+    "owner:c23": "gsDJ4llEvUj-ItyVgJlEfaSrD6KPJ8eQ7DIZGvNqQesajVXIEZ1qejFKE8zzKKrM.GweDZJcQNrBlBQJpEVRp6dzzpCYdFWQFw8c_KJlWDlN5-0BotQ-PYssgdyKMK6tx",
+    "tt:c24": "CFUN49tEuwWWLlGwgT4frjK6Ounh-LUioB9RteC6E6oD6XhQYI1Hi6Ethi7Haaju.XZ5zKsMrk7aTckPRNmSx_JFlC9z-N5HFj_Tg-Qnvl4H9L7j0QHp3Hz3bCDzWZ6DW",
+    "owner:c24": "3cn58wC8grtDcFfUQpCprJvLDRCWgJC4rzGfPsxmK68R7-PSq0UMI3hQued5AG-d.LkQQ3dvs48mCNL0RFfDbX6lQX5__9-GVK7RDrx_2wleftuUIajfXS0EGormyUQQe"
+  },
+  "messages": [
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbcb00e92b1156",
+      "type": "owner_message",
+      "from": "owner:c01",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.435+08:00",
+      "nonce": "d90685f4635fee2f3d709231",
+      "body": {
+        "text": "谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5积分"
+      },
+      "sig": "es384:74EcPLq5SUjNZQjzd0SIb38nSBm50S9MCpmx6jG4z0AK3YmEwU3W13JM5VUvn14Y2IDamjwGq12Fd6RXqPQHZfozVK4OdVEhupEKNj5b6h6KrHr6psHjkkWWtOspS01h"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbcs0288e2087c",
+      "type": "confirm_request",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.452+08:00",
+      "nonce": "5b20e21bee50c7cb93d9064d",
+      "body": {
+        "prompt_id": "p_mxt7kbcq0162486dd6",
+        "kind": "post",
+        "say": {
+          "zh": "包在我身上！帮你整理成任务卡了：热干面，从东区食堂送到3号楼楼下大厅，12:30前，跑腿费 5 积分。发出后先冻结 5 积分，送到你确认了才付。现在发出吗？点一下就好 ✨",
+          "en": "Leave it to me! Here is your task card: 热干面, from East Canteen to Dorm 3, by 12:30, fee 5 pts. Sending it freezes 5 pts; they are paid only after you confirm delivery. Post it now? Just one tap! ✨"
+        },
+        "options": [
+          {
+            "id": "post",
+            "label": {
+              "zh": "发出（冻结 5 积分）",
+              "en": "Post it (freeze 5 pts)"
+            }
+          },
+          {
+            "id": "no",
+            "label": {
+              "zh": "先不发",
+              "en": "Not now"
+            }
+          }
+        ],
+        "terms": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00"
+        },
+        "terms_hash": "sha256:3a1fd6901c9f2455beb5072c4a7dac2ed094cc1054b65f5fe52b7134d3c43511"
+      },
+      "sig": "es384:mm307IbV1s8NgTRoXJEMZ8ndmH9uXnBVnwrYd9nCC33t3cxMOFF83nwwTa6XjdwmEJy0d4dhfx92W4co0yW0fEoOPGH-zi74GORyFjMmr9OK8-k04_uLXPEjfytYpklc"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbcy03a4a92527",
+      "type": "owner_confirm",
+      "from": "owner:c01",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.458+08:00",
+      "nonce": "9a7ab0fc9d733c6f8be7b180",
+      "body": {
+        "prompt_id": "p_mxt7kbcq0162486dd6",
+        "kind": "post",
+        "decision": "yes",
+        "choice": "post",
+        "terms_hash": "sha256:3a1fd6901c9f2455beb5072c4a7dac2ed094cc1054b65f5fe52b7134d3c43511"
+      },
+      "reply_to": "m_mxt7kbcs0288e2087c",
+      "sig": "es384:7MQQZvBSxzeBTh7rUAPkSckYPF6JoPlUcS3F-RvS08N1jTBP3iqT-Epo_cB5sOv7OhqC7rXdFLplsBVS-B1Jcx1SZKPKyxS4QEXTxXOcwbiyZj_sdb7kufHMrM4JZnTD"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbdm0493df4c05",
+      "type": "chat",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.482+08:00",
+      "nonce": "c1ee5c02ef4c241cec4ad221",
+      "body": {
+        "say": {
+          "zh": "耶！发出去了，问了附近 8 位同学的豚豚！💪",
+          "en": "Yay! Sent to the Tuntuns of 8 classmates nearby! 💪"
+        },
+        "stage": "posted"
+      },
+      "sig": "es384:WvuOKG30OtuYR1j0JQfn5O3yxZOvXHz3qS1Gt80TebPggpyomp8Ut86xE9rfWbY7gIesYWktCAMaRx2yuscIRdD4tBymdQX033JAazQDG0MOEcVwoecslJL6e_kkiWPN"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbdr0524bbd5ee",
+      "type": "task_card",
+      "from": "tt:c01",
+      "to": "tt:c03",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.487+08:00",
+      "nonce": "9211b1a09adf262f2ee8aece",
+      "body": {
+        "task": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00"
+        },
+        "terms_hash": "sha256:3a1fd6901c9f2455beb5072c4a7dac2ed094cc1054b65f5fe52b7134d3c43511",
+        "escrow": {
+          "ref": "HZ-0001",
+          "frozen_pts": 5
+        },
+        "consent_ref": "m_mxt7kbcy03a4a92527",
+        "reply_by": "2026-12-19T12:20:30.000+08:00"
+      },
+      "sig": "es384:nTRWCAkBLhcT9D8-hXT_dMTWaVaWZ8mV9j9Lkz742zwO_kY5srP6oBz7By72Z4qxQ4HlQlOf-mJ5OS4E-dTcNTXTYcd7MFNGzS7aNXw3FK71NqHqXJdbQl0k80L96KK1"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbdx06aaa8a871",
+      "type": "ack",
+      "from": "tt:c03",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.493+08:00",
+      "nonce": "27c87f337e4ae24a83fa667a",
+      "body": {
+        "ref": "m_mxt7kbdr0524bbd5ee",
+        "state": "asking_owner"
+      },
+      "sig": "es384:-uEqMQ2jnTYBaDl_si80MNrIY8-02-LDWRN82AYF5_Bn76eod6V8Ygd7UQea-4gctwQDfNS5famBtr7lo9ToadUlVi44vnHIjZksVzclv6hJFk59FpeI5k8Us-Dz_EEb"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbe10721f39ee9",
+      "type": "task_card",
+      "from": "tt:c01",
+      "to": "tt:c05",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.497+08:00",
+      "nonce": "328639cf09dadde9a447320c",
+      "body": {
+        "task": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00"
+        },
+        "terms_hash": "sha256:3a1fd6901c9f2455beb5072c4a7dac2ed094cc1054b65f5fe52b7134d3c43511",
+        "escrow": {
+          "ref": "HZ-0001",
+          "frozen_pts": 5
+        },
+        "consent_ref": "m_mxt7kbcy03a4a92527",
+        "reply_by": "2026-12-19T12:20:30.000+08:00"
+      },
+      "sig": "es384:GDiR7llxQbVJ7tx1V3gpGOVe1XaIkMTQleaTzPnO5JvKU8XCZP53vA7k-gf6l5GYtetsyO7cDOpSknRmUrFxua3y_FABZ5_4MJY2TOXR3XH81fgFAnhJEmQksSMP5NSm"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbe60929cfa16a",
+      "type": "confirm_request",
+      "from": "tt:c03",
+      "to": "owner:c03",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.502+08:00",
+      "nonce": "740f83bbb1fea54c03280a64",
+      "body": {
+        "prompt_id": "p_mxt7kbe50801baabad",
+        "kind": "take",
+        "say": {
+          "zh": "就这。林小雨找人带热干面：东区食堂 → 3号楼楼下大厅，12:30前，5 积分。顺路要走 6 分钟，你 12:00 能送到。接吗？",
+          "en": "Right. Lin Xiaoyu needs 热干面: East Canteen → Dorm 3, by 12:30, 5 pts. 6 min walk; you'd arrive 12:00. Take it?"
+        },
+        "options": [
+          {
+            "id": "take",
+            "label": {
+              "zh": "接，12:00 送到",
+              "en": "Take it, there by 12:00"
+            }
+          },
+          {
+            "id": "no",
+            "label": {
+              "zh": "不接",
+              "en": "No thanks"
+            }
+          }
+        ],
+        "terms": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00",
+          "runner": "tt:c03",
+          "meet_time": "2026-12-19T12:00:30.000+08:00"
+        },
+        "terms_hash": "sha256:b1c5ede6c8b8f7cf15101be4c2b8b34a107c0393594a1e675062ee32c2b1449d"
+      },
+      "sig": "es384:Kt1YSBWWfxh6CGvpkvLUXFcYKF_zNJDLeOvY3uzWtEj8ud8vzFkGJkZH5WPgr8onhXtgfrMnIr3n3e3hf00-z2a_f8j8BaOtiLV3jeMr-LEMfjZdU_bzIFE97U6BmtUY"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbed0a632983ed",
+      "type": "reject",
+      "from": "tt:c05",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.509+08:00",
+      "nonce": "f9269520412707531f46dbd7",
+      "body": {
+        "ref": "m_mxt7kbe10721f39ee9",
+        "reason": "BUSY",
+        "why": {
+          "zh": "主人 11:40–12:30 没空（有空：12:40–14:00、19:00–22:00）",
+          "en": "Owner is busy 11:40–12:30 (free: 12:40–14:00, 19:00–22:00)"
+        }
+      },
+      "sig": "es384:Jbc6YQ0KM54K68L8g0ExbFgdeGB0JKV5oi9mAtdnG47c8tDAC4BHX41t0p5daSI9sLIcAp3Jgf--tYtdYGS5kRwtEaFSjZz4JvIY1d5Em_mK0lImKOtBPuUQmd9qj3rF"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbeh0ba0057cc0",
+      "type": "task_card",
+      "from": "tt:c01",
+      "to": "tt:c06",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.513+08:00",
+      "nonce": "81c361663e217ec4aed7efb0",
+      "body": {
+        "task": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00"
+        },
+        "terms_hash": "sha256:3a1fd6901c9f2455beb5072c4a7dac2ed094cc1054b65f5fe52b7134d3c43511",
+        "escrow": {
+          "ref": "HZ-0001",
+          "frozen_pts": 5
+        },
+        "consent_ref": "m_mxt7kbcy03a4a92527",
+        "reply_by": "2026-12-19T12:20:30.000+08:00"
+      },
+      "sig": "es384:z96Vxz-ILUwyI5ep_LnPFGgNr2yXumUH3GGCjmXvmj5i0I4dPBLh_1ppB_U7EVRGmvWtOngQYQ5zMM9Rlvo0kY8f6W6O2g__KZwWaiytycCsCCZkxBSEh87HP5v1FJ15"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbel0c30ad3c26",
+      "type": "owner_confirm",
+      "from": "owner:c03",
+      "to": "tt:c03",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.517+08:00",
+      "nonce": "4cf5323addf616dc8e15ee76",
+      "body": {
+        "prompt_id": "p_mxt7kbe50801baabad",
+        "kind": "take",
+        "decision": "no",
+        "choice": "no"
+      },
+      "reply_to": "m_mxt7kbe60929cfa16a",
+      "sig": "es384:0LvsUR8UcLv43e6WHFabgIwux3enNlO1l4b6qq_vYtLe7oz3PS74kFa39sptCAJCZ7NvNGZhziQ-yWygdkP2kTqQxXJowIY5WRLCRrfa-zgWAPI6Hj5JsF9ygNgTBK4w"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbep0db21442bd",
+      "type": "chat",
+      "from": "tt:c05",
+      "to": "owner:c05",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.521+08:00",
+      "nonce": "a36d9faf8d53b53e85d2ca08",
+      "body": {
+        "say": {
+          "zh": "林小雨找人带热干面，按你的规则我已经替你婉拒了：主人 11:40–12:30 没空（有空：12:40–14:00、19:00–22:00）。",
+          "en": "Lin Xiaoyu asked for 热干面; I declined for you by your rules: Owner is busy 11:40–12:30 (free: 12:40–14:00, 19:00–22:00)."
+        }
+      },
+      "sig": "es384:JHNdaBIe2rJ_pk8-jgMMIPVT3MPkxHSRKvOX8ZbgawbVAQ6O47xrxbn3vuQcZvDW4wNYMrlvs9O9nQy2SVbGQ3clQA_IjghMnEyO8SkTB1gqWEDcQb4uhWNXkN_cG9OJ"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbet0e2f7cdbc3",
+      "type": "reject",
+      "from": "tt:c06",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.525+08:00",
+      "nonce": "6117eaf81ab446ebcadfdf09",
+      "body": {
+        "ref": "m_mxt7kbeh0ba0057cc0",
+        "reason": "FEE_LOW",
+        "why": {
+          "zh": "跑腿费 5，主人最低 10",
+          "en": "Fee 5; owner's minimum is 10"
+        }
+      },
+      "sig": "es384:bkqULtRIWl1Wp4hIqelzxlv8nbgqlIHhwb4m9scM8SqySZOi4nQ2olJbrKwmQ3VgkEBtu9o2o1cB79ZZCtvG28z-0jWA2xuKSivynogeCAfqdwZ4mlTIV_PJ7ZkT3RB8"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbew0f99794caf",
+      "type": "task_card",
+      "from": "tt:c01",
+      "to": "tt:c04",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.528+08:00",
+      "nonce": "3b10ab4021b10f02961f9f4a",
+      "body": {
+        "task": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00"
+        },
+        "terms_hash": "sha256:3a1fd6901c9f2455beb5072c4a7dac2ed094cc1054b65f5fe52b7134d3c43511",
+        "escrow": {
+          "ref": "HZ-0001",
+          "frozen_pts": 5
+        },
+        "consent_ref": "m_mxt7kbcy03a4a92527",
+        "reply_by": "2026-12-19T12:20:30.000+08:00"
+      },
+      "sig": "es384:iyYYc2GjObAWxp53iMRdklZBKvNdgg-gA1pV5io3TFEti9VPH1mpDu7fDDK8AyQ-FrtA1YUfGfKMEBO1G9BzSrGF_kSBaRzzH-tXTwa12WsqGYRVw3ytyAlFmC0_Womm"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbf00g4b529834",
+      "type": "chat",
+      "from": "tt:c06",
+      "to": "owner:c06",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.532+08:00",
+      "nonce": "15c1ab15e6799327c2942d0a",
+      "body": {
+        "say": {
+          "zh": "耶！林小雨找人带热干面，按你的规则我已经替你婉拒了：跑腿费 5，主人最低 10！💪",
+          "en": "Yay! Lin Xiaoyu asked for 热干面; I declined for you by your rules: Fee 5; owner's minimum is 10! 💪"
+        }
+      },
+      "sig": "es384:f_tkWk9QTbJzbj5boypjU-496Bux7L30i3RsX4kkhEfu_zpuYIa64TOFdSrOJOzywFcbppj9DGPOvYO2P-53ekcgutZ2t4qfZlDFuLUQDWrXDMMzAzRn-AFiod48O2vR"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbf30h4d4f77ba",
+      "type": "ack",
+      "from": "tt:c04",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.535+08:00",
+      "nonce": "5cf65b1b6893aa33e3eb3bd3",
+      "body": {
+        "ref": "m_mxt7kbew0f99794caf",
+        "state": "asking_owner"
+      },
+      "sig": "es384:Ki9f-yIr9FXZjRWH-ogiOEGqZ-DrYSgW2vP0kyPKb2xJQ-LFOqIYqzMFRWLiNYcCDQupgUuljuZZ-TEIU3Ddbt1EUhNVoXJ_m-0zqOZMMSR5hZrCcsAEo-KC7qy7UHA4"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbf70i527de93f",
+      "type": "task_card",
+      "from": "tt:c01",
+      "to": "tt:c07",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.539+08:00",
+      "nonce": "d35c54bbbd17f9eabc6cdd90",
+      "body": {
+        "task": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00"
+        },
+        "terms_hash": "sha256:3a1fd6901c9f2455beb5072c4a7dac2ed094cc1054b65f5fe52b7134d3c43511",
+        "escrow": {
+          "ref": "HZ-0001",
+          "frozen_pts": 5
+        },
+        "consent_ref": "m_mxt7kbcy03a4a92527",
+        "reply_by": "2026-12-19T12:20:30.000+08:00"
+      },
+      "sig": "es384:Wy9InH2b2Xx5mk_U806F2DyEgR4D0inSm8qHS2gfuIVk_UlBkNGilGwNWRO9BEtLMf-SphhTGnyag6q_0rSYV7zt0Dy5YTHcdv-Lv8DJmtQuKGDzImaBIDjaGIC-viwB"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbfb0j4fe4d8f4",
+      "type": "reject",
+      "from": "tt:c03",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.543+08:00",
+      "nonce": "a6393881aa02924ed5088dcc",
+      "body": {
+        "ref": "m_mxt7kbdr0524bbd5ee",
+        "reason": "OWNER_DECLINED",
+        "why": {
+          "zh": "主人说这次不接",
+          "en": "owner said no this time"
+        }
+      },
+      "sig": "es384:QxgQzxPCviqHO-cfOz_w8kLVkSFzTLSBO9qYT1XLMT24Pcglxh0uJRN8PSLjuO-RDdSRDxRmtx7x4Uv6rLvv7huzkfshvrjJFibeyfKk6LdeZxWbT-E5oF0gI4i3tPgr"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbff0lb15e69be",
+      "type": "confirm_request",
+      "from": "tt:c04",
+      "to": "owner:c04",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.547+08:00",
+      "nonce": "3a910282661865719651d92a",
+      "body": {
+        "prompt_id": "p_mxt7kbfe0k5ef8c96e",
+        "kind": "take",
+        "say": {
+          "zh": "嗯…林小雨找人带热干面：东区食堂 → 3号楼楼下大厅，12:30前，5 积分。顺路要走 7 分钟，你 12:00 能送到。接吗，你看可以吗…",
+          "en": "Mm… Lin Xiaoyu needs 热干面: East Canteen → Dorm 3, by 12:30, 5 pts. 7 min walk; you'd arrive 12:00. Take it, what do you think…"
+        },
+        "options": [
+          {
+            "id": "take",
+            "label": {
+              "zh": "接，12:00 送到",
+              "en": "Take it, there by 12:00"
+            }
+          },
+          {
+            "id": "no",
+            "label": {
+              "zh": "不接",
+              "en": "No thanks"
+            }
+          }
+        ],
+        "terms": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00",
+          "runner": "tt:c04",
+          "meet_time": "2026-12-19T12:00:00.000+08:00"
+        },
+        "terms_hash": "sha256:cffce0bae3c56533f8aba948e7f53a1309081ff4f4f9c693cca9d80072025d59"
+      },
+      "sig": "es384:_UiXcPDV6IMtdEqSvrk11_Sv9zJQyIhj5RK9KLGkdSvFqL7UYm3_vka-UhxfWnZg_2DlCS-tA2XRuwHUbfuwJ9sb83PfnHfad8VOiKv5Y7NRMUje5NAYwJEbHhoQclcu"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbfi0me281960a",
+      "type": "reject",
+      "from": "tt:c07",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.550+08:00",
+      "nonce": "58846d2a1142f276577a7445",
+      "body": {
+        "ref": "m_mxt7kbf70i527de93f",
+        "reason": "CATEGORY",
+        "why": {
+          "zh": "主人只接：快递",
+          "en": "Owner only takes: parcels"
+        }
+      },
+      "sig": "es384:eoRKONCqRbVTye2UkuuDcd2HAY-hDkzjHQyk8fq6KIiQBGRsvyTRoOFHG9jBY8L4ilAA9PXCRQft8p1-EnXxZjOqKhzRcwMY6efSYMMMIQTbQSdu4afCgDb-Q4okP0v2"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbfm0nadb4ea4e",
+      "type": "task_card",
+      "from": "tt:c01",
+      "to": "tt:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.554+08:00",
+      "nonce": "599898bac1849e91b7d204c7",
+      "body": {
+        "task": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00"
+        },
+        "terms_hash": "sha256:3a1fd6901c9f2455beb5072c4a7dac2ed094cc1054b65f5fe52b7134d3c43511",
+        "escrow": {
+          "ref": "HZ-0001",
+          "frozen_pts": 5
+        },
+        "consent_ref": "m_mxt7kbcy03a4a92527",
+        "reply_by": "2026-12-19T12:20:30.000+08:00"
+      },
+      "sig": "es384:kfrd-qOGA84mbywVR-u7g_rUJS9jwLEwT37IQgYc_9ZIS8ZqxSLHMfUkb0nDxebo0eI7yzP_2BUgURsgiDcwLDYII-AEjVFRgJtNvGNQA3H8RPTAj8M_2DaN9khxC1sP"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbfq0oe0317701",
+      "type": "chat",
+      "from": "tt:c03",
+      "to": "owner:c03",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.558+08:00",
+      "nonce": "6130e4d70c7e28a4e486d3e2",
+      "body": {
+        "say": {
+          "zh": "就这。好，已经帮你婉拒了。",
+          "en": "Right. Okay, I declined for you."
+        }
+      },
+      "sig": "es384:avLuA76640C-bG2ds3obfnTu1tp9nYzokaLBY-uIeNPEB4inn2S03q0_e8itG4NGfMGkbQWXHJfuiu0IZv_yZawOKges99lOEGTlnaC9D0nkkQsFW4FzgcoT3dLnYv4J"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbft0pc8a5044f",
+      "type": "owner_confirm",
+      "from": "owner:c04",
+      "to": "tt:c04",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.561+08:00",
+      "nonce": "2c911b7e05f13ad876108d4d",
+      "body": {
+        "prompt_id": "p_mxt7kbfe0k5ef8c96e",
+        "kind": "take",
+        "decision": "yes",
+        "choice": "take",
+        "terms_hash": "sha256:cffce0bae3c56533f8aba948e7f53a1309081ff4f4f9c693cca9d80072025d59"
+      },
+      "reply_to": "m_mxt7kbff0lb15e69be",
+      "sig": "es384:GJSJlNK6VDIiq0KzZPyHhzQuWDeYRDhDxtj3SVyJXJNWjUcGdOU2Ah6oe-hvJVTWTJDSeZgUrPe7gVEbt8P9S7Ph6YqyXrQVuf-VRZ5lRK4xgq8kWg3cJWREw0MlxyE4"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbfx0q22ffa6ad",
+      "type": "chat",
+      "from": "tt:c07",
+      "to": "owner:c07",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.565+08:00",
+      "nonce": "16c6084b2c24937f73b4459d",
+      "body": {
+        "say": {
+          "zh": "那个…林小雨找人带热干面，按你的规则我已经替你婉拒了：主人只接：快递吧 🍵",
+          "en": "Um… Lin Xiaoyu asked for 热干面; I declined for you by your rules: Owner only takes: parcels 🍵"
+        }
+      },
+      "sig": "es384:aRDJx4Wowrly6OWszi68BpaIAckakI3k7rgTQKgFIElGgcf5mEmlExYguI6qCAgbWOAwmIU_XerEQjkifXLbQSUtNauzQaJUjURopZ0L8E6aFT4_RA_7hjupj3yIUJGs"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbg00r5f6ed072",
+      "type": "ack",
+      "from": "tt:c02",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.568+08:00",
+      "nonce": "784893d20f3f6242c69df3a8",
+      "body": {
+        "ref": "m_mxt7kbfm0nadb4ea4e",
+        "state": "asking_owner"
+      },
+      "sig": "es384:M4zgpXSKXqvgo_sR9GpZpw52KYCrViODY4LwLeBWyDLgKXSeeCA0RwQK2aLO0JWt65VIzFiAbErwAeM4OQ6e-DQRSiIBNZyzpNSPd5aHobAfaNR8B6ksrkDda87pz9kk"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbg40s496a0da1",
+      "type": "task_card",
+      "from": "tt:c01",
+      "to": "tt:c08",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.572+08:00",
+      "nonce": "1231173f90470181d54080d4",
+      "body": {
+        "task": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00"
+        },
+        "terms_hash": "sha256:3a1fd6901c9f2455beb5072c4a7dac2ed094cc1054b65f5fe52b7134d3c43511",
+        "escrow": {
+          "ref": "HZ-0001",
+          "frozen_pts": 5
+        },
+        "consent_ref": "m_mxt7kbcy03a4a92527",
+        "reply_by": "2026-12-19T12:20:30.000+08:00"
+      },
+      "sig": "es384:e1zIzCtyBp_i72TYyaNe1pbwKG_E7ndtlHKa9bOLy8GZy9gS6_t9fmvNnB_Mm_IuJBUevNqt1LCGBAh7cqhKI38Falubw88NRtTSjOaSj91Lmka8u-9o8Sn4hVCqkGxr"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbg80u53fae712",
+      "type": "confirm_request",
+      "from": "tt:c02",
+      "to": "owner:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.576+08:00",
+      "nonce": "ef67c34660dec4eb0f395c64",
+      "body": {
+        "prompt_id": "p_mxt7kbg80t78b12218",
+        "kind": "take",
+        "say": {
+          "zh": "冲鸭！林小雨找人带热干面：东区食堂 → 3号楼楼下大厅，12:30前，5 积分。顺路要走 8 分钟，你 12:00 能送到。接吗？点一下就好 ✨",
+          "en": "Let's go! Lin Xiaoyu needs 热干面: East Canteen → Dorm 3, by 12:30, 5 pts. 8 min walk; you'd arrive 12:00. Take it? Just one tap! ✨"
+        },
+        "options": [
+          {
+            "id": "take",
+            "label": {
+              "zh": "接，12:00 送到",
+              "en": "Take it, there by 12:00"
+            }
+          },
+          {
+            "id": "no",
+            "label": {
+              "zh": "不接",
+              "en": "No thanks"
+            }
+          }
+        ],
+        "terms": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00",
+          "runner": "tt:c02",
+          "meet_time": "2026-12-19T12:00:30.000+08:00"
+        },
+        "terms_hash": "sha256:25750b57697cc103d6f1e914b49e38510ff8167c332af166b589583737c5a552"
+      },
+      "sig": "es384:apXQA0nIvVNHNWRe0fmB-X0sZFwKIDnjYER2tPuvg7G-lGkbJRSgnUT-ddx-1fAY2UyN4ErOoVaF3YHOSxrzGWjdRvKqyle9SHrj--BpVysxZB_8d7WSVebHNu2ke51N"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbgc0v12ad0216",
+      "type": "reject",
+      "from": "tt:c08",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.580+08:00",
+      "nonce": "973888ad89b1840acd020503",
+      "body": {
+        "ref": "m_mxt7kbg40s496a0da1",
+        "reason": "QUOTA",
+        "why": {
+          "zh": "今天已帮 1 单，主人设了每天最多 1 单",
+          "en": "Already did 1 today; owner's limit is 1 a day"
+        }
+      },
+      "sig": "es384:f3H9C88Pe-vGBN7rozlwcbLqTlyc5NwhQjfLhrNPfI1Kv8KsFZm3ii4H71jTUi5A_wvMEp7ksoWEeBwZYmphyu4K5rBHO-ObUN0AVJmAIa8HcQRQD8hwrplx2jMhpsMl"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbgg0w4b04c839",
+      "type": "task_card",
+      "from": "tt:c01",
+      "to": "tt:c10",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.584+08:00",
+      "nonce": "17eea00427787ea71c473428",
+      "body": {
+        "task": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00"
+        },
+        "terms_hash": "sha256:3a1fd6901c9f2455beb5072c4a7dac2ed094cc1054b65f5fe52b7134d3c43511",
+        "escrow": {
+          "ref": "HZ-0001",
+          "frozen_pts": 5
+        },
+        "consent_ref": "m_mxt7kbcy03a4a92527",
+        "reply_by": "2026-12-19T12:20:30.000+08:00"
+      },
+      "sig": "es384:RPWoEdWoiiAmeSiDVrITofQ3S5SWpaQiSZ4jc8XgqS8DjpWGn2CtNaUsI3waNEGR_ySzuwEXrl4knTAs32vpo7_l7xDbJimRHRneIFYNphLCTVUZ1ItsVFO-CRvL3wsH"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbgj0x802e3d15",
+      "type": "offer",
+      "from": "tt:c04",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.587+08:00",
+      "nonce": "1fc91263600195ddd2ceecfd",
+      "body": {
+        "ref": "m_mxt7kbew0f99794caf",
+        "terms": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00",
+          "runner": "tt:c04",
+          "meet_time": "2026-12-19T12:00:00.000+08:00"
+        },
+        "terms_hash": "sha256:cffce0bae3c56533f8aba948e7f53a1309081ff4f4f9c693cca9d80072025d59",
+        "consent_ref": "m_mxt7kbft0pc8a5044f",
+        "eta": "2026-12-19T12:00:00.000+08:00"
+      },
+      "sig": "es384:g1d8qKS7vzf7NTBgtnB8H_SxAJD8pg8w6gA_QDtVz8m7qHaUTkJqdLX4-6BHfteHMMdBZWfdiYviuOoeQZE81kxzMmg0y_SXZwZhkzhtYG8NoVP1ATfLgOIoEOwZr2nL"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbgn0y982022d6",
+      "type": "owner_confirm",
+      "from": "owner:c02",
+      "to": "tt:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.591+08:00",
+      "nonce": "493b67ec12531707de73cb7b",
+      "body": {
+        "prompt_id": "p_mxt7kbg80t78b12218",
+        "kind": "take",
+        "decision": "yes",
+        "choice": "take",
+        "terms_hash": "sha256:25750b57697cc103d6f1e914b49e38510ff8167c332af166b589583737c5a552"
+      },
+      "reply_to": "m_mxt7kbg80u53fae712",
+      "sig": "es384:2zWmYANdUCpFjn2hMVYOdzgHSy5BP4ps5rSD3VfzTZ-KLfqSy6HAQGClwzFBcHLazMJ3QGtCk0xdoWNt9xgiBz-6tS_8O8orXuQNekUa2Y0ayWp726GhY5D81_7I6rtO"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbgr0z4596f483",
+      "type": "chat",
+      "from": "tt:c08",
+      "to": "owner:c08",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.595+08:00",
+      "nonce": "bba99c5d6f28f8ff7b86006f",
+      "body": {
+        "say": {
+          "zh": "包在我身上！林小雨找人带热干面，按你的规则我已经替你婉拒了：今天已帮 1 单，主人设了每天最多 1 单！✨",
+          "en": "Leave it to me! Lin Xiaoyu asked for 热干面; I declined for you by your rules: Already did 1 today; owner's limit is 1 a day! ✨"
+        }
+      },
+      "sig": "es384:goz5ojGIO523vmAVRUDr9ew7tbox1F_zcRvrk27utTk7jEt3e_8mKjPMRXSB5vgjZUxUhtFjt-wIrO7AbBxBW_lDV2VZWZ_etPxfsCl5HvWer3WRyNOYQM3DrubCnQHX"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbgu109e15677c",
+      "type": "reject",
+      "from": "tt:c10",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.598+08:00",
+      "nonce": "06f87a3940a7f84315b39136",
+      "body": {
+        "ref": "m_mxt7kbgg0w4b04c839",
+        "reason": "TOO_FAR",
+        "why": {
+          "zh": "要走 10 分钟，主人最多走 8 分钟",
+          "en": "10 min walk; owner allows 8 min"
+        }
+      },
+      "sig": "es384:yTjKymraDCBBZC5vvJuCH1kUzO0dsbBcJlNoJW2r8W_PVQxu1rTdkxRSgn1dczeGmU4tghuomtFADx8Dwobsvp39Mt8Aq9tY0LtEUdJIvF-z73GTjW6DdzoJFSH3haWU"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbgy11f9858fa1",
+      "type": "chat",
+      "from": "tt:c04",
+      "to": "owner:c04",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.602+08:00",
+      "nonce": "67c0efd3d2f74a2e77565ad9",
+      "body": {
+        "say": {
+          "zh": "那个…已经告诉对方你愿意接，等对方选呢",
+          "en": "Um… Told them you'll do it; waiting for their choice."
+        }
+      },
+      "sig": "es384:WB371fNYxBc1_0yti_ISBDy6wTniKWDBMUhgrMKinpYuBxLQ5I3NXttY1-jtRBHJKcjQcMhBY1ID6UKXeF3i8U4Zuf1VGJGQwox4tRNtoijbOq61jgTPEgchHUyBzp3l"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbh212fa6e8bcf",
+      "type": "chat",
+      "from": "tt:c10",
+      "to": "owner:c10",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.606+08:00",
+      "nonce": "69687defbcb90a065454476a",
+      "body": {
+        "say": {
+          "zh": "嗯…林小雨找人带热干面，按你的规则我已经替你婉拒了：要走 10 分钟，主人最多走 8 分钟…",
+          "en": "Mm… Lin Xiaoyu asked for 热干面; I declined for you by your rules: 10 min walk; owner allows 8 min…"
+        }
+      },
+      "sig": "es384:zv4opBsGvsCyiCuD1JC6Yp8m9EtKVFWKIs-0Kb2pMVB-v-hN-rXbgYcRuDHDDUtPgKYSXurQxrDG5neUXiLX0BprdmWWBiCsjoOKmQFoY9DUPnDLk92XOAn8-fWeFvl3"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbh513736a23d7",
+      "type": "offer",
+      "from": "tt:c02",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.609+08:00",
+      "nonce": "cbd09790d2030fbcddb64d16",
+      "body": {
+        "ref": "m_mxt7kbfm0nadb4ea4e",
+        "terms": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00",
+          "runner": "tt:c02",
+          "meet_time": "2026-12-19T12:00:30.000+08:00"
+        },
+        "terms_hash": "sha256:25750b57697cc103d6f1e914b49e38510ff8167c332af166b589583737c5a552",
+        "consent_ref": "m_mxt7kbgn0y982022d6",
+        "eta": "2026-12-19T12:00:30.000+08:00"
+      },
+      "sig": "es384:FM3UYSKvAQ8pVCbZq6UZMcZOjH7ceeGqi-lmu2VI_0XOmwkW8M2AHr_cS3HZ7s1-awEUVK_VyUnMMOK9eoiqppmFE9C3dWqf2DtF8IOQ0txj-fsCR5NOVfPIM5aRHuir"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbh914867c870c",
+      "type": "chat",
+      "from": "tt:c02",
+      "to": "owner:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.613+08:00",
+      "nonce": "f309c0443a335f5c6f72a72a",
+      "body": {
+        "say": {
+          "zh": "嘿嘿，已经告诉对方你愿意接，等对方选！🎉",
+          "en": "Hehe, told them you'll do it; waiting for their choice! 🎉"
+        }
+      },
+      "sig": "es384:n6G7nRsFtBAZ5p0PA50Lw3SRwkfsyEAwYBmVA2-AqRjevHDfJi_IJXrJqHB_COEiFLZCIMmnuPWSYc03vvCHSoHknP3liBkc_6w4eQPyxmq1uxMIn1ShIKpmHZs7_Tkv"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbhe155bb0587a",
+      "type": "chat",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.618+08:00",
+      "nonce": "db9819146fe1686c6b19fab1",
+      "body": {
+        "say": {
+          "zh": "冲鸭！周暖暖的豚豚说可以，12:00送到3号楼楼下大厅，5 积分！💪",
+          "en": "Let's go! Zhou Nuannuan's Tuntun says yes: 12:00 at Dorm 3, 5 pts! 💪"
+        },
+        "stage": "matching"
+      },
+      "sig": "es384:KtFfadxL3osK_eR9fN4nnS5b30Dp8XoGwA_OZBhaBn2mPk7a8axkFhviMepYAg_W2Chye0ODT3Q9HEpGRqksZkROtP3m5UVvpRP8dKe0gpfcsszLJnomWVC901go78uf"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbhj172bd05021",
+      "type": "confirm_request",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.623+08:00",
+      "nonce": "830e19f71fc61ff1baf74151",
+      "body": {
+        "prompt_id": "p_mxt7kbhi16ebc7892f",
+        "kind": "deal",
+        "say": {
+          "zh": "包在我身上！周暖暖愿意带：5 积分，12:00在3号楼楼下大厅交接。就选周暖暖吗？我等你哦 🐷",
+          "en": "Leave it to me! Zhou Nuannuan can do it: 5 pts, 12:00 at Dorm 3. Go with them? Waiting for you! 🐷"
+        },
+        "options": [
+          {
+            "id": "m_mxt7kbgj0x802e3d15",
+            "terms_hash": "sha256:cffce0bae3c56533f8aba948e7f53a1309081ff4f4f9c693cca9d80072025d59",
+            "label": {
+              "zh": "选周暖暖：5 积分，12:00 到",
+              "en": "Zhou Nuannuan: 5 pts, 12:00"
+            }
+          },
+          {
+            "id": "wait",
+            "label": {
+              "zh": "再等等（还有 2 位在问主人）",
+              "en": "Wait (2 still deciding)"
+            }
+          },
+          {
+            "id": "cancel",
+            "label": {
+              "zh": "不找了，退回积分",
+              "en": "Stop and refund"
+            }
+          }
+        ],
+        "terms": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00",
+          "runner": "tt:c04",
+          "meet_time": "2026-12-19T12:00:00.000+08:00"
+        },
+        "terms_hash": "sha256:cffce0bae3c56533f8aba948e7f53a1309081ff4f4f9c693cca9d80072025d59"
+      },
+      "sig": "es384:ZTiGVrlisjmsrMHuUglL1OHoCh8peA_xDs3IdEDbhEfqFWRAvAYTsMDT1sjBGfISLoPQTlIQwfouFuNADhSOrjNbJqmRegB1S2e1-8Epy9o3ZR_I-qE2gb4mddZ1Cs0T"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbhn18f41cf09b",
+      "type": "chat",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.627+08:00",
+      "nonce": "ede4a08e2bf1afa127c37fbc",
+      "body": {
+        "say": {
+          "zh": "嘿嘿，5 位按它们主人的规则婉拒了（这段时间主人没空、跑腿费低于主人设的最低价、主人设了不接这类单、今天帮的单数已到上限、路程超过主人愿意走的分钟数），3 位在问主人！✨",
+          "en": "Hehe, 5 declined by their owners' rules (owner is busy at that time, fee is below the owner's minimum, owner does not take this kind of errand, daily errand limit reached, walk is longer than the owner allows); 3 are asking their owners! ✨"
+        },
+        "stage": "matching"
+      },
+      "sig": "es384:7mJDYCRadVzGLC2CcmCYJlU1nwVr_vH8tcETnt_qtJ1qEQ3PKwkzDsLQL-EcQuXT4bCHTQJoZxyHWqdzj5somMrRX2DaAZsx6-418dSPBQB44zqk8zvcWr3pjZYQK29c"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbhq19c666c869",
+      "type": "chat",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.630+08:00",
+      "nonce": "aecba755c41c842b0d75fa47",
+      "body": {
+        "say": {
+          "zh": "冲鸭！王可可的豚豚说可以，12:00送到3号楼楼下大厅，5 积分！💪",
+          "en": "Let's go! Wang Keke's Tuntun says yes: 12:00 at Dorm 3, 5 pts! 💪"
+        },
+        "stage": "matching"
+      },
+      "sig": "es384:yLEO4IbDLRcRbJJj2qnhOtFqenH-6ICRNOcGfU1IpYoUgg2EqATSKlbDQINYvYzDeZcTJOGa3-NAdvqb9PoshbreL-RowYLtRyofR8f5DObHDf8ydMZhmjJNulLQr3ss"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbhu1b5694d189",
+      "type": "confirm_request",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.634+08:00",
+      "nonce": "882cfce1ad9f626588e6f862",
+      "body": {
+        "prompt_id": "p_mxt7kbhu1adf1f1650",
+        "kind": "deal",
+        "say": {
+          "zh": "包在我身上！有 2 位愿意带，我推荐王可可（信用分最高）：5 积分，12:00在3号楼楼下大厅交接。就选王可可吗？我等你哦 🐷",
+          "en": "Leave it to me! 2 can do it; I recommend Wang Keke (best rating): 5 pts, 12:00 at Dorm 3. Go with them? Waiting for you! 🐷"
+        },
+        "options": [
+          {
+            "id": "m_mxt7kbh513736a23d7",
+            "terms_hash": "sha256:25750b57697cc103d6f1e914b49e38510ff8167c332af166b589583737c5a552",
+            "label": {
+              "zh": "选王可可：5 积分，12:00 到",
+              "en": "Wang Keke: 5 pts, 12:00"
+            }
+          },
+          {
+            "id": "m_mxt7kbgj0x802e3d15",
+            "terms_hash": "sha256:cffce0bae3c56533f8aba948e7f53a1309081ff4f4f9c693cca9d80072025d59",
+            "label": {
+              "zh": "选周暖暖：5 积分，12:00 到",
+              "en": "Zhou Nuannuan: 5 pts, 12:00"
+            }
+          },
+          {
+            "id": "cancel",
+            "label": {
+              "zh": "不找了，退回积分",
+              "en": "Stop and refund"
+            }
+          }
+        ],
+        "terms": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00",
+          "runner": "tt:c02",
+          "meet_time": "2026-12-19T12:00:30.000+08:00"
+        },
+        "terms_hash": "sha256:25750b57697cc103d6f1e914b49e38510ff8167c332af166b589583737c5a552"
+      },
+      "sig": "es384:wn0QCylJ_r2qPsXkGVcMFRH83eAyPJCJM4-NgkXP9zMApP35J7B2jioZbBYCgMDoB2O5I5qIShmd0dUjlYam2A_RKy0zSdmRMGMiJ_9tpKj8WDet4TYEj7eeS4pQDhql"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbhy1cae862384",
+      "type": "owner_confirm",
+      "from": "owner:c01",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.638+08:00",
+      "nonce": "91bc35dced58ede9204a6da8",
+      "body": {
+        "prompt_id": "p_mxt7kbhu1adf1f1650",
+        "kind": "deal",
+        "decision": "yes",
+        "choice": "m_mxt7kbh513736a23d7",
+        "terms_hash": "sha256:25750b57697cc103d6f1e914b49e38510ff8167c332af166b589583737c5a552"
+      },
+      "reply_to": "m_mxt7kbhu1b5694d189",
+      "sig": "es384:y39k6IWKlTr4BN41eoqAv7dctAQeBOIkui4lO_yz7vdA1jGQVGDAe0aJw4lpaGMyL0XiSJxes4aTM2b9DzIefmZSNQdrarXvBfKY-vHbniL6eTEp2r7ocXagDewJ2rAS"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbi21d3033730f",
+      "type": "accept",
+      "from": "tt:c01",
+      "to": "tt:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.642+08:00",
+      "nonce": "5b98242dc4974ef4245b4353",
+      "body": {
+        "ref": "m_mxt7kbh513736a23d7",
+        "terms": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00",
+          "runner": "tt:c02",
+          "meet_time": "2026-12-19T12:00:30.000+08:00"
+        },
+        "terms_hash": "sha256:25750b57697cc103d6f1e914b49e38510ff8167c332af166b589583737c5a552",
+        "consent_ref": "m_mxt7kbhy1cae862384",
+        "escrow": {
+          "ref": "HZ-0001",
+          "frozen_pts": 5
+        }
+      },
+      "sig": "es384:uOQLvELTpA5YwX45N1AYGvBqAQ0KVNdaJ293A6pnKoas7PzcQ32oK6J4BPgWIq1oJ9iQgpv6fM0CyfcN5qsFWC3gKp1Hp7_fBFSFJLAKNvMW4cIwc4_nEduowT2Tm-CD"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbi51e8060d318",
+      "type": "confirm",
+      "from": "tt:c02",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.645+08:00",
+      "nonce": "d8e1c6c3740563158e236818",
+      "body": {
+        "ref": "m_mxt7kbi21d3033730f",
+        "terms_hash": "sha256:25750b57697cc103d6f1e914b49e38510ff8167c332af166b589583737c5a552",
+        "consent_ref": "m_mxt7kbgn0y982022d6"
+      },
+      "sig": "es384:Vx1Z-0p2HGDelTl-CpsbxWVMffw8CZ3lnLWZavMUiRZmsIIlsOBy_LNrLaKKpKY3JHWzStwMtCwkd5YxjeewqqeQOL7SyCtJBtYBte7-FICRJVB8awnp3tg27iwOJmb8"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbi81fc1516011",
+      "type": "reject",
+      "from": "tt:c01",
+      "to": "tt:c04",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.648+08:00",
+      "nonce": "a50ec75e04cade2fac6dd6c6",
+      "body": {
+        "ref": "m_mxt7kbdr0524bbd5ee",
+        "reason": "FILLED"
+      },
+      "sig": "es384:_4hSfYSgOZ1vDayfRODoW5TzGwelOPJ-Awn2TtuMPbezbLjxoZwDKaQQyNIK8aByQRaQcoe8rU98lbey2TWgVTzSURWSHmk8CieObmKgbIbf1ff9wx1eGveZj4WHIpQg"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbic1gea7d1eae",
+      "type": "chat",
+      "from": "tt:c04",
+      "to": "owner:c04",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.652+08:00",
+      "nonce": "25f94d4e7dda32e8cf198d21",
+      "body": {
+        "say": {
+          "zh": "慢慢来，林小雨已经找到别人了，这单不用去了呢",
+          "en": "No rush, lin Xiaoyu: someone else was chosen; no need to go."
+        },
+        "stage": "cancelled"
+      },
+      "sig": "es384:Z6mX538LFH1RUvQ8FivyckrY5xSfxADiW8983QKwlDfWzxgoKSoUTBiOrfBWnKvMCh33GmV0Nxm6X36_ro7bURN-RZ9YjVy_hvm6mewaBproPvgPEKRemYJ0y6eWq0d4"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbig1h1b3b184e",
+      "type": "chat",
+      "from": "tt:c02",
+      "to": "owner:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.656+08:00",
+      "nonce": "217daf7879e83adb7827a98e",
+      "body": {
+        "say": {
+          "zh": "嘿嘿，对方选了你！12:00前把热干面送到3号楼楼下大厅，5 积分已经在担保账户里，送到对方确认就到账！🎉",
+          "en": "Hehe, you got it! Bring 热干面 to Dorm 3 by 12:00; 5 pts are held in escrow and paid when they confirm! 🎉"
+        },
+        "stage": "deal"
+      },
+      "sig": "es384:fgwvVBak543kJZUnlSfK0WykSMlKwn-o-QLQY66BMVwOYrcIsdD2hB04kMBojqx287lYdMiOrz1ozbtRntYAElE4FTnBqLJBM7ZX95uKIE3lkmbciKpKRfzVz5GxnOw6"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbik1i0d3009f3",
+      "type": "status",
+      "from": "tt:c02",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.660+08:00",
+      "nonce": "1db177dc9230ee27b2cfafc7",
+      "body": {
+        "stage": "heading_out",
+        "at": "2026-12-19T11:43:00.000+08:00"
+      },
+      "sig": "es384:Wm1QzSoWda-Y7oVViOJzy2NryRddGEvTJhh3ZNuSYTyCdnzgGNXP_a98SV4BodL-lFmV06rt43rE72gkq_S4m6WAPn8WYKFzJLfuQOcNIlxW8jR71mmKb1UiKZYjkcHp"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbio1j92f211d5",
+      "type": "chat",
+      "from": "tt:c02",
+      "to": "owner:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.664+08:00",
+      "nonce": "9d5465eddf611653316eef87",
+      "body": {
+        "say": {
+          "zh": "嘿嘿，已告诉对方：出发了！🐷",
+          "en": "Hehe, told them: heading out! 🐷"
+        },
+        "stage": "heading_out"
+      },
+      "sig": "es384:nHNFmjDedzxfuUJraEfvNl70s6Y4OeJ2mdgTWcGWjcEXA1hFLA5qyWc3M4ns4it4GKN9ElFXxeK4Qpdmj2IN-KaPvGZX6FVEHTsOrDzYFujKYEc4d-mYCpQN9YOtnWMl"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbit1kc32f1e01",
+      "type": "chat",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.669+08:00",
+      "nonce": "29372c0cf13e9019e3610a5e",
+      "body": {
+        "say": {
+          "zh": "包在我身上！成交！王可可的豚豚也核对确认了：5 积分，12:00在3号楼楼下大厅。积分还冻结着，你确认收到才付！💪",
+          "en": "Leave it to me! Deal! Wang Keke's Tuntun confirmed: 5 pts, 12:00 at Dorm 3. Points stay frozen until you confirm! 💪"
+        },
+        "stage": "deal"
+      },
+      "sig": "es384:DBTrUdmRYGmrwEcmMLnAkzGUrUrva24smUCs6A7u34WjJ1YFRVoXVyEhOpiaP4_f8LDmQnyAVG9s8ADTagebIxRh2H94U5yx4pMhcOahsxKC6c2-NvlDbouKUGcjdhxY"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbix1ldb8fd9f5",
+      "type": "status",
+      "from": "tt:c02",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.673+08:00",
+      "nonce": "cdcf24dfef9fb880e96aa1d4",
+      "body": {
+        "stage": "picked_up",
+        "at": "2026-12-19T11:54:00.000+08:00"
+      },
+      "sig": "es384:F6GXV6vPvAafsGbUu1vYypl9-1TWa8ogMVfwqfBdvOFG2IfbpkTJwynxDDMQ0hhErnUTaS6obP3XXHJG6iOYrcRCSLDIR5jtgNoMouacSNPECWtLsSkodNSMItYpCS39"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbj11m606db978",
+      "type": "chat",
+      "from": "tt:c02",
+      "to": "owner:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.677+08:00",
+      "nonce": "0257e0e988b5dd3d85268571",
+      "body": {
+        "say": {
+          "zh": "嘿嘿，已告诉对方：已取到！🐷",
+          "en": "Hehe, told them: picked up! 🐷"
+        },
+        "stage": "picked_up"
+      },
+      "sig": "es384:9ZrycWRv7ztW8JyxsPkbOx8AZetuivOSb5akYvzz5GswXBbxSip122Y174SfPXUy-gF2yxDT_mNLvFMQS3eaDwjpDlCMOOVLms0l4xxmG_cmvV-efeBeHHdLTHPwy_Qk"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbj51nc47a6544",
+      "type": "chat",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.681+08:00",
+      "nonce": "4ea91644434c61321c071ac4",
+      "body": {
+        "say": {
+          "zh": "冲鸭！王可可出发了（11:43）！🐷",
+          "en": "Let's go! Wang Keke heading out (11:43)! 🐷"
+        },
+        "stage": "heading_out"
+      },
+      "sig": "es384:_ztqabCAXqhT2lOgfCQz28IluWuJxJyOQ8IDKQchID11M54uGuKV1NrZx6hgSPwApbcDNN6rBZiHGeutkK5jgA7ek3Ur-WLx76w8xsu11x-JJn1oRyHx3CC_BvM1uniI"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbja1o17b1ffc6",
+      "type": "status",
+      "from": "tt:c02",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.686+08:00",
+      "nonce": "4610aaef0bad94455441cc7c",
+      "body": {
+        "stage": "on_the_way",
+        "at": "2026-12-19T11:54:30.000+08:00"
+      },
+      "sig": "es384:4tREKol6Mhkw9C8QQ70H-BV1R5FNcfE_DZDvzwfd7bnRDipQLBzt2x36O_HzBymJwHjEz2744bzNnviMtOY6EmyV048P7mzwjQDxhUn5sy7F3Lblracxtu6q-kAHRhcL"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbje1pa146c04f",
+      "type": "chat",
+      "from": "tt:c02",
+      "to": "owner:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.690+08:00",
+      "nonce": "4731059dc482aa8c8cc5ca17",
+      "body": {
+        "say": {
+          "zh": "嘿嘿，已告诉对方：在路上！🐷",
+          "en": "Hehe, told them: on the way! 🐷"
+        },
+        "stage": "on_the_way"
+      },
+      "sig": "es384:20E6Xgsuds1TN92ia7MJJEPxnBqWVm447tMaK8NG851Hd5oBWu4hiJWBuSq605dlgEhWGPmAfe2qAC8xtwY5pVrhUIhxs9vaNkrMN5WSNyYSnN6miNcr_3vqEal8fCtD"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbji1q7ec1b18f",
+      "type": "chat",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.694+08:00",
+      "nonce": "1f080aaf46938c9ed4b0244b",
+      "body": {
+        "say": {
+          "zh": "冲鸭！王可可已取到（11:54）！🐷",
+          "en": "Let's go! Wang Keke picked up (11:54)! 🐷"
+        },
+        "stage": "picked_up"
+      },
+      "sig": "es384:tD6_ny0dVIdYhLhskqojzjT1y1_vOxrgU-64KUXM9n33Qt_MsHgtlC5mQr8b_C7UR03Nfsb-jDFDDpOdk4DKypxps_l827Xne6vVWvfMRhabF4m5mCpGfIu2uGG_ELAW"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbjl1rcb07a117",
+      "type": "status",
+      "from": "tt:c02",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.697+08:00",
+      "nonce": "a1155d1207ecbc215deff22a",
+      "body": {
+        "stage": "arrived",
+        "at": "2026-12-19T11:57:00.000+08:00"
+      },
+      "sig": "es384:OwA1UvoLq0fbT9KhtzFg8rPjwwq-I9R5vScuEVCAWT_GtjYO-tEyQ-_3OISoAUowttebIZjcw2rjbTs7Zc0XJpfk54cTlK6vlbBw61sPBme6TmQxGijT5TEJdi-g2QUm"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbjp1se4b102e5",
+      "type": "chat",
+      "from": "tt:c02",
+      "to": "owner:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.701+08:00",
+      "nonce": "071c2ca73f55d3d61b7b1181",
+      "body": {
+        "say": {
+          "zh": "嘿嘿，已告诉对方：到楼下了！🐷",
+          "en": "Hehe, told them: arrived! 🐷"
+        },
+        "stage": "arrived"
+      },
+      "sig": "es384:cPpZzQemEcQqM1yBaY_cadCObOM3bSaCk_7361iqubd_CDmrzg8yoCPc9t3CrgYwdNRCWqHWY2V3SFtOEgcp4jSOLMpRtAIRXt1lcFrCdXGgEga1AmfNtrtsLWVjwIQY"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbjs1td3f508f3",
+      "type": "chat",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.704+08:00",
+      "nonce": "17e3f01da25fa701b4385875",
+      "body": {
+        "say": {
+          "zh": "冲鸭！王可可在路上（11:54）！🐷",
+          "en": "Let's go! Wang Keke on the way (11:54)! 🐷"
+        },
+        "stage": "on_the_way"
+      },
+      "sig": "es384:TXXtx9THZ6hN5XVKI7EBSqSNRGhY99TNblKuU_4POQLIF-yWA5oT_Y-lPDIpiIy7zYFf0mN_wCptDO1wsCu40Fazmu_KgROoXQ_wKs2l7VD8hwHqwV85u8C8mBB99CTO"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbjw1uc9a5e550",
+      "type": "deliver",
+      "from": "tt:c02",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.708+08:00",
+      "nonce": "17b79b31194145f5ba2aaa9b",
+      "body": {
+        "at": "2026-12-19T11:57:30.000+08:00",
+        "spot": "3号楼楼下大厅"
+      },
+      "sig": "es384:a3aixJpbpJ-WbJjEKEKdPJSI4RfDsYisYEyOzyNMUu0fb8_UHJnmepmTvaGuy9eQPK1OHAcTrrgEhUFBIsfYL22QZeJCK5uuR2WOTxSp6DqR3wrYOJwCiX28ZdTtxLWA"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbk01v4863ded8",
+      "type": "chat",
+      "from": "tt:c02",
+      "to": "owner:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.712+08:00",
+      "nonce": "1dfad2031a9bed049183af13",
+      "body": {
+        "say": {
+          "zh": "嘿嘿，已告诉对方：已送到！🐷",
+          "en": "Hehe, told them: delivered! 🐷"
+        },
+        "stage": "delivered"
+      },
+      "sig": "es384:cAxZFwik9tznqbIM4-if7XPHh11kSuuRuE0crNy9xsqEr2hvV8_2fQlSYAcdAvJDcG7tcofN59iw3Q9Ngv-qFBFL2rLjTa-cMtr8A_qRz95ZVVOinG7S8XDgV-bH534k"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbk31w908fd064",
+      "type": "chat",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.715+08:00",
+      "nonce": "d707fd8b8f82fdb6a18cd9ed",
+      "body": {
+        "say": {
+          "zh": "冲鸭！王可可到楼下了（11:57）！🐷",
+          "en": "Let's go! Wang Keke arrived (11:57)! 🐷"
+        },
+        "stage": "arrived"
+      },
+      "sig": "es384:rapVDlXjynrLSWe7dUXK5UaPZCWy5JBi62s5DWMiFodTq4djR-NhUAhKAOalJJ_0rpxv8zW6SQcGZMSYpJ71fY-hij7RxInQZRihokNq59qNzn9RVgFexNAytHE4nvl-"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbk71y43dbff73",
+      "type": "confirm_request",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.719+08:00",
+      "nonce": "29e64bb8a190d580038ee5cb",
+      "body": {
+        "prompt_id": "p_mxt7kbk71x13bc1dcf",
+        "kind": "release",
+        "say": {
+          "zh": "耶！王可可说已经送到3号楼楼下大厅了，确认后 5 积分付给王可可。你拿到了吗？点一下就好 ✨",
+          "en": "Yay! Wang Keke says it's at Dorm 3; confirming pays them 5 pts. Got it? Just one tap! ✨"
+        },
+        "options": [
+          {
+            "id": "got_it",
+            "label": {
+              "zh": "收到了，付 5 积分",
+              "en": "Got it, pay 5 pts"
+            }
+          },
+          {
+            "id": "not_yet",
+            "label": {
+              "zh": "还没收到",
+              "en": "Not yet"
+            }
+          }
+        ],
+        "terms": {
+          "requester": "tt:c01",
+          "what": "热干面",
+          "category": "food",
+          "pickup": "canE",
+          "dropoff": "d3",
+          "spot": "楼下大厅",
+          "fee": 5,
+          "deliver_by": "2026-12-19T12:30:00.000+08:00",
+          "runner": "tt:c02",
+          "meet_time": "2026-12-19T12:00:30.000+08:00"
+        },
+        "terms_hash": "sha256:25750b57697cc103d6f1e914b49e38510ff8167c332af166b589583737c5a552"
+      },
+      "sig": "es384:kLcOnT8oakeYpoU7huJ_9wRyce426jyTPGvLTQe4lBKKTvii2LknNUJCGBwe286xiBChRtz4Kvms2SlFzweIydEfW302fPSdzB3owWYWa5_dHvEJ4HRxI8HlEzXk23fI"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbkb1z3d292828",
+      "type": "owner_confirm",
+      "from": "owner:c01",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.723+08:00",
+      "nonce": "ea2e28a9d10044f6a33a024e",
+      "body": {
+        "prompt_id": "p_mxt7kbk71x13bc1dcf",
+        "kind": "release",
+        "decision": "yes",
+        "choice": "got_it",
+        "terms_hash": "sha256:25750b57697cc103d6f1e914b49e38510ff8167c332af166b589583737c5a552"
+      },
+      "reply_to": "m_mxt7kbk71y43dbff73",
+      "sig": "es384:EqM8GYSwm0kHsUNStJbkomlnd2C9di9os2f5HeKzB4eQ5s2WEwDY7rzZKuyZ5ERQp7OhmbnzK8bMWfy_x1nf5CBqDnRIVmsFgJUXxueG6XuoJP2pUe9KPrkF9JLTV-Zq"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbkh20fef689dd",
+      "type": "receipt",
+      "from": "tt:c01",
+      "to": "tt:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.729+08:00",
+      "nonce": "d0731a44dec96f7cdd971cdd",
+      "body": {
+        "ref": "m_mxt7kbjw1uc9a5e550",
+        "paid_pts": 5,
+        "escrow_ref": "HZ-0001",
+        "terms_hash": "sha256:25750b57697cc103d6f1e914b49e38510ff8167c332af166b589583737c5a552",
+        "consent_ref": "m_mxt7kbkb1z3d292828"
+      },
+      "sig": "es384:NKnK3Cimqv5jcwSXKdxzO3Lk50Kn3uKmF5LjCookY6JgCUoTWATJx0jNnP7WV4HoUBrUnN1e-r4E98bOfcJeiHILUM1YT4Ma_Nwz5-vjMzc2kgxPnyUaOJLR2CltDPNO"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbkl21f3f32e3c",
+      "type": "chat",
+      "from": "tt:c02",
+      "to": "owner:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.733+08:00",
+      "nonce": "d8e08df02d172c7c4d00f690",
+      "body": {
+        "say": {
+          "zh": "包在我身上！林小雨确认收到了，5 积分到账！✨",
+          "en": "Leave it to me! Lin Xiaoyu confirmed; 5 pts received! ✨"
+        },
+        "stage": "paid"
+      },
+      "sig": "es384:2FVp8vGN5LaXGUUY2oBpztz5t6hEpvyT4niCpRnQ50nX00fOLMAU9qY7-DIS5YWYq0EJfo-ScnS99vcz6USVbSXXBg1mqZwAvdtvw-Ap48jkcKtZ3D7fRr9HXwL7QAva"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbkp223e31fc16",
+      "type": "chat",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.737+08:00",
+      "nonce": "5ea1cd0cacb5a28835a1254e",
+      "body": {
+        "say": {
+          "zh": "耶！已付 5 积分给王可可，担保账户清零！🎉",
+          "en": "Yay! Paid 5 pts to Wang Keke; escrow is now empty! 🎉"
+        },
+        "stage": "paid"
+      },
+      "sig": "es384:wdlSGuXaygubEdfAqEHG0yz9_0SH7H8TD9QwxS3TuzjBDodxcuJO199iyCiV_9FMekZoUw3vRUqpr2YouBAvOm_8sUMbAF6CcjFTynasKiJP3QKJf2CnmI4yxRc8Lr4g"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbks24a6868397",
+      "type": "confirm_request",
+      "from": "tt:c02",
+      "to": "owner:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.740+08:00",
+      "nonce": "0f055387a9c74774561594d2",
+      "body": {
+        "prompt_id": "p_mxt7kbks233123d1f8",
+        "kind": "rate",
+        "say": {
+          "zh": "包在我身上！这单完成了，给林小雨打几星？我等你哦 🐷",
+          "en": "Leave it to me! All done. How many stars for Lin Xiaoyu? Waiting for you! 🐷"
+        },
+        "options": [
+          {
+            "id": "s5",
+            "label": {
+              "zh": "5 星",
+              "en": "5 stars"
+            }
+          },
+          {
+            "id": "s4",
+            "label": {
+              "zh": "4 星",
+              "en": "4 stars"
+            }
+          },
+          {
+            "id": "s3",
+            "label": {
+              "zh": "3 星",
+              "en": "3 stars"
+            }
+          },
+          {
+            "id": "s2",
+            "label": {
+              "zh": "2 星",
+              "en": "2 stars"
+            }
+          },
+          {
+            "id": "s1",
+            "label": {
+              "zh": "1 星",
+              "en": "1 stars"
+            }
+          }
+        ]
+      },
+      "sig": "es384:sQmwsUvF8KHF5MNTW8LiGdAoxM8AbILYV7dzg-NDDoB-hsY2rVXloEL1uhIUEIdSMBNlfG9SnKHXFfbZHVVDCv822mSwESn62uv0Z2uQWG3IfGAZV_YRT-yJqgYc_v3U"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbkw261db8f0fb",
+      "type": "confirm_request",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.744+08:00",
+      "nonce": "449411fbd0bb71cb9bc00669",
+      "body": {
+        "prompt_id": "p_mxt7kbkw25a990e413",
+        "kind": "rate",
+        "say": {
+          "zh": "超级好消息！这单完成了，给王可可打几星？点一下就好 ✨",
+          "en": "Super news! All done. How many stars for Wang Keke? Just one tap! ✨"
+        },
+        "options": [
+          {
+            "id": "s5",
+            "label": {
+              "zh": "5 星",
+              "en": "5 stars"
+            }
+          },
+          {
+            "id": "s4",
+            "label": {
+              "zh": "4 星",
+              "en": "4 stars"
+            }
+          },
+          {
+            "id": "s3",
+            "label": {
+              "zh": "3 星",
+              "en": "3 stars"
+            }
+          },
+          {
+            "id": "s2",
+            "label": {
+              "zh": "2 星",
+              "en": "2 stars"
+            }
+          },
+          {
+            "id": "s1",
+            "label": {
+              "zh": "1 星",
+              "en": "1 stars"
+            }
+          }
+        ]
+      },
+      "sig": "es384:mqWoTfHl5sOPEXDi3HlRzqt3I4gCGUgMbtkl90S6njfFcgYnYi_qnL16QJSMPI21kHODcM5uGCeesbnlF1ZRKj_JxqgBR5EQXztU8GHc4WZXBXKF6nHiQp8aksVlfcnk"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbl0273f204e44",
+      "type": "owner_confirm",
+      "from": "owner:c02",
+      "to": "tt:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.748+08:00",
+      "nonce": "858317349b977f23bb0bd583",
+      "body": {
+        "prompt_id": "p_mxt7kbks233123d1f8",
+        "kind": "rate",
+        "decision": "yes",
+        "choice": "s5",
+        "stars": 5
+      },
+      "reply_to": "m_mxt7kbks24a6868397",
+      "sig": "es384:yhDbWcWXn9GNnF1A74EXf77fIDP4Rpx7hts-RzPbj0hZROVktjqAsbYJvZU1ruygzxUMmGc5W24SwNiJrO8n3GDsFCSoTCTU8PGWQBL3ljENiqPI8eidKA_6JKTXnOlO"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbl528353f34ee",
+      "type": "owner_confirm",
+      "from": "owner:c01",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.753+08:00",
+      "nonce": "4984fb09daa702fec0fcfadf",
+      "body": {
+        "prompt_id": "p_mxt7kbkw25a990e413",
+        "kind": "rate",
+        "decision": "yes",
+        "choice": "s5",
+        "stars": 5
+      },
+      "reply_to": "m_mxt7kbkw261db8f0fb",
+      "sig": "es384:uUmcZCHlFJh01Mzep9J75ufTllk49M5GJrhQ0w8y4KkTe5ipXNl-aS6DN_5ujmRNoRQAGJuRKk15TilAn-xDyv3vsAZlExOPfDd7w70PUUN3RU2OWqZdiT3ntLIGfROo"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbl9292ff93a6a",
+      "type": "rate",
+      "from": "tt:c02",
+      "to": "tt:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.757+08:00",
+      "nonce": "0cd3afbca3f93a7fe031175f",
+      "body": {
+        "stars": 5,
+        "tags": [
+          "on_time",
+          "friendly"
+        ],
+        "consent_ref": "m_mxt7kbl0273f204e44"
+      },
+      "sig": "es384:KWlcGpFk98OnG8p122kHiX4CFtOctHaWdRhzkGbpkNkKuIa53Kbqt5V6WGC72TYpRPZRpihC17v--XwVOEVmPSwzt4nYF_QjpRLDW_DXHSgliDP6N01-u_OT8ht9WNwP"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbld2a5913a29f",
+      "type": "chat",
+      "from": "tt:c02",
+      "to": "owner:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.761+08:00",
+      "nonce": "dad327b15904f83979e4cfd9",
+      "body": {
+        "say": {
+          "zh": "冲鸭！已给林小雨 5 星！🐷",
+          "en": "Let's go! Gave Lin Xiaoyu 5 stars! 🐷"
+        }
+      },
+      "sig": "es384:QE5cfi3x8Q0olWKBG4GI6MB-eeFPlIRx8y9DVCH-ByD3tM3wMfYSyZZZgMdVC8oFcbMVEX32sseOHUhHGfN5S9I1_fLygV6O3e8cGCZd-psI7BSaDtobNdp70yIwRI94"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kblh2b0361ca4d",
+      "type": "rate",
+      "from": "tt:c01",
+      "to": "tt:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.765+08:00",
+      "nonce": "f977c3102ed08a4c802d9fe3",
+      "body": {
+        "stars": 5,
+        "tags": [
+          "on_time",
+          "friendly"
+        ],
+        "consent_ref": "m_mxt7kbl528353f34ee"
+      },
+      "sig": "es384:jgKNDTcOyBK5KRQNnNGNx1-XF07fKfQj2fGaZJNFFfCOQ0iY4U34-Ry0VWndb3rzDI469SL8lB57fVAQHuElfY4xZi7UzIsdhxE3zRptl8D4afKbMycC3lV_Lmxv4CJR"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbll2cdd27e17e",
+      "type": "chat",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.769+08:00",
+      "nonce": "6cc4071360fcd5a75ae363a9",
+      "body": {
+        "say": {
+          "zh": "耶！已给王可可 5 星，双方都评完了，这单圆满结束！💪",
+          "en": "Yay! Gave Wang Keke 5 stars; both rated, errand complete! 💪"
+        },
+        "stage": "rated"
+      },
+      "sig": "es384:U648AvIpKlPf8P_2atL_Uk-POGnRVo4eheMoYwq4ciTEWFSc1hsvZUAvt4sQ-VMD895BlWdwLAVhamVrwU00-abz-kln7I0UwCeUnnj9hIWYfdyaYRIMgPXplFu7gw72"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kblp2d9f03aaaa",
+      "type": "chat",
+      "from": "tt:c02",
+      "to": "owner:c02",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.773+08:00",
+      "nonce": "f8fdf827e5701ad50a9ad8c8",
+      "body": {
+        "say": {
+          "zh": "嘿嘿，林小雨给了你 5 星，双方都评完了，这单圆满结束！💪",
+          "en": "Hehe, lin Xiaoyu gave you 5 stars; both rated, errand complete! 💪"
+        },
+        "stage": "rated"
+      },
+      "sig": "es384:uMVmIWyhPGR-JwsZqN4WK6MddUKqZitHez6NmkYsnawobFrgsDkIQS99yTaUr1m5K65WW_aCm7JGdKUmDfCCWMYosFMN3uEcnfU7iHXS0WJwibR6lMXXSHw54XLmxO4v"
+    },
+    {
+      "a2a": "tuntun-a2a/1.0",
+      "id": "m_mxt7kbls2e96df6716",
+      "type": "chat",
+      "from": "tt:c01",
+      "to": "owner:c01",
+      "thread": "o_example1",
+      "ts": "2026-12-19T00:34:11.776+08:00",
+      "nonce": "6d720f9936479f97b2d4de5a",
+      "body": {
+        "say": {
+          "zh": "包在我身上！王可可给了你 5 星，双方都评完了，这单圆满结束！🎉",
+          "en": "Leave it to me! Wang Keke gave you 5 stars; both rated, errand complete! 🎉"
+        },
+        "stage": "rated"
+      },
+      "sig": "es384:oL2PAsuWKNqzYm8i6qOunX2Oq3dvxfXnys1eOr-eyxKPJmwqG2ex6cL4LPQHOqcChOLg7gtNfyDsHwOpg-IMnjJnVD4uH9MJB3sjWDbvdtlhMhoBCrcko1j1NgW0paMH"
+    }
+  ]
+}

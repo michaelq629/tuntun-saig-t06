@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Write-up · Tuntun Errands #11">说明 · 豚豚帮我带饭 #11</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" id="logo"></span><span data-en="Tuntun Errands">豚豚帮我带饭</span><small data-en="Write-up">说明</small></a>
+  <nav>
+    <a class="pill hide-s" href="/" data-en="Demo">演示</a>
+    <a class="pill hide-s" href="/protocol" data-en="Protocol">协议文档</a>
+    <a class="pill hide-s" href="/admin" data-en="Admin">管理后台</a>
+    <a class="pill cur hide-s" href="/guide" data-en="Write-up">说明</a>
+    <button class="pill" id="btnLang">EN</button>
+  </nav>
+</header>
+<div class="wrap doc">
+  <div class="read">
+    <h1 data-en="SAIG #11 · Tuntun, find me someone to bring lunch">SAIG #11 · 豚豚帮我找人带饭</h1>
+    <p class="hint" style="margin-top:8px" data-en="Client: Wuhan Youth Card · Tuntun. A2A errand flow, end to end. Everything is fictional and uses virtual points.">发单方：武汉市青年卡 · 豚豚。A2A 互助单全流程。全部虚构，只用虚拟积分。</p>
+
+    <h2 data-en="What it does (in one breath)">一句话说清楚</h2>
+    <p data-en="A student tells their Tuntun one sentence (&quot;Bring me hot-dry noodles from the East Canteen to Dorm 3 by 12:30, 5 points&quot;). Their Tuntun turns it into a task card, asks the owner to freeze the fee, and sends the card by protocol to the 8 nearest online classmates' Tuntuns. Each of those first screens it by its owner's preset rules (fee, walk, free time, daily limit, what they carry), and only then asks its owner. The requester's owner picks one; both Tuntuns check the same signed terms fingerprint (fee, time, place); the runner reports progress; the owner confirms receipt to release the points; both rate each other.">同学对自己的豚豚说一句话（“谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5积分”）。豚豚把它拆成任务卡，请主人同意冻结跑腿费，再按协议发给附近 8 位在线同学的豚豚。对方豚豚先按自己主人预设的规则筛（价格、路程、有没有空、每天几单、带不带这类东西），合适的才问主人。发单方主人选一位；双方豚豚核对同一个签了名的条件指纹（价格、时间、地点）；跑腿人一路报进度；主人确认收到才放款；最后互评。</p>
+
+    <h2 data-en="Rubric → measured result">验收标准 → 实测结果</h2>
+    <div class="tablewrap"><table class="t" id="rubric"></table></div>
+    <p class="cap" id="repAt" style="margin-top:8px"></p>
+
+    <h2 data-en="How it works">怎么做到的</h2>
+    <div id="arch" style="overflow-x:auto"></div>
+    <ul>
+      <li data-en="<b>Real multi-agent</b>: 24 Tuntun agents, each with its own state, persona (the three from #16) and owner rules. They only talk through the bus.">真·多智能体：24 个豚豚，各有自己的状态、性格（沿用 #16 的三种）和主人规则，彼此只能通过总线说话。</li>
+      <li data-en="<b>HTTP bus</b>: every message is POSTed to <code>/a2a/v1/worlds/{id}/messages</code>, even between our own agents. The bus checks schema → signature (ES384) → freshness and replay → direction → owner consent, then delivers.">HTTP 总线：每条消息都 POST 到 <code>/a2a/v1/worlds/{id}/messages</code>（自己的豚豚之间也一样）。总线依次查：格式 → 签名（ES384）→ 时间戳和重放 → 方向 → 主人授权，然后才投递。</li>
+      <li data-en="<b>Owner consent is enforced twice</b>: the bus refuses spend/meet messages without a matching signed owner_confirm, and the #13 escrow ledger checks the same signature before freezing, re-pricing, locking or releasing points.">主人确认强制两道：总线拒收没有对应主人签名的“花钱/见面”消息；#13 担保账本在冻结、改价、成交、放款前再查一遍同一个签名。</li>
+      <li data-en="<b>AI only for language</b>: the rule parser reads the sentence; the LLM (xAI Grok) only rewrites messy or English phrasing into a standard sentence, and any number it adds that you didn't say is thrown away. Prices, times, filters, ranking and money are all code.">AI 只管语言：规则解析器读句子；大模型（xAI Grok）只把口语、英文改写成标准句，它加进来、但你没说过的数字一律丢掉。价格、时间、筛选、排序、记账全是代码。</li>
+      <li data-en="<b>Reused sibling work</b>: the escrow state machine and double-entry ledger from #13 (copied in, 50-point cap), and the three personalities and piglet mascot from #16.">复用兄弟订单：#13 的担保状态机和复式账本（复制进来，单笔上限 50），#16 的三种性格和小猪形象。</li>
+    </ul>
+
+    <h2 data-en="5 key screenshots">5 张关键截图</h2>
+    <p class="hint" data-en="Tap to enlarge.">点图放大。</p>
+    <div class="shots" id="shots" style="margin-top:12px"></div>
+
+    <h2 data-en="Red lines and how each is guaranteed">红线，以及怎么保证</h2>
+    <div class="tablewrap"><table class="t">
+      <thead><tr><th data-en="Red line">红线</th><th data-en="How it is guaranteed">怎么保证</th></tr></thead>
+      <tbody>
+        <tr><td data-en="No real student information">不使用任何真实学生信息</td><td data-en="All 24 classmates, dorms, timetables, ratings and the campus map are invented in <code>lib/classmates.mjs</code> and <code>lib/campus.mjs</code>. No sign-up, no phone numbers, no student IDs; the protocol has no field for any of them, and unknown fields are refused.">24 位同学、楼栋、课表、评分和校园地图都写在 <code>lib/classmates.mjs</code>、<code>lib/campus.mjs</code>，全部虚构。没有注册、没有手机号、没有学号；协议里没有这些字段，多出来的字段会被拒收。</td></tr>
+        <tr><td data-en="No real payment, virtual points only">比赛中不接真实支付，用虚拟积分</td><td data-en="Points live only in the #13 sandbox ledger (everyone starts with 100). The fee field is an integer of 1–50 points in the schema; the ledger refuses anything over 50; mentions of WeChat Pay, Alipay or cash get a reminder; &quot;5 yuan&quot; is read as 5 virtual points and says so.">积分只存在 #13 沙盒账本里（每人开学 100）。Schema 里跑腿费是 1–50 的整数积分；账本拒绝超过 50 的冻结；提到微信、支付宝、现金会被提醒；“5 块”按 5 虚拟积分算，并明说。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 data-en="Numbers and assumptions">数字和假设</h2>
+    <ul id="assume"></ul>
+
+    <h2 data-en="Run it">怎么跑</h2>
+    <pre class="json">cd errand-11
+npm install        # 只装测试用的 playwright-core；运行时零依赖
+node server.mjs    # http://localhost:5768
+npm test           # 单元测试
+npm run accept     # 验收：逐条复现验收标准 + 50 单随机 + 捣乱用例</pre>
+  </div>
+</div>
+<script type="module" src="/guide.js"></script>
+</body>
+</html>

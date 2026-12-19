@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Tuntun, find me a food runner · A2A errands">豚豚帮我找人带饭 · A2A 互助单</title>
+<meta name="description" content="SAIG #11：一句话 → 任务卡 → 豚豚之间按协议商量 → 主人确认 → 送到 → 互评。全部虚构同学，只用虚拟积分。">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" id="brand"><span class="logo" id="logo"></span><span data-en="Tuntun Errands">豚豚帮我带饭</span><small data-en="A2A errand flow · #11">A2A 互助单 · #11</small></a>
+  <nav>
+    <button class="pill hide-s" id="btnTour" data-en="Show me how">演示教程</button>
+    <a class="pill hide-s" href="/protocol" data-en="Protocol">协议文档</a>
+    <a class="pill hide-s" href="/admin" data-en="Admin">管理后台</a>
+    <a class="pill hide-s" href="/guide" data-en="Write-up">说明</a>
+    <button class="pill dark" id="btnJudge" data-en="Judge demo">评审演示</button>
+    <button class="pill" id="btnLang">EN</button>
+  </nav>
+</header>
+<div class="redline" data-en="All 24 classmates are <b>fictional</b> · <b>virtual points only</b>, no real payment · every spend or meet step needs the owner's tap">全部 24 位同学都是<b>虚构的</b> · 只用<b>虚拟积分</b>，不接真实支付 · 每一步花钱、见面都要主人点头</div>
+
+<main>
+  <div class="strip" id="strip">
+    <span class="chip" id="chipClock" data-tip="校园时间：演示从 2026-12-19 11:40（午饭前）开始，只随事件前进：走路、排队按公式算分钟，主人每点一次按半分钟。" data-tip-en="Campus time: the demo starts at 11:40 on 2026-12-19 (before lunch) and only moves with events: walking and queueing by formula, half a minute per owner tap."><span class="dot live"></span><span data-en="Campus time">校园时间</span> <b id="clock">11:40</b></span>
+    <button class="chip" id="chipBus" data-tip="A2A 总线上已经投递的消息条数 / 被拒收的条数。点开看每一条的 JSON、格式校验和签名。" data-tip-en="Messages delivered on the A2A bus / messages refused. Tap to see each one's JSON, schema check and signature."><span data-en="Bus">总线消息</span> <b id="nMsg">0</b> · <span data-en="refused">拒收</span> <b id="nRef">0</b></button>
+    <button class="chip" id="chipConsent" data-tip="需要主人点头的步骤（冻结、改价、接单、成交、付款、评价）里，带着有效主人签名的有几步。应当永远是全部。" data-tip-en="Steps that need the owner's say-so (freeze, re-price, take, deal, pay, rate) that carry a valid owner signature. Should always be all of them."><span data-en="Owner-approved">主人确认</span> <b id="nConsent">0/0</b></button>
+    <button class="chip ok" id="chipLedger" data-tip="#13 担保账本从第一条流水重算：借贷相等、积分守恒、没有负数、指纹链完整。点开看明细。" data-tip-en="The #13 escrow ledger re-added from the first entry: debits = credits, points conserved, nothing negative, hash chain intact. Tap for details."><span data-en="Books balance">账本对平</span> <b id="ledgerOk">✓</b></button>
+    <span class="sp"></span>
+    <button class="btn ghost" id="btnReset" data-en="Start over">重新开始</button>
+  </div>
+
+  <div class="phones-head">
+    <div>
+      <h1 data-en="One sentence → a finished errand">一句话 → 一单完成</h1>
+      <p data-en="Left: your phone (Lin Xiaoyu). Right: nearby classmates' phones. Their Tuntuns screen your card by their owners' rules, then ask their owners.">左边是你（林小雨）的手机，右边是附近同学的手机。它们的豚豚先按主人的规则筛，再问主人接不接。</p>
+    </div>
+    <a class="btn out duo-cta" href="/duo" id="btnDuo" data-tip="在你手机上开一局，出一个二维码；同学扫一下，用自己的手机当另一位同学，两只豚豚实时商量。" data-tip-en="Opens a session on your phone with a QR code. A classmate scans it and plays the other student on their own phone while the two Tuntuns negotiate live." data-en="Invite a classmate · 2 phones">邀请同学加入 · 两部手机</a>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <section class="phones" id="phones" aria-live="polite"></section>
+
+  <details class="more" id="more">
+    <summary data-en="More options">更多选项</summary>
+    <div class="more-body">
+      <label class="switch"><input type="checkbox" id="optAuto"> <span data-en="Classmates answer by themselves (fast demo)">同学们自动回答（快速演示）</span></label>
+      <button class="btn" id="btnAutoplay" data-en="Play the whole errand for me">整单自动播放</button>
+      <button class="btn" id="btnAsk" data-en="Ask “where is it?”">问一句“到哪了？”</button>
+    </div>
+  </details>
+
+  <div class="lower">
+    <section class="card" id="orderCard">
+      <div class="ch"><h2 data-en="This errand">这一单</h2><span class="st" id="orderStage">—</span></div>
+      <div id="order"><p class="hint" data-en="Type a sentence on your phone (left), or tap a sample under it.">在左边你的手机里说一句话，或者点输入框下面的示例。</p></div>
+    </section>
+    <section class="card" id="busCard">
+      <div class="ch"><h2 data-en="A2A bus (live)">A2A 总线（实时）</h2>
+        <div class="seg" id="busSeg">
+          <button class="cur" data-f="all" data-en="All">全部</button>
+          <button data-f="a2a" data-en="Tuntun↔Tuntun">豚豚之间</button>
+          <button data-f="owner" data-en="Owner">主人</button>
+          <button data-f="x" data-en="Refused">拒收</button>
+        </div>
+      </div>
+      <p class="hint" data-en="Every row is a signed JSON message that passed the schema, signature, replay and owner-consent checks. Tap a row to see it.">每一行都是一条签了名的 JSON 消息，通过了格式、签名、防重放和主人授权检查。点一行看原文。</p>
+      <div class="bus" id="bus"></div>
+    </section>
+  </div>
+</main>
+<footer class="foot">
+  <button class="btn ghost" id="btnTour2" data-en="Show me how">演示教程</button>
+  <a class="btn ghost" href="/protocol" data-en="Protocol doc">协议文档</a>
+  <a class="btn ghost" href="/admin" data-en="Admin">管理后台</a>
+  <a class="btn ghost" href="/guide" data-en="Write-up">说明</a>
+  <span class="cap" data-en="SAIG 2026 order #11 · fictional data · virtual points">SAIG 2026 订单 #11 · 虚构数据 · 虚拟积分</span>
+</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

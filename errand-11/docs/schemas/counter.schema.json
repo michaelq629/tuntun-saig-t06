@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://errand-t02.besafr.app/schemas/counter.schema.json",
+  "title": "tuntun-a2a/1.0 · counter",
+  "description": "愿意接，但想改条件（如加价、改时间） / Will do it, but on different terms (e.g. higher fee, other time). Direction: tt→tt. Needs owner consent of kind \"take\".",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "a2a",
+    "id",
+    "type",
+    "from",
+    "to",
+    "thread",
+    "ts",
+    "nonce",
+    "body",
+    "sig"
+  ],
+  "properties": {
+    "a2a": {
+      "const": "tuntun-a2a/1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 40,
+      "pattern": "^m_[A-Za-z0-9]{6,37}$",
+      "description": "消息编号，发送方生成，全局唯一 / unique message id"
+    },
+    "type": {
+      "const": "counter"
+    },
+    "from": {
+      "type": "string",
+      "pattern": "^(tt|owner):[a-z0-9_-]{2,36}$|^bus$"
+    },
+    "to": {
+      "type": "string",
+      "pattern": "^(tt|owner):[a-z0-9_-]{2,36}$"
+    },
+    "thread": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 40,
+      "pattern": "^o_[A-Za-z0-9]{4,37}$",
+      "description": "一张互助单的会话编号 / one errand = one thread"
+    },
+    "reply_to": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 40,
+      "pattern": "^m_[A-Za-z0-9]{6,37}$",
+      "description": "消息编号，发送方生成，全局唯一 / unique message id"
+    },
+    "ts": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 35,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?(Z|[+-]\\d{2}:\\d{2})$",
+      "description": "ISO 8601 时间，带时区 / ISO 8601 with offset"
+    },
+    "nonce": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{16,64}$",
+      "description": "随机数，防重放 / random hex, anti-replay"
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "terms",
+        "terms_hash",
+        "consent_ref",
+        "eta",
+        "changed"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 40,
+          "pattern": "^m_[A-Za-z0-9]{6,37}$",
+          "description": "消息编号，发送方生成，全局唯一 / unique message id"
+        },
+        "terms": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "requester",
+            "what",
+            "category",
+            "pickup",
+            "dropoff",
+            "spot",
+            "fee",
+            "deliver_by"
+          ],
+          "properties": {
+            "requester": {
+              "type": "string",
+              "minLength": 4,
+              "maxLength": 40,
+              "pattern": "^tt:[a-z0-9_-]{2,36}$",
+              "description": "豚豚地址 / a Tuntun agent address"
+            },
+            "runner": {
+              "type": "string",
+              "minLength": 4,
+              "maxLength": 40,
+              "pattern": "^tt:[a-z0-9_-]{2,36}$",
+              "description": "豚豚地址 / a Tuntun agent address"
+            },
+            "what": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "description": "要什么 / what to bring"
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "food",
+                "drink",
+                "parcel",
+                "shop"
+              ]
+            },
+            "pickup": {
+              "type": "string",
+              "enum": [
+                "d1",
+                "d2",
+                "d3",
+                "d4",
+                "d5",
+                "d6",
+                "d7",
+                "d8",
+                "canE",
+                "canW",
+                "snack",
+                "tea",
+                "mart",
+                "parcel",
+                "lib",
+                "teachA",
+                "gym"
+              ],
+              "description": "地点编号（见 /a2a/v1/places）/ place id"
+            },
+            "dropoff": {
+              "type": "string",
+              "enum": [
+                "d1",
+                "d2",
+                "d3",
+                "d4",
+                "d5",
+                "d6",
+                "d7",
+                "d8",
+                "canE",
+                "canW",
+                "snack",
+                "tea",
+                "mart",
+                "parcel",
+                "lib",
+                "teachA",
+                "gym"
+              ],
+              "description": "地点编号（见 /a2a/v1/places）/ place id"
+            },
+            "spot": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30,
+              "description": "具体交接位置，如“楼下大厅” / handover spot"
+            },
+            "fee": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "description": "虚拟积分，整数，单笔上限 50 / virtual points, integer, cap 50"
+            },
+            "deliver_by": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 35,
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?(Z|[+-]\\d{2}:\\d{2})$",
+              "description": "ISO 8601 时间，带时区 / ISO 8601 with offset"
+            },
+            "meet_time": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 35,
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?(Z|[+-]\\d{2}:\\d{2})$",
+              "description": "ISO 8601 时间，带时区 / ISO 8601 with offset"
+            }
+          }
+        },
+        "terms_hash": {
+          "type": "string",
+          "minLength": 71,
+          "maxLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "条件指纹 = sha256(规范化 JSON(terms)) / terms fingerprint"
+        },
+        "consent_ref": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 40,
+          "pattern": "^m_[A-Za-z0-9]{6,37}$",
+          "description": "消息编号，发送方生成，全局唯一 / unique message id"
+        },
+        "eta": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 35,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?(Z|[+-]\\d{2}:\\d{2})$",
+          "description": "ISO 8601 时间，带时区 / ISO 8601 with offset"
+        },
+        "changed": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "enum": [
+              "fee",
+              "meet_time",
+              "spot"
+            ]
+          }
+        },
+        "reason": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "zh",
+            "en"
+          ],
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            }
+          }
+        }
+      }
+    },
+    "sig": {
+      "type": "string",
+      "minLength": 134,
+      "maxLength": 134,
+      "pattern": "^es384:[A-Za-z0-9_-]{128}$",
+      "description": "ECDSA P-384 + SHA-384 签名，r‖s 共 96 字节，base64url / ES384 signature (IEEE P1363 r||s), base64url"
+    }
+  }
+}

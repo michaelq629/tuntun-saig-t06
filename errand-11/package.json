@@ -1,0 +1,25 @@
+{
+  "name": "errand-11",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SAIG #11 豚豚帮我找人带饭：A2A 互助单全流程 — 多智能体 + HTTP 消息总线 + JSON Schema 协议 + 主人签名确认 + #13 担保账本；虚拟积分，零运行时依赖",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/unit.test.mjs",
+    "accept": "node tests/acceptance.mjs",
+    "e2e": "bash tests/e2e-all.sh",
+    "two-phone": "node tests/two-phone.mjs",
+    "protocol": "node scripts/gen-protocol.mjs",
+    "lint": "node scripts/check-no-comments.mjs",
+    "shots": "node scripts/key-shots.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.57.0",
+    "acorn": "^8.19.2"
+  },
+  "license": "MIT"
+}

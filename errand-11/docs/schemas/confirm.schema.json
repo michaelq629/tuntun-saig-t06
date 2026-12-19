@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://errand-t02.besafr.app/schemas/confirm.schema.json",
+  "title": "tuntun-a2a/1.0 · confirm",
+  "description": "接单方核对条件指纹一致，成交锁定 / Runner checks the terms fingerprint matches; the deal is locked. Direction: tt→tt. Needs owner consent of kind \"take\".",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "a2a",
+    "id",
+    "type",
+    "from",
+    "to",
+    "thread",
+    "ts",
+    "nonce",
+    "body",
+    "sig"
+  ],
+  "properties": {
+    "a2a": {
+      "const": "tuntun-a2a/1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 40,
+      "pattern": "^m_[A-Za-z0-9]{6,37}$",
+      "description": "消息编号，发送方生成，全局唯一 / unique message id"
+    },
+    "type": {
+      "const": "confirm"
+    },
+    "from": {
+      "type": "string",
+      "pattern": "^(tt|owner):[a-z0-9_-]{2,36}$|^bus$"
+    },
+    "to": {
+      "type": "string",
+      "pattern": "^(tt|owner):[a-z0-9_-]{2,36}$"
+    },
+    "thread": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 40,
+      "pattern": "^o_[A-Za-z0-9]{4,37}$",
+      "description": "一张互助单的会话编号 / one errand = one thread"
+    },
+    "reply_to": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 40,
+      "pattern": "^m_[A-Za-z0-9]{6,37}$",
+      "description": "消息编号，发送方生成，全局唯一 / unique message id"
+    },
+    "ts": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 35,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?(Z|[+-]\\d{2}:\\d{2})$",
+      "description": "ISO 8601 时间，带时区 / ISO 8601 with offset"
+    },
+    "nonce": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{16,64}$",
+      "description": "随机数，防重放 / random hex, anti-replay"
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "terms_hash",
+        "consent_ref"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 40,
+          "pattern": "^m_[A-Za-z0-9]{6,37}$",
+          "description": "消息编号，发送方生成，全局唯一 / unique message id"
+        },
+        "terms_hash": {
+          "type": "string",
+          "minLength": 71,
+          "maxLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "条件指纹 = sha256(规范化 JSON(terms)) / terms fingerprint"
+        },
+        "consent_ref": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 40,
+          "pattern": "^m_[A-Za-z0-9]{6,37}$",
+          "description": "消息编号，发送方生成，全局唯一 / unique message id"
+        }
+      }
+    },
+    "sig": {
+      "type": "string",
+      "minLength": 134,
+      "maxLength": 134,
+      "pattern": "^es384:[A-Za-z0-9_-]{128}$",
+      "description": "ECDSA P-384 + SHA-384 签名，r‖s 共 96 字节，base64url / ES384 signature (IEEE P1363 r||s), base64url"
+    }
+  }
+}

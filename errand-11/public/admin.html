@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Admin · Tuntun Errands">管理后台 · 豚豚帮我带饭</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" id="logo"></span><span data-en="Tuntun Errands">豚豚帮我带饭</span><small data-en="Admin">管理后台</small></a>
+  <nav>
+    <a class="pill hide-s" href="/" data-en="Demo">演示</a>
+    <a class="pill hide-s" href="/protocol" data-en="Protocol">协议文档</a>
+    <a class="pill cur hide-s" href="/admin" data-en="Admin">管理后台</a>
+    <a class="pill hide-s" href="/guide" data-en="Write-up">说明</a>
+    <button class="pill" id="btnLang">EN</button>
+  </nav>
+</header>
+<div class="wrap">
+  <h1 data-en="Campus errand admin">校园互助单后台</h1>
+  <p class="hint" style="margin-top:8px" data-en="The numbers below come from your demo world (the one on the demo page in this browser) and from the last stress test. All classmates are fictional; all points are virtual.">下面的数字来自你这个浏览器里的演示世界（就是演示页那个）和最近一次压力测试。同学全是虚构的，积分全是虚拟的。</p>
+  <div class="tiles" id="tiles" style="margin-top:24px"></div>
+
+  <section class="sec">
+    <div class="ch"><h2 data-en="Stress test: random errands">压力测试：随机跑一批单</h2>
+      <div class="filters"><label class="small" for="simN" data-en="How many">跑几单</label><select id="simN"><option>20</option><option selected>50</option><option>100</option></select><button class="btn pri" id="btnSim" data-en="Run the stress test">开始压力测试</button></div></div>
+    <p class="hint" data-en="Random classmates post random sentences at campus peak times; simulated owners answer by personality; every message goes over the HTTP bus. Includes 6 adversarial cases.">随机同学在校园高峰时段随机说一句话；模拟主人按性格作答；每条消息都走 HTTP 总线。另含 6 组捣乱用例。</p>
+    <div class="card res" id="simOut" style="margin-top:12px"></div>
+  </section>
+
+  <section class="sec">
+    <div class="ch"><h2 data-en="Errands">互助单</h2>
+      <div class="filters"><select id="fStage" aria-label="stage"><option value="" data-en="All states">全部状态</option><option value="done" data-en="Done">已完成</option><option value="open" data-en="In progress">进行中</option><option value="cancelled" data-en="Cancelled / refunded">取消/退款</option></select><button class="btn" id="csvOrders" data-en="Export CSV">导出 CSV</button></div></div>
+    <div class="card"><div class="tablewrap"><table class="t" id="orders"></table></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="ch"><h2 data-en="Classmates (24 fictional) and their Tuntuns' rules">同学（24 位虚构）和豚豚规则</h2>
+      <div class="filters"><select id="fBld" aria-label="building"></select><select id="fPer" aria-label="personality"></select><button class="btn" id="csvPeople" data-en="Export CSV">导出 CSV</button></div></div>
+    <div class="card"><div class="tablewrap"><table class="t" id="people"></table></div></div>
+  </section>
+</div>
+<script type="module" src="/admin.js"></script>
+</body>
+</html>
