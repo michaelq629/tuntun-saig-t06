@@ -1,0 +1,133 @@
+{
+ "page": "/admin",
+ "lang": "zh",
+ "dev": "phone",
+ "clicked": [
+  {
+   "key": "BUTTON#|data-atab=ov|概览",
+   "effect": "request"
+  },
+  {
+   "key": "BUTTON#|data-atab=mem|会员",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-atab=send|发提醒",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-atab=counter|收银核销",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#cPick||随便找一位示例会员",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#cLook||算一下优惠",
+   "effect": "request"
+  },
+  {
+   "key": "BUTTON#cSwC||用生日券 −¥10",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#cSwP||用 100 分抵 ¥5",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#cGo||核销并记账 · 收 ¥21",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-preset=7|近 7 天",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-preset=30|近 30 天",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-preset=90|近 90 天",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-preset=all|全部",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#moreF||更多筛选",
+   "effect": "dom"
+  },
+  {
+   "key": "A#exportBtn||导出 Excel",
+   "effect": "request"
+  },
+  {
+   "key": "BUTTON#goSend||看发送记录",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-aud=lapsed|好久没来最近一次到店在 21 天前或更早",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-aud=bday|生日券还没用手上有一张还在有效期的生日券",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-aud=points|积分快过期30 天内有 ≥50 分要过期",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-aud=all|全部在册会员每个人都检查一遍同意",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#sendBtn||发送提醒（84 条）",
+   "effect": "dom"
+  },
+  {
+   "key": "TR#|data-mid=m25|819664周同学 熟客2026-06-0563",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-close=|关闭",
+   "effect": "dom"
+  },
+  {
+   "key": "TR#|data-mid=m87|321897陈阿姨 熟客2026-06-2853",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#sendOne||给 TA 发一条到店提醒",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#cGo||核销并记账 · 收 ¥16",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#cGo||核销并记账 · 收 ¥26",
+   "effect": "dom"
+  }
+ ],
+ "noEffect": [
+  "TR#|data-mid=m60|101474徐哥 熟客2026-06-18505 (click failed: TimeoutError: elementHandle.click: Timeout 3000ms exceeded.\nCall log:\n  - attemp)"
+ ],
+ "disabled": [
+  "BUTTON#sendBtn||没有可以发的人"
+ ],
+ "links": [],
+ "errors": [],
+ "hscroll": [],
+ "extra": {
+  "lang": {
+   "changed": true,
+   "htmlLang": "en",
+   "cjk": 3,
+   "latin": 324
+  },
+  "tour": "tip shown"
+ }
+}

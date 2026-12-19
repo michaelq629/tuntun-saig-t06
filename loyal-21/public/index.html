@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i-title="hTitle">陶仙居 · 老顾客复购助手</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/app.css">
+<style>
+  .hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; padding: 32px 0 48px; }
+  .hero h1 { font-size: 40px; }
+  .hero .lead { font-size: 20px; color: var(--muted); line-height: 1.6; margin-bottom: 24px; }
+  .qrcard { text-align: center; padding: 24px; }
+  .qrcard img { width: 200px; height: 200px; display: block; margin: 0 auto 12px; }
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 48px; }
+  .points .card h3 { font-size: 16px; }
+  .points .card p { margin: 0; font-size: 14px; color: var(--muted); }
+  .doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .door { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; min-height: 140px; }
+  @media (hover: hover) { .door:hover { border-color: #c7c7cc; } }
+  .door h2 { margin: 0; }
+  .door p { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
+  .door .go { color: var(--accent-press); font-weight: 600; font-size: 14px; }
+  .hero .row { gap: 12px; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 8px; } .hero h1 { font-size: 32px; } .points, .doors { grid-template-columns: 1fr; } .qrcard img { width: 160px; height: 160px; } }
+</style>
+</head>
+<body>
+<!--DATA-->
+<header class="top"><div class="in">
+  <a class="brand" href="/"><span class="logo">陶</span><span class="nm"><span data-i="shopName"></span><span class="sub" data-i="appName"></span></span></a>
+  <button type="button" class="ghost" data-act="tour" data-i="tourBtn"></button>
+  <button type="button" data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="sim-tag" data-i="hTag"></span>
+      <h1 data-i="hH"></h1>
+      <p class="lead" data-i="hLead"></p>
+      <div class="row">
+        <a class="btn primary big" id="openPhone" href="/m" data-i="hOpen"></a>
+        <a class="btn big" href="/admin" data-i="hOwner"></a>
+      </div>
+    </div>
+    <div class="card qrcard">
+      <img src="/qr.svg" alt="QR" data-zoom="/qr.png">
+      <b data-i="hScan"></b>
+      <p class="small" data-i="hScanS"></p>
+    </div>
+  </section>
+  <section class="points">
+    <div class="card"><h3 data-i="p1h"></h3><p data-i="p1"></p></div>
+    <div class="card"><h3 data-i="p2h"></h3><p data-i="p2"></p></div>
+    <div class="card"><h3 data-i="p3h"></h3><p data-i="p3"></p></div>
+  </section>
+  <section class="doors">
+    <a class="card door" href="/judge"><h2 data-i="d1h"></h2><p data-i="d1"></p><span class="go" data-i="go"></span></a>
+    <a class="card door" href="/guide"><h2 data-i="d2h"></h2><p data-i="d2"></p><span class="go" data-i="go"></span></a>
+    <a class="card door" href="https://shop-t03.besafr.app" rel="noopener"><h2 data-i="d3h"></h2><p data-i="d3"></p><span class="go" data-i="go"></span></a>
+  </section>
+  <footer class="foot"><span class="small" data-i="footNote"></span></footer>
+</main>
+<script src="/common.js"></script>
+<script src="/tour.js"></script>
+<script>
+I18N.add({
+  hTitle: ["陶仙居 · 老顾客复购助手", "Taoxianju · Regulars' Return Helper"],
+  hTag: ["演示版 · 数据全部虚构", "Demo · all data is fictional"],
+  hH: ["让街坊熟客常回来", "Bring the regulars back"],
+  hLead: ["顾客下单后点一下就成为会员：积分、生日券自动算对。到店提醒只按顾客同意的方式发，随时一键退订。店主一眼看到复购率。", "One tap after ordering makes a customer a member, with points and a birthday coupon worked out exactly. Visit reminders go only the way each customer agreed, with one-tap unsubscribe. The owner sees the repurchase rate at a glance."],
+  hOpen: ["打开顾客手机页", "Open the customer phone page"], hOwner: ["店主后台", "Owner dashboard"],
+  hScan: ["用你的手机扫一扫", "Scan with your phone"], hScanS: ["微信扫码直接进会员页，点一碗面试试入会。", "Scan with WeChat, order a bowl and try joining."],
+  p1h: ["入会、退订各一步", "Join and unsubscribe: one tap each"], p1: ["下单完成页上“一键加入会员”；每条消息上“退订”，点一下就生效。", "“Join in one tap” right after ordering; “Unsubscribe” on every message works with a single tap."],
+  p2h: ["积分和券分毫不差", "Points and coupons to the cent"], p2: ["1 元 1 分，100 分抵 5 元，180 天过期；生日券一年一张。两套独立算法互相核对。", "1 point per yuan, 100 points = ¥5, expiring after 180 days; one birthday coupon a year. Two independent calculations check each other."],
+  p3h: ["没同意，一条也不发", "No consent, no message"], p3: ["发消息只有一个入口，每条都要对上顾客亲手点的同意记录；店主后台没有替顾客同意的按钮。", "Messages have one way out, and each needs a consent record the customer tapped. The dashboard has no way to agree on a customer's behalf."],
+  d1h: ["评审演示", "Judge demo"], d1: ["验收标准逐条演示，每条给出实测数字。", "Each acceptance line proven live with measured numbers."],
+  d2h: ["一页说明", "One-page guide"], d2: ["规则、复购率定义、红线怎么保证、上线 SOP 和截图。", "Rules, the repurchase definition, how the red line is guaranteed, rollout SOP and screenshots."],
+  d3h: ["扫码点单（#17）", "Scan to order (#17)"], d3: ["同一家店的点单系统，同一份菜单和价格。", "The same shop's ordering app — same menu and prices."],
+  go: ["打开 →", "Open →"],
+  footNote: ["会员、订单、手机号全部是程序生成的虚构数据，不涉及真实付款，也不会真的发短信或微信。", "Members, orders and phone numbers are all generated fiction. No real payments, and no real SMS or WeChat messages are sent."],
+});
+I18N.init();
+TOUR.init();
+</script>
+</body>
+</html>

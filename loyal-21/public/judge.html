@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i-title="jTitle">评审演示 · 老顾客复购助手</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/judge.css">
+</head>
+<body>
+<!--DATA-->
+<header class="top"><div class="in">
+  <a class="brand" href="/"><span class="logo">陶</span><span class="nm"><span data-i="jTitleShort"></span><span class="sub" data-i="shopShort"></span></span></a>
+  <button type="button" class="primary" id="runAll" data-i="runAll"></button>
+  <button type="button" data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
+</div></header>
+<main class="jwrap">
+  <section class="steps">
+    <div class="card intro">
+      <h1 data-i="jH"></h1>
+      <p class="small" data-i="jSub"></p>
+      <div class="row"><span class="pill acc" id="scoreLine" data-i="score"></span><span class="pill" id="tally" hidden></span></div>
+    </div>
+    <div id="stepList"></div>
+    <div class="card live">
+      <h2 data-i="liveH"></h2>
+      <p class="small" data-i="liveSub"></p>
+      <div class="chips" id="liveChips"></div>
+      <div class="row live-in"><input type="text" id="liveQ" class="grow" maxlength="40" data-i-ph="livePh" aria-label="reply"><button type="button" id="liveGo" data-i="liveGo"></button></div>
+      <div id="liveOut"></div>
+    </div>
+  </section>
+  <section class="device">
+    <div class="dev-h"><b data-i="phoneH"></b><button type="button" class="ghost" id="newCust" data-i="newCust"></button></div>
+    <div class="phone-frame"><iframe id="phone" title="phone" src="about:blank"></iframe></div>
+    <p class="small" data-i="phoneNote"></p>
+  </section>
+</main>
+<script src="/common.js"></script>
+<script src="/judge.js"></script>
+</body>
+</html>

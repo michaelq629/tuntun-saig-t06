@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i-title="aTitle">店主后台 · 老顾客复购助手</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<!--DATA-->
+<header class="top"><div class="in">
+  <a class="brand" href="/"><span class="logo">陶</span><span class="nm"><span data-i="aTitleShort"></span><span class="sub" data-i="shopShort"></span></span></a>
+  <button type="button" class="ghost" data-act="tour" data-i="tourBtn"></button>
+  <button type="button" data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
+</div></header>
+<main class="wrap" id="app">
+  <div id="gate"></div>
+  <div id="main" hidden>
+    <nav class="atabs seg" role="tablist" aria-label="sections">
+      <button type="button" data-atab="ov" aria-pressed="true" data-i="tabOv"></button>
+      <button type="button" data-atab="mem" aria-pressed="false" data-i="tabMem"></button>
+      <button type="button" data-atab="send" aria-pressed="false" data-i="tabSend"></button>
+      <button type="button" data-atab="counter" aria-pressed="false" data-i="tabCounter"></button>
+    </nav>
+
+    <div class="filters" id="filters">
+      <div class="seg" role="group" aria-label="range" id="presets">
+        <button type="button" data-preset="7" aria-pressed="false" data-i="p7"></button>
+        <button type="button" data-preset="30" aria-pressed="true" data-i="p30"></button>
+        <button type="button" data-preset="90" aria-pressed="false" data-i="p90"></button>
+        <button type="button" data-preset="all" aria-pressed="false" data-i="pAll"></button>
+      </div>
+      <span class="small" id="rangeLabel"></span>
+      <span class="grow"></span>
+      <button type="button" id="moreF" aria-expanded="false" data-i="moreF"></button>
+      <a class="btn" id="exportBtn" href="#" data-i="export"></a>
+    </div>
+    <div class="card fpanel" id="fpanel" hidden>
+      <div><label class="f" for="fFrom" data-i="fFrom"></label><input type="date" id="fFrom" min="2026-06-01"></div>
+      <div><label class="f" for="fTo" data-i="fTo"></label><input type="date" id="fTo" min="2026-06-01"></div>
+      <div><label class="f" for="fSeg" data-i="fSeg"></label><select id="fSeg"><option value="" data-i="any"></option><option value="regular" data-i="segregular"></option><option value="frequent" data-i="segfrequent"></option><option value="occasional" data-i="segoccasional"></option><option value="trial" data-i="segtrial"></option></select></div>
+      <div><label class="f" for="fCh" data-i="fCh"></label><select id="fCh"><option value="" data-i="any"></option><option value="wechat" data-i="chwechat"></option><option value="sms" data-i="chsms"></option><option value="none" data-i="chnone"></option></select></div>
+      <div><label class="f" for="fSt" data-i="fSt"></label><select id="fSt"><option value="" data-i="any"></option><option value="active" data-i="stactive"></option><option value="left" data-i="stleft"></option></select></div>
+      <div class="ck"><label><input type="checkbox" id="fDemo"> <span data-i="fDemo"></span></label></div>
+      <p class="small fnote" data-i="fNote"></p>
+    </div>
+
+    <section id="ov" class="pane"></section>
+    <section id="mem" class="pane" hidden>
+      <div class="row mtools">
+        <input type="search" id="q" class="grow" data-i-ph="searchPh" aria-label="search">
+        <label class="small" for="sort" data-i="sortBy"></label>
+        <select id="sort"><option value="visits" data-i="sVisits"></option><option value="last" data-i="sLast"></option><option value="points" data-i="sPoints"></option><option value="joined" data-i="sJoined"></option></select>
+      </div>
+      <p class="small" id="memCount"></p>
+      <div class="tablebox" id="memTable"></div>
+    </section>
+    <section id="send" class="pane" hidden></section>
+    <section id="counter" class="pane" hidden></section>
+  </div>
+</main>
+
+<dialog id="memDlg" class="wide" aria-labelledby="memDlgH">
+  <div class="dh"><h2 id="memDlgH"></h2><button type="button" class="x" data-close data-i-aria="close">×</button></div>
+  <div class="db" id="memDlgB"></div>
+</dialog>
+
+<script src="/common.js"></script>
+<script src="/tour.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>

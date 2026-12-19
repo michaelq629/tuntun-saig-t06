@@ -1,0 +1,77 @@
+{
+ "page": "/guide",
+ "lang": "zh",
+ "dev": "phone",
+ "clicked": [
+  {
+   "key": "A#||它做什么",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||三步试用",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||会员规则",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||复购率怎么算",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||红线",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||模拟数据",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||验收标准 → 实测结果",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||上线步骤",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||运行成本",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||5 张关键截图",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||代码地图",
+   "effect": "dom"
+  }
+ ],
+ "noEffect": [],
+ "disabled": [],
+ "links": [
+  {
+   "href": "/",
+   "status": 200
+  },
+  {
+   "href": "/judge",
+   "status": 200
+  },
+  {
+   "href": "/admin",
+   "status": 200
+  }
+ ],
+ "errors": [],
+ "hscroll": [],
+ "extra": {
+  "lang": {
+   "changed": true,
+   "htmlLang": "en",
+   "cjk": 6,
+   "latin": 7132
+  }
+ }
+}

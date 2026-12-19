@@ -1,0 +1,41 @@
+{
+ "page": "/",
+ "lang": "en",
+ "dev": "mac",
+ "clicked": [],
+ "noEffect": [],
+ "disabled": [],
+ "links": [
+  {
+   "href": "/m",
+   "status": 200
+  },
+  {
+   "href": "/admin",
+   "status": 200
+  },
+  {
+   "href": "/judge",
+   "status": 200
+  },
+  {
+   "href": "/guide",
+   "status": 200
+  },
+  {
+   "href": "https://shop-t03.besafr.app",
+   "status": 200
+  }
+ ],
+ "errors": [],
+ "hscroll": [],
+ "extra": {
+  "lang": {
+   "changed": true,
+   "htmlLang": "zh-CN",
+   "cjk": 343,
+   "latin": 5
+  },
+  "tour": "tip shown"
+ }
+}

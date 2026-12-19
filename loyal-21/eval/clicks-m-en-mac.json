@@ -1,0 +1,228 @@
+{
+ "page": "/m",
+ "lang": "en",
+ "dev": "mac",
+ "clicked": [
+  {
+   "key": "BUTTON#memberStrip||MeMember 3751 · 3 points",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-consent=wechat|WeChat notice",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-consent=sms|SMS",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#smsAgree||Agree to SMS reminders",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#smsCancel||Cancel",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#bdSave||Save birthday",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#leaveBtn||Leave membership",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#joinBtn||Rejoin",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-tab=Order|🍜Order",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-cat=set|Set meals",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-cat=noodle|Noodles",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-cat=extra|Add-ons",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-cat=snack|Sides",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-cat=drink|Soups & drinks",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=set-solo|std|Add one Set for one",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=set-duo|std|Add one Set for two",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=yuzi-zhajiang|s|Add one Fish-roe zhajian",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=yuzi-zhajiang|l|Add one Fish-roe zhajian",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=double-yuzi|l|Add one Double fish-roe ",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=beef-yuzi|s|Add one Beef & fish-roe ",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=beef-yuzi|l|Add one Beef & fish-roe ",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=reganmian-yuzi|std|Add one Hot-dry noodles ",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=plain-zhajiang|s|Add one Vegetable zhajia",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=plain-zhajiang|l|Add one Vegetable zhajia",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=add-yuzi|std|Add one Extra fish-roe s",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=add-noodle|std|Add one Extra noodles",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=lu-egg|std|Add one Braised egg",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=lotus-sandwich|std|Add one Fried lotus-root",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=lu-lotus|std|Add one Braised lotus-ro",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=shaomai|std|Add one Glutinous-rice s",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=cucumber|std|Add one Smashed cucumber",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=egg-wine|std|Add one Egg rice-wine so",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=seaweed-soup|std|Add one Seaweed & egg so",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=mung-bean|std|Add one Mung-bean soup",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=soy-milk|std|Add one Soy milk",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#openCart||21\n    ¥283About 283 poi",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-tab=Member|🎫Membership",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-tab=Inbox|✉️Messages1",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-dec=set-solo|std|Remove one Set for one",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#openCart||20\n    ¥262About 262 poi",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-tab=Inbox|✉️Messages0",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-dec=set-duo|std|Remove one Set for two",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#openCart||19\n    ¥210About 210 poi",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#closeCart||Close",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-dec=yuzi-zhajiang|s|Remove one Fish-roe zhaj",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#openCart||18\n    ¥194About 194 poi",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-mode=dine|Eat in",
+   "effect": "already-selected"
+  },
+  {
+   "key": "BUTTON#|data-mode=take|Takeaway",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#placeOrder||Place order · ¥194",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#againBtn||Order something else",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#memberStrip||MeMember 3751 · 197 poin",
+   "effect": "dom"
+  }
+ ],
+ "noEffect": [],
+ "disabled": [
+  "BUTTON#|data-unsub=msg980.Ij5iy3XGCYPwfDZmMBow-V,data-ch=wechat|Unsubscribed"
+ ],
+ "links": [],
+ "errors": [],
+ "hscroll": [],
+ "extra": {
+  "startAs": "member 843751 with 1 message",
+  "lang": {
+   "changed": true,
+   "htmlLang": "zh-CN",
+   "cjk": 120,
+   "latin": 3
+  },
+  "tour": "tip shown"
+ }
+}

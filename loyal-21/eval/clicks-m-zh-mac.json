@@ -1,0 +1,213 @@
+{
+ "page": "/m",
+ "lang": "zh",
+ "dev": "mac",
+ "clicked": [
+  {
+   "key": "BUTTON#memberStrip||会员加入会员：下单就积分生日还送 ¥10 券 ·",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#joinBtn||一键加入会员",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-consent=wechat|微信服务通知",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-consent=sms|短信",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#smsAgree||同意短信提醒",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#smsCancel||取消",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#bdSave||保存生日",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#leaveBtn||退出会员",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#joinBtn||重新加入会员",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-tab=Order|🍜点单",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#memberStrip||会员会员4711 · 积分 00 张可用券 · ",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-tab=Member|🎫会员",
+   "effect": "already-selected"
+  },
+  {
+   "key": "BUTTON#|data-tab=Inbox|✉️消息0",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-cat=set|套餐",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-cat=noodle|面",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-cat=extra|加料",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-cat=snack|小吃",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-cat=drink|汤和饮品",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=set-solo|std|加一份 一人套餐",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=set-duo|std|加一份 双人套餐",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=yuzi-zhajiang|s|加一份 鱼籽炸酱面",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=yuzi-zhajiang|l|加一份 鱼籽炸酱面",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=double-yuzi|l|加一份 双份鱼籽炸酱面",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=beef-yuzi|s|加一份 牛肉鱼籽炸酱面",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=beef-yuzi|l|加一份 牛肉鱼籽炸酱面",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=reganmian-yuzi|std|加一份 鱼籽热干面",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=plain-zhajiang|s|加一份 素炸酱面",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=plain-zhajiang|l|加一份 素炸酱面",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=add-yuzi|std|加一份 加一份鱼籽酱",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=add-noodle|std|加一份 加面",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=lu-egg|std|加一份 卤蛋",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=lotus-sandwich|std|加一份 炸藕夹",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=lu-lotus|std|加一份 卤藕片",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=shaomai|std|加一份 糯米烧麦",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=cucumber|std|加一份 拍黄瓜",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=egg-wine|std|加一份 蛋酒",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=seaweed-soup|std|加一份 紫菜蛋花汤",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=mung-bean|std|加一份 绿豆汤",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-inc=soy-milk|std|加一份 豆浆",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#openCart||21\n    ¥283本单约积 283 分\n  ",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#closeCart||关闭",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-dec=set-solo|std|减一份 一人套餐",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#openCart||20\n    ¥262本单约积 262 分\n  ",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-mode=dine|堂食",
+   "effect": "already-selected"
+  },
+  {
+   "key": "BUTTON#|data-mode=take|打包",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#placeOrder||下单 · ¥262",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#againBtn||再点一单",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#memberStrip||会员会员4711 · 积分 2620 张可用券 ",
+   "effect": "dom"
+  }
+ ],
+ "noEffect": [],
+ "disabled": [],
+ "links": [],
+ "errors": [],
+ "hscroll": [],
+ "extra": {
+  "lang": {
+   "changed": true,
+   "htmlLang": "en",
+   "cjk": 3,
+   "latin": 233
+  },
+  "tour": "tip shown"
+ }
+}

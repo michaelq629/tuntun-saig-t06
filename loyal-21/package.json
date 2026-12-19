@@ -1,0 +1,30 @@
+{
+  "name": "loyal-21",
+  "private": true,
+  "type": "module",
+  "description": "SAIG order #21: 老顾客复购助手 for 陶仙居鱼籽炸酱面 — one-tap membership, points & birthday coupons, consent-only store-visit reminders, owner repurchase-rate dashboard",
+  "scripts": {
+    "start": "node --import tsx server.ts",
+    "test": "node --import tsx --test test/*.test.ts && npm run lint",
+    "accept": "node --import tsx scripts/accept.ts",
+    "clicks": "node --import tsx scripts/clicks.ts",
+    "shots": "bash scripts/shots.sh",
+    "lint": "node scripts/check-no-comments.mjs && tsc -p .",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "qrcode": "^1.5.4",
+    "tsx": "^4.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/qrcode": "^1.5.6",
+    "playwright-core": "^1.65.2",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

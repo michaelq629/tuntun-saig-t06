@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title data-i-title="mTitle">陶仙居 · 会员</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/m.css">
+</head>
+<body class="phone">
+<!--DATA-->
+<header class="top"><div class="in">
+  <a class="brand" href="/"><span class="logo">陶</span><span class="nm"><span data-i="shopShort"></span><span class="sub" data-i="mSub"></span></span></a>
+  <button type="button" class="ghost" data-act="tour" data-i="tourBtn"></button>
+  <button type="button" data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
+</div></header>
+
+<main class="mwrap">
+  <section id="tabOrder" class="tab">
+    <div id="menuView">
+      <button type="button" class="mstrip" id="memberStrip"></button>
+      <div class="cats" id="cats" role="tablist"></div>
+      <div id="menuList"></div>
+      <p class="tiny menu-note" data-i="menuNote"></p>
+    </div>
+    <div id="doneView" hidden>
+      <div class="done card">
+        <div class="tick" aria-hidden="true">✓</div>
+        <h2 id="doneH"></h2>
+        <p class="small" id="doneSub"></p>
+        <div id="doneBill"></div>
+      </div>
+      <div id="joinBox"></div>
+      <button type="button" class="block" id="againBtn" data-i="again"></button>
+    </div>
+  </section>
+  <section id="tabMember" class="tab" hidden></section>
+  <section id="tabInbox" class="tab" hidden>
+    <h2 data-i="inboxH"></h2>
+    <p class="small" data-i="inboxSub"></p>
+    <div id="inboxList"></div>
+  </section>
+</main>
+
+<div class="cartbar" id="cartbar" hidden>
+  <button type="button" class="cartbtn" id="openCart">
+    <span class="cart-n" id="cartCount">0</span>
+    <span class="grow cart-sum"><span class="cart-total" id="cartTotal">¥0</span><span class="tiny" id="cartHint"></span></span>
+    <span class="go" data-i="checkout"></span>
+  </button>
+</div>
+
+<nav class="tabbar" aria-label="tabs">
+  <button type="button" data-tab="Order" aria-pressed="true"><span class="ti" aria-hidden="true">🍜</span><span data-i="tOrder"></span></button>
+  <button type="button" data-tab="Member" aria-pressed="false"><span class="ti" aria-hidden="true">🎫</span><span data-i="tMember"></span></button>
+  <button type="button" data-tab="Inbox" aria-pressed="false"><span class="ti" aria-hidden="true">✉️</span><span data-i="tInbox"></span><b class="badge" id="inboxBadge" hidden>0</b></button>
+</nav>
+
+<div class="sheet" id="cartSheet" hidden role="dialog" aria-modal="true" aria-labelledby="cartH">
+  <div class="sheet-in">
+    <div class="sheet-h"><h2 id="cartH" data-i="cartH"></h2><button type="button" class="x" id="closeCart" data-i-aria="close">×</button></div>
+    <div class="sheet-b">
+      <div id="cartLines"></div>
+      <div class="seg mode" role="group" aria-label="mode">
+        <button type="button" data-mode="dine" aria-pressed="true" data-i="dine"></button>
+        <button type="button" data-mode="take" aria-pressed="false" data-i="take"></button>
+      </div>
+      <div id="perks"></div>
+      <div id="bill"></div>
+      <p id="orderErr" class="err" hidden></p>
+    </div>
+    <div class="sheet-f"><button type="button" class="primary big block" id="placeOrder"></button></div>
+  </div>
+</div>
+
+<script src="/common.js"></script>
+<script src="/tour.js"></script>
+<script src="/m.js"></script>
+</body>
+</html>

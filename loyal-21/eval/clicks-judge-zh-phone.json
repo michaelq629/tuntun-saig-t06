@@ -1,0 +1,81 @@
+{
+ "page": "/judge",
+ "lang": "zh",
+ "dev": "phone",
+ "clicked": [
+  {
+   "key": "BUTTON#runAll||全部演示一遍",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-run=1|演示这一步",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-run=2|演示这一步",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-run=3|演示这一步",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-run=4|演示这一步",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-run=5|演示这一步",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-q=T|T",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-q=退订|退订",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-q=好的|好的",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-q=别再发了|别再发了",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-q=TD |TD",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-q=同意|同意",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#liveGo||发这条回复",
+   "effect": "request"
+  },
+  {
+   "key": "BUTTON#newCust||换一位新顾客",
+   "effect": "request"
+  }
+ ],
+ "noEffect": [],
+ "disabled": [],
+ "links": [
+  {
+   "href": "/guide?lang=zh",
+   "status": 200
+  }
+ ],
+ "errors": [],
+ "hscroll": [],
+ "extra": {
+  "lang": {
+   "changed": true,
+   "htmlLang": "en",
+   "cjk": 52,
+   "latin": 1637
+  }
+ }
+}

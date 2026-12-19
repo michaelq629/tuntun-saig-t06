@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i-title="gTitle">一页说明 · 老顾客复购助手</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/app.css">
+<style>
+  .doc { max-width: 720px; margin: 0 auto; }
+  .doc section { margin-top: 48px; }
+  .doc h1 { font-size: 32px; }
+  .doc h2 { font-size: 24px; margin-bottom: 12px; }
+  .doc p, .doc li { font-size: 16px; }
+  .doc ul, .doc ol { padding-left: 24px; }
+  .doc li + li { margin-top: 4px; }
+  .doc .card { margin-top: 12px; }
+  .doc table td { white-space: normal; }
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; background: #fff; }
+  .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; }
+  .flow span { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+  .flow i { color: var(--faint); font-style: normal; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .toc a { font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  @media (max-width: 640px) { .shots { grid-template-columns: 1fr; } .doc h1 { font-size: 24px; } }
+</style>
+</head>
+<body>
+<!--DATA-->
+<header class="top"><div class="in">
+  <a class="brand" href="/"><span class="logo">陶</span><span class="nm"><span data-i="gShort"></span><span class="sub" data-i="shopShort"></span></span></a>
+  <button type="button" data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
+</div></header>
+<main class="wrap"><article class="doc">
+
+<div data-lang="zh"><h1>老顾客复购助手 · 一页说明</h1><p class="small">SAIG 2026 · 订单 #21 · 发单方：陶仙居鱼籽炸酱面 · 和 #17 扫码点单同一家店、同一份菜单</p></div>
+<div data-lang="en"><h1>Regulars' Return Helper · one-page guide</h1><p class="small">SAIG 2026 · Order #21 · Client: Taoxianju Fish-Roe Zhajiang Noodles · same shop and menu as #17 Scan-to-order</p></div>
+<nav class="toc" id="toc"></nav>
+
+<section id="g-what">
+  <div data-lang="zh"><h2>它做什么</h2>
+    <ul><li><b>顾客自愿入会</b>：下单完成页上一个“一键加入会员”，点一下就是会员，刚下的这单也积分。不填资料。</li>
+    <li><b>积分和生日券</b>：实付 1 元积 1 分，100 分抵 5 元；填了生日，生日前 7 天自动发 ¥10 券（满 ¥20 可用），一年一张。</li>
+    <li><b>只按顾客同意的方式提醒</b>：微信服务通知、短信两个开关，<b>默认都关</b>；打开就是同意，关上就是退订。每条消息都带一键退订。</li>
+    <li><b>店主看复购率</b>：后台首屏就是复购率（定义悬停可见），还有每月走势、入会月份留存表、会员表、筛选、详情、导出 Excel。</li></ul></div>
+  <div data-lang="en"><h2>What it does</h2>
+    <ul><li><b>Customers choose to join</b>: one “Join in one tap” button on the order-complete screen. One tap and you're a member; the order you just placed earns points too. No forms.</li>
+    <li><b>Points and a birthday coupon</b>: 1 point per yuan paid, 100 points = ¥5 off. Add a birthday and a ¥10 coupon (on ¥20+) arrives 7 days before it, once a year.</li>
+    <li><b>Reminders only the way the customer agreed</b>: WeChat notice and SMS switches, <b>both off by default</b>. On = agree, off = unsubscribe. Every message carries one-tap unsubscribe.</li>
+    <li><b>The owner sees the repurchase rate</b>: the first thing on the dashboard (hover for the definition), plus monthly trend, retention by join month, member table, filters, drill-down and Excel export.</li></ul></div>
+</section>
+
+<section id="g-try">
+  <div data-lang="zh"><h2>三步试用</h2><ol>
+    <li>首页点“打开顾客手机页”（或用手机扫首页的码），点 + 加一碗面 →“去结算”→“下单”，再点<b>“一键加入会员”</b>。</li>
+    <li>在“会员”里打开“微信服务通知”；到店主后台 →“发提醒”发一条；回到手机“消息”，点那条消息上的<b>“退订”</b>。</li>
+    <li>店主后台“概览”最上面是<b>复购率</b>，鼠标放上去看定义；“评审演示”页逐条跑验收标准。</li></ol></div>
+  <div data-lang="en"><h2>Try it in three steps</h2><ol>
+    <li>On the home page tap “Open the customer phone page” (or scan the code), add a bowl → Checkout → Place order, then tap <b>“Join in one tap”</b>.</li>
+    <li>Under Membership switch on WeChat notices; in the owner dashboard → Reminders send one; back on the phone, open Messages and tap <b>Unsubscribe</b> on it.</li>
+    <li>The dashboard Overview shows the <b>repurchase rate</b> first — hover for the definition. The Judge demo page runs every acceptance line.</li></ol></div>
+  <div class="flow" aria-hidden="true"><span data-i="f1"></span><i>→</i><span data-i="f2"></span><i>→</i><span data-i="f3"></span><i>→</i><span data-i="f4"></span><i>→</i><span data-i="f5"></span></div>
+</section>
+
+<section id="g-rules">
+  <div data-lang="zh"><h2>会员规则（全部是写死的代码，同样操作永远同样结果）</h2>
+  <div class="tablebox"><table><tbody>
+    <tr><td>积分</td><td>实付每满 1 元积 1 分，零头不积（实付 ¥21.5 → 21 分）</td></tr>
+    <tr><td>抵扣</td><td>100 分抵 ¥5，按整 100 分用；每单最多抵（用券后金额）的一半，保证店里每单至少收一半现钱</td></tr>
+    <tr><td>过期</td><td>每一笔积分 180 天后过期；用的时候先用最早的（先进先出）</td></tr>
+    <tr><td>生日券</td><td>¥10，满 ¥20 可用；生日前 7 天发，生日后第 7 天 24 点到期；每人每年一张，两张至少隔 300 天；生日只能填一次（防止改生日多拿）；2 月 29 日生日平年按 2 月 28 日</td></tr>
+    <tr><td>先下单后入会</td><td>下单后 2 小时内入会，这一单也积分</td></tr>
+    <tr><td>一单的顺序</td><td>先用券，再用积分，最后按实付算本单积分；券和积分要么一起扣成功，要么都不动</td></tr>
+    <tr><td>撤单</td><td>只能撤当天的单，且这单送的积分还没被用掉；撤单退回券和积分</td></tr>
+    <tr><td>提醒</td><td>只按顾客打开的渠道发；7 天最多 1 条；每条末尾自动带退订方式</td></tr>
+  </tbody></table></div></div>
+  <div data-lang="en"><h2>Membership rules (fixed code — same actions, same result, every time)</h2>
+  <div class="tablebox"><table><tbody>
+    <tr><td>Earning</td><td>1 point per full yuan paid; cents are dropped (¥21.5 paid → 21 points)</td></tr>
+    <tr><td>Redeeming</td><td>100 points = ¥5, in whole hundreds; at most half of the order after coupons, so the shop always collects at least half in cash</td></tr>
+    <tr><td>Expiry</td><td>Each batch of points expires 180 days after it was earned; the oldest are used first</td></tr>
+    <tr><td>Birthday coupon</td><td>¥10 off ¥20+; arrives 7 days before the birthday, ends at midnight 7 days after; one per member per year, at least 300 days apart; the birthday can be set once (no re-dating for extra coupons); Feb 29 birthdays use Feb 28 in other years</td></tr>
+    <tr><td>Join after ordering</td><td>Join within 2 hours of an order and that order earns points</td></tr>
+    <tr><td>Order of discounts</td><td>Coupon first, then points, then points earned on what's actually paid; coupon and points are deducted together or not at all</td></tr>
+    <tr><td>Cancelling</td><td>Same-day only, and only if this order's points haven't been spent; coupon and points are returned</td></tr>
+    <tr><td>Reminders</td><td>Only by channels the customer switched on; at most one every 7 days; an unsubscribe line is always appended</td></tr>
+  </tbody></table></div></div>
+</section>
+
+<section id="g-rate">
+  <div data-lang="zh"><h2>复购率怎么算</h2>
+  <div class="card"><b>复购率 = 统计期内到店 ≥ 2 天的会员数 ÷ 统计期内到店 ≥ 1 天的会员数</b></div>
+  <ul><li>“到店一天”：同一位会员同一天的订单只算一次（中午加单、晚上再来都算同一天），所以“复购”是指隔天再来。</li>
+  <li>撤销的订单、自动测试单不算；评审演示产生的数据默认不算。</li><li>只算会员：非会员认不出是谁，没法算“回头”。</li>
+  <li>默认看最近 30 天（含今天），可以选 7 / 90 天、全部或任意日期。</li>
+  <li>怎么证明算对了：① 一份 7 位会员、答案手算为 40% 的小数据；② 另写一套完全不同的算法（把订单摊成“会员|日期”去重再数），对线上数据的 4 个时间段和每个月逐个对比。见评审演示第 3 步。</li></ul></div>
+  <div data-lang="en"><h2>How the repurchase rate is calculated</h2>
+  <div class="card"><b>Repurchase rate = members who came on 2 or more days in the period ÷ members who came on at least 1 day</b></div>
+  <ul><li>A “visit day”: all of a member's orders on one day count once (an extra order at lunch, coming back for dinner) — so a repurchase means coming back on another day.</li>
+  <li>Cancelled and automated-test orders are excluded; judge-demo data is excluded by default.</li><li>Members only: non-members can't be recognised, so a return can't be counted.</li>
+  <li>Default period: the last 30 days including today; 7 / 90 days, all time or any dates can be picked.</li>
+  <li>How we prove it: ① a 7-member data set whose answer (40%) was worked out by hand; ② a second, completely different method (orders flattened to unique “member|date” keys and counted) compared on the live data for 4 periods and every month. See Judge demo step 3.</li></ul></div>
+</section>
+
+<section id="g-red">
+  <div data-lang="zh"><h2>红线：未经顾客同意不发任何消息——怎么保证</h2>
+  <ol><li><b>只有一个发送口</b>：整个系统只有 <code>lib/gate.ts</code> 里的 <code>Gate.send()</code> 能发消息；发件箱是这个类的私有字段，别的代码改不了。</li>
+  <li><b>发的那一刻查同意</b>：按“会员 + 渠道”查最后一条同意记录，是“同意”才发，并把那条记录的编号写在消息上；查不到就拦下并记原因。</li>
+  <li><b>同意只能由顾客本人点出来</b>：同意记录只追加不修改，“同意”的来源只允许“顾客在会员页打开”；接口必须带顾客手机上的会员凭证。店主后台、退订链接、短信回复都只能“退订”，不能“同意”。</li>
+  <li><b>默认不同意</b>：入会时两个开关都是关的；退会自动全部退订；重新入会也不会恢复。</li>
+  <li><b>退订一步</b>：每条消息都由代码加上退订方式（微信“退订”按钮、短信“回T退订”），店主删不掉。</li>
+  <li><b>事后可查</b>：后台和评审演示随时把发件箱每一条与“发出那一刻”的同意记录对账；启动时也会核对数据文件，被人手工塞进去的无同意消息会被隔离。</li>
+  <li><b>14 种绕过测试</b>：评审演示第 5 步现场跑，自动测试里也有。</li></ol></div>
+  <div data-lang="en"><h2>Red line: no message without the customer's consent — how it's guaranteed</h2>
+  <ol><li><b>One way out</b>: only <code>Gate.send()</code> in <code>lib/gate.ts</code> can send; the outbox is a private field of that class and nothing else can write to it.</li>
+  <li><b>Consent checked at the moment of sending</b>: the latest record for that member and channel must be “agree”; its id is stamped on the message. Otherwise the send is blocked and the reason logged.</li>
+  <li><b>Only the customer can agree</b>: the consent log is append-only and an “agree” record can only come from the customer switching it on, with the member key stored on their own phone. The dashboard, unsubscribe links and SMS replies can only unsubscribe — never agree.</li>
+  <li><b>Off by default</b>: both switches are off on joining; leaving unsubscribes everything; rejoining doesn't restore it.</li>
+  <li><b>One-step unsubscribe</b>: code appends the unsubscribe way to every message (WeChat button, SMS “Reply T”); the owner can't remove it.</li>
+  <li><b>Auditable</b>: the dashboard and judge demo reconcile every sent message against the consent valid at that moment; at start-up the data file is checked too, and planted messages without consent are quarantined.</li>
+  <li><b>14 bypass attempts</b>: run live in Judge demo step 5 and in the automated tests.</li></ol></div>
+</section>
+
+<section id="g-data">
+  <div data-lang="zh"><h2>模拟数据（全部虚构）</h2>
+  <p>240 位会员、2026-06-01 到 2026-12-18 上午共 6 个半月的到店记录，固定随机种子生成，每次一样。模拟不是直接写结果，而是按时间顺序一步步调用真实的下单、入会、同意、用券、发提醒函数，所以模拟数据同样过红线检查。</p>
+  <ul><li>到店时段按武汉面馆作息（假设）：过早 7–9 点约 14%，<b>午市 11:00–13:30 约 46%</b>，<b>晚市 17:00–19:30 约 27%</b>，其余零散；周末来店概率 × 1.25。</li>
+  <li>四类会员（假设）：熟客约每周 1–2 次（15%）、常客每月 2–3 次（25%）、偶尔每月约 1 次（30%）、尝鲜只来一两次（30%）；约 25% 的人某天以后基本不再来。</li>
+  <li>提醒方式（假设）：约 42% 只开微信、12% 只开短信、6% 两个都开、40% 都不开；约 8% 后来退订。</li>
+  <li>店主的历史提醒：每周二 10:30 给 21 天没来的人发、生日券发出当天 10:00 通知、每月 1 日和 15 日 16:30 提醒积分快过期——名单里谁都选，是否发出由红线检查逐个决定。</li>
+  <li>“收到提醒后 7 天内来店概率 × 1.8”“手上有生日券 × 1.8”是模拟时的假设，不是实测效果。</li></ul></div>
+  <div data-lang="en"><h2>Simulated data (all fictional)</h2>
+  <p>240 members and 6½ months of visits (2026-06-01 to the morning of 2026-12-18), generated from a fixed seed so it's identical every time. The simulation doesn't write results directly: it calls the real order, join, consent, coupon and reminder functions in time order, so the simulated data passes the same red-line checks.</p>
+  <ul><li>Visit times follow a Wuhan noodle shop's day (assumption): breakfast 7–9 about 14%, <b>lunch 11:00–13:30 about 46%</b>, <b>dinner 17:00–19:30 about 27%</b>, the rest scattered; weekends × 1.25.</li>
+  <li>Four member types (assumption): regulars ~1–2 visits a week (15%), frequent 2–3 a month (25%), occasional ~1 a month (30%), trial once or twice (30%); about 25% stop coming at some point.</li>
+  <li>Reminder choices (assumption): ~42% WeChat only, 12% SMS only, 6% both, 40% neither; ~8% unsubscribe later.</li>
+  <li>The owner's past reminders: Tuesdays 10:30 to members away 21+ days, 10:00 on the day a birthday coupon is issued, and 16:30 on the 1st and 15th for expiring points. Lists include everyone; the red-line check decides each send.</li>
+  <li>“×1.8 chance of visiting within 7 days of a reminder” and “×1.8 while holding a birthday coupon” are simulation assumptions, not measured effects.</li></ul></div>
+</section>
+
+<section id="g-rubric">
+  <div data-lang="zh"><h2>验收标准 → 实测结果（打开本页时现场计算）</h2></div>
+  <div data-lang="en"><h2>Acceptance criteria → measured results (calculated live as this page opens)</h2></div>
+  <div class="tablebox"><table><thead><tr><th data-i="rLine"></th><th data-i="rHow"></th><th data-i="rRes"></th></tr></thead><tbody id="rubric"></tbody></table></div>
+</section>
+
+<section id="g-sop">
+  <div data-lang="zh"><h2>上线步骤（SOP）</h2>
+  <div class="tablebox"><table><thead><tr><th>阶段</th><th>做什么</th><th>谁</th><th>验收</th><th>时长</th></tr></thead><tbody>
+    <tr><td>1 准备</td><td>确认菜单价格（和 #17 共用）、积分和生日券规则、店员 PIN；起草会员说明和隐私说明</td><td>店主 + 我方</td><td>店主签字确认规则表</td><td>半天</td></tr>
+    <tr><td>2 渠道开通</td><td>微信小程序订阅消息模板申请；短信平台签名“陶仙居”和模板报备（含“回T退订”）</td><td>我方提交，店主提供营业执照</td><td>模板审核通过</td><td>2–5 个工作日</td></tr>
+    <tr><td>3 上线</td><td>桌贴二维码加“入会”字样；部署服务；导入菜单；用测试会员走通下单→入会→提醒→退订</td><td>我方</td><td>评审演示 5 步全绿</td><td>1 天</td></tr>
+    <tr><td>4 店员培训</td><td>收银台核销（报会员码 → 输金额 → 确认）；遇到顾客要退订怎么办（不用管，顾客自己一键退）</td><td>我方培训，店员 2–3 人</td><td>每人独立核销 1 单</td><td>15 分钟</td></tr>
+    <tr><td>5 运营</td><td>每周二 10:30 给 21 天没来的人发提醒（避开午市、晚市）；每月看一次复购率和留存表，导出 Excel</td><td>店主</td><td>复购率走势、红线自查 0 违规</td><td>每周 5 分钟</td></tr>
+  </tbody></table></div></div>
+  <div data-lang="en"><h2>Rollout steps (SOP)</h2>
+  <div class="tablebox"><table><thead><tr><th>Phase</th><th>What</th><th>Who</th><th>Accepted when</th><th>Time</th></tr></thead><tbody>
+    <tr><td>1 Prepare</td><td>Confirm menu prices (shared with #17), points and coupon rules, staff PIN; draft member and privacy notes</td><td>Owner + us</td><td>Owner signs the rules table</td><td>Half a day</td></tr>
+    <tr><td>2 Channels</td><td>Apply for WeChat mini-program subscription templates; register the SMS signature “陶仙居” and templates (with “Reply T to unsubscribe”)</td><td>We file; owner provides the business licence</td><td>Templates approved</td><td>2–5 working days</td></tr>
+    <tr><td>3 Go live</td><td>Add “Join” to the table QR stickers; deploy; load the menu; run order → join → reminder → unsubscribe with a test member</td><td>Us</td><td>All 5 judge-demo steps green</td><td>1 day</td></tr>
+    <tr><td>4 Train staff</td><td>Counter redemption (member code → amount → confirm); unsubscribes need no staff action — customers do it in one tap</td><td>We train 2–3 staff</td><td>Each redeems one order alone</td><td>15 minutes</td></tr>
+    <tr><td>5 Run</td><td>Tuesdays 10:30 send reminders to members away 21+ days (clear of lunch and dinner rushes); monthly review of repurchase rate and retention, export to Excel</td><td>Owner</td><td>Rate trend; red-line check 0 violations</td><td>5 minutes a week</td></tr>
+  </tbody></table></div></div>
+</section>
+
+<section id="g-cost">
+  <div data-lang="zh"><h2>运行成本（估算）</h2>
+  <ul><li>不调用 AI：积分、券、复购率、同意检查全部是普通代码，没有 AI 费用，也不会“算错一次”。</li>
+  <li>微信订阅消息：免费。短信：按常见报价约 ¥0.045 / 条（假设，以签约平台为准）。模拟数据里同意短信的在册会员 37 人，每人 7 天最多 1 条 → 每月最多约 37 × 4.3 ≈ 160 条 ≈ ¥7。</li>
+  <li>服务器：单个 Node 进程，实测内存约 70 MB（systemd MemoryCurrent），可以和 #17 点单放同一台小服务器，不用单独加机器。</li></ul></div>
+  <div data-lang="en"><h2>Running cost (estimate)</h2>
+  <ul><li>No AI calls: points, coupons, the repurchase rate and consent checks are plain code — no AI cost and no “wrong once”.</li>
+  <li>WeChat subscription messages: free. SMS: about ¥0.045 per message at common rates (assumption — depends on the provider). 37 active members agreed to SMS in the simulated data; at most one per 7 days → at most ~37 × 4.3 ≈ 160 a month ≈ ¥7.</li>
+  <li>Server: one Node process, about 70 MB of memory measured (systemd MemoryCurrent); it can share the small server that runs #17 ordering.</li></ul></div>
+</section>
+
+<section id="g-shots">
+  <div data-lang="zh"><h2>5 张关键截图（点开看大图）</h2></div>
+  <div data-lang="en"><h2>5 key screenshots (tap to enlarge)</h2></div>
+  <div class="shots" id="shots"></div>
+</section>
+
+<section id="g-code">
+  <div data-lang="zh"><h2>代码地图</h2></div>
+  <div data-lang="en"><h2>Code map</h2></div>
+  <div class="tablebox"><table><tbody>
+    <tr><td><code>lib/gate.ts</code></td><td data-i="c1"></td></tr>
+    <tr><td><code>lib/engine.ts</code></td><td data-i="c2"></td></tr>
+    <tr><td><code>lib/rules.ts</code></td><td data-i="c3"></td></tr>
+    <tr><td><code>lib/stats.ts</code></td><td data-i="c4"></td></tr>
+    <tr><td><code>lib/check.ts</code></td><td data-i="c5"></td></tr>
+    <tr><td><code>lib/sim.ts</code></td><td data-i="c6"></td></tr>
+    <tr><td><code>server.ts</code></td><td data-i="c7"></td></tr>
+    <tr><td><code>public/</code></td><td data-i="c8"></td></tr>
+    <tr><td><code>test/ · scripts/</code></td><td data-i="c9"></td></tr>
+  </tbody></table></div>
+</section>
+<footer class="foot"><a href="/" data-i="toHome"></a><a href="/judge" data-i="toJudge"></a><a href="/admin" data-i="toAdmin"></a></footer>
+</article></main>
+<script src="/common.js"></script>
+<script>
+I18N.add({
+  gTitle: ["一页说明 · 老顾客复购助手", "Guide · Regulars' Return Helper"], gShort: ["一页说明", "Guide"],
+  f1: ["下单", "Order"], f2: ["一键入会", "Join in one tap"], f3: ["自己选提醒方式", "Choose reminders"], f4: ["收到提醒 · 一键退订", "Reminder · one-tap unsubscribe"], f5: ["店主看复购率", "Owner sees the rate"],
+  rLine: ["验收标准", "Criterion"], rHow: ["怎么验", "How it's checked"], rRes: ["实测", "Measured"],
+  c1: ["红线守门：同意记录 + 唯一的发送口 + 对账", "Red line: consent log + the only way to send + reconciliation"],
+  c2: ["会员引擎：入会退会、积分先进先出与过期、生日券、结账核销、提醒", "Member engine: join/leave, FIFO points and expiry, birthday coupons, checkout redemption, reminders"],
+  c3: ["全部规则常量（页面、说明、测试都读它）", "All rule constants (pages, guide and tests read them)"],
+  c4: ["复购率、每月走势、留存表、看板数字、Excel 导出", "Repurchase rate, monthly trend, cohorts, dashboard numbers, Excel export"],
+  c5: ["独立核对：只看订单重算积分、逐单算术、生日券、第二种复购率算法", "Independent checks: points replayed from orders, per-order arithmetic, coupons, a second repurchase method"],
+  c6: ["固定种子的模拟数据（按午市晚市作息）", "Fixed-seed simulated data (lunch and dinner rushes)"],
+  c7: ["接口和页面（纯 node:http，无框架）", "API and pages (plain node:http, no framework)"],
+  c8: ["顾客手机页、店主后台、评审演示、本说明", "Phone page, dashboard, judge demo, this guide"],
+  c9: ["单元测试、验收测试（每条标准带分数）、逐页点按钮的浏览器测试、截图", "Unit tests, acceptance test (each line with its points), click-every-button browser test, screenshots"],
+  toHome: ["首页", "Home"], toJudge: ["评审演示", "Judge demo"], toAdmin: ["店主后台", "Owner dashboard"],
+  shot1: ["① 下单完成页：一键加入会员", "① Order complete: join in one tap"], shot2: ["② 会员卡：积分、生日券、提醒开关", "② Member card: points, coupon, reminder switches"], shot3: ["③ 消息：每条都能一键退订", "③ Messages: one-tap unsubscribe on each"], shot4: ["④ 店主后台：复购率和留存表", "④ Dashboard: repurchase rate and cohorts"], shot5: ["⑤ 评审演示：逐条实测", "⑤ Judge demo: each line measured"],
+  k1: ["入会和退订都一步完成（35）", "Join and unsubscribe in one step (35)"], k1h: ["手机页上实点：数点击次数；再测消息退订、短信回 T、关开关、退会", "Tapped on the real phone page and counted; plus message unsubscribe, SMS reply T, switch off, leave"], k1r: ["入会 1 下 · 退订 1 下（评审演示第 1 步现场数）", "Join 1 tap · unsubscribe 1 tap (counted live in Judge demo step 1)"],
+  k2: ["积分和券核销正确（30）", "Points and coupon redemption correct (30)"], k2h: ["手算剧本 + 边界 + 随机压力 + 线上全量，对独立重放", "Hand-worked script + edge cases + random stress + full live audit, against an independent replay"],
+  k2r: ["剧本 {a}/{b}，边界 {c}/{d}；随机 {m} 位会员 {o} 单：不一致 {x}；线上 {lm} 位：不一致 {lx}", "Script {a}/{b}, edge cases {c}/{d}; random {m} members {o} orders: {x} mismatches; live {lm} members: {lx} mismatches"],
+  k3: ["复购率统计正确（20）", "Repurchase rate correct (20)"], k3h: ["答案已知的小数据 + 两套独立算法对比", "Known-answer data + two independent methods compared"], k3r: ["小数据 {p}（应为 40.0%）；{ok}/{n} 个时间段两套算法一致；最近 30 天 {r}", "Known-answer {p} (should be 40.0%); {ok}/{n} periods identical; last 30 days {r}"],
+  k4: ["说明完整（15）", "Complete write-up (15)"], k4h: ["本页 + README + 5 张截图 + 页面上每个数字的说明", "This page + README + 5 screenshots + on-page number explanations"], k4r: ["本页 {s} 节，截图 {n} 张", "{s} sections here, {n} screenshots"],
+  k5: ["红线：未经同意不发任何消息", "Red line: no message without consent"], k5h: ["发件箱每条对同意记录；14 种绕过（评审演示第 5 步）", "Every sent message vs the consent log; 14 bypass attempts (Judge demo step 5)"], k5r: ["{m} 条消息，违规 {v} 条；拦下 {b} 次", "{m} messages, {v} violations; {b} blocked"],
+  loading: ["计算中…", "Calculating…"],
+});
+const D = pageData();
+I18N.init();
+function toc() { document.getElementById("toc").innerHTML = [...document.querySelectorAll("section[id^=g-]")].map((s) => { const h = [...s.querySelectorAll("h2")].find((x) => x.offsetParent !== null); return h ? `<a href="#${s.id}">${escHtml(h.textContent.split(/[（(:：—·]/)[0].trim())}</a>` : ""; }).join(""); }
+function shots() { document.getElementById("shots").innerHTML = (D.shots || []).map((f, i) => `<figure><img src="/shots/${f}" alt="${escHtml(t(`shot${i + 1}`))}" data-zoom="/shots/${f}" loading="lazy"><figcaption>${t(`shot${i + 1}`)}</figcaption></figure>`).join(""); }
+let R = null;
+async function rubric() {
+  const tb = document.getElementById("rubric");
+  if (!R) {
+    tb.innerHTML = `<tr><td colspan="3">${t("loading")}</td></tr>`;
+    const [a, b, f, g, r, red] = await Promise.all([api("/api/judge/scenario", {}), api("/api/judge/birthday", {}), api("/api/judge/fuzz", { n: 300, seed: 21 }), api("/api/judge/audit"), api("/api/judge/repurchase"), api("/api/judge/redline")]);
+    R = { a, b, f, g, r, red };
+  }
+  const { a, b, f, g, r, red } = R;
+  const all = [...r.rows, ...r.months];
+  const row = (k, res) => `<tr><td><b>${t(k)}</b></td><td>${t(`${k}h`)}</td><td>${res}</td></tr>`;
+  tb.innerHTML = row("k1", t("k1r"))
+    + row("k2", t("k2r", { a: a.pass, b: a.total, c: b.pass, d: b.total, m: f.members, o: f.orders, x: f.mismatches + f.problems, lm: g.members, lx: g.mismatches + g.problems }))
+    + row("k3", t("k3r", { p: pct(r.planted.engine.rate), ok: all.filter((x) => x.ok).length, n: all.length, r: pct(r.rows[1].engine.rate) }))
+    + row("k4", t("k4r", { s: document.querySelectorAll("section[id^=g-]").length, n: (D.shots || []).length }))
+    + row("k5", t("k5r", { m: red.messages, v: red.violations.length, b: red.blocked }));
+}
+toc(); shots(); rubric();
+document.addEventListener("langchange", () => { toc(); shots(); rubric(); });
+</script>
+</body>
+</html>

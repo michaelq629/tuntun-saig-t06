@@ -1,0 +1,77 @@
+{
+ "page": "/guide",
+ "lang": "en",
+ "dev": "phone",
+ "clicked": [
+  {
+   "key": "A#||What it does",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||Try it in three steps",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||Membership rules (fixed ",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||How the repurchase rate ",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||Red line: no message wit",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||Simulated data (all fict",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||Acceptance criteria → me",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||Rollout steps (SOP)",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||Running cost (estimate)",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||5 key screenshots (tap t",
+   "effect": "dom"
+  },
+  {
+   "key": "A#||Code map",
+   "effect": "dom"
+  }
+ ],
+ "noEffect": [],
+ "disabled": [],
+ "links": [
+  {
+   "href": "/",
+   "status": 200
+  },
+  {
+   "href": "/judge",
+   "status": 200
+  },
+  {
+   "href": "/admin",
+   "status": 200
+  }
+ ],
+ "errors": [],
+ "hscroll": [],
+ "extra": {
+  "lang": {
+   "changed": true,
+   "htmlLang": "zh-CN",
+   "cjk": 2397,
+   "latin": 177
+  }
+ }
+}

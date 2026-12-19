@@ -1,0 +1,81 @@
+{
+ "page": "/judge",
+ "lang": "en",
+ "dev": "phone",
+ "clicked": [
+  {
+   "key": "BUTTON#runAll||Run all steps",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-run=1|Run this step",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-run=2|Run this step",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-run=3|Run this step",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-run=4|Run this step",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-run=5|Run this step",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-q=T|T",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-q=STOP|STOP",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-q=OK|OK",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-q=stop texting me|stop texting me",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-q=td|td",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#|data-q=Y|Y",
+   "effect": "dom"
+  },
+  {
+   "key": "BUTTON#liveGo||Send this reply",
+   "effect": "request"
+  },
+  {
+   "key": "BUTTON#newCust||New customer",
+   "effect": "request"
+  }
+ ],
+ "noEffect": [],
+ "disabled": [],
+ "links": [
+  {
+   "href": "/guide?lang=en",
+   "status": 200
+  }
+ ],
+ "errors": [],
+ "hscroll": [],
+ "extra": {
+  "lang": {
+   "changed": true,
+   "htmlLang": "zh-CN",
+   "cjk": 591,
+   "latin": 121
+  }
+ }
+}
