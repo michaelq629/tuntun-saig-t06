@@ -9,6 +9,6 @@
     "qrcode": "^1.5.4"
   },
   "scripts": {
-    "test": "node --test test/checker.test.ts"
+    "test": "node --experimental-strip-types --no-warnings --test test/checker.test.ts"
   }
 }
