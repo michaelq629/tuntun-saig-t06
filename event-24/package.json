@@ -1,0 +1,24 @@
+{
+  "name": "culture-event-24",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "文化活动策划和报名助手 · Culture event planner with sign-up, reminders and a one-page wrap-up (SAIG 2026 order #24)",
+  "scripts": {
+    "start": "node server.mjs",
+    "sample": "node scripts/make-sample.mjs",
+    "test": "node --test --test-concurrency=1 \"test/*.test.mjs\"",
+    "lint": "node scripts/check-code.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "fontkit": "^2.0.4",
+    "jsqr": "^1.4.0",
+    "pdf-lib": "^1.17.1",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4"
+  },
+  "license": "MIT"
+}

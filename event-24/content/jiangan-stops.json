@@ -1,0 +1,182 @@
+{
+ "origin": "SAIG #23 story-23 kb.json (2026-12-18); every quote re-found word for word on the live page",
+ "stops": [
+  {
+   "id": "soong",
+   "nameZh": "宋庆龄汉口旧居",
+   "nameEn": "Soong Ching-ling's Hankou Residence",
+   "addressZh": "武汉市江岸区沿江大道162号（黎黄陂路口）",
+   "addressEn": "162 Yanjiang Avenue, Jiang'an District",
+   "facts": [
+    {
+     "id": "soong-02",
+     "zh": "旧居始建于1896年，最初是华俄道胜银行。",
+     "en": "The building dates from 1896 and was first the Russo-Chinese Bank.",
+     "quote": "宋庆龄居住的这栋西式古典主义建筑，始建于1896年，最先是华俄道胜银行。",
+     "isQuoteVerified": true,
+     "source": {
+      "title": "宋庆龄汉口旧居复原 当年用过的百音琴首次公开--时政--人民网",
+      "url": "http://politics.people.com.cn/n/2013/0512/c70731-21450840.html",
+      "publisher": "人民网"
+     }
+    },
+    {
+     "id": "soong-04",
+     "zh": "1926年12月至1927年7月，宋庆龄曾在此居住和工作。",
+     "en": "Soong Ching-ling lived and worked here from December 1926 to July 1927.",
+     "quote": "1926年12月至1927年7月期间，宋庆龄曾在此居住和工作。",
+     "isQuoteVerified": true,
+     "source": {
+      "title": "组图：宋庆龄武汉汉口旧居纪念馆开馆--党史频道-人民网",
+      "url": "http://dangshi.people.com.cn/n/2013/0509/c85037-21418088.html",
+      "publisher": "人民网（新华社图片稿）"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lihuangpi_lu",
+   "nameZh": "黎黄陂路",
+   "nameEn": "Lihuangpi Road",
+   "addressZh": "武汉市江岸区（原汉口俄租界区）",
+   "addressEn": "Jiang'an District (former Russian concession, Hankou)",
+   "facts": [
+    {
+     "id": "lihuangpi_lu-01",
+     "zh": "黎黄陂路建于1900年，位于江岸区原汉口俄租界区。",
+     "en": "Lihuangpi Road was built in 1900 and lies in the former Russian concession of Hankou, in Jiang'an District.",
+     "quote": "百年历史老街黎黄陂路建于1900年，位于江岸区原汉口俄租界区",
+     "isQuoteVerified": true,
+     "source": {
+      "title": "武汉一年两条街区获评国家级旅游休闲街",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202311/t20231108_2297078.shtml",
+      "publisher": "武汉市人民政府（来源：长江日报）"
+     }
+    },
+    {
+     "id": "lihuangpi_lu-06",
+     "zh": "道路两侧保留17处旧租界建筑，包括华俄道胜银行旧址、俄国巡捕房旧址、俄租界工部局旧址、基督教青年会、顺丰洋行、巴公房子、万国医院旧址等。",
+     "en": "Seventeen concession-era buildings survive along the road, including the Russo-Chinese Bank, the Russian police station, the Russian Municipal Council, the YMCA, Shunfeng company, the Pakhomov (Bagong) House and the International Hospital.",
+     "quote": "604米道路两侧保留了17处旧租界的建筑，包括华俄道胜银行旧址、俄国巡捕房旧址、俄租界工部局旧址、基督教青年会、顺丰洋行、巴公房子、万国医院旧址等",
+     "isQuoteVerified": true,
+     "source": {
+      "title": "武汉一年两条街区获评国家级旅游休闲街",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202311/t20231108_2297078.shtml",
+      "publisher": "武汉市人民政府（来源：长江日报）"
+     }
+    },
+    {
+     "id": "lihuangpi_lu-10",
+     "zh": "2023年3月，黎黄陂路历史文化街区入选文化和旅游部第二批国家级旅游休闲街区。",
+     "en": "In March 2023 the Lihuangpi Road historic district was named one of the second batch of National Tourism and Leisure Blocks by the Ministry of Culture and Tourism.",
+     "quote": "今年3月1日，文化和旅游部确定了第二批国家级旅游休闲街区，武汉市江岸区黎黄陂路历史文化街区入选",
+     "isQuoteVerified": true,
+     "source": {
+      "title": "武汉一年两条街区获评国家级旅游休闲街",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202311/t20231108_2297078.shtml",
+      "publisher": "武汉市人民政府（来源：长江日报）"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bagong",
+   "nameZh": "巴公房子",
+   "nameEn": "Bagong House",
+   "addressZh": "武汉市江岸区鄱阳街、洞庭街、兰陵路、黎黄陂路交会处",
+   "addressEn": "Where Poyang St, Dongting St, Lanling Rd and Lihuangpi Rd meet, Jiang'an District",
+   "facts": [
+    {
+     "id": "bagong-02",
+     "zh": "巴公房子由俄国茶商巴诺夫兄弟（“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫）建造，1901年始建，1910年建成。",
+     "en": "It was built by the Russian tea-merchant Banov brothers — 'Big Ba' J. K. Banov and 'Little Ba' Zino Banov (齐诺·巴诺夫) — begun in 1901 and completed in 1910.",
+     "quote": "由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造，1901年始建，1910年建成。",
+     "isQuoteVerified": true,
+     "source": {
+      "title": "巴公房子复活记 - 武汉市人民政府门户网站",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "publisher": "武汉市人民政府（转载长江日报）"
+     }
+    },
+    {
+     "id": "bagong-06",
+     "zh": "整栋楼平面呈三角形，尖角处三楼是僧侣帽形的厅室，俗称“俄国缠头尖”。",
+     "en": "The building is triangular in plan; at its pointed corner the third floor has a monk's-cap-shaped room nicknamed the 'Russian turban spire'.",
+     "quote": "最特殊的是整栋大楼呈三角形，其尖阁三楼是一僧侣帽形的厅室，被称为“俄国缠头尖”。",
+     "isQuoteVerified": true,
+     "source": {
+      "title": "巴公房子复活记 - 武汉市人民政府门户网站",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "publisher": "武汉市人民政府（转载长江日报）"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dongzhengjiao",
+   "nameZh": "汉口东正教堂",
+   "nameEn": "Hankou Orthodox Church",
+   "addressZh": "武汉市江岸区鄱阳街38号（鄱阳街与天津路交界处一带）",
+   "addressEn": "38 Poyang Street, Jiang'an District",
+   "facts": [
+    {
+     "id": "dongzhengjiao-01",
+     "zh": "江岸区文物保护单位名录登记的地址为鄱阳街38号。",
+     "en": "Jiang'an District's heritage register gives the address as No. 38 Poyang Street.",
+     "quote": "33 汉口东正教堂(俄) 1892-1895年 省级 2014年 鄱阳街38号",
+     "isQuoteVerified": true,
+     "source": {
+      "title": "江岸区文物保护单位名录",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "publisher": "江岸区人民政府"
+     }
+    },
+    {
+     "id": "dongzhengjiao-10",
+     "zh": "现为武汉中俄文化交流馆。",
+     "en": "Today it houses the Wuhan China-Russia Cultural Exchange Center.",
+     "quote": "现为武汉中俄文化交流馆",
+     "isQuoteVerified": true,
+     "source": {
+      "title": "追忆“万里茶道”上的汉口往事——文旅嘉宾点赞武汉文化遗址保护",
+      "url": "http://hbwmw.gov.cn/c/2023/10/52578.shtml",
+      "publisher": "湖北文明网"
+     }
+    }
+   ]
+  },
+  {
+   "id": "zhantianyou_guju",
+   "nameZh": "詹天佑故居",
+   "nameEn": "Zhan Tianyou's Former Residence",
+   "addressZh": "武汉市江岸区洞庭街65号（原俄租界鄂哈街9号）",
+   "addressEn": "65 Dongting Street, Hankou (formerly 9 Eha Street)",
+   "facts": [
+    {
+     "id": "zhantianyou_guju-01",
+     "zh": "故居位于汉口洞庭街65号，即原俄租界鄂哈街9号。",
+     "en": "The house is at No. 65 Dongting Street, Hankou — formerly No. 9 Oha Street in the Russian concession.",
+     "quote": "位于汉口洞庭街65号(原俄租界鄂哈街9号)",
+     "isQuoteVerified": true,
+     "source": {
+      "title": "江汉关博物馆（武汉国民政府旧址纪念馆、詹天佑故居博物馆）--武汉市文化和旅游局",
+      "url": "http://wlj.wuhan.gov.cn/zfxxgk/fdzdgknr/jgjj/zsdw/202008/t20200827_1437247.shtml",
+      "publisher": "武汉市文化和旅游局"
+     }
+    },
+    {
+     "id": "zhantianyou_guju-02",
+     "zh": "1912年詹天佑任汉粤川铁路会办兼总工程师，举家从广州迁到武汉，在鄂哈路9号买地，亲自画图设计、监督施工建起此宅。",
+     "en": "In 1912, after becoming associate director and chief engineer of the Hankou–Guangdong–Sichuan railways, Zhan moved his family from Guangzhou to Wuhan, bought a plot on Oha Road and designed and supervised the building of the house himself.",
+     "quote": "于是在当时的鄂哈路9号买了一块地，亲自画图设计，监督施工，建起了这个家",
+     "isQuoteVerified": true,
+     "source": {
+      "title": "中国铁路之父――走进武汉詹天佑故居",
+      "url": "http://cpc.people.com.cn/n1/2023/0217/c443712-32625492.html",
+      "publisher": "中国共产党新闻网（人民网）（来源：学习时报，2023-02-17）"
+     }
+    }
+   ]
+  }
+ ]
+}

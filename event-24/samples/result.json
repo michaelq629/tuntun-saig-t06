@@ -1,0 +1,26 @@
+{
+ "planChecks": "9/9",
+ "planPages": 4,
+ "posterChecks": "8/8",
+ "qr": "https://event-t04.besafr.app/s/lhp-walk",
+ "summaryPages": [
+  1,
+  1
+ ],
+ "seats": 30,
+ "peakWaitlist": 3,
+ "promoted": 1,
+ "sent": {
+  "confirm": 23,
+  "waitlist": 3,
+  "promoted": 1,
+  "t24": 23,
+  "t2": 23,
+  "thanks": 23,
+  "cancelled": 1
+ },
+ "attendance": "83%",
+ "rating": 4.4,
+ "personalAfterPurge": 0,
+ "copySource": "template"
+}
