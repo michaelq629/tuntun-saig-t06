@@ -1,0 +1,97 @@
+[
+  {
+    "title": "黎黄陂路冬日街景海报",
+    "author": "林夏",
+    "workType": "海报 Poster",
+    "aiTool": "即梦AI",
+    "aiShare": "generated",
+    "promptSummary": "冬日老街、暖色路灯、行人剪影，海报竖版",
+    "materials": [
+      { "name": "主视觉（AI 生成）", "source": "即梦AI", "licence": "ai-generated", "url": "" },
+      { "name": "标题字体 思源黑体", "source": "Adobe / Google", "licence": "own", "url": "https://github.com/adobe-fonts/source-han-sans" }
+    ],
+    "explicitLabel": "yes",
+    "implicitLabel": "yes",
+    "fileName": "poster-lhp-winter.jpg",
+    "registeredAt": "2026-12-12T02:10:00.000Z"
+  },
+  {
+    "title": "江岸文创帆布袋图案",
+    "author": "周可",
+    "workType": "文创图案 Pattern",
+    "aiTool": "通义万相",
+    "aiShare": "generated",
+    "promptSummary": "江汉关钟楼线描、蓝白配色、可平铺",
+    "materials": [
+      { "name": "钟楼线描（AI 生成）", "source": "通义万相", "licence": "ai-generated", "url": "" },
+      { "name": "纹理参考照片", "source": "网络图片", "licence": "unknown", "url": "" }
+    ],
+    "explicitLabel": "yes",
+    "implicitLabel": "no",
+    "fileName": "tote-pattern-v3.png",
+    "registeredAt": "2026-12-13T06:30:00.000Z"
+  },
+  {
+    "title": "墨以文化年终公众号头图",
+    "author": "王一凡",
+    "workType": "封面 Cover",
+    "aiTool": "豆包",
+    "aiShare": "assisted",
+    "promptSummary": "用 AI 扩展背景，人物为实拍",
+    "materials": [
+      { "name": "团队合影", "source": "墨以文化自摄", "licence": "own", "url": "" },
+      { "name": "背景扩展（AI 生成）", "source": "豆包", "licence": "ai-generated", "url": "" }
+    ],
+    "explicitLabel": "no",
+    "implicitLabel": "no",
+    "fileName": "wechat-cover-2026.jpg",
+    "registeredAt": "2026-12-15T09:00:00.000Z"
+  },
+  {
+    "title": "老街手绘地图",
+    "author": "陈默",
+    "workType": "插画 Illustration",
+    "aiTool": "",
+    "aiShare": "none",
+    "promptSummary": "",
+    "materials": [
+      { "name": "手绘原稿扫描", "source": "陈默", "licence": "own", "url": "" }
+    ],
+    "explicitLabel": "unchecked",
+    "implicitLabel": "unchecked",
+    "fileName": "old-street-map.png",
+    "registeredAt": "2026-12-16T03:20:00.000Z"
+  },
+  {
+    "title": "汉口里夜市活动插画",
+    "author": "林夏",
+    "workType": "插画 Illustration",
+    "aiTool": "Midjourney",
+    "aiShare": "generated",
+    "promptSummary": "夜市灯笼、热气、俯视角，扁平插画风",
+    "materials": [
+      { "name": "主插画（AI 生成）", "source": "Midjourney", "licence": "ai-generated", "url": "" },
+      { "name": "灯笼图标", "source": "iconfont 用户 xiaoyu", "licence": "cc-by", "url": "https://www.iconfont.cn/" }
+    ],
+    "explicitLabel": "no",
+    "implicitLabel": "yes",
+    "fileName": "night-market.webp",
+    "registeredAt": "2026-12-17T11:45:00.000Z"
+  },
+  {
+    "title": "冬日暖阳摄影展邀请函",
+    "author": "周可",
+    "workType": "海报 Poster",
+    "aiTool": "",
+    "aiShare": "none",
+    "promptSummary": "",
+    "materials": [
+      { "name": "展览照片 12 张", "source": "摄影师 李然（授权）", "licence": "commercial", "url": "" },
+      { "name": "背景纹理", "source": "Unsplash", "licence": "cc0", "url": "https://unsplash.com/license" }
+    ],
+    "explicitLabel": "unchecked",
+    "implicitLabel": "unchecked",
+    "fileName": "photo-show-invite.jpg",
+    "registeredAt": "2026-12-18T01:00:00.000Z"
+  }
+]

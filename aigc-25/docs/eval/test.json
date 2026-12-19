@@ -1,0 +1,78 @@
+{
+  "folder": "eval/test",
+  "images": 120,
+  "explicitCorrect": 118,
+  "explicitAccuracy": 0.9833,
+  "falsePositives": 0,
+  "falseNegatives": 2,
+  "implicitCorrect": 120,
+  "averageMs": 922,
+  "byKind": {
+    "cornerText": {
+      "total": 14,
+      "correct": 14
+    },
+    "clean": {
+      "total": 23,
+      "correct": 23
+    },
+    "tiled": {
+      "total": 4,
+      "correct": 3
+    },
+    "poster": {
+      "total": 10,
+      "correct": 10
+    },
+    "platform": {
+      "total": 13,
+      "correct": 12
+    },
+    "signature": {
+      "total": 18,
+      "correct": 18
+    },
+    "hardNegative": {
+      "total": 9,
+      "correct": 9
+    },
+    "cornerBadge": {
+      "total": 15,
+      "correct": 15
+    },
+    "banner": {
+      "total": 10,
+      "correct": 10
+    },
+    "english": {
+      "total": 4,
+      "correct": 4
+    }
+  },
+  "misses": [
+    {
+      "fileName": "test-083.jpg",
+      "kind": "platform",
+      "expectedExplicit": true,
+      "gotExplicit": false,
+      "explicitCorrect": false,
+      "implicitCorrect": true,
+      "labelText": "即梦AI",
+      "readText": "1310",
+      "matched": null,
+      "elapsedMs": 1312
+    },
+    {
+      "fileName": "test-099.png",
+      "kind": "tiled",
+      "expectedExplicit": true,
+      "gotExplicit": false,
+      "explicitCorrect": false,
+      "implicitCorrect": true,
+      "labelText": "AI生成内容",
+      "readText": "000",
+      "matched": null,
+      "elapsedMs": 1931
+    }
+  ]
+}

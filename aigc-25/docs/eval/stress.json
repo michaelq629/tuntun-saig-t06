@@ -1,0 +1,90 @@
+{
+  "folder": "eval/stress",
+  "images": 60,
+  "explicitCorrect": 57,
+  "explicitAccuracy": 0.95,
+  "falsePositives": 0,
+  "falseNegatives": 3,
+  "implicitCorrect": 60,
+  "averageMs": 2781,
+  "byKind": {
+    "platform": {
+      "total": 6,
+      "correct": 6
+    },
+    "signature": {
+      "total": 13,
+      "correct": 13
+    },
+    "cornerText": {
+      "total": 7,
+      "correct": 6
+    },
+    "banner": {
+      "total": 3,
+      "correct": 3
+    },
+    "hardNegative": {
+      "total": 5,
+      "correct": 5
+    },
+    "poster": {
+      "total": 6,
+      "correct": 6
+    },
+    "english": {
+      "total": 5,
+      "correct": 4
+    },
+    "cornerBadge": {
+      "total": 4,
+      "correct": 4
+    },
+    "tiled": {
+      "total": 5,
+      "correct": 4
+    },
+    "clean": {
+      "total": 6,
+      "correct": 6
+    }
+  },
+  "misses": [
+    {
+      "fileName": "stress-029.jpg",
+      "kind": "english",
+      "expectedExplicit": true,
+      "gotExplicit": false,
+      "explicitCorrect": false,
+      "implicitCorrect": true,
+      "labelText": "Made with AI",
+      "readText": "",
+      "matched": null,
+      "elapsedMs": 2765
+    },
+    {
+      "fileName": "stress-043.jpg",
+      "kind": "tiled",
+      "expectedExplicit": true,
+      "gotExplicit": false,
+      "explicitCorrect": false,
+      "implicitCorrect": true,
+      "labelText": "AI生成",
+      "readText": "",
+      "matched": null,
+      "elapsedMs": 4713
+    },
+    {
+      "fileName": "stress-057.jpg",
+      "kind": "cornerText",
+      "expectedExplicit": true,
+      "gotExplicit": false,
+      "explicitCorrect": false,
+      "implicitCorrect": true,
+      "labelText": "AIGC",
+      "readText": "'s",
+      "matched": null,
+      "elapsedMs": 2460
+    }
+  ]
+}

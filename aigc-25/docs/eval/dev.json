@@ -1,0 +1,90 @@
+{
+  "folder": "eval/dev",
+  "images": 140,
+  "explicitCorrect": 137,
+  "explicitAccuracy": 0.9786,
+  "falsePositives": 0,
+  "falseNegatives": 3,
+  "implicitCorrect": 140,
+  "averageMs": 1476,
+  "byKind": {
+    "platform": {
+      "total": 21,
+      "correct": 21
+    },
+    "hardNegative": {
+      "total": 13,
+      "correct": 13
+    },
+    "clean": {
+      "total": 22,
+      "correct": 22
+    },
+    "cornerBadge": {
+      "total": 12,
+      "correct": 12
+    },
+    "cornerText": {
+      "total": 19,
+      "correct": 17
+    },
+    "banner": {
+      "total": 6,
+      "correct": 6
+    },
+    "poster": {
+      "total": 17,
+      "correct": 17
+    },
+    "tiled": {
+      "total": 7,
+      "correct": 7
+    },
+    "signature": {
+      "total": 18,
+      "correct": 18
+    },
+    "english": {
+      "total": 5,
+      "correct": 4
+    }
+  },
+  "misses": [
+    {
+      "fileName": "dev-023.jpg",
+      "kind": "english",
+      "expectedExplicit": true,
+      "gotExplicit": false,
+      "explicitCorrect": false,
+      "implicitCorrect": true,
+      "labelText": "Created with AI",
+      "readText": "Creaied",
+      "matched": null,
+      "elapsedMs": 980
+    },
+    {
+      "fileName": "dev-063.jpg",
+      "kind": "cornerText",
+      "expectedExplicit": true,
+      "gotExplicit": false,
+      "explicitCorrect": false,
+      "implicitCorrect": true,
+      "labelText": "内容由AI生成",
+      "readText": "内客由",
+      "matched": null,
+      "elapsedMs": 2853
+    },
+    {
+      "fileName": "dev-081.jpg",
+      "kind": "cornerText",
+      "expectedExplicit": true,
+      "gotExplicit": false,
+      "explicitCorrect": false,
+      "implicitCorrect": true,
+      "labelText": "AI合成",
+      "readText": "",
+      "matched": null,
+      "elapsedMs": 3070
+    }
+  ]
+}

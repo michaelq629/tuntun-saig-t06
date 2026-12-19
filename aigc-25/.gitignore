@@ -1,0 +1,11 @@
+node_modules/
+models/
+cache/
+/eval/
+.tmp/
+data/register.json
+data/register.json.tmp
+.env
+*.log
+.DS_Store
+._*

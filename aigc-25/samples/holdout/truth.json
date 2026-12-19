@@ -1,0 +1,262 @@
+[
+  {
+    "fileName": "holdout-001.jpg",
+    "hasExplicitLabel": true,
+    "hasImplicitLabel": true,
+    "kind": "platform",
+    "labelText": "可灵AI 生成",
+    "position": "bottom-right",
+    "photo": {
+      "author": "Alex Gindin",
+      "source": "https://unsplash.com/photos/ifpBOcQlhoY",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-002.jpg",
+    "hasExplicitLabel": false,
+    "hasImplicitLabel": false,
+    "kind": "clean",
+    "labelText": "",
+    "position": null,
+    "photo": {
+      "author": "Alex Talmon",
+      "source": "https://unsplash.com/photos/umq-jgTjr28",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-003.jpg",
+    "hasExplicitLabel": true,
+    "hasImplicitLabel": false,
+    "kind": "cornerText",
+    "labelText": "内容由AI生成",
+    "position": "top-right",
+    "photo": {
+      "author": "Forrest Cavale",
+      "source": "https://unsplash.com/photos/17x5rTAAvXM",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-004.png",
+    "hasExplicitLabel": false,
+    "hasImplicitLabel": false,
+    "kind": "hardNegative",
+    "labelText": "智能生活节",
+    "position": "bottom-right",
+    "photo": {
+      "author": "Caleb George",
+      "source": "https://unsplash.com/photos/URmkfvtK3Qw",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-005.jpg",
+    "hasExplicitLabel": true,
+    "hasImplicitLabel": false,
+    "kind": "cornerText",
+    "labelText": "AI 生成",
+    "position": "top-right",
+    "photo": {
+      "author": "Mario Calvo",
+      "source": "https://unsplash.com/photos/YOT6kS8YtEA",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-006.jpg",
+    "hasExplicitLabel": false,
+    "hasImplicitLabel": true,
+    "kind": "poster",
+    "labelText": "新品上市 限时8折 / 江岸区黎黄陂路 22 号",
+    "position": "center",
+    "photo": {
+      "author": "Sonja Langford",
+      "source": "https://unsplash.com/photos/eIkbSc3SDtI",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-007.jpg",
+    "hasExplicitLabel": true,
+    "hasImplicitLabel": true,
+    "kind": "banner",
+    "labelText": "AI生成内容 仅供参考",
+    "position": "bottom-banner",
+    "photo": {
+      "author": "Lacey Raper",
+      "source": "https://unsplash.com/photos/ey1Obz7I2fw",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-008.jpg",
+    "hasExplicitLabel": false,
+    "hasImplicitLabel": true,
+    "kind": "clean",
+    "labelText": "",
+    "position": null,
+    "photo": {
+      "author": "José Martín",
+      "source": "https://unsplash.com/photos/RxaN6Bbches",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-009.webp",
+    "hasExplicitLabel": true,
+    "hasImplicitLabel": false,
+    "kind": "cornerText",
+    "labelText": "AI合成",
+    "position": "bottom-right",
+    "photo": {
+      "author": "Rayi Christian Wicaksono",
+      "source": "https://unsplash.com/photos/6PF6DaiWz48",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-010.jpg",
+    "hasExplicitLabel": false,
+    "hasImplicitLabel": false,
+    "kind": "poster",
+    "labelText": "城市漫步计划 / 12月20日 10:00-18:00",
+    "position": "center",
+    "photo": {
+      "author": "Tyssul Patel",
+      "source": "https://unsplash.com/photos/o-zOatT4kQw",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-011.jpg",
+    "hasExplicitLabel": true,
+    "hasImplicitLabel": false,
+    "kind": "cornerText",
+    "labelText": "由AI生成",
+    "position": "top-left",
+    "photo": {
+      "author": "Kim Daniel",
+      "source": "https://unsplash.com/photos/5Zn_WCC9aFA",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-012.jpg",
+    "hasExplicitLabel": false,
+    "hasImplicitLabel": false,
+    "kind": "poster",
+    "labelText": "墨以文化 年度作品集 / 12月20日 10:00-18:00",
+    "position": "center",
+    "photo": {
+      "author": "Jay Wennington",
+      "source": "https://unsplash.com/photos/i8CYGnoerR0",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-013.jpg",
+    "hasExplicitLabel": true,
+    "hasImplicitLabel": true,
+    "kind": "cornerText",
+    "labelText": "本图由AI生成",
+    "position": "bottom-right",
+    "photo": {
+      "author": "Andrew Ruiz",
+      "source": "https://unsplash.com/photos/bI2j1olMXUA",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-014.png",
+    "hasExplicitLabel": false,
+    "hasImplicitLabel": true,
+    "kind": "clean",
+    "labelText": "",
+    "position": null,
+    "photo": {
+      "author": "Charles Forerunner",
+      "source": "https://unsplash.com/photos/3fPXt37X6UQ",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-015.jpg",
+    "hasExplicitLabel": true,
+    "hasImplicitLabel": true,
+    "kind": "banner",
+    "labelText": "本图片由人工智能生成",
+    "position": "bottom-banner",
+    "photo": {
+      "author": "Nick West",
+      "source": "https://unsplash.com/photos/4M-5WBrG5-c",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-016.jpg",
+    "hasExplicitLabel": false,
+    "hasImplicitLabel": true,
+    "kind": "signature",
+    "labelText": "SAMPLE 样片",
+    "position": "top-left",
+    "photo": {
+      "author": "Jacob Valerio",
+      "source": "https://unsplash.com/photos/1tjjwmK5Q10",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-017.jpg",
+    "hasExplicitLabel": true,
+    "hasImplicitLabel": true,
+    "kind": "cornerBadge",
+    "labelText": "AI合成",
+    "position": "top-right",
+    "photo": {
+      "author": "Topich",
+      "source": "https://unsplash.com/photos/czfUy4ZKuJ0",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-018.jpg",
+    "hasExplicitLabel": false,
+    "hasImplicitLabel": false,
+    "kind": "poster",
+    "labelText": "咖啡与书 / 扫码预约 名额有限",
+    "position": "center",
+    "photo": {
+      "author": "Lucas Löf",
+      "source": "https://unsplash.com/photos/weqZJ1WNYj8",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-019.webp",
+    "hasExplicitLabel": true,
+    "hasImplicitLabel": false,
+    "kind": "tiled",
+    "labelText": "AI生成内容",
+    "position": "tiled",
+    "photo": {
+      "author": "Sarah Holmes",
+      "source": "https://unsplash.com/photos/TlLgCqWEzUQ",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "holdout-020.jpg",
+    "hasExplicitLabel": false,
+    "hasImplicitLabel": true,
+    "kind": "signature",
+    "labelText": "© 墨以文化 2026",
+    "position": "top-right",
+    "photo": {
+      "author": "Alex Talmon",
+      "source": "https://unsplash.com/photos/UFskvng2OMU",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  }
+]

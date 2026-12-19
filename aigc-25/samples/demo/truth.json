@@ -1,0 +1,80 @@
+[
+  {
+    "fileName": "demo-001.jpg",
+    "hasExplicitLabel": true,
+    "hasImplicitLabel": true,
+    "kind": "platform",
+    "labelText": "通义万相 AI生成",
+    "position": "bottom-right",
+    "photo": {
+      "author": "Jonas Lavoie-Levesque",
+      "source": "https://unsplash.com/photos/XnuFhviCGio",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "demo-002.jpg",
+    "hasExplicitLabel": false,
+    "hasImplicitLabel": false,
+    "kind": "clean",
+    "labelText": "",
+    "position": null,
+    "photo": {
+      "author": "Sunset Girl",
+      "source": "https://unsplash.com/photos/FjAD28N8-IQ",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "demo-003.jpg",
+    "hasExplicitLabel": true,
+    "hasImplicitLabel": false,
+    "kind": "cornerBadge",
+    "labelText": "内容由AI生成",
+    "position": "top-left",
+    "photo": {
+      "author": "Loudge",
+      "source": "https://unsplash.com/photos/VfIYjO8P_24",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "demo-004.png",
+    "hasExplicitLabel": false,
+    "hasImplicitLabel": false,
+    "kind": "hardNegative",
+    "labelText": "AI 创新论坛 报名中",
+    "position": "center",
+    "photo": {
+      "author": "Cole Patrick",
+      "source": "https://unsplash.com/photos/H28ODcp4EUk",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "demo-005.jpg",
+    "hasExplicitLabel": false,
+    "hasImplicitLabel": true,
+    "kind": "signature",
+    "labelText": "SAMPLE 样片",
+    "position": "top-left",
+    "photo": {
+      "author": "Kelley Bozarth",
+      "source": "https://unsplash.com/photos/n6vS3xlnsCc",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  },
+  {
+    "fileName": "demo-006.jpg",
+    "hasExplicitLabel": true,
+    "hasImplicitLabel": true,
+    "kind": "banner",
+    "labelText": "该图片为AI生成合成内容",
+    "position": "bottom-banner",
+    "photo": {
+      "author": "Ariana Prestes",
+      "source": "https://unsplash.com/photos/RwNd3xQhjNs",
+      "licence": "Unsplash License via Lorem Picsum"
+    }
+  }
+]

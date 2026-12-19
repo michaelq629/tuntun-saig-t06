@@ -1,0 +1,49 @@
+{
+  "folder": "samples/holdout",
+  "images": 20,
+  "explicitCorrect": 20,
+  "explicitAccuracy": 1,
+  "falsePositives": 0,
+  "falseNegatives": 0,
+  "implicitCorrect": 20,
+  "averageMs": 1011,
+  "byKind": {
+    "platform": {
+      "total": 1,
+      "correct": 1
+    },
+    "clean": {
+      "total": 3,
+      "correct": 3
+    },
+    "cornerText": {
+      "total": 5,
+      "correct": 5
+    },
+    "hardNegative": {
+      "total": 1,
+      "correct": 1
+    },
+    "poster": {
+      "total": 4,
+      "correct": 4
+    },
+    "banner": {
+      "total": 2,
+      "correct": 2
+    },
+    "signature": {
+      "total": 2,
+      "correct": 2
+    },
+    "cornerBadge": {
+      "total": 1,
+      "correct": 1
+    },
+    "tiled": {
+      "total": 1,
+      "correct": 1
+    }
+  },
+  "misses": []
+}

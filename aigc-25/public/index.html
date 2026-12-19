@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI 标识自查 · AIGC Label Check</title>
+  <meta name="description" content="检查图片的 AI 显式标识，写入和读取国标隐式标识，登记作品素材来源。">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="AI 标识自查">
+        <img src="/favicon.svg" alt="" width="28" height="28">
+        <span data-i18n="brand">AI 标识自查</span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="sections">
+        <button class="tab" role="tab" data-tab="check" aria-selected="true" data-i18n="tabCheck">检查图片</button>
+        <button class="tab" role="tab" data-tab="label" aria-selected="false" data-i18n="tabLabel">加标识</button>
+        <button class="tab" role="tab" data-tab="register" aria-selected="false" data-i18n="tabRegister">登记表</button>
+      </nav>
+      <div class="top-actions">
+        <button class="btn-text" id="tourButton" data-i18n="tour">演示教程</button>
+        <button class="btn-text" id="judgeButton" data-i18n="judge">评审演示</button>
+        <button class="btn-lang" id="langButton" data-i18n="langSwitch" data-i18n-title="langSwitchTip">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="view" id="view-check" data-view="check">
+      <div class="intro">
+        <h1 data-i18n="checkTitle">这张图加了 AI 标识吗？</h1>
+        <p class="lead" data-i18n="checkLead"></p>
+      </div>
+      <div class="drop" id="dropZone">
+        <svg class="drop-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="17" cy="20" r="3.5" fill="currentColor"/><path d="M8 34l10-9 7 6 6-5 9 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        <p class="drop-title" data-i18n="dropTitle">把图片拖到这里</p>
+        <button class="btn-primary" id="chooseButton" data-i18n="chooseImages">选择图片检查</button>
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" multiple hidden>
+        <p class="hint" data-i18n="dropHint"></p>
+        <button class="btn-text" id="sampleButton" data-i18n="trySamples">用 6 张示例图试试</button>
+      </div>
+      <div class="progress" id="checkProgress" hidden><span class="spinner" aria-hidden="true"></span><span id="checkProgressText"></span></div>
+      <div class="tiles" id="checkTiles" hidden></div>
+      <div class="results" id="checkResults" aria-live="polite"></div>
+      <div class="row-actions" id="checkActions" hidden>
+        <button class="btn-secondary" id="exportChecksButton" data-i18n="exportChecks">导出检查结果 CSV</button>
+        <button class="btn-text" id="clearButton" data-i18n="clearResults">清空结果</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-label" data-view="label" hidden>
+      <div class="intro">
+        <h1 data-i18n="labelTitle">给自己的作品加上两种标识</h1>
+        <p class="lead" data-i18n="labelLead"></p>
+      </div>
+      <div class="label-layout">
+        <div class="label-image card" id="labelImageCard">
+          <div class="empty" id="labelEmpty">
+            <p data-i18n="labelEmpty">先选一张你自己的作品。</p>
+            <button class="btn-secondary" id="labelChooseButton" data-i18n="chooseOne">选择一张图片</button>
+          </div>
+          <div id="labelPreview" hidden>
+            <img id="labelPreviewImage" alt="">
+            <div class="preview-meta"><span id="labelPreviewName"></span><button class="btn-text" id="labelChangeButton" data-i18n="changeImage">换一张</button></div>
+          </div>
+          <input type="file" id="labelFileInput" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <form class="label-form card" id="labelForm">
+          <label class="check-row"><input type="checkbox" id="optExplicit" checked><span><strong data-i18n="optExplicit"></strong><small data-i18n="optExplicitHelp"></small></span></label>
+          <label class="check-row"><input type="checkbox" id="optImplicit" checked><span><strong data-i18n="optImplicit"></strong><small data-i18n="optImplicitHelp"></small></span></label>
+          <div class="field">
+            <label for="producerInput" data-i18n="producer"></label>
+            <input id="producerInput" type="text" value="江岸区墨以文化" maxlength="128" autocomplete="organization">
+            <small data-i18n="producerHelp"></small>
+          </div>
+          <details class="more">
+            <summary data-i18n="moreOptions">更多选项</summary>
+            <div class="field"><label for="labelTextSelect" data-i18n="labelText"></label><select id="labelTextSelect"><option>AI生成</option><option>由AI生成</option><option>AI生成内容</option></select></div>
+            <div class="field"><label for="cornerSelect" data-i18n="corner"></label><select id="cornerSelect"></select></div>
+            <div class="field"><label for="produceIdInput" data-i18n="produceId"></label><input id="produceIdInput" type="text" maxlength="128"><small data-i18n="produceIdHelp"></small></div>
+            <div class="field"><label for="propagatorInput" data-i18n="propagator"></label><input id="propagatorInput" type="text" maxlength="128"><small data-i18n="propagatorHelp"></small></div>
+            <div class="field"><label for="propagateIdInput" data-i18n="propagateId"></label><input id="propagateIdInput" type="text" maxlength="128"></div>
+            <div class="field"><label for="labelKindSelect" data-i18n="labelKind"></label><select id="labelKindSelect"></select></div>
+          </details>
+          <button class="btn-primary" type="submit" id="labelRunButton" data-i18n="runLabel" disabled>加标识并读回</button>
+          <p class="red-line" data-i18n="redLine"></p>
+        </form>
+      </div>
+      <div class="progress" id="labelProgress" hidden><span class="spinner" aria-hidden="true"></span><span data-i18n="labelling"></span></div>
+      <div id="labelResult"></div>
+    </section>
+
+    <section class="view wide" id="view-register" data-view="register" hidden>
+      <div class="intro">
+        <h1 data-i18n="registerTitle">作品登记表</h1>
+        <p class="lead" data-i18n="registerLead"></p>
+      </div>
+      <div class="tiles" id="registerTiles"></div>
+      <div class="toolbar">
+        <div class="segmented" role="group" id="statusFilter">
+          <button data-status="all" aria-pressed="true" data-i18n="filterAll">全部</button>
+          <button data-status="todo" aria-pressed="false" data-i18n="filterTodo">待处理</button>
+          <button data-status="ready" aria-pressed="false" data-i18n="filterReady">可发布</button>
+        </div>
+        <select id="shareFilter" aria-label="AI share"></select>
+        <input id="searchInput" type="search" data-i18n-placeholder="search">
+        <div class="toolbar-actions">
+          <a class="btn-secondary" id="exportXlsxLink" href="/api/export.xlsx" data-i18n="exportXlsx">导出 Excel</a>
+          <a class="btn-secondary" id="exportCsvLink" href="/api/export.csv" data-i18n="exportCsv">导出 CSV</a>
+          <button class="btn-primary" id="newWorkButton" data-i18n="newWork">登记新作品</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="works">
+          <thead><tr>
+            <th data-i18n="colId"></th><th data-i18n="colTitle"></th><th data-i18n="colAuthor"></th><th data-i18n="colShare"></th>
+            <th data-i18n="colExplicit"></th><th data-i18n="colImplicit"></th><th class="num" data-i18n="colMaterials"></th><th data-i18n="colTodo"></th>
+          </tr></thead>
+          <tbody id="worksBody"></tbody>
+        </table>
+      </div>
+      <details class="more">
+        <summary data-i18n="moreOptions">更多选项</summary>
+        <button class="btn-secondary" id="resetButton" data-i18n="resetDemo">恢复示例数据</button>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a href="/guide" data-i18n="guide">使用说明</a>
+    <span>·</span>
+    <span>江岸区墨以文化 · SAIG 2026 #25</span>
+  </footer>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <h2 id="sheetTitle"></h2>
+        <button class="btn-close" id="sheetClose" aria-label="Close">×</button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </div>
+
+  <div class="tour" id="tour" hidden>
+    <div class="tour-ring" id="tourRing"></div>
+    <div class="tour-bubble" id="tourBubble" role="dialog" aria-live="polite">
+      <h3 id="tourTitle"></h3>
+      <p id="tourBody"></p>
+      <div class="tour-actions">
+        <button class="btn-text" id="tourSkip"></button>
+        <span class="spacer"></span>
+        <button class="btn-secondary" id="tourPrev"></button>
+        <button class="btn-primary" id="tourNext"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
