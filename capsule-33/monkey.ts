@@ -8,7 +8,7 @@ type L = "zh" | "en";
 const BASE = process.env.BASE ?? "https://capsule-t06.besafr.app";
 const langs = (process.argv[2] ? [process.argv[2]] : ["zh", "en"]) as L[];
 const N = Number(process.argv[3] ?? 300);
-const CHROME = process.env.CHROME ?? "/home/michael/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell";
+const CHROME = process.env.CHROME ?? `${process.env.HOME}/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell`;
 let seed = Number(process.env.SEED ?? 33);
 const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
 const pick = <T>(xs: T[]) => xs[Math.floor(rnd() * xs.length)];

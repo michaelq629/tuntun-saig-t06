@@ -1,6 +1,5 @@
 import { sealSvg } from "./art.ts";
 import { sha256, type Card } from "./store.ts";
-import { numbers } from "./sop.ts";
 
 // Server-rendered card page: what opens when someone taps the NFC card. Works without JavaScript;
 // JS is only used for the owner's controls (public toggle, write to NFC, copy, delete).
@@ -16,8 +15,6 @@ const T = {
     opens: "开启",
     no: "No.",
     lockedTitle: "一封写给十年后的信",
-    numsTitle: "这些数字是什么意思？",
-    numsAll: "全部数字说明、成本测算和活动 SOP →",
     privateNote: "这封信已封存",
     pinLabel: "开启密码：4–8 位数字（连续输错 5 次会锁定 15 分钟）",
     open: "开启",
@@ -67,8 +64,6 @@ const T = {
     opens: "Opens",
     no: "No.",
     lockedTitle: "A letter to ten years from now",
-    numsTitle: "What do these numbers mean?",
-    numsAll: "All numbers, cost estimate and the event SOP →",
     privateNote: "This letter is sealed",
     pinLabel: "PIN: 4–8 digits (5 wrong tries lock it for 15 minutes)",
     open: "Open",
@@ -145,7 +140,7 @@ export function langBar(lang: L, here: string): string {
 }
 
 export function footer(lang: L): string {
-  return `<footer class="small"><a href="/?lang=${lang}" id="writeOwn">${T[lang].writeOwn}</a> · <a href="/sop?lang=${lang}" id="sopLink">${lang === "zh" ? "活动执行 SOP" : "Event SOP"}</a> · <a href="/?lang=${lang}&tour=1" id="tourLink">${lang === "zh" ? "演示教程" : "Show me how"}</a><br>${T[lang].footer}</footer>`;
+  return `<footer class="small"><a href="/?lang=${lang}" id="writeOwn">${T[lang].writeOwn}</a> · <a href="/sop?lang=${lang}" id="sopLink">${lang === "zh" ? "活动执行 SOP" : "Event SOP"}</a><br>${T[lang].footer}</footer>`;
 }
 
 export function page(lang: L, title: string, body: string): string {
@@ -153,15 +148,9 @@ export function page(lang: L, title: string, body: string): string {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f2eadc"><title>${esc(title)}</title>
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/mark.css"></head><body>${body}</body></html>`;
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/mark.css?v=1219"></head><body>${body}</body></html>`;
 }
 
-/** Rule 10: the numbers on this page, explained on the page. */
-function numsBox(lang: L, keys: string[]): string {
-  const t = T[lang];
-  const items = numbers(lang).filter((x) => keys.some((k) => x.n.includes(k)));
-  return `<details class="panel" id="nums"><summary style="cursor:pointer;font-weight:600">${t.numsTitle}</summary><ul class="hint" style="padding-left:18px;margin:8px 0">${items.map((x) => `<li><b>${esc(x.n)}</b>：${esc(x.what)}</li>`).join("")}</ul><a href="/sop?lang=${lang}#numbers" id="numsAll">${t.numsAll}</a></details>`;
-}
 
 export function renderCard(card: Card, o: { owner: boolean; url: string; lang: L; fresh?: boolean }): string {
   const lang = o.lang;
@@ -232,12 +221,11 @@ ${owner}
 <div class="col-b stack">
 <article class="paper"><div class="letter" lang="${card.lang === "zh" ? "zh-CN" : "en"}">${paras}</div>
 <div class="sign">${esc(card.name || "")}${card.name ? "<br>" : ""}<small>${d(card.createdAt)} · ${t.writtenAt}</small><small>${t.daysLeft(days)}</small><small>${[card.ownRatio ? t.ownWords(Math.round(card.ownRatio * 100)) : "", card.durationSec ? t.took(card.durationSec) : ""].filter(Boolean).join(" · ")}</small>${sealSvg(60, "g")}</div></article>
-${numsBox(lang, ["10", "%", "No.", "PIN", "3:00", "600"])}
 </div>
 </div>
 ${footer(lang)}
 </main>
-<script src="/tour.js"></script>
+<script src="/tour.js?v=1219"></script>
 <script>
 (() => {
   let s = null;
@@ -266,7 +254,6 @@ ${face(card, t.lockedTitle, lang)}
     <button class="btn block" id="unlock">${t.open}</button>
   </form>
 </section>
-${numsBox(lang, ["10", "PIN", "No."])}
 ${footer(lang)}
 </main>`;
   return page(lang, `Mark印 · ${t.lockedTitle}`, body);

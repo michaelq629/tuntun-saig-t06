@@ -195,7 +195,7 @@ export function parseJson<T>(text: string): T {
 
 // ---- Claude Opus via the local Claude CLI: the letter drafter (demo/test runs). Grok stays the fallback. ----
 export const DRAFTER = process.env.CAPSULE_DRAFTER === "grok" ? "grok" : "claude";
-const claudeBin = () => process.env.CAPSULE_CLAUDE_BIN ?? "/home/michael/.local/bin/claude"; // read per call (tests swap it)
+const claudeBin = () => process.env.CAPSULE_CLAUDE_BIN ?? `${process.env.HOME}/.local/bin/claude`; // read per call (tests swap it)
 export const CLAUDE_MODEL = process.env.CAPSULE_CLAUDE_MODEL ?? "claude-opus-5-5";
 
 /** One-shot `claude -p` (no shell: the prompt is a single argv entry). Runs in a temp dir so no project context loads. */

@@ -15,7 +15,7 @@ const other = (l: L): L => (l === "zh" ? "en" : "zh");
 const X = {
   zh: {
     h1: "不知道给十年后的自己写什么？", switchTo: "EN", early: "差不多了，直接写信", turnErr: "网络有点慢，没收到回复。", retry: "重试",
-    q2: "现在最让你在意", inputPh: "用你自己的话说…", edit: "✎ 修改", done: "✓ 改好了", aiTag: "AI 插画 · 来自你的故事", artTag: "Mark印 插画",
+    q2: "现在让你在意", inputPh: "用你自己的话写…", edit: "✎ 修改", done: "✓ 改好了", aiTag: "AI 插画 · 来自你的故事", artTag: "Mark印 插画",
     meter: "原话占", draftErr: "网络有点慢，信还没写好。", expired: "草稿已过期，请重新开始", saveFail: "保存失败，请检查网络后重试",
     yourCard: "你的卡片", privateOn: "🔒 仅自己可见", publicOn: "🌐 已公开", confirmPublic: "公开后，任何拿到链接", nfcDone: "已写入 NFC 卡 ✓",
     nfcNo: "此浏览器不支持网页写入 NFC", nfcFail: "写入失败", copied: "已复制", sealed: "这封信已封存", wrongPin: "密码不对，再试一次。",
@@ -29,7 +29,7 @@ const X = {
   },
   en: {
     h1: "Not sure what to write to yourself in ten years?", switchTo: "中文", early: "That's enough, write my letter", turnErr: "The network is slow, no reply yet.", retry: "Retry",
-    q2: "What matters most to you right now", inputPh: "In your own words…", edit: "✎ Edit", done: "✓ Done", aiTag: "AI illustration · from your story", artTag: "Mark印 illustration",
+    q2: "What matters to you right now", inputPh: "In your own words…", edit: "✎ Edit", done: "✓ Done", aiTag: "AI illustration · from your story", artTag: "Mark印 illustration",
     meter: "your words", draftErr: "The network is slow, the letter isn't ready yet.", expired: "Draft expired, please start again", saveFail: "Couldn't save. Check the network and try again.",
     yourCard: "Your card", privateOn: "🔒 Only me", publicOn: "🌐 Public", confirmPublic: "Anyone with the link or the card", nfcDone: "Written to the NFC card ✓",
     nfcNo: "This browser can't write NFC", nfcFail: "Couldn't write.", copied: "Copied", sealed: "This letter is sealed", wrongPin: "Wrong PIN, try again.",
@@ -162,7 +162,7 @@ async function chatInView(p: Page, what: string) {
 const dataDir = mkdtempSync(join(tmpdir(), "capsule-buttons-"));
 const srv = await start({ port: 0, dataDir, offline: true, quiet: true });
 const B = `http://127.0.0.1:${srv.port}`;
-const CHROME = process.env.CHROME ?? "/home/michael/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell";
+const CHROME = process.env.CHROME ?? `${process.env.HOME}/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell`;
 const browser: Browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ["--disable-gpu"] });
 const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true };
 
@@ -215,11 +215,6 @@ for (const lang of ["zh", "en"] as L[]) {
   await step(`language switch button "${o.switchTo}" (back)`, async () => {
     await p.click("#lang");
     return waitText(p, "h1", x.h1);
-  });
-  await step(`numbers panel "${x.numsTitle}"`, async () => {
-    await p.click("#numsIntro summary");
-    await waitText(p, "#numsIntro li", "3:00");
-    return `${await p.locator("#numsIntro li").count()} numbers explained`;
   });
   await step(`SOP link "${x.sopLink}" → SOP page`, async () => {
     await p.click("#sopLink");
@@ -431,11 +426,6 @@ for (const lang of ["zh", "en"] as L[]) {
     return "draft back";
   });
 
-  await step(`draft numbers panel "${x.numsTitle}"`, async () => {
-    await p.click("#numsDraft summary");
-    await waitText(p, "#numsDraft li", "40%–75%");
-    return `${await p.locator("#numsDraft li").count()} numbers explained`;
-  });
   screen("confirm");
   await step("seal button stays disabled until PIN (4–8 digits) + confirmation", async () => {
     assert(await p.isDisabled("#save"), "enabled with nothing filled");
@@ -565,14 +555,6 @@ for (const lang of ["zh", "en"] as L[]) {
     await w.context().close();
     return `"${x.nfcSimple}" + copy works`;
   });
-  await step(`card numbers panel "${x.numsTitle}"`, async () => {
-    await p.click("#nums summary");
-    await waitText(p, "#nums li", "No.");
-    await p.click("#numsAll");
-    await waitText(p, "h1", x.sopH1);
-    await p.goBack();
-    return waitText(p, "#owner", x.yourCard);
-  });
   await step("copy-link button", async () => {
     await p.click("#copy");
     await toast(p, x.copied);
@@ -590,10 +572,6 @@ for (const lang of ["zh", "en"] as L[]) {
     return "sealed cover, PIN box and Open button right there";
   });
   await audit(u, lang, "sealed");
-  await step(`sealed numbers panel "${x.numsTitle}"`, async () => {
-    await u.click("#nums summary");
-    return waitText(u, "#nums li", "PIN");
-  });
   await step("open button with an empty PIN is blocked", async () => {
     const url0 = u.url();
     await u.click("#unlock");
@@ -804,8 +782,14 @@ for (const lang of ["zh", "en"] as L[]) {
 
   screen("guided tour");
   const { page: tp } = await newPhone(lang, { tour: true });
-  await step("first visit opens the tour (welcome, not a numbered step)", async () => {
+  await step("a first visit never starts the tour by itself; user screens have no tutorial button", async () => {
     await tp.goto(`${B}/?lang=${lang}`);
+    await tp.waitForTimeout(800);
+    assert((await tp.locator("#tourTip, #tourBtn").count()) === 0, "tour or tutorial button on the user's screen");
+    return "quiet intro";
+  });
+  await step(`organiser's "${x.tourBtn}" link (/?tour=1, on /admin) opens the tour welcome`, async () => {
+    await tp.goto(`${B}/?lang=${lang}&tour=1`);
     await waitText(tp, "#tourText", x.tour0);
     return x.tour0;
   });
@@ -834,22 +818,6 @@ for (const lang of ["zh", "en"] as L[]) {
     await hidden(tp, "#tourTip");
     await waitText(tp, ".letter", lang === "zh" ? "别再说等忙完这阵了" : "Stop waiting for the perfect time");
     return "done";
-  });
-  await step(`"${x.tourBtn}" link on the card replays the tour; Skip closes it`, async () => {
-    await tp.click("#tourLink");
-    await waitText(tp, "#tourText", x.tour0);
-    await tp.click("#tourSkip");
-    await hidden(tp, "#tourTip");
-    await tp.reload();
-    await tp.waitForTimeout(500);
-    assert((await tp.locator("#tourTip").count()) === 0, "tour came back after Skip");
-    return "replayed, skipped, stays closed";
-  });
-  await step(`"${x.tourBtn}" header button replays the tour`, async () => {
-    await tp.click("#tourBtn");
-    await waitText(tp, "#tourText", x.tour0);
-    await tp.click("#tourSkip");
-    return "replayed";
   });
   await tp.context().close();
 

@@ -125,7 +125,7 @@ const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "�
 const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 const usd = (n: number) => `$${n.toFixed(2)}`;
 
-export function renderLogin(lang: L, err?: "wrong" | "locked"): string {
+export function renderLogin(lang: L, err?: "wrong" | "locked", demoPin?: string): string {
   const t = T[lang];
   return page(
     lang,
@@ -134,7 +134,7 @@ export function renderLogin(lang: L, err?: "wrong" | "locked"): string {
 <section class="paper stack" style="text-align:center"><h1 style="font-family:var(--serif);font-size:22px;margin:0">${t.login}</h1>
 <p class="hint" style="margin:0">${t.privacy}</p>
 <form method="post" action="/admin/login" class="stack" style="text-align:left"><input type="hidden" name="lang" value="${lang}">
-<label class="hint" for="apin">${t.pin}</label><input class="field" id="apin" name="pin" type="password" inputmode="numeric" autocomplete="off" required style="letter-spacing:.3em;text-align:center;font-size:20px">
+<label class="hint" for="apin">${t.pin}${demoPin ? (lang === "zh" ? `（演示版 PIN：<b>${demoPin}</b>）` : ` (demo PIN: <b>${demoPin}</b>)`) : ""}</label><input class="field" id="apin" name="pin" type="password" inputmode="numeric" autocomplete="off" required style="letter-spacing:.3em;text-align:center;font-size:20px">
 ${err ? `<div id="adminErr" role="alert" style="color:var(--cinnabar-dk);font-size:14px">${err === "wrong" ? t.wrong : t.locked}</div>` : ""}
 <button class="btn block" id="adminEnter">${t.enter}</button></form></section>${footer(lang)}</main>`,
   );
@@ -174,7 +174,7 @@ export function renderAdmin(lang: L, events: Ev[], f: Filter): string {
   const body = `<main class="wrap wide stack">
 ${langBar(lang, "/admin")}
 <div class="row" style="justify-content:space-between"><h1 style="font-family:var(--serif);font-size:24px;margin:0">${t.title}</h1>
-<form method="post" action="/admin/logout"><input type="hidden" name="lang" value="${lang}"><button class="btn ghost small" id="adminLogout">${t.logout}</button></form></div>
+<div class="row"><a class="btn ghost small" id="adminTour" href="/?lang=${lang}&tour=1">${lang === "zh" ? "演示教程" : "Show me how"}</a><form method="post" action="/admin/logout"><input type="hidden" name="lang" value="${lang}"><button class="btn ghost small" id="adminLogout">${t.logout}</button></form></div></div>
 <p class="hint" style="margin:0" id="privacyNote">🔒 ${t.privacy} ${t.tz}</p>
 <form method="get" action="/admin" class="row panel" id="filters"><input type="hidden" name="lang" value="${lang}">
 <label class="hint">${t.from} <input class="field" type="date" name="from" id="fFrom" value="${f.from}" style="width:auto;min-height:40px"></label>

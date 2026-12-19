@@ -52,7 +52,7 @@ async function shot(p: Page, name: string, full = false) {
   }
 }
 
-const CHROME = process.env.CHROME ?? "/home/michael/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell";
+const CHROME = process.env.CHROME ?? `${process.env.HOME}/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell`;
 const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ["--disable-gpu"] });
 const phone = MAC ? { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: lang === "zh" ? "zh-CN" : "en-US" } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: lang === "zh" ? "zh-CN" : "en-US" };
 const ctx = await browser.newContext(phone);

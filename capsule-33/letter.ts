@@ -28,15 +28,15 @@ export function openingQuestion(lang: Lang, name: string): string {
 const SCRIPTED: Record<Lang, string[]> = {
   zh: [
     "",
-    "现在最让你在意、或者放不下的一件事是什么？可以是一个目标、一个烦恼，或一个人。",
+    "现在让你在意、或者放不下的一件事是什么？可以是一个目标、一个烦恼，或一个人。",
     "你想问十年后的自己一个什么问题？或者，希望那时的你还保留着什么？",
-    "最后一个：有没有一句话，十年后打开这封信时，你最想看到？",
+    "还有一个：十年后打开这封信时，你想看到哪一句话？",
   ],
   en: [
     "",
-    "What matters most to you right now, or what can't you let go of? A goal, a worry, or a person.",
+    "What matters to you right now, or what can't you let go of? A goal, a worry, or a person.",
     "What would you like to ask your future self? Or what do you hope they still have?",
-    "Last one: is there one sentence you most want to read when you open this in ten years?",
+    "Last one: what sentence do you want to read when you open this in ten years?",
   ],
 };
 
@@ -316,7 +316,7 @@ export function templateLetter(history: Turn[], lang: Lang, year: number, today:
   const [a1 = "", a2 = "", a3 = "", a4 = ""] = a;
   const short = (s: string, n: number) => (s.length > n ? s.slice(0, n) + "…" : s);
   if (lang === "zh") {
-    const letter = [`致${year}年的我：`, `今天是 ${today}，我在 Mark印 时光胶囊前写下这封信。此刻的我：${a1}`, a2 && `现在我最在意的是：${a2}`, a3 && `想问问你：${a3}`, a4 && `最后，我想让你记住这句话——${a4}`]
+    const letter = [`致${year}年的我：`, `今天是 ${today}，我在 Mark印 时光胶囊前写下这封信。此刻的我：${a1}`, a2 && `现在我在意的是：${a2}`, a3 && `想问问你：${a3}`, a4 && `最后，我想让你记住这句话——${a4}`]
       .filter(Boolean)
       .join("\n\n");
     return { title: short(a4 || a1 || "写给十年后的我", 14).replace(/[。！？!?.]$/, ""), letter, imagePrompt: "" };

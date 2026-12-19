@@ -17,7 +17,7 @@
 
 ## New: tour, choices, organiser dashboard (rules 12–16)
 
-- **Guided tour:** a 6-step tour opens on the first visit, with a spotlight on exactly where to tap. It runs on built-in sample answers, with no typing, all the way to the card page. It can be skipped, and "Show me how" (top right, or in the footer) replays it.
+- **Guided tour (organiser side only):** a 6-step tour opened from "Show me how" on the organiser dashboard, never by itself, with a spotlight on exactly where to tap. It runs on built-in sample answers, with no typing, all the way to the card page. It can be skipped.
 - **Say what they'll get, then let them choose:** after the chat, the page says what they'll get (a letter in their own words, one picture, and an NFC card page). Then they choose the **picture** (AI picture / Mark印 illustration, no AI), the **tone** (plain / warm / playful) and the **length** (short / medium), with defaults picked. The AI picture style (watercolour / ink wash / woodcut) is under More options. After the draft, "Change choices" rewrites it without redoing the chat.
 - **Organiser dashboard `/admin`:** behind an organiser PIN (env `CAPSULE_ADMIN_PIN`; the demo default is **2033**, change it for a real event).
   - Headline numbers: letters sealed, average time to seal, share that chose an AI picture, NFC cards written on the page, public vs private, estimated cost. Each says in one line how it is worked out.

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Mark印 · 时光胶囊</title>
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/mark.css">
+<link rel="stylesheet" href="/mark.css?v=1219">
 <style>
   header.bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; margin: 0 -16px; background: #f2eadcee; backdrop-filter: blur(8px); }
   .bar .right { display: flex; gap: 8px; align-items: center; }
@@ -71,7 +71,15 @@
   .seg input:checked + span { background: var(--ink); color: #f6efe2; box-shadow: none; }
   .seg input:focus-visible + span { outline: 2px solid var(--cinnabar); outline-offset: 2px; }
   .choice-hint { margin: 6px 0 0; min-height: 1.2em; }
-  #adjust { order: 1; } #confirmBox { order: 2; } #numsDraft { order: 3; }
+  #adjust { order: 1; } #confirmBox { order: 2; }
+  #choicesBox > * + * { margin-top: 24px; }
+  #writeIt { margin-top: 24px; }
+  #app.wrap { padding-top: 0; }
+  header.bar { box-shadow: 0 0 0 100vmax #f2eadcee; clip-path: inset(0 -100vmax); }
+  .sitefoot { text-align: center; margin: 24px 0 0; font-size: 14px; }
+  .sitefoot { display: flex; justify-content: center; flex-wrap: wrap; column-gap: 24px; }
+  .sitefoot a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; text-decoration: none; opacity: .8; }
+  #timer, #meter { cursor: help; }
   @media (min-width: 960px) {
     header.bar { margin: 0 -32px; padding: 14px 32px; }
     .cols > .col-a { position: sticky; top: 76px; }
@@ -91,7 +99,7 @@
 <main class="wrap" id="app">
   <header class="bar">
     <div class="brand"><img src="/favicon.svg" width="36" height="36" alt=""><div class="wordmark">Mark印<small data-t="kicker"></small></div></div>
-    <div class="right"><span class="timer" id="timer" hidden>0:00</span><button class="lang" id="tourBtn" data-t="tourBtn"></button><button class="lang" id="lang" data-aria="switchLang">EN</button></div>
+    <div class="right"><span class="timer" id="timer" hidden>0:00</span><button class="lang" id="lang" data-aria="switchLang">EN</button></div>
   </header>
 
   <!-- 1. intro -->
@@ -114,15 +122,13 @@
     <input class="field" id="name" maxlength="24" autocomplete="nickname" data-ph="namePh">
     <button class="btn red block" id="start" data-t="start"></button>
     <p class="hint" id="returning" style="text-align:center;margin:0" data-t="returning"></p>
-    <details class="panel nums" id="numsIntro"><summary data-t="numsTitle"></summary><ul class="hint numlist" data-keys="3:00|4 |10|PIN|600|2 "></ul><a class="numsAll" href="/sop#numbers" data-t="numsAll"></a></details>
-    <p class="hint" style="text-align:center"><a href="/sop" id="sopLink" data-t="sop"></a></p>
+    <p class="sitefoot"><a href="/admin" id="organiserLink" data-t="organiser"></a><a href="/sop" id="sopLink" data-t="sop"></a></p>
     </div>
   </section>
 
   <!-- 2. chat -->
   <section id="s-chat" hidden>
     <div class="progress" id="progress"><span></span><span></span><span></span><span></span></div>
-    <p class="hint" id="timerNote" style="margin:4px 0 0" data-t="timerNote"></p>
     <div class="msgs" id="msgs" aria-live="polite"></div>
     <div class="composer" id="composer">
       <div class="in">
@@ -178,7 +184,6 @@
       </div>
       <div class="col-b stack">
       <div class="legend"><span><u data-t="legendU"></u> <span data-t="legend"></span></span><span class="meter" id="meter"></span></div>
-      <p class="hint" id="meterNote" style="margin:0" data-t="meterNote"></p>
       <article class="paper" id="paper"><div class="letter" id="dLetter"></div>
         <div class="sign"><span id="dName"></span><small class="today"></small><img class="seal" src="/favicon.svg" width="60" height="60" alt=""></div></article>
       <div id="editor" hidden class="stack">
@@ -197,7 +202,6 @@
         <div id="saveRetry" hidden role="alert" class="stack" style="background:#b8322a14;border-radius:12px;padding:12px"><span data-t="netDrop"></span><button class="btn small" id="saveRetryBtn" data-t="retrySave"></button></div>
         <p class="hint" style="margin:0" data-t="noSave"></p>
       </section>
-      <details class="panel nums" id="numsDraft"><summary data-t="numsTitle"></summary><ul class="hint numlist" data-keys="%|40%|10|PIN|20–45|600|2 "></ul><a class="numsAll" href="/sop#numbers" data-t="numsAll"></a></details>
       </div>
     </div>
   </section>
@@ -217,15 +221,14 @@ const I18N = {
     lead: "回答 4 个小问题，Mark印 用你自己的话，帮你写好这封信。",
     f1: "<b>约 3 分钟</b>，像聊天一样", f2: "<b>配一幅画</b>：AI 画一张，或用 Mark印 插画，由你选", f3: "<b>只有你能看</b>，你确认后才会保存",
     namePh: "怎么称呼你？（可不填）", start: "开始写信",
-    inputPh: "用你自己的话说…", early: "差不多了，直接写信",
-    chips: [["今天我在", "此刻我正在", "刚刚发生了一件小事："], ["我最在意的是", "最放不下的人是", "最近一直在烦恼"], ["想问你：", "希望你还保留着", "你后来……了吗？"], ["别忘了", "记得", "我想对你说："]],
+    inputPh: "用你自己的话写…", early: "差不多了，直接写信",
+    chips: [["今天我在", "此刻我正在", "刚刚发生了一件小事："], ["我在意的是", "放不下的人是", "这阵子一直在烦恼"], ["想问你：", "希望你还保留着", "你后来……了吗？"], ["别忘了", "记得", "我想对你说："]],
     drafting: "正在写你的信…", draftingHint: "通常 20–45 秒",
-    timerNote: "⏱ 从点「开始写信」起计时；3:00 是活动给每人的目标时长：4 个问题每个约 30 秒，再加写信约 1 分钟。",
+    timerNote: "从点「开始写信」起计时；3:00 是活动给每人的目标时长：4 个问题每个约 30 秒，再加写信约 1 分钟。",
     meterNote: "原话占比：信里有多大比例和你的回答一字不差（至少 4 个汉字连续相同才算），由程序比对得出，不是模型自报。合格区间 40%–75%。",
-    numsTitle: "这些数字是什么意思？", numsAll: "全部数字说明、成本测算和活动 SOP →", sop: "活动执行 SOP（给主办方）",
+    organiser: "主办方后台", sop: "主办方 SOP",
     returning: "已经写过？点开你的卡片链接或碰一下 NFC 卡。",
-    tourBtn: "演示教程",
-    chTitle: "最后一步：选一下你想要的样子", chGet: "你会得到：一封用你原话写成的信、一张配图，和一张可写入 NFC 卡的卡片页。默认已经选好，可以直接写。",
+    chTitle: "最后一步：选一下你想要的样子", chGet: "你会得到：一封用你原话写成的信、一张配图，和一张可写入 NFC 卡的卡片页。",
     pic: "配图", picAi: "AI 画一张", picNone: "Mark印 插画（不用 AI）",
     picHintAi: "根据你说的细节画一张图，约 5 秒；卡片上会标明「AI 插画」。", picHintNone: "用 Mark印 的水墨山水插画，不生成任何 AI 图。",
     tone: "信的语气", tonePlain: "平实", toneWarm: "温暖", tonePlayful: "俏皮",
@@ -236,7 +239,7 @@ const I18N = {
     tour: [
       "欢迎！用 1 分钟看一遍：我们用示例回答走完整个流程，不用打字。随时可以跳过。",
       "第 1 步：点「开始写信」。演示会用示例回答。",
-      "第 2 步：回答 4 个小问题。可以点这些起句提示，也可以直接说。演示里替你填好示例回答。",
+      "第 2 步：回答 4 个小问题。可以点这些起句提示，也可以直接写。演示里替你填好示例回答。",
       "第 3 步：选配图、语气和长度。默认已经选好，风格在「更多选项」里。",
       "第 4 步：这是你的信，红线是你的原话。想换语气或配图，点「调整选择」重写，不用重新聊。",
       "第 5 步：设一个开启密码，勾选确认，盖印封存。演示用 2580。",
@@ -249,9 +252,9 @@ const I18N = {
     legendU: "红线", legend: "是你的原话", meter: (p) => `原话占 ${p}%`,
     edit: "✎ 修改", done: "✓ 改好了", redo: "↻ 换一版",
     sealTitle: "盖印封存",
-    pinLabel: "设一个 4–8 位数字开启密码：换了手机、十年后，也能凭它打开。连续输错 5 次会锁定 15 分钟。",
+    pinLabel: "设一个 4–8 位数字开启密码，换了手机、十年后也能凭它打开。",
     agree: "我读过这封信，确认保存。默认只有我自己能看，公开与否由我决定。",
-    save: "盖印 · 封存这封信", noSave: "确认前不会正式保存：草稿只以加密形式暂存最多 2 小时，钥匙只在你的浏览器里，用于断线恢复，到期自动删除。",
+    save: "盖印 · 封存这封信", noSave: "确认前不会保存；草稿加密暂存，2 小时后自动删除。",
     turnErr: "网络有点慢，没收到回复。", draftErr: "网络有点慢，信还没写好。", retry: "重试", deleted: "这封信已删除",
     send: "发送", switchLang: "切换到英文", docTitle: "Mark印 · 时光胶囊",
     saveErr: { pin_invalid: "密码需为 4–8 位数字", confirm_required: "请先勾选确认", draft_expired: "草稿已过期，请重新开始", letter_empty: "信是空的，先写几句吧" },
@@ -267,12 +270,11 @@ const I18N = {
     inputPh: "In your own words…", early: "That's enough, write my letter",
     chips: [["Today I'm in", "Right now I'm", "A small thing just happened:"], ["What matters most is", "The person I think about is", "Lately I keep worrying about"], ["I want to ask you:", "I hope you still have", "Did you ever…?"], ["Don't forget", "Remember", "I want to tell you:"]],
     drafting: "Writing your letter…", draftingHint: "Usually 20–45 seconds",
-    timerNote: "⏱ The timer starts when you tap Start; 3:00 is the event's target per person: about 30 s for each of the 4 questions, plus about 1 min for the letter.",
+    timerNote: "The timer starts when you tap Start; 3:00 is the event's target per person: about 30 s for each of the 4 questions, plus about 1 min for the letter.",
     meterNote: "Own words: the share of the letter that matches your answers word for word (only runs of 12+ letters count), measured by the program, not reported by the model. Accepted range: 40–75%.",
-    numsTitle: "What do these numbers mean?", numsAll: "All numbers, cost estimate and the event SOP →", sop: "Event SOP (for organisers)",
+    organiser: "Organiser admin", sop: "Organiser SOP",
     returning: "Already wrote one? Open your card link or tap your NFC card.",
-    tourBtn: "Show me how",
-    chTitle: "Last step: how should it look?", chGet: "You'll get a letter in your own words, one picture, and a card page you can write to an NFC card. Defaults are picked; you can just go.",
+    chTitle: "Last step: how should it look?", chGet: "You'll get a letter in your own words, one picture, and a card page you can write to an NFC card.",
     pic: "Picture", picAi: "AI picture", picNone: "Mark印 illustration (no AI)",
     picHintAi: "A picture drawn from your details, about 5 s; the card labels it “AI illustration”.", picHintNone: "The Mark印 ink-landscape illustration. No AI picture is made.",
     tone: "Tone", tonePlain: "Plain", toneWarm: "Warm", tonePlayful: "Playful",
@@ -283,7 +285,7 @@ const I18N = {
     tour: [
       "Welcome! A one-minute walk-through with sample answers, no typing needed. You can skip any time.",
       "Step 1: tap Start. The demo uses sample answers.",
-      "Step 2: answer 4 small questions. Tap a starter or just say it. The demo fills in sample answers for you.",
+      "Step 2: answer 4 small questions. Tap a starter or just type. The demo fills in sample answers for you.",
       "Step 3: pick the picture, tone and length. Defaults are picked; the style is under More options.",
       "Step 4: this is your letter; underlined parts are your own words. To change the tone or picture, use Change choices. No need to chat again.",
       "Step 5: choose a PIN, tick to confirm, and seal it. The demo uses 2580.",
@@ -296,35 +298,21 @@ const I18N = {
     legendU: "Underlined", legend: "= your exact words", meter: (p) => `${p}% your words`,
     edit: "✎ Edit", done: "✓ Done", redo: "↻ Another version",
     sealTitle: "Seal it",
-    pinLabel: "Choose a 4–8 digit PIN: it opens the letter from any phone, even in ten years. 5 wrong tries lock it for 15 minutes.",
+    pinLabel: "Choose a 4–8 digit PIN. It opens the letter from any phone, even in ten years.",
     agree: "I've read this letter and want to save it. Only I can see it unless I choose to make it public.",
-    save: "Stamp & seal this letter", noSave: "Nothing is saved for good until you confirm: the draft is kept encrypted for up to 2 hours, with the key only in your browser, so a dropped connection doesn't lose it. Then it's deleted.",
+    save: "Stamp & seal this letter", noSave: "Nothing is saved until you confirm. The draft is kept encrypted and deleted after 2 hours.",
     turnErr: "The network is slow, no reply yet.", draftErr: "The network is slow, the letter isn't ready yet.", retry: "Retry", deleted: "The letter was deleted",
     send: "Send", switchLang: "Switch to Chinese", docTitle: "Mark印 · Time capsule",
     saveErr: { pin_invalid: "PIN must be 4–8 digits", confirm_required: "Please tick the confirmation first", draft_expired: "Draft expired, please start again", letter_empty: "The letter is empty, write a few lines first" },
     saveFail: "Couldn't save. Check the network and try again.",
   },
 };
-let lang = (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en";
+let lang = "zh";
 const params = new URLSearchParams(location.search);
 if (params.get("lang") === "en" || params.get("lang") === "zh") lang = params.get("lang");
 const t = (k) => I18N[lang][k];
 const $ = (id) => document.getElementById(id);
 
-const NUMS = {};
-// both languages are loaded up front, and a list is never left in the other language while the new one loads
-const numsReady = Promise.all(["zh", "en"].map(async (l) => { try { NUMS[l] = await (await fetch("/api/numbers?lang=" + l)).json(); } catch {} }));
-async function fillNums() {
-  const want = lang;
-  const paint = () => document.querySelectorAll(".numlist").forEach((ul) => {
-    const keys = ul.dataset.keys.split("|");
-    ul.innerHTML = (NUMS[want] || []).filter((x) => keys.some((k) => x.n.includes(k))).map((x) => `<li><b>${esc(x.n)}</b>：${esc(x.what)}</li>`).join("");
-  });
-  paint();
-  if (!NUMS[want]) { await numsReady; if (lang === want) paint(); }
-  document.querySelectorAll(".numsAll").forEach((a) => (a.href = `/sop?lang=${lang}#numbers`));
-  $("sopLink").href = `/sop?lang=${lang}`;
-}
 function applyLang() {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   document.querySelectorAll("[data-t]").forEach((e) => (e.innerHTML = t(e.dataset.t)));
@@ -335,7 +323,10 @@ function applyLang() {
   $("lang").textContent = lang === "zh" ? "EN" : "中文";
   $("introTitle").textContent = t("introTitle");
   renderChips();
-  fillNums();
+  $("sopLink").href = `/sop?lang=${lang}`;
+  $("organiserLink").href = `/admin?lang=${lang}`;
+  $("timer").title = t("timerNote");
+  $("meter").title = t("meterNote");
   choiceHints();
   if (draft) { setArtTag(); renderMeter(); }
 }
@@ -640,7 +631,7 @@ const restored = (function restore() {
   return true;
 })();
 </script>
-<script src="/tour.js"></script>
+<script src="/tour.js?v=1219"></script>
 <script>
 // ---- guided tour (rule 12): sample answers, no typing; the last step is on the card page ----
 const idle = () => !busy && !document.querySelector(".typing");
@@ -674,13 +665,10 @@ function tourSteps() {
   ];
 }
 window.onTourEnd = () => { if (sampleMode && stage !== "intro") { try { sessionStorage.removeItem("capsule33"); } catch {} location.replace("/?lang=" + lang); } };
-$("tourBtn").onclick = () => {
+if (params.get("tour") === "1" && restored) {
   try { sessionStorage.removeItem("capsule33"); sessionStorage.removeItem("capsule33.tour"); } catch {}
   location.replace(`/?lang=${lang}&tour=1`);
-};
-let firstVisit = false;
-try { firstVisit = !localStorage.getItem("capsule33.tourDone"); } catch {}
-if (params.get("tour") === "1" || (firstVisit && !restored && !params.get("deleted"))) {
+} else if (params.get("tour") === "1") {
   if (params.get("tour")) { params.delete("tour"); history_.replaceState(null, "", "/?" + params.toString()); } // a reload must not replay it
   Tour.run(tourSteps(), { total: 6, intro: true });
 }

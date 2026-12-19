@@ -150,7 +150,7 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
       }
       if (!authed) {
         const e = url.searchParams.get("e");
-        return raw(res, p === "/admin" ? 200 : 401, "text/html; charset=utf-8", renderLogin(alang, e === "wrong" || e === "locked" ? e : undefined), privateHeaders());
+        return raw(res, p === "/admin" ? 200 : 401, "text/html; charset=utf-8", renderLogin(alang, e === "wrong" || e === "locked" ? e : undefined, process.env.CAPSULE_ADMIN_PIN ? undefined : ADMIN_PIN), privateHeaders());
       }
       const d0 = today();
       const okDate = (v: string | null) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
@@ -455,11 +455,12 @@ function send(res: ServerResponse, status: number, obj: unknown) {
   raw(res, status, "application/json; charset=utf-8", JSON.stringify(obj), { "Cache-Control": "no-store" });
 }
 function raw(res: ServerResponse, status: number, type: string, data: string | Buffer, headers: Record<string, string> = {}) {
-  res.writeHead(status, { "Content-Type": type, ...headers });
+  const cc = headers["Cache-Control"];
+  res.writeHead(status, { "Content-Type": type, ...headers, "Cache-Control": cc ? `${cc}, no-transform` : "no-transform" });
   res.end(data);
 }
 function redirect(res: ServerResponse, to: string) {
-  res.writeHead(303, { Location: to, "Cache-Control": "no-store" });
+  res.writeHead(303, { Location: to, "Cache-Control": "no-store, no-transform" });
   res.end();
 }
 function file(res: ServerResponse, name: string, type: string) {

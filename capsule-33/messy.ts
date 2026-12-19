@@ -6,7 +6,7 @@ import { chromium, type BrowserContext, type Page } from "playwright-core";
 type L = "zh" | "en";
 const BASE = process.env.BASE ?? "https://capsule-t06.besafr.app";
 const langs = (process.argv[2] ? [process.argv[2]] : ["zh", "en"]) as L[];
-const CHROME = process.env.CHROME ?? "/home/michael/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell";
+const CHROME = process.env.CHROME ?? `${process.env.HOME}/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell`;
 const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ["--disable-gpu"] });
 const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true };
 

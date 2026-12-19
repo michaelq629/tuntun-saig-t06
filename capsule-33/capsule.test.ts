@@ -101,7 +101,7 @@ test("server: save needs explicit confirmation; card is private by default; owne
     assert.ok(stranger.includes("这封信已封存") && stranger.includes("是你写的？输入开启密码打开"));
     assert.equal((await fetch(B + url + "/img")).status, 403);
     const ownerRes = await fetch(B + url, { headers: { cookie } });
-    assert.equal(ownerRes.headers.get("cache-control"), "private, no-store");
+    assert.equal(ownerRes.headers.get("cache-control"), "private, no-store, no-transform");
     assert.equal(ownerRes.headers.get("x-robots-tag"), "noindex, nofollow");
     const owner = await ownerRes.text();
     assert.ok(owner.includes("武汉光谷") && owner.includes("公开这封信"));
