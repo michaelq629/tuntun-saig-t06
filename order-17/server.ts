@@ -3,7 +3,9 @@ import { readFileSync, existsSync, readdirSync, mkdirSync, writeFileSync, append
 import { join, extname } from "node:path";
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import QRCode from "qrcode";
-import { ROOT, DATA, getMenu, saveMenu, seedMenu, snapshot, onMenu, allOrders, getOrder, addOrder, saveOrders, cstDay, nextNo, SECRET, addSoldOutHit, allSoldOutHits } from "./lib/store.ts";
+import { ROOT, DATA, getMenu, saveMenu, seedMenu, snapshot, onMenu, allOrders, getOrder, addOrder, saveOrders, cstDay, nextNo, SECRET, addSoldOutHit, allSoldOutHits, removeOrders } from "./lib/store.ts";
+import { applyAction, readAction, kitchenFeed, expiredDemoIds, ownerToday } from "./lib/kitchen.ts";
+import { toEnglish } from "./lib/translate.ts";
 import { priceCart, readLines, parseYuan, yuan, findItem, type CartLine } from "./lib/pricing.ts";
 import { check } from "./lib/guard.ts";
 import { answer, type ChatIn, type Picks } from "./lib/agent.ts";
@@ -114,7 +116,7 @@ function readSid(v: unknown): Sid | null {
   return { scannedAt: Number(at), table: Number(table), src: src as Sid["src"] };
 }
 
-type Client = { res: ServerResponse; kind: "menu" | "kitchen" | "order"; orderId?: string };
+type Client = { res: ServerResponse; kind: "menu" | "kitchen" | "owner" | "order"; orderId?: string };
 const clients = new Set<Client>();
 function sse(req: IncomingMessage, res: ServerResponse, c: Omit<Client, "res">, first?: [string, unknown]) {
   res.writeHead(200, { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-cache, no-transform", connection: "keep-alive", "x-accel-buffering": "no" });
@@ -144,7 +146,7 @@ function popularNow(m: Menu) {
 const picksOf = (m: Menu): Picks => ({ recommended: recommendedIds(m), popular: popularNow(m) });
 const publicMenu = (m: Menu) => ({ ...m, items: m.items.filter((i) => !i.hidden), recommended: recommendedIds(m), popular: popularNow(m), picks: topPicks(m, popularNow(m)) });
 let lastMenuPush = { version: 0, at: 0, phones: 0 };
-onMenu((m) => { lastMenuPush = { version: m.version, at: Date.now(), phones: push((c) => c.kind === "menu" || c.kind === "kitchen", "menu", publicMenu(m)) }; });
+onMenu((m) => { lastMenuPush = { version: m.version, at: Date.now(), phones: push((c) => c.kind === "menu" || c.kind === "kitchen", "menu", publicMenu(m)) }; push((c) => c.kind === "owner", "menu", m); });
 
 const hashes = new Map<string, string>();
 for (const f of readdirSync(PUB)) if (/\.(js|css|svg|png|mp3|wav)$/.test(f)) hashes.set(f, createHash("sha256").update(readFileSync(join(PUB, f))).digest("hex").slice(0, 10));
@@ -164,8 +166,16 @@ const orderView = (o: Order) => publicOrder(o);
 function notifyOrder(o: Order) {
   const v = orderView(o);
   push((c) => c.kind === "order" && c.orderId === o.id, "order", v);
-  push((c) => c.kind === "kitchen", "update", v);
+  push((c) => c.kind === "kitchen" || c.kind === "owner", "update", v);
 }
+const DEMO_SWEEP_MS = 60_000;
+function clearDemoOrders(ids: string[]) {
+  const n = removeOrders(ids);
+  if (n) push((c) => c.kind === "kitchen" || c.kind === "owner", "cleared", { ids });
+  return n;
+}
+clearDemoOrders(expiredDemoIds(allOrders(), Date.now()));
+setInterval(() => clearDemoOrders(expiredDemoIds(allOrders(), Date.now())), DEMO_SWEEP_MS).unref();
 
 const CHATLOG = join(DATA, "chat-log.jsonl");
 const recentReplies = new Set<string>();
@@ -185,16 +195,28 @@ function menuTexts(m: Menu): { where: string; text: string }[] {
   return out;
 }
 
-function applyPatch(item: Item, p: any): { ok: true; item: Item } | { ok: false; zh: string; en: string; hits?: unknown } {
+async function withEnglish(item: Item | null, p: any) {
+  for (const k of ["name", "desc"] as const) {
+    const zh = typeof p[k]?.zh === "string" ? p[k].zh.trim() : null;
+    if (zh === null) { delete p[k]; continue; }
+    p[k] = { zh, en: item && item[k].zh === zh ? item[k].en : await toEnglish(zh) };
+  }
+  return p;
+}
+type PatchFail = { ok: false; zh: string; en: string; hits?: unknown; field?: string };
+function applyPatch(item: Item, p: any, by: "owner" | "kitchen"): { ok: true; item: Item } | PatchFail {
   const next: Item = structuredClone(item);
-  if (p.soldOut !== undefined) next.soldOut = !!p.soldOut;
+  if (p.soldOut !== undefined && !!p.soldOut !== !!item.soldOut) {
+    next.soldOut = !!p.soldOut;
+    if (next.soldOut) Object.assign(next, { soldOutBy: by, soldOutAt: Date.now() }); else { delete next.soldOutBy; delete next.soldOutAt; }
+  }
   if (p.hidden !== undefined) next.hidden = !!p.hidden;
   if (p.prices && typeof p.prices === "object") {
     for (const [sid, v] of Object.entries(p.prices)) {
       const spec = next.specs.find((s) => s.id === sid);
       const fen = parseYuan(v);
       if (!spec) return { ok: false, zh: "没有这个规格", en: "No such size" };
-      if (fen === null) return { ok: false, zh: "价格要写成 0.01 到 999 之间的数字，最多两位小数", en: "Price must be a number from 0.01 to 999 with at most two decimals" };
+      if (fen === null) return { ok: false, zh: "价格要写成 0.01 到 999 之间的数字，至多两位小数", en: "Price must be a number from 0.01 to 999 with at most two decimals" };
       spec.price = fen;
     }
   }
@@ -208,8 +230,13 @@ function applyPatch(item: Item, p: any): { ok: true; item: Item } | { ok: false;
   if (typeof p.cat === "string" && getMenu().categories.some((c) => c.id === p.cat)) next.cat = p.cat;
   if (p.spicy !== undefined && [0, 1, 2, 3].includes(Number(p.spicy))) next.spicy = Number(p.spicy);
   if (typeof p.emoji === "string" && p.emoji.length <= 4) next.emoji = p.emoji || "🍽️";
-  const bad = [next.name.zh, next.name.en, next.desc.zh, next.desc.en].flatMap((t) => check(t));
-  if (bad.length) return { ok: false, zh: `这段文字含有不能写的词：${[...new Set(bad.map((h) => h.word))].join("、")}（极限词或功效说法），请改一下。`, en: `This text contains words we must not use: ${[...new Set(bad.map((h) => h.word))].join(", ")} (absolute claims or health claims). Please reword it.`, hits: bad };
+  for (const field of ["name", "desc"] as const) {
+    const bad = [...check(next[field].zh), ...check(next[field].en)];
+    if (bad.length) {
+      const words = [...new Set(bad.map((h) => h.word))];
+      return { ok: false, field, hits: bad, zh: `「${words.join("」「")}」不能用，换个说法`, en: `"${words.join('", "')}" can't be used. Please reword it.` };
+    }
+  }
   return { ok: true, item: next };
 }
 const menuSaved = (res: ServerResponse, m: Menu, t0: number) => json(res, 200, { ok: true, version: m.version, menu: m, phones: lastMenuPush.phones, savedMs: Date.now() - t0 });
@@ -324,6 +351,7 @@ function createOrder(req: IncomingMessage, b: any): OrderResult {
   };
   addOrder(o);
   const n = push((c) => c.kind === "kitchen", "order", orderView(o));
+  push((c) => c.kind === "owner", "order", orderView(o));
   if (n) { o.pushedAt = Date.now(); saveOrders(); }
   return { status: 200, body: { order: orderView(o), secret: o.secret, kitchens: n } };
 }
@@ -405,13 +433,14 @@ const server = createServer(async (req, res) => {
         if (!o || !same(String(url.searchParams.get("t") ?? ""), o.secret)) return err(res, 404, "没有这张订单", "No such order");
         return sse(req, res, { kind: "order", orderId: o.id }, ["order", orderView(o)]);
       }
-      if (p.startsWith("/api/kitchen/") || p.startsWith("/api/admin/") || p === "/api/events/kitchen") {
-        const ok = staffOk(req.headers["x-staff-key"]) || (p === "/api/events/kitchen" && useTicket(url.searchParams.get("t")));
+      if (p.startsWith("/api/kitchen/") || p.startsWith("/api/admin/") || p === "/api/events/kitchen" || p === "/api/events/owner") {
+        const isStream = p === "/api/events/kitchen" || p === "/api/events/owner";
+        const ok = staffOk(req.headers["x-staff-key"]) || (isStream && useTicket(url.searchParams.get("t")));
         if (!ok) return err(res, 401, "请先输入店员 PIN", "Please enter the staff PIN first");
         if (p === "/api/events/kitchen") return sse(req, res, { kind: "kitchen" }, ["hello", { at: Date.now() }]);
+        if (p === "/api/events/owner") return sse(req, res, { kind: "owner" }, ["hello", { at: Date.now() }]);
         if (p === "/api/kitchen/orders") {
-          const since = Date.now() - 12 * 3600_000;
-          return json(res, 200, { orders: allOrders().filter((o) => o.placedAt > since).slice(-80).map(orderView), menu: publicMenu(getMenu()) });
+          return json(res, 200, { now: Date.now(), orders: kitchenFeed(allOrders(), { now: Date.now(), includeTest: isTest(req) }).map(orderView), menu: publicMenu(getMenu()) });
         }
         if (p === "/api/admin/analytics") {
           const now = Date.now();
@@ -420,10 +449,14 @@ const server = createServer(async (req, res) => {
           const real = allOrders();
           return json(res, 200, { ...ownerAnalytics({ menu: getMenu(), orders: [...sample.orders, ...real], hits: [...sample.hits, ...allSoldOutHits()], timingOrders: real, now }), withSample, recommended: recommendedIds(getMenu()), popular: popularNow(getMenu()) });
         }
+        if (p === "/api/admin/live") {
+          const list = ownerToday(allOrders(), { day: cstDay(), includeDemo: url.searchParams.get("demo") === "1" });
+          return json(res, 200, { now: Date.now(), orders: list.slice(-200).map(orderView), menu: getMenu(), phones: count("menu") + count("kitchen") });
+        }
         if (p === "/api/admin/stats" || p === "/api/admin/export.xlsx") {
           const d = (k: string) => { const v = url.searchParams.get(k) ?? ""; return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefined; };
           const mode = url.searchParams.get("mode"), status = url.searchParams.get("status");
-          const f: Filters = { from: d("from"), to: d("to"), mode: mode === "dine" || mode === "take" ? mode : undefined, status: ["new", "cooking", "ready", "cancelled"].includes(status ?? "") ? (status as Order["status"]) : undefined, includeTest: url.searchParams.get("test") === "1" };
+          const f: Filters = { from: d("from"), to: d("to"), mode: mode === "dine" || mode === "take" ? mode : undefined, status: ["new", "cooking", "ready", "done", "cancelled"].includes(status ?? "") ? (status as Order["status"]) : undefined, includeTest: url.searchParams.get("test") === "1" };
           if (p === "/api/admin/stats") {
             const log = readChatLog();
             return json(res, 200, { ...dashboard(allOrders(), f), menu: getMenu(), phones: count("menu"), kitchens: count("kitchen"), ai: { chats: log.length, blocked: log.filter((x: any) => x.changed || x.priceBlocked).length, rejected: log.filter((x: any) => x.rejected?.length).length } });
@@ -503,7 +536,7 @@ const server = createServer(async (req, res) => {
       if (p === "/api/stt") {
         if (limited(req, "stt", RATE_PER_MINUTE.stt)) { await rawBody(req, STT_MAX_BYTES).catch(() => null); return err(res, 429, "说得太频繁了，请稍等一会儿。", "Too many recordings — please wait a moment."); }
         let audio: Buffer;
-        try { audio = await rawBody(req, STT_MAX_BYTES); } catch { return err(res, 413, "录音太长了（最长 10 秒），请分两次说。", "That recording is too long (10 s max) — say it in two parts."); }
+        try { audio = await rawBody(req, STT_MAX_BYTES); } catch { return err(res, 413, "录音太长了（不超过 10 秒），请分两次说。", "That recording is too long (10 s max) — say it in two parts."); }
         if (audio.length < 200) return err(res, 422, "没录到声音，请再试一次。", "No sound recorded — please try again.");
         const t0 = Date.now();
         try {
@@ -556,7 +589,7 @@ const server = createServer(async (req, res) => {
         if (p === "/api/kitchen/status") {
           const o = getOrder(String(b.id ?? ""));
           if (!o) return err(res, 404, "没有这张订单", "No such order");
-          if (!["new", "cooking", "ready", "cancelled"].includes(b.status)) return err(res, 400, "状态不对", "Bad status");
+          if (!["new", "cooking", "ready", "done", "cancelled"].includes(b.status)) return err(res, 400, "状态不对", "Bad status");
           o.status = b.status;
           if (b.status === "cooking" && !o.cookingAt) o.cookingAt = Date.now();
           if (b.status === "ready" && !o.readyAt) o.readyAt = Date.now();
@@ -565,26 +598,41 @@ const server = createServer(async (req, res) => {
           saveOrders(); notifyOrder(o);
           return json(res, 200, orderView(o));
         }
-        if (p === "/api/admin/item") {
+        if (p === "/api/kitchen/act") {
+          const o = getOrder(String(b.id ?? ""));
+          if (!o) return err(res, 404, "没有这张订单", "No such order");
+          const action = readAction(b);
+          if (!action) return err(res, 400, "操作不对", "Bad action");
+          const problem = applyAction(o, action, Date.now());
+          if (problem) return err(res, 409, "这张单现在不能这样改，屏幕已刷新", "This order can't do that right now. The screen has been refreshed.", { order: orderView(o) });
+          saveOrders(); notifyOrder(o);
+          return json(res, 200, orderView(o));
+        }
+        if (p === "/api/kitchen/soldout" || p === "/api/admin/item") {
           const t0 = Date.now();
           const menu = getMenu();
           const idx = menu.items.findIndex((i) => i.id === b.id);
           if (idx < 0) return err(res, 404, "没有这道菜", "No such dish");
-          const r = applyPatch(menu.items[idx], b.patch ?? {});
-          if (!r.ok) return err(res, 422, r.zh, r.en, { hits: r.hits });
-          const items = [...menu.items]; items[idx] = r.item;
-          return menuSaved(res, saveMenu({ ...menu, items }), t0);
+          const isKitchen = p === "/api/kitchen/soldout";
+          const patchIn = isKitchen ? { soldOut: b.soldOut !== false } : await withEnglish(menu.items[idx], { ...(b.patch ?? {}) });
+          const r = applyPatch(menu.items[idx], patchIn, isKitchen ? "kitchen" : "owner");
+          if (!r.ok) return err(res, 422, r.zh, r.en, { hits: r.hits, field: r.field });
+          const items = [...getMenu().items]; items[items.findIndex((i) => i.id === b.id)] = r.item;
+          return menuSaved(res, saveMenu({ ...getMenu(), items }), t0);
+        }
+        if (p === "/api/kitchen/clear-demo") {
+          return json(res, 200, { cleared: clearDemoOrders(allOrders().filter((o) => o.demo).map((o) => o.id)) });
         }
         if (p === "/api/admin/item/new") {
           const t0 = Date.now();
           const menu = getMenu();
-          if (menu.items.length >= 80) return err(res, 400, "菜品太多了（最多 80 道）", "Too many dishes (80 max)");
+          if (menu.items.length >= 80) return err(res, 400, "菜品太多了（上限 80 道）", "Too many dishes (80 max)");
           const price = parseYuan(b.price);
           if (price === null) return err(res, 422, "价格要写成 0.01 到 999 之间的数字", "Price must be a number from 0.01 to 999");
           const base: Item = { id: `d-${randomBytes(3).toString("hex")}`, cat: "noodle", emoji: "🍽️", tags: [], name: { zh: "", en: "" }, desc: { zh: "", en: "" }, specs: [{ id: "std", name: { zh: "一份", en: "One" }, price }], spicy: 0 };
-          const r = applyPatch(base, b);
-          if (!r.ok) return err(res, 422, r.zh, r.en, { hits: r.hits });
-          return menuSaved(res, saveMenu({ ...menu, items: [...menu.items, r.item] }), t0);
+          const r = applyPatch(base, await withEnglish(null, { ...b }), "owner");
+          if (!r.ok) return err(res, 422, r.zh, r.en, { hits: r.hits, field: r.field });
+          return menuSaved(res, saveMenu({ ...getMenu(), items: [...getMenu().items, r.item] }), t0);
         }
         if (p === "/api/admin/recommend") {
           const t0 = Date.now();

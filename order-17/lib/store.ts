@@ -75,11 +75,19 @@ export function saveOrders(now = false) {
 export const allOrders = () => orders;
 export const getOrder = (id: string) => orders.find((o) => o.id === id);
 export function addOrder(o: Order) { orders.push(o); saveOrders(true); }
+export function removeOrders(ids: string[]) {
+  if (!ids.length) return 0;
+  const drop = new Set(ids);
+  const before = orders.length;
+  orders = orders.filter((o) => !drop.has(o.id));
+  saveOrders(true);
+  return before - orders.length;
+}
 
 export const cstDay = (ms = Date.now()) => new Date(ms + 8 * 3600_000).toISOString().slice(0, 10);
 export function nextNo(day: string) {
-  const n = orders.filter((o) => o.day === day).length + 1;
-  return `A${String(n).padStart(3, "0")}`;
+  const used = orders.filter((o) => o.day === day).map((o) => Number(o.no.slice(1)) || 0);
+  return `A${String(Math.max(0, ...used) + 1).padStart(3, "0")}`;
 }
 
 const parseHit = (line: string): SoldOutHit | null => { try { return JSON.parse(line); } catch { return null; } };

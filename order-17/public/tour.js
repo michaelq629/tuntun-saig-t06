@@ -1,9 +1,9 @@
 I18N.add({
   otOrder: ["这是后厨屏。顾客一下单，单子就自己出现在这里，还会响一声。点“发一张试单”看看。", "This is the kitchen screen. When a customer orders, the ticket appears here by itself with a chime. Tap “Send a test order” to see one arrive."],
-  otReady: ["单子到了：桌号、菜和口味要求都是大字。计时超过 5 分钟变黄、10 分钟变红。做好后点“做好了”，顾客手机上马上显示可以取餐。", "Here it is. The timer turns yellow after 5 minutes and red after 10. When it's cooked, tap “Done” and the customer's phone shows it at once."],
+  otReady: ["单子到了。点“开始做”，顾客手机显示制作中；每做好一道点一下菜名划掉；全做好点“出餐 · 叫号”，顾客手机马上提醒取餐。", "Here it is. Tap “Start” and the customer's phone shows cooking; tap each dish as it's done; then tap “Ready · call” and the customer's phone alerts them."],
   otSold: ["卖完了？把这道菜右边的开关关掉，就标成售罄。关的时候看下面的顾客手机。", "Sold out? Switch this dish off and it's marked sold out. Watch the customer's phone below as you do it."],
   otPhone: ["顾客手机上马上显示“今日售罄”，不用刷新，也点不了了。卖的时候再把开关打开。", "The customer's phone shows “Sold out today” at once, no refresh, and it can't be ordered. Switch it back on when you have it again."],
-  otRec: ["这里设“店长推荐”：点菜名旁边的 ☆ 加入，用 ↑ ↓ 排顺序。顾客菜单顶部按这个顺序显示，会说话的服务员也先推荐它们；“热卖”由程序按最近 7 天的订单自动算。今天的营业额、高峰时段、卖得好和卖得少的菜在上面的“生意数据”里看。", "Set your “Owner's picks” here: tap ☆ next to a dish to add it, and ↑ ↓ to reorder. They show at the top of the customer menu in this order, and the talking waiter suggests them first; “Popular” is worked out by code from the last 7 days of orders. Today's revenue, rush hours and what sells well or slowly are under “Business numbers” above."],
+  otRec: ["这里设“店长推荐”：点菜名下面的「店长推荐」，这道菜会排在顾客菜单顶部，服务员也先推荐它；用「上移」「下移」排顺序。“热卖”由程序按近 7 天的订单自动算。", "Set your “Owner's picks” here: tap “Owner's pick” under a dish and it goes to the top of the customer menu, and the waiter suggests it first; use “Up” and “Down” to reorder. “Popular” is worked out by code from the last 7 days of orders."],
   otSend: ["发一张试单", "Send a test order"], otSending: ["正在发…", "Sending…"],
   otSwitch: ["帮我关掉", "Switch it off for me"],
   otRestoreNext: ["恢复在售，下一步", "Back on sale, next"], otRestoreDone: ["恢复在售，完成", "Back on sale, finish"],
@@ -39,7 +39,7 @@ const TOUR = {
     rec: {
       path: "/admin", text: "otRec",
       prepare: () => document.querySelector("[data-tab=menu]:not(.on)")?.click(),
-      target: () => TOUR.vis("#recCard"),
+      target: () => TOUR.vis("#menuList .rec-chip"),
     },
   },
   els: null, phone: null, raf: 0, cur: 0, targetSeen: false, advancing: false,
@@ -53,7 +53,7 @@ const TOUR = {
   until(check, ms) { return new Promise((resolve) => { const end = Date.now() + ms; const tick = () => (check() || Date.now() > end ? resolve() : setTimeout(tick, 100)); tick(); }); },
 
   testTicket() { const id = STORE.get("sessionStorage", "tourOrder"); return id ? this.vis(`.ticket[data-id="${CSS.escape(id)}"]`) : null; },
-  readyButton() { return this.testTicket()?.querySelector("[data-st=ready]") || null; },
+  readyButton() { return this.testTicket()?.querySelector(".tk-go:not(.pickup)") || null; },
   dishSwitch() {
     let id = STORE.get("sessionStorage", "tourDish");
     if (!id) {

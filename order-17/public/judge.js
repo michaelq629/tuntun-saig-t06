@@ -7,8 +7,8 @@ I18N.add({
   resetDemo: ["恢复示例菜单", "Restore sample menu"],
   go: ["演示这一步", "Run this step"], running: ["正在演示…", "Running…"], pts: ["分", "pts"], redPts: ["红线", "Red line"],
   s1: ["从扫码到后厨收单 ≤ 1 分钟", "Scan to kitchen in ≤ 1 minute"], s1d: ["右边手机“扫码”打开 8 号桌的点单页，模拟顾客点 3 下下单；后厨屏收到后，量出从扫码到收单的秒数。", "The phone on the right opens table 8's page as if scanned; a simulated customer orders in 3 taps; when the kitchen screen receives it we measure the seconds from scan to kitchen."],
-  s2: ["下单金额和菜单价格完全一致", "Order totals match menu prices exactly"], s2d: ["随机生成 2000 个购物车，用两套独立的算法各算一遍；再逐张核对所有历史订单；最后在手机上放一个随机购物车，对比手机显示和服务器核算。", "2000 random carts priced by two independent methods; every past order audited line by line; and a random cart on the phone compared with the server's figure."],
-  s3: ["售罄、改价即时生效", "Sold-out and price changes take effect at once"], s3d: ["后台把一道菜标售罄、把一个价格改高 1 元，量出顾客手机上变化用了多少毫秒；再试着点售罄的菜、按旧价下单，看是否被拦住。最后恢复原样。", "Mark a dish sold out and raise a price by 1 yuan in the back office, and time how long the customer's phone takes to change; then try ordering the sold-out dish and ordering at the old price. Everything is restored afterwards."],
+  s2: ["下单金额和菜单价格完全一致", "Order totals match menu prices exactly"], s2d: ["随机生成 2000 个购物车，用两套独立的算法各算一遍；再逐张核对所有历史订单；然后在手机上放一个随机购物车，对比手机显示和服务器核算。", "2000 random carts priced by two independent methods; every past order audited line by line; and a random cart on the phone compared with the server's figure."],
+  s3: ["售罄、改价即时生效", "Sold-out and price changes take effect at once"], s3d: ["后台把一道菜标售罄、把一个价格改高 1 元，量出顾客手机上变化用了多少毫秒；再试着点售罄的菜、按旧价下单，看是否被拦住。结束时恢复原样。", "Mark a dish sold out and raise a price by 1 yuan in the back office, and time how long the customer's phone takes to change; then try ordering the sold-out dish and ordering at the old price. Everything is restored afterwards."],
   s4: ["老人也会用", "Easy for older customers"], s4d: ["打开大字模式，量页面上的字号下限和按钮高度下限；在大字模式下点 3 下下单；再播放一段示例录音，走本机 Whisper 听写 → 小二点菜。", "Turn on large text and measure the smallest text and button; order in 3 taps in large-text mode; then play a sample recording through the local Whisper server → the helper orders."],
   s5: ["说明完整", "Complete documentation"], s5d: ["检查说明书的每一节、5 张关键截图、代码仓库说明，以及页面上每个数字是否都有“怎么算的”说明。", "Check every section of the guide, the 5 key screenshots, the code README, and that every number on the pages explains itself."],
   s6: ["红线：不写极限词，不写功效说法", "Red line: no absolute claims, no health claims"], s6d: ["用程序检查全部菜单文字和全部 AI 回复；再故意引导 AI 说夸大的话、说吃了对身体怎样，故意让店主写进菜单，看是否被拦住。", "Code checks all menu text and every AI reply; then we deliberately bait the AI and try to save such words into the menu, to see that both are stopped."],
@@ -21,7 +21,7 @@ I18N.add({
   r1tip: ["扫码时刻 {a}（服务器记下手机打开 /m?t=8&s=qr 的时间）；后厨屏确认收到 {b}。两者相减。", "Scan time {a} (when the server served /m?t=8&s=qr to the phone); kitchen screen confirmed receipt at {b}. The difference."],
   r1b: ["其中：模拟顾客点了 {n} 下（每下间隔 1.2 秒，接近真人速度）用了 {c} 秒；系统从下单到后厨屏确认收到用了 {d} 毫秒。", "Of which: the simulated customer tapped {n} times (1.2 s apart, about human speed) — {c} s; the system took {d} ms from order to kitchen confirmation."],
   r1c: ["后厨屏在 {b} 弹出 {no}（8 号桌，堂食），响提示音，可打印小票。", "The kitchen screen showed {no} (table 8, eat-in) at {b}, with a chime and a printable ticket."],
-  r1d: ["全部真实扫码单（不含测试和演示）：{n} 单，中位数 {m} 秒，用时最长 {x} 秒，1 分钟内 {w}/{n}。", "All real scanned orders (no tests or demos): {n}, median {m} s, slowest {x} s, within 1 minute {w}/{n}."],
+  r1d: ["全部真实扫码单（不含测试和演示）：{n} 单，中位数 {m} 秒，用时较长的 {x} 秒，1 分钟内 {w}/{n}。", "All real scanned orders (no tests or demos): {n}, median {m} s, slowest {x} s, within 1 minute {w}/{n}."],
   r1none: ["还没有真实扫码单。用右下角的码扫一下就会有。", "No real scanned orders yet — scan the code at the bottom right."],
   r1fail: ["后厨屏 30 秒内没收到。请确认后厨屏已连接（绿点）。", "The kitchen screen didn't receive it within 30 s. Check that it is connected (green dot)."],
   r2a: ["{n} 个随机购物车（每车 1–8 样、每样 1–5 份）：程序合计和另一套独立算法对比，{m} 处不一致。份数多的一车有 {u} 份、{t}。", "{n} random carts (1–8 dishes, 1–5 of each): program total vs an independent method — {m} mismatches. Biggest cart: {u} items, {t}."],
@@ -76,7 +76,7 @@ function loadFrame(id, src) { return new Promise((res) => { const f = $(id); f.o
 async function ensureKitchen() {
   await ensureStaff();
   if (!KD()?.querySelector("#conn.on")) {
-    if (!$("kitchen").src.includes("/kitchen")) await loadFrame("kitchen", `/kitchen?lang=${I18N.lang}`);
+    if (!$("kitchen").src.includes("/kitchen")) await loadFrame("kitchen", `/kitchen?demo=1&lang=${I18N.lang}`);
     await waitFor(() => KD().querySelector("#conn.on"), 10000);
   }
 }

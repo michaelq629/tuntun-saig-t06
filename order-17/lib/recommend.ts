@@ -17,7 +17,7 @@ export function recommendedIds(menu: Menu): string[] {
 export function cleanRecommended(menu: Menu, raw: unknown): { ok: true; ids: string[] } | { ok: false; zh: string; en: string } {
   if (!Array.isArray(raw)) return { ok: false, zh: "推荐列表格式不对", en: "The recommendation list is malformed" };
   const ids = [...new Set(raw.map(String))];
-  if (ids.length > MAX_RECOMMENDED) return { ok: false, zh: `店长推荐最多 ${MAX_RECOMMENDED} 道`, en: `At most ${MAX_RECOMMENDED} recommended dishes` };
+  if (ids.length > MAX_RECOMMENDED) return { ok: false, zh: `店长推荐至多 ${MAX_RECOMMENDED} 道`, en: `At most ${MAX_RECOMMENDED} recommended dishes` };
   if (ids.some((id) => !menu.items.some((i) => i.id === id && !i.hidden))) return { ok: false, zh: "推荐里有菜单上没有的菜", en: "A recommended dish is not on the menu" };
   return { ok: true, ids };
 }

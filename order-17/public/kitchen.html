@@ -13,13 +13,14 @@
 <header class="top"><div class="in">
   <a class="brand" href="/"><span class="logo">厨</span><span class="nm"><span data-i="kTitleShort"></span><span class="sub" data-i="shopShort"></span></span></a>
   <span class="conn" id="conn"><i></i><span id="connTxt"></span></span>
+  <span class="demo-pill" id="demoPill" data-i="demoMode" hidden></span>
   <span class="grow"></span>
   <button id="soundBtn" aria-pressed="false"></button>
   <details class="more" id="more">
     <summary data-i="more"></summary>
     <div class="more-panel">
       <button id="printBtn" aria-pressed="false"></button>
-      <label class="chk"><input type="checkbox" id="showTest"> <span data-i="showTest"></span></label>
+      <button id="clearDemo" data-i="clearDemo" hidden></button>
       <p class="tiny" id="avg"></p>
     </div>
   </details>
@@ -31,14 +32,17 @@
   <div class="kbar">
     <div class="tabs" role="tablist">
       <button data-tab="todo" class="on" id="tabTodo"></button>
-      <button data-tab="ready" id="tabReady"></button>
+      <button data-tab="done" id="tabDone"></button>
     </div>
     <span class="legend"><i class="g"></i><span data-i="legOk"></span><i class="a"></i><span data-i="legWarn"></span><i class="r"></i><span data-i="legLate"></span></span>
   </div>
-  <div class="soldbar" id="soldbar"></div>
+  <div class="allday" id="allday"></div>
   <section class="board" id="board" aria-live="polite"></section>
 </div>
-<div class="undo-bar" id="undoBar" hidden><span id="undoTxt"></span><button id="undoBtn" data-i="undo"></button></div>
+<dialog id="soldDlg" class="k-dlg" aria-labelledby="soldH">
+  <div class="dlg-h"><h2 id="soldH" data-i="soldTitle"></h2><button data-close-sold data-i="close"></button></div>
+  <div class="dlg-b" id="soldList"></div>
+</dialog>
 <div id="print"></div>
 <script src="/common.js"></script>
 <script src="/tour.js"></script>

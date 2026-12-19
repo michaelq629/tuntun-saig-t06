@@ -49,9 +49,9 @@
     </section>
 
     <section class="g" id="customer">
-      <div data-lang="zh"><h2>顾客怎么用（最少点 3 下）</h2><ol>
+      <div data-lang="zh"><h2>顾客怎么用（点 3 下就能下单）</h2><ol>
         <li>微信扫桌上的码，直接打开点单页（不用下载、不用注册、不用填手机号）。码里带着桌号，所以自动是“在店里吃 · 几号桌”；门口的码是“打包带走”。</li>
-        <li>页面顶部是“店长推荐 · 热卖”：店长挑的菜按店长排的顺序在前，后面是最近 7 天点得多的（程序按订单自动算）。点“加入”，或在下面的菜单里选。</li>
+        <li>页面顶部是“店长推荐 · 热卖”：店长挑的菜按店长排的顺序在前，后面是近 7 天点得多的（程序按订单自动算）。点“加入”，或在下面的菜单里选。</li>
         <li><b>不想看字？点大按钮“跟服务员说”</b>：按住说话（或点一下开始、再点一下结束），服务员用普通话回答并显示大字。可以问推荐、问菜、说“来一碗鱼籽炸酱面，两个卤蛋”；说“就这些”，服务员问在店里吃还是打包，再把菜和合计念一遍，说“对”就下单。合计由程序按菜单算，服务员只是念出来。想打字就点“打字问”。</li>
         <li>点“去下单”，看一眼合计，点“确认下单”。屏幕上出现大号取餐号，和“后厨已收单 · 从扫码到收单 xx 秒”。做好了，手机上会变成“做好了”。</li></ol></div>
       <div data-lang="en"><h2>For customers (3 taps minimum)</h2><ol>
@@ -65,14 +65,14 @@
       <div data-lang="zh"><h2>后厨怎么用</h2><ul>
         <li>后厨放一台旧平板或电脑，打开 <code>/kitchen</code>，输入店员 PIN（演示版 2026）。左上角绿点表示实时连接中。</li>
         <li>按 KDS（后厨显示屏）的做法，只留做菜时要看的：新单按到达先后排，自动弹出（点一下“开提示音”就会响）。每张单顶上是特大字的“几号桌 / 打包”和计时；菜名 32 像素、份数 40 像素；口味要求（不要辣、不要葱……）是黄底大字。站在 2 米外也看得清。</li>
-        <li>计时从下单算起：5 分钟内绿色，5–10 分钟黄色，超过 10 分钟红色。做好了点一个大按钮“做好了”，顾客手机马上变；点错了，底部的“撤回”10 秒内可以撤，“已出餐”里也能撤。</li>
-        <li>打印小票、显示测试单都收在右上角“更多”里，不占做菜的屏幕。</li>
+        <li>计时从下单算起：5 分钟内绿色，5–10 分钟黄色，超过 10 分钟红色。流程是“开始做 → 每做好一道点菜名划掉 → 出餐”：堂食出餐就是已上桌；打包点“出餐 · 叫号”，顾客手机弹出大号“A435 可以取餐了”并响铃震动，取走后点“已取走”。点错了在“已出餐”里撤回。急单点“加急”排到前面。</li>
+        <li>顶上的“还要做”把所有没做完的单按菜加起来（鱼籽炸酱面 ×5 · 热干面 ×3），方便按菜一锅下。卖完了点“估清”，顾客菜单和店主后台马上变成售罄，后台写明是后厨几点估清的。演示单和测试单不会出现在后厨屏上。</li>
         <li>推送断了也不会漏单：每 4 秒还会再拉一次。</li></ul></div>
       <div data-lang="en"><h2>For the kitchen</h2><ul>
         <li>Put an old tablet or PC in the kitchen, open <code>/kitchen</code> and enter the staff PIN (demo: 2026). The green dot means it's live.</li>
         <li>Following kitchen-display (KDS) practice, it shows only what cooks need: tickets in arrival order, popping up by themselves (tap “Turn on chime” once for sound). Each ticket leads with the table or “Takeaway” in very large type and a timer; dishes at 32 px, quantities at 40 px; requests (no chili, no scallion…) in large type on yellow. Readable from 2 metres.</li>
-        <li>The timer runs from ordering: green under 5 minutes, yellow 5–10, red over 10. One big “Done” button finishes a ticket and the customer's phone updates; a mistaken tap can be undone from the bar at the bottom for 10 s, or from the “Done” tab.</li>
-        <li>Printing and test orders live under “More” at the top right, out of the cooking view.</li>
+        <li>The timer runs from ordering: green under 5 minutes, yellow 5–10, red over 10. The flow is “Start → tap each dish as it's done → Serve”: for eat-in, serving means it's at the table; for takeaway, “Ready · call” makes the customer's phone show a big “A435 is ready” with a chime and vibration, then “Picked up” closes it. Undo from the “Served” tab. “Rush” moves a ticket to the front.</li>
+        <li>The “To make” bar adds up every dish still to cook across open tickets (fish-roe noodles ×5 · hot-dry noodles ×3), so cooks can batch. “Sold out” flips the customer menu and the back office at once, and the back office shows that the kitchen did it and when. Demo and test orders never show on the kitchen screen.</li>
         <li>No order is lost if the live link drops: the screen also re-checks every 4 seconds.</li></ul></div>
     </section>
 
@@ -80,7 +80,7 @@
       <div data-lang="zh"><h2>店主怎么用</h2><ul>
         <li><b>改价格</b>：后台“菜单和价格”，在价格框里改，按回车。<b>标售罄</b>：点开关。<b>下架 / 上架</b>、<b>改菜名和介绍</b>、<b>新增菜品</b>都在这一页。每次保存，开着点单页的手机马上更新，页面上显示推给了几台、用了几毫秒。</li>
         <li>顾客手机上还是旧价时下单，服务器会拒收并请顾客确认新价格——不会出现“页面上一个价、收银一个价”。</li>
-        <li><b>店长推荐</b>：“菜单和价格”顶部，点菜名旁边的 ☆ 加入（最多 6 道），↑ ↓ 排顺序。顾客菜单顶部按这个顺序显示，会说话的服务员也先推荐它们。“热卖”不用设：程序按最近 7 天的订单自动算份数前 3。</li>
+        <li><b>店长推荐</b>：“菜单和价格”顶部，点菜名旁边的 ☆ 加入（至多 6 道），↑ ↓ 排顺序。顾客菜单顶部按这个顺序显示，会说话的服务员也先推荐它们。“热卖”不用设：程序按近 7 天的订单自动算份数前 3。</li>
         <li><b>生意数据</b>：今天到现在的营业额、订单数、客单价，和昨天、上周同一天<b>同一时间之前</b>比（这样比才公平）；近 14 天营业额；每小时订单（高峰在几点）；卖得多和卖得少的菜；堂食 / 打包；怎么点的（自己点 / 打字 / 说话）；顾客想点但已售罄的次数（哪道菜该多备）；加单数；扫码到后厨收单秒数（只算真实订单）。每个数字都有“怎么算的”说明。为了图表不空，演示版混入了 14 天<b>示例历史订单</b>，页面上标明，可一键只看真实订单；测试单和演示单一律不算。</li>
         <li><b>订单明细</b>：按日期、堂食/打包、状态筛选，点一行看明细，导出 Excel（汇总在前，明细在后）。</li>
         <li><b>桌贴二维码</b>：每张桌一个码，门口一个打包码，点“打印全部”。</li></ul></div>
@@ -101,7 +101,7 @@
         <li><b>不用打字</b>：问题、口味要求（不要辣、不要葱、豆浆要热的……）都是点一下的按钮；没有必须填写的输入框。</li>
         <li><b>可以说话</b>：点 🎤 说“来一碗鱼籽炸酱面，加个卤蛋，打包”，录音送到店里自己的 Whisper 服务器听写（不经过谷歌或其他云端语音服务），小二自动加进购物车。</li>
         <li><b>可以听</b>：小二的每条回答都有“🔊 读给我听”。</li>
-        <li><b>看得清</b>：取餐号 64 像素大字，进度用“已下单 → 后厨已收到，正在做 → 做好了”三步显示。</li></ul></div>
+        <li><b>看得清</b>：取餐号 64 像素大字，进度实时显示“已下单 → 制作中（几道做好了）→ 可以取餐 / 已上桌”，打包单叫号时手机响铃震动。</li></ul></div>
       <div data-lang="en"><h2>Easy for older customers</h2><ul>
         <li><b>Large-text mode</b>: “Large text” at the top right (or the yellow bar) enlarges text by about 25%, makes buttons at least 60 px tall and puts one thing per row; it's remembered next time.</li>
         <li><b>Talk to the waiter</b>: the big button at the top. Hold to talk; the waiter answers in spoken Mandarin with large text, adds dishes, reads back the order and total, and orders only after “yes”. Speech goes to the shop's own Whisper server; the voice is xAI text-to-speech (cached per sentence, common lines generated at start-up); if the voice can't play, the large text stays and a note says to read it. Without internet or AI, the waiter still takes orders by dish name using rules.</li>
@@ -174,7 +174,7 @@ const SOP = {
     ["1. 录菜单", "店主报菜品和价格（或拍菜单照片），我们录入后台；店主在后台逐项核对价格。", "店主 + 我们", "后台里的完整菜单", "店主签字确认每道菜的价格", "半天"],
     ["2. 贴码", "打印每张桌的二维码和门口打包码，贴在桌角和门口。", "我们", "13 张桌贴（12 桌 + 门口）", "每张码用 3 部不同手机扫开，桌号都对", "1 小时"],
     ["3. 后厨屏", "后厨放平板或电脑，打开后厨屏，设置店员 PIN、开提示音；需要的话接 58 mm 小票机。", "我们 + 店员", "能响、能打印的后厨屏", "下 5 张测试单，全部 1 秒内弹出", "1 小时"],
-    ["4. 试营业", "店员当顾客，在高峰前点 10 单，练“开始做 → 做好了”；店主练改价和标售罄。", "店员 + 店主", "10 张测试单记录", "扫码到收单全部 ≤ 60 秒；改价后手机即时变化", "1 天"],
+    ["4. 试营业", "店员当顾客，在高峰前点 10 单，练“开始做 → 出餐”；店主练改价和标售罄。", "店员 + 店主", "10 张测试单记录", "扫码到收单全部 ≤ 60 秒；改价后手机即时变化", "1 天"],
     ["5. 正式上线", "撤掉测试单；店员教头一回来的老人点“大字”和 🎤。", "店员", "上线公告（门口立牌）", "上线头一周没有算错钱的单", "1 周"],
     ["6. 每周复盘", "看后台：哪道菜卖得多、哪个时段忙、扫码到收单的秒数；调整“常点的”和备料。", "店主", "每周导出的 Excel", "扫码到收单中位数保持在 60 秒内", "每周 15 分钟"]],
   en: [["Phase", "What happens", "Who", "Deliverable", "Acceptance check", "Time"],
@@ -210,7 +210,7 @@ async function render() {
     ["<b>Total</b>", "", `<b>about ¥${(aiMonth + elec).toFixed(0)}</b>`],
   ];
   document.getElementById("costTable").innerHTML = `<tr><th>${t("cItem")}</th><th>${t("cHow")}</th><th class="num">${t("cMonth")}</th></tr>` + rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td></tr>`).join("");
-  const caps = { zh: ["① 首页：三块屏和四个不一样的地方", "② 顾客手机：跟服务员说，菜和合计（程序算）念一遍，说“对”才下单", "③ 后厨屏：桌号、份数、口味大字，计时变色，一个“做好了”", "④ 店主后台：今天和昨天、上周同时段比，高峰、卖得好和卖得少的菜", "⑤ 店主后台：店长推荐排顺序，标售罄、改价马上生效"], en: ["① Home: three screens and four differences", "② Customer phone: talk to the waiter; dishes and the code-computed total read back, ordered only after “yes”", "③ Kitchen screen: table, quantities and requests in large type, colour-changing timer, one “Done”", "④ Back office: today vs yesterday and last week at the same time, rush hours, what sells well and slowly", "⑤ Back office: ordered owner's picks; sold-out and price changes live at once"] };
+  const caps = { zh: ["① 首页：三块屏和四个不一样的地方", "② 顾客手机：跟服务员说，菜和合计（程序算）念一遍，说“对”才下单", "③ 后厨屏：桌号、份数、口味大字，计时变色，开始做、逐道划掉、出餐叫号", "④ 店主后台：今天和昨天、上周同时段比，高峰、卖得好和卖得少的菜", "⑤ 店主后台：店长推荐排顺序，标售罄、改价马上生效"], en: ["① Home: three screens and four differences", "② Customer phone: talk to the waiter; dishes and the code-computed total read back, ordered only after “yes”", "③ Kitchen screen: table, quantities and requests in large type, colour-changing timer, start, tick each dish, serve and call", "④ Back office: today vs yesterday and last week at the same time, rush hours, what sells well and slowly", "⑤ Back office: ordered owner's picks; sold-out and price changes live at once"] };
   document.getElementById("shotList").innerHTML = (D.shots || []).map((f, i) => `<figure><img src="/shots/${escHtml(f)}" data-zoom="/shots/${escHtml(f)}" alt="${escHtml(caps[I18N.lang][i] || f)}" loading="lazy"><figcaption>${escHtml(caps[I18N.lang][i] || f)}</figcaption></figure>`).join("");
 }
 I18N.init(); render();

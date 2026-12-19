@@ -2,7 +2,7 @@ export type L10n = { zh: string; en: string };
 export type Spec = { id: string; name: L10n; price: number };
 export type Item = {
   id: string; cat: string; emoji: string; tags: string[]; name: L10n; desc: L10n; specs: Spec[];
-  spicy: number; soldOut?: boolean; hidden?: boolean;
+  spicy: number; soldOut?: boolean; hidden?: boolean; soldOutBy?: "owner" | "kitchen"; soldOutAt?: number;
 };
 export type Menu = {
   schema: string;
@@ -20,7 +20,8 @@ export type Order = {
   lines: OrderLine[]; total: number; count: number; menuVersion: number;
   notes: string[];
   scannedAt: number | null; scanSource: "qr" | "link" | "again"; placedAt: number; pushedAt: number | null; kitchenAt: number | null;
-  status: "new" | "cooking" | "ready" | "cancelled"; cookingAt: number | null; readyAt: number | null;
+  status: "new" | "cooking" | "ready" | "done" | "cancelled"; cookingAt: number | null; readyAt: number | null;
+  doneLines?: boolean[]; rush?: boolean; calledAt?: number | null; calls?: number; doneAt?: number | null;
   source: "tap" | "chat" | "voice" | "mixed"; bigMode: boolean; taps: number | null; lang: "zh" | "en";
   secret: string;
   customerRef: null | string;

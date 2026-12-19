@@ -18,61 +18,56 @@
 <div id="gate"></div>
 <main class="wrap" id="app" hidden>
   <nav class="atabs noprint" role="tablist">
-    <button data-tab="menu" class="on" data-i="tMenu"></button>
+    <button data-tab="today" class="on" data-i="tToday"></button>
+    <button data-tab="menu" data-i="tMenu"></button>
     <button data-tab="orders" data-i="tOrders"></button>
     <button data-tab="qr" data-i="tQr"></button>
   </nav>
 
-  <section id="tab-menu">
-    <div class="card live-card">
-      <div class="grow"><h2 data-i="liveTitle"></h2><p class="small" data-i="liveSub"></p></div>
-      <div class="live-nums"><div><b id="mPhones">—</b><span class="small" data-i="mPhones"></span></div></div>
-    </div>
-    <div class="card rec-card" id="recCard">
-      <div><h2 data-i="recTitle"></h2><p class="small" data-i="recSub"></p></div>
-      <ol class="rec-list" id="recList"></ol>
-      <p class="small" id="hotLine"></p>
-    </div>
+  <section id="tab-today">
+    <div class="sec-head"><h2 data-i="todayTitle"></h2><span class="conn-pill" id="ownerConn"><i></i><span id="ownerConnTxt"></span></span><span class="demo-tag" id="demoTag" data-i="demoTag" hidden></span></div>
+    <div class="tiles" id="todayTiles"></div>
+    <p class="sold-feed" id="soldFeed" hidden></p>
+    <div class="card live-list"><div class="scroll-x"><table id="liveTable"></table></div></div>
+  </section>
+
+  <section id="tab-menu" hidden>
     <div class="row toolbar">
       <button class="primary" id="addDish" data-i="addDish"></button>
       <button id="resetMenu" data-i="resetMenu"></button>
       <span class="grow"></span>
-      <span class="example-tag" data-i="exampleTag"></span>
+      <span class="live-pill" id="mPhones" tabindex="0"></span>
     </div>
+    <p class="hint" data-i="recHint"></p>
     <div id="menuList"></div>
     <p class="tiny" id="menuFoot"></p>
   </section>
 
   <section id="tab-orders" hidden>
-    <div class="card sample-note" id="sampleNote">
-      <p class="small grow" id="sampleTxt"></p>
-      <label class="chk"><input type="checkbox" id="withSample" checked> <span data-i="withSample"></span></label>
-    </div>
+    <div class="sec-head"><h2 data-i="bizTitle"></h2><span class="sample-tag" data-i="sampleTag" data-i-tip="sampleTip" tabindex="0"></span></div>
     <div class="tiles" id="tiles"></div>
     <div class="two">
-      <div class="card"><h2 data-i="dailyTitle"></h2><p class="tiny" data-i="dailySub"></p><div class="bars days" id="dayBars"></div><div class="bars-x days" id="dayX"></div></div>
-      <div class="card"><h2 data-i="hoursTitle"></h2><p class="tiny" id="hoursSub"></p><div class="bars" id="bars"></div><div class="bars-x" id="hoursX"></div></div>
+      <div class="card"><h2 data-i="dailyTitle" data-i-tip="dailyTip" tabindex="0"></h2><div class="bars days" id="dayBars"></div><div class="bars-x days" id="dayX"></div></div>
+      <div class="card"><h2 data-i="hoursTitle"></h2><p class="small" id="hoursSub"></p><div class="bars" id="bars"></div><div class="bars-x" id="hoursX"></div></div>
     </div>
     <div class="two">
-      <div class="card"><h2 data-i="itemsTitle"></h2><p class="tiny" data-i="itemsSub"></p><div class="scroll-x"><table id="itemsTable"></table></div>
-        <h3 class="sub-h" data-i="worstTitle"></h3><p class="tiny" data-i="worstSub"></p><div class="scroll-x"><table id="worstTable"></table></div></div>
+      <div class="card"><h2 data-i="itemsTitle" data-i-tip="itemsTip" tabindex="0"></h2><div class="scroll-x"><table id="itemsTable"></table></div>
+        <h3 class="sub-h" data-i="worstTitle" data-i-tip="worstTip" tabindex="0"></h3><div class="scroll-x"><table id="worstTable"></table></div></div>
       <div class="card"><h2 data-i="moreTitle"></h2><dl class="facts" id="facts"></dl></div>
     </div>
     <h2 class="sec-h2" data-i="ordersTitle"></h2>
     <div class="filters card">
-      <label><span data-i="fFrom"></span><input type="date" id="fFrom"></label>
-      <label><span data-i="fTo"></span><input type="date" id="fTo"></label>
+      <label><span data-i="fRange"></span><select id="fRange"><option value="today" data-i="rToday"></option><option value="7" data-i="r7"></option><option value="30" data-i="r30"></option><option value="" data-i="all"></option></select></label>
       <label><span data-i="fMode"></span><select id="fMode"><option value="" data-i="all"></option><option value="dine" data-i="dine"></option><option value="take" data-i="take"></option></select></label>
-      <label><span data-i="fStatus"></span><select id="fStatus"><option value="" data-i="all"></option><option value="new" data-i="stNew"></option><option value="cooking" data-i="stCooking"></option><option value="ready" data-i="stReady"></option><option value="cancelled" data-i="stCancelled"></option></select></label>
-      <label class="chk"><input type="checkbox" id="fTest"> <span data-i="fTest"></span></label>
-      <button id="fToday" data-i="fToday"></button>
+      <label><span data-i="fStatus"></span><select id="fStatus"><option value="" data-i="all"></option><option value="new" data-i="stNew"></option><option value="cooking" data-i="stCooking"></option><option value="ready" data-i="stReady"></option><option value="done" data-i="stDone"></option><option value="cancelled" data-i="stCancelled"></option></select></label>
+      <span class="grow"></span>
       <button class="primary" id="export" data-i="export"></button>
     </div>
-    <div class="card" style="margin-top:16px"><p class="tiny" data-i="ordersSub"></p><div class="scroll-x"><table id="ordersTable"></table></div></div>
+    <div class="card" style="margin-top:16px"><div class="scroll-x"><table id="ordersTable"></table></div></div>
   </section>
 
   <section id="tab-qr" hidden>
-    <div class="row toolbar noprint"><div class="grow"><h2 data-i="qrTitle"></h2><p class="small" data-i="qrSub"></p></div><button class="primary" id="printQr" data-i="printQr"></button></div>
+    <div class="row toolbar noprint"><h2 class="grow" data-i="qrTitle"></h2><button class="primary" id="printQr" data-i="printQr"></button></div>
     <div class="qrgrid" id="qrgrid"></div>
   </section>
 </main>

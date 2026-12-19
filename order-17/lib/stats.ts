@@ -87,7 +87,7 @@ export async function exportXlsx(all: Order[], f: Filters, lang: "zh" | "en") {
     { header: zh ? "扫码→后厨（秒）" : "Scan→kitchen (s)", key: "s2k", width: 16 }, { header: zh ? "状态" : "Status", key: "status", width: 10 },
     { header: zh ? "来源" : "Source", key: "src", width: 9 }, { header: zh ? "菜单版本" : "Menu version", key: "mv", width: 12 },
   ];
-  const st = { new: zh ? "新单" : "New", cooking: zh ? "在做" : "Cooking", ready: zh ? "已出餐" : "Ready", cancelled: zh ? "已取消" : "Cancelled" };
+  const st = { new: zh ? "新单" : "New", cooking: zh ? "制作中" : "Cooking", ready: zh ? "已出餐" : "Ready", done: zh ? "已取餐" : "Picked up", cancelled: zh ? "已取消" : "Cancelled" };
   for (const x of list) o.addRow({
     no: x.no, at: cst(x.placedAt), mode: x.mode === "dine" ? (zh ? "堂食" : "Dine-in") : (zh ? "打包" : "Takeaway"), table: x.table ?? "",
     items: x.lines.map((l) => `${l.name[lang]}(${l.spec[lang]})×${l.qty} @${yuan(l.unitPrice)}`).join("; "), total: x.total / 100,

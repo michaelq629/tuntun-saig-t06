@@ -6,67 +6,46 @@
 <title data-i-title="flowTitle">完整流程 · 陶仙居</title>
 <link rel="icon" href="/icon.svg">
 <link rel="stylesheet" href="/app.css">
-<style>
-  .flow { max-width: 1280px; }
-  .flow-intro { margin: 8px 0 24px; }
-  .flow-intro h1 { font-size: 24px; }
-  .flow-intro p { margin: 0; color: var(--muted); }
-  .panes { display: grid; grid-template-columns: 400px 1fr; gap: 24px; align-items: start; }
-  .pane h2 { font-size: 16px; margin: 0 0 8px; }
-  .pane .small { margin: 0 0 8px; }
-  .pane iframe { display: block; width: 100%; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
-  #phoneFrame { height: max(520px, calc(100dvh - 300px)); max-width: 400px; }
-  #kitchenFrame { height: max(520px, calc(100dvh - 300px)); background: #1c1917; }
-  @media (max-width: 900px) {
-    .panes { grid-template-columns: 1fr; }
-    #phoneFrame { height: 680px; max-width: none; }
-    #kitchenFrame { height: 600px; }
-  }
-</style>
+<link rel="stylesheet" href="/flow.css">
 </head>
-<body>
+<body class="flow-page">
 <!--DATA-->
 <header class="top"><div class="in">
   <a class="brand" href="/"><span class="logo">陶</span><span class="nm"><span data-i="flowShort"></span><span class="sub" data-i="shopShort"></span></span></a>
-  <a class="btn" href="/" data-i="back"></a>
+  <div class="seg-mini" role="radiogroup" aria-label="view">
+    <button role="radio" data-view="2" data-i="view2"></button>
+    <button role="radio" data-view="3" data-i="view3"></button>
+  </div>
+  <span class="grow"></span>
+  <button id="clearDemo" data-i="clearDemo" hidden></button>
   <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
 </div></header>
-<main class="wrap flow">
-  <section class="flow-intro">
-    <h1 data-i="flowH"></h1>
-    <p data-i="flowP"></p>
+
+<main class="flow-start" id="startView">
+  <div class="card start-card">
+    <h1 data-i="startH"></h1>
+    <p class="small" data-i="startP"></p>
+    <label class="pin-row" id="pinRow" hidden><span data-i="pinLabel"></span><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></label>
+    <p class="err hidden" id="startErr" role="alert"></p>
+    <button class="primary big block" id="startBtn" data-i="startBtn"></button>
+  </div>
+</main>
+
+<main class="panes" id="panes" hidden>
+  <section class="pane pane-phone">
+    <h2><span class="num">1</span><span data-i="paneCust"></span></h2>
+    <div class="frame-box" data-w="390" data-h="844"><iframe id="phoneFrame" data-src="/m?t=1&s=qr&demo=1" data-i-title-attr="paneCust"></iframe></div>
   </section>
-  <section class="panes">
-    <div class="pane">
-      <h2 data-i="paneCust"></h2>
-      <p class="small" data-i="paneCustSub"></p>
-      <iframe id="phoneFrame" data-src="/m?t=1&s=qr" data-i-title-attr="paneCust"></iframe>
-    </div>
-    <div class="pane">
-      <h2 data-i="paneKitchen"></h2>
-      <p class="small" data-i="paneKitchenSub"></p>
-      <iframe id="kitchenFrame" data-src="/kitchen" data-i-title-attr="paneKitchen"></iframe>
-    </div>
+  <section class="pane pane-kitchen">
+    <h2><span class="num">2</span><span data-i="paneKitchen"></span></h2>
+    <div class="frame-box dark" data-w="1100"><iframe id="kitchenFrame" data-src="/kitchen?demo=1" data-i-title-attr="paneKitchen"></iframe></div>
+  </section>
+  <section class="pane pane-owner">
+    <h2><span class="num">3</span><span data-i="paneOwner"></span></h2>
+    <div class="frame-box" data-w="860"><iframe id="ownerFrame" data-src="/admin?demo=1#today" data-i-title-attr="paneOwner"></iframe></div>
   </section>
 </main>
 <script src="/common.js"></script>
-<script>I18N.add({
-  flowTitle: ["完整流程 · 陶仙居", "The whole flow · Taoxianju"], flowShort: ["完整流程", "The whole flow"],
-  flowH: ["顾客下单，后厨马上收到", "A customer orders, the kitchen gets it at once"],
-  flowP: ["左边是顾客的手机，右边是后厨屏，都是真的页面。在左边加一道菜、下单，右边就会弹出这张单。", "On the left is the customer's phone, on the right the kitchen screen. Both are the real pages. Add a dish on the left and place the order; it pops up on the right."],
-  paneCust: ["① 顾客手机", "① Customer's phone"], paneCustSub: ["1 号桌，扫码后看到的页面。", "Table 1, the page you see after scanning."],
-  paneKitchen: ["② 后厨屏", "② Kitchen screen"], paneKitchenSub: ["要先输入店员 PIN（2026，已经填好）。", "Enter the staff PIN the first time (2026, already filled in)."],
-});
-I18N.init();
-function loadFrames() {
-  for (const frame of document.querySelectorAll("iframe[data-src]")) {
-    const src = frame.dataset.src;
-    frame.title = t(frame.dataset.iTitleAttr);
-    frame.src = `${src}${src.includes("?") ? "&" : "?"}lang=${I18N.lang}`;
-  }
-}
-loadFrames();
-document.addEventListener("langchange", loadFrames);
-</script>
+<script src="/flow.js"></script>
 </body>
 </html>
