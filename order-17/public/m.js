@@ -11,7 +11,7 @@ I18N.add({
   capConfirm: ["合计 {t}，说“对”就下单", "Total {t} — say “yes” to order"], capMode: ["在店里吃，还是打包？", "Eat here or takeaway?"], capPlaced: ["已下单，取餐号 {n}", "Ordered — number {n}"],
   wCartTitle: ["您点的", "Your order"], wTotal: ["合计", "Total"], wEmpty: ["还没点菜", "Nothing ordered yet"],
   wcRec: ["有什么推荐？", "What do you recommend?"], wcDone: ["就这些，下单", "That's all, place it"], wcRead: ["我点了什么？", "What did I order?"], wcDine: ["在店里吃", "Eating here"], wcTake: ["打包带走", "Takeaway"],
-  wcYes: ["对，下单", "Yes, place it"], wcNo: ["不对，要改", "No, change it"], wcAgain: ["再说一遍", "Say that again"],
+  wcYes: ["对，下单", "Yes, place it"], wcNo: ["不对，要改", "No, change it"], wcAgain: ["再说一遍", "Say that again"], wHello: ["您好！想吃点什么？点下面的麦克风直接说；也可以点下面的按钮，或者打字。", "Hi! What would you like? Tap the mic below and just say it — or tap a button below, or type."],
   wTotalTip: ["合计 = 每样菜的菜单单价 × 份数，再加起来，由程序计算；服务员只是把这个数念出来，AI 不碰价格。", "Total = each dish's menu price × quantity, added up by code; the waiter only reads this number out — the AI never touches prices."],
   askTitle: ["问问点单小二", "Ask our order helper"], askSub: ["不会选？说一句话就行，小二帮你推荐、帮你点。", "Not sure? Just say it — the helper suggests and orders for you."],
   micTap: ["点一下说话", "Tap to speak"], typeIt: ["打字", "Type"], micStop: ["说完了", "Done"],
@@ -111,7 +111,7 @@ function renderQuick() {
   $("quick").innerHTML = picks.map((it) => {
     const sp = it.specs[0];
     return `<div class="qcard" data-item="${it.id}">
-      <span class="em" aria-hidden="true">${escHtml(it.emoji)}</span>
+      ${dishPic(it)}
       <h3>${escHtml(I18N.pick(it.name))}${it.specs.length > 1 ? `<span class="sp">${escHtml(I18N.pick(sp.name))}</span>` : ""}</h3>
       <div class="buy">${priceSpan(it, sp)}${stepper(it, sp)}</div></div>`;
   }).join("");
@@ -123,7 +123,7 @@ function renderMenu() {
   $("items").innerHTML = cats.map((c) => `<h2 class="cat-h" id="cat-${c.id}">${escHtml(I18N.pick(c.name))}</h2><div class="grid2">${
     menu.items.filter((i) => i.cat === c.id).sort((a, b) => Number(!!a.soldOut) - Number(!!b.soldOut)).map((it) => `
     <article class="item ${it.soldOut ? "out" : ""}" data-item="${it.id}">
-      <div class="em" aria-hidden="true">${escHtml(it.emoji)}</div>
+      ${dishPic(it)}
       <div class="body"><h3>${escHtml(I18N.pick(it.name))}${it.soldOut ? `<span class="tag out">${t("soldOut")}</span>` : badge(it)}</h3>
       <p class="desc">${spicyTag(it)}${escHtml(I18N.pick(it.desc))}</p>
       <div class="specs">${it.specs.map((sp) => `<div class="spec"><span>${it.specs.length > 1 || sp.id !== "std" ? `<span class="lab">${escHtml(I18N.pick(sp.name))}</span>` : ""}${priceSpan(it, sp)}</span>${stepper(it, sp)}</div>`).join("")}</div></div>
@@ -138,7 +138,7 @@ function cartLinesHtml() {
   return ls.map((l) => {
     const it = itemOf(l.itemId), sp = specOf(it, l.specId);
     if (!it || !sp) return "";
-    return `<div class="cline"><div><div class="nm">${escHtml(I18N.pick(it.name))}</div><div class="sub">${escHtml(I18N.pick(sp.name))} · ${priceSpan(it, sp)}</div></div>
+    return `<div class="cline"><div class="cdish">${dishPic(it)}<div><div class="nm">${escHtml(I18N.pick(it.name))}</div><div class="sub">${escHtml(I18N.pick(sp.name))} · ${priceSpan(it, sp)}</div></div></div>
       <div class="lt" ${tipAttr(t("lineTip", { u: money(sp.price), q: l.qty, l: money(sp.price * l.qty) }))}>${money(sp.price * l.qty)}</div>
       <div>${stepper(it, sp)}</div></div>`;
   }).join("");
@@ -182,7 +182,7 @@ document.addEventListener("click", (e) => {
   if (d.close) { $(d.close).hidden = true; return; }
   if (b.hasAttribute("data-open-cart")) { openCart(); return; }
   if (d.ask) { openChat(); send(t(d.ask)); return; }
-  if (d.sug) { const [i, s] = d.sug.split("|"); usedChat = true; setCart(i, s, (cart.get(d.sug) || 0) + 1); toast(`${t("added")}：${I18N.pick(itemOf(i)?.name)}`); return; }
+  if (d.sug) { const [i, s] = d.sug.split("|"); usedChat = true; setCart(i, s, (cart.get(d.sug) || 0) + 1); if (!b.closest("#waiterSheet")) toast(`${t("added")}：${I18N.pick(itemOf(i)?.name)}`); return; }
   if (d.say) { readAloud(b); return; }
 });
 $("openCart").onclick = () => openCart();
@@ -329,7 +329,7 @@ async function send(q, viaVoice = false) {
       ...r.rejected.map((x) => `<div class="act no">✕ ${x.reason === "sold_out" ? t("rejSold", { n: escHtml(I18N.pick(x.name)) }) : x.reason === "not_on_menu" ? t("rejNone", { n: escHtml(x.asked) }) : t("rejQty", { n: escHtml(I18N.pick(x.name) || x.asked) })}</div>`),
       ...(modeChanged ? [`<div class="act mode">${mode === "take" ? t("modeTake") : t("modeDine")}</div>`] : []),
     ];
-    const sug = r.suggest.filter((s) => !cart.has(`${s.itemId}|${s.specId}`)).map((s) => { const it = itemOf(s.itemId), sp = specOf(it, s.specId); return it && sp && !it.soldOut ? `<button class="soft" data-sug="${s.itemId}|${s.specId}">${t("sugAdd", { n: escHtml(I18N.pick(it.name)) + (it.specs.length > 1 ? " " + escHtml(I18N.pick(sp.name)) : "") })} ${money(sp.price)}</button>` : ""; }).join("");
+    const sug = r.suggest.filter((s) => !cart.has(`${s.itemId}|${s.specId}`)).map((s) => { const it = itemOf(s.itemId), sp = specOf(it, s.specId); return it && sp && !it.soldOut ? `<button class="soft dish-sug" data-sug="${s.itemId}|${s.specId}">${dishPic(it)}${t("sugAdd", { n: escHtml(I18N.pick(it.name)) + (it.specs.length > 1 ? " " + escHtml(I18N.pick(sp.name)) : "") })} ${money(sp.price)}</button>` : ""; }).join("");
     wait.className = "msg bot";
     wait.innerHTML = `<div class="txt">${escHtml(r.reply)}</div>${acts.length ? `<div class="acts">${acts.join("")}</div>` : ""}${sug ? `<div class="sug">${sug}</div>` : ""}<button class="ghost say" data-say="1">${t("readAloud")}</button>`;
     wait.dataset.reply = r.reply; wait.dataset.via = r.via;
@@ -390,19 +390,46 @@ function micUi(on) {
 $("mic").onclick = toggleMic;
 
 const SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA";
-// Voice waiter: the customer speaks first. Tap the mic to listen, tap again (or pause ~1.5 s) to send.
-// The reply is spoken aloud; on screen there is only one short caption plus the dish buttons and the cart.
-const STT_TIMEOUT_MS = 8000, TURN_TIMEOUT_MS = 20000, SILENCE_MS = 1500, MAX_REC_MS = 10000;
-const waiter = { stage: "order", modeSet: false, expected: null, history: [], busy: false, starting: false, say: "", caption: "", suggest: [], audio: new Audio(), rec: null, chunks: [], timer: 0, seq: 0, speaking: false, discard: false };
+I18N.add({
+  wVoice: ["说话", "Talk"], wStHear: ["正在听懂…", "Understanding…"], wTalkHear: ["正在听懂…请稍等", "Understanding… one moment"],
+  wHearing: ["正在听懂您说的话…（{s} 秒）", "Working out what you said… ({s}s)"],
+  wTapHear: ["点这里听", "Tap to listen"], wStop: ["停下", "Stop"], wNoVoice: ["声音暂时放不出来，请看上面的字。", "The voice can't play right now — please read the text above."],
+  wInCart: ["✓ 已加入 {n}", "✓ Added {n}"],
+});
+// Voice waiter as a chat: the customer's words (spoken or typed) and the waiter's full reply appear as bubbles in a scrolling
+// transcript; the reply is also read aloud. Every reply has its own replay button, and if the browser blocks sound the button
+// turns into a big "点这里听" so nothing is ever audio-only.
+const STT_TIMEOUT_MS = 25000, TURN_TIMEOUT_MS = 25000, SILENCE_MS = 1500, MAX_REC_MS = 10000;
+const waiter = { stage: "order", modeSet: false, expected: null, history: [], log: [], busy: false, hearing: 0, starting: false, typing: false, audio: new Audio(), out: null, node: null, rec: null, chunks: [], timer: 0, seq: 0, speaking: false, discard: false };
+let wSeqId = 0;
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+// Browsers (Safari above all) only allow sound that starts from a tap. Every tap inside the waiter re-arms both players:
+// the <audio> element (by playing a silent clip) and a Web Audio context (resumed). The reply then plays on whichever works.
+function unlockAudio() {
+  try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) { waiter.out = waiter.out || new AC(); if (waiter.out.state !== "running") waiter.out.resume().catch(() => null); } } catch { waiter.out = null; }
+  const a = waiter.audio;
+  if (waiter.speaking || !a.paused) return;
+  try { a.onplaying = a.onended = a.onpause = null; a.src = SILENT_WAV; a.play()?.catch?.(() => null); } catch { waiter.audio = new Audio(); }
+}
+function fitWaiter() {
+  const sh = $("waiterSheet"), inn = sh.firstElementChild, vv = window.visualViewport;
+  if (!vv || sh.hidden || innerWidth >= 760) { inn.style.height = ""; inn.style.transform = ""; sh.style.alignItems = ""; return; }
+  sh.style.alignItems = "flex-start"; inn.style.height = `${vv.height}px`; inn.style.transform = `translateY(${vv.offsetTop}px)`;
+  scrollLog(true);
+}
+window.visualViewport?.addEventListener("resize", fitWaiter);
+window.visualViewport?.addEventListener("scroll", fitWaiter);
 function openWaiter() {
   $("waiterSheet").hidden = false;
-  try { waiter.audio.src = SILENT_WAV; waiter.audio.play().catch(() => null); } catch { waiter.audio = new Audio(); }
-  renderWaiter();
+  unlockAudio();
+  renderWaiter(); fitWaiter(); scrollLog(true);
 }
 function stopVoice() {
   waiter.seq++;
-  try { waiter.audio.pause(); waiter.audio.currentTime = 0; } catch { /* nothing playing */ }
-  waiter.speaking = false;
+  try { waiter.audio.pause(); } catch { /* nothing playing */ }
+  try { waiter.node?.stop(); } catch { /* already stopped */ }
+  waiter.node = null; waiter.speaking = false;
+  for (const e of waiter.log) if (e.au === "playing" || e.au === "loading") e.au = "done";
 }
 function closeWaiter() {
   stopVoice();
@@ -410,33 +437,62 @@ function closeWaiter() {
 }
 function waiterChips() {
   const chips = waiter.stage === "confirm" ? [["wcYes", "primary"], ["wcNo", ""]] : waiter.stage === "mode" ? [["wcDine", ""], ["wcTake", ""]] : [["wcRec", ""], ["wcRead", ""], ["wcDone", ""]];
-  return [...chips, ...(waiter.say ? [["wcAgain", "ghost"]] : [])].map(([k, cls]) => `<button class="chip ${cls}" data-wsay="${k}">${t(k)}</button>`).join("");
+  return chips.map(([k, cls]) => `<button class="chip ${cls}" data-wsay="${k}">${t(k)}</button>`).join("");
 }
-function talkLabel() {
-  if (waiter.rec) return t("wTalkRecTap");
-  if (waiter.busy) return t("wTalkBusy");
-  if (waiter.speaking) return t("wTalkSpeak");
-  return t("wTalkIdle");
+function waiterState() { return waiter.rec ? "listen" : waiter.hearing ? "hear" : waiter.busy ? "think" : waiter.speaking ? "speak" : "idle"; }
+function talkLabel() { return { listen: t("wTalkRecTap"), hear: t("wTalkHear"), think: t("wTalkBusy"), speak: t("wTalkSpeak"), idle: t("wTalkIdle") }[waiterState()]; }
+const dishName = (a) => { const it = itemOf(a.itemId), sp = specOf(it, a.specId); return it ? I18N.pick(it.name) + (it.specs.length > 1 && sp ? `·${I18N.pick(sp.name)}` : "") : ""; };
+function sugHtml(s) {
+  const it = itemOf(s.itemId), sp = specOf(it, s.specId);
+  if (!it || !sp || it.soldOut) return "";
+  const nm = escHtml(I18N.pick(it.name)) + (it.specs.length > 1 ? " " + escHtml(I18N.pick(sp.name)) : "");
+  if (cart.has(`${s.itemId}|${s.specId}`)) return `<button class="soft dish-sug in" disabled>${dishPic(it)}${t("wInCart", { n: nm })}</button>`;
+  return `<button class="soft dish-sug" data-sug="${s.itemId}|${s.specId}">${dishPic(it)}${t("sugAdd", { n: nm })} ${money(sp.price)}</button>`;
 }
-function renderWaiter() {
-  $("wSay").textContent = waiter.caption;
-  $("wSug").innerHTML = waiter.suggest.filter((s) => !cart.has(`${s.itemId}|${s.specId}`)).map((s) => { const it = itemOf(s.itemId), sp = specOf(it, s.specId); return it && sp && !it.soldOut ? `<button class="soft" data-sug="${s.itemId}|${s.specId}">${t("sugAdd", { n: escHtml(I18N.pick(it.name)) })} ${money(sp.price)}</button>` : ""; }).join("");
-  const ls = lines();
-  const { total } = totals();
+function msgHtml(e) {
+  const nu = e.shown ? "" : " new"; e.shown = true;
+  if (e.who === "me") return `<div class="w-msg me${nu}">${escHtml(e.text)}</div>`;
+  if (e.who === "sys") return `<div class="w-msg sys${nu}" role="status">${escHtml(e.text)}</div>`;
+  const acts = (e.acts || []).map(([cls, txt]) => `<div class="act ${cls}">${escHtml(txt)}</div>`).join("");
+  const sug = (e.sug || []).map(sugHtml).join("");
+  const lab = e.au === "blocked" ? t("wTapHear") : e.au === "playing" ? t("wStop") : t("wcAgain");
+  return `<div class="w-msg bot${nu}" data-entry="${e.id}"><div class="w-txt">${escHtml(e.text)}</div>${acts ? `<div class="w-acts">${acts}</div>` : ""}${sug ? `<div class="w-sugs">${sug}</div>` : ""}`
+    + `<button class="w-replay ${e.au === "blocked" ? "loud" : e.au === "playing" ? "on" : ""}" data-replay="${e.id}">${SPK}<span>${lab}</span></button></div>`;
+}
+function scrollLog(force) { const el = $("wLog"); if (force || waiter.stick) el.scrollTop = el.scrollHeight; }
+const nearBottom = () => { const el = $("wLog"); return el.scrollHeight - el.scrollTop - el.clientHeight < 80; };
+function renderLog(force = false) {
+  const el = $("wLog");
+  waiter.stick = force || nearBottom();
+  const rows = [`<div class="w-msg bot hello">${escHtml(t("wHello"))}</div>`, ...waiter.log.map(msgHtml)];
+  if (waiter.hearing) rows.push(`<div class="w-msg me pending" id="wHearing" role="status">${t("wHearing", { s: Math.max(1, Math.round((Date.now() - waiter.hearing) / 1000)) })}</div>`);
+  else if (waiter.busy) rows.push(`<div class="w-msg bot think" role="status" aria-label="${t("wStThink")}"><span class="w-dots"><i></i><i></i><i></i></span></div>`);
+  el.innerHTML = rows.join("");
+  scrollLog(waiter.stick);
+}
+function wPush(e) { e.id = ++wSeqId; waiter.log.push(e); if (waiter.log.length > 60) waiter.log.shift(); return e; }
+function renderWaiter(force = false) {
+  const stick = force || nearBottom();
+  const ls = lines(), { total } = totals();
   $("wCart").hidden = !ls.length;
-  $("wCart").innerHTML = ls.length ? `<h3>${t("wCartTitle")} · ${mode === "dine" ? t("dine") : t("take")}</h3>` + ls.map((l) => { const it = itemOf(l.itemId), sp = specOf(it, l.specId); return it && sp ? `<div class="w-line"><span>${escHtml(I18N.pick(it.name))}${it.specs.length > 1 ? ` · ${escHtml(I18N.pick(sp.name))}` : ""} × ${l.qty}</span><b>${money(sp.price * l.qty)}</b></div>` : ""; }).join("") + `<div class="w-line w-total"><span>${t("wTotal")}</span><b ${tipAttr(t("wTotalTip"))}>${money(total)}</b></div>` : "";
+  $("wCart").innerHTML = ls.length ? `<span class="lab">${t("wCartTitle")} · ${mode === "dine" ? t("dine") : t("take")}</span><span class="items">${ls.map((l) => { const it = itemOf(l.itemId), sp = specOf(it, l.specId); return it && sp ? `${escHtml(I18N.pick(it.name))}${it.specs.length > 1 ? `·${escHtml(I18N.pick(sp.name))}` : ""}×${l.qty}` : ""; }).filter(Boolean).join(I18N.lang === "en" ? ", " : "、")}</span><b ${tipAttr(t("wTotalTip"))}>${money(total)}</b>` : "";
   $("wChips").innerHTML = waiterChips();
   renderWaiterState();
+  renderLog(stick); // after the cart line and chips, so the newest bubble ends up just above them
 }
-function waiterState() { return waiter.rec ? "listen" : waiter.busy ? "think" : waiter.speaking ? "speak" : "idle"; }
 function renderWaiterState() {
-  const state = waiterState();
-  $("waiterSheet").dataset.state = state;
-  $("wStatus").textContent = { listen: t("wStListen"), think: t("wStThink"), speak: t("wStSpeak"), idle: "" }[state];
+  const state = waiterState(), sh = $("waiterSheet");
+  sh.dataset.state = state;
+  sh.classList.toggle("typing", waiter.typing);
+  $("wCompose").hidden = !waiter.typing;
+  $("wStatus").textContent = { listen: t("wStListen"), hear: t("wStHear"), think: t("wStThink"), speak: t("wStSpeak"), idle: "" }[state];
   $("wTalkTxt").textContent = talkLabel();
   $("wTalk").setAttribute("aria-label", talkLabel());
   $("wTalk").classList.toggle("rec", !!waiter.rec);
-  $("wTalk").disabled = waiter.busy && !waiter.rec;
+  $("wTalk").disabled = (waiter.busy || !!waiter.hearing) && !waiter.rec;
+  const lock = waiter.busy || !!waiter.rec || !!waiter.hearing;
+  $("wChips").querySelectorAll("button").forEach((b) => { b.disabled = lock; });
+  $("wSend").disabled = lock;
 }
 const WAVE_BARS = () => [...$("wWave").children];
 function drawWave() {
@@ -457,10 +513,13 @@ function drawWave() {
   if (waiter.spoke && now - waiter.lastLoud > SILENCE_MS && waiter.rec.state === "recording") { waiter.rec.stop(); return; }
   requestAnimationFrame(drawWave);
 }
+// The level meter gets its own AudioContext per recording and closes it afterwards: on iPhone an open context tied to the
+// microphone keeps the phone in call mode, which sends the waiter's voice to the quiet earpiece instead of the speaker.
 function watchLevel(stream) {
   waiter.spoke = false; waiter.lastLoud = Date.now();
   try {
-    const ac = waiter.ac || (waiter.ac = new AudioContext());
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ac = (waiter.ac = new AC());
     ac.resume?.();
     const an = ac.createAnalyser(); an.fftSize = 1024;
     ac.createMediaStreamSource(stream).connect(an);
@@ -468,127 +527,155 @@ function watchLevel(stream) {
     requestAnimationFrame(drawWave);
   } catch { waiter.analyser = null; }
 }
-const clip = (s, n = 18) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
-const dishName = (a) => { const it = itemOf(a.itemId), sp = specOf(it, a.specId); return it ? I18N.pick(it.name) + (it.specs.length > 1 && sp ? `·${I18N.pick(sp.name)}` : "") : ""; };
-// One short line (≤ ~20 characters) built by code from what the reply actually did. Prices come from totals(), never from the AI text.
-function captionOf(r) {
-  if (r.order) return t("capPlaced", { n: r.order.no });
-  if (r.stage === "confirm") return t("capConfirm", { t: money(totals().total) });
-  if (r.stage === "mode") return t("capMode");
-  const adds = (r.actions || []).filter((a) => a.op === "add"), dels = (r.actions || []).filter((a) => a.op === "remove");
-  if (adds.length === 1) return clip(t("capAdd", { n: `${dishName(adds[0])} ×${adds[0].qty}` }), 20);
-  if (adds.length > 1) return t("capAddN", { n: adds.length });
-  if (dels.length) return clip(t("capDel", { n: dishName(dels[0]) }), 20);
-  if ((r.suggest || []).length) return t("capSug");
-  return "";
+function stopLevel() { try { waiter.ac?.close(); } catch { /* already closed */ } waiter.ac = null; waiter.analyser = null; }
+function spoke(via) { window.__waiterSpoke = (window.__waiterSpoke || 0) + 1; window.__waiterVoiceVia = via; }
+// Plays one reply. 1) the unlocked <audio> element; 2) Web Audio, if the element is refused; 3) otherwise the reply's
+// button becomes a big "点这里听" — a tap on it plays inside the tap, which every browser allows.
+async function playEntry(e, seq) {
+  const a = waiter.audio;
+  const done = () => { if (seq !== waiter.seq) return; waiter.speaking = false; if (e.au === "playing") e.au = "done"; renderWaiter(); };
+  a.onplaying = () => { if (seq !== waiter.seq) return; waiter.speaking = true; e.au = "playing"; spoke("audio"); renderWaiter(); };
+  a.onended = a.onpause = done;
+  a.src = e.url;
+  try { await a.play(); return; } catch (err) { a.onplaying = a.onended = a.onpause = null; if (seq !== waiter.seq || err?.name === "AbortError") return; }
+  const ctx = waiter.out;
+  if (!ctx || ctx.state !== "running") throw new Error("blocked");
+  const buf = await ctx.decodeAudioData(await e.blob.arrayBuffer());
+  if (seq !== waiter.seq) return;
+  const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+  src.onended = () => { if (waiter.node === src) waiter.node = null; done(); };
+  waiter.node = src; src.start();
+  waiter.speaking = true; e.au = "playing"; spoke("webaudio"); renderWaiter();
 }
-function firstLine(s) { return clip((s.split(/[。！？!?\n]/)[0] || s).trim(), 20); }
-async function speak(text, fallback = "") {
+async function speak(e, fromTap = false) {
   stopVoice();
   const seq = waiter.seq;
-  if (!text) return;
-  const fail = () => { if (seq !== waiter.seq) return; waiter.speaking = false; if (!waiter.caption) { waiter.caption = fallback || firstLine(text); $("wSay").textContent = waiter.caption; } renderWaiterState(); };
+  if (!e?.say) return;
   try {
-    const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 12000);
-    const r = await fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, lang: I18N.lang }), signal: ac.signal });
-    clearTimeout(to);
-    if (!r.ok) throw new Error("tts");
-    const blob = await r.blob();
-    if (seq !== waiter.seq) return; // the customer tapped the mic (barge-in) or closed the sheet while the voice was loading
-    waiter.audio.src = URL.createObjectURL(blob);
-    waiter.audio.onplaying = () => { if (seq === waiter.seq) { waiter.speaking = true; renderWaiterState(); } };
-    waiter.audio.onended = waiter.audio.onpause = () => { if (seq === waiter.seq) { waiter.speaking = false; renderWaiterState(); } };
-    await waiter.audio.play();
-    window.__waiterSpoke = (window.__waiterSpoke || 0) + 1;
-  } catch { fail(); }
+    if (!e.url) {
+      e.au = "loading";
+      const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 15000);
+      const r = await fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: e.say, lang: e.lang || I18N.lang }), signal: ac.signal });
+      clearTimeout(to);
+      if (!r.ok) throw new Error("tts");
+      e.blob = await r.blob(); e.url = URL.createObjectURL(e.blob);
+      if (seq !== waiter.seq) { e.au = "done"; return; }
+    }
+    await playEntry(e, seq);
+  } catch {
+    if (seq !== waiter.seq) return;
+    waiter.speaking = false; e.au = "blocked";
+    if (fromTap) toast(t("wNoVoice"));
+    renderWaiter();
+  }
 }
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(t("wSlow"))), ms))]);
+function actsOf(r, prevMode) {
+  const acts = (r.actions || []).map((a) => [a.op === "add" ? "add" : "mode", `${a.op === "add" ? "✓ " + t("added") : "− " + t("removed")}：${dishName(a) || I18N.pick(a.name)} × ${a.qty}`]);
+  for (const x of r.rejected || []) acts.push(["no", `✕ ${x.reason === "sold_out" ? t("rejSold", { n: I18N.pick(x.name) }) : x.reason === "not_on_menu" ? t("rejNone", { n: x.asked }) : t("rejQty", { n: I18N.pick(x.name) || x.asked })}`]);
+  if (r.mode !== prevMode) acts.push(["mode", r.mode === "take" ? t("modeTake") : t("modeDine")]);
+  return acts;
+}
 async function waiterCall(extra) {
   if (waiter.busy) return;
   stopVoice();
-  waiter.busy = true; waiter.caption = ""; $("wNote").textContent = ""; renderWaiter();
+  if (extra.q) wPush({ who: "me", text: extra.q });
+  waiter.busy = true; renderWaiter(true);
   const seq = waiter.seq;
   try {
     const r = await withTimeout(api("/api/waiter", { lang: I18N.lang, lines: lines(), mode, modeSet: waiter.modeSet, stage: waiter.stage, expectedTotal: waiter.expected, sid, history: waiter.history, bigMode: big, taps, notes: [...notes], ...extra }), TURN_TIMEOUT_MS);
-    if (seq !== waiter.seq) return;
     if (extra.q) { waiter.history.push({ role: "user", text: extra.q }, { role: "bot", text: r.say }); waiter.history = waiter.history.slice(-6); usedChat = true; if (extra.voice) usedVoice = true; }
+    const prevMode = mode;
     cart = new Map(r.lines.map((l) => [`${l.itemId}|${l.specId}`, l.qty])); saveCart();
-    mode = r.mode; waiter.modeSet = r.modeSet; waiter.stage = r.stage; waiter.expected = r.expectedTotal; waiter.say = r.say; waiter.suggest = r.suggest || [];
-    waiter.caption = captionOf(r);
+    mode = r.mode; waiter.modeSet = r.modeSet; waiter.stage = r.stage; waiter.expected = r.expectedTotal;
+    const e = wPush({ who: "bot", text: r.say, say: r.say, lang: I18N.lang, acts: actsOf(r, prevMode), sug: (r.suggest || []).filter((s) => !cart.has(`${s.itemId}|${s.specId}`)) });
+    waiter.busy = false;
     renderAll();
     if (r.order) {
       cart.clear(); saveCart(); notes.clear();
       ss.set("lastOrder", { id: r.order.id, secret: r.secret });
-      Object.assign(waiter, { stage: "order", modeSet: false, expected: null, history: [], suggest: [] });
+      Object.assign(waiter, { stage: "order", modeSet: false, expected: null, history: [], log: [] });
       showDone(r.order, r.secret);
-    }
-    waiter.busy = false;
-    if (!$("waiterSheet").hidden) renderWaiter();
-    speak(r.say, waiter.caption);
-  } catch (e) { if (seq === waiter.seq) $("wNote").textContent = e.message || t("netErr"); } finally { if (seq === waiter.seq) { waiter.busy = false; if (!$("waiterSheet").hidden) renderWaiter(); } }
+    } else if (!$("waiterSheet").hidden) renderWaiter(true);
+    if (seq === waiter.seq) speak(e);
+  } catch (err) {
+    waiter.busy = false; wPush({ who: "sys", text: err.message || t("netErr") });
+  } finally { waiter.busy = false; if (!$("waiterSheet").hidden) renderWaiter(true); }
 }
 function waiterSay(q, voice = false) { waiterCall({ q, voice }); }
 window.__waiterSay = (q) => waiterSay(q, true);
 window.__waiterAudio = () => waiter.audio; // test hook: lets the browser test check that a mic tap really stops the voice
-const missed = () => { waiter.busy = false; $("wNote").textContent = t("wMiss"); renderWaiter(); };
+const missed = (msg) => { waiter.busy = false; waiter.hearing = 0; wPush({ who: "sys", text: msg || t("wMiss") }); renderWaiter(true); };
+let hearTick = 0;
+// One spoken turn: recording → "正在听懂… N 秒" bubble (Whisper can take 10+ s when the server is busy) → the customer's words
+// as their bubble → the waiter's reply.
+async function hearTurn(blob) {
+  waiter.busy = true; waiter.hearing = Date.now(); renderWaiter(true);
+  clearInterval(hearTick); hearTick = setInterval(() => { const el = $("wHearing"); if (!waiter.hearing) clearInterval(hearTick); else if (el) el.textContent = t("wHearing", { s: Math.max(1, Math.round((Date.now() - waiter.hearing) / 1000)) }); }, 1000);
+  const seq = waiter.seq;
+  try {
+    const ac = new AbortController(); const to = setTimeout(() => ac.abort(), STT_TIMEOUT_MS);
+    const r = await fetch(`/api/stt?lang=${I18N.lang}`, { method: "POST", body: blob, signal: ac.signal });
+    const j = await r.json().catch(() => ({}));
+    clearTimeout(to);
+    if (seq !== waiter.seq) { waiter.busy = false; waiter.hearing = 0; renderWaiter(); return; }
+    if (!r.ok || !String(j.text || "").trim()) return missed(r.status === 429 ? I18N.pick(j.error) : "");
+    waiter.busy = false; waiter.hearing = 0; waiterSay(j.text, true);
+  } catch { if (seq === waiter.seq) missed(t("wSlow")); else { waiter.busy = false; waiter.hearing = 0; renderWaiter(); } }
+}
+window.__waiterHear = hearTurn; // test hook: a recorded clip goes through the same path as the mic
 async function startListening() {
-  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { $("wNote").textContent = t("micNo"); return; }
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { wPush({ who: "sys", text: t("micNo") }); renderWaiter(true); return; }
   stopVoice(); // barge-in: tapping the mic always silences the waiter first
-  waiter.starting = true; $("wNote").textContent = ""; renderWaiterState();
+  waiter.starting = true; renderWaiterState();
   let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { waiter.starting = false; $("wNote").textContent = t("micDenied"); renderWaiterState(); return; }
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { waiter.starting = false; wPush({ who: "sys", text: t("micDenied") }); renderWaiter(true); return; }
   waiter.starting = false;
   if ($("waiterSheet").hidden) { stream.getTracks().forEach((x) => x.stop()); return; }
   waiter.chunks = []; waiter.discard = false;
   const rec = new MediaRecorder(stream);
   rec.ondataavailable = (e) => e.data.size && waiter.chunks.push(e.data);
   rec.onstop = async () => {
-    clearTimeout(waiter.timer); stream.getTracks().forEach((x) => x.stop());
+    clearTimeout(waiter.timer); stream.getTracks().forEach((x) => x.stop()); stopLevel();
     const blob = new Blob(waiter.chunks, { type: rec.mimeType || "audio/webm" });
     waiter.rec = null;
     if (waiter.discard) { waiter.discard = false; renderWaiter(); return; }
-    waiter.busy = true; waiter.caption = ""; renderWaiter();
-    const seq = waiter.seq;
-    try {
-      const ac = new AbortController(); const to = setTimeout(() => ac.abort(), STT_TIMEOUT_MS);
-      const r = await fetch(`/api/stt?lang=${I18N.lang}`, { method: "POST", body: blob, signal: ac.signal });
-      const j = await r.json().catch(() => ({}));
-      clearTimeout(to);
-      if (seq !== waiter.seq) return;
-      if (!r.ok || !String(j.text || "").trim()) return missed();
-      waiter.busy = false; waiterSay(j.text, true);
-    } catch { if (seq === waiter.seq) missed(); }
+    await hearTurn(blob);
   };
-  rec.start(); waiter.rec = rec; renderWaiter(); watchLevel(stream);
+  rec.start(); waiter.rec = rec; renderWaiter(true); watchLevel(stream);
   waiter.timer = setTimeout(() => rec.state === "recording" && rec.stop(), MAX_REC_MS);
 }
 // Tap to start, tap again to stop — works at any moment, including while the waiter is talking (barge-in).
 $("wTalk").addEventListener("click", () => {
   if (waiter.rec) { if (waiter.rec.state === "recording") waiter.rec.stop(); return; }
-  if (waiter.busy || waiter.starting) return;
+  if (waiter.busy || waiter.starting || waiter.hearing) return;
   startListening();
 });
+$("waiterSheet").addEventListener("click", (e) => { if (!e.target.closest("[data-close]") && e.target !== $("waiterSheet")) unlockAudio(); }, true);
+$("waiterSheet").addEventListener("keydown", (e) => { if (e.key === "Enter") unlockAudio(); }, true);
 document.addEventListener("click", (e) => { if (e.target.closest("[data-close=waiterSheet]") || e.target === $("waiterSheet")) closeWaiter(); }, true);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("waiterSheet").hidden) closeWaiter(); }, true);
 $("wTalk").addEventListener("contextmenu", (e) => e.preventDefault());
 $("waiterBtn").onclick = openWaiter;
-$("wTypeBtn").onclick = () => {
-  const show = $("wCompose").hidden;
-  $("wCompose").hidden = !show;
-  $("wTypeBtn").setAttribute("aria-pressed", String(show));
-  if (show) $("wQ").focus();
-};
+$("wTypeBtn").onclick = () => { waiter.typing = true; renderWaiterState(); $("wQ").focus(); scrollLog(true); };
+$("wVoiceBtn").onclick = () => { waiter.typing = false; renderWaiterState(); };
+$("wQ").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.isComposing || e.keyCode === 229)) e.preventDefault(); });
 $("wCompose").addEventListener("submit", (e) => {
   e.preventDefault();
   const q = $("wQ").value.trim();
   if (!q || waiter.busy) return;
   $("wQ").value = "";
   waiterSay(q);
+  $("wQ").focus();
 });
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-wsay]"); if (!b) return;
-  if (b.dataset.wsay === "wcAgain") { if (waiter.say) speak(waiter.say, waiter.caption); return; }
   waiterSay(t(b.dataset.wsay));
+});
+document.addEventListener("click", (e) => {
+  const rp = e.target.closest("[data-replay]");
+  if (rp) { const en = waiter.log.find((x) => x.id === Number(rp.dataset.replay)); if (!en) return; if (en.au === "playing") { stopVoice(); renderWaiter(); } else speak(en, true); return; }
+  if (e.target.closest("#waiterSheet [data-sug]")) renderWaiter(); // the generic [data-sug] handler already added the dish; show it in the bubble and cart line
 });
 
 I18N.init();

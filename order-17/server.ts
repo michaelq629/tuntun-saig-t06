@@ -26,7 +26,7 @@ const PIN = process.env.ORDER17_PIN ?? "2026";
 const TEST_KEY_FILE = process.env.ORDER17_TEST_KEY_FILE;
 const TEST_KEY = TEST_KEY_FILE && existsSync(TEST_KEY_FILE) ? readFileSync(TEST_KEY_FILE, "utf8").trim() : "";
 
-const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".json": "application/json; charset=utf-8", ".mp3": "audio/mpeg", ".wav": "audio/wav", ".ico": "image/x-icon" };
+const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".json": "application/json; charset=utf-8", ".mp3": "audio/mpeg", ".wav": "audio/wav", ".ico": "image/x-icon", ".mp4": "video/mp4" };
 const send = (res: ServerResponse, code: number, body: string | Buffer, type = "application/json; charset=utf-8", cache = "no-store") => {
   res.writeHead(code, { "content-type": type, "cache-control": `${cache}, no-transform`, "x-content-type-options": "nosniff" });
   res.end(body);
@@ -149,7 +149,7 @@ let lastMenuPush = { version: 0, at: 0, phones: 0 };
 onMenu((m) => { lastMenuPush = { version: m.version, at: Date.now(), phones: push((c) => c.kind === "menu" || c.kind === "kitchen", "menu", publicMenu(m)) }; push((c) => c.kind === "owner", "menu", m); });
 
 const hashes = new Map<string, string>();
-for (const f of readdirSync(PUB)) if (/\.(js|css|svg|png|mp3|wav)$/.test(f)) hashes.set(f, createHash("sha256").update(readFileSync(join(PUB, f))).digest("hex").slice(0, 10));
+for (const f of readdirSync(PUB)) if (/\.(js|css|svg|png|webp|mp3|wav)$/.test(f)) hashes.set(f, createHash("sha256").update(readFileSync(join(PUB, f))).digest("hex").slice(0, 10));
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 function page(name: string, inject: object = {}) {
   let html = readFileSync(join(PUB, name), "utf8");
@@ -229,7 +229,6 @@ function applyPatch(item: Item, p: any, by: "owner" | "kitchen"): { ok: true; it
   if (!next.name.en) next.name.en = next.name.zh;
   if (typeof p.cat === "string" && getMenu().categories.some((c) => c.id === p.cat)) next.cat = p.cat;
   if (p.spicy !== undefined && [0, 1, 2, 3].includes(Number(p.spicy))) next.spicy = Number(p.spicy);
-  if (typeof p.emoji === "string" && p.emoji.length <= 4) next.emoji = p.emoji || "🍽️";
   for (const field of ["name", "desc"] as const) {
     const bad = [...check(next[field].zh), ...check(next[field].en)];
     if (bad.length) {
@@ -486,9 +485,9 @@ const server = createServer(async (req, res) => {
         return json(res, 200, { menuTexts: texts.length, menuHits, replies: log.length, replyHits: replyHits.length, caught: log.filter((x: any) => x.changed).length, priceBlocked: log.filter((x: any) => x.priceBlocked).length, recentCaught: log.filter((x: any) => x.changed).slice(-5).map((x: any) => ({ q: x.q, words: x.hits, reply: x.reply })) });
       }
       const file = p.startsWith("/shots/") ? join(ROOT, p) : join(PUB, p);
-      if (!file.startsWith(ROOT) || p.includes("..") || !existsSync(file) || !extname(file) || extname(file) === ".html") return send(res, 404, page("404.html"), TYPES[".html"]);
+      if (!file.startsWith(ROOT) || p.includes("..") || !existsSync(file) || !extname(file) || (extname(file) === ".html" && !p.startsWith("/dl/"))) return send(res, 404, page("404.html"), TYPES[".html"]);
       const versioned = url.searchParams.has("v");
-      return send(res, 200, readFileSync(file), TYPES[extname(file)] ?? "application/octet-stream", versioned ? "public, max-age=31536000, immutable" : "no-cache");
+      return send(res, 200, readFileSync(file), TYPES[extname(file)] ?? "application/octet-stream", versioned ? "public, max-age=31536000, immutable" : p.startsWith("/dl/") ? "public, max-age=3600" : "no-cache");
     }
 
     if (req.method === "POST") {
@@ -629,7 +628,7 @@ const server = createServer(async (req, res) => {
           if (menu.items.length >= 80) return err(res, 400, "菜品太多了（上限 80 道）", "Too many dishes (80 max)");
           const price = parseYuan(b.price);
           if (price === null) return err(res, 422, "价格要写成 0.01 到 999 之间的数字", "Price must be a number from 0.01 to 999");
-          const base: Item = { id: `d-${randomBytes(3).toString("hex")}`, cat: "noodle", emoji: "🍽️", tags: [], name: { zh: "", en: "" }, desc: { zh: "", en: "" }, specs: [{ id: "std", name: { zh: "一份", en: "One" }, price }], spicy: 0 };
+          const base: Item = { id: `d-${randomBytes(3).toString("hex")}`, cat: "noodle", tags: [], name: { zh: "", en: "" }, desc: { zh: "", en: "" }, specs: [{ id: "std", name: { zh: "一份", en: "One" }, price }], spicy: 0 };
           const r = applyPatch(base, await withEnglish(null, { ...b }), "owner");
           if (!r.ok) return err(res, 422, r.zh, r.en, { hits: r.hits, field: r.field });
           return menuSaved(res, saveMenu({ ...getMenu(), items: [...getMenu().items, r.item] }), t0);

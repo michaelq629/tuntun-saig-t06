@@ -1,7 +1,7 @@
 export type L10n = { zh: string; en: string };
 export type Spec = { id: string; name: L10n; price: number };
 export type Item = {
-  id: string; cat: string; emoji: string; tags: string[]; name: L10n; desc: L10n; specs: Spec[];
+  id: string; cat: string; photo?: string; tags: string[]; name: L10n; desc: L10n; specs: Spec[];
   spicy: number; soldOut?: boolean; hidden?: boolean; soldOutBy?: "owner" | "kitchen"; soldOutAt?: number;
 };
 export type Menu = {

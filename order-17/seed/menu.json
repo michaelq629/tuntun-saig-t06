@@ -21,21 +21,21 @@
   "recommended": ["yuzi-zhajiang", "set-solo", "egg-wine"],
   "items": [
     {
-      "id": "set-solo", "cat": "set", "emoji": "🍜", "tags": ["popular", "easy"],
+      "id": "set-solo", "cat": "set", "photo": "/dishes/set-solo.webp?v=fb98b2b9", "tags": ["popular", "easy"],
       "name": { "zh": "一人套餐", "en": "Set for one" },
       "desc": { "zh": "鱼籽炸酱面（小碗）＋卤蛋＋紫菜蛋花汤，比单点省 2 元", "en": "Fish-roe zhajiang noodles (small) + braised egg + seaweed egg soup — 2 yuan less than ordering separately" },
       "specs": [{ "id": "std", "name": { "zh": "一份", "en": "One set" }, "price": 2100 }],
       "spicy": 1
     },
     {
-      "id": "set-duo", "cat": "set", "emoji": "🥢", "tags": ["share"],
+      "id": "set-duo", "cat": "set", "photo": "/dishes/set-duo.webp?v=bf908d20", "tags": ["share"],
       "name": { "zh": "双人套餐", "en": "Set for two" },
       "desc": { "zh": "鱼籽炸酱面（大碗）两碗＋炸藕夹＋蛋酒两碗，比单点省 8 元", "en": "Two large fish-roe zhajiang noodles + fried lotus-root sandwich + two egg rice-wine soups — 8 yuan less than ordering separately" },
       "specs": [{ "id": "std", "name": { "zh": "一份", "en": "One set" }, "price": 5200 }],
       "spicy": 1
     },
     {
-      "id": "yuzi-zhajiang", "cat": "noodle", "emoji": "🍜", "tags": ["popular", "easy", "signature"],
+      "id": "yuzi-zhajiang", "cat": "noodle", "photo": "/dishes/yuzi-zhajiang.webp?v=f9794dcc", "tags": ["popular", "easy", "signature"],
       "name": { "zh": "鱼籽炸酱面", "en": "Fish-roe zhajiang noodles" },
       "desc": { "zh": "店里的招牌：鱼籽和肉末现炒成酱，拌碱水面，咸香，微辣", "en": "The house signature: fish roe and minced pork fried into a sauce, tossed with alkaline noodles. Savoury, mildly spicy" },
       "specs": [
@@ -45,14 +45,14 @@
       "spicy": 1
     },
     {
-      "id": "double-yuzi", "cat": "noodle", "emoji": "🐟", "tags": ["hearty"],
+      "id": "double-yuzi", "cat": "noodle", "photo": "/dishes/double-yuzi.webp?v=cbafbd2a", "tags": ["hearty"],
       "name": { "zh": "双份鱼籽炸酱面", "en": "Double fish-roe zhajiang noodles" },
       "desc": { "zh": "鱼籽酱加倍，大碗", "en": "Twice the fish-roe sauce, large bowl" },
       "specs": [{ "id": "l", "name": { "zh": "大碗", "en": "Large" }, "price": 2500 }],
       "spicy": 1
     },
     {
-      "id": "beef-yuzi", "cat": "noodle", "emoji": "🥩", "tags": ["hearty"],
+      "id": "beef-yuzi", "cat": "noodle", "photo": "/dishes/beef-yuzi.webp?v=6fad1edc", "tags": ["hearty"],
       "name": { "zh": "牛肉鱼籽炸酱面", "en": "Beef & fish-roe zhajiang noodles" },
       "desc": { "zh": "鱼籽炸酱面上加卤牛肉片", "en": "Fish-roe zhajiang noodles topped with sliced braised beef" },
       "specs": [
@@ -62,14 +62,14 @@
       "spicy": 1
     },
     {
-      "id": "reganmian-yuzi", "cat": "noodle", "emoji": "🍝", "tags": ["local"],
+      "id": "reganmian-yuzi", "cat": "noodle", "photo": "/dishes/reganmian-yuzi.webp?v=ab2dfa9d", "tags": ["local"],
       "name": { "zh": "鱼籽热干面", "en": "Hot-dry noodles with fish roe" },
       "desc": { "zh": "武汉热干面，芝麻酱底，再加一勺鱼籽酱", "en": "Wuhan hot-dry noodles in sesame paste, with a spoon of fish-roe sauce on top" },
       "specs": [{ "id": "std", "name": { "zh": "一碗", "en": "One bowl" }, "price": 1400 }],
       "spicy": 1
     },
     {
-      "id": "plain-zhajiang", "cat": "noodle", "emoji": "🥬", "tags": ["mild", "nofish"],
+      "id": "plain-zhajiang", "cat": "noodle", "photo": "/dishes/plain-zhajiang.webp?v=4734d364", "tags": ["mild", "nofish"],
       "name": { "zh": "素炸酱面", "en": "Vegetable zhajiang noodles" },
       "desc": { "zh": "豆干、香菇炒的酱，不含鱼籽和肉，不辣", "en": "Sauce of tofu and mushrooms, no fish roe and no meat, not spicy" },
       "specs": [
@@ -79,77 +79,77 @@
       "spicy": 0
     },
     {
-      "id": "add-yuzi", "cat": "extra", "emoji": "➕", "tags": [],
+      "id": "add-yuzi", "cat": "extra", "photo": "/dishes/add-yuzi.webp?v=12888e14", "tags": [],
       "name": { "zh": "加一份鱼籽酱", "en": "Extra fish-roe sauce" },
       "desc": { "zh": "给任意一碗面加一勺", "en": "One more spoon on any bowl" },
       "specs": [{ "id": "std", "name": { "zh": "一份", "en": "One portion" }, "price": 600 }],
       "spicy": 1
     },
     {
-      "id": "add-noodle", "cat": "extra", "emoji": "➕", "tags": [],
+      "id": "add-noodle", "cat": "extra", "photo": "/dishes/add-noodle.webp?v=ee84e50d", "tags": [],
       "name": { "zh": "加面", "en": "Extra noodles" },
       "desc": { "zh": "多加半份面", "en": "Half a portion more noodles" },
       "specs": [{ "id": "std", "name": { "zh": "一份", "en": "One portion" }, "price": 200 }],
       "spicy": 0
     },
     {
-      "id": "lu-egg", "cat": "snack", "emoji": "🥚", "tags": ["easy"],
+      "id": "lu-egg", "cat": "snack", "photo": "/dishes/lu-egg.webp?v=4d0d03b9", "tags": ["easy"],
       "name": { "zh": "卤蛋", "en": "Braised egg" },
       "desc": { "zh": "卤汁慢卤的鸡蛋", "en": "Egg slow-braised in soy broth" },
       "specs": [{ "id": "std", "name": { "zh": "一个", "en": "One" }, "price": 300 }],
       "spicy": 0
     },
     {
-      "id": "lotus-sandwich", "cat": "snack", "emoji": "🪷", "tags": ["share"],
+      "id": "lotus-sandwich", "cat": "snack", "photo": "/dishes/lotus-sandwich.webp?v=507e59a5", "tags": ["share"],
       "name": { "zh": "炸藕夹", "en": "Fried lotus-root sandwich" },
       "desc": { "zh": "藕片夹肉馅，裹面糊炸，四块", "en": "Lotus-root slices filled with pork, battered and fried — four pieces" },
       "specs": [{ "id": "std", "name": { "zh": "一份", "en": "One plate" }, "price": 1000 }],
       "spicy": 0
     },
     {
-      "id": "lu-lotus", "cat": "snack", "emoji": "🫓", "tags": [],
+      "id": "lu-lotus", "cat": "snack", "photo": "/dishes/lu-lotus.webp?v=c23e719c", "tags": [],
       "name": { "zh": "卤藕片", "en": "Braised lotus-root slices" },
       "desc": { "zh": "凉吃，微甜", "en": "Served cold, slightly sweet" },
       "specs": [{ "id": "std", "name": { "zh": "一份", "en": "One plate" }, "price": 800 }],
       "spicy": 0
     },
     {
-      "id": "shaomai", "cat": "snack", "emoji": "🥟", "tags": ["local"],
+      "id": "shaomai", "cat": "snack", "photo": "/dishes/shaomai.webp?v=820edb3c", "tags": ["local"],
       "name": { "zh": "糯米烧麦", "en": "Glutinous-rice shaomai" },
       "desc": { "zh": "武汉做法，糯米加香菇肉丁，两个", "en": "Wuhan-style, sticky rice with mushroom and pork — two pieces" },
       "specs": [{ "id": "std", "name": { "zh": "两个", "en": "Two pieces" }, "price": 600 }],
       "spicy": 0
     },
     {
-      "id": "cucumber", "cat": "snack", "emoji": "🥒", "tags": ["mild"],
+      "id": "cucumber", "cat": "snack", "photo": "/dishes/cucumber.webp?v=67b0d0ed", "tags": ["mild"],
       "name": { "zh": "拍黄瓜", "en": "Smashed cucumber" },
       "desc": { "zh": "蒜蓉、香醋凉拌", "en": "Dressed with garlic and vinegar" },
       "specs": [{ "id": "std", "name": { "zh": "一份", "en": "One plate" }, "price": 600 }],
       "spicy": 0
     },
     {
-      "id": "egg-wine", "cat": "drink", "emoji": "🍶", "tags": ["local", "warm"],
+      "id": "egg-wine", "cat": "drink", "photo": "/dishes/egg-wine.webp?v=40984070", "tags": ["local", "warm"],
       "name": { "zh": "蛋酒", "en": "Egg rice-wine soup" },
       "desc": { "zh": "武汉早点常见的甜酒冲蛋，热的", "en": "A Wuhan breakfast classic: sweet rice wine with beaten egg, served hot" },
       "specs": [{ "id": "std", "name": { "zh": "一碗", "en": "One bowl" }, "price": 600 }],
       "spicy": 0
     },
     {
-      "id": "seaweed-soup", "cat": "drink", "emoji": "🥣", "tags": ["warm", "easy"],
+      "id": "seaweed-soup", "cat": "drink", "photo": "/dishes/seaweed-soup.webp?v=3400334e", "tags": ["warm", "easy"],
       "name": { "zh": "紫菜蛋花汤", "en": "Seaweed & egg soup" },
       "desc": { "zh": "清淡的热汤", "en": "A light hot soup" },
       "specs": [{ "id": "std", "name": { "zh": "一碗", "en": "One bowl" }, "price": 400 }],
       "spicy": 0
     },
     {
-      "id": "mung-bean", "cat": "drink", "emoji": "🫘", "tags": ["cold"],
+      "id": "mung-bean", "cat": "drink", "photo": "/dishes/mung-bean.webp?v=ffb0a07a", "tags": ["cold"],
       "name": { "zh": "绿豆汤", "en": "Mung-bean soup" },
       "desc": { "zh": "冰的，微甜", "en": "Iced, lightly sweet" },
       "specs": [{ "id": "std", "name": { "zh": "一杯", "en": "One cup" }, "price": 500 }],
       "spicy": 0
     },
     {
-      "id": "soy-milk", "cat": "drink", "emoji": "🥛", "tags": ["warm", "cold"],
+      "id": "soy-milk", "cat": "drink", "photo": "/dishes/soy-milk.webp?v=c5f53e4a", "tags": ["warm", "cold"],
       "name": { "zh": "豆浆", "en": "Soy milk" },
       "desc": { "zh": "热的或冰的，下单时在备注里选", "en": "Hot or iced — pick in the order note" },
       "specs": [{ "id": "std", "name": { "zh": "一杯", "en": "One cup" }, "price": 400 }],

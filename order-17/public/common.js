@@ -57,6 +57,12 @@ const yuan = (fen) => (fen % 100 === 0 ? String(fen / 100) : (fen / 100).toFixed
 const money = (fen) => `¥${yuan(fen)}`;
 const secs = (ms) => (ms < 10000 ? (ms / 1000).toFixed(1) : String(Math.round(ms / 1000)));
 const hhmmss = (ms) => { if (!ms) return "—"; const d = new Date(ms); return [d.getHours(), d.getMinutes(), d.getSeconds()].map((x) => String(x).padStart(2, "0")).join(":"); };
+const dishPic = (it, cls = "") => {
+  const initial = escHtml([...(it.name?.zh || "")][0] || "");
+  const img = it.photo ? `<img src="${escHtml(it.photo)}" alt="" loading="lazy" decoding="async">` : "";
+  return `<span class="pic ${cls}" aria-hidden="true"><span class="ph">${initial}</span>${img}</span>`;
+};
+document.addEventListener("error", (e) => { if (e.target instanceof HTMLImageElement && e.target.parentElement?.classList.contains("pic")) e.target.remove(); }, true);
 const tipAttr = (text) => `data-tip="${escHtml(text)}" tabindex="0"`;
 
 async function api(path, body, opts = {}) {

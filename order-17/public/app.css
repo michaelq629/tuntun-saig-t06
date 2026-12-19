@@ -47,6 +47,9 @@ button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 button.primary, .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 button.primary:hover, .btn.primary:hover { background: var(--accent-press); }
 button.ghost, .btn.ghost { background: transparent; border-color: transparent; }
+.pic { position: relative; display: block; overflow: hidden; flex: none; border-radius: 12px; background: #f3e9dc; }
+.pic .ph { position: absolute; inset: 0; display: grid; place-items: center; color: #b08a63; font-weight: 600; font-size: 1.6em; }
+.pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 button.soft, .btn.soft { background: var(--accent-soft); border-color: transparent; color: var(--accent-press); }
 button.big, .btn.big { min-height: 56px; font-size: 18px; padding: 12px 24px; }
 button.block, .btn.block { width: 100%; }

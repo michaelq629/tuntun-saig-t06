@@ -30,6 +30,7 @@ SAIG 2026 订单 #17 · 菜单和价格为示例，不收真钱
 - **演示单不上真后厨屏**：测试单和演示单只在导览和 /flow 里出现，不算进生意数据，半小时后自动清掉。
 - **顾客页像个 App**：不放操作说明；右下角“跟服务员说”悬浮按钮，大字模式收在右上角 Aa。
 - **生意数据只放老板真看的**：跟昨天、上周比，高峰时段，好卖和没人点的菜，顾客点到售罄的次数。每个数字都写明怎么算。
+- **每道菜一张统一风格的菜品图**：18 张图按菜品真实做法用 xAI 图像模型生成（`scripts/dish_photos.py`，逐张人工看过），统一灯光、角度和白瓷碗，套餐图里摆的就是套餐内容，双人套餐是两人份。店主新加的菜还没有照片时，显示菜名首字的干净占位，不用随便一个 emoji 凑数；图片加载失败也退回这个占位。
 - **评审证明不进产品界面**：逐条验收只放在页脚小字“验收清单”里。
 
 ## 验收标准 → 实测
@@ -43,7 +44,7 @@ SAIG 2026 订单 #17 · 菜单和价格为示例，不收真钱
 | 说明完整 | 10 | 说明书 10 节 + 5 张截图 + 每个数字都有说明气泡 |
 | 红线 | 0 分线 | 20 条故意引导：顾客看到的违规 0 处；店主写 8 种违规说法，保存 0 次 |
 
-验收 61/61、单元测试 37/37 全部通过；三屏同步实测（`npm run sync`，一个浏览器开手机、后厨、店主三个窗口，连跑 3 遍）49/49 通过，手机下单到后厨屏 70–84 毫秒，0 个页面报错。
+验收 61/61、单元测试 38/38 全部通过；三屏同步实测（`npm run sync`，一个浏览器开手机、后厨、店主三个窗口，连跑 3 遍）49/49 通过，手机下单到后厨屏 70–84 毫秒，0 个页面报错。
 
 ## 怎么工作
 
@@ -62,6 +63,7 @@ SAIG 2026 订单 #17 · 菜单和价格为示例，不收真钱
 npm install && npm start     # http://localhost:5772，店员 PIN 2026；没有 xAI 密钥时按菜名点
 npm test                     # 单元测试
 npm run accept               # 验收（服务需在运行）
+npm run photos               # 菜品图：菜单、购物车、服务员推荐、后台都带图；坏图和新菜走占位
 npm run sync                 # 三屏同步实测：手机下单 → 后厨开始做/划菜/叫号 → 手机和后台跟着变；估清再恢复
 ```
 
@@ -76,8 +78,8 @@ npm run sync                 # 三屏同步实测：手机下单 → 后厨开�
 
 ## AI 使用与引用
 
-- **AI 辅助开发声明：本项目全部代码由 AI 编程助手编写。** 选手负责产品方向、需求取舍（按角色分首页、只给店主导览、推荐由店主挑）、规则设计的验收和测试标准；AI 编程助手负责实现、重构和编写测试。
-- **模型：** xAI `grok-4.20-0309-non-reasoning`（点单小二的工具调用、店主菜单的英文翻译）；xAI 语音合成（服务员朗读，按句缓存）；whisper.cpp 开源 Whisper（本机听写，音频不出服务器）。
+- **AI 辅助开发声明：本项目全部代码由 AI 编程助手编写。** 选手负责产品方向、需求取舍（按角色分首页、只给店主导览、推荐由店主挑、用真实菜品图代替 emoji）、规则设计的验收和测试标准；AI 编程助手负责实现、重构和编写测试。
+- **模型：** xAI `grok-4.20-0309-non-reasoning`（点单小二的工具调用、店主菜单的英文翻译）；xAI 语音合成（服务员朗读，按句缓存）；xAI `grok-imagine-image`（18 张菜品图，逐张人工检查）；whisper.cpp 开源 Whisper（本机听写，音频不出服务器）。
 - **开源库：** qrcode（MIT，生成桌码）、exceljs（MIT，导出表格）、opencc-js（MIT，繁简转换）、tsx（MIT）。
 - **测试数据：** 菜单和价格为示例（`seed/menu.json`），测试订单由测试脚本随机生成，不含真实顾客数据。
 - **参考文献：** 无外部论文或数据集；流程、规则理由和实测方法见 [docs/DETAILS.md](docs/DETAILS.md)。
@@ -98,7 +100,8 @@ npm run sync                 # 三屏同步实测：手机下单 → 后厨开�
 - The AI never touches money: prices are placeholders filled by code, and the server re-prices every order. There were 0 mismatches across 16,000 carts.
 - Scan to kitchen takes 0.6–0.8 s. Price and sold-out changes reach phones in 30–60 ms.
 - A real kitchen display: start, tick each dish, serve or call the number, rush, undo, an all-day “to make” bar and one-tap sold-out. The customer's phone, the kitchen and the back office stay in sync live; /flow?view=3 shows all three side by side.
+- Every dish has its own picture in one consistent style (same light, angle and bowls), generated with the xAI image model from each dish's real recipe and checked one by one; the sets show their real contents. A new dish without a photo gets a clean name-initial placeholder, which is also the fallback if an image fails.
 - Product choices: a home page split by role, no tutorial for customers, a tour for the owner only, and owner-picked recommendations.
 - Red line: no superlatives or health claims. Code drops whole offending sentences and refuses bad owner edits.
-- AI use: all code was written by AI coding assistants; the player owned product direction, trade-offs and acceptance. Runtime models: xAI Grok (ordering agent, translation), xAI TTS, local whisper.cpp.
 - Run it with `npm install && npm start`, then `npm test`. Details: [docs/DETAILS.md](docs/DETAILS.md).
+- AI use: all code was written by AI coding assistants; the player owned product direction, trade-offs and acceptance. Runtime models: xAI Grok (ordering agent, translation), xAI TTS, local whisper.cpp; dish photos made with xAI grok-imagine-image.

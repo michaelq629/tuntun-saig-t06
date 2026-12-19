@@ -22,7 +22,7 @@ I18N.add({
   priceBad: ["价格要写数字，比如 16 或 16.5", "Price must be a number, e.g. 16 or 16.5"],
   editDish: ["改菜品", "Edit dish"], newDish: ["新增菜品", "New dish"],
   fName: ["菜名", "Name"], fDesc: ["介绍", "Description"],
-  fCat: ["分类", "Category"], fSpicy: ["辣度", "Spice level"], fEmoji: ["图标", "Icon"], fPrice: ["价格（元）", "Price (yuan)"],
+  fCat: ["分类", "Category"], fSpicy: ["辣度", "Spice level"], fPrice: ["价格（元）", "Price (yuan)"],
   spicy0: ["不辣", "Not spicy"], spicy1: ["微辣", "Mild"], spicy2: ["中辣", "Medium hot"], spicy3: ["辣", "Hot"],
   recGroup: ["店长推荐", "Owner's picks"], recHint: ["点「店长推荐」，这道菜会排在顾客菜单顶部", "Tap “Owner's pick” and the dish goes to the top of the customer menu"],
   recChip: ["店长推荐", "Owner's pick"], recUp: ["上移", "Up"], recDown: ["下移", "Down"], recFull: ["店长推荐至多 6 道", "At most 6 owner's picks"],
@@ -131,7 +131,7 @@ function dishRow(it, recIndex, recCount) {
   const name = escHtml(I18N.pick(it.name));
   const order = isRec ? `<div class="reorder"><button data-recmove="${it.id}|-1" ${recIndex === 0 ? "disabled" : ""}>${t("recUp")}</button><button data-recmove="${it.id}|1" ${recIndex === recCount - 1 ? "disabled" : ""}>${t("recDown")}</button></div>` : "";
   return `<div class="mrow ${it.soldOut ? "out" : ""} ${it.hidden ? "hid" : ""}" data-id="${it.id}">
-    <span class="em" aria-hidden="true">${escHtml(it.emoji)}</span>
+    ${dishPic(it)}
     <div class="info"><button class="nm" data-edit="${it.id}">${name}${it.hidden ? ` <span class="pill">${t("hiddenTag")}</span>` : ""}${popular.includes(it.id) ? ` <span class="pill warn" ${tipAttr(t("hotTip"))}>${t("hotTag")}</span>` : ""}</button><div class="ds">${escHtml(I18N.pick(it.desc))}</div>
       <div class="rowctl"><button class="rec-chip" data-rec="${it.id}" aria-pressed="${isRec}">${isRec ? "✓ " : ""}${t("recChip")}</button>${order}</div></div>
     <div class="prices">${it.specs.map((s) => `<div class="price">${it.specs.length > 1 ? `<label for="p-${it.id}-${s.id}">${escHtml(I18N.pick(s.name))}</label>` : ""}<span class="yen"><input id="p-${it.id}-${s.id}" type="text" inputmode="decimal" value="${yuan(s.price)}" data-price="${it.id}|${s.id}" aria-label="${name} ${escHtml(I18N.pick(s.name))}"></span></div>`).join("")}</div>
@@ -182,12 +182,12 @@ function dishForm(it) {
     <label>${t("fName")}<input type="text" id="fName" maxlength="30" value="${escHtml(it?.name.zh || "")}"><span class="err hidden" id="errName" role="alert"></span></label>
     <label>${t("fDesc")}<input type="text" id="fDesc" maxlength="120" value="${escHtml(it?.desc.zh || "")}"><span class="err hidden" id="errDesc" role="alert"></span></label>
     <div class="two-col"><label>${t("fCat")}<select id="fCat">${cats}</select></label><label>${t("fSpicy")}<select id="fSpicy">${[0, 1, 2, 3].map((n) => `<option value="${n}" ${it?.spicy === n ? "selected" : ""}>${t(`spicy${n}`)}</option>`).join("")}</select></label></div>
-    <div class="two-col"><label>${t("fEmoji")}<input type="text" id="fEmoji" maxlength="4" value="${escHtml(it?.emoji || "🍜")}"></label>${it ? "" : `<label>${t("fPrice")}<input type="text" inputmode="decimal" id="fPrice" placeholder="16"><span class="err hidden" id="errPrice" role="alert"></span></label>`}</div>
+    ${it ? "" : `<label>${t("fPrice")}<input type="text" inputmode="decimal" id="fPrice" placeholder="16"><span class="err hidden" id="errPrice" role="alert"></span></label>`}
     ${it ? `<label class="chkline"><input type="checkbox" id="fShow" ${it.hidden ? "" : "checked"}> ${t("fShow")}</label>` : ""}
     <p id="fErr" class="err hidden" role="alert"></p>
     <div class="row"><button class="primary big" id="fSave">${t("save")}</button></div></div>`;
 }
-const formVals = () => ({ name: { zh: $("fName").value }, desc: { zh: $("fDesc").value }, cat: $("fCat").value, spicy: Number($("fSpicy").value), emoji: $("fEmoji").value, ...($("fShow") ? { hidden: !$("fShow").checked } : {}) });
+const formVals = () => ({ name: { zh: $("fName").value }, desc: { zh: $("fDesc").value }, cat: $("fCat").value, spicy: Number($("fSpicy").value), ...($("fShow") ? { hidden: !$("fShow").checked } : {}) });
 function formErr(e) {
   document.querySelectorAll("#dlgB .err").forEach((x) => x.classList.add("hidden"));
   const field = e.data?.field === "name" ? "errName" : e.data?.field === "desc" ? "errDesc" : /价格|Price/.test(e.message) && $("errPrice") ? "errPrice" : "fErr";

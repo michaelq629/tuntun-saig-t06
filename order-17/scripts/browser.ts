@@ -1,6 +1,6 @@
 import { chromium, type Browser, type BrowserContextOptions } from "playwright-core";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-function findChrome(): string | undefined {
+export function findChrome(): string | undefined {
   if (process.env.CHROME) return process.env.CHROME;
   const root = `${process.env.HOME}/.cache/ms-playwright`;
   if (!existsSync(root)) return undefined;

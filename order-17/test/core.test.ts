@@ -144,3 +144,15 @@ test("AI 回复用词：售罄的菜不说成“菜单里没有”；不存在�
   const b = _test.finish(menu, "可以试试[[dish:yuzi-zhajiang]]或[[dish:nope]]，都是面。", { lines: [], mode: "dine", actions: [], rejected: [] }, inp, "ai", Date.now());
   assert.ok(!/或，|或。/.test(b.reply), b.reply);
 });
+
+test("菜品图：每道菜都有自己的实拍图，文件存在、正方形 webp、带版本号", () => {
+  const files = new Set(readdirSync(join(ROOT, "public", "dishes")));
+  for (const it of menu.items) {
+    assert.match(it.photo ?? "", new RegExp(`^/dishes/${it.id}\\.webp\\?v=\\w{8}$`), it.id);
+    const bytes = readFileSync(join(ROOT, "public", "dishes", `${it.id}.webp`));
+    assert.equal(bytes.subarray(8, 12).toString(), "WEBP", it.id);
+    assert.ok(bytes.length < 60_000, `${it.id} is ${bytes.length} bytes`);
+    files.delete(`${it.id}.webp`);
+  }
+  assert.deepEqual([...files], [], "no orphan photos");
+});

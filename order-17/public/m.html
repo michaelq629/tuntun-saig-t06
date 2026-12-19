@@ -83,22 +83,17 @@
       <div class="grow"><h2 id="wH" data-i="wTitle"></h2><p class="w-status" id="wStatus" role="status"></p></div>
       <button class="ghost" data-close="waiterSheet" data-i="close"></button>
     </div>
-    <div class="sheet-b w-body">
-      <p class="w-say" id="wSay" aria-live="polite"></p>
-      <p class="w-note" id="wNote" role="status"></p>
-      <div class="w-sug" id="wSug"></div>
-      <div class="w-cart" id="wCart"></div>
-    </div>
+    <div class="w-log" id="wLog" aria-live="polite"></div>
     <div class="w-foot">
+      <div class="w-cart" id="wCart" hidden></div>
       <div class="w-chips" id="wChips"></div>
-      <div class="w-wave" id="wWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="w-talk-row">
-        <button class="w-side" id="wTypeBtn" data-i="typeIt"></button>
+      <div class="w-talk-row" id="wTalkRow">
+        <button class="w-side" id="wTypeBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h1M10 10h1M13.5 10h1M17 10h1M8 14h8"/></svg><span data-i="typeIt"></span></button>
         <button class="w-talk" id="wTalk" data-i-aria="wTalkIdle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
-        <span class="w-side-space" aria-hidden="true"></span>
+        <div class="w-wave" id="wWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <p class="w-talk-label" id="wTalkTxt"></p>
-      <form class="w-compose" id="wCompose" hidden><input type="text" id="wQ" maxlength="200" data-i-ph="askPh" enterkeyhint="send" autocomplete="off" aria-label="text"><button class="primary" data-i="send"></button></form>
+      <form class="w-compose" id="wCompose" hidden><button type="button" class="w-voice" id="wVoiceBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg><span data-i="wVoice"></span></button><input type="text" id="wQ" maxlength="200" data-i-ph="askPh" enterkeyhint="send" autocomplete="off" data-i-aria="askPh"><button class="primary" id="wSend" data-i="send"></button></form>
     </div>
   </div>
 </div>
