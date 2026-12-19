@@ -32,7 +32,8 @@ if (MODE) {
 const params = new URLSearchParams(location.search);
 const judge = params.has("judge") || localStorage.getItem("tt-judge") === "1";
 if (params.has("judge")) localStorage.setItem("tt-judge", "1");
-let lang: Lang = (params.get("lang") ?? localStorage.getItem("tt-lang") ?? (MODE || navigator.language.startsWith("zh") ? "zh" : "en")) === "zh" ? "zh" : "en";
+// Chinese unless the visitor picked English (?lang=en or the saved toggle); the browser language is not used.
+let lang: Lang = (params.get("lang") ?? localStorage.getItem("tt-lang")) === "en" ? "en" : "zh";
 const history: Turn[] = [];
 const $ = <E extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as E;
 const $$ = <E extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll(s)] as E[];

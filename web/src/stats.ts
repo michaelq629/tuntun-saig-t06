@@ -101,7 +101,8 @@ const T = {
 };
 
 const FREE = new Set(["clarify", "faq", "cache", "guard", "planner", "capped", "down"]);
-let lang: "en" | "zh" = (new URLSearchParams(location.search).get("lang") ?? localStorage.getItem("tt-lang") ?? (navigator.language.startsWith("zh") ? "zh" : "en")) === "zh" ? "zh" : "en";
+// Chinese unless the visitor picked English (?lang=en or the saved toggle); the browser language is not used.
+let lang: "en" | "zh" = (new URLSearchParams(location.search).get("lang") ?? localStorage.getItem("tt-lang")) === "en" ? "en" : "zh";
 let data: { s: Stats; k: Kb } | null = null;
 
 const $ = (s: string) => document.querySelector(s) as HTMLElement;
