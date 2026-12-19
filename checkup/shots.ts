@@ -14,7 +14,7 @@ const out = resolve(dirname(fileURLToPath(import.meta.url)), "shots");
 mkdirSync(out, { recursive: true });
 const tag = "zh";
 
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/home/michael/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell", args: ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", args: ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
 const page = await browser.newPage({ viewport: { width: 1280, height: 860 }, locale: "zh-CN", acceptDownloads: true });
 page.on("pageerror", (e) => console.log("PAGE ERROR:", e.message));
 await page.goto(base);
