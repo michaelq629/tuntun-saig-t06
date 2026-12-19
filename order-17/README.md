@@ -13,6 +13,19 @@
 
 English version: see [English](#english) below.
 
+## 产品考量（为什么这样做）
+
+- **首页按角色分：「我是顾客」「我是店主」。** 初次打开的人马上知道该点哪边，三块屏（顾客手机、后厨屏、店主后台）一眼看全。
+- **顾客页不放教程。** 顾客扫码只想点菜，页面本身写清楚“你在 1 号桌 · 选菜 → 点 ＋ → 去下单”，不弹任何引导层。
+- **只有店主有一次性导览。** 店主要学的是收单、出餐、标售罄、设推荐，导览可跳过、可重开。
+- **会说话的 AI 服务员。** 老人更愿意“跟服务员说”，而不是看小字找菜：按住说话，服务员开口回答、念一遍总价，说“对”才下单。
+- **AI 边点边推荐，但碰不到钱。** “两个人怎么点”“不吃辣的有哪些”随口问；所有价格和合计只由程序按当前菜单算。
+- **店长推荐由店主自己挑，热卖由真实订单算。** 推荐是店主的经营决定，不让 AI 替他拍板。
+- **生意数据只放老板真正看的。** 今天比昨天/上周、高峰时段、卖得好和没人点的菜、堂食外带、出单速度、顾客点到售罄的次数；每个数字写明怎么算。
+- **后厨屏只留做菜要用的。** 大字桌号和菜名、计时变色、一个「做好了」大按钮，两米外也看得清。
+- **手机优先。** 顾客用自己手机，店主在店里也是拿手机管，后厨用平板。
+- **评审证明不进产品界面。** 逐条验收放在页脚小字「验收清单」里，产品本身保持干净。
+
 ## 亮点
 
 - **会说话的服务员（给老人用）。** 顾客手机上一个大按钮“跟服务员说”：按住说话（本机 Whisper 听写），服务员用普通话回答（xAI 语音合成）、大字显示；能推荐（先说店长推荐、再说热卖）、回答菜单问题、加菜、问堂食还是打包、把菜和合计念一遍，顾客说“对”才下单。**念出来的每个价格和合计都是程序算的**，AI 断了也能按菜名用规则点。
@@ -236,6 +249,20 @@ npm test       # 单元测试
 - 订单不含姓名、电话、微信号。所有数据都是虚构的，不收真钱。
 
 ## English
+
+### Product decisions
+
+- **Home split by role (customer / owner)** so a first-time visitor knows where to tap; all three screens are visible at once.
+- **No tutorial for customers.** The page itself says "Table 1 · pick → tap + → order"; no overlays.
+- **A one-time, skippable tour for the owner only**, covering orders, done, sold-out and recommendations.
+- **A talking AI waiter**, because older customers would rather talk to a waiter than read small print. It reads the total back and orders only on "yes".
+- **The AI recommends as you order but never touches money**; prices and totals come only from code.
+- **Owner's picks are chosen by the owner; "popular" comes from real orders.**
+- **Only the numbers an owner actually reads**, each explaining how it is computed.
+- **A bare kitchen screen**: big table numbers, colour timers, one big Done button.
+- **Mobile-first**: customers on their phones, the owner on a phone, the kitchen on a tablet.
+- **Judge proofs stay out of the product**, behind a small "Acceptance checklist" footer link.
+
 
 **A QR-code ordering agent for a Wuhan fish-roe noodle shop: customers scan, ask and order in three taps; orders reach the kitchen screen in under a second; the AI never touches a price.**
 
