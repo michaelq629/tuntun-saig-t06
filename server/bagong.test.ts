@@ -82,3 +82,43 @@ test("a crisis message gets China's hotline and is never stored", async () => {
   assert.equal(a.handoff, true);
   assert.deepEqual(stored, ["[crisis message, not stored]"]);
 });
+
+test("front desk admin: PIN opens today's numbers, wrong PIN is refused and locks out after 10 tries", async () => {
+  const { createApp } = await import("./index.ts");
+  const { AnswerCache } = await import("./cache.ts");
+  const { Caps } = await import("./caps.ts");
+  const { Stats } = await import("./stats.ts");
+  const { loadKnowledge } = await import("./kb.ts");
+  const know = loadKnowledge();
+  const stats = new Stats(":memory:");
+  const desk = new Handoffs(":memory:");
+  const llm = { name: "fake", complete: async () => ({ text: "ok [1]", model: "fake", usage: { in: 0, out: 0, cached: 0 } }) } as never;
+  const app = createApp({ know, cache: new AnswerCache(know.kb.faq), llm, caps: new Caps({ perPersonDay: 99, perPersonMinute: 99, perIpDay: 999, perIpMinute: 999, siteDay: 999, voiceSecondsPerPersonDay: 0, voiceSecondsSiteDay: 0 }), stats }, null, desk);
+  const get = (path: string, h: Record<string, string> = {}) => app.fetch(new Request(`http://x${path}`, { headers: h }));
+  stats.record({ id: "a1", lang: "zh", tier: "faq", model: null, usage: { in: 0, out: 0, cached: 0 }, ms: 400 } as never, "p", "几点入住");
+  stats.record({ id: "a2", lang: "en", tier: "handoff", model: null, usage: { in: 0, out: 0, cached: 0 }, ms: 100 } as never, "p", "front desk");
+  desk.create({ room: "305", note: "need towels", lang: "en" }, "p");
+  assert.equal((await get("/api/admin/today")).status, 401);
+  const ok = await get("/api/admin/today", { "x-admin-pin": "2026" });
+  assert.equal(ok.status, 200);
+  const today = (await ok.json()) as { questions: number; directPct: number; handoffs: number; p50ms: number };
+  assert.deepEqual([today.questions, today.directPct, today.handoffs, today.p50ms], [2, 50, 1, 400]);
+  assert.equal((await get("/api/frontdesk", { "x-admin-pin": "2026" })).status, 200);
+  for (let i = 0; i < 10; i++) assert.equal((await get("/api/admin/today", { "x-admin-pin": "0000" })).status, 401);
+  assert.equal((await get("/api/admin/today", { "x-admin-pin": "2026" })).status, 401, "locked out after 10 wrong PINs");
+  assert.match(ok.headers.get("cache-control") ?? "", /no-transform/);
+});
+
+test("the Bagong hostname serves the guest page at its root; other hosts keep their own root", async () => {
+  const { createApp } = await import("./index.ts");
+  const { AnswerCache } = await import("./cache.ts");
+  const { Caps } = await import("./caps.ts");
+  const { loadKnowledge } = await import("./kb.ts");
+  const know = loadKnowledge();
+  const app = createApp({ know, cache: new AnswerCache(know.kb.faq), llm: {} as never, caps: new Caps({ perPersonDay: 9, perPersonMinute: 9, perIpDay: 9, perIpMinute: 9, siteDay: 9, voiceSecondsPerPersonDay: 0, voiceSecondsSiteDay: 0 }), stats: null });
+  const root = await app.fetch(new Request("http://bagong-t06.besafr.app/", { headers: { host: "bagong-t06.besafr.app" } }));
+  assert.equal(root.status, 200);
+  assert.match(await root.text(), /data-mode="bagong"/);
+  const other = await app.fetch(new Request("http://tuntun.michaelque.com/", { headers: { host: "tuntun.michaelque.com" } }));
+  assert.doesNotMatch(await other.text(), /data-mode="bagong"/);
+});

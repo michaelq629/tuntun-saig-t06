@@ -20,6 +20,12 @@ import type { Turn } from "./types.ts";
 
 export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Handoffs = new Handoffs(":memory:")) {
   const app = new Hono();
+  // "no-transform" tells Cloudflare not to rewrite pages (it would otherwise inject its analytics beacon).
+  app.use("*", async (c, next) => {
+    await next();
+    const cc = c.res.headers.get("cache-control");
+    c.res.headers.set("cache-control", cc ? `${cc}, no-transform` : "no-transform");
+  });
   type Spoken = { parts: string[]; lang: string; person: string; at: number };
   const speech = new Map<string, Spoken>();
   const synth = new Map<string, Promise<Uint8Array<ArrayBuffer>>>();
@@ -231,7 +237,25 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
     }
   };
   // Deny by default: with no key set, nobody can read or answer guest requests.
+  // The front desk admin page also opens with a short PIN (ADMIN_PIN, default 2026). 10 wrong PINs from one
+  // network lock that network out for 15 minutes, so the PIN cannot be guessed by trying them all.
+  const adminPin = () => process.env.ADMIN_PIN || "2026";
+  const pinFails = new Map<string, number[]>();
+  const pinOk = (c: Context) => {
+    const got = c.req.header("x-admin-pin");
+    if (got === undefined) return false;
+    const ip = ipOf(c);
+    const now = Date.now();
+    const fails = (pinFails.get(ip) ?? []).filter((t) => now - t < 15 * 60_000);
+    if (fails.length >= 10) return false;
+    const pin = adminPin();
+    if (got.length === pin.length && timingSafeEqual(Buffer.from(got), Buffer.from(pin))) return true;
+    pinFails.set(ip, [...fails, now]);
+    if (pinFails.size > 5000) pinFails.clear();
+    return false;
+  };
   const staff = (c: Context) => {
+    if (pinOk(c)) return true;
     const k = deskKey();
     const got = c.req.header("x-frontdesk-key") ?? "";
     return k.length >= 8 && got.length === k.length && timingSafeEqual(Buffer.from(got), Buffer.from(k));
@@ -263,6 +287,16 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
     return c.json(out);
   });
 
+  // Today's numbers for the front desk admin. "Today" starts at midnight China time (UTC+8), whatever the server's zone.
+  app.get("/api/admin/today", (c) => {
+    if (!staff(c)) return c.json({ error: "staff only" }, 401);
+    const day = 24 * 60 * 60_000;
+    const cst = 8 * 60 * 60_000;
+    const since = Math.floor((Date.now() + cst) / day) * day - cst;
+    const t = deps.stats?.today(since) ?? { questions: 0, direct: 0, p50ms: 0 };
+    return c.json({ since, questions: t.questions, directPct: t.questions ? Math.round((t.direct / t.questions) * 100) : null, handoffs: handoffs.countSince(since), p50ms: t.p50ms });
+  });
+
   app.get("/api/stats", (c) => {
     let quality: unknown = {};
     try {
@@ -275,6 +309,16 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
 
   app.get("/bagong-rules.html", (c) => c.html(loadSheet(new URL("../", import.meta.url))));
   app.get("/bagong", (c) => c.redirect("/bagong.html"));
+  app.get("/admin", (c) => c.redirect("/admin.html"));
+  // Bagong House has its own hostname (bagong-t06.besafr.app): its root is the guest page, not the Wuhan receptionist.
+  app.get("/", async (c, next) => {
+    if (!/^bagong[-.]/i.test(c.req.header("host") ?? "")) return next();
+    try {
+      return c.html(readFileSync(new URL("../web/dist/bagong.html", import.meta.url), "utf8"));
+    } catch {
+      return next();
+    }
+  });
   app.get("/frontdesk", (c) => c.redirect(`/frontdesk.html${c.req.query("key") ? `?key=${encodeURIComponent(c.req.query("key") ?? "")}` : ""}`));
 
   app.use("/*", serveStatic({ root: "./web/dist" }));

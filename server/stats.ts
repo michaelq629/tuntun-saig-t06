@@ -50,6 +50,14 @@ export class Stats {
     this.db.prepare("insert into voice values (?,?,?)").run(Date.now(), person, Math.round(seconds));
   }
 
+  // Today's numbers for the front desk admin: questions asked, share answered without a person,
+  // and the median reply time. "Directly answered" = any reply that is not a hand-off, guard, clarify or usage-cap reply.
+  today(since: number): { questions: number; direct: number; p50ms: number } {
+    const rows = this.db.prepare("select tier, ms from answers where ts >= ? order by ms").all(since) as { tier: string; ms: number }[];
+    const direct = rows.filter((r) => !["handoff", "guard", "clarify", "capped"].includes(r.tier)).length;
+    return { questions: rows.length, direct, p50ms: rows.length ? (rows[Math.floor(rows.length / 2)]?.ms ?? 0) : 0 };
+  }
+
   summary(): StatsSummary {
     const one = <T>(sql: string) => this.db.prepare(sql).get() as T;
     const all = <T>(sql: string) => this.db.prepare(sql).all() as T[];

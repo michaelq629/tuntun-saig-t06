@@ -128,6 +128,10 @@ export class Handoffs {
     return (this.db.prepare("select * from handoffs order by status = 'done', ts desc limit ?").all(limit) as Record<string, string | number>[]).map((r) => this.row(r));
   }
 
+  countSince(since: number): number {
+    return (this.db.prepare("select count(*) n from handoffs where ts >= ?").get(since) as { n: number }).n;
+  }
+
   openTotal(): number {
     return Number((this.db.prepare("select count(*) as n from handoffs where status != 'done'").get() as { n: number }).n);
   }

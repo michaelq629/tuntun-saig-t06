@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>巴公房子前台后台</title>
+<link rel="icon" href="/tuntun.png">
+<link rel="stylesheet" href="/src/admin.css">
+</head>
+<body>
+<header>
+  <div class="brand"><b data-t="title"></b><span data-t="sub"></span></div>
+  <div class="lang"><button type="button" data-l="zh">中文</button><button type="button" data-l="en">EN</button></div>
+</header>
+
+<main id="gate" class="gate">
+  <form id="pinForm">
+    <h1 data-t="pinTitle"></h1>
+    <label for="pin" data-t="pinLabel"></label>
+    <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" required>
+    <p class="err" id="pinErr" role="alert"></p>
+    <button class="primary" data-t="pinGo"></button>
+    <a class="back" href="/bagong.html" data-t="back"></a>
+  </form>
+</main>
+
+<main id="board" class="board" hidden>
+  <section class="today">
+    <h2><span data-t="today"></span> <small id="day"></small></h2>
+    <div class="tiles">
+      <div class="tile" tabindex="0" data-tipkey="tipQ"><b id="sQ">–</b><span data-t="sQ"></span></div>
+      <div class="tile" tabindex="0" data-tipkey="tipD"><b id="sD">–</b><span data-t="sD"></span></div>
+      <div class="tile" tabindex="0" data-tipkey="tipH"><b id="sH">–</b><span data-t="sH"></span></div>
+      <div class="tile" tabindex="0" data-tipkey="tipT"><b id="sT">–</b><span data-t="sT"></span></div>
+    </div>
+  </section>
+  <section class="queue">
+    <div class="qhead"><h2 data-t="queue"></h2><span id="count" class="count"></span></div>
+    <div class="filters" role="tablist">
+      <button type="button" data-f="open" class="on" data-t="fOpen"></button>
+      <button type="button" data-f="all" data-t="fAll"></button>
+    </div>
+    <div id="list" class="list"></div>
+  </section>
+</main>
+<script type="module" src="/src/admin.ts"></script>
+</body>
+</html>
