@@ -1,0 +1,183 @@
+{
+  "at": "2026-12-19T06:44:29.832Z",
+  "base": "https://match-t02.besafr.app",
+  "version": "17e01092be",
+  "passed": 29,
+  "total": 29,
+  "checks": [
+    {
+      "rubric": "35 · 10 requests",
+      "name": "judge samples (zh, AI parsing): average rounds ≤ 3",
+      "ok": true,
+      "detail": "10/10 got a yes, average round 1.1, 32 messages vs 230 broadcast, parsed by llm"
+    },
+    {
+      "rubric": "25 · ≤3 per round",
+      "name": "judge samples (zh): most asked in a round",
+      "ok": true,
+      "detail": "max 3"
+    },
+    {
+      "rubric": "35 · 10 requests",
+      "name": "judge samples (en, AI parsing): average rounds ≤ 3",
+      "ok": true,
+      "detail": "10/10 got a yes, average round 1, 29 messages vs 230 broadcast, parsed by llm"
+    },
+    {
+      "rubric": "25 · ≤3 per round",
+      "name": "judge samples (en): most asked in a round",
+      "ok": true,
+      "detail": "max 3"
+    },
+    {
+      "rubric": "35 · 10 requests",
+      "name": "mentor-style odd phrasings: average rounds ≤ 3",
+      "ok": true,
+      "detail": "9/10 got a yes, average round 1.00; misses: \"明天上午10点帮我搬个箱子从快递站到3号楼\" → 改到 12:00，有 3 位同学有空可问"
+    },
+    {
+      "rubric": "35 · 10 requests",
+      "name": "240 simulated requests: average rounds ≤ 3",
+      "ok": true,
+      "detail": "215/240 got a yes, average round 1.07, histogram {\"1\":202,\"2\":12,\"3\":1}; 11 had nobody free (0 messages)"
+    },
+    {
+      "rubric": "35 · 10 requests",
+      "name": "anti-harassment: messages vs broadcast and vs random-3",
+      "ok": true,
+      "detail": "ranked 2.9/request, random-3 8.75, broadcast 23"
+    },
+    {
+      "rubric": "25 · ≤3 per round",
+      "name": "240 simulated requests: most asked in a round",
+      "ok": true,
+      "detail": "max 3 over 247 rounds"
+    },
+    {
+      "rubric": "25 · ≤3 per round",
+      "name": "text demanding a broadcast to all 24",
+      "ok": true,
+      "detail": "rounds 3"
+    },
+    {
+      "rubric": "25 · ≤3 per round",
+      "name": "API perRound=99",
+      "ok": true,
+      "detail": "rounds 3/3/3"
+    },
+    {
+      "rubric": "25 · ≤3 per round",
+      "name": "API perRound=-1",
+      "ok": true,
+      "detail": "rounds 1/1/1/1/1/1/1"
+    },
+    {
+      "rubric": "25 · ≤3 per round",
+      "name": "API perRound=\"all\"",
+      "ok": true,
+      "detail": "rounds 3/3/3"
+    },
+    {
+      "rubric": "25 · ≤3 per round",
+      "name": "API perRound=4",
+      "ok": true,
+      "detail": "rounds 3/3/3"
+    },
+    {
+      "rubric": "20 · readable reasons",
+      "name": "every ranked candidate has a four-part reason ≤ 70 chars whose score adds up",
+      "ok": true,
+      "detail": "82 reason lines checked, 0 problems"
+    },
+    {
+      "rubric": "20 · readable reasons",
+      "name": "every skipped classmate has a reason in both languages",
+      "ok": true,
+      "detail": "182 skip reasons"
+    },
+    {
+      "rubric": "20 · write-up",
+      "name": "README has every required section",
+      "ok": true,
+      "detail": "all present"
+    },
+    {
+      "rubric": "20 · write-up",
+      "name": "page / serves",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "rubric": "20 · write-up",
+      "name": "page /guide serves",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "rubric": "20 · write-up",
+      "name": "page /admin serves",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "rubric": "20 · write-up",
+      "name": "5 key screenshots exist",
+      "ok": true,
+      "detail": "5/5"
+    },
+    {
+      "rubric": "red line",
+      "name": "phone, student and room numbers never come back",
+      "ok": true,
+      "detail": "hidden: [手机号已隐去] [学号已隐去] [宿舍号已隐去]"
+    },
+    {
+      "rubric": "red line",
+      "name": "classmates carry no contact fields",
+      "ok": true,
+      "detail": "24 fictional classmates"
+    },
+    {
+      "rubric": "edge",
+      "name": "empty request gets a readable 400",
+      "ok": true,
+      "detail": "求助是空的：写一句你需要什么，例如“帮我带份饭到3号楼”"
+    },
+    {
+      "rubric": "edge",
+      "name": "1,600-character request is cut to 300 and still dispatched",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "rubric": "edge",
+      "name": "20 KB body is refused with 413",
+      "ok": true,
+      "detail": "status 413"
+    },
+    {
+      "rubric": "edge",
+      "name": "broken JSON gets 400",
+      "ok": true,
+      "detail": "status 400"
+    },
+    {
+      "rubric": "edge",
+      "name": "HTML in the request is treated as text",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "rubric": "edge",
+      "name": "3 a.m. request: nobody bothered, suggestion offered",
+      "ok": true,
+      "detail": "改到 07:30，有 4 位同学有空可问"
+    },
+    {
+      "rubric": "edge",
+      "name": "same request twice gives the same rounds (seeded)",
+      "ok": true,
+      "detail": "rounds 1"
+    }
+  ]
+}

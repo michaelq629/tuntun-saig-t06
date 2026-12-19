@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Tuntun Match · ask the best few, not everyone">豚豚派单 · 先问最合适的几个人</title>
+<meta name="description" content="SAIG #15 需求匹配：按距离、空闲时间、意愿、信用给同学排序，每轮最多问 3 个豚豚，没人接再扩大，并写清为什么选了这几个人。全部虚构同学。">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" id="logo"></span><span data-en="Tuntun Match">豚豚派单</span><small data-en="Request matching · #15">需求匹配 · #15</small></a>
+  <nav>
+    <button class="pill hide-s" id="btnTour" data-en="Show me how">演示教程</button>
+    <a class="pill hide-s" href="/admin" data-en="Admin">管理后台</a>
+    <a class="pill hide-s" href="/guide" data-en="Write-up">说明</a>
+    <button class="pill dark" id="btnJudge" data-en="Judge demo">评审演示</button>
+    <button class="pill" id="btnLang">EN</button>
+  </nav>
+</header>
+<div class="redline" data-en="All 24 classmates are <b>fictional</b> · phone, student and room numbers you type are <b>hidden automatically</b> · each round asks <b>at most 3</b> Tuntuns">24 位同学全部<b>虚构</b> · 你输入的手机号、学号、宿舍号会<b>自动隐去</b> · 每轮<b>最多问 3 个</b>豚豚</div>
+
+<main>
+  <div class="head">
+    <h1 data-en="Ask the best few, not everyone">先问最合适的几个人，不群发</h1>
+    <p data-en="Type any help request. Tuntun ranks classmates by distance, free time, willingness and credit, asks at most 3 per round, and only widens the circle if nobody says yes.">随便写一条求助。豚豚按距离、空闲时间、意愿、信用给同学排序，每轮最多问 3 个人，没人接才扩大范围。</p>
+  </div>
+  <div class="layout">
+    <div class="col">
+      <section class="card" id="composeCard">
+        <form id="askForm" novalidate>
+          <div class="form-row">
+            <label class="lab" for="reqText" data-en="Mentor's live request">导师现场发求助</label>
+            <textarea class="req" id="reqText" maxlength="300" data-ph-en="e.g. Can someone bring noodles from the East Canteen to Dorm 3 by 12:00? ¥5 for the errand" placeholder="例如：谁能帮我从东区食堂带份热干面到3号楼，12点前，跑腿费5块"></textarea>
+            <div class="counter"><span id="reqCount">0</span>/300</div>
+          </div>
+          <div class="form-row">
+            <span class="lab" data-en="Or tap a sample">或者点一条示例</span>
+            <div class="chips" id="sampleChips"></div>
+          </div>
+          <div class="form-row">
+            <label class="lab" for="requester" data-en="Who is asking">谁在求助</label>
+            <select class="in" id="requester"></select>
+            <p class="help" data-en="Fictional classmate. Their dorm is the default drop-off.">虚构同学。没说送到哪，就默认送到他住的楼。</p>
+          </div>
+          <div class="form-row">
+            <span class="lab" data-en="Ranking priority">排序偏好</span>
+            <div class="seg full" id="presetSeg" role="radiogroup"></div>
+            <p class="help" id="presetHelp"></p>
+          </div>
+          <details class="more" id="more">
+            <summary data-en="More options">更多选项</summary>
+            <div class="more-body col1">
+              <div>
+                <span class="lab" data-en="People per round">每轮问几个人</span>
+                <div class="seg" id="perRoundSeg" role="radiogroup"></div>
+                <p class="help" data-en="The cap is 3 and is enforced in code: even asking for 10 still sends 3.">上限是 3，写死在代码里：就算要求一次问 10 个，也只发 3 个。</p>
+              </div>
+              <div>
+                <label class="lab" for="clock" data-en="Campus time for &quot;now&quot;">“现在”是几点（校园时间）</label>
+                <input class="in" type="time" id="clock" value="11:40">
+                <p class="help" data-en="The demo clock starts before the lunch rush. Change it to see who is free at other times.">演示时钟默认在午饭前 11:40。改一下，看看别的时间谁有空。</p>
+              </div>
+              <div>
+                <label class="lab" for="seed" data-en="Random seed">随机种子</label>
+                <input class="in" type="text" id="seed" maxlength="40" inputmode="text" data-ph-en="Empty = decided by the sentence" placeholder="留空 = 由这句话决定">
+                <p class="help" data-en="Classmates' answers are simulated with this seed, so the same request always plays out the same way.">同学们接不接是按这个种子模拟的：同一句话、同一个种子，结果永远一样，可复现。</p>
+              </div>
+              <label class="switch"><input type="checkbox" id="rulesOnly"> <span data-en="Understand with rules only (no AI)">只用规则理解（不用 AI）</span></label>
+            </div>
+          </details>
+          <button class="btn pri go" type="submit" id="btnGo" data-en="Find the best helpers">派给最合适的豚豚</button>
+        </form>
+      </section>
+      <section class="card" id="tallyCard">
+        <div class="ch"><h2 data-en="This session">本场记录</h2><button class="btn ghost sm" id="btnClear" data-en="Clear">清空</button></div>
+        <div class="tally">
+          <div class="stat"><div class="v" id="tSent" data-tip="本场（这台浏览器）已经发出的求助条数。评审要求现场发 10 条。" data-tip-en="Requests sent in this session (this browser). The rubric asks for 10 live requests.">0/10</div><div class="l" data-en="Requests sent">已发求助</div></div>
+          <div class="stat"><div class="v" id="tAvg" data-tip="有人接的求助里，平均第几轮有人接。验收线：≤ 3 轮。" data-tip-en="Among requests someone took: the average round in which someone said yes. Rubric line: ≤ 3 rounds.">–</div><div class="l" data-en="Avg rounds to a yes">平均几轮有人接</div></div>
+          <div class="stat"><div class="v" id="tMax" data-tip="本场所有轮次里，一轮最多同时问了几个人。验收线：≤ 3。" data-tip-en="The most people asked in any single round this session. Rubric line: ≤ 3.">–</div><div class="l" data-en="Most asked in a round">单轮最多问</div></div>
+          <div class="stat"><div class="v" id="tSaved" data-tip="如果每条求助都群发给全部 23 位同学要发多少条，减去实际发出的条数。" data-tip-en="Messages a broadcast to all 23 classmates would have sent, minus the messages actually sent.">–</div><div class="l" data-en="Messages not sent vs broadcast">比群发少打扰</div></div>
+        </div>
+        <ol class="hist" id="history"></ol>
+      </section>
+    </div>
+    <div class="col" id="resultCol">
+      <section class="card" id="emptyCard">
+        <div class="empty"><span id="emptyArt"></span><p data-en="Type a request on the left or tap a sample. You will see who Tuntun asks, round by round, and why.">在左边写一条求助或点一条示例，就能看到豚豚一轮一轮问了谁、为什么选他们。</p></div>
+      </section>
+      <section class="card" id="parsedCard" hidden></section>
+      <section class="card" id="outcomeCard" hidden></section>
+      <section class="card" id="roundsCard" hidden></section>
+      <section class="card" id="rankCard" hidden></section>
+    </div>
+  </div>
+</main>
+<footer class="foot">
+  <button class="btn ghost" id="btnTour2" data-en="Show me how">演示教程</button>
+  <a class="btn ghost" href="/admin" data-en="Admin">管理后台</a>
+  <a class="btn ghost" href="/guide" data-en="Write-up">说明</a>
+  <span class="cap" data-en="SAIG 2026 order #15 · fictional classmates · demo wallet, no real money">SAIG 2026 订单 #15 · 虚构同学 · 演示余额 · 不扣真钱</span>
+</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

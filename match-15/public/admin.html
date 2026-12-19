@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Tuntun Match · Admin">豚豚派单 · 管理后台</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" id="logo"></span><span data-en="Tuntun Match">豚豚派单</span><small data-en="Admin · #15">管理后台 · #15</small></a>
+  <nav>
+    <a class="pill hide-s" href="/" data-en="Back to matching">回到派单</a>
+    <a class="pill hide-s" href="/guide" data-en="Write-up">说明</a>
+    <button class="pill" id="btnLang">EN</button>
+  </nav>
+</header>
+<div class="redline" data-en="Simulated requests over <b>fictional</b> classmates · the operator sees the matching quality and who gets bothered how often">模拟求助 + <b>虚构</b>同学 · 运营方在这里看派单效果，以及每个同学被打扰了几次</div>
+<main class="wrap">
+  <div class="head">
+    <h1 data-en="Matching dashboard">派单看板</h1>
+    <p id="adminIntro"></p>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <section class="sec">
+    <div class="ch"><h2 data-en="Requests">求助单</h2><button class="btn" id="btnCsvReq" data-en="Export CSV">导出 CSV</button></div>
+    <div class="filters">
+      <label class="sr" for="fBand" data-en="Time of day">时段</label><select id="fBand"></select>
+      <label class="sr" for="fCat" data-en="Kind">类别</label><select id="fCat"></select>
+      <label class="sr" for="fOutcome" data-en="Outcome">结果</label><select id="fOutcome"></select>
+      <span class="hint" id="reqCount"></span>
+    </div>
+    <div class="tablewrap card" style="max-height:560px;overflow:auto;padding:0 16px"><table class="t" id="reqTable"></table></div>
+  </section>
+  <section class="sec">
+    <div class="ch"><h2 data-en="Classmates: how often each was bothered">同学：每人被打扰几次</h2><button class="btn" id="btnCsvPeople" data-en="Export CSV">导出 CSV</button></div>
+    <p class="hint" data-en="In the same simulated requests. &quot;Could ask&quot; = passed the rule filter; &quot;Asked&quot; = actually received a request. Tap a row for the profile.">同一批模拟求助里。“可问”= 通过规则筛选；“被问”= 真的收到了求助。点一行看这位同学的设定。</p>
+    <div class="tablewrap card" style="padding:0 16px"><table class="t" id="peopleTable"></table></div>
+  </section>
+</main>
+<footer class="foot">
+  <a class="btn ghost" href="/" data-en="Back to matching">回到派单</a>
+  <a class="btn ghost" href="/guide" data-en="Write-up">说明</a>
+  <span class="cap" data-en="SAIG 2026 order #15 · fictional classmates">SAIG 2026 订单 #15 · 虚构同学</span>
+</footer>
+<script type="module" src="/admin.js"></script>
+</body>
+</html>

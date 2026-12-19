@@ -1,0 +1,20 @@
+{
+  "name": "match-15",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SAIG #15 需求匹配：派给最合适的几个豚豚 — 距离/空闲/意愿/信用加权排序，每轮最多问 3 人，没人接再扩圈，每人一句排序理由；可复现的接单模拟器；零运行时依赖",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "MATCH_LLM_OFF=1 node --test tests/unit.test.mjs",
+    "accept": "node tests/acceptance.mjs",
+    "lint": "node scripts/check-no-comments.mjs"
+  },
+  "devDependencies": {
+    "acorn": "^8.15.0"
+  },
+  "license": "MIT"
+}
