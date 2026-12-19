@@ -159,6 +159,16 @@
     return `<h1>使用说明</h1>
     <p class="lead">陶老板在两拨客人之间用手机回评价，一次只有两三分钟。这个工具做四件事：<b>把评价分成好评/中评/差评，差评排最前</b>；<b>用店主自己的口吻为每条写一份点到具体内容的回复</b>；<b>差评一进来就提醒</b>；<b>每周把顾客的抱怨变成后厨能做的改进</b>。回复只有店主点了“发送”才会发出。</p>
     <div class="steps3"><div><b>① 看</b>“待回复”里差评排最前，每条写着等了多久、点了什么、哪里出了问题。点“开始回复”，一次看一条。</div><div><b>② 改</b>草稿已经用你的口吻写好。想调整就点“改一改”：更诚恳、更简短、说明原因、邀请再来、加道歉，一点就改；也可以直接打字。</div><div><b>③ 发</b>看过没问题点“发送回复”，下一条自动滑进来。好评可以“一键确认”，勾选的一起发。</div></div>
+    <h2>为什么这样做</h2>
+    <ul><li><b>手机优先</b>：老板在出餐间隙用手机回，没空坐到电脑前。</li>
+    <li><b>差评排最前</b>：回得越快，越能保住评分和下单。</li>
+    <li><b>一次一张卡片</b>：只有 发送 / 改一改 / 跳过，拇指就够。</li>
+    <li><b>一键改语气</b>：不用对着空白框打字。</li>
+    <li><b>一键确认好评</b>：先看预览、可取消勾选，仍然是店主确认；只收好评。</li>
+    <li><b>店铺口吻设一次</b>：每条草稿都像老板本人写的。</li>
+    <li><b>这周顾客在说什么</b>：把抱怨变成后厨今天能改的事。</li>
+    <li><b>顾客信息打码</b>：屏幕上、回复里都不出现。</li>
+    <li><b>评审证明放在“验收清单”</b>：主屏只给老板干活。</li></ul>
     <h2>分类是怎么做的</h2>
     <ul><li><b>AI 判断</b>：Grok（${esc(S.data.model)}）按下面的标注规则读评价，能读懂反话（“真是太棒了呢，等了一个半小时”）、星级和文字矛盾（“五星给骑手，面难吃”）。温度设为 0，结果缓存，同一条评价永远得到同一个分类。</li>
     <li><b>规则兜底</b>：断网或 AI 出错时，用离线关键词规则分类。</li>
@@ -195,6 +205,16 @@
     return `<h1>User guide</h1>
     <p class="lead">The owner answers reviews on a phone between rushes, two or three minutes at a time. This tool does four things: <b>sorts reviews as positive / neutral / negative with the worst first</b>, <b>drafts a specific reply in the owner's own voice</b>, <b>alerts the moment a negative review arrives</b>, and <b>turns each week's complaints into kitchen fixes</b>. A reply goes out only after the owner taps Send.</p>
     <div class="steps3"><div><b>① Look</b>"To reply" puts negative reviews first, each showing how long it has waited, what was ordered and what went wrong. Tap "Start replying" to go one card at a time.</div><div><b>② Edit</b>The draft is already in your voice. Tap "Edit" for one-tap tweaks (more sincere, shorter, explain the cause, invite back, add an apology) or type your own.</div><div><b>③ Send</b>Tap "Send reply" and the next card slides in. Positive reviews can be confirmed together; only the ticked ones go out.</div></div>
+    <h2>Why it works this way</h2>
+    <ul><li><b>Mobile-first</b>: the owner replies on a phone between rushes, never at a laptop.</li>
+    <li><b>Negative reviews first</b>: fast replies protect the rating and the orders.</li>
+    <li><b>One card at a time</b>: just Send / Edit / Skip, reachable with a thumb.</li>
+    <li><b>Tone chips</b>: no typing into a blank box.</li>
+    <li><b>Batch confirm for positive reviews</b>: preview and untick first; it is still the owner's confirmation, and only positive reviews qualify.</li>
+    <li><b>Shop voice set once</b>: every draft sounds like the owner.</li>
+    <li><b>What customers said this week</b>: complaints become kitchen fixes for today.</li>
+    <li><b>Customer info masked</b>: never on screen, never in a reply.</li>
+    <li><b>Judge proofs on the Acceptance checklist</b>: the main screens stay for the owner's work.</li></ul>
     <h2>How sorting works</h2>
     <ul><li><b>AI</b>: Grok (${esc(S.data.model)}) applies the labelling rules below and reads sarcasm (“just wonderful, only waited 90 minutes”) and star/text conflicts (“5 stars are for the rider, the noodles were awful”). Temperature 0 and cached, so a review always gets the same result.</li>
     <li><b>Rule fallback</b>: offline keyword rules if the network or AI fails.</li>

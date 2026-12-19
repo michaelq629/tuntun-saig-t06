@@ -1,7 +1,7 @@
 import { findSafety } from "./classify.mjs";
 import { scanPII } from "./guard.mjs";
 
-const WITHOUT_COLD_DISH = (text) => String(text ?? "").replace(/凉拌/g, "拌").replace(/解腻/g, "").replace(/(不|没|能不)(咸|齁|腥|腻|油|坨|慢|贵|凉)/g, "");
+const withoutFalseAlarms = (text) => String(text ?? "").replace(/凉拌/g, "拌").replace(/解腻/g, "").replace(/咸香|香咸/g, "香").replace(/(不|没|能不)(咸|齁|腥|腻|油|坨|慢|贵|凉)/g, "");
 
 export const ISSUE_TAGS = [
   { key: "safety", zh: "食品安全", en: "Food safety", test: (t) => findSafety(t).length > 0 },
@@ -15,7 +15,7 @@ export const ISSUE_TAGS = [
 ];
 
 export function issueTags(text) {
-  const t = WITHOUT_COLD_DISH(text);
+  const t = withoutFalseAlarms(text);
   return ISSUE_TAGS.filter((tag) => (tag.test ? tag.test(t) : tag.re.test(t))).map((tag) => tag.key);
 }
 
@@ -68,7 +68,7 @@ function themeSummary(theme, hits) {
 export function weeklyThemes(reviews, now = Date.now()) {
   const since = now - WEEK_DAYS * DAY_MS;
   const week = reviews.filter((r) => new Date(r.arrivedAt).getTime() >= since);
-  const unhappy = week.filter((r) => r.label !== "好评").map((r) => ({ ...r, plain: WITHOUT_COLD_DISH(r.text) }));
+  const unhappy = week.filter((r) => r.label !== "好评").map((r) => ({ ...r, plain: withoutFalseAlarms(r.text) }));
   const happy = week.filter((r) => r.label === "好评");
   const complaints = THEMES.map((theme) => themeSummary(theme, unhappy.filter((r) => matches(theme, r.plain))))
     .filter((x) => x.count > 0)

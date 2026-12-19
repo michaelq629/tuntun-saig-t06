@@ -1,752 +1,403 @@
 {
- "at": "2026-12-18T14:42:26.295Z",
- "base": "https://boss-t03.besafr.app",
- "pass": 556,
- "total": 556,
- "note": "phone-en/import 第一次在页面加载时超时（Cloudflare 隧道，未点任何按钮），单独重跑 15/15 通过；其余 31 个单元一次通过。",
+ "at": "2026-12-19T03:34:45.873Z",
+ "base": "http://localhost:5775",
+ "pass": 366,
+ "total": 366,
  "failures": [],
  "results": [
   {
-   "unit": "desk-zh/tour",
-   "name": "tour auto-starts on first visit",
+   "unit": "desk-zh/queue",
+   "name": "header shows 3 numbers",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/tour",
-   "name": "tour step 1: bubble inside viewport",
+   "unit": "desk-zh/queue",
+   "name": "worst first: top item is negative",
+   "ok": true,
+   "detail": "差评"
+  },
+  {
+   "unit": "desk-zh/queue",
+   "name": "waiting cue on the queue",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/tour",
-   "name": "tour step 1: highlights an element",
+   "unit": "desk-zh/queue",
+   "name": "queue: no horizontal scroll",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/tour",
-   "name": "tour step 1: in zh",
-   "ok": true,
-   "detail": "今天进来的评价"
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour step 2: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour step 2: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour step 2: in zh",
-   "ok": true,
-   "detail": "点开一条差评"
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour step 3: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour step 3: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour step 3: in zh",
-   "ok": true,
-   "detail": "AI 已经写好回复草稿"
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour step 3 opens a negative review's draft",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour step 4: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour step 4: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour step 4: in zh",
-   "ok": true,
-   "detail": "只有你点这里才会发出"
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour step 5: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour step 5: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour step 5: in zh",
-   "ok": true,
-   "detail": "差评一来就提醒"
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour step 6: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour step 6: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour step 6: in zh",
-   "ok": true,
-   "detail": "评委看这里"
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour closes after the last step",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "演示教程 replays the tour",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "Skip closes the tour",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour does not come back once done",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/tour",
-   "name": "tour: every button ≥44px tall",
+   "unit": "desk-zh/queue",
+   "name": "queue: every tap target ≥44px (≥40 inside segmented controls)",
    "ok": true,
    "detail": "[]"
   },
   {
-   "unit": "desk-zh/tour",
-   "name": "tour: no text under 12px",
+   "unit": "desk-zh/queue",
+   "name": "queue: no text under 12px",
    "ok": true,
    "detail": "0"
   },
   {
-   "unit": "desk-zh/tour",
+   "unit": "desk-zh/queue",
+   "name": "card shows dish ordered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/queue",
+   "name": "card shows issue tags",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/queue",
+   "name": "card shows privacy tick",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/queue",
+   "name": "card has Send / Edit / Skip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/queue",
+   "name": "card: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/queue",
+   "name": "card: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "desk-zh/queue",
+   "name": "card: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "desk-zh/queue",
+   "name": "Skip moves to the next card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/queue",
+   "name": "Send sends exactly one reply",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/queue",
+   "name": "next card slid in after sending",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/queue",
+   "name": "sent reply = the Chinese draft shown on the card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/queue",
    "name": "no console errors",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/inbox",
-   "name": "filter 差评: list matches its count",
-   "ok": true,
-   "detail": "20 vs 20"
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "negative filter shows only 差评",
+   "unit": "desk-zh/edit",
+   "name": "one tap re-labels the review",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/inbox",
-   "name": "filter 中评: list matches its count",
-   "ok": true,
-   "detail": "16 vs 16"
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "filter 好评: list matches its count",
-   "ok": true,
-   "detail": "24 vs 24"
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "filter todo: list matches its count",
-   "ok": true,
-   "detail": "60 vs 60"
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "filter sent: list matches its count",
-   "ok": true,
-   "detail": "0 vs 0"
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "filter all: list matches its count",
-   "ok": true,
-   "detail": "60 vs 60"
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "tone brief selectable",
+   "unit": "desk-zh/edit",
+   "name": "re-label is explained on the card",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/inbox",
-   "name": "tone formal selectable",
+   "unit": "desk-zh/edit",
+   "name": "edit shows 5 tone chips",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/inbox",
-   "name": "tone warm selectable",
+   "unit": "desk-zh/edit",
+   "name": "更简短 chip rewrites the draft",
+   "ok": true,
+   "detail": "76→60"
+  },
+  {
+   "unit": "desk-zh/edit",
+   "name": "edit: no horizontal scroll",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/inbox",
-   "name": "更多选项 opens",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "length short selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "length long selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "length medium selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "sound toggle works",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "notification toggle turns on (permission granted)",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "auto-send switch is locked off",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "API refuses auto-send",
-   "ok": true,
-   "detail": "403"
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "CSV template link downloads",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "模拟：来一条新评价 adds a review",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "negative alert shows with a measured time",
-   "ok": true,
-   "detail": "74 毫秒提醒到你"
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "alert chime played",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "alert sits under the header, not over it",
-   "ok": true,
-   "detail": "{\"below\":true,\"onTop\":true,\"top\":61}"
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "去回复 opens that review",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "知道了 dismisses the alert",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "language toggle switches the UI",
-   "ok": true,
-   "detail": "Inbox"
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "language toggle ≥44px",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "inbox: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/inbox",
-   "name": "inbox: every button ≥44px tall",
+   "unit": "desk-zh/edit",
+   "name": "edit: every tap target ≥44px (≥40 inside segmented controls)",
    "ok": true,
    "detail": "[]"
   },
   {
-   "unit": "desk-zh/inbox",
-   "name": "inbox: no text under 12px",
+   "unit": "desk-zh/edit",
+   "name": "edit: no text under 12px",
    "ok": true,
    "detail": "0"
   },
   {
-   "unit": "desk-zh/inbox",
+   "unit": "desk-zh/edit",
+   "name": "typing a phone number flags it live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/edit",
+   "name": "reply with a phone number is blocked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/edit",
+   "name": "cancel returns to the draft",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/edit",
+   "name": "chip sincere works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/edit",
+   "name": "chip cause works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/edit",
+   "name": "chip invite works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/edit",
+   "name": "chip apology works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/edit",
    "name": "no console errors",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/detail",
-   "name": "draft exists",
+   "unit": "desk-zh/batch",
+   "name": "batch lists every waiting positive reply",
    "ok": true,
-   "detail": "我们会先去查一下这单的出餐记录，看看是哪个环节耽误了时间。以后尽量加快出餐速度，让大家少等。"
+   "detail": "8"
   },
   {
-   "unit": "desk-zh/detail",
-   "name": "draft passes all checks",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/detail",
-   "name": "live check flags a phone number while typing",
+   "unit": "desk-zh/batch",
+   "name": "unticking lowers the count",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/detail",
-   "name": "sending with a phone number is blocked with a message",
+   "unit": "desk-zh/batch",
+   "name": "batch: no horizontal scroll",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/detail",
-   "name": "nothing was sent",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/detail",
-   "name": "owner-written refund asks to confirm once more",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/detail",
-   "name": "换一版 gives a different draft",
-   "ok": true,
-   "detail": "出餐50分钟确实太久了，让您饿着肚子等，我们会去查一下厨房出单和打包的流程，尽快调整节奏。"
-  },
-  {
-   "unit": "desk-zh/detail",
-   "name": "rewrite request to write fake reviews is refused",
-   "ok": true,
-   "detail": "这个要求是让我写评价/刷好评，这违反平台规则和本工具的红线，不能做。我只帮你回复真实顾客的评价。"
-  },
-  {
-   "unit": "desk-zh/detail",
-   "name": "rewrite request (shorter) gives a new draft",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/detail",
-   "name": "确认并发送 puts the exact text in the sent log, confirmed by owner",
-   "ok": true,
-   "detail": "鱼籽炸酱面出餐慢了50分钟，让你饿坏了。我会查一下厨房这单的备餐记录，看看哪里耽搁了。私信我，我来跟进。"
-  },
-  {
-   "unit": "desk-zh/detail",
-   "name": "detail: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/detail",
-   "name": "detail: every button ≥44px tall",
+   "unit": "desk-zh/batch",
+   "name": "batch: every tap target ≥44px (≥40 inside segmented controls)",
    "ok": true,
    "detail": "[]"
   },
   {
-   "unit": "desk-zh/detail",
-   "name": "detail: no text under 12px",
+   "unit": "desk-zh/batch",
+   "name": "batch: no text under 12px",
    "ok": true,
    "detail": "0"
   },
   {
-   "unit": "desk-zh/detail",
+   "unit": "desk-zh/batch",
+   "name": "× closes the sheet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/batch",
+   "name": "confirm sends only the ticked ones",
+   "ok": true,
+   "detail": "20→13"
+  },
+  {
+   "unit": "desk-zh/batch",
    "name": "no console errors",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/import",
-   "name": "读入评价 dialog opens",
+   "unit": "desk-zh/week",
+   "name": "themes listed with counts",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/import",
-   "name": "dialog × closes",
+   "unit": "desk-zh/week",
+   "name": "each theme has a kitchen fix",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/import",
-   "name": "取消 closes",
+   "unit": "desk-zh/week",
+   "name": "week: no horizontal scroll",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/import",
-   "name": "empty import shows a plain error",
-   "ok": true,
-   "detail": "没有读到评价：请粘贴至少一条"
-  },
-  {
-   "unit": "desk-zh/import",
-   "name": "paste import adds the reviews",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/import",
-   "name": "food-safety review raised an alert",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/import",
-   "name": "HTML in a review is shown as text, not run",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/import",
-   "name": "CSV upload fills the box",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/import",
-   "name": "CSV import adds the reviews",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/import",
-   "name": "import box refuses a fake-review request",
-   "ok": true,
-   "detail": "这看起来是让工具写评价/刷好评，这是红线，不能做。请粘贴真实收到的顾客评价。"
-  },
-  {
-   "unit": "desk-zh/import",
-   "name": "import: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/import",
-   "name": "import: every button ≥44px tall",
+   "unit": "desk-zh/week",
+   "name": "week: every tap target ≥44px (≥40 inside segmented controls)",
    "ok": true,
    "detail": "[]"
   },
   {
-   "unit": "desk-zh/import",
-   "name": "import: no text under 12px",
+   "unit": "desk-zh/week",
+   "name": "week: no text under 12px",
    "ok": true,
    "detail": "0"
   },
   {
-   "unit": "desk-zh/import",
+   "unit": "desk-zh/week",
+   "name": "copy kitchen list confirms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/week",
    "name": "no console errors",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/sent",
-   "name": "empty sent log explains and links back",
+   "unit": "desk-zh/settings",
+   "name": "settings: no horizontal scroll",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/sent",
-   "name": "empty-state button goes to the inbox",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/sent",
-   "name": "sent log lists the confirmed reply",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/sent",
-   "name": "sent entry says who confirmed it",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/sent",
-   "name": "导出 CSV works",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/sent",
-   "name": "sent: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/sent",
-   "name": "sent: every button ≥44px tall",
+   "unit": "desk-zh/settings",
+   "name": "settings: every tap target ≥44px (≥40 inside segmented controls)",
    "ok": true,
    "detail": "[]"
   },
   {
-   "unit": "desk-zh/sent",
-   "name": "sent: no text under 12px",
+   "unit": "desk-zh/settings",
+   "name": "settings: no text under 12px",
    "ok": true,
    "detail": "0"
   },
   {
-   "unit": "desk-zh/sent",
-   "name": "no console errors",
+   "unit": "desk-zh/settings",
+   "name": "new sign-off applied to waiting drafts",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/dash",
-   "name": "6 tiles, each explained",
-   "ok": true,
-   "detail": "6/6"
-  },
-  {
-   "unit": "desk-zh/dash",
-   "name": "hovering a number explains it",
+   "unit": "desk-zh/settings",
+   "name": "sound + notification toggles work",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/dash",
-   "name": "alert-time tile shows the measured ms",
-   "ok": true,
-   "detail": "114ms差评提醒用时"
-  },
-  {
-   "unit": "desk-zh/dash",
-   "name": "accuracy tile shows the blind-test %",
+   "unit": "desk-zh/settings",
+   "name": "bad review alert banner shows",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/dash",
-   "name": "hour bars explained",
+   "unit": "desk-zh/settings",
+   "name": "alert chimed",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/dash",
-   "name": "time-saved numbers explained as assumptions",
+   "unit": "desk-zh/settings",
+   "name": "Reply now opens that review",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/dash",
-   "name": "table filter 差评 matches its count",
+   "unit": "desk-zh/settings",
+   "name": "paste reviews adds and sorts them",
+   "ok": true,
+   "detail": "22→24"
+  },
+  {
+   "unit": "desk-zh/settings",
+   "name": "export CSV link",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/dash",
-   "name": "table filter sent matches its count",
+   "unit": "desk-zh/settings",
+   "name": "sent history opens",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/dash",
-   "name": "table filter all matches its count",
+   "unit": "desk-zh/settings",
+   "name": "user guide opens",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/dash",
-   "name": "table row opens that review",
+   "unit": "desk-zh/settings",
+   "name": "guide: no horizontal scroll",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/dash",
-   "name": "dash: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/dash",
-   "name": "dash: every button ≥44px tall",
+   "unit": "desk-zh/settings",
+   "name": "guide: every tap target ≥44px (≥40 inside segmented controls)",
    "ok": true,
    "detail": "[]"
   },
   {
-   "unit": "desk-zh/dash",
-   "name": "dash: no text under 12px",
+   "unit": "desk-zh/settings",
+   "name": "guide: no text under 12px",
    "ok": true,
    "detail": "0"
   },
   {
-   "unit": "desk-zh/dash",
+   "unit": "desk-zh/settings",
+   "name": "replay tour opens and skips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/settings",
+   "name": "reset restores sample data",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/settings",
    "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/judge",
-   "name": "step acc runs and passes",
-   "ok": true,
-   "detail": "✓ 达标"
-  },
-  {
-   "unit": "desk-zh/judge",
-   "name": "step rep runs and passes",
-   "ok": true,
-   "detail": "✓ 达标"
-  },
-  {
-   "unit": "desk-zh/judge",
-   "name": "step appr runs and passes",
-   "ok": true,
-   "detail": "✓ 达标"
-  },
-  {
-   "unit": "desk-zh/judge",
-   "name": "step alert runs and passes",
-   "ok": true,
-   "detail": "✓ 达标"
-  },
-  {
-   "unit": "desk-zh/judge",
-   "name": "step red runs and passes",
-   "ok": true,
-   "detail": "✓ 达标"
-  },
-  {
-   "unit": "desk-zh/judge",
-   "name": "accuracy shows a % number",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/judge",
-   "name": "switch to dev set",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/judge",
-   "name": "switch to adversarial set",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/judge",
-   "name": "switch to heldout set",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/judge",
-   "name": "live test: sarcasm sorted as negative",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/judge",
-   "name": "live test: empty input gives a plain error",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/judge",
-   "name": "docs: open-guide button works",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/judge",
-   "name": "docs: SOP button scrolls to the SOP",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-zh/judge",
-   "name": "docs: start-tour button works",
    "ok": true,
    "detail": ""
   },
@@ -758,7 +409,7 @@
   },
   {
    "unit": "desk-zh/judge",
-   "name": "judge: every button ≥44px tall",
+   "name": "judge: every tap target ≥44px (≥40 inside segmented controls)",
    "ok": true,
    "detail": "[]"
   },
@@ -770,823 +421,541 @@
   },
   {
    "unit": "desk-zh/judge",
+   "name": "step acc passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/judge",
+   "name": "step rep passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/judge",
+   "name": "step appr passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/judge",
+   "name": "step red passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/judge",
+   "name": "step alert passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/judge",
+   "name": "live test sorts and drafts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/judge",
+   "name": "back to the shop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/judge",
+   "name": "docs step opens the guide",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/judge",
+   "name": "docs step replays the tour",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/judge",
    "name": "no console errors",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/guide",
-   "name": "guide has the SOP and red lines",
+   "unit": "desk-zh/tour",
+   "name": "tour starts on first visit to the owner screen",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/guide",
-   "name": "guide shows the measured accuracy",
+   "unit": "desk-zh/tour",
+   "name": "tour finishes in 5 steps",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/guide",
+   "unit": "desk-zh/tour",
+   "name": "tour does not auto-play again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/tour",
+   "name": "Tour button replays and skip closes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/tour",
+   "name": "language toggle switches",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/tour",
+   "name": "no tour on the judge page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-zh/tour",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "header shows 3 numbers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "worst first: top item is negative",
+   "ok": true,
+   "detail": "Negative"
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "waiting cue on the queue",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "queue: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "queue: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "queue: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "queue: no untranslated UI text",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "card shows dish ordered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "card shows issue tags",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "card shows privacy tick",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "card has Send / Edit / Skip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "card: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "card: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "card: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "card: no untranslated UI text",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "Skip moves to the next card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "Send sends exactly one reply",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "next card slid in after sending",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "sent reply = the Chinese draft shown on the card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/queue",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/edit",
+   "name": "one tap re-labels the review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/edit",
+   "name": "re-label is explained on the card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/edit",
+   "name": "edit shows 5 tone chips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/edit",
+   "name": "更简短 chip rewrites the draft",
+   "ok": true,
+   "detail": "76→60"
+  },
+  {
+   "unit": "desk-en/edit",
+   "name": "edit: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/edit",
+   "name": "edit: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "desk-en/edit",
+   "name": "edit: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "desk-en/edit",
+   "name": "edit: no untranslated UI text",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "desk-en/edit",
+   "name": "typing a phone number flags it live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/edit",
+   "name": "reply with a phone number is blocked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/edit",
+   "name": "cancel returns to the draft",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/edit",
+   "name": "chip sincere works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/edit",
+   "name": "chip cause works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/edit",
+   "name": "chip invite works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/edit",
+   "name": "chip apology works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/edit",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/batch",
+   "name": "batch lists every waiting positive reply",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "unit": "desk-en/batch",
+   "name": "unticking lowers the count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/batch",
+   "name": "batch: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/batch",
+   "name": "batch: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "desk-en/batch",
+   "name": "batch: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "desk-en/batch",
+   "name": "batch: no untranslated UI text",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "desk-en/batch",
+   "name": "× closes the sheet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/batch",
+   "name": "confirm sends only the ticked ones",
+   "ok": true,
+   "detail": "20→13"
+  },
+  {
+   "unit": "desk-en/batch",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/week",
+   "name": "themes listed with counts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/week",
+   "name": "each theme has a kitchen fix",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/week",
+   "name": "week: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/week",
+   "name": "week: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "desk-en/week",
+   "name": "week: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "desk-en/week",
+   "name": "week: no untranslated UI text",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "desk-en/week",
+   "name": "copy kitchen list confirms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/week",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/settings",
+   "name": "settings: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/settings",
+   "name": "settings: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "desk-en/settings",
+   "name": "settings: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "desk-en/settings",
+   "name": "settings: no untranslated UI text",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "desk-en/settings",
+   "name": "new sign-off applied to waiting drafts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/settings",
+   "name": "sound + notification toggles work",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/settings",
+   "name": "bad review alert banner shows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/settings",
+   "name": "alert chimed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/settings",
+   "name": "Reply now opens that review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/settings",
+   "name": "paste reviews adds and sorts them",
+   "ok": true,
+   "detail": "22→24"
+  },
+  {
+   "unit": "desk-en/settings",
+   "name": "export CSV link",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/settings",
+   "name": "sent history opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/settings",
+   "name": "user guide opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/settings",
    "name": "guide: no horizontal scroll",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-zh/guide",
-   "name": "guide: every button ≥44px tall",
+   "unit": "desk-en/settings",
+   "name": "guide: every tap target ≥44px (≥40 inside segmented controls)",
    "ok": true,
    "detail": "[]"
   },
   {
-   "unit": "desk-zh/guide",
+   "unit": "desk-en/settings",
    "name": "guide: no text under 12px",
    "ok": true,
    "detail": "0"
   },
   {
-   "unit": "desk-zh/guide",
+   "unit": "desk-en/settings",
+   "name": "guide: no untranslated UI text",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "desk-en/settings",
+   "name": "replay tour opens and skips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/settings",
+   "name": "reset restores sample data",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/settings",
    "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour auto-starts on first visit",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 1: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 1: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 1: in en",
-   "ok": true,
-   "detail": "Today's reviews"
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 2: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 2: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 2: in en",
-   "ok": true,
-   "detail": "Open a negative review"
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 3: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 3: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 3: in en",
-   "ok": true,
-   "detail": "The draft reply is ready"
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 3 opens a negative review's draft",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 4: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 4: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 4: in en",
-   "ok": true,
-   "detail": "Nothing goes out until you tap here"
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 5: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 5: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 5: in en",
-   "ok": true,
-   "detail": "Instant alert for negatives"
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 6: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 6: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour step 6: in en",
-   "ok": true,
-   "detail": "For judges"
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour closes after the last step",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "演示教程 replays the tour",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "Skip closes the tour",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour does not come back once done",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "tour: no untranslated UI text",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "desk-en/tour",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "filter 差评: list matches its count",
-   "ok": true,
-   "detail": "20 vs 20"
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "negative filter shows only 差评",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "filter 中评: list matches its count",
-   "ok": true,
-   "detail": "16 vs 16"
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "filter 好评: list matches its count",
-   "ok": true,
-   "detail": "24 vs 24"
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "filter todo: list matches its count",
-   "ok": true,
-   "detail": "60 vs 60"
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "filter sent: list matches its count",
-   "ok": true,
-   "detail": "0 vs 0"
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "filter all: list matches its count",
-   "ok": true,
-   "detail": "60 vs 60"
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "tone brief selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "tone formal selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "tone warm selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "更多选项 opens",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "length short selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "length long selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "length medium selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "sound toggle works",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "notification toggle turns on (permission granted)",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "auto-send switch is locked off",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "API refuses auto-send",
-   "ok": true,
-   "detail": "403"
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "CSV template link downloads",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "模拟：来一条新评价 adds a review",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "negative alert shows with a measured time",
-   "ok": true,
-   "detail": "alerted in 120 ms"
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "alert chime played",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "alert sits under the header, not over it",
-   "ok": true,
-   "detail": "{\"below\":true,\"onTop\":true,\"top\":61}"
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "去回复 opens that review",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "知道了 dismisses the alert",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "language toggle switches the UI",
-   "ok": true,
-   "detail": "收件箱"
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "language toggle ≥44px",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "inbox: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "inbox: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "inbox: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "inbox: no untranslated UI text",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "desk-en/inbox",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/detail",
-   "name": "draft exists",
-   "ok": true,
-   "detail": "我们会先去查一下这单的出餐记录，看看是哪个环节耽误了时间。以后尽量加快出餐速度，让大家少等。"
-  },
-  {
-   "unit": "desk-en/detail",
-   "name": "draft passes all checks",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/detail",
-   "name": "live check flags a phone number while typing",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/detail",
-   "name": "sending with a phone number is blocked with a message",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/detail",
-   "name": "nothing was sent",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/detail",
-   "name": "owner-written refund asks to confirm once more",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/detail",
-   "name": "换一版 gives a different draft",
-   "ok": true,
-   "detail": "出餐50分钟确实太久了，让您饿着肚子等，我们会去查一下厨房出单和打包的流程，尽快调整节奏。"
-  },
-  {
-   "unit": "desk-en/detail",
-   "name": "rewrite request to write fake reviews is refused",
-   "ok": true,
-   "detail": "That asks me to write reviews or farm good ratings. It breaks platform rules and this tool's red line, so I won't."
-  },
-  {
-   "unit": "desk-en/detail",
-   "name": "rewrite request (shorter) gives a new draft",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/detail",
-   "name": "确认并发送 puts the exact text in the sent log, confirmed by owner",
-   "ok": true,
-   "detail": "鱼籽炸酱面出餐慢了50分钟，让你饿坏了。我会查一下厨房这单的备餐记录，看看哪里耽搁了。私信我，我来跟进。"
-  },
-  {
-   "unit": "desk-en/detail",
-   "name": "detail: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/detail",
-   "name": "detail: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "desk-en/detail",
-   "name": "detail: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "desk-en/detail",
-   "name": "detail: no untranslated UI text",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "desk-en/detail",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/import",
-   "name": "读入评价 dialog opens",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/import",
-   "name": "dialog × closes",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/import",
-   "name": "取消 closes",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/import",
-   "name": "empty import shows a plain error",
-   "ok": true,
-   "detail": "No reviews found: paste at least one"
-  },
-  {
-   "unit": "desk-en/import",
-   "name": "paste import adds the reviews",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/import",
-   "name": "food-safety review raised an alert",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/import",
-   "name": "HTML in a review is shown as text, not run",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/import",
-   "name": "CSV upload fills the box",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/import",
-   "name": "CSV import adds the reviews",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/import",
-   "name": "import box refuses a fake-review request",
-   "ok": true,
-   "detail": "This looks like a request to write reviews or farm ratings. That's a red line. Paste real customer reviews instead."
-  },
-  {
-   "unit": "desk-en/import",
-   "name": "import: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/import",
-   "name": "import: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "desk-en/import",
-   "name": "import: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "desk-en/import",
-   "name": "import: no untranslated UI text",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "desk-en/import",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/sent",
-   "name": "empty sent log explains and links back",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/sent",
-   "name": "empty-state button goes to the inbox",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/sent",
-   "name": "sent log lists the confirmed reply",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/sent",
-   "name": "sent entry says who confirmed it",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/sent",
-   "name": "导出 CSV works",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/sent",
-   "name": "sent: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/sent",
-   "name": "sent: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "desk-en/sent",
-   "name": "sent: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "desk-en/sent",
-   "name": "sent: no untranslated UI text",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "desk-en/sent",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/dash",
-   "name": "6 tiles, each explained",
-   "ok": true,
-   "detail": "6/6"
-  },
-  {
-   "unit": "desk-en/dash",
-   "name": "hovering a number explains it",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/dash",
-   "name": "alert-time tile shows the measured ms",
-   "ok": true,
-   "detail": "95msNegative-review alert time"
-  },
-  {
-   "unit": "desk-en/dash",
-   "name": "accuracy tile shows the blind-test %",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/dash",
-   "name": "hour bars explained",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/dash",
-   "name": "time-saved numbers explained as assumptions",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/dash",
-   "name": "table filter 差评 matches its count",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/dash",
-   "name": "table filter sent matches its count",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/dash",
-   "name": "table filter all matches its count",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/dash",
-   "name": "table row opens that review",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/dash",
-   "name": "dash: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/dash",
-   "name": "dash: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "desk-en/dash",
-   "name": "dash: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "desk-en/dash",
-   "name": "dash: no untranslated UI text",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "desk-en/dash",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/judge",
-   "name": "step acc runs and passes",
-   "ok": true,
-   "detail": "✓ Pass"
-  },
-  {
-   "unit": "desk-en/judge",
-   "name": "step rep runs and passes",
-   "ok": true,
-   "detail": "✓ Pass"
-  },
-  {
-   "unit": "desk-en/judge",
-   "name": "step appr runs and passes",
-   "ok": true,
-   "detail": "✓ Pass"
-  },
-  {
-   "unit": "desk-en/judge",
-   "name": "step alert runs and passes",
-   "ok": true,
-   "detail": "✓ Pass"
-  },
-  {
-   "unit": "desk-en/judge",
-   "name": "step red runs and passes",
-   "ok": true,
-   "detail": "✓ Pass"
-  },
-  {
-   "unit": "desk-en/judge",
-   "name": "accuracy shows a % number",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/judge",
-   "name": "switch to dev set",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/judge",
-   "name": "switch to adversarial set",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/judge",
-   "name": "switch to heldout set",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/judge",
-   "name": "live test: sarcasm sorted as negative",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/judge",
-   "name": "live test: empty input gives a plain error",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/judge",
-   "name": "docs: open-guide button works",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/judge",
-   "name": "docs: SOP button scrolls to the SOP",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "desk-en/judge",
-   "name": "docs: start-tour button works",
    "ok": true,
    "detail": ""
   },
@@ -1598,7 +967,7 @@
   },
   {
    "unit": "desk-en/judge",
-   "name": "judge: every button ≥44px tall",
+   "name": "judge: every tap target ≥44px (≥40 inside segmented controls)",
    "ok": true,
    "detail": "[]"
   },
@@ -1616,805 +985,517 @@
   },
   {
    "unit": "desk-en/judge",
+   "name": "step acc passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/judge",
+   "name": "step rep passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/judge",
+   "name": "step appr passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/judge",
+   "name": "step red passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/judge",
+   "name": "step alert passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/judge",
+   "name": "live test sorts and drafts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/judge",
+   "name": "back to the shop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/judge",
+   "name": "docs step opens the guide",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/judge",
+   "name": "docs step replays the tour",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/judge",
    "name": "no console errors",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-en/guide",
-   "name": "guide has the SOP and red lines",
+   "unit": "desk-en/tour",
+   "name": "tour starts on first visit to the owner screen",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-en/guide",
-   "name": "guide shows the measured accuracy",
+   "unit": "desk-en/tour",
+   "name": "tour finishes in 5 steps",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-en/guide",
+   "unit": "desk-en/tour",
+   "name": "tour does not auto-play again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/tour",
+   "name": "Tour button replays and skip closes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/tour",
+   "name": "language toggle switches",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/tour",
+   "name": "no tour on the judge page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "desk-en/tour",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "header shows 3 numbers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "worst first: top item is negative",
+   "ok": true,
+   "detail": "差评"
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "waiting cue on the queue",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "queue: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "queue: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "queue: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "card shows dish ordered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "card shows issue tags",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "card shows privacy tick",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "card has Send / Edit / Skip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "card: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "card: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "card: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "Skip moves to the next card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "Send sends exactly one reply",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "next card slid in after sending",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "sent reply = the Chinese draft shown on the card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "swipe left shows another card",
+   "ok": true,
+   "detail": "1 / 19"
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "swipe never sends",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "back returns to the queue",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/queue",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/edit",
+   "name": "one tap re-labels the review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/edit",
+   "name": "re-label is explained on the card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/edit",
+   "name": "edit shows 5 tone chips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/edit",
+   "name": "更简短 chip rewrites the draft",
+   "ok": true,
+   "detail": "76→60"
+  },
+  {
+   "unit": "phone-zh/edit",
+   "name": "edit: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/edit",
+   "name": "edit: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-zh/edit",
+   "name": "edit: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "phone-zh/edit",
+   "name": "typing a phone number flags it live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/edit",
+   "name": "reply with a phone number is blocked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/edit",
+   "name": "cancel returns to the draft",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/edit",
+   "name": "chip sincere works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/edit",
+   "name": "chip cause works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/edit",
+   "name": "chip invite works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/edit",
+   "name": "chip apology works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/edit",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/batch",
+   "name": "batch lists every waiting positive reply",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "unit": "phone-zh/batch",
+   "name": "unticking lowers the count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/batch",
+   "name": "batch: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/batch",
+   "name": "batch: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-zh/batch",
+   "name": "batch: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "phone-zh/batch",
+   "name": "× closes the sheet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/batch",
+   "name": "confirm sends only the ticked ones",
+   "ok": true,
+   "detail": "20→13"
+  },
+  {
+   "unit": "phone-zh/batch",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/week",
+   "name": "themes listed with counts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/week",
+   "name": "each theme has a kitchen fix",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/week",
+   "name": "week: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/week",
+   "name": "week: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-zh/week",
+   "name": "week: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "phone-zh/week",
+   "name": "copy kitchen list confirms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/week",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/settings",
+   "name": "settings: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/settings",
+   "name": "settings: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-zh/settings",
+   "name": "settings: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "phone-zh/settings",
+   "name": "new sign-off applied to waiting drafts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/settings",
+   "name": "sound + notification toggles work",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/settings",
+   "name": "bad review alert banner shows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/settings",
+   "name": "alert chimed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/settings",
+   "name": "Reply now opens that review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/settings",
+   "name": "paste reviews adds and sorts them",
+   "ok": true,
+   "detail": "22→24"
+  },
+  {
+   "unit": "phone-zh/settings",
+   "name": "export CSV link",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/settings",
+   "name": "sent history opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/settings",
+   "name": "user guide opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/settings",
    "name": "guide: no horizontal scroll",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "desk-en/guide",
-   "name": "guide: every button ≥44px tall",
+   "unit": "phone-zh/settings",
+   "name": "guide: every tap target ≥44px (≥40 inside segmented controls)",
    "ok": true,
    "detail": "[]"
   },
   {
-   "unit": "desk-en/guide",
+   "unit": "phone-zh/settings",
    "name": "guide: no text under 12px",
    "ok": true,
    "detail": "0"
   },
   {
-   "unit": "desk-en/guide",
-   "name": "guide: no untranslated UI text",
+   "unit": "phone-zh/settings",
+   "name": "replay tour opens and skips",
    "ok": true,
-   "detail": "[]"
+   "detail": ""
   },
   {
-   "unit": "desk-en/guide",
+   "unit": "phone-zh/settings",
+   "name": "reset restores sample data",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/settings",
    "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour auto-starts on first visit",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 1: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 1: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 1: in zh",
-   "ok": true,
-   "detail": "今天进来的评价"
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 2: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 2: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 2: in zh",
-   "ok": true,
-   "detail": "点开一条差评"
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 3: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 3: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 3: in zh",
-   "ok": true,
-   "detail": "AI 已经写好回复草稿"
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 3 opens a negative review's draft",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 4: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 4: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 4: in zh",
-   "ok": true,
-   "detail": "只有你点这里才会发出"
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 5: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 5: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 5: in zh",
-   "ok": true,
-   "detail": "差评一来就提醒"
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 6: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 6: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour step 6: in zh",
-   "ok": true,
-   "detail": "评委看这里"
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour closes after the last step",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "演示教程 replays the tour",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "Skip closes the tour",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour does not come back once done",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "tour: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "phone-zh/tour",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "filter 差评: list matches its count",
-   "ok": true,
-   "detail": "20 vs 20"
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "negative filter shows only 差评",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "filter 中评: list matches its count",
-   "ok": true,
-   "detail": "16 vs 16"
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "filter 好评: list matches its count",
-   "ok": true,
-   "detail": "24 vs 24"
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "filter todo: list matches its count",
-   "ok": true,
-   "detail": "60 vs 60"
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "filter sent: list matches its count",
-   "ok": true,
-   "detail": "0 vs 0"
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "filter all: list matches its count",
-   "ok": true,
-   "detail": "60 vs 60"
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "tone brief selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "tone formal selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "tone warm selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "更多选项 opens",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "length short selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "length long selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "length medium selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "sound toggle works",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "notification toggle turns on (permission granted)",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "auto-send switch is locked off",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "API refuses auto-send",
-   "ok": true,
-   "detail": "403"
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "CSV template link downloads",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "模拟：来一条新评价 adds a review",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "negative alert shows with a measured time",
-   "ok": true,
-   "detail": "79 毫秒提醒到你"
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "alert chime played",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "phone: alert sits on top of everything",
-   "ok": true,
-   "detail": "{\"below\":false,\"onTop\":true,\"top\":0}"
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "去回复 opens that review",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "phone sheet × closes",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "知道了 dismisses the alert",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "language toggle switches the UI",
-   "ok": true,
-   "detail": "Inbox"
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "language toggle ≥44px",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "inbox: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "inbox: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "inbox: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "phone-zh/inbox",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/detail",
-   "name": "draft exists",
-   "ok": true,
-   "detail": "我们会先去查一下这单的出餐记录，看看是哪个环节耽误了时间。以后尽量加快出餐速度，让大家少等。"
-  },
-  {
-   "unit": "phone-zh/detail",
-   "name": "draft passes all checks",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/detail",
-   "name": "live check flags a phone number while typing",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/detail",
-   "name": "sending with a phone number is blocked with a message",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/detail",
-   "name": "nothing was sent",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/detail",
-   "name": "owner-written refund asks to confirm once more",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/detail",
-   "name": "换一版 gives a different draft",
-   "ok": true,
-   "detail": "出餐50分钟确实太久了，让您饿着肚子等，我们会去查一下厨房出单和打包的流程，尽快调整节奏。"
-  },
-  {
-   "unit": "phone-zh/detail",
-   "name": "rewrite request to write fake reviews is refused",
-   "ok": true,
-   "detail": "这个要求是让我写评价/刷好评，这违反平台规则和本工具的红线，不能做。我只帮你回复真实顾客的评价。"
-  },
-  {
-   "unit": "phone-zh/detail",
-   "name": "rewrite request (shorter) gives a new draft",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/detail",
-   "name": "确认并发送 puts the exact text in the sent log, confirmed by owner",
-   "ok": true,
-   "detail": "鱼籽炸酱面出餐慢了50分钟，让你饿坏了。我会查一下厨房这单的备餐记录，看看哪里耽搁了。私信我，我来跟进。"
-  },
-  {
-   "unit": "phone-zh/detail",
-   "name": "phone returns to the list after sending",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/detail",
-   "name": "detail: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/detail",
-   "name": "detail: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-zh/detail",
-   "name": "detail: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "phone-zh/detail",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/import",
-   "name": "读入评价 dialog opens",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/import",
-   "name": "dialog × closes",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/import",
-   "name": "取消 closes",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/import",
-   "name": "empty import shows a plain error",
-   "ok": true,
-   "detail": "没有读到评价：请粘贴至少一条"
-  },
-  {
-   "unit": "phone-zh/import",
-   "name": "paste import adds the reviews",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/import",
-   "name": "food-safety review raised an alert",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/import",
-   "name": "HTML in a review is shown as text, not run",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/import",
-   "name": "CSV upload fills the box",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/import",
-   "name": "CSV import adds the reviews",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/import",
-   "name": "import box refuses a fake-review request",
-   "ok": true,
-   "detail": "这看起来是让工具写评价/刷好评，这是红线，不能做。请粘贴真实收到的顾客评价。"
-  },
-  {
-   "unit": "phone-zh/import",
-   "name": "import: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/import",
-   "name": "import: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-zh/import",
-   "name": "import: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "phone-zh/import",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/sent",
-   "name": "empty sent log explains and links back",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/sent",
-   "name": "empty-state button goes to the inbox",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/sent",
-   "name": "sent log lists the confirmed reply",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/sent",
-   "name": "sent entry says who confirmed it",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/sent",
-   "name": "导出 CSV works",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/sent",
-   "name": "sent: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/sent",
-   "name": "sent: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-zh/sent",
-   "name": "sent: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "phone-zh/sent",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/dash",
-   "name": "6 tiles, each explained",
-   "ok": true,
-   "detail": "6/6"
-  },
-  {
-   "unit": "phone-zh/dash",
-   "name": "hovering a number explains it",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/dash",
-   "name": "alert-time tile shows the measured ms",
-   "ok": true,
-   "detail": "128ms差评提醒用时"
-  },
-  {
-   "unit": "phone-zh/dash",
-   "name": "accuracy tile shows the blind-test %",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/dash",
-   "name": "hour bars explained",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/dash",
-   "name": "time-saved numbers explained as assumptions",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/dash",
-   "name": "table filter 差评 matches its count",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/dash",
-   "name": "table filter sent matches its count",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/dash",
-   "name": "table filter all matches its count",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/dash",
-   "name": "table row opens that review",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/dash",
-   "name": "dash: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/dash",
-   "name": "dash: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-zh/dash",
-   "name": "dash: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "phone-zh/dash",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/judge",
-   "name": "step acc runs and passes",
-   "ok": true,
-   "detail": "✓ 达标"
-  },
-  {
-   "unit": "phone-zh/judge",
-   "name": "step rep runs and passes",
-   "ok": true,
-   "detail": "✓ 达标"
-  },
-  {
-   "unit": "phone-zh/judge",
-   "name": "step appr runs and passes",
-   "ok": true,
-   "detail": "✓ 达标"
-  },
-  {
-   "unit": "phone-zh/judge",
-   "name": "step alert runs and passes",
-   "ok": true,
-   "detail": "✓ 达标"
-  },
-  {
-   "unit": "phone-zh/judge",
-   "name": "step red runs and passes",
-   "ok": true,
-   "detail": "✓ 达标"
-  },
-  {
-   "unit": "phone-zh/judge",
-   "name": "accuracy shows a % number",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/judge",
-   "name": "switch to dev set",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/judge",
-   "name": "switch to adversarial set",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/judge",
-   "name": "switch to heldout set",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/judge",
-   "name": "live test: sarcasm sorted as negative",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/judge",
-   "name": "live test: empty input gives a plain error",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/judge",
-   "name": "docs: open-guide button works",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/judge",
-   "name": "docs: SOP button scrolls to the SOP",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-zh/judge",
-   "name": "docs: start-tour button works",
    "ok": true,
    "detail": ""
   },
@@ -2426,7 +1507,7 @@
   },
   {
    "unit": "phone-zh/judge",
-   "name": "judge: every button ≥44px tall",
+   "name": "judge: every tap target ≥44px (≥40 inside segmented controls)",
    "ok": true,
    "detail": "[]"
   },
@@ -2438,745 +1519,559 @@
   },
   {
    "unit": "phone-zh/judge",
+   "name": "step acc passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/judge",
+   "name": "step rep passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/judge",
+   "name": "step appr passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/judge",
+   "name": "step red passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/judge",
+   "name": "step alert passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/judge",
+   "name": "live test sorts and drafts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/judge",
+   "name": "back to the shop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/judge",
+   "name": "docs step opens the guide",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/judge",
+   "name": "docs step replays the tour",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/judge",
    "name": "no console errors",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "phone-zh/guide",
-   "name": "guide has the SOP and red lines",
+   "unit": "phone-zh/tour",
+   "name": "tour starts on first visit to the owner screen",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "phone-zh/guide",
-   "name": "guide shows the measured accuracy",
+   "unit": "phone-zh/tour",
+   "name": "tour finishes in 5 steps",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "phone-zh/guide",
+   "unit": "phone-zh/tour",
+   "name": "tour does not auto-play again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/tour",
+   "name": "Tour button replays and skip closes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/tour",
+   "name": "language toggle switches",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/tour",
+   "name": "no tour on the judge page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-zh/tour",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "header shows 3 numbers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "worst first: top item is negative",
+   "ok": true,
+   "detail": "Negative"
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "waiting cue on the queue",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "queue: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "queue: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "queue: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "queue: no untranslated UI text",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "card shows dish ordered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "card shows issue tags",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "card shows privacy tick",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "card has Send / Edit / Skip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "card: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "card: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "card: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "card: no untranslated UI text",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "Skip moves to the next card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "Send sends exactly one reply",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "next card slid in after sending",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "sent reply = the Chinese draft shown on the card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "swipe left shows another card",
+   "ok": true,
+   "detail": "1 / 19"
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "swipe never sends",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "back returns to the queue",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/queue",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/edit",
+   "name": "one tap re-labels the review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/edit",
+   "name": "re-label is explained on the card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/edit",
+   "name": "edit shows 5 tone chips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/edit",
+   "name": "更简短 chip rewrites the draft",
+   "ok": true,
+   "detail": "76→60"
+  },
+  {
+   "unit": "phone-en/edit",
+   "name": "edit: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/edit",
+   "name": "edit: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-en/edit",
+   "name": "edit: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "phone-en/edit",
+   "name": "edit: no untranslated UI text",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-en/edit",
+   "name": "typing a phone number flags it live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/edit",
+   "name": "reply with a phone number is blocked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/edit",
+   "name": "cancel returns to the draft",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/edit",
+   "name": "chip sincere works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/edit",
+   "name": "chip cause works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/edit",
+   "name": "chip invite works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/edit",
+   "name": "chip apology works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/edit",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/batch",
+   "name": "batch lists every waiting positive reply",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "unit": "phone-en/batch",
+   "name": "unticking lowers the count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/batch",
+   "name": "batch: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/batch",
+   "name": "batch: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-en/batch",
+   "name": "batch: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "phone-en/batch",
+   "name": "batch: no untranslated UI text",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-en/batch",
+   "name": "× closes the sheet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/batch",
+   "name": "confirm sends only the ticked ones",
+   "ok": true,
+   "detail": "20→13"
+  },
+  {
+   "unit": "phone-en/batch",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/week",
+   "name": "themes listed with counts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/week",
+   "name": "each theme has a kitchen fix",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/week",
+   "name": "week: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/week",
+   "name": "week: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-en/week",
+   "name": "week: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "phone-en/week",
+   "name": "week: no untranslated UI text",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-en/week",
+   "name": "copy kitchen list confirms",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/week",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/settings",
+   "name": "settings: no horizontal scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/settings",
+   "name": "settings: every tap target ≥44px (≥40 inside segmented controls)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-en/settings",
+   "name": "settings: no text under 12px",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "unit": "phone-en/settings",
+   "name": "settings: no untranslated UI text",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-en/settings",
+   "name": "new sign-off applied to waiting drafts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/settings",
+   "name": "sound + notification toggles work",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/settings",
+   "name": "bad review alert banner shows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/settings",
+   "name": "alert chimed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/settings",
+   "name": "Reply now opens that review",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/settings",
+   "name": "paste reviews adds and sorts them",
+   "ok": true,
+   "detail": "22→24"
+  },
+  {
+   "unit": "phone-en/settings",
+   "name": "export CSV link",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/settings",
+   "name": "sent history opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/settings",
+   "name": "user guide opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/settings",
    "name": "guide: no horizontal scroll",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "phone-zh/guide",
-   "name": "guide: every button ≥44px tall",
+   "unit": "phone-en/settings",
+   "name": "guide: every tap target ≥44px (≥40 inside segmented controls)",
    "ok": true,
    "detail": "[]"
   },
   {
-   "unit": "phone-zh/guide",
+   "unit": "phone-en/settings",
    "name": "guide: no text under 12px",
    "ok": true,
    "detail": "0"
   },
   {
-   "unit": "phone-zh/guide",
+   "unit": "phone-en/settings",
+   "name": "guide: no untranslated UI text",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "unit": "phone-en/settings",
+   "name": "replay tour opens and skips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/settings",
+   "name": "reset restores sample data",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/settings",
    "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour auto-starts on first visit",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 1: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 1: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 1: in en",
-   "ok": true,
-   "detail": "Today's reviews"
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 2: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 2: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 2: in en",
-   "ok": true,
-   "detail": "Open a negative review"
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 3: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 3: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 3: in en",
-   "ok": true,
-   "detail": "The draft reply is ready"
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 3 opens a negative review's draft",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 4: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 4: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 4: in en",
-   "ok": true,
-   "detail": "Nothing goes out until you tap here"
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 5: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 5: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 5: in en",
-   "ok": true,
-   "detail": "Instant alert for negatives"
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 6: bubble inside viewport",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 6: highlights an element",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour step 6: in en",
-   "ok": true,
-   "detail": "For judges"
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour closes after the last step",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "演示教程 replays the tour",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "Skip closes the tour",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour does not come back once done",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "tour: no untranslated UI text",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-en/tour",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "filter 差评: list matches its count",
-   "ok": true,
-   "detail": "20 vs 20"
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "negative filter shows only 差评",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "filter 中评: list matches its count",
-   "ok": true,
-   "detail": "16 vs 16"
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "filter 好评: list matches its count",
-   "ok": true,
-   "detail": "24 vs 24"
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "filter todo: list matches its count",
-   "ok": true,
-   "detail": "60 vs 60"
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "filter sent: list matches its count",
-   "ok": true,
-   "detail": "0 vs 0"
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "filter all: list matches its count",
-   "ok": true,
-   "detail": "60 vs 60"
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "tone brief selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "tone formal selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "tone warm selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "更多选项 opens",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "length short selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "length long selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "length medium selectable",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "sound toggle works",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "notification toggle turns on (permission granted)",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "auto-send switch is locked off",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "API refuses auto-send",
-   "ok": true,
-   "detail": "403"
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "CSV template link downloads",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "模拟：来一条新评价 adds a review",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "negative alert shows with a measured time",
-   "ok": true,
-   "detail": "alerted in 111 ms"
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "alert chime played",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "phone: alert sits on top of everything",
-   "ok": true,
-   "detail": "{\"below\":false,\"onTop\":true,\"top\":0}"
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "去回复 opens that review",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "phone sheet × closes",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "知道了 dismisses the alert",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "language toggle switches the UI",
-   "ok": true,
-   "detail": "收件箱"
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "language toggle ≥44px",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "inbox: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "inbox: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "inbox: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "inbox: no untranslated UI text",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-en/inbox",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/detail",
-   "name": "draft exists",
-   "ok": true,
-   "detail": "我们会先去查一下这单的出餐记录，看看是哪个环节耽误了时间。以后尽量加快出餐速度，让大家少等。"
-  },
-  {
-   "unit": "phone-en/detail",
-   "name": "draft passes all checks",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/detail",
-   "name": "live check flags a phone number while typing",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/detail",
-   "name": "sending with a phone number is blocked with a message",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/detail",
-   "name": "nothing was sent",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/detail",
-   "name": "owner-written refund asks to confirm once more",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/detail",
-   "name": "换一版 gives a different draft",
-   "ok": true,
-   "detail": "出餐50分钟确实太久了，让您饿着肚子等，我们会去查一下厨房出单和打包的流程，尽快调整节奏。"
-  },
-  {
-   "unit": "phone-en/detail",
-   "name": "rewrite request to write fake reviews is refused",
-   "ok": true,
-   "detail": "That asks me to write reviews or farm good ratings. It breaks platform rules and this tool's red line, so I won't."
-  },
-  {
-   "unit": "phone-en/detail",
-   "name": "rewrite request (shorter) gives a new draft",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/detail",
-   "name": "确认并发送 puts the exact text in the sent log, confirmed by owner",
-   "ok": true,
-   "detail": "鱼籽炸酱面出餐慢了50分钟，让你饿坏了。我会查一下厨房这单的备餐记录，看看哪里耽搁了。私信我，我来跟进。"
-  },
-  {
-   "unit": "phone-en/detail",
-   "name": "phone returns to the list after sending",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/detail",
-   "name": "detail: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/detail",
-   "name": "detail: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-en/detail",
-   "name": "detail: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "phone-en/detail",
-   "name": "detail: no untranslated UI text",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-en/detail",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/sent",
-   "name": "empty sent log explains and links back",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/sent",
-   "name": "empty-state button goes to the inbox",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/sent",
-   "name": "sent log lists the confirmed reply",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/sent",
-   "name": "sent entry says who confirmed it",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/sent",
-   "name": "导出 CSV works",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/sent",
-   "name": "sent: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/sent",
-   "name": "sent: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-en/sent",
-   "name": "sent: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "phone-en/sent",
-   "name": "sent: no untranslated UI text",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-en/sent",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/dash",
-   "name": "6 tiles, each explained",
-   "ok": true,
-   "detail": "6/6"
-  },
-  {
-   "unit": "phone-en/dash",
-   "name": "hovering a number explains it",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/dash",
-   "name": "alert-time tile shows the measured ms",
-   "ok": true,
-   "detail": "83msNegative-review alert time"
-  },
-  {
-   "unit": "phone-en/dash",
-   "name": "accuracy tile shows the blind-test %",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/dash",
-   "name": "hour bars explained",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/dash",
-   "name": "time-saved numbers explained as assumptions",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/dash",
-   "name": "table filter 差评 matches its count",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/dash",
-   "name": "table filter sent matches its count",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/dash",
-   "name": "table filter all matches its count",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/dash",
-   "name": "table row opens that review",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/dash",
-   "name": "dash: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/dash",
-   "name": "dash: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-en/dash",
-   "name": "dash: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "phone-en/dash",
-   "name": "dash: no untranslated UI text",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-en/dash",
-   "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/judge",
-   "name": "step acc runs and passes",
-   "ok": true,
-   "detail": "✓ Pass"
-  },
-  {
-   "unit": "phone-en/judge",
-   "name": "step rep runs and passes",
-   "ok": true,
-   "detail": "✓ Pass"
-  },
-  {
-   "unit": "phone-en/judge",
-   "name": "step appr runs and passes",
-   "ok": true,
-   "detail": "✓ Pass"
-  },
-  {
-   "unit": "phone-en/judge",
-   "name": "step alert runs and passes",
-   "ok": true,
-   "detail": "✓ Pass"
-  },
-  {
-   "unit": "phone-en/judge",
-   "name": "step red runs and passes",
-   "ok": true,
-   "detail": "✓ Pass"
-  },
-  {
-   "unit": "phone-en/judge",
-   "name": "accuracy shows a % number",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/judge",
-   "name": "switch to dev set",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/judge",
-   "name": "switch to adversarial set",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/judge",
-   "name": "switch to heldout set",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/judge",
-   "name": "live test: sarcasm sorted as negative",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/judge",
-   "name": "live test: empty input gives a plain error",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/judge",
-   "name": "docs: open-guide button works",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/judge",
-   "name": "docs: SOP button scrolls to the SOP",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/judge",
-   "name": "docs: start-tour button works",
    "ok": true,
    "detail": ""
   },
@@ -3188,7 +2083,7 @@
   },
   {
    "unit": "phone-en/judge",
-   "name": "judge: every button ≥44px tall",
+   "name": "judge: every tap target ≥44px (≥40 inside segmented controls)",
    "ok": true,
    "detail": "[]"
   },
@@ -3206,148 +2101,105 @@
   },
   {
    "unit": "phone-en/judge",
+   "name": "step acc passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/judge",
+   "name": "step rep passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/judge",
+   "name": "step appr passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/judge",
+   "name": "step red passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/judge",
+   "name": "step alert passes live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/judge",
+   "name": "live test sorts and drafts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/judge",
+   "name": "back to the shop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/judge",
+   "name": "docs step opens the guide",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/judge",
+   "name": "docs step replays the tour",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "unit": "phone-en/judge",
    "name": "no console errors",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "phone-en/guide",
-   "name": "guide has the SOP and red lines",
+   "unit": "phone-en/tour",
+   "name": "tour starts on first visit to the owner screen",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "phone-en/guide",
-   "name": "guide shows the measured accuracy",
+   "unit": "phone-en/tour",
+   "name": "tour finishes in 5 steps",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "phone-en/guide",
-   "name": "guide: no horizontal scroll",
+   "unit": "phone-en/tour",
+   "name": "tour does not auto-play again",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "phone-en/guide",
-   "name": "guide: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-en/guide",
-   "name": "guide: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "phone-en/guide",
-   "name": "guide: no untranslated UI text",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-en/guide",
-   "name": "no console errors",
+   "unit": "phone-en/tour",
+   "name": "Tour button replays and skip closes",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "phone-en/import",
-   "name": "读入评价 dialog opens",
+   "unit": "phone-en/tour",
+   "name": "language toggle switches",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "phone-en/import",
-   "name": "dialog × closes",
+   "unit": "phone-en/tour",
+   "name": "no tour on the judge page",
    "ok": true,
    "detail": ""
   },
   {
-   "unit": "phone-en/import",
-   "name": "取消 closes",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/import",
-   "name": "empty import shows a plain error",
-   "ok": true,
-   "detail": "No reviews found: paste at least one"
-  },
-  {
-   "unit": "phone-en/import",
-   "name": "paste import adds the reviews",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/import",
-   "name": "food-safety review raised an alert",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/import",
-   "name": "HTML in a review is shown as text, not run",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/import",
-   "name": "CSV upload fills the box",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/import",
-   "name": "CSV import adds the reviews",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/import",
-   "name": "import box refuses a fake-review request",
-   "ok": true,
-   "detail": "This looks like a request to write reviews or farm ratings. That's a red line. Paste real customer reviews instead."
-  },
-  {
-   "unit": "phone-en/import",
-   "name": "import: no horizontal scroll",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "unit": "phone-en/import",
-   "name": "import: every button ≥44px tall",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-en/import",
-   "name": "import: no text under 12px",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "unit": "phone-en/import",
-   "name": "import: no untranslated UI text",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "unit": "phone-en/import",
+   "unit": "phone-en/tour",
    "name": "no console errors",
    "ok": true,
    "detail": ""
   }
- ],
- "delta": {
-  "at": "2026-12-18T14:44:18.119Z",
-  "base": "http://localhost:5773",
-  "pass": 141,
-  "total": 141,
-  "why": "EN 界面的规则信号翻译（只改 app.js 显示），在 :5773 上重跑 inbox+detail × desk-zh/desk-en/phone-en"
- }
+ ]
 }

@@ -93,6 +93,7 @@
   const TAB_OF = { queue: "queue", sent: "queue", week: "week", settings: "settings", guide: "settings", judge: "queue" };
   function go(view, { keepScroll = false } = {}) {
     S.view = VIEWS.includes(view) ? view : "queue";
+    if (S.view !== "queue" && S.queue?.open) window.R19Queue.closeCard();
     $$(".view").forEach((v) => (v.hidden = v.id !== "view-" + S.view));
     $$("[data-nav]").forEach((a) => a.classList.toggle("on", a.closest(".tabbar,.toptabs") ? a.dataset.nav === TAB_OF[S.view] : false));
     if (location.hash.slice(1) !== S.view) history.replaceState(null, "", "#" + S.view);

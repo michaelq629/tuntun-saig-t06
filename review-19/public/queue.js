@@ -9,6 +9,9 @@
   const isDesktop = () => matchMedia("(min-width: 960px)").matches;
 
   const pending = () => (S.data?.reviews ?? []).filter((r) => r.status !== "sent");
+  const shown = (zh, en) => (isEn() && en ? en : zh);
+  const reviewText = (r) => shown(r.text, r.cls?.text_en);
+  const draftText = (d) => shown(d.text, d.text_en);
   const isSafety = (r) => (r.tags ?? []).includes("safety");
   function ordered() {
     const skippedAt = (r) => Q.skipped.indexOf(r.id);
@@ -53,7 +56,7 @@
       const late = r.cls?.label !== "好评" && waitedMin(r) >= LATE_MIN;
       return `<li><button class="qitem ${esc(r.cls?.label)} ${r.id === Q.cur && isDesktop() ? "sel" : ""}" data-open="${esc(r.id)}">
         <div class="qline"><span class="lbl ${esc(r.cls?.label)}">${esc(labelName(r.cls?.label))}</span>${starsHtml(r.stars)}<span>${esc(platformName(r.platform))}</span><span class="ago ${late ? "late" : ""}">${esc(ago(r.arrivedAt))}</span></div>
-        <div class="qtext">${esc(r.text)}</div>
+        <div class="qtext">${esc(reviewText(r))}</div>
         ${tagsHtml(r) ? `<div class="qtags">${tagsHtml(r)}</div>` : ""}
       </button></li>`;
     }).join("") : `<li class="empty">${t("queueEmpty")}</li>`;
@@ -108,8 +111,7 @@
     const d = r.draft;
     if (!d) return `<p class="draft-note"><span class="spinner"></span> ${t("drafting")}</p>`;
     const notes = [...(d.notes ?? []).map((n) => (isEn() ? n.en : n.zh)), ...(d.bannedHits?.length ? [(isEn() ? "Uses a word you banned: " : "用了你设的禁用词：") + d.bannedHits.join("、")] : [])];
-    return `<p class="draft-text" id="draftText">${esc(d.text)}</p>
-      ${isEn() && d.text_en ? `<p class="draft-en">${esc(d.text_en)}</p>` : ""}
+    return `<p class="draft-text" id="draftText">${esc(draftText(d))}</p>
       ${notes.map((n) => `<p class="draft-note">ⓘ ${esc(n)}</p>`).join("")}`;
   }
 
@@ -131,8 +133,7 @@
     return `
       <div class="cmeta">${starsHtml(r.stars)}<span>${esc(platformName(r.platform))}</span><span>· ${esc(ago(r.arrivedAt))}</span>${r.simulated ? `<span class="sample" data-tip="${esc(t("sampleTip"))}">${t("sample")}</span>` : ""}</div>
       ${r.dish ? `<p class="dish">${t("ordered")}${isEn() ? ": " : "："}<b>${esc(dishName(r.dish))}</b></p>` : ""}
-      <p class="review">${esc(r.text)}</p>
-      ${isEn() && c.text_en ? `<p class="review-en">${esc(c.text_en)}</p>` : ""}
+      <p class="review">${esc(reviewText(r))}</p>
       ${c.label !== "好评" ? `<p class="wait" data-tip="${esc(t("fastTip"))}">${esc(t("waited", { w: duration(waitedMin(r) * 60000) }))}</p>` : ""}
       <div class="facts">
         ${tags ? `<div class="fact"><span>${t("issues")}</span><div class="tags">${tags}</div></div>` : ""}
@@ -174,6 +175,7 @@
     const idx = r ? list.findIndex((x) => x.id === r.id) : -1;
     $("#cardPos").textContent = r && idx >= 0 ? `${idx + 1} / ${list.length}` : "";
     card.innerHTML = r ? cardHtml(r) : doneHtml();
+    card.dataset.id = r?.id ?? "";
     card.classList.remove("in-right", "in-left");
     if (Q.anim) { void card.offsetWidth; card.classList.add(Q.anim === "left" ? "in-left" : "in-right"); Q.anim = null; }
     renderActions(r);
@@ -326,7 +328,7 @@
     const items = batchItems();
     const off = S.batchOff ?? new Set();
     $("#batchList").innerHTML = items.map((r) => `<label class="bitem ${off.has(r.id) ? "off" : ""}"><input type="checkbox" data-bid="${esc(r.id)}" ${off.has(r.id) ? "" : "checked"}>
-      <div><p class="q">${starsHtml(r.stars)} ${esc(r.text)}</p><p class="a">${esc(r.draft.text)}</p>${isEn() && r.draft.text_en ? `<p class="draft-en">${esc(r.draft.text_en)}</p>` : ""}</div></label>`).join("");
+      <div><p class="q">${starsHtml(r.stars)} ${esc(reviewText(r))}</p><p class="a">${esc(draftText(r.draft))}</p></div></label>`).join("");
     const n = items.filter((r) => !off.has(r.id)).length;
     const go = $("#batchGo");
     go.textContent = t("batchGo", { n });

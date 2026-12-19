@@ -40,7 +40,6 @@ const STATE_VERSION = 2;
 const MINUTE_MS = 60000;
 const SAMPLE_REFRESH_MS = 5 * MINUTE_MS;
 const MAX_VOICE_CHARS = 60;
-const MAX_BATCH = 50;
 const DISH_MENU = ["招牌鱼籽炸酱面", "双倍鱼籽炸酱面", "老北京炸酱面", "鱼籽拌饭", "招牌鱼籽炸酱面 + 酸梅汤"];
 const DEFAULT_VOICE = { signoff: "—— 陶仙居 陶老板", mentions: [], banned: ["亲"] };
 
@@ -362,26 +361,13 @@ async function relabel(r, label) {
   store.save();
 }
 
-function batchApprove(body) {
-  if (body.confirm !== true) return { status: 403, body: { error: "no_confirm", zh: "没有店主确认，一条都不会发出", en: "No owner confirmation; nothing was sent" } };
-  const items = Array.isArray(body.items) ? body.items.slice(0, MAX_BATCH) : [];
-  if (!items.length) return { status: 400, body: { error: "empty", zh: "没有勾选任何回复", en: "No replies ticked" } };
-  const results = items.map((x) => {
-    const id = String(x?.id ?? "");
-    const r = store.find(id);
-    if (r && r.cls?.label !== "好评") return { id, ...store.refuse(id, 422, "batch_only_good", "一键确认只用于好评，中评和差评请一条条看", "Batch confirm is only for positive reviews; check neutral and negative ones one by one") };
-    const out = store.approve(id, { text: x?.text, confirm: true });
-    return { id, ok: out.ok, status: out.status, code: out.code, zh: out.zh, en: out.en };
-  });
-  return { sent: results.filter((x) => x.ok).length, refused: results.filter((x) => !x.ok).length, results: results.map(({ id, ok, status, code, zh, en }) => ({ id, ok, status, code, zh, en })) };
-}
 
 const csvCell = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 
 const routes = {
   "GET /api/state": () => { keepSampleFresh(); return { reviews: visible().map(light), sent: store.sent.filter((x) => !x.judge).slice(0, 300).map((x) => ({ ...x, reviewText: maskText(x.reviewText) })), alerts: store.state.alerts.slice(0, 20), settings: { ...store.state.settings, voice: voiceOf(store.state.settings) }, dash: dashboard(), shop: SHOP, tones: TONES, lengths: LENGTHS, quickEdits: QUICK_EDITS, issueTags: ISSUE_TAGS.map(({ key, zh, en }) => ({ key, zh, en })), version: VERSION, model: FAST }; },
   "GET /api/themes": () => themesNow(),
-  "POST /api/batch-approve": (b) => batchApprove(b),
+  "POST /api/batch-approve": (b) => { const out = store.approvePositiveBatch(b); return out.ok ? out : { status: out.status, body: out }; },
   "GET /api/dashboard": () => dashboard(),
   "GET /api/eval": () => ({ accuracy: loadEval("accuracy.json"), replies: loadEval("replies.json"), acceptance: loadEval("acceptance.json") }),
   "GET /api/audit": () => store.audit.slice(0, 200),

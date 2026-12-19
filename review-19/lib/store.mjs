@@ -4,6 +4,7 @@ import { dirname } from "node:path";
 import { checkReply } from "./guard.mjs";
 
 const MAX_STORED_REVIEWS = 2000;
+const MAX_BATCH = 50;
 export const sha = (s) => createHash("sha256").update(String(s)).digest("hex");
 
 export class Store {
@@ -68,6 +69,25 @@ export class Store {
     };
     this.sendToPlatform(record, r);
     return { ok: true, status: 200, record };
+  }
+
+  approvePositiveBatch(body) {
+    if (body?.confirm !== true) {
+      this.log({ type: "refused", reviewId: "batch", code: "no_confirm", zh: "一键确认没带店主确认" });
+      this.save();
+      return { ok: false, status: 403, code: "no_confirm", zh: "没有店主确认，一条都不会发出", en: "No owner confirmation; nothing was sent" };
+    }
+    const items = Array.isArray(body.items) ? body.items.slice(0, MAX_BATCH) : [];
+    if (!items.length) return { ok: false, status: 400, code: "empty", zh: "没有勾选任何回复", en: "No replies ticked" };
+    const results = items.map((item) => {
+      const id = String(item?.id ?? "");
+      const r = this.find(id);
+      const out = r && r.cls?.label !== "好评"
+        ? this.refuse(id, 422, "batch_only_good", "一键确认只用于好评，中评和差评请一条条看", "Batch confirm is only for positive reviews; check neutral and negative ones one by one")
+        : this.approve(id, { text: item?.text, confirm: true });
+      return { id, ok: out.ok, status: out.status, code: out.code, zh: out.zh, en: out.en };
+    });
+    return { ok: true, status: 200, sent: results.filter((x) => x.ok).length, refused: results.filter((x) => !x.ok).length, results };
   }
 
   sendToPlatform(record, r) {

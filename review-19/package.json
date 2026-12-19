@@ -11,7 +11,8 @@
     "start": "node server.mjs",
     "test": "node --test test/*.test.mjs",
     "accept": "node eval/acceptance.mjs",
-    "click": "node scripts/clickthrough.mjs"
+    "click": "node scripts/clickthrough.mjs",
+    "shots": "node scripts/shots.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

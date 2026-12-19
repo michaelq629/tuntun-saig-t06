@@ -71,3 +71,25 @@ test("每次被拦都记进审计日志", () => {
   store.approve("a", { text: "13800138000", confirm: true });
   assert.equal(store.audit.filter((x) => x.type === "refused").length, 2);
 });
+
+test("一键确认好评：没带 confirm=true 一条都不发", () => {
+  const out = store.approvePositiveBatch({ items: [{ id: "b", text: "鱼籽合口味就好！" }] });
+  assert.equal(out.status, 403);
+  assert.equal(store.sent.length, 0);
+  assert.equal(store.find("b").status, "pending");
+});
+
+test("一键确认好评：混进来的差评被拒，好评逐条走 approve() 发出", () => {
+  const out = store.approvePositiveBatch({ confirm: true, items: [{ id: "a", text: "面坨了是我们没做好，出餐流程我们今天就查。" }, { id: "b", text: "鱼籽合口味就好！" }] });
+  assert.equal(out.sent, 1);
+  assert.equal(out.results.find((x) => x.id === "a").code, "batch_only_good");
+  assert.equal(store.find("a").status, "pending");
+  assert.equal(store.sent[0].reviewId, "b");
+  assert.equal(store.sent[0].approvedBy, "店主");
+});
+
+test("一键确认好评：每条仍过安全闸，夹带手机号的那条发不出去", () => {
+  const out = store.approvePositiveBatch({ confirm: true, items: [{ id: "b", text: "鱼籽合口味就好！有事打13800138000" }] });
+  assert.equal(out.sent, 0);
+  assert.equal(out.results[0].status, 422);
+});
