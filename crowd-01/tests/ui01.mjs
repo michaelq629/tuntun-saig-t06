@@ -197,7 +197,7 @@ await page.click('#judge [data-j=back]'); check('judge back from summary', !!(aw
 await page.click('#judge [data-j=close]'); check('judge close', !(await page.isVisible('#judge')));
 
 // nav links, admin, guide
-for (const [href, want] of [['/gathering', '异常聚集'], ['/admin', '提示记录'], ['/guide', '演示脚本'], ['/', '大客流']]) {
+for (const [href, want] of [['/admin', '提示记录'], ['/guide', '演示脚本'], ['/', '大客流']]) {
   await page.click(`nav a[href="${href}"]`); await page.waitForLoadState();
   check(`nav ${href} loads`, (await page.title()).includes(want.slice(0, 2)) || (await page.textContent('body')).includes(want));
 }

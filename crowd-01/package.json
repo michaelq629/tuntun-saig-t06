@@ -3,15 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "SAIG #01 大客流风险识别与预警 + #05 异常聚集识别 — local offline ONNX Runtime",
+  "description": "SAIG #01 大客流风险识别与预警 — local offline ONNX Runtime",
   "engines": {
     "node": ">=18"
   },
   "scripts": {
     "start": "node server.mjs",
-    "test": "sh tests/run.sh",
+    "test": "node --test tests/server.test.mjs",
+    "test:ui": "sh tests/run.sh",
     "eval": "node scripts/eval.mjs",
-    "falsealarm": "node scripts/falsealarm.mjs",
     "bench": "node scripts/bench.mjs"
   },
   "dependencies": {

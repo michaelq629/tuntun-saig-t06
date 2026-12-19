@@ -1,4 +1,4 @@
-// #01 大客流风险识别与预警 + #05 异常聚集识别 — local offline server.
+// #01 大客流风险识别与预警 — local offline server.
 // No cloud calls. The only outbound request is the optional POST to the local #10 alert board.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -18,12 +18,14 @@ fs.mkdirSync(DATA, { recursive: true });
 const ALERTS = path.join(DATA, 'alerts.jsonl');
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.md': 'text/markdown; charset=utf-8' };
-const ROUTES = { '/': 'index.html', '/gathering': 'gathering.html', '/guide': 'guide.html', '/admin': 'admin.html' };
+const ROUTES = { '/': 'index.html', '/guide': 'guide.html', '/admin': 'admin.html' };
+const SAMPLE_SETS = ['ds', 'seq01', 'gate'];
+const MOVED = { '/gathering': process.env.GATHER_URL || 'https://gather-t01.besafr.app' };
 
 // Text responses are gzipped when the browser accepts it (slow mobile links).
 function send(res, code, body, type = 'application/json; charset=utf-8') {
   let data = typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body);
-  const headers = { 'content-type': type, 'cache-control': 'no-store' };
+  const headers = { 'content-type': type, 'cache-control': 'no-store, no-transform' };
   if (data.length > 1024 && /\bgzip\b/.test(res.req?.headers['accept-encoding'] || '')) { data = zlib.gzipSync(data, { level: 6 }); headers['content-encoding'] = 'gzip'; headers.vary = 'accept-encoding'; }
   res.writeHead(code, headers); res.end(data);
 }
@@ -39,7 +41,7 @@ function serveFile(res, p, cache) {
   fs.stat(p, (err, st) => {
     if (err || !st.isFile()) return send(res, 404, { error: '未找到 / not found' });
     const stream = fs.createReadStream(p);
-    stream.on('open', () => { res.writeHead(200, { 'content-type': TYPES[path.extname(p).toLowerCase()] || 'application/octet-stream', 'cache-control': cache }); stream.pipe(res); });
+    stream.on('open', () => { res.writeHead(200, { 'content-type': TYPES[path.extname(p).toLowerCase()] || 'application/octet-stream', 'cache-control': `${cache}, no-transform` }); stream.pipe(res); });
     stream.on('error', () => (res.headersSent ? res.destroy() : send(res, 404, { error: 'not found' })));
   });
 }
@@ -79,7 +81,7 @@ const sampleKey = (name, opts) => {
   return `${name}@${v}|${opts.mode}|${opts.maxSide || ''}|${opts.boxes}${opts.roi ? `|${opts.roi}` : ''}`;
 };
 async function analyzeSample(name, opts, { nocache = false, allowStale = false } = {}) {
-  if (!/^[a-z0-9_]+\/[a-z0-9_]+\.jpg$/.test(name)) throw Object.assign(new Error('unknown sample'), { code: 404 });
+  if (!/^[a-z0-9_]+\/[a-z0-9_]+\.jpg$/.test(name) || !SAMPLE_SETS.includes(name.split('/')[0])) throw Object.assign(new Error('unknown sample'), { code: 404 });
   const file = path.join(here, 'samples', name);
   if (!fs.existsSync(file)) throw Object.assign(new Error('unknown sample'), { code: 404 });
   const key = sampleKey(name, opts); const old = sampleCache.get(key);
@@ -95,7 +97,7 @@ const LEVELS = new Set(['blue', 'yellow', 'orange', 'red', 'info']);
 const validLoc = (l) => l && [l.x, l.y].every((v) => typeof v === 'number' && v >= 0 && v <= 1);
 async function handleAlert(body) {
   const a = JSON.parse(body.toString('utf8'));
-  if (!['01', '05'].includes(a.source)) throw Object.assign(new Error('source 必须是 01 或 05'), { code: 400 });
+  if (a.source !== '01') throw Object.assign(new Error('source 必须是 01（#05 在 gather-t01.besafr.app）'), { code: 400 });
   if (!LEVELS.has(a.level)) throw Object.assign(new Error('level 无效'), { code: 400 });
   const rec = {
     id: `L${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
@@ -136,12 +138,12 @@ const server = http.createServer(async (req, res) => {
     else if (!authed(req) && (p.startsWith('/api/alerts') || p.startsWith('/api/snap/') || p === '/admin')) return send(res, 401, { error: '需要访问密钥（ACCESS_KEY）' });
     if (p === '/api/boot') { // everything the first screen needs in one round trip
       const dir = path.join(here, 'samples'); const read = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
-      const sets = {}; if (fs.existsSync(dir)) for (const d of fs.readdirSync(dir)) { const q = read(path.join(dir, d, 'index.json')); if (q) sets[d] = q; }
+      const sets = {}; for (const d of SAMPLE_SETS) { const q = read(path.join(dir, d, 'index.json')); if (q) sets[d] = q; }
       return send(res, 200, { version: VERSION, sets, selftest: read(path.join(here, 'public', 'selftest.json')) });
     }
     if (p === '/api/samples') { // which demo sets are installed (they are release assets, see scripts/fetch-assets.sh)
       const dir = path.join(here, 'samples');
-      const sets = fs.existsSync(dir) ? fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, 'index.json'))) : [];
+      const sets = SAMPLE_SETS.filter((d) => fs.existsSync(path.join(dir, d, 'index.json')));
       return send(res, 200, sets);
     }
     if (p === '/api/health') return send(res, 200, { ok: !modelError, modelError: modelError && modelError.message, version: VERSION, provider: providerName(), cfg: CFG, board: BOARD || 'off', offline: true });
@@ -154,7 +156,7 @@ const server = http.createServer(async (req, res) => {
       const opts = { mode, maxSide, boxes: url.searchParams.get('boxes') !== '0', roi };
       const set = url.searchParams.get('set');
       if (set) { // a whole built-in sequence in one request (cached; the page then fetches only the pictures it shows)
-        if (!/^[a-z0-9_]+$/.test(set) || !fs.existsSync(path.join(here, 'samples', set, 'index.json'))) return send(res, 404, { error: 'unknown set' });
+        if (!SAMPLE_SETS.includes(set) || !fs.existsSync(path.join(here, 'samples', set, 'index.json'))) return send(res, 404, { error: 'unknown set' });
         const files = fs.readdirSync(path.join(here, 'samples', set)).filter((f) => f.endsWith('.jpg')).sort();
         const frames = []; for (const f of files) frames.push(await analyzeSample(`${set}/${f}`, opts, { allowStale: true })); // a sequence answers from cache; the idle pass re-measures
         return send(res, 200, { set, frames });
@@ -178,6 +180,7 @@ const server = http.createServer(async (req, res) => {
       if (!/^L[a-z0-9]+\.jpg$/.test(f)) return send(res, 404, { error: 'not found' });
       return serveFile(res, path.join(DATA, 'snaps', f), 'no-store');
     }
+    if (MOVED[p.replace(/\/+$/, '')]) { res.writeHead(301, { location: MOVED[p.replace(/\/+$/, '')] + url.search, 'cache-control': 'no-store, no-transform' }); return res.end(); }
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'method not allowed' });
     return serveStatic(res, ROUTES[p] || p.slice(1));
   } catch (e) {
@@ -206,7 +209,7 @@ const idle = async () => { while (pending() > 0) await new Promise((r) => setTim
   const dir = path.join(here, 'samples');
   try { await load(); } catch { return; }
   if (!fs.existsSync(dir)) return;
-  const sets = fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, 'index.json'))).sort((a, b) => (a === 'ds' ? -1 : b === 'ds' ? 1 : a.localeCompare(b)));
+  const sets = SAMPLE_SETS.filter((d) => fs.existsSync(path.join(dir, d, 'index.json')));
   const opts = { mode: 'auto', maxSide: CFG.densityMaxSide, boxes: true, roi: null };
   let n = 0;
   for (const set of sets) {

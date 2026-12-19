@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>提示记录 · #01 #05</title>
+<title>提示记录 · #01 大客流</title>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header class="top">
-  <div class="brand">提示记录（管理）<small>#01 大客流 · #05 异常聚集</small></div>
+  <div class="brand">提示记录<small>#01 大客流风险识别与预警</small></div>
   <nav>
     <a href="/">#01 大客流预警</a>
-    <a href="/gathering">#05 异常聚集</a>
-    <a href="/admin" class="cur">提示记录（管理）</a>
+    <a href="/admin" class="cur">提示记录</a>
     <a href="/guide#how">工作原理</a>
     <a href="/guide">说明与演示脚本</a>
   </nav>
@@ -22,13 +21,12 @@
   <div class="kpis" id="kpis" style="grid-template-columns:repeat(4,1fr);margin-bottom:12px"></div>
   <div class="panel">
     <div class="row" style="margin-bottom:10px">
-      <label class="row">来源 <select id="fSrc"><option value="">全部</option><option value="01">#01 大客流</option><option value="05">#05 异常聚集</option></select></label>
       <label class="row">等级 <select id="fLv"><option value="">全部</option><option value="red">红</option><option value="orange">橙</option><option value="yellow">黄</option><option value="blue">蓝</option><option value="info">预测</option></select></label>
       <label class="row">日期 <input type="date" id="fFrom"> 至 <input type="date" id="fTo"></label>
-      <button id="btnCsv">导出 CSV（Excel 可打开）</button>
+      <button id="btnCsv">导出 CSV</button>
       <button id="btnReload">刷新</button>
     </div>
-    <table><thead><tr><th>时间</th><th>来源</th><th>等级</th><th>内容</th><th class="num">人数</th><th>状态</th><th>#10 看板</th></tr></thead><tbody id="rows"></tbody></table>
+    <table class="log"><thead><tr><th>时间</th><th>来源</th><th>等级</th><th>内容</th><th class="num">人数</th><th>状态</th><th>#10 看板</th></tr></thead><tbody id="rows"></tbody></table>
     <div class="hint" id="note" style="margin-top:8px"></div>
   </div>
   <div class="panel" id="detail" hidden></div>
@@ -42,15 +40,15 @@ const LVZ = { red: '红', orange: '橙', yellow: '黄', blue: '蓝', info: '预�
 let all = [];
 const day = (iso) => new Date(iso).toLocaleDateString('sv');
 function filtered() {
-  const s = $('#fSrc').value, l = $('#fLv').value, a = $('#fFrom').value, b = $('#fTo').value;
-  return all.filter((x) => (!s || x.source === s) && (!l || x.level === l) && (!a || day(x.time) >= a) && (!b || day(x.time) <= b));
+  const l = $('#fLv').value, a = $('#fFrom').value, b = $('#fTo').value;
+  return all.filter((x) => x.source === '01' && (!l || x.level === l) && (!a || day(x.time) >= a) && (!b || day(x.time) <= b));
 }
 function render() {
   const rows = filtered();
   const ok = rows.filter((x) => String(x.board).startsWith('ok')).length;
   $('#kpis').innerHTML = [
-    ['提示总数', rows.length, '按上面的筛选条件统计'], ['#01 大客流', rows.filter((x) => x.source === '01').length, '含“预计 10 分钟后升级”的预测提示'],
-    ['#05 异常聚集', rows.filter((x) => x.source === '05').length, '突增＋围聚'], ['已送达 #10 看板', `${ok}/${rows.length}`, '看板返回成功的条数'],
+    ['提示总数', rows.length, '按上面的筛选条件统计'], ['等级预警', rows.filter((x) => x.level !== 'info').length, '蓝 / 黄 / 橙 / 红'],
+    ['预测提示', rows.filter((x) => x.level === 'info').length, '预计 10 分钟后升级'], ['已送达 #10 看板', `${ok}/${rows.length}`, '看板返回成功的条数'],
   ].map(([l, v, x]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="x">${x}</div></div>`).join('');
   $('#rows').innerHTML = rows.slice().reverse().map((x, i) => `<tr data-i="${all.indexOf(x)}" style="cursor:pointer"><td>${esc(new Date(x.time).toLocaleString('zh-CN', { hour12: false }))}</td><td>#${esc(x.source)}</td><td><span class="level ${esc(x.level)}">${LVZ[x.level] || esc(x.level)}</span></td><td>${esc(x.title)}</td><td class="num">${x.count == null ? '—' : fmt(x.count)}</td><td>${esc(x.status)}</td><td>${esc(x.board)}</td></tr>`).join('') || '<tr><td colspan="7" class="hint">没有符合条件的提示</td></tr>';
   $('#note').textContent = `共 ${all.length} 条记录（本机 data/alerts.jsonl，只追加）。点一行看截图和详情。`;
@@ -61,7 +59,7 @@ $('#rows').addEventListener('click', (e) => {
   d.innerHTML = `<h2>${esc(x.title)}</h2><div class="two" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px"><div>${imgTag(x.snap, x.title, 'adm')}</div><div><p>时间：${esc(new Date(x.time).toLocaleString('zh-CN', { hour12: false }))}<br>来源：#${esc(x.source)} · ${esc(x.type)}<br>摄像头：${esc(x.camera)} · 区域：${esc(x.zone)}<br>人数：${x.count == null ? '—' : fmt(x.count)} · 置信度：${fmt(x.confidence, 2)}<br>依据：${esc(x.detail)}<br>状态：${esc(x.status)}（在 #10 看板复核）<br>#10 看板：${esc(x.board)}</p></div></div>`;
   d.scrollIntoView({ behavior: 'smooth' });
 });
-for (const id of ['fSrc', 'fLv', 'fFrom', 'fTo']) $(`#${id}`).addEventListener('change', render);
+for (const id of ['fLv', 'fFrom', 'fTo']) $(`#${id}`).addEventListener('change', render);
 $('#btnReload').addEventListener('click', load);
 $('#btnCsv').addEventListener('click', () => {
   const head = ['时间', '来源', '类型', '等级', '摄像头', '区域', '内容', '人数', '置信度', '依据', '状态', '看板'];

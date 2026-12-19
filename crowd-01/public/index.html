@@ -14,22 +14,21 @@
   <div class="brand">大客流风险识别与预警<small>#01 · 江岸区公安分局</small></div>
   <nav>
     <a href="/" class="cur">#01 大客流预警</a>
-    <a href="/gathering">#05 异常聚集</a>
-    <a href="/admin">提示记录（管理）</a>
+    <a href="/admin">提示记录</a>
     <a href="/guide#how">工作原理</a>
     <a href="/guide">说明与演示脚本</a>
   </nav>
-  <button id="btnJudge" class="judge">评审演示（按验收标准）</button>
+  <button id="btnJudge" class="judge">评审演示</button>
   <button id="btnTour" class="ghost">新手教程</button>
 </header>
 <div class="redline"><b>仅作提示：</b>结果只是“提示”，须人工复核；系统不自动定性、不自动处置。只数人数，不做人脸识别、不做身份比对。全部在本机离线运行。</div>
 <main>
   <div class="panel hero" id="pSource">
     <div class="hero-actions">
-      <button class="primary big" id="btnUpload">上传图片（可多选＝连续画面）</button>
+      <button class="primary big" id="btnUpload">上传图片</button>
       <input type="file" id="file" accept="image/*" multiple hidden>
       <button class="big" id="btnSeq">用示例连续画面（12 张）</button>
-      <span class="hint hide-phone" id="srcInfo">也可以点下面的公开数据集图片（数字＝人工标注人数）</span>
+      <span class="hint hide-phone" id="srcInfo">可多选＝连续画面；也可以点下面的公开数据集图片（数字＝人工标注人数）</span>
     </div>
     <div class="samples" id="samples"></div>
   </div>

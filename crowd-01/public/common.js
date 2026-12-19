@@ -1,5 +1,5 @@
 import { tr } from '/i18n.js';
-// Shared browser code for #01 and #05: upload/convert, analyze, heatmap, zones, chart, tracking, tour, alerts.
+// Shared browser code for the #01 pages: upload/convert, analyze, heatmap, zones, chart, tracking, tour, alerts.
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 export const LV = {

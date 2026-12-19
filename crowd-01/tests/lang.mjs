@@ -39,9 +39,8 @@ await page.click('#judge [data-j=close]');
 await page.click('#btnLang');
 check('中文 button switches back to Chinese', (await page.textContent('#btnJudge')).includes('评审演示') && (await page.textContent('#kCount')) !== '');
 await page.click('#btnLang');
-for (const [path, name] of [['/gathering#notour', '#05'], ['/admin', 'admin'], ['/guide', 'guide']]) {
+for (const [path, name] of [['/admin', 'admin'], ['/guide', 'guide']]) {
   await page.goto(BASE + path); await page.waitForTimeout(800);
-  if (name === '#05') { await page.waitForFunction(() => window.__c05); await page.evaluate(() => window.__c05.runSeq('surge')); await page.click('[data-tab=alerts]'); }
   check(`${name}: English kept across pages`, (await page.textContent('#btnLang')) === '中文');
   left = await leftovers('body'); check(`${name}: no Chinese left`, left.length === 0, left.slice(0, 12).join(' | '));
 }
