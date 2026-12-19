@@ -85,7 +85,7 @@ export function newState({ now = START_TIME, users = SEED_USERS, limits = {} } =
   };
   for (const u of users) {
     st.users[u.id] = { id: u.id, zh: u.zh, en: u.en, tag: u.tag, arbiter: !!u.arbiter };
-    if (!u.arbiter) { st.accounts[`wallet:${u.id}`] = 0; if (u.grant) post(st, { orderId: null, type: 'GRANT', credit: 'pool', debit: `wallet:${u.id}`, amount: u.grant, memo: '开学发放虚拟积分 / starting virtual points' }); }
+    if (!u.arbiter) { st.accounts[`wallet:${u.id}`] = 0; if (u.grant) post(st, { orderId: null, type: 'GRANT', credit: 'pool', debit: `wallet:${u.id}`, amount: u.grant, memo: '开学发放演示余额 / starting demo balance' }); }
   }
   return st;
 }
@@ -190,11 +190,11 @@ export class Escrow {
     if (!title) throw E('E_INPUT', '请写一句要帮什么忙', 'Say what you need help with');
     const amount = parseAmount(c.amount);
     const { perOrder, daily } = this.st.limits;
-    if (amount > perOrder) throw E('E_LIMIT_ORDER', `超过单笔上限 ${fmtCents(perOrder)} 积分`, `Over the per-order limit of ${fmtCents(perOrder)} points`, { limit: perOrder });
+    if (amount > perOrder) throw E('E_LIMIT_ORDER', `超过单笔上限 ¥${fmtCents(perOrder)}`, `Over the per-order limit of ¥${fmtCents(perOrder)}`, { limit: perOrder });
     const used = this.usedToday(u.id);
     if (used + amount > daily) throw E('E_LIMIT_DAILY', `超过每日上限：今天已用 ${fmtCents(used)}，上限 ${fmtCents(daily)}，最多还能发 ${fmtCents(Math.max(0, daily - used))}`, `Over the daily limit: used ${fmtCents(used)} of ${fmtCents(daily)} today; ${fmtCents(Math.max(0, daily - used))} left`, { limit: daily, used });
     const bal = this.balance(`wallet:${u.id}`);
-    if (bal < amount) throw E('E_BALANCE', `可用积分不够：还有 ${fmtCents(bal)}，这单要 ${fmtCents(amount)}`, `Not enough points: ${fmtCents(bal)} available, ${fmtCents(amount)} needed`);
+    if (bal < amount) throw E('E_BALANCE', `演示余额不够：还有 ¥${fmtCents(bal)}，这单要 ¥${fmtCents(amount)}`, `Not enough in the demo wallet: ¥${fmtCents(bal)} available, ¥${fmtCents(amount)} needed`);
     const acceptMins = intIn(c.acceptMins, 1, 1440, DEFAULTS.acceptMins);
     const confirmHours = intIn(c.confirmHours, 1, 72, DEFAULTS.confirmHours);
     if (Number.isNaN(acceptMins)) throw E('E_INPUT', '接单时限要在 1～1440 分钟之间', 'Accept window must be 1–1440 minutes');
@@ -209,7 +209,7 @@ export class Escrow {
     };
     this.st.accounts[`escrow:${id}`] = 0;
     this.st.orders[id] = o;
-    this.#move(o, { action: 'create', actor: u.id, extra: { text: { zh: `冻结跑腿费 ${fmtCents(amount)} 积分到担保账户`, en: `Froze ${fmtCents(amount)} points in escrow` } } });
+    this.#move(o, { action: 'create', actor: u.id, extra: { text: { zh: `冻结跑腿费 ¥${fmtCents(amount)}到担保账户`, en: `Froze ¥${fmtCents(amount)} in escrow` } } });
     return { ok: true, orderId: id, state: o.state };
   }
 
@@ -294,12 +294,12 @@ export class Escrow {
   }
 
   #grant(u, c) {
-    if (!u.arbiter) throw E('E_ROLE', '只有管理员能发放虚拟积分', 'Only an admin can grant virtual points');
+    if (!u.arbiter) throw E('E_ROLE', '只有管理员能发放演示余额', 'Only an admin can grant demo balance');
     const to = this.st.users[c.to];
     if (!to || to.arbiter) throw E('E_NOT_FOUND', '找不到这个同学', 'Student not found');
     const amount = parseAmount(c.amount);
     if (amount > HARD.grant) throw E('E_LIMIT_HARD', `一次最多发放 ${fmtCents(HARD.grant)}`, `At most ${fmtCents(HARD.grant)} per grant`);
-    const seq = post(this.st, { orderId: null, type: 'GRANT', credit: 'pool', debit: `wallet:${to.id}`, amount: amount, memo: '管理员发放虚拟积分 / admin grant' });
+    const seq = post(this.st, { orderId: null, type: 'GRANT', credit: 'pool', debit: `wallet:${to.id}`, amount: amount, memo: '管理员发放演示余额 / admin grant' });
     return { ok: true, entry: seq };
   }
 }
@@ -325,7 +325,7 @@ export function reconcile(st) {
   const issued = -replay.pool;
   let wallets = 0, escrow = 0;
   for (const [k, v] of Object.entries(replay)) { if (k.startsWith('wallet:')) wallets += v; else if (k.startsWith('escrow:')) escrow += v; }
-  add('conserve', issued === wallets + escrow, '积分守恒：发放总额 = 钱包合计 + 冻结合计', 'Conservation: issued = wallets + frozen in escrow', { issued, wallets, escrow });
+  add('conserve', issued === wallets + escrow, '金额守恒：发放总额 = 钱包合计 + 冻结合计', 'Conservation: issued = wallets + frozen in escrow', { issued, wallets, escrow });
   const neg = Object.entries(replay).filter(([k, v]) => k !== 'pool' && v < 0).map(([k, v]) => ({ account: k, balance: v }));
   add('nonneg', neg.length === 0, '没有任何钱包或担保账户是负数', 'No wallet or escrow account is negative', { negative: neg });
   const badOrders = [];

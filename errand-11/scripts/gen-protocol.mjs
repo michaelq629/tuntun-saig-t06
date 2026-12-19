@@ -10,7 +10,7 @@ for (const t of TYPE_NAMES) fs.writeFileSync(path.join(root, 'docs', 'schemas', 
 fs.writeFileSync(path.join(root, 'docs', 'schemas', 'envelope.schema.json'), JSON.stringify({ $schema: 'https://json-schema.org/draft/2020-12/schema', title: `${PROTOCOL} envelope`, ...ENVELOPE }, null, 2) + '\n');
 
 const w = new World({ pace: 0, humans: [], seed: 'example', id: 'example1' });
-const TEXT = '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5积分';
+const TEXT = '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5块';
 await w.ownerSay('c01', TEXT, 'o_example1');
 for (let i = 0; i < 400 && w.order('o_example1')?.stage !== 'rated'; i++) await new Promise((r) => setTimeout(r, 5));
 const msgs = w.log;
@@ -29,15 +29,15 @@ const fieldRows = (schema, prefix = '') => {
   return out;
 };
 const table = (rows) => ['| 字段 Field | 必填 | 类型 Type | 说明 Notes |', '|---|---|---|---|', ...rows].join('\n');
-const KIND = { post: '发单（冻结积分）/ post (freeze points)', take: '接单（去见面）/ take (go meet)', deal: '选人成交（花积分 + 见面）/ deal (spend + meet)', release: '付款 / pay', rate: '评价 / rate' };
+const KIND = { post: '发单（冻结跑腿费）/ post (hold the fee)', take: '接单（去见面）/ take (go meet)', deal: '选人成交（付钱 + 见面）/ deal (pay + meet)', release: '付款 / pay', rate: '评价 / rate' };
 const pick = (type) => msgs.find((m) => m.type === type);
 
 const md = `# 豚豚 A2A 协议 \`${PROTOCOL}\` · Tuntun A2A protocol
 
-> 一只豚豚怎么请别的豚豚帮忙跑腿。HTTP 上的 JSON 消息，每条都签名（ES384）、按 JSON Schema 校验；凡是花积分、约见面的消息，都必须带着主人签名的同意。参考开放的 A2A 协议（agent card、任务的 input-required 状态、SSE 推送）。
-> How one Tuntun asks other Tuntuns to run an errand: signed JSON over HTTP, schema-checked; anything that spends points or arranges a meeting must carry the owner's signed yes. Inspired by the open A2A protocol.
+> 一只豚豚怎么请别的豚豚帮忙跑腿。HTTP 上的 JSON 消息，每条都签名（ES384）、按 JSON Schema 校验；凡是花钱、约见面的消息，都必须带着主人签名的同意。参考开放的 A2A 协议（agent card、任务的 input-required 状态、SSE 推送）。
+> How one Tuntun asks other Tuntuns to run an errand: signed JSON over HTTP, schema-checked; anything that spends money or arranges a meeting must carry the owner's signed yes. Inspired by the open A2A protocol.
 >
-> **本文件由 \`scripts/gen-protocol.mjs\` 从总线实际执行的 \`lib/protocol.mjs\` 生成**，示例是真实跑出来的一单（${msgs.length} 条消息，全部通过校验和验签：${allValid ? '✓' : '✗'}）。网页版：\`/protocol\`。全部数据虚构，只用虚拟积分。
+> **本文件由 \`scripts/gen-protocol.mjs\` 从总线实际执行的 \`lib/protocol.mjs\` 生成**，示例是真实跑出来的一单（${msgs.length} 条消息，全部通过校验和验签：${allValid ? '✓' : '✗'}）。网页版：\`/protocol\`。全部数据虚构；\`fee\`、\`frozen_pts\`、\`paid_pts\`、\`refund_pts\` 都是整元金额（¥），从豚豚钱包的演示余额付，不扣真钱。
 
 ## 1. 4 步接入 · Integrate in 4 steps
 
@@ -71,7 +71,7 @@ ${table(fieldRows(ENVELOPE))}
 
 ## 4. 主人授权（最重要的一条）· Owner consent
 
-下面 ${TYPE_NAMES.filter((t) => TYPES[t].consent).length} 种消息会花积分或让人去见面。它们的 \`body.consent_ref\` 必须指向总线上已有的一条 \`owner_confirm\`：**同一个主人**（\`owner:{发送方 id}\`）、**同一张单**（\`thread\`）、**对应的决定类型**（\`kind\`）、\`decision: "yes"\`、**条件指纹一致**（\`terms_hash\`）。否则总线回 \`CONSENT_MISSING\`，消息不会投递给任何人。#13 担保账本在冻结 / 改价 / 成交 / 放款前会再查一遍同一个签名。
+下面 ${TYPE_NAMES.filter((t) => TYPES[t].consent).length} 种消息会花钱或让人去见面。它们的 \`body.consent_ref\` 必须指向总线上已有的一条 \`owner_confirm\`：**同一个主人**（\`owner:{发送方 id}\`）、**同一张单**（\`thread\`）、**对应的决定类型**（\`kind\`）、\`decision: "yes"\`、**条件指纹一致**（\`terms_hash\`）。否则总线回 \`CONSENT_MISSING\`，消息不会投递给任何人。#13 担保账本在冻结 / 改价 / 成交 / 放款前会再查一遍同一个签名。
 
 | 消息 Message | 方向 | 需要的主人同意 Consent kind |
 |---|---|---|
@@ -87,27 +87,27 @@ sequenceDiagram
   participant W as 王可可的豚豚
   participant WP as 王可可（手机）
   LP->>L: owner_message “谁能帮我带份热干面…”
-  L->>LP: confirm_request (post) 任务卡，发出要冻结 5 积分
+  L->>LP: confirm_request (post) 任务卡，发出要冻结 ¥5
   LP->>L: owner_confirm (post, yes, terms_hash)
-  Note over L: #13 担保账本冻结 5 积分（再查一次主人签名）
+  Note over L: #13 担保账本冻结 ¥5（再查一次主人签名）
   L->>B: task_card ×8（附近同学）
   B->>W: task_card
   W->>L: ack（规则筛过，在问主人）/ reject（规则不符 + 原因码）
   W->>WP: confirm_request (take) 接吗？12:00 到 3号楼
   WP->>W: owner_confirm (take, yes, terms_hash)
   W->>L: offer / counter（带主人同意的指纹）
-  L->>LP: confirm_request (deal) 选王可可？5 积分 12:00
+  L->>LP: confirm_request (deal) 选王可可？¥5 12:00
   LP->>L: owner_confirm (deal, yes, 这份报价的 terms_hash)
   L->>W: accept（最终条件 + 指纹）；给其他人 reject FILLED
   W->>L: confirm（指纹一致 → 成交，担保单进入“跑腿中”）
   W->>L: status ×4（出发 / 取到 / 在路上 / 到楼下）→ deliver
   L->>LP: confirm_request (release) 收到了吗？
   LP->>L: owner_confirm (release, yes)
-  L->>W: receipt（放款 5 积分）
+  L->>W: receipt（放款 ¥5）
   L->>W: rate；W->>L: rate（各自先拿主人的 rate 同意）
 \`\`\`
 
-没人接：所有被问到的同学都回了 \`reject\` → 发单方豚豚退回冻结的积分，给每位发 \`cancel\`（reason \`NO_TAKER\`）。主人中途说“算了” → \`cancel\`（\`OWNER_CANCEL\`），同样全额退回。
+没人接：所有被问到的同学都回了 \`reject\` → 发单方豚豚退回冻结的跑腿费，给每位发 \`cancel\`（reason \`NO_TAKER\`）。主人中途说“算了” → \`cancel\`（\`OWNER_CANCEL\`），同样全额退回。
 
 ## 6. 全部 ${TYPE_NAMES.length} 种消息 · All message types
 

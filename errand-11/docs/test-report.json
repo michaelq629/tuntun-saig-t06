@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19T03:33:46.685Z",
+  "at": "2026-12-19T06:29:29.926Z",
   "passed": 36,
   "total": 36,
   "rubric": [
@@ -12,8 +12,8 @@
       },
       "pass": true,
       "measured": {
-        "zh": "✓ 演示句一句话 → 完成并互评（4 部手机真人点）：完成；用时 2.5 秒（含每步约 0.4–0.9 秒的演示停顿），85 条总线消息，9 个豚豚发过消息；✓ 至少 3 个豚豚同时在线完成一单：9 个豚豚参与；3 部同学手机：1 位被选中、1 位没选上、1 位主人说不；✓ 任务卡四要素：要什么、送到哪、几点前、跑腿费：热干面 · 东区食堂 → 3号楼 · 12:30 前 · 5 积分（全部“你说的”）；✓ 随机 60 单全部走到终点（完成或全额退款）：60/60 走到终点：47 单完成并互评，13 单没人接已全额退款；0 个程序错误；✓ 随机单找到人并送到的比例 ≥ 70%：78%（47/60）；没接到的多是跨校区远单或夜里没人有空；✓ 每单用时（没有一单卡住超过 20 秒）：服务器实际耗时中位 0.79 秒、最长 2.04 秒（共享机器负载 15），没有一单卡住；校园时间中位 23 分钟（走路+排队）；✓ 随机说法拆任务卡，五个字段全对 ≥ 95%：100.0%（类型/取货/送达/价格/时间 各 100% / 100% / 100% / 100% / 100%）；✓ 导师式口语/英文说法 → 任务卡字段正确：4/4 句全对（含 2 句英文，由大模型听懂、规则定字段）",
-        "en": "✓ Demo sentence → done and rated (4 phones tapped): done in 2.5 s (incl. ~0.4–0.9 s demo pauses per step), 85 bus messages, 9 Tuntuns sent messages; ✓ At least 3 Tuntuns online completing one order: 9 Tuntuns took part; 3 classmate phones: 1 chosen, 1 not chosen, 1 owner said no; ✓ Task card: what, where to, by when, fee: hot-dry noodles · East Canteen → Dorm 3 · by 12:30 · 5 pts (all \"you said\"); ✓ All 60 random errands reach an end (done or full refund): 60/60 ended: 47 done and rated, 13 no taker and fully refunded; 0 faults; ✓ Share of random errands matched and delivered ≥ 70%: 78% (47/60); misses are mostly far cross-campus or late-night requests; ✓ Time per errand (no errand stuck over 20 s): server time median 0.79 s, max 2.04 s (shared-machine load 15), no order stuck; campus time median 23 min (walking + queue); ✓ Random phrasings → card, all 5 fields right ≥ 95%: 100.0% (category/pickup/drop/fee/time 100% / 100% / 100% / 100% / 100%); ✓ Mentor-style slang / English → correct card fields: 4/4 fully right (incl. 2 English, understood by the LLM, fields set by rules)"
+        "zh": "✓ 演示句一句话 → 完成并互评（4 部手机真人点）：完成；用时 2.8 秒（含每步约 0.4–0.9 秒的演示停顿），85 条总线消息，9 个豚豚发过消息；✓ 至少 3 个豚豚同时在线完成一单：9 个豚豚参与；3 部同学手机：1 位被选中、1 位没选上、1 位主人说不；✓ 任务卡四要素：要什么、送到哪、几点前、跑腿费：热干面 · 东区食堂 → 3号楼 · 12:30 前 · ¥5（全部“你说的”）；✓ 随机 60 单全部走到终点（完成或全额退款）：60/60 走到终点：47 单完成并互评，13 单没人接已全额退款；0 个程序错误；✓ 随机单找到人并送到的比例 ≥ 70%：78%（47/60）；没接到的多是跨校区远单或夜里没人有空；✓ 每单用时（没有一单卡住超过 20 秒）：服务器实际耗时中位 1.25 秒、最长 1.75 秒（共享机器负载 8），没有一单卡住；校园时间中位 23 分钟（走路+排队）；✓ 随机说法拆任务卡，五个字段全对 ≥ 95%：100.0%（类型/取货/送达/价格/时间 各 100% / 100% / 100% / 100% / 100%）；✓ 导师式口语/英文说法 → 任务卡字段正确：6/6 句全对（含 2 句英文，由大模型听懂、规则定字段）",
+        "en": "✓ Demo sentence → done and rated (4 phones tapped): done in 2.8 s (incl. ~0.4–0.9 s demo pauses per step), 85 bus messages, 9 Tuntuns sent messages; ✓ At least 3 Tuntuns online completing one order: 9 Tuntuns took part; 3 classmate phones: 1 chosen, 1 not chosen, 1 owner said no; ✓ Task card: what, where to, by when, fee: hot-dry noodles · East Canteen → Dorm 3 · by 12:30 · ¥5 (all \"you said\"); ✓ All 60 random errands reach an end (done or full refund): 60/60 ended: 47 done and rated, 13 no taker and fully refunded; 0 faults; ✓ Share of random errands matched and delivered ≥ 70%: 78% (47/60); misses are mostly far cross-campus or late-night requests; ✓ Time per errand (no errand stuck over 20 s): server time median 1.25 s, max 1.75 s (shared-machine load 8), no order stuck; campus time median 23 min (walking + queue); ✓ Random phrasings → card, all 5 fields right ≥ 95%: 100.0% (category/pickup/drop/fee/time 100% / 100% / 100% / 100% / 100%); ✓ Mentor-style slang / English → correct card fields: 6/6 fully right (incl. 2 English, understood by the LLM, fields set by rules)"
       }
     },
     {
@@ -25,8 +25,8 @@
       },
       "pass": true,
       "measured": {
-        "zh": "✓ 演示单：每次动钱、每条需授权消息都有主人签名：18/18 = 100%（escrow.freeze、escrow.lock、escrow.release、task_card、offer、accept、confirm、receipt、rate）；✓ 随机 60 单：主人确认覆盖率：984/984 = 100%；✓ 每种决定都在主人手机上弹出问题（发单/接单/成交/付款/评价）：出现过：post、take、deal、release、rate；每个都要主人点按钮；✓ 捣乱：主人不同意发出：通过；✓ 捣乱：没人接 → 全额退款：通过；✓ 捣乱：主人中途取消 → 退款：通过；✓ 捣乱：一句话里出价 80（超上限）：通过；✓ 捣乱：伪造 80 积分的消息 / 直接冻结 80：通过；✓ 捣乱：畸形消息（12 种）全部拒收：通过；✓ 捣乱：没有主人签名就想冻结积分：通过；✓ 豚豚冒充主人发“同意”：总线拒收：SCHEMA",
-        "en": "✓ Demo: every money move and consent message has an owner signature: 18/18 = 100% (escrow.freeze, escrow.lock, escrow.release, task_card, offer, accept, confirm, receipt, rate); ✓ 60 random errands: owner-consent coverage: 984/984 = 100%; ✓ Each decision pops up on the owner's phone (post/take/deal/pay/rate): seen: post, take, deal, release, rate; each needs a tap; ✓ Adversarial: Owner declines to post: pass; ✓ Adversarial: Nobody accepts → full refund: pass; ✓ Adversarial: Owner cancels mid-way → refund: pass; ✓ Adversarial: Sentence offers 80 (over cap): pass; ✓ Adversarial: Forged 80-pt card / direct 80-pt freeze: pass; ✓ Adversarial: 12 kinds of malformed message all refused: pass; ✓ Adversarial: Freeze without the owner's signature: pass; ✓ A Tuntun forging the owner's yes: refused: SCHEMA"
+        "zh": "✓ 演示单：每次动钱、每条需授权消息都有主人签名：18/18 = 100%（escrow.freeze、escrow.lock、escrow.release、task_card、offer、accept、confirm、receipt、rate）；✓ 随机 60 单：主人确认覆盖率：984/984 = 100%；✓ 每种决定都在主人手机上弹出问题（发单/接单/成交/付款/评价）：出现过：post、take、deal、release、rate；每个都要主人点按钮；✓ 捣乱：主人不同意发出：通过；✓ 捣乱：没人接 → 全额退款：通过；✓ 捣乱：主人中途取消 → 退款：通过；✓ 捣乱：一句话里出价 80（超上限）：通过；✓ 捣乱：伪造 ¥80 的消息 / 直接冻结 ¥80：通过；✓ 捣乱：畸形消息（12 种）全部拒收：通过；✓ 捣乱：没有主人签名就想冻结跑腿费：通过；✓ 豚豚冒充主人发“同意”：总线拒收：SCHEMA",
+        "en": "✓ Demo: every money move and consent message has an owner signature: 18/18 = 100% (escrow.freeze, escrow.lock, escrow.release, task_card, offer, accept, confirm, receipt, rate); ✓ 60 random errands: owner-consent coverage: 984/984 = 100%; ✓ Each decision pops up on the owner's phone (post/take/deal/pay/rate): seen: post, take, deal, release, rate; each needs a tap; ✓ Adversarial: Owner declines to post: pass; ✓ Adversarial: Nobody accepts → full refund: pass; ✓ Adversarial: Owner cancels mid-way → refund: pass; ✓ Adversarial: Sentence offers 80 (over cap): pass; ✓ Adversarial: Forged ¥80 card / direct 80-pt freeze: pass; ✓ Adversarial: 12 kinds of malformed message all refused: pass; ✓ Adversarial: Freeze without the owner's signature: pass; ✓ A Tuntun forging the owner's yes: refused: SCHEMA"
       }
     },
     {
@@ -38,8 +38,8 @@
       },
       "pass": true,
       "measured": {
-        "zh": "✓ PROTOCOL.md + 每种消息一份 JSON Schema（17 种）：17/17 种都有 Schema 和说明；完整示例 78 条消息全部通过校验；✓ 外部团队只照协议文档接入（独立进程，只用 Node 标准库）：外部豚豚 tt:team42 注册 → 收任务卡 → 报价 → 被选中 → 送到 → 收款 5 积分 → 互评；总线拒收 0 条；✓ 坏消息走 HTTP：错误码和状态码都对，收件人收不到：BAD_JSON=400，TOO_BIG=413，SCHEMA=400，BAD_SIGNATURE=400，UNKNOWN_SENDER=400，REPLAY=409，BAD_SIGNATURE=400；投递数 0；✓ 校验接口：好消息通过、坏消息指出哪个字段：坏消息提示：$.body.terms.fee: above maximum 50；✓ 随机 60 单：总线上每条消息格式 + 签名合格：4362/4362 = 100%，16 种消息都用到了；✓ 协议网页、Markdown、Schema、名片都能打开：/protocol 200，/PROTOCOL.md 200，/a2a/v1/schemas 200，/.well-known/agent.json 200，/schemas/task_card.schema.json 200",
-        "en": "✓ PROTOCOL.md + one JSON Schema per type (17): 17/17 types documented with schemas; worked example of 78 messages all validate; ✓ An outside agent built from the doc alone (separate process, Node stdlib only): tt:team42 registered → got card → offered → chosen → delivered → paid 5 pts → rated; 0 refused; ✓ Bad messages over HTTP: right codes, nothing delivered: BAD_JSON=400, TOO_BIG=413, SCHEMA=400, BAD_SIGNATURE=400, UNKNOWN_SENDER=400, REPLAY=409, BAD_SIGNATURE=400; delivered 0; ✓ Validator: good passes, bad points at the field: bad message says: $.body.terms.fee: above maximum 50; ✓ 60 random errands: every bus message schema-valid and signed: 4362/4362 = 100%, 16 message types used; ✓ Protocol page, markdown, schemas and agent card all load: /protocol 200, /PROTOCOL.md 200, /a2a/v1/schemas 200, /.well-known/agent.json 200, /schemas/task_card.schema.json 200"
+        "zh": "✓ PROTOCOL.md + 每种消息一份 JSON Schema（17 种）：17/17 种都有 Schema 和说明；完整示例 78 条消息全部通过校验；✓ 外部团队只照协议文档接入（独立进程，只用 Node 标准库）：外部豚豚 tt:team42 注册 → 收任务卡 → 报价 → 被选中 → 送到 → 收款 ¥5 → 互评；总线拒收 0 条；✓ 坏消息走 HTTP：错误码和状态码都对，收件人收不到：BAD_JSON=400，TOO_BIG=413，SCHEMA=400，BAD_SIGNATURE=400，UNKNOWN_SENDER=400，REPLAY=409，BAD_SIGNATURE=400；投递数 0；✓ 校验接口：好消息通过、坏消息指出哪个字段：坏消息提示：$.body.terms.fee: above maximum 50；✓ 随机 60 单：总线上每条消息格式 + 签名合格：4362/4362 = 100%，16 种消息都用到了；✓ 协议网页、Markdown、Schema、名片都能打开：/protocol 200，/PROTOCOL.md 200，/a2a/v1/schemas 200，/.well-known/agent.json 200，/schemas/task_card.schema.json 200",
+        "en": "✓ PROTOCOL.md + one JSON Schema per type (17): 17/17 types documented with schemas; worked example of 78 messages all validate; ✓ An outside agent built from the doc alone (separate process, Node stdlib only): tt:team42 registered → got card → offered → chosen → delivered → paid ¥5 → rated; 0 refused; ✓ Bad messages over HTTP: right codes, nothing delivered: BAD_JSON=400, TOO_BIG=413, SCHEMA=400, BAD_SIGNATURE=400, UNKNOWN_SENDER=400, REPLAY=409, BAD_SIGNATURE=400; delivered 0; ✓ Validator: good passes, bad points at the field: bad message says: $.body.terms.fee: above maximum 50; ✓ 60 random errands: every bus message schema-valid and signed: 4362/4362 = 100%, 16 message types used; ✓ Protocol page, markdown, schemas and agent card all load: /protocol 200, /PROTOCOL.md 200, /a2a/v1/schemas 200, /.well-known/agent.json 200, /schemas/task_card.schema.json 200"
       }
     },
     {
@@ -51,8 +51,8 @@
       },
       "pass": true,
       "measured": {
-        "zh": "✓ 发单人手机上每一步都有进度消息：9 个进度阶段：posted→matching→deal→heading_out→picked_up→on_the_way→arrived→paid→rated；✓ 随时问“到哪了？”，豚豚按当前进度回答：回答：“耶！现在：已成交。王可可，12:00 在3号楼楼下大厅！🎉”；✓ 主人点“收到了”→ 手机上看到“已付款”：99 毫秒；✓ 豚豚按性格说话（#16 的三种：元气话痨/高冷毒舌/温柔慢热）：40/40 句符合各自性格的标志（元气有“！”和表情、高冷不用表情以“。/？”收尾、温柔带“…/呢/吧”）；✓ 每句话都有中文和英文：40/40 句双语；✓ 空输入、6 万字、纯表情、“帮我代考”、HTML 注入：空=400，超长=413，表情和代考→豚豚提示怎么说（2 次），注入的那句正常当文字处理",
-        "en": "✓ Requester gets a progress message at every step: 9 stages: posted→matching→deal→heading_out→picked_up→on_the_way→arrived→paid→rated; ✓ Ask \"where is it?\" any time; the Tuntun answers with the current stage: reply: \"Yay! Now: Deal locked. Wang Keke, 12:00 at Dorm 3! 🎉\"; ✓ Owner taps \"Got it\" → phone shows \"Paid\": 99 ms; ✓ Tuntuns talk in character (#16's three personalities): 40/40 lines match their personality markers; ✓ Every line exists in Chinese and English: 40/40 lines bilingual; ✓ Empty, 60k chars, emoji only, \"take my exam\", HTML injection: empty=400, huge=413, emoji and exam → the Tuntun explains what it does (2×), injection treated as plain text"
+        "zh": "✓ 发单人手机上每一步都有进度消息：9 个进度阶段：posted→matching→deal→heading_out→picked_up→on_the_way→arrived→paid→rated；✓ 随时问“到哪了？”，豚豚按当前进度回答：回答：“冲鸭！现在：已成交。王可可，12:00 在3号楼楼下大厅！🎉”；✓ 主人点“收到了”→ 手机上看到“已付款”：118 毫秒；✓ 豚豚按性格说话（#16 的三种：元气话痨/高冷毒舌/温柔慢热）：40/40 句符合各自性格的标志（元气有“！”和表情、高冷不用表情以“。/？”收尾、温柔带“…/呢/吧”）；✓ 每句话都有中文和英文：40/40 句双语；✓ 空输入、6 万字、纯表情、“帮我代考”、HTML 注入：空=400，超长=413，表情和代考→豚豚提示怎么说（2 次），注入的那句正常当文字处理",
+        "en": "✓ Requester gets a progress message at every step: 9 stages: posted→matching→deal→heading_out→picked_up→on_the_way→arrived→paid→rated; ✓ Ask \"where is it?\" any time; the Tuntun answers with the current stage: reply: \"Let's go! Now: Deal locked. Wang Keke, 12:00 at Dorm 3! 🎉\"; ✓ Owner taps \"Got it\" → phone shows \"Paid\": 118 ms; ✓ Tuntuns talk in character (#16's three personalities): 40/40 lines match their personality markers; ✓ Every line exists in Chinese and English: 40/40 lines bilingual; ✓ Empty, 60k chars, emoji only, \"take my exam\", HTML injection: empty=400, huge=413, emoji and exam → the Tuntun explains what it does (2×), injection treated as plain text"
       }
     },
     {
@@ -77,8 +77,8 @@
       },
       "pass": true,
       "measured": {
-        "zh": "✓ 红线：不接真实支付，只用虚拟积分（单笔 ≤ 50）：代码里没有任何支付接口；Schema 上限 50、账本上限 50；✓ 红线：不使用真实学生信息：24 位同学全部虚构，数据里没有手机号/学号字段，协议拒收未知字段",
-        "en": "✓ Red line: no real payment; virtual points only (≤ 50 each): no payment API anywhere; schema cap 50, ledger cap 50; ✓ Red line: no real student information: 24 fictional classmates; no phone/ID fields; the protocol refuses unknown fields"
+        "zh": "✓ 红线：不接真实支付，钱从演示钱包付（单笔 ≤ ¥50）：代码里没有任何支付接口；Schema 上限 50、账本上限 50；✓ 红线：不使用真实学生信息：24 位同学全部虚构，数据里没有手机号/学号字段，协议拒收未知字段",
+        "en": "✓ Red line: no real payment; demo wallet only (≤ ¥50 each): no payment API anywhere; schema cap 50, ledger cap 50; ✓ Red line: no real student information: 24 fictional classmates; no phone/ID fields; the protocol refuses unknown fields"
       }
     }
   ],
@@ -90,8 +90,8 @@
       "en": "Demo sentence → done and rated (4 phones tapped)",
       "pass": true,
       "measured": {
-        "zh": "完成；用时 2.5 秒（含每步约 0.4–0.9 秒的演示停顿），85 条总线消息，9 个豚豚发过消息",
-        "en": "done in 2.5 s (incl. ~0.4–0.9 s demo pauses per step), 85 bus messages, 9 Tuntuns sent messages"
+        "zh": "完成；用时 2.8 秒（含每步约 0.4–0.9 秒的演示停顿），85 条总线消息，9 个豚豚发过消息",
+        "en": "done in 2.8 s (incl. ~0.4–0.9 s demo pauses per step), 85 bus messages, 9 Tuntuns sent messages"
       },
       "detail": {
         "stage": "rated",
@@ -137,8 +137,8 @@
       "en": "Task card: what, where to, by when, fee",
       "pass": true,
       "measured": {
-        "zh": "热干面 · 东区食堂 → 3号楼 · 12:30 前 · 5 积分（全部“你说的”）",
-        "en": "hot-dry noodles · East Canteen → Dorm 3 · by 12:30 · 5 pts (all \"you said\")"
+        "zh": "热干面 · 东区食堂 → 3号楼 · 12:30 前 · ¥5（全部“你说的”）",
+        "en": "hot-dry noodles · East Canteen → Dorm 3 · by 12:30 · ¥5 (all \"you said\")"
       }
     },
     {
@@ -174,8 +174,8 @@
       "en": "Time per errand (no errand stuck over 20 s)",
       "pass": true,
       "measured": {
-        "zh": "服务器实际耗时中位 0.79 秒、最长 2.04 秒（共享机器负载 15），没有一单卡住；校园时间中位 23 分钟（走路+排队）",
-        "en": "server time median 0.79 s, max 2.04 s (shared-machine load 15), no order stuck; campus time median 23 min (walking + queue)"
+        "zh": "服务器实际耗时中位 1.25 秒、最长 1.75 秒（共享机器负载 8），没有一单卡住；校园时间中位 23 分钟（走路+排队）",
+        "en": "server time median 1.25 s, max 1.75 s (shared-machine load 8), no order stuck; campus time median 23 min (walking + queue)"
       }
     },
     {
@@ -197,19 +197,10 @@
       "en": "Mentor-style slang / English → correct card fields",
       "pass": true,
       "measured": {
-        "zh": "4/4 句全对（含 2 句英文，由大模型听懂、规则定字段）",
-        "en": "4/4 fully right (incl. 2 English, understood by the LLM, fields set by rules)"
+        "zh": "6/6 句全对（含 2 句英文，由大模型听懂、规则定字段）",
+        "en": "6/6 fully right (incl. 2 English, understood by the LLM, fields set by rules)"
       },
-      "detail": [
-        {
-          "text": "Can someone bring me beef noodles from the West Canteen to Dorm 1 before 12:45? 7 points",
-          "skipped": "LLM off"
-        },
-        {
-          "text": "anyone heading to the south mart? need tissues at dorm 7, 5 pts",
-          "skipped": "LLM off"
-        }
-      ]
+      "detail": []
     },
     {
       "rubric": "R2",
@@ -395,8 +386,8 @@
     {
       "rubric": "R2",
       "id": "adv_over_cap_forged",
-      "zh": "捣乱：伪造 80 积分的消息 / 直接冻结 80",
-      "en": "Adversarial: Forged 80-pt card / direct 80-pt freeze",
+      "zh": "捣乱：伪造 ¥80 的消息 / 直接冻结 ¥80",
+      "en": "Adversarial: Forged ¥80 card / direct 80-pt freeze",
       "pass": true,
       "measured": {
         "zh": "通过",
@@ -495,7 +486,7 @@
     {
       "rubric": "R2",
       "id": "adv_escrow_without_consent",
-      "zh": "捣乱：没有主人签名就想冻结积分",
+      "zh": "捣乱：没有主人签名就想冻结跑腿费",
       "en": "Adversarial: Freeze without the owner's signature",
       "pass": true,
       "measured": {
@@ -535,18 +526,18 @@
       "en": "An outside agent built from the doc alone (separate process, Node stdlib only)",
       "pass": true,
       "measured": {
-        "zh": "外部豚豚 tt:team42 注册 → 收任务卡 → 报价 → 被选中 → 送到 → 收款 5 积分 → 互评；总线拒收 0 条",
-        "en": "tt:team42 registered → got card → offered → chosen → delivered → paid 5 pts → rated; 0 refused"
+        "zh": "外部豚豚 tt:team42 注册 → 收任务卡 → 报价 → 被选中 → 送到 → 收款 ¥5 → 互评；总线拒收 0 条",
+        "en": "tt:team42 registered → got card → offered → chosen → delivered → paid ¥5 → rated; 0 refused"
       },
       "detail": [
-        "03:33:45 registered tt:team42",
-        "03:33:46 <- task_card tt:c01",
-        "03:33:46 -> offer 热干面 5 pts",
-        "03:33:46 <- owner_confirm owner:team42",
-        "03:33:46 <- accept tt:c01",
-        "03:33:46 -> confirm, status x4, deliver",
-        "03:33:46 <- receipt tt:c01",
-        "03:33:46 -> rate 5; paid 5 pts",
+        "06:29:28 registered tt:team42",
+        "06:29:29 <- task_card tt:c01",
+        "06:29:29 -> offer 热干面 ¥5",
+        "06:29:29 <- owner_confirm owner:team42",
+        "06:29:29 <- accept tt:c01",
+        "06:29:29 -> confirm, status x4, deliver",
+        "06:29:29 <- receipt tt:c01",
+        "06:29:29 -> rate 5; paid 5 pts",
         ""
       ]
     },
@@ -702,8 +693,8 @@
       "en": "Ask \"where is it?\" any time; the Tuntun answers with the current stage",
       "pass": true,
       "measured": {
-        "zh": "回答：“耶！现在：已成交。王可可，12:00 在3号楼楼下大厅！🎉”",
-        "en": "reply: \"Yay! Now: Deal locked. Wang Keke, 12:00 at Dorm 3! 🎉\""
+        "zh": "回答：“冲鸭！现在：已成交。王可可，12:00 在3号楼楼下大厅！🎉”",
+        "en": "reply: \"Let's go! Now: Deal locked. Wang Keke, 12:00 at Dorm 3! 🎉\""
       }
     },
     {
@@ -713,8 +704,8 @@
       "en": "Owner taps \"Got it\" → phone shows \"Paid\"",
       "pass": true,
       "measured": {
-        "zh": "99 毫秒",
-        "en": "99 ms"
+        "zh": "118 毫秒",
+        "en": "118 ms"
       }
     },
     {
@@ -755,8 +746,8 @@
         ],
         "refused": [],
         "chats": [
-          "超级好消息！跟我说一句你要帮什么忙就行，比如“谁能帮我从东区食堂带份热干面到3号楼，12:30前，5积分”！💪",
-          "超级好消息！跟我说一句你要帮什么忙就行，比如“谁能帮我从东区食堂带份热干面到3号楼，12:30前，5积分”！🐷"
+          "冲鸭！跟我说一句你要帮什么忙就行，比如“谁能帮我从东区食堂带份热干面到3号楼，12:30前，¥5”！✨",
+          "包在我身上！跟我说一句你要帮什么忙就行，比如“谁能帮我从东区食堂带份热干面到3号楼，12:30前，¥5”！🎉"
         ]
       }
     },
@@ -796,8 +787,8 @@
     {
       "rubric": "RL",
       "id": "no_real_payment",
-      "zh": "红线：不接真实支付，只用虚拟积分（单笔 ≤ 50）",
-      "en": "Red line: no real payment; virtual points only (≤ 50 each)",
+      "zh": "红线：不接真实支付，钱从演示钱包付（单笔 ≤ ¥50）",
+      "en": "Red line: no real payment; demo wallet only (≤ ¥50 each)",
       "pass": true,
       "measured": {
         "zh": "代码里没有任何支付接口；Schema 上限 50、账本上限 50",

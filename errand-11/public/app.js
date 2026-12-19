@@ -1,18 +1,18 @@
-import { $, $$, esc, L, T, lang, storeGet, storeSet, initLang, applyLang, initTips, toast, sheet, getJSON, postJSON, errMsg, busy, hm, hmIso } from '/ui.js';
+import { $, $$, esc, L, T, lang, storeGet, storeSet, initLang, applyLang, initTips, toast, sheet, confirmDialog, getJSON, postJSON, errMsg, busy, hm, hmIso } from '/ui.js';
 import { mascotSvg } from '/mascot.js';
 import { initTour, startTour } from '/tour.js';
 import { initJudge } from '/judge.js';
 
 const ME = 'c01';
 const S = { wid: null, meta: null, cm: {}, log: [], refused: [], orders: new Map(), humans: [ME], busF: 'all', tab: ME, es: null, clock: 0, auto: false, autoplay: false };
+let focusSay = false;
 export const state = S;
 const SAMPLES = [
-  { zh: '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5积分', en: 'Demo: hot-dry noodles', lab: { zh: '带饭（演示）', en: 'Food (demo)' } },
+  { zh: '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5块', en: 'Demo: hot-dry noodles', lab: { zh: '带饭（演示）', en: 'Food (demo)' } },
   { zh: '饿死了 谁顺路给我捎个煎饼果子 三栋 给6块', lab: { zh: '口语', en: 'Slang' } },
-  { zh: '帮我去快递驿站拿个快递，送到3号楼门口，半小时内，给4积分', lab: { zh: '取快递', en: 'Parcel' } },
-  { zh: '谁能帮我带两份饭到3号楼，12:30前，给80积分', lab: { zh: '超上限 80', en: 'Over cap 80' } },
-  { zh: '帮我从西区食堂带份牛肉粉到8号楼，12:30前，6积分', lab: { zh: '太远没人接', en: 'Too far: no taker' } },
-  { zh: 'Can someone bring me a bubble tea from the library tea shop to Dorm 3 before 12:30? 6 points', lab: { zh: '英文', en: 'English' } },
+  { zh: '帮我去快递驿站拿个快递，送到3号楼门口，半小时内，给4块', lab: { zh: '取快递', en: 'Parcel' } },
+  { zh: '谁能帮我带两份饭到3号楼，12:30前，给80块', lab: { zh: '超上限 80', en: 'Over cap 80' } },
+  { zh: '帮我从西区食堂带份牛肉粉到8号楼，12:30前，6块', lab: { zh: '太远没人接', en: 'Too far: no taker' } },
 ];
 const DEFAULT_HELPERS = ['c02', 'c03', 'c04'];
 const REQ_STEPS = ['posted', 'matching', 'deal', 'picked_up', 'delivered', 'paid', 'rated'];
@@ -20,7 +20,7 @@ const RUN_STEPS = ['deal', 'heading_out', 'picked_up', 'on_the_way', 'arrived', 
 const NEXT_RUN = { deal: 'heading_out', heading_out: 'picked_up', picked_up: 'on_the_way', on_the_way: 'arrived', arrived: 'delivered' };
 const RUN_LABEL = { heading_out: { zh: '我出发了', en: 'I\'m heading out' }, picked_up: { zh: '取到了', en: 'Picked it up' }, on_the_way: { zh: '在路上了', en: 'On the way' }, arrived: { zh: '到楼下了', en: 'Arrived downstairs' }, delivered: { zh: '送到了', en: 'Delivered' } };
 const STAGE = () => S.meta?.stageNames || {};
-const KIND = { post: { zh: '发单 · 要冻结积分', en: 'Post · freezes points' }, take: { zh: '接单 · 要去见面', en: 'Take · you go meet' }, deal: { zh: '选人成交 · 花积分 + 见面', en: 'Deal · spend + meet' }, release: { zh: '付款', en: 'Pay' }, rate: { zh: '互评', en: 'Rate' } };
+const KIND = { post: { zh: '发单 · 先冻结跑腿费', en: 'Post · holds the fee' }, take: { zh: '接单 · 要去见面', en: 'Take · you go meet' }, deal: { zh: '选人成交 · 付钱 + 见面', en: 'Deal · pay + meet' }, release: { zh: '付款', en: 'Pay' }, rate: { zh: '互评', en: 'Rate' } };
 
 const sendIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const nm = (uid) => { const c = S.cm[uid]; return c ? T(c) : uid; };
@@ -55,21 +55,25 @@ function connect() {
   S.es = es;
   es.onmessage = (e) => {
     const ev = JSON.parse(e.data);
-    if (ev.kind === 'msg') onMsg(ev.msg);
+    if (ev.kind === 'msg') { if (!S.log.some((m) => m.id === ev.msg.id)) onMsg(ev.msg); }
     else if (ev.kind === 'refused') { S.refused.push(ev.refused); renderBus(); renderStrip(); }
     else if (ev.kind === 'order') { S.orders.set(ev.order.id, ev.order); S.clock = Math.max(S.clock, ev.order.clock || 0); renderOrder(); renderStrip(); schedulePhones(); }
     else if (ev.kind === 'humans') { S.humans = ev.humans; schedulePhones(); }
     else if (ev.kind === 'ledger') refreshAuditSoon();
     else if (ev.kind === 'roster') getJSON(`/api/world/${S.wid}/state`).then((st) => { S.cm = Object.fromEntries(st.classmates.map((c) => [c.id, c])); schedulePhones(); });
   };
-  let hasOpened = false;
-  es.onopen = () => { if (hasOpened) resyncState(); hasOpened = true; };
+  es.onopen = () => { resyncState(); };
   es.onerror = () => { $('.dot')?.classList.remove('live'); };
 }
 async function resyncState() {
   try {
     const st = await getJSON(`/api/world/${S.wid}/state`);
-    S.log = st.log; S.refused = st.refused; S.orders = new Map(st.orders.map((o) => [o.id, o])); S.humans = st.humans; S.clock = st.clock;
+    const ids = new Set(st.log.map((m) => m.id));
+    const extra = S.log.filter((m) => m.id && !ids.has(m.id));
+    S.log = st.log.concat(extra); S.refused = st.refused;
+    const orders = new Map(st.orders.map((o) => [o.id, o]));
+    for (const [id, o] of S.orders) { const srv = orders.get(id); if (!srv || (o.timeline?.length || 0) > (srv.timeline?.length || 0)) orders.set(id, o); }
+    S.orders = orders; S.humans = st.humans; S.clock = Math.max(S.clock, st.clock);
     $('.dot')?.classList.add('live');
     renderAll();
   } catch (error) {
@@ -144,6 +148,7 @@ function renderPhone(uid) {
   el.style.setProperty('--pc', uid === ME ? 'var(--acc)' : pc.color); el.style.setProperty('--pt', uid === ME ? 'var(--acc-soft)' : pc.tint);
   const human = S.humans.includes(uid);
   const chatEl = el.querySelector('.chat'); const keepBottom = !chatEl || chatEl.scrollTop + chatEl.clientHeight >= chatEl.scrollHeight - 40;
+  const hadFocus = uid === ME && (focusSay || document.activeElement?.id === 'sayBox');
   const draft = el.querySelector('textarea')?.value || '';
   const { msgs, answers, closed, latest } = promptsInfo(uid);
   const bubbles = [];
@@ -157,8 +162,8 @@ function renderPhone(uid) {
   const run = uid !== ME ? myRunThread(uid) : null;
   const nextStage = run && NEXT_RUN[run.stage];
   const bottom = uid === ME
-    ? `<div class="say"><textarea id="sayBox" rows="1" aria-label="${esc(L('跟你的豚豚说一句话', 'Tell your Tuntun'))}" placeholder="${esc(L('说一句：谁能帮我带份饭…', 'Say what you need…'))}">${esc(draft)}</textarea><button class="send" id="btnSend" aria-label="${esc(L('发给豚豚', 'Send to Tuntun'))}">${sendIcon}</button></div>
-       <div class="samples" id="samples">${SAMPLES.map((s, i) => `<button data-sample="${i}">${esc(T(s.lab))}</button>`).join('')}</div>`
+    ? `<div class="say"><textarea id="sayBox" rows="1" aria-label="${esc(L('跟你的豚豚说一句话', 'Tell your Tuntun'))}" placeholder="${esc(L('说一句：谁能帮我带份饭…', 'Say what you need…'))}">${esc(draft)}</textarea><button class="send" id="btnSend" type="button" aria-label="${esc(L('发给豚豚', 'Send to Tuntun'))}">${sendIcon}</button></div>
+       ${bubbles.length ? '' : `<div class="samples" id="samples">${SAMPLES.map((s, i) => `<button type="button" data-sample="${i}">${esc(T(s.lab))}</button>`).join('')}</div>`}`
     : nextStage && human
       ? `<button class="btn pri block" data-run="${uid}" data-thread="${run.thread}" data-stage="${nextStage}">${esc(T(RUN_LABEL[nextStage]))}</button>`
       : `<div class="rules-mini"><b>${esc(L('主人给豚豚的规则：', 'Owner\'s rules: '))}</b>${esc(rulesTxt)}</div>`;
@@ -167,18 +172,19 @@ function renderPhone(uid) {
     : `<div class="empty-chat">${mascotSvg(c.persona, { size: 72 })}${esc(L('还没收到任务卡。有人发单时，我会先按主人的规则筛，合适再问主人。', 'No task cards yet. When one comes, I screen it by my owner\'s rules and only then ask.'))}</div>`;
   el.innerHTML = `
     <div class="ph-top"><span class="av">${mascotSvg(c.persona, { size: 36, label: T(c) })}</span>
-      <div class="nm" title="${esc(`${uid === ME ? L(`我 · ${c.zh}`, `Me · ${c.en}`) : L(`${c.zh}的豚豚`, `${c.en}'s Tuntun`)} · ${place(c.building)} · ${T(S.meta.personas[c.persona])}`)}"><b>${esc(uid === ME ? L(`我 · ${c.zh}`, `Me · ${c.en}`) : L(`${c.zh}的豚豚`, `${c.en}'s Tuntun`))}</b><span>${esc(place(c.building))} · ${esc(T(S.meta.personas[c.persona]))} · ★${c.rating}</span></div>
+      <div class="nm" title="${esc(`${uid === ME ? L(`我 · ${c.zh}`, `Me · ${c.en}`) : L(`${c.zh}的豚豚`, `${c.en}'s Tuntun`)} · ${place(c.building)} · ${T(S.meta.personas[c.persona])}`)}"><b>${esc(uid === ME ? L(`我 · ${c.zh}`, `Me · ${c.en}`) : L(`${c.zh}的豚豚`, `${c.en}'s Tuntun`))}</b><span>${esc(place(c.building))} · ${esc(T(S.meta.personas[c.persona]))} · ${esc(L(`评分 ${c.rating}`, `Rating ${c.rating}`))}</span></div>
       <span class="who${human ? '' : ' auto'}" data-tip="${esc(human ? L('这部手机的问题等你来点（模拟这位同学本人）。', 'Questions on this phone wait for your tap (you play this classmate).') : L('这位同学由“模拟主人”按性格倾向作答，点击“更多选项”可切换。', 'This classmate is answered by a simulated owner based on their personality.'))}">${esc(human ? L('你来点', 'You tap') : L('自动作答', 'Auto'))}</span></div>
     <div class="prog" aria-hidden="true">${prog.steps.map((s, i) => `<i class="${i <= prog.i ? 'on' : ''}"></i>`).join('')}</div>
     <div class="prog-l"><span>${esc(L('进度', 'Progress'))}</span><b>${esc(prog.label)}</b></div>
     <div class="chat" id="chat-${uid}">${bubbles.length ? bubbles.join('') : empty}</div>
     <div class="ph-bot">${bottom}</div>`;
   const ch = el.querySelector('.chat'); if (keepBottom) ch.scrollTop = ch.scrollHeight;
+  if (hadFocus) { focusSay = false; el.querySelector('#sayBox')?.focus({ preventScroll: true }); }
 }
 function ruleSummary(c) {
   const r = c.rules; const cats = r.cats.map((x) => T({ food: { zh: '带饭', en: 'food' }, drink: { zh: '饮料', en: 'drinks' }, parcel: { zh: '快递', en: 'parcels' }, shop: { zh: '代买', en: 'mart' } }[x])).join(L('、', ', '));
-  return L(`最低 ${r.minFee} 积分 · 最多走 ${r.maxWalk} 分钟 · 每天 ≤${r.perDay} 单（今天 ${r.doneToday}）· 接：${cats} · 有空 ${r.free.map((f) => f.join('–')).join('、')}${c.online ? '' : ' · 不在线'}`,
-    `min ${r.minFee} pts · walk ≤${r.maxWalk} min · ≤${r.perDay}/day (today ${r.doneToday}) · takes: ${cats} · free ${r.free.map((f) => f.join('–')).join(', ')}${c.online ? '' : ' · offline'}`);
+  return L(`最低 ¥${r.minFee} · 最多走 ${r.maxWalk} 分钟 · 每天 ≤${r.perDay} 单（今天 ${r.doneToday}）· 接：${cats} · 有空 ${r.free.map((f) => f.join('–')).join('、')}${c.online ? '' : ' · 不在线'}`,
+    `min ¥${r.minFee} · walk ≤${r.maxWalk} min · ≤${r.perDay}/day (today ${r.doneToday}) · takes: ${cats} · free ${r.free.map((f) => f.join('–')).join(', ')}${c.online ? '' : ' · offline'}`);
 }
 function progressOf(uid) {
   if (uid === ME) {
@@ -202,7 +208,7 @@ function progressOf(uid) {
 function termsBlock(t) {
   if (!t) return '';
   const row = (k, v, tip) => `<dt>${esc(k)}</dt><dd${tip ? ` data-tip="${esc(tip)}"` : ''}>${esc(v)}</dd>`;
-  return `<dl class="terms">${row(L('要什么', 'What'), t.what)}${row(L('从', 'From'), place(t.pickup))}${row(L('送到', 'To'), `${place(t.dropoff)}${lang() === 'en' ? '' : t.spot}`)}${row(L('几点前', 'By'), hmIso(t.deliver_by))}${t.meet_time ? row(L('见面', 'Meet'), hmIso(t.meet_time), L('对方豚豚按“走到取货点 + 排队 + 走到送达点 + 1 分钟交接 + 3 分钟余量”算的，向上取整到 5 分钟。', 'Their Tuntun\'s estimate: walk to pickup + queue + walk to drop-off + 1 min handover + 3 min buffer, rounded up to 5 min.')) : ''}${row(L('跑腿费', 'Fee'), L(`${t.fee} 积分（虚拟）`, `${t.fee} pts (virtual)`), L('虚拟积分，不是钱；单笔上限 50。', 'Virtual points, not money; cap 50 per errand.'))}</dl>`;
+  return `<dl class="terms">${row(L('要什么', 'What'), t.what)}${row(L('从', 'From'), place(t.pickup))}${row(L('送到', 'To'), `${place(t.dropoff)}${lang() === 'en' ? '' : t.spot}`)}${row(L('几点前', 'By'), hmIso(t.deliver_by))}${t.meet_time ? row(L('见面', 'Meet'), hmIso(t.meet_time), L('对方豚豚按“走到取货点 + 排队 + 走到送达点 + 1 分钟交接 + 3 分钟余量”算的，向上取整到 5 分钟。', 'Their Tuntun\'s estimate: walk to pickup + queue + walk to drop-off + 1 min handover + 3 min buffer, rounded up to 5 min.')) : ''}${row(L('跑腿费', 'Fee'), `¥${t.fee}`, L('从豚豚钱包的演示余额付，不扣真钱；单笔上限 ¥50。', 'Paid from the demo wallet, no real money; cap ¥50 per errand.'))}</dl>`;
 }
 function askCard(uid, m, ans, stale) {
   const b = m.body; const human = S.humans.includes(uid);
@@ -224,7 +230,7 @@ function renderOrder() {
   const name = STAGE()[o.stage] || { zh: o.stage, en: o.stage };
   stEl.textContent = T(name); stEl.className = `st ${o.stage === 'rated' ? 'ok' : o.stage === 'cancelled' ? 'no' : 'acc'}`;
   const t = o.terms; const p = o.parsed || {}; const src = p.src || {};
-  const feeTip = src.fee === 'suggested' ? L(`没说给多少，豚豚按公式建议：基础 ${S.meta.rules.fee.base} + 每走 1 分钟 ${S.meta.rules.fee.perMin} 积分 × ${p.suggest?.minutes} 分钟（取货点到送达点 + 4 分钟平均来回，假设）= ${p.suggest?.raw}，四舍五入为 ${t.fee}，范围 ${S.meta.rules.fee.min}–${S.meta.rules.fee.max}。`, `No fee given; suggested by formula: base ${S.meta.rules.fee.base} + ${S.meta.rules.fee.perMin} per walking minute × ${p.suggest?.minutes} min (pickup→drop-off + 4 min average approach, an assumption) = ${p.suggest?.raw}, rounded to ${t.fee}, kept within ${S.meta.rules.fee.min}–${S.meta.rules.fee.max}.`)
+  const feeTip = src.fee === 'suggested' ? L(`没说给多少，豚豚按公式建议：基础 ¥${S.meta.rules.fee.base} + 每走 1 分钟 ¥${S.meta.rules.fee.perMin} × ${p.suggest?.minutes} 分钟（取货点到送达点 + 4 分钟平均来回，假设）= ¥${p.suggest?.raw}，四舍五入为 ¥${t.fee}，范围 ¥${S.meta.rules.fee.min}–¥${S.meta.rules.fee.max}。`, `No fee given; suggested by formula: base ¥${S.meta.rules.fee.base} + ¥${S.meta.rules.fee.perMin} per walking minute × ${p.suggest?.minutes} min (pickup→drop-off + 4 min average approach, an assumption) = ¥${p.suggest?.raw}, rounded to ¥${t.fee}, kept within ¥${S.meta.rules.fee.min}–¥${S.meta.rules.fee.max}.`)
     : p.overCap ? L(`你说的 ${p.askedFee} 超过单笔上限 ${S.meta.rules.cap}，按 ${S.meta.rules.cap} 发（#13 担保账本也会拒绝超上限的冻结）。`, `You said ${p.askedFee}, over the ${S.meta.rules.cap} cap; posted at ${S.meta.rules.cap} (the #13 escrow also refuses over-cap freezes).`) : L('你在这句话里说的跑腿费。', 'The fee from your own sentence.');
   const dlTip = src.deadline === 'said' || src.deadline === 'understood' ? L(`从你的话里读到：${p.deadlineHow?.zh || ''}`, `Read from your words: ${p.deadlineHow?.en || ''}`) : src.deadline === 'adjusted' ? L('你给的时间太赶或太远，按“最快能送到的时间”调整过。', 'Your time was too tight or too far ahead, so it was adjusted.') : L('没说几点，默认 45 分钟内（假设：带饭一般等不了一小时）。', 'No time given; default 45 min (assumption: people rarely wait an hour for food).');
   const field = (k, v, s, tip) => `<div class="field"><div class="k">${esc(k)}${srcTag(s)}</div><div class="v"${tip ? ` data-tip="${esc(tip)}"` : ''}>${esc(v)}</div></div>`;
@@ -233,7 +239,7 @@ function renderOrder() {
     const why = x.screen && x.status !== 'chosen' && x.status !== 'offered' && x.status !== 'countered' ? T(x.screen.why) : x.status === 'declined' ? L('主人看了说这次不接', 'Owner looked and said no this time') : '';
     return `<div class="who-row">${mascotSvg(c?.persona, { size: 28 })}<div><b>${esc(nm(x.uid))}</b> <span class="r">${esc(place(c?.building))}${x.screen ? ` · ${esc(L(`顺路 ${x.screen.detour} 分钟`, `${x.screen.detour} min walk`))}` : ''}</span>${why ? `<div class="r">${esc(why)}</div>` : ''}</div><span class="st ${cls}">${esc(T(lab))}</span></div>`;
   }).join('');
-  const money = (o.escrow || []).map((e) => `<span class="st ${e.op === 'release' ? 'ok' : e.op === 'refund' ? 'no' : 'wait'}" data-tip="${esc(L('担保账本 #13 里的一笔：freeze 冻结 / refund 退回 / release 放款给跑腿人。', 'One line in the #13 escrow ledger: freeze / refund / release to the runner.'))}">${esc({ freeze: L('冻结', 'Freeze'), refund: L('退回', 'Refund'), release: L('付给跑腿人', 'Paid to runner') }[e.op])} ${e.pts} · ${esc(e.ref)}</span>`).join('');
+  const money = (o.escrow || []).map((e) => `<span class="st ${e.op === 'release' ? 'ok' : e.op === 'refund' ? 'no' : 'wait'}" data-tip="${esc(L('担保账本 #13 里的一笔：freeze 冻结 / refund 退回 / release 放款给跑腿人。', 'One line in the #13 escrow ledger: freeze / refund / release to the runner.'))}">${esc({ freeze: L('冻结', 'Freeze'), refund: L('退回', 'Refund'), release: L('付给跑腿人', 'Paid to runner') }[e.op])} ¥${e.pts} · ${esc(e.ref)}</span>`).join('');
   const notes = (p.notes || []).map((n) => `<li>${esc(T(n))}</li>`).join('');
   const llm = p.llm?.canonical ? `<p class="hint" style="margin-top:8px">${esc(L(`AI 把这句话听成：“${p.llm.canonical}”；数字只用你原话里有的，字段仍由规则代码定。`, `AI read it as: "${p.llm.canonical}"; only numbers from your own words are kept, and the fields are still set by rule code.`))}</p>` : '';
   const filtered = (o.contacted || []).filter((x) => x.status === 'filtered').length;
@@ -244,7 +250,7 @@ function renderOrder() {
       ${field(L('从哪取', 'From'), place(t.pickup), src.pickup)}
       ${field(L('送到哪', 'To'), `${place(t.dropoff)} ${t.spot}`, src.dropoff)}
       ${field(L('几点前', 'By'), hmIso(t.deliver_by), src.deadline, dlTip)}
-      ${field(L('跑腿费', 'Errand fee'), L(`${t.fee} 积分`, `${t.fee} pts`), p.overCap ? 'adjusted' : src.fee, feeTip)}
+      ${field(L('跑腿费', 'Errand fee'), `¥${t.fee}`, p.overCap ? 'adjusted' : src.fee, feeTip)}
       ${field(L('担保', 'Escrow'), o.escrow?.length ? o.escrow.at(-1).ref : L('还没冻结', 'Not frozen yet'), null, L('跑腿费先冻结在 #13 的担保账户里，主人确认收到才付给跑腿人；没人接就原路退回。', 'The fee is frozen in a #13 escrow account and only paid after the owner confirms; refunded if nobody takes it.'))}
     </div>
     ${notes ? `<ul class="hint" style="margin:8px 0 0;padding-left:20px">${notes}</ul>` : ''}
@@ -261,18 +267,18 @@ function summary(m) {
     case 'chat': return T(b.say);
     case 'confirm_request': return `${T(KIND[b.kind])}`;
     case 'owner_confirm': return `${b.kind} → ${b.decision}${b.stars ? ` ${b.stars}★` : ''}`;
-    case 'task_card': return L(`${b.task.what} · ${b.task.fee} 积分 · ${hmIso(b.task.deliver_by)}前`, `${b.task.what} · ${b.task.fee} pts · by ${hmIso(b.task.deliver_by)}`);
+    case 'task_card': return L(`${b.task.what} · ¥${b.task.fee} · ${hmIso(b.task.deliver_by)}前`, `${b.task.what} · ¥${b.task.fee} · by ${hmIso(b.task.deliver_by)}`);
     case 'ack': return L('规则筛过，在问主人', 'passed rules, asking owner');
     case 'offer': return L(`愿意接 · ${hmIso(b.terms.meet_time)} 到`, `will do · ${hmIso(b.terms.meet_time)}`);
-    case 'counter': return L(`加价到 ${b.terms.fee} 积分`, `counter ${b.terms.fee} pts`);
+    case 'counter': return L(`加价到 ¥${b.terms.fee}`, `counter ¥${b.terms.fee}`);
     case 'reject': return `${b.reason}${b.why ? ` · ${T(b.why)}` : ''}`;
-    case 'accept': return L(`选中 · ${b.terms.fee} 积分`, `chosen · ${b.terms.fee} pts`);
+    case 'accept': return L(`选中 · ¥${b.terms.fee}`, `chosen · ¥${b.terms.fee}`);
     case 'confirm': return L('条件指纹一致，成交', 'fingerprint matches, deal');
     case 'status': return b.stage;
     case 'deliver': return b.spot;
-    case 'receipt': return L(`已付 ${b.paid_pts} 积分`, `paid ${b.paid_pts} pts`);
+    case 'receipt': return L(`已付 ¥${b.paid_pts}`, `paid ¥${b.paid_pts}`);
     case 'rate': return `${b.stars}★`;
-    case 'cancel': return `${b.reason}${b.refund_pts ? ` · ${L('退回', 'refund')} ${b.refund_pts}` : ''}`;
+    case 'cancel': return `${b.reason}${b.refund_pts ? ` · ${L('退回', 'refund')} ¥${b.refund_pts}` : ''}`;
     default: return '';
   }
 }
@@ -311,8 +317,9 @@ function openMsg(id) {
 }
 
 function renderStrip() {
-  $('#clock').textContent = hm(S.clock || S.meta.clockStart);
-  $('#nMsg').textContent = S.log.length; $('#nRef').textContent = S.refused.length;
+  const clock = $('#clock'); if (clock) clock.textContent = hm(S.clock || S.meta.clockStart);
+  if ($('#nMsg')) $('#nMsg').textContent = S.log.length;
+  if ($('#nRef')) $('#nRef').textContent = S.refused.length;
 }
 let auditT = null;
 function refreshAuditSoon() { clearTimeout(auditT); auditT = setTimeout(refreshAudit, 700); }
@@ -320,22 +327,26 @@ async function refreshAudit() {
   try {
     const [a, l] = await Promise.all([getJSON(`/api/world/${S.wid}/audit`), getJSON(`/api/world/${S.wid}/ledger`)]);
     S.audit = a; S.ledger = l;
-    $('#nConsent').textContent = `${a.consent.ok}/${a.consent.total}`;
-    $('#chipConsent').className = `chip ${a.consent.ok === a.consent.total ? 'ok' : 'bad'}`;
-    $('#ledgerOk').textContent = l.reconcile.ok ? '✓' : '✗';
-    $('#chipLedger').className = `chip ${l.reconcile.ok ? 'ok' : 'bad'}`;
+    if ($('#nConsent')) {
+      $('#nConsent').textContent = `${a.consent.ok}/${a.consent.total}`;
+      $('#chipConsent').className = `chip ${a.consent.ok === a.consent.total ? 'ok' : 'bad'}`;
+    }
+    if ($('#ledgerOk')) {
+      $('#ledgerOk').textContent = l.reconcile.ok ? '✓' : '✗';
+      $('#chipLedger').className = `chip ${l.reconcile.ok ? 'ok' : 'bad'}`;
+    }
   } catch {
-    $('#nConsent').textContent = '—';
-    $('#ledgerOk').textContent = '—';
+    if ($('#nConsent')) $('#nConsent').textContent = '—';
+    if ($('#ledgerOk')) $('#ledgerOk').textContent = '—';
   }
 }
 function openLedger() {
   const l = S.ledger; if (!l) return;
-  const rows = l.entries.slice(-40).reverse().map((e) => `<tr><td class="n">${e.seq}</td><td>${esc(e.type)}</td><td>${esc(e.credit)} → ${esc(e.debit)}</td><td class="n">${(e.amount / 100).toFixed(0)}</td><td>${esc(e.orderId || '')}</td></tr>`).join('');
+  const rows = l.entries.slice(-40).reverse().map((e) => `<tr><td class="n">${e.seq}</td><td>${esc(e.type)}</td><td>${esc(e.credit)} → ${esc(e.debit)}</td><td class="n">¥${(e.amount / 100).toFixed(0)}</td><td>${esc(e.orderId || '')}</td></tr>`).join('');
   sheet(`<h2>${esc(L('担保账本（#13 复用）', 'Escrow ledger (reused from #13)'))}</h2>
-    <p class="hint">${esc(L('复式记账：每一笔从一个账户（贷方）转到另一个账户（借方）。开学每人发 100 虚拟积分，所以前 24 条是发放。', 'Double entry: each line moves points from one account (credit) to another (debit). Everyone starts with 100 virtual points, so the first 24 lines are grants.'))}</p>
+    <p class="hint">${esc(L('复式记账：每一笔从一个账户（贷方）转到另一个账户（借方）。开学每人发 ¥100 演示余额（不扣真钱），所以前 24 条是发放。', 'Double entry: each line moves money from one account (credit) to another (debit). Everyone starts with a ¥100 demo balance (no real money), so the first 24 lines are grants.'))}</p>
     <div class="checks">${l.reconcile.checks.map((c) => `<span class="st ${c.ok ? 'ok' : 'bad'}">${c.ok ? '✓' : '✗'} ${esc(T(c))}</span>`).join('')}</div>
-    <div class="tablewrap"><table class="t"><thead><tr><th class="n">#</th><th>${esc(L('类型', 'Type'))}</th><th>${esc(L('从 → 到', 'From → to'))}</th><th class="n">${esc(L('积分', 'Pts'))}</th><th>${esc(L('担保单', 'Escrow'))}</th></tr></thead><tbody>${rows}</tbody></table></div>`, { wide: true });
+    <div class="tablewrap"><table class="t"><thead><tr><th class="n">#</th><th>${esc(L('类型', 'Type'))}</th><th>${esc(L('从 → 到', 'From → to'))}</th><th class="n">${esc(L('金额', 'Amount'))}</th><th>${esc(L('担保单', 'Escrow'))}</th></tr></thead><tbody>${rows}</tbody></table></div>`, { wide: true });
 }
 function openConsent() {
   const a = S.audit; if (!a) return;
@@ -346,7 +357,7 @@ function openConsent() {
 
 async function say(text) {
   text = String(text || '').trim(); if (!text) { toast(L('先说一句话', 'Type something first'), true); return; }
-  try { await postJSON(`/api/world/${S.wid}/say`, { uid: ME, text }); const b = $('#sayBox'); if (b) b.value = ''; }
+  try { await postJSON(`/api/world/${S.wid}/say`, { uid: ME, text }); focusSay = true; const b = $('#sayBox'); if (b) { b.value = ''; b.focus({ preventScroll: true }); } }
   catch (e) { if (e.status === 404) { toast(L('演示世界过期了，已重新开始', 'Demo world expired; started a new one'), true); await loadWorld(true); } else toast(errMsg(e), true); }
 }
 async function answer(uid, promptId, opt) {
@@ -369,13 +380,17 @@ function wire() {
   });
   document.addEventListener('keydown', (e) => { if (e.target.id === 'sayBox' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#btnSend')?.click(); } });
   $('#phones').addEventListener('scroll', () => { const box = $('#phones'); const i = Math.round(box.scrollLeft / (box.clientWidth || 1)); const u = phoneUids()[i]; if (u && u !== S.tab) { S.tab = u; renderTabs(phoneUids()); } }, { passive: true });
-  $('#chipBus').onclick = () => { $('#busCard').scrollIntoView({ behavior: 'smooth' }); };
-  $('#chipLedger').onclick = openLedger;
-  $('#chipConsent').onclick = openConsent;
-  $('#btnReset').onclick = (e) => busy(e.currentTarget, async () => { S.autoplay = false; const r = await postJSON(`/api/world/${S.wid}/reset`); S.wid = r.wid; storeSet('wid11', S.wid); lastUids = ''; await loadWorld(); toast(L('已重新开始：新的同学世界、新的账本', 'Started over: fresh classmates and ledger')); });
+  $('#chipBus')?.addEventListener('click', () => { $('#busCard')?.scrollIntoView({ behavior: 'smooth' }); });
+  $('#chipLedger')?.addEventListener('click', openLedger);
+  $('#chipConsent')?.addEventListener('click', openConsent);
+  $('#btnReset').onclick = (e) => busy(e.currentTarget, async () => {
+    const ok = await confirmDialog({ title: L('重新开始？', 'Start over?'), body: L('当前这一单和账本会清掉。', 'This errand and the ledger will be cleared.'), ok: L('重新开始', 'Start over'), danger: true });
+    if (!ok) return;
+    S.autoplay = false; const r = await postJSON(`/api/world/${S.wid}/reset`); S.wid = r.wid; storeSet('wid11', S.wid); lastUids = ''; await loadWorld(); toast(L('已重新开始', 'Started over'));
+  });
   $('#optAuto').onchange = async (e) => { S.auto = e.target.checked; await postJSON(`/api/world/${S.wid}/feature`, { auto: S.auto }); toast(S.auto ? L('之后的新单：同学们会自己回答', 'From the next errand, classmates answer by themselves') : L('之后的新单：前 3 位同学等你来点', 'From the next errand, the first 3 classmates wait for your tap')); };
   $('#btnAutoplay').onclick = () => autoplay();
-  $('#btnAsk').onclick = () => say(L('到哪了？', '到哪了？'));
+  $('#btnAsk')?.addEventListener('click', () => say('到哪了？'));
 }
 
 export async function autoplay({ text = SAMPLES[0].zh, declineSecond = true, onDone } = {}) {

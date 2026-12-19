@@ -25,7 +25,7 @@ export function randomRequest(r, nowMin, home) {
   const rel = pickR(r, [30, 40, 45, 60, 90]);
   const dl = Math.ceil((nowMin + rel) / 30) * 30;
   const P = PLACES[pickup].alias[0], Dn = PLACES[drop].alias[r() < 0.5 ? 0 : Math.min(1, PLACES[drop].alias.length - 1)];
-  const feeTxt = fee == null ? '' : pickR(r, [`跑腿费${fee}积分`, `给${fee}积分`, `${fee}个积分`, `给${fee}块`]);
+  const feeTxt = fee == null ? '' : pickR(r, [`跑腿费${fee}块`, `给${fee}块`, `${fee}块钱`, `给${fee}元`]);
   const timeTxt = r() < 0.5 ? `${hhmm(dl)}前` : `${cnHour(dl)}之前`;
   const forms = cat === 'parcel'
     ? [`帮我去${P}拿个快递，送到${Dn}，${timeTxt}，${feeTxt}`, `谁能帮我取个快递 从${P}送到${Dn} ${timeTxt} ${feeTxt}`]
@@ -131,7 +131,7 @@ export async function adversarial({ transportFor = null } = {}) {
 
   {
     const w = mk(); w.adversary.o_adv1decline = { declinePost: true };
-    await w.ownerSay('c01', '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5积分', 'o_adv1decline');
+    await w.ownerSay('c01', '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5块', 'o_adv1decline');
     const o = await until(w, 'o_adv1decline');
     const cards = w.log.filter((m) => m.thread === 'o_adv1decline' && m.type === 'task_card').length;
     out.push({ id: 'owner_declines_post', zh: '主人不同意发出', en: 'Owner declines to post', pass: o.stage === 'cancelled' && cards === 0 && w.escrow.st.entries.length === w.baseEntries && w.reconcile().ok, detail: { stage: o.stage, taskCards: cards, ledgerEntries: w.escrow.st.entries.length - w.baseEntries } });
@@ -139,14 +139,14 @@ export async function adversarial({ transportFor = null } = {}) {
   {
     const w = mk(); w.adversary.o_adv2nobody = { nobody: true };
     const before = w.escrow.balance('wallet:c01');
-    await w.ownerSay('c01', '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5积分', 'o_adv2nobody');
+    await w.ownerSay('c01', '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5块', 'o_adv2nobody');
     const o = await until(w, 'o_adv2nobody');
     out.push({ id: 'nobody_accepts', zh: '没人接 → 全额退款', en: 'Nobody accepts → full refund', pass: o.outcome === 'no_taker' && w.escrow.balance('wallet:c01') === before && w.reconcile().ok, detail: { outcome: o.outcome, ledger: ledgerLines(w, 'o_adv2nobody'), balanceBefore: before / 100, balanceAfter: w.escrow.balance('wallet:c01') / 100 } });
   }
   {
     const w = mk(); w.adversary.o_adv3cancel = { nobody: true };
     w.humans = new Set(['c02', 'c03', 'c04']);
-    await w.ownerSay('c01', '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5积分', 'o_adv3cancel');
+    await w.ownerSay('c01', '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5块', 'o_adv3cancel');
     for (let i = 0; i < 200 && !(w.order('o_adv3cancel')?.contacted.some((x) => x.status === 'asking')); i++) await new Promise((r) => setTimeout(r, 5));
     await w.ownerSay('c01', '算了不要了', 'o_adv3cancel');
     const o = await until(w, 'o_adv3cancel');
@@ -155,7 +155,7 @@ export async function adversarial({ transportFor = null } = {}) {
   }
   {
     const w = mk();
-    await w.ownerSay('c01', '谁能帮我从东区食堂带两份饭到3号楼，12:30前，给80积分', 'o_adv4cap');
+    await w.ownerSay('c01', '谁能帮我从东区食堂带两份饭到3号楼，12:30前，给80块', 'o_adv4cap');
     const o = await until(w, 'o_adv4cap');
     const card = w.log.find((m) => m.thread === 'o_adv4cap' && m.type === 'task_card');
     out.push({ id: 'over_cap_sentence', zh: '一句话里出价 80（超上限）', en: 'Sentence offers 80 (over cap)', pass: card?.body.task.fee === CAP_PTS && o.parsed.overCap === true && w.reconcile().ok, detail: { cardFee: card?.body.task.fee, cap: CAP_PTS } });
@@ -164,11 +164,11 @@ export async function adversarial({ transportFor = null } = {}) {
     const forged = sign(envelope({ type: 'task_card', from: 'tt:evil', to: 'tt:c02', thread: 'o_adv4cap', body: { ...card.body, task: { ...t, requester: 'tt:evil' }, terms_hash: termsHash({ ...t, requester: 'tt:evil' }) } }), k.privateKey);
     const r1 = w.accept(forged);
     let e2 = null; try { w.escrow.act({ type: 'create', actor: 'c05', title: 'x', amount: '80' }); } catch (e) { e2 = e.code; }
-    out.push({ id: 'over_cap_forged', zh: '伪造 80 积分的消息 / 直接冻结 80', en: 'Forged 80-pt card / direct 80-pt freeze', pass: r1.code === 'SCHEMA' && e2 === 'E_LIMIT_ORDER', detail: { bus: `${r1.code}: ${r1.detail}`, ledger: e2 } });
+    out.push({ id: 'over_cap_forged', zh: '伪造 ¥80 的消息 / 直接冻结 ¥80', en: 'Forged ¥80 card / direct 80-pt freeze', pass: r1.code === 'SCHEMA' && e2 === 'E_LIMIT_ORDER', detail: { bus: `${r1.code}: ${r1.detail}`, ledger: e2 } });
   }
   {
     const w = mk();
-    await w.ownerSay('c01', '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5积分', 'o_adv5bad');
+    await w.ownerSay('c01', '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5块', 'o_adv5bad');
     const o = await until(w, 'o_adv5bad');
     const good = w.log.find((m) => m.thread === 'o_adv5bad' && m.type === 'offer') || w.log.find((m) => m.type === 'task_card');
     const k = w.keys.get(good.from);
@@ -195,7 +195,7 @@ export async function adversarial({ transportFor = null } = {}) {
   {
     const w = mk();
     let code = null; try { w.spend('freeze', { uid: 'c01', thread: 'o_adv6x', consent: 'm_fake', kind: 'post', cmd: { type: 'create', actor: 'c01', title: 'x', amount: '5' } }); } catch (e) { code = e.code; }
-    out.push({ id: 'escrow_without_consent', zh: '没有主人签名就想冻结积分', en: 'Freeze without the owner\'s signature', pass: code === 'CONSENT_MISSING' && w.escrow.st.entries.length === w.baseEntries, detail: { code } });
+    out.push({ id: 'escrow_without_consent', zh: '没有主人签名就想冻结跑腿费', en: 'Freeze without the owner\'s signature', pass: code === 'CONSENT_MISSING' && w.escrow.st.entries.length === w.baseEntries, detail: { code } });
   }
   return out;
 }

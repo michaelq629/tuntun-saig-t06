@@ -89,7 +89,7 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 50,
-          "description": "虚拟积分，整数，单笔上限 50 / virtual points, integer, cap 50"
+          "description": "金额，单位元（¥），整数，单笔上限 ¥50；从豚豚钱包的演示余额付，不扣真钱 / amount in yuan (¥), integer, cap ¥50; paid from the demo wallet, no real money"
         },
         "escrow_ref": {
           "type": "string",

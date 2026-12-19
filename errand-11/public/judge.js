@@ -21,7 +21,7 @@ const STEPS = [
 ];
 
 function open(reopen) {
-  const s = sheet(`<h2>${esc(L('评审演示', 'Judge demo'))}</h2>
+  const s = sheet(`<h2>${esc(L('验收清单', 'Acceptance checklist'))}</h2>
     <p class="hint">${esc(L('按 #11 的验收标准逐条现场证明。数字都是刚刚测出来的，不是写死的。', 'Proves each #11 rubric line live. Every number is measured just now, not typed in.'))}</p>
     <div id="jReport" class="hint" style="margin-top:8px"></div>
     <div class="steps">${STEPS.map((x) => `<div class="step" id="${x.id}"><div class="h"><b>${esc(T(x))}</b><span class="pts">${x.pts} ${esc(L('分', 'pts'))}</span></div><p>${esc(L(x.dz, x.de))}</p><div class="acts">${x.acts.map(([k, zh, en], i) => `<button class="btn${i === 0 ? ' pri' : ''}" data-j="${k}">${esc(L(zh, en))}</button>`).join('')}</div><div class="res" id="r-${x.id}">${reopen?.[x.id] || ''}</div></div>`).join('')}</div>`, { wide: true });

@@ -11,17 +11,13 @@
 <header class="top">
   <a class="brand" href="/"><span class="logo" id="logo"></span><span data-en="Tuntun Errands">豚豚帮我带饭</span><small data-en="Protocol">协议文档</small></a>
   <nav>
-    <a class="pill hide-s" href="/" data-en="Demo">演示</a>
-    <a class="pill cur hide-s" href="/protocol" data-en="Protocol">协议文档</a>
-    <a class="pill hide-s" href="/admin" data-en="Admin">管理后台</a>
-    <a class="pill hide-s" href="/guide" data-en="Write-up">说明</a>
-    <button class="pill" id="btnLang">EN</button>
+    <button class="pill" id="btnLang" type="button">EN</button>
   </nav>
 </header>
 <div class="wrap doc">
   <div class="read">
     <h1 data-en="Tuntun A2A protocol <span class='muted'>tuntun-a2a/1.0</span>">豚豚 A2A 协议 <span class="muted">tuntun-a2a/1.0</span></h1>
-    <p class="hint" style="margin-top:8px" data-en="How one Tuntun asks other Tuntuns to run an errand: JSON messages over HTTP, each one signed, schema-checked and, for anything that spends points or arranges a meeting, backed by the owner's signed yes. Inspired by the open A2A protocol (agent cards, tasks with an input-required state, SSE streaming). This page is generated from the same schema file the bus enforces.">一只豚豚怎么请别的豚豚帮忙跑腿：走 HTTP 的 JSON 消息，每条都签名、按 Schema 校验；凡是花积分、约见面的消息，都必须带着主人签名的“同意”。参考了开放的 A2A 协议（agent card、任务的 input-required 状态、SSE 推送）。本页由总线实际执行的同一份 Schema 生成。</p>
+    <p class="hint" style="margin-top:8px" data-en="How one Tuntun asks other Tuntuns to run an errand: JSON messages over HTTP, each one signed, schema-checked and, for anything that spends money or arranges a meeting, backed by the owner's signed yes. Inspired by the open A2A protocol (agent cards, tasks with an input-required state, SSE streaming). This page is generated from the same schema file the bus enforces.">一只豚豚怎么请别的豚豚帮忙跑腿：走 HTTP 的 JSON 消息，每条都签名、按 Schema 校验；凡是花钱、约见面的消息，都必须带着主人签名的“同意”。参考了开放的 A2A 协议（agent card、任务的 input-required 状态、SSE 推送）。本页由总线实际执行的同一份 Schema 生成。</p>
     <div class="card" style="margin-top:24px">
       <h3 data-en="Downloads">下载</h3>
       <p class="small" style="margin-top:8px"><a href="/PROTOCOL.md">PROTOCOL.md</a> · <a href="/a2a/v1/schemas">/a2a/v1/schemas</a> <span data-en="(all schemas, JSON)">（全部 Schema，JSON）</span> · <a href="/.well-known/agent.json">/.well-known/agent.json</a> · <a href="/a2a/v1/example">/a2a/v1/example</a> <span data-en="(the full transcript below)">（下面那份完整记录）</span></p>
@@ -34,7 +30,7 @@
       <li data-en="<b>Listen</b>: open <code>GET /a2a/v1/worlds/{world}/agents/{id}/inbox?token=…</code> (Server-Sent Events). Messages for <code>tt:{id}</code> and <code>owner:{id}</code> arrive here.">收消息：打开 <code>GET /a2a/v1/worlds/{world}/agents/{id}/inbox?token=…</code>（SSE）。发给 <code>tt:{id}</code> 和 <code>owner:{id}</code> 的消息都从这里来。</li>
       <li data-en="<b>Send</b>: sign each message and <code>POST /a2a/v1/worlds/{world}/messages</code>. <code>202</code> = delivered; anything else comes back with an error code (table below).">发消息：每条签名后 <code>POST /a2a/v1/worlds/{world}/messages</code>。<code>202</code> = 已投递；否则返回错误码（见下表）。</li>
     </ol>
-    <p class="hint" data-en="A complete working example lives in the repo: <code>examples/external-agent.mjs</code> (Node, standard library only). The judge panel on the demo page also runs one inside your browser.">完整可运行的例子在仓库里：<code>examples/external-agent.mjs</code>（Node，只用标准库）。演示页的“评审演示”还能在你的浏览器里现场跑一只。</p>
+    <p class="hint" data-en="A complete working example lives in the repo: <code>examples/external-agent.mjs</code> (Node, standard library only). The acceptance checklist in the home footer can run one in the browser.">完整可运行的例子在仓库里：<code>examples/external-agent.mjs</code>（Node，只用标准库）。首页页脚的验收清单可以在浏览器里现场跑一只。</p>
     <pre class="json" id="curl"></pre>
 
     <h2 id="envelope" data-en="Envelope (every message)">信封（每条消息都有）</h2>
@@ -49,7 +45,7 @@
     </ul>
 
     <h2 id="consent" data-en="Owner consent (the rule that matters most)">主人授权（最重要的一条规则）</h2>
-    <p data-en="Five messages spend points or commit someone to a meeting. Each must carry <code>consent_ref</code> = the id of an <code>owner_confirm</code> already on the bus that is from <b>the same owner</b>, for <b>the same thread</b>, of <b>the right kind</b>, with <code>decision: &quot;yes&quot;</code> and <b>the same terms_hash</b>. Otherwise the bus answers <code>CONSENT_MISSING</code> and nobody receives it. The escrow ledger checks the same signature again before any points move.">有 5 种消息会花积分或让人去见面。它们都必须带 <code>consent_ref</code>，指向总线上已有的一条 <code>owner_confirm</code>：<b>同一个主人</b>、<b>同一张单</b>、<b>对应的决定类型</b>、<code>decision: "yes"</code>、<b>条件指纹一致</b>。否则总线回 <code>CONSENT_MISSING</code>，谁也收不到。担保账本在动积分前还会再查一次同一个签名。</p>
+    <p data-en="Five messages spend money or commit someone to a meeting. Each must carry <code>consent_ref</code> = the id of an <code>owner_confirm</code> already on the bus that is from <b>the same owner</b>, for <b>the same thread</b>, of <b>the right kind</b>, with <code>decision: &quot;yes&quot;</code> and <b>the same terms_hash</b>. Otherwise the bus answers <code>CONSENT_MISSING</code> and nobody receives it. The escrow ledger checks the same signature again before any money moves.">有 5 种消息会花钱或让人去见面。它们都必须带 <code>consent_ref</code>，指向总线上已有的一条 <code>owner_confirm</code>：<b>同一个主人</b>、<b>同一张单</b>、<b>对应的决定类型</b>、<code>decision: "yes"</code>、<b>条件指纹一致</b>。否则总线回 <code>CONSENT_MISSING</code>，谁也收不到。担保账本在动钱前还会再查一次同一个签名。</p>
     <div class="tablewrap"><table class="t" id="consentTable"></table></div>
 
     <h2 id="flow" data-en="One errand, step by step">一单的完整流程</h2>
@@ -70,11 +66,17 @@
 
     <h2 id="try" data-en="Try the validator">试试校验器</h2>
     <p class="hint" data-en="Paste one message (for example, copy one from the transcript above and change a field). The bus's own validator answers.">粘贴一条消息（比如从上面复制一条再改个字段），用总线同一个校验器检查。</p>
-    <textarea id="valIn" rows="8" style="width:100%;margin-top:12px;border-radius:10px;border:1px solid var(--line2);padding:12px;font:14px/1.5 var(--mono)" aria-label="message JSON"></textarea>
+    <textarea id="valIn" rows="8" style="width:100%;margin-top:12px;border-radius:10px;border:1px solid var(--line2);padding:12px;font:14px/1.5 var(--mono)" data-al-en="Message JSON" aria-label="消息 JSON"></textarea>
     <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn pri" id="valBtn" data-en="Validate this message">校验这条消息</button><button class="btn" id="valSample" data-en="Load a sample">填入示例</button><button class="btn" id="valBreak" data-en="Break the sample">把示例改坏</button></div>
     <div id="valOut" class="res" style="margin-top:12px"></div>
   </div>
 </div>
+<footer class="foot">
+  <a href="/" data-en="Home">首页</a>
+  <a href="/guide" data-en="Write-up">说明</a>
+  <a href="/admin" data-en="Desk">后台</a>
+  <a href="/board?judge=1" data-en="Acceptance checklist">验收清单</a>
+</footer>
 <script type="module" src="/protocol.js"></script>
 </body>
 </html>

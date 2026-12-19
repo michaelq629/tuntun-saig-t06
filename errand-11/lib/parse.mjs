@@ -71,13 +71,15 @@ export function findDeadline(text, nowMin) {
 }
 
 export function findFee(text) {
-  const kw = new RegExp(`(跑腿费|跑腿|酬劳|报酬|小费|辛苦费|感谢费|给|付|出)\\s*(?:你|他|她|对方)?\\s*${NUM}\\s*(?:个)?\\s*(积分|块钱|块|元|分(?!钟))?`);
+  const kw = new RegExp(`(跑腿费|跑腿|酬劳|报酬|小费|辛苦费|感谢费|给|付|出)\\s*(?:你|他|她|对方)?\\s*[¥￥]?\\s*${NUM}\\s*(?:个)?\\s*(块钱|块|元|分(?!钟))?`);
   let m = kw.exec(text);
   if (m && !/^\s*[点:：时号栋楼]/.test(text.slice(m.index + m[0].length))) {
     const v = cnNum(m[2]);
     if (Number.isFinite(v)) return { value: v, unit: m[3] || '', raw: m[0] };
   }
-  m = new RegExp(`${NUM}\\s*(?:个)?\\s*(积分|块钱|块|元|rmb|RMB)`).exec(text);
+  m = new RegExp(`[¥￥]\\s*${NUM}`).exec(text);
+  if (m) { const v = cnNum(m[1]); if (Number.isFinite(v)) return { value: v, unit: '元', raw: m[0] }; }
+  m = new RegExp(`${NUM}\\s*(?:个)?\\s*(块钱|块|元|yuan|rmb|RMB)`).exec(text);
   if (m) { const v = cnNum(m[1]); if (Number.isFinite(v)) return { value: v, unit: m[2], raw: m[0] }; }
   return null;
 }
@@ -87,7 +89,7 @@ export function findWhat(text, category) {
   let w = m ? m[1] : '';
   for (const h of findPlaces(w)) w = w.replace(h.a, '');
   w = w.replace(/^(的|个|份|杯|碗|下|点|些)+/, '').replace(/(回来|过来|回去|上来|一下|吗|呀|啊|呢|吧)+$/, '').trim();
-  const qty = /(两|二|三|四|五|2|3|4|5)\s*(份|杯|碗|盒|个|瓶)(?!\s*积分)/.exec(text);
+  const qty = /(两|二|三|四|五|2|3|4|5)\s*(份|杯|碗|盒|个|瓶)(?!\s*(?:块|元))/.exec(text);
   if (!w || /^(饭|东西|吃的)$/.test(w)) return null;
   return qty && !w.includes(qty[0]) ? `${w} ${qty[0]}` : w;
 }
@@ -138,13 +140,12 @@ export function parseRequest(text, ctx) {
     askedFee = f.value;
     fee = Math.round(f.value);
     src.fee = 'said';
-    if (/块|元|rmb|RMB/.test(f.unit)) notes.push({ zh: `“${f.raw}”按 ${fee} 虚拟积分算（这里只用虚拟积分，不收付真钱）`, en: `"${f.raw}" counted as ${fee} virtual points (no real money here)` });
-    if (fee !== f.value) notes.push({ zh: `积分只能是整数，${f.value} 记成 ${fee}`, en: `Points are whole numbers; ${f.value} → ${fee}` });
-    if (fee < 1) { fee = sugg.fee; src.fee = 'suggested'; notes.push({ zh: `跑腿费至少 1 积分，改用建议价 ${fee}`, en: `Fee must be at least 1; using the suggested ${fee}` }); }
+    if (fee !== f.value) notes.push({ zh: `跑腿费按整元算，${f.value} 记成 ${fee}`, en: `The fee is in whole yuan; ${f.value} → ${fee}` });
+    if (fee < 1) { fee = sugg.fee; src.fee = 'suggested'; notes.push({ zh: `跑腿费至少 ¥1，改用建议价 ¥${fee}`, en: `Fee must be at least ¥1; using the suggested ¥${fee}` }); }
   } else { fee = sugg.fee; src.fee = 'suggested'; }
   let overCap = false;
-  if (fee > CAP_PTS) { overCap = true; notes.push({ zh: `${fee} 积分超过单笔上限 ${CAP_PTS}，最多只能出 ${CAP_PTS}`, en: `${fee} points is over the ${CAP_PTS}-point cap per errand` }); }
-  if (/微信|支付宝|转账|现金|红包|银行卡/.test(raw)) notes.push({ zh: '不接真实支付（微信/支付宝/现金都不行），只用虚拟积分', en: 'No real payments (WeChat Pay, Alipay, cash); virtual points only' });
+  if (fee > CAP_PTS) { overCap = true; notes.push({ zh: `¥${fee}超过单笔上限 ¥${CAP_PTS}，最多只能出 ¥${CAP_PTS}`, en: `¥${fee} is over the ¥${CAP_PTS} cap per errand` }); }
+  if (/微信|支付宝|转账|现金|红包|银行卡/.test(raw)) notes.push({ zh: '不接真实支付（微信/支付宝/现金都不行），钱从豚豚钱包的演示余额付，不扣真钱', en: 'No real payments (WeChat Pay, Alipay, cash); money comes from the demo wallet' });
   return {
     ok: true, raw,
     task: { what, category, pickup, dropoff, spot, deadlineMin: dl.min, fee },
@@ -156,7 +157,7 @@ export function intentOf(text) {
   const t = String(text || '');
   if (/算了|不要了|取消|不用了|别找了|撤回/.test(t)) return { kind: 'cancel' };
   if (/到哪|进度|怎么样了|多久|到了没|还要多久|找到人了吗|有人接吗/.test(t)) return { kind: 'status' };
-  const m = new RegExp(`(?:改成|改为|加到|涨到|提到|降到|换成)\\s*${NUM}\\s*(?:个)?\\s*(?:积分|块|元)?`).exec(t);
+  const m = new RegExp(`(?:改成|改为|加到|涨到|提到|降到|换成)\\s*${NUM}\\s*(?:个)?\\s*(?:块|元)?`).exec(t);
   if (m) return { kind: 'fee', fee: Math.round(cnNum(m[1])) };
   if (/代考|代课|替考|作弊|代写/.test(t)) return { kind: 'other' };
   if (/带|买|拿|捎|取|饿|外卖/.test(t) || categoryOf(t)) return { kind: 'request' };

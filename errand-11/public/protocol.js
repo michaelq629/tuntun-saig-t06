@@ -14,7 +14,7 @@ const ERR = [
   ['NOT_ALLOWED', 403, '这种消息不能从这个地址发到那个地址（比如豚豚替主人发 owner_confirm）', 'This type cannot go from that sender to that recipient (e.g. a Tuntun faking an owner_confirm)'],
   ['CONSENT_MISSING', 403, '需要主人授权的消息没有有效的 owner_confirm', 'A consent-carrying message has no valid owner_confirm'],
 ];
-const KIND_NAME = { post: { zh: '发单（冻结积分）', en: 'post (freeze points)' }, take: { zh: '接单（去见面）', en: 'take (go meet)' }, deal: { zh: '选人成交（花积分 + 见面）', en: 'deal (spend + meet)' }, release: { zh: '付款', en: 'pay' }, rate: { zh: '评价', en: 'rate' } };
+const KIND_NAME = { post: { zh: '发单（冻结跑腿费）', en: 'post (hold the fee)' }, take: { zh: '接单（去见面）', en: 'take (go meet)' }, deal: { zh: '选人成交（付钱 + 见面）', en: 'deal (pay + meet)' }, release: { zh: '付款', en: 'pay' }, rate: { zh: '评价', en: 'rate' } };
 
 function fieldsTable(schema, prefix = '') {
   const req = new Set(schema.required || []);
@@ -56,21 +56,21 @@ function seqSvg() {
   const cols = [L('林小雨（手机）', 'Lin (phone)'), L('林小雨的豚豚', 'Lin\'s Tuntun'), L('总线', 'Bus'), L('王可可的豚豚', 'Wang\'s Tuntun'), L('王可可（手机）', 'Wang (phone)')];
   const steps = [
     [0, 1, 'owner_message', L('“谁能帮我带份热干面…”', '"Bring me noodles…"')],
-    [1, 0, 'confirm_request', L('任务卡：发出要冻结 5 积分', 'Card: posting freezes 5 pts')],
+    [1, 0, 'confirm_request', L('任务卡：发出要冻结 ¥5', 'Card: posting freezes ¥5')],
     [0, 1, 'owner_confirm', L('同意（kind=post）', 'yes (post)')],
     [1, 3, 'task_card', L('冻结后发给附近 8 位', 'frozen, sent to 8 nearby')],
     [3, 1, 'ack / reject', L('规则筛：过了→ack，没过→reject', 'rules: pass → ack, fail → reject')],
     [3, 4, 'confirm_request', L('接吗？12:00 到 3 号楼', 'Take it? Dorm 3 at 12:00')],
     [4, 3, 'owner_confirm', L('同意（kind=take）', 'yes (take)')],
     [3, 1, 'offer', L('带着主人同意的指纹', 'with the owner\'s fingerprint')],
-    [1, 0, 'confirm_request', L('选王可可？5 积分 12:00', 'Pick Wang? 5 pts 12:00')],
+    [1, 0, 'confirm_request', L('选王可可？¥5 12:00', 'Pick Wang? ¥5 12:00')],
     [0, 1, 'owner_confirm', L('同意（kind=deal）', 'yes (deal)')],
     [1, 3, 'accept', L('最终条件 + 指纹', 'final terms + fingerprint')],
     [3, 1, 'confirm', L('指纹一致 → 成交', 'fingerprints match → deal')],
     [3, 1, 'status ×4 / deliver', L('出发、取到、在路上、到楼下、送到', 'heading out … delivered')],
     [1, 0, 'confirm_request', L('收到了吗？确认就付款', 'Got it? Confirm to pay')],
     [0, 1, 'owner_confirm', L('同意（kind=release）', 'yes (release)')],
-    [1, 3, 'receipt / rate', L('放款 5 积分，互评', 'release 5 pts, rate')],
+    [1, 3, 'receipt / rate', L('放款 ¥5，互评', 'release ¥5, rate')],
   ];
   const W = 720, colX = (i) => 72 + i * 144, top = 56, rowH = 40, H = top + steps.length * rowH + 16;
   const head = cols.map((c, i) => `<text x="${colX(i)}" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="#1d1d1f">${esc(c)}</text><line x1="${colX(i)}" y1="36" x2="${colX(i)}" y2="${H - 8}" stroke="${i === 2 ? '#c2255c' : '#d2d2d7'}" stroke-dasharray="${i === 2 ? '' : '3 4'}"/>`).join('');

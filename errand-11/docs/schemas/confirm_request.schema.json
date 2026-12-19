@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://errand-t02.besafr.app/schemas/confirm_request.schema.json",
   "title": "tuntun-a2a/1.0 · confirm_request",
-  "description": "豚豚请主人拍板：发单（冻结积分）、接单（去见面）、选人成交、付款、评价 / Tuntun asks its owner to decide: post (freeze points), take (go meet), deal, pay, rate. Direction: tt→owner",
+  "description": "豚豚请主人拍板：发单（冻结跑腿费）、接单（去见面）、选人成交、付款、评价 / Tuntun asks its owner to decide: post (hold the fee), take (go meet), deal, pay, rate. Direction: tt→owner",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -259,7 +259,7 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 50,
-              "description": "虚拟积分，整数，单笔上限 50 / virtual points, integer, cap 50"
+              "description": "金额，单位元（¥），整数，单笔上限 ¥50；从豚豚钱包的演示余额付，不扣真钱 / amount in yuan (¥), integer, cap ¥50; paid from the demo wallet, no real money"
             },
             "deliver_by": {
               "type": "string",

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "SAIG #11 豚豚帮我找人带饭：A2A 互助单全流程 — 多智能体 + HTTP 消息总线 + JSON Schema 协议 + 主人签名确认 + #13 担保账本；虚拟积分，零运行时依赖",
+  "description": "SAIG #11 豚豚帮我找人带饭：A2A 互助单全流程 — 多智能体 + HTTP 消息总线 + JSON Schema 协议 + 主人签名确认 + #13 担保账本；演示钱包（¥，不扣真钱），零运行时依赖",
   "engines": {
     "node": ">=20"
   },

@@ -23,12 +23,41 @@ export function applyLang(root = document) {
   const b = $('#btnLang'); if (b) { b.textContent = en ? '中文' : 'EN'; b.setAttribute('aria-label', en ? '切换到中文' : 'Switch to English'); }
 }
 export function initLang(onChange) {
+  if (!history.__errandTop) {
+    history.__errandTop = 1;
+    history.scrollRestoration = 'manual';
+    addEventListener('pageshow', () => scrollTo(0, 0));
+  }
   $('#btnLang')?.addEventListener('click', () => {
     storeSet('lang11', lang() === 'en' ? 'zh' : 'en');
     $('.toast')?.remove();
     applyLang(); onChange?.(); document.dispatchEvent(new Event('langchange'));
   });
   applyLang();
+}
+
+export function bindViewport() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const apply = () => {
+    document.documentElement.style.setProperty('--vvh', `${Math.round(vv.height)}px`);
+    document.documentElement.style.setProperty('--vvtop', `${Math.round(vv.offsetTop)}px`);
+    document.documentElement.classList.add('vv');
+  };
+  vv.addEventListener('resize', apply);
+  vv.addEventListener('scroll', apply);
+  apply();
+}
+
+export function confirmDialog({ title, body, ok, danger = false }) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (v) => { if (!settled) { settled = true; resolve(v); } };
+    const s = sheet(`<h2>${esc(title)}</h2><p>${esc(body)}</p><div class="dlg-acts"><button class="btn ghost" type="button" id="dlgNo">${esc(L('取消', 'Cancel'))}</button><button class="btn ${danger ? 'danger' : 'pri'}" type="button" id="dlgYes">${esc(ok)}</button></div>`, { onClose: () => finish(false) });
+    s.el.querySelector('#dlgNo').onclick = () => { finish(false); s.close(); };
+    s.el.querySelector('#dlgYes').onclick = () => { finish(true); s.close(); };
+    s.el.querySelector('#dlgYes').focus();
+  });
 }
 
 export async function getJSON(url) {
@@ -72,8 +101,10 @@ let toastT;
 export function toast(msg, bad = false) {
   $('.toast')?.remove(); clearTimeout(toastT);
   const t = Object.assign(document.createElement('div'), { className: `toast${bad ? ' bad' : ''}`, textContent: msg });
-  t.setAttribute('role', 'status'); document.body.append(t);
-  toastT = setTimeout(() => t.remove(), bad ? 4200 : 2600);
+  t.setAttribute('role', 'status');
+  document.documentElement.style.setProperty('--toast-space', '72px');
+  document.body.append(t);
+  toastT = setTimeout(() => { t.remove(); if (!$('.toast')) document.documentElement.style.removeProperty('--toast-space'); }, bad ? 4200 : 2600);
 }
 
 export function lightbox(html, cap = '') {

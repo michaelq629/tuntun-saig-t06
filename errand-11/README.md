@@ -3,11 +3,11 @@
 对自己的豚豚说一句“谁能帮我带份饭”，它去找顺路的同学，谈好价钱，送到付款。每一步花钱、见面都要你在手机上点头。
 
 **▶ 在线试用：** https://errand-t02.besafr.app · [验收清单](https://errand-t02.besafr.app/?judge=1) · [协议文档](https://errand-t02.besafr.app/protocol) · [一页说明](https://errand-t02.besafr.app/guide)
-SAIG 2026 订单 #11 · 同学全部虚构，只用虚拟积分
+SAIG 2026 订单 #11 · 同学全部虚构，钱包是演示余额，不扣真钱
 
 ![一单跑完：左边发单人，右边三位同学的手机](public/shots/4-done.png)
 
-**📱 手机优先 / Mobile-first：** 每个同学的豚豚住在自己手机里：说一句话发需求，看商量进度，一键同意花积分和见面。
+**📱 手机优先 / Mobile-first：** 每个同学的豚豚住在自己手机里：说一句话发需求，看商量进度，一键同意付钱和见面。
 
 ## 亮点
 
@@ -20,10 +20,14 @@ SAIG 2026 订单 #11 · 同学全部虚构，只用虚拟积分
 
 - **花钱和见面必须主人点头**：豚豚替你跑腿，但钱和人身安全不能替你决定。
 - **一次最多问 8 位最近的同学**：再多就是刷屏；15 分钟以上的绕路也不算“顺路”。
-- **没人接就立刻全额退款**：不让积分在担保里卡一天。
-- **差价 ≤ 3 积分才问主人要不要加价**：差得多就不打扰。
-- **单笔上限 50 虚拟积分**：Schema、账本、代码三道关，防止变成真交易。
+- **没人接就立刻全额退款**：不让钱在担保里卡一天。
+- **差价 ≤ ¥3 才问主人要不要加价**：差得多就不打扰。
+- **单笔上限 ¥50**：Schema、账本、代码三道关，防止变成真交易。
 - **每个豚豚有自己的性格**：沿用 #16 的三种性格，但句子里的数字只来自代码。
+- **首页先选角色**：我要带饭、我来帮忙、校园后台。四部手机和验收数字不铺在第一屏。
+- **发单人自己也能走完**：同学不在身边时，附近豚豚按规则自己回复；要真人接，再出二维码。
+- **顾客页不自动放教程**：下一步就在页面上。教程只在「看全程」里，要点了才出现。
+- **后台登录页写着演示版 PIN：2026**。钱一律是 ¥ 演示余额，不扣真钱。
 
 ## 验收标准 → 实测
 
@@ -63,20 +67,29 @@ npm run accept                # 逐条复现验收标准，写 docs/test-report.
 
 两个人、两部真手机，同一个世界：
 
-1. 发单人在首页点 **邀请同学加入 · 两部手机**，出现二维码和短链接。
-2. 另一个人用手机相机扫码，变成王可可：自己的豚豚、自己的聊天、自己的同意卡片。
-3. 发单人说一句“谁能帮我带份热干面”。两只豚豚按协议实时商量（王可可最低 6 元，会还价），接单、成交、付款、互评各自在自己手机上点，两边不用刷新就同步。
+1. 发单人在首页选 **我要带饭**，再点 **请同学用手机接**。出现 6 位邀请码和二维码。
+2. 另一个人用手机相机扫码，或在首页 **我来帮忙** 输入那 6 位。TA 变成王可可：自己的豚豚、自己的聊天、自己的同意卡片。
+3. 发单人说一句“谁能帮我带份热干面”。两只豚豚按协议实时商量（王可可最低 ¥6，会还价），接单、成交、付款、互评各自在自己手机上点，两边不用刷新就同步。
 
 服务器核对每次点击的座位令牌，A 手机点不了 B 手机的卡片。第三个人扫码只能旁观。钱显示为 ¥ 演示余额，不扣真钱。`npm run two-phone -- https://errand-t02.besafr.app` 用两个独立浏览器跑完一整单（13 项检查）。
 
-*Two people, two real phones: one posts, the other scans a QR code and becomes the runner. Each approves only on their own phone, and the server enforces it.*
+*Two people, two real phones: one posts, the other scans a QR code or types the 6-character code and becomes the runner. Each approves only on their own phone, and the server enforces it.*
 
 ## 红线
 
 | 红线 | 怎么保证 |
 |---|---|
 | 不用真实学生信息 | 24 位同学和校园地图全部虚构；协议里没有手机号、学号字段，多出来的字段直接拒收 |
-| 不接真实支付 | 代码里没有支付接口；积分只在 #13 沙盒账本里；提到微信、支付宝会提醒不接真钱 |
+| 不接真实支付 | 代码里没有支付接口；钱是演示余额，只在 #13 沙盒账本里；提到微信、支付宝会提醒不接真钱 |
+
+## AI 使用与引用
+
+- **AI 辅助开发声明：本项目全部代码由 AI 编程助手编写。** 选手负责产品方向（首页按角色分三块、花钱和见面必须主人本人点头、两部手机各自确认、钱一律显示为 ¥ 演示余额）、需求取舍、验收和测试标准；AI 编程助手负责实现、重构和编写测试。
+- **运行时模型：** 只在“听懂一句话”这一步调用 xAI Grok（`grok-4.20-0309-non-reasoning`），把口语改写成标准任务卡；模型给出的数字一律丢掉。筛人、定价、排序、签名校验和记账全是确定性代码；不给密钥时模型关闭，规则照常工作。
+- **测试数据：** 24 位同学、楼栋和校园地图全部虚构；钱包是演示余额，不接任何支付接口。
+- **复用自己的项目：** 豚豚的三种性格沿用 #16，担保账本沿用 #13。
+- **开源依赖：** 运行时零依赖（Node.js 标准库）；二维码生成用 Project Nayuki QR Code generator（MIT，`lib/vendor/qrcodegen.mjs`）；playwright-core（Apache-2.0）和 acorn（MIT）只在测试中使用。
+- **参考：** 消息格式用 JSON Schema（Draft 2020-12）描述；签名用 ECDSA P-384（ES384，RFC 7518）。未使用论文或外部数据集。
 
 ## 已知不足
 
@@ -93,5 +106,5 @@ npm run accept                # 逐条复现验收标准，写 docs/test-report.
 - Owner consent is enforced by the bus and again by the #13 escrow ledger: 984/984 steps were signed across 60 random errands.
 - 60/60 errands reach an end: 78% were delivered and the rest fully refunded.
 - The LLM only rewrites speech. Pricing, matching and the ledger are deterministic code.
-- Red lines: classmates are fictional; there are virtual points only, capped at 50 per errand.
+- Red lines: classmates are fictional; money is a demo balance in ¥ (nothing real is charged), capped at ¥50 per errand.
 - Run it with `npm install && npm start`, then `npm test`. Details: [docs/DETAILS.md](docs/DETAILS.md).

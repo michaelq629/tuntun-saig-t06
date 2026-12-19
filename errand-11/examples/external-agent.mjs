@@ -43,7 +43,7 @@ for await (const chunk of res.body) {
         const oc = await asOwner(m.thread, { prompt_id: `p_${crypto.randomBytes(4).toString('hex')}`, kind: 'take', decision: 'yes', terms_hash: h });
         await asAgent('offer', m.from, m.thread, { ref: m.id, terms, terms_hash: h, consent_ref: oc.id, eta: terms.meet_time });
         st[m.thread] = { h, oc: oc.id };
-        log('-> offer', m.body.task.what, m.body.task.fee, 'pts');
+        log('-> offer', m.body.task.what, `¥${m.body.task.fee}`);
       } else if (m.type === 'accept' && st[m.thread]) {
         await asAgent('confirm', m.from, m.thread, { ref: m.id, terms_hash: st[m.thread].h, consent_ref: st[m.thread].oc });
         for (const stage of ['heading_out', 'picked_up', 'on_the_way', 'arrived']) await asAgent('status', m.from, m.thread, { stage, at: iso(Date.now()) });

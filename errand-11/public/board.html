@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Watch an errand · Tuntun">看全程 · 豚豚帮我带饭</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span class="logo" id="logo"></span><span data-en="Tuntun Errands">豚豚帮我带饭</span></a>
+  <nav>
+    <button class="pill" id="btnTour" type="button" data-en="Show me how">演示教程</button>
+    <button class="pill" id="btnLang" type="button">EN</button>
+  </nav>
+</header>
+<main>
+  <div class="phones-head">
+    <div>
+      <h1 data-en="Four phones, one errand">四部手机，一单怎么谈完</h1>
+      <p class="meta"><span data-en="Campus time">校园时间</span> <b id="clock">11:40</b></p>
+    </div>
+    <a class="btn out" href="/duo" data-en="Use two real phones">改用两部真手机</a>
+  </div>
+  <div class="ops">
+    <label class="switch"><input type="checkbox" id="optAuto"> <span data-en="Classmates answer by themselves">同学们自动回答</span></label>
+    <button class="btn" id="btnAutoplay" type="button" data-en="Play the whole errand">整单自动播放</button>
+    <button class="btn ghost" id="btnReset" type="button" data-en="Start over">重新开始</button>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <section class="phones" id="phones" aria-live="polite"></section>
+  <div class="lower">
+    <section class="card" id="orderCard">
+      <div class="ch"><h2 data-en="This errand">这一单</h2><span class="st" id="orderStage">—</span></div>
+      <div id="order"><p class="hint" data-en="Say it on your phone, the one on the left.">在左边你的手机里说一句话。</p></div>
+    </section>
+    <section class="card" id="busCard">
+      <div class="ch"><h2 data-en="Messages">消息</h2>
+        <div class="seg" id="busSeg">
+          <button class="cur" type="button" data-f="all" data-en="All">全部</button>
+          <button type="button" data-f="a2a" data-en="Tuntun to Tuntun">豚豚之间</button>
+          <button type="button" data-f="owner" data-en="Owner">主人</button>
+          <button type="button" data-f="x" data-en="Refused">拒收</button>
+        </div>
+      </div>
+      <div class="bus" id="bus"></div>
+    </section>
+  </div>
+</main>
+<footer class="foot">
+  <button class="btn ghost" id="btnJudge" type="button" data-en="Acceptance checklist">验收清单</button>
+  <a class="btn ghost" href="/protocol" data-en="Protocol">协议</a>
+  <a class="btn ghost" href="/admin" data-en="Desk">后台</a>
+  <a class="btn ghost" href="/guide" data-en="Write-up">说明</a>
+  <a class="btn ghost" href="/" data-en="Home">首页</a>
+  <span class="cap" data-en="Fictional classmates · demo wallet · no real money">虚构同学 · 演示余额 · 不扣真钱</span>
+</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

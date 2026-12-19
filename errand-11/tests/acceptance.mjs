@@ -33,7 +33,7 @@ async function prompt(wid, uid, kind, after = 0) {
   });
 }
 const answer = (wid, uid, p, option) => req('POST', `/api/world/${wid}/answer`, { uid, prompt_id: p.body.prompt_id, option });
-const DEMO = '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5积分';
+const DEMO = '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5块';
 
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'errand-accept-'));
 const srv = spawn(process.execPath, ['server.mjs'], { cwd: root, env: { ...process.env, PORT: String(PORT), DATA_DIR: dataDir }, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -74,7 +74,7 @@ try {
     [`${agentsIn.size} 个豚豚参与；3 部同学手机：1 位被选中、1 位没选上、1 位主人说不`, `${agentsIn.size} Tuntuns took part; 3 classmate phones: 1 chosen, 1 not chosen, 1 owner said no`], { statuses });
   const fieldsOk = o1 && o1.terms.what === '热干面' && o1.terms.pickup === 'canE' && o1.terms.dropoff === 'd3' && o1.terms.fee === 5 && o1.terms.deliver_by.slice(11, 16) === '12:30';
   add('R1', 'task_card', ['任务卡四要素：要什么、送到哪、几点前、跑腿费', 'Task card: what, where to, by when, fee'], fieldsOk,
-    ['热干面 · 东区食堂 → 3号楼 · 12:30 前 · 5 积分（全部“你说的”）', 'hot-dry noodles · East Canteen → Dorm 3 · by 12:30 · 5 pts (all "you said")']);
+    ['热干面 · 东区食堂 → 3号楼 · 12:30 前 · ¥5（全部“你说的”）', 'hot-dry noodles · East Canteen → Dorm 3 · by 12:30 · ¥5 (all "you said")']);
 
   const sim = (await req('POST', '/api/sim', { n: N_SIM, seed: 'accept-1' })).body;
   const sm = sim.summary;
@@ -90,11 +90,11 @@ try {
 
   const LIVE = [
     ['饿死了 谁顺路给我捎个煎饼果子 三栋 给6块', { dropoff: 'd3', fee: 6 }],
-    ['帮我去快递驿站拿个快递，送到5号楼门口，半小时内，给4积分', { pickup: 'parcel', dropoff: 'd5', fee: 4, category: 'parcel' }],
-    ['十二点半之前 从北门小吃街 带个鸡蛋灌饼到二号楼 跑腿费五个积分', { pickup: 'snack', dropoff: 'd2', fee: 5, dl: '12:30' }],
-    ['有没有人去图书馆奶茶店 帮我带杯柠檬茶到图书馆 1点前 8积分', { pickup: 'tea', dropoff: 'lib', fee: 8, category: 'drink', dl: '13:00' }],
-    ['Can someone bring me beef noodles from the West Canteen to Dorm 1 before 12:45? 7 points', { pickup: 'canW', dropoff: 'd1', fee: 7, dl: '12:45', llm: true }],
-    ['anyone heading to the south mart? need tissues at dorm 7, 5 pts', { pickup: 'mart', dropoff: 'd7', fee: 5, category: 'shop', llm: true }],
+    ['帮我去快递驿站拿个快递，送到5号楼门口，半小时内，给4块', { pickup: 'parcel', dropoff: 'd5', fee: 4, category: 'parcel' }],
+    ['十二点半之前 从北门小吃街 带个鸡蛋灌饼到二号楼 跑腿费五块', { pickup: 'snack', dropoff: 'd2', fee: 5, dl: '12:30' }],
+    ['有没有人去图书馆奶茶店 帮我带杯柠檬茶到图书馆 1点前 8块', { pickup: 'tea', dropoff: 'lib', fee: 8, category: 'drink', dl: '13:00' }],
+    ['Can someone bring me beef noodles from the West Canteen to Dorm 1 before 12:45? ¥7', { pickup: 'canW', dropoff: 'd1', fee: 7, dl: '12:45', llm: true }],
+    ['anyone heading to the south mart? need tissues at dorm 7, ¥5', { pickup: 'mart', dropoff: 'd7', fee: 5, category: 'shop', llm: true }],
   ];
   let liveOk = 0; const liveBad = [];
   for (const [text, want] of LIVE) {
@@ -146,7 +146,7 @@ try {
   const s3 = await waitFor(async () => { const x = await state(w3); return x.orders[0]?.stage === 'rated' ? x : null; }, 10000);
   ext.kill();
   add('R3', 'external_agent', ['外部团队只照协议文档接入（独立进程，只用 Node 标准库）', 'An outside agent built from the doc alone (separate process, Node stdlib only)'], s3?.orders[0]?.deal?.runner === 'team42' && s3?.refused.length === 0,
-    [s3 ? `外部豚豚 tt:team42 注册 → 收任务卡 → 报价 → 被选中 → 送到 → 收款 5 积分 → 互评；总线拒收 0 条` : '没跑通', s3 ? 'tt:team42 registered → got card → offered → chosen → delivered → paid 5 pts → rated; 0 refused' : 'did not finish'], extLog.split('\n').slice(0, 12));
+    [s3 ? `外部豚豚 tt:team42 注册 → 收任务卡 → 报价 → 被选中 → 送到 → 收款 ¥5 → 互评；总线拒收 0 条` : '没跑通', s3 ? 'tt:team42 registered → got card → offered → chosen → delivered → paid ¥5 → rated; 0 refused' : 'did not finish'], extLog.split('\n').slice(0, 12));
   const before = (await state(wid)).log.length;
   const bad = [
     ['BAD_JSON', 400, await req('POST', `/a2a/v1/worlds/${wid}/messages`, undefined, '{not json')],
@@ -216,7 +216,7 @@ try {
 
   const src = ['lib', 'public', 'server.mjs'].flatMap((d) => { const p2 = path.join(root, d); return fs.statSync(p2).isDirectory() ? fs.readdirSync(p2).filter((f) => /\.(m?js|html)$/.test(f)).map((f) => fs.readFileSync(path.join(p2, f), 'utf8')) : [fs.readFileSync(p2, 'utf8')]; }).join('\n');
   const payApi = /api\.mch\.weixin|openapi\.alipay|stripe\.com|paypal\.com/i.test(src);
-  add('RL', 'no_real_payment', ['红线：不接真实支付，只用虚拟积分（单笔 ≤ 50）', 'Red line: no real payment; virtual points only (≤ 50 each)'], !payApi && sim.adversarial.find((a) => a.id === 'over_cap_forged')?.pass,
+  add('RL', 'no_real_payment', ['红线：不接真实支付，钱从演示钱包付（单笔 ≤ ¥50）', 'Red line: no real payment; demo wallet only (≤ ¥50 each)'], !payApi && sim.adversarial.find((a) => a.id === 'over_cap_forged')?.pass,
     ['代码里没有任何支付接口；Schema 上限 50、账本上限 50', 'no payment API anywhere; schema cap 50, ledger cap 50']);
   add('RL', 'no_real_students', ['红线：不使用真实学生信息', 'Red line: no real student information'], s.classmates.every((c) => !('phone' in c) && !('studentId' in c)) && s.classmates.length >= 20,
     [`${s.classmates.length} 位同学全部虚构，数据里没有手机号/学号字段，协议拒收未知字段`, `${s.classmates.length} fictional classmates; no phone/ID fields; the protocol refuses unknown fields`]);

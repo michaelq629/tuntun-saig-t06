@@ -35,7 +35,7 @@ export const CLASSMATES = [
     trait: { zh: '懒得走远，8 分钟以上的路不去', en: 'Won\'t walk more than 8 minutes' },
     rules: R(3, 8, 2, ALL, [['11:00', '13:30'], ['17:00', '19:00']]) },
   { id: 'c11', zh: '褚一帆', en: 'Chu Yifan', tag: { zh: '大三 · 金融', en: 'Year 3 · Finance' }, persona: 'gaoleng', building: 'd1', online: true, willing: 0.55,
-    trait: { zh: '精打细算，跑腿费低于 6 不干', en: 'Thrifty; nothing under 6 points' },
+    trait: { zh: '精打细算，跑腿费低于 6 不干', en: 'Thrifty; nothing under ¥6' },
     rules: R(6, 12, 2, ALL, [['11:00', '13:30'], ['17:00', '20:00']]) },
   { id: 'c12', zh: '卫思琪', en: 'Wei Siqi', tag: { zh: '大一 · 音乐', en: 'Year 1 · Music' }, persona: 'yuanqi', building: 'd1', online: true, willing: 0.8,
     trait: { zh: '琴房练琴间隙最爱帮人买奶茶', en: 'Loves buying bubble tea between practice' },

@@ -21,7 +21,7 @@ function render() {
     [`步行 ${r.walk} 米/分钟，校园里沿路走（曼哈顿距离）。`, `Walking ${r.walk} m/min along paths (Manhattan distance).`],
     [`建议跑腿费 = ${r.fee.base} + ${r.fee.perMin} × 步行分钟，四舍五入，范围 ${r.fee.min}–${r.fee.max}；单笔上限 ${r.cap}（与 #13 一致）。`, `Suggested fee = ${r.fee.base} + ${r.fee.perMin} × walking minutes, rounded, within ${r.fee.min}–${r.fee.max}; cap ${r.cap} per errand (same as #13).`],
     ['排队：每家店有平均排队分钟，午饭 11:50–12:20、晚饭 17:30–18:00 高峰各多 4 分钟（假设：下课后半小时最挤）。', 'Queue: each shop has an average queue; +4 min at the 11:50–12:20 and 17:30–18:00 peaks (assumption: the half hour after class is busiest).'],
-    [`跑腿费差 ≤ ${r.counterGap} 积分时，对方豚豚可以问主人“要不要加价接”。`, `If the fee is ≤ ${r.counterGap} points short, the other Tuntun may ask its owner whether to counter.`],
+    [`跑腿费差 ≤ ¥${r.counterGap}时，对方豚豚可以问主人“要不要加价接”。`, `If the fee is ≤ ¥${r.counterGap} short, the other Tuntun may ask its owner whether to counter.`],
     ['报价排序：先比跑腿费，同价比谁先到，再比信用分，最后按编号。', 'Offer ranking: fee first, then earliest arrival, then rating, then id.'],
     [`压力测试的发单时间按校园跑腿高峰抽样：${r.peaks.map((p) => `${p.zh} ${Math.round(p.p * 100)}%`).join('、')}（假设）。`, `Stress-test times follow campus errand peaks: ${r.peaks.map((p) => `${p.en} ${Math.round(p.p * 100)}%`).join(', ')} (assumption).`],
   ];

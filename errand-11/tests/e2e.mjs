@@ -77,7 +77,7 @@ try {
     await click('#chipBus', 'bus chip');
     if (isPhone) for (const t of await page.$$eval('[data-tab]', (x) => x.map((b) => b.dataset.tab))) await click(`[data-tab="${t}"]`, `phone tab ${t}`);
     await click('#optAuto', 'auto-answer switch'); ok(await page.waitForSelector('.toast', { timeout: 5000 }).then(() => true, () => false), 'switch confirms with a message'); await click('#optAuto', 'auto-answer switch back');
-    await page.fill('#sayBox', T('帮我去快递驿站拿个快递，送到3号楼门口，半小时内，给4积分', '帮我去快递驿站拿个快递，送到3号楼门口，半小时内，给4积分'));
+    await page.fill('#sayBox', T('帮我去快递驿站拿个快递，送到3号楼门口，半小时内，给4块', '帮我去快递驿站拿个快递，送到3号楼门口，半小时内，给4块'));
     await click('#btnSend', 'send a parcel request'); ok(await waitApp(() => window.__app.activePrompt('c01')?.body.kind === 'post', null, 15000), 'post question appears on my phone');
     await click('[data-ans="c01"][data-opt="post"]', 'tap Post it'); ok(await waitApp(() => window.__app.currentOrder()?.stage === 'matching', null, 15000), 'errand is posted and matching');
     await layoutCheck('home after errands');

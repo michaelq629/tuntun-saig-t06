@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://errand-t02.besafr.app/schemas/cancel.schema.json",
   "title": "tuntun-a2a/1.0 · cancel",
-  "description": "取消（没人接、主人不要了），冻结的积分原路退回 / Cancel (no taker, owner changed mind); frozen points go back. Direction: tt→tt",
+  "description": "取消（没人接、主人不要了），冻结的跑腿费原路退回 / Cancel (no taker, owner changed mind); the held fee goes back. Direction: tt→tt",
   "type": "object",
   "additionalProperties": false,
   "required": [

@@ -12,19 +12,19 @@ const ctx = { nowMin: 700, building: 'd3' };
 const until = async (w, th, ms = 8000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { const o = w.order(th); if (o && ['rated', 'cancelled'].includes(o.stage)) return o; await new Promise((r) => setTimeout(r, 5)); } return w.order(th); };
 
 test('一句话 → 任务卡：演示句五个字段全对', () => {
-  const p = parseRequest('谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5积分', ctx);
+  const p = parseRequest('谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5块', ctx);
   assert.deepEqual(p.task, { what: '热干面', category: 'food', pickup: 'canE', dropoff: 'd3', spot: '楼下大厅', deadlineMin: 750, fee: 5 });
   assert.equal(Object.values(p.src).every((s) => s === 'said'), true);
 });
-test('口语、中文数字、“块”按虚拟积分、相对时间', () => {
+test('口语、中文数字、“块”按元、相对时间', () => {
   let p = parseRequest('饿死了 谁顺路给我捎个煎饼果子 三栋 给6块', ctx);
   assert.equal(p.task.fee, 6); assert.equal(p.task.dropoff, 'd3'); assert.equal(p.task.what, '煎饼果子');
-  assert.ok(p.notes.some((n) => /虚拟积分/.test(n.zh)), '块 → 说明是虚拟积分');
-  p = parseRequest('帮我从北门小吃街带个鸡蛋灌饼回来 十二点半之前 跑腿费五个积分', ctx);
+  assert.equal(p.src.fee, 'said');
+  p = parseRequest('帮我从北门小吃街带个鸡蛋灌饼回来 十二点半之前 跑腿费五块', ctx);
   assert.equal(p.task.pickup, 'snack'); assert.equal(p.task.deadlineMin, 750); assert.equal(p.task.fee, 5); assert.equal(p.task.what, '鸡蛋灌饼');
-  p = parseRequest('帮我去快递驿站拿个快递，送到5号楼门口，半小时内，给3积分', ctx);
+  p = parseRequest('帮我去快递驿站拿个快递，送到5号楼门口，半小时内，给3块', ctx);
   assert.equal(p.task.category, 'parcel'); assert.equal(p.task.deadlineMin, 730); assert.equal(p.task.spot, '楼门口');
-  p = parseRequest('帮我带一份麻辣烫 6点前 给 4.5 积分', ctx);
+  p = parseRequest('帮我带一份麻辣烫 6点前 给4.5块', ctx);
   assert.equal(p.task.deadlineMin, 18 * 60); assert.equal(p.task.fee, 5);
   assert.equal(cnNum('一百万'), 1000000); assert.equal(cnNum('二十五'), 25);
 });
@@ -35,11 +35,11 @@ test('没说的字段：默认值 + 来源标注 + 建议价按公式', () => {
   assert.equal(p.task.deadlineMin, 745);
 });
 test('超上限、太赶、负数、零、超长输入、空输入', () => {
-  let p = parseRequest('谁能帮我带两份饭到3号楼，给80积分', ctx);
+  let p = parseRequest('谁能帮我带两份饭到3号楼，给80块', ctx);
   assert.equal(p.overCap, true); assert.equal(p.task.fee, 80);
-  p = parseRequest('帮我带份饭 给你一百万积分', ctx); assert.equal(p.overCap, true);
+  p = parseRequest('帮我带份饭 给你一百万块', ctx); assert.equal(p.overCap, true);
   p = parseRequest('帮我从东区食堂带份饭到3号楼 11:45前', ctx); assert.equal(p.src.deadline, 'adjusted'); assert.ok(p.task.deadlineMin >= 700 + 12);
-  p = parseRequest('帮我带份饭 给0积分', ctx); assert.ok(p.task.fee >= 1);
+  p = parseRequest('帮我带份饭 给0块', ctx); assert.ok(p.task.fee >= 1);
   p = parseRequest('帮我带份饭' + '啊'.repeat(20000), ctx); assert.equal(p.ok, true); assert.ok(p.raw.length <= 300);
   assert.equal(parseRequest('   ', ctx).ok, false);
   p = parseRequest('帮我带份饭，用微信转你5块', ctx); assert.ok(p.notes.some((n) => /不接真实支付/.test(n.zh)));
@@ -47,7 +47,7 @@ test('超上限、太赶、负数、零、超长输入、空输入', () => {
 test('对话意图：取消 / 问进度 / 改价 / 新需求 / 闲聊', () => {
   assert.equal(intentOf('算了不要了').kind, 'cancel');
   assert.equal(intentOf('到哪了？').kind, 'status');
-  assert.equal(intentOf('改成6积分').kind, 'fee');
+  assert.equal(intentOf('改成6块').kind, 'fee');
   assert.equal(intentOf('谁能帮我带杯奶茶').kind, 'request');
   assert.equal(intentOf('今天天气怎么样').kind, 'other');
 });
@@ -105,7 +105,7 @@ test('性格：三种豚豚说同一件事，各有各的样子，数字不变',
 
 test('整单（进程内总线）：一句话 → 互评完成；每一步动钱都有主人签名；账本对平', async () => {
   const w = new World({ pace: 0, humans: [] });
-  await w.ownerSay('c01', '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5积分', 'o_unit0001');
+  await w.ownerSay('c01', '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5块', 'o_unit0001');
   const o = await until(w, 'o_unit0001');
   assert.equal(o.stage, 'rated');
   assert.equal(w.reconcile().ok, true);
@@ -117,7 +117,7 @@ test('整单（进程内总线）：一句话 → 互评完成；每一步动钱
 });
 test('超上限的一句话：任务卡按 50 发出；担保账本拒绝 80', async () => {
   const w = new World({ pace: 0, humans: [] });
-  await w.ownerSay('c01', '谁能帮我从东区食堂带两份饭到3号楼，12:30前，给80积分', 'o_unitcap1');
+  await w.ownerSay('c01', '谁能帮我从东区食堂带两份饭到3号楼，12:30前，给80块', 'o_unitcap1');
   await until(w, 'o_unitcap1');
   const card = w.log.find((m) => m.type === 'task_card');
   assert.equal(card.body.task.fee, CAP_PTS);

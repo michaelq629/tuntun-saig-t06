@@ -57,7 +57,7 @@ export async function joinExternal(wid, report) {
         } else if (m.type === 'receipt') {
           const oc = await send({ type: 'owner_confirm', to: `tt:${id}`, thread: m.thread, body: { prompt_id: `p_${rand(6)}`, kind: 'rate', decision: 'yes', stars: 5 }, priv: owner.priv, from: `owner:${id}` });
           await send({ type: 'rate', to: m.from, thread: m.thread, body: { stars: 5, tags: ['friendly'], consent_ref: oc.id } });
-          log(L(`收到 receipt：${m.body.paid_pts} 积分到账 → 主人签名后互评 5 星。外部接入全流程跑通 ✓`, `Got receipt: ${m.body.paid_pts} pts → rated 5 stars after the owner signed. Outside integration done ✓`));
+          log(L(`收到 receipt：¥${m.body.paid_pts}到账 → 主人签名后互评 5 星。外部接入全流程跑通 ✓`, `Got receipt: ¥${m.body.paid_pts} → rated 5 stars after the owner signed. Outside integration done ✓`));
         } else if (m.type === 'reject' || m.type === 'cancel') log(L(`收到 ${m.type}（${m.body.reason}）`, `Got ${m.type} (${m.body.reason})`));
         else if (m.type === 'error') log(L(`总线报错：${m.body.code} ${m.body.detail}`, `Bus error: ${m.body.code} ${m.body.detail}`));
       } catch (err) { log(`✗ ${err.message}`); }

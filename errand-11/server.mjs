@@ -22,7 +22,7 @@ fs.mkdirSync(DATA, { recursive: true });
 const BUS = `http://127.0.0.1:${PORT}`;
 
 const TYPES_MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.gz': 'application/gzip' };
-const ROUTES = { '/': 'index.html', '/protocol': 'protocol.html', '/admin': 'admin.html', '/guide': 'guide.html', '/duo': 'duo.html' };
+const ROUTES = { '/': 'index.html', '/protocol': 'protocol.html', '/admin': 'admin.html', '/guide': 'guide.html', '/duo': 'duo.html', '/me': 'duo.html', '/board': 'board.html' };
 const fail = (status, zh, en, code) => Object.assign(new Error(en || zh), { status, zh, en: en || zh, code });
 
 const VERSION = (() => {
@@ -121,9 +121,9 @@ const notYourPhone = () => fail(403, '这张卡片在另一部手机上，只有
 let example = null;
 async function buildExample() {
   const w = new World({ pace: 0, humans: [], seed: 'example', id: 'example1' });
-  await w.ownerSay('c01', '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5积分', 'o_example1');
+  await w.ownerSay('c01', '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5块', 'o_example1');
   for (let i = 0; i < 400 && w.order('o_example1')?.stage !== 'rated'; i++) await new Promise((r) => setTimeout(r, 5));
-  example = { text: '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5积分', order: w.order('o_example1'), messages: w.log, publicKeys: Object.fromEntries([...w.registry].map(([k, v]) => [k, v.publicKey])), reconcile: w.reconcile().ok };
+  example = { text: '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5块', order: w.order('o_example1'), messages: w.log, publicKeys: Object.fromEntries([...w.registry].map(([k, v]) => [k, v.publicKey])), reconcile: w.reconcile().ok };
   return example;
 }
 
@@ -164,11 +164,15 @@ async function route(req, res) {
   const p = u.pathname; const M = req.method;
   let m;
   if (M === 'OPTIONS') return send(res, 204, '', { type: 'text/plain', cache: 'no-store', headers: { 'access-control-allow-methods': 'GET,POST', 'access-control-allow-headers': 'content-type' } });
+  if ((p === '/' || p === '/index.html') && u.searchParams.has('judge') && (M === 'GET' || M === 'HEAD')) {
+    res.writeHead(302, { location: '/board?judge=1', 'cache-control': 'no-store' });
+    return res.end();
+  }
   if (p === '/api/health') return send(res, 200, { ok: true, version: VERSION, worlds: worlds.size, llm: !llmOff(), llmStats });
 
   if (p === '/.well-known/agent.json' || p === '/a2a/v1') {
     return send(res, 200, {
-      name: '豚豚互助单总线 / Tuntun errand bus', protocol: PROTOCOL, description: { zh: '豚豚之间互相找人带饭、跑腿的消息总线。所有积分都是虚拟的。', en: 'Message bus for Tuntun agents arranging campus errands. Virtual points only.' },
+      name: '豚豚互助单总线 / Tuntun errand bus', protocol: PROTOCOL, description: { zh: '豚豚之间互相找人带饭、跑腿的消息总线。钱从豚豚钱包付，是演示余额，不扣真钱。', en: 'Message bus for Tuntun agents arranging campus errands. Money comes from a demo wallet; nothing real is charged.' },
       docs: '/protocol', markdown: '/PROTOCOL.md', schemas: TYPE_NAMES.map((t) => `/schemas/${t}.schema.json`),
       endpoints: {
         send: 'POST /a2a/v1/worlds/{world}/messages', register: 'POST /a2a/v1/worlds/{world}/agents', inbox: 'GET /a2a/v1/worlds/{world}/agents/{id}/inbox?token=… (SSE)',
@@ -220,7 +224,28 @@ async function route(req, res) {
     return;
   }
 
-  if (p === '/api/world' && M === 'POST') { const w = newWorld(); return send(res, 201, { wid: w.id }); }
+  if (p === '/api/world' && M === 'POST') {
+    const b = await readJson(req);
+    const w = newWorld(b.solo ? { humans: ['c01'] } : {});
+    if (b.solo) { w.feature = 0; w.setHumans([]); }
+    return send(res, 201, { wid: w.id, solo: !!b.solo });
+  }
+  if (p === '/api/admin/overview' && M === 'GET') {
+    const worldsOut = [];
+    for (const w of worlds.values()) {
+      if (w.isDemo) continue;
+      worldsOut.push({
+        id: w.id,
+        duo: w.duo ? w.duo.code : null,
+        orders: [...w.orders.values()].map((o) => ({
+          id: o.id, what: o.terms?.what, fee: o.terms?.fee, stage: o.stage, t0: o.t0,
+          requester: { zh: w.byId[o.requester]?.zh, en: w.byId[o.requester]?.en },
+          runner: o.deal?.runner ? { zh: w.byId[o.deal.runner]?.zh, en: w.byId[o.deal.runner]?.en } : null,
+        })),
+      });
+    }
+    return send(res, 200, { worlds: worldsOut });
+  }
   if (p === '/api/duo' && M === 'POST') { const w = newDuoWorld(); return send(res, 201, { wid: w.id, code: w.duo.code, joinUrl: joinUrl(req, w.duo.code), ...claimHost(w.duo) }); }
   if ((m = /^\/api\/duo\/([a-z0-9]+)\/(join|qr\.svg)$/.exec(p))) {
     const w = duoWorld(m[1]);

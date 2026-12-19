@@ -8,7 +8,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [, , BASE = 'http://localhost:5768', which = 'both'] = process.argv;
 const CHROME = process.env.CHROME_PATH || `${os.homedir()}/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell`;
 const MIN_FREE_GB = 4;
-const DEMO = '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5积分';
+const DEMO = '谁能帮我从东区食堂带份热干面到3号楼？12:30前，跑腿费5块';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const outFile = (name, lang) => path.join(root, 'public', 'shots', `${name}${lang === 'en' ? '-en' : ''}.png`);
 

@@ -329,9 +329,9 @@ class Tuntun {
     await this.w.wait(DEMO_DELAY_MS.think);
     if (p.overCap) await this.say(thread, 'over_cap', { asked: t.fee, cap: CAP_PTS });
     const avail = this.w.escrow.balance(`wallet:${this.c.id}`) / 100;
-    if (avail < terms.fee) { st.stage = 'cancelled'; this.w.touch(thread, { stage: 'cancelled' }, { stage: 'cancelled', zh: '积分不够，没发出', en: 'Not enough points; not posted' }); return this.say(thread, 'no_money', { avail, fee: terms.fee }); }
+    if (avail < terms.fee) { st.stage = 'cancelled'; this.w.touch(thread, { stage: 'cancelled' }, { stage: 'cancelled', zh: '演示余额不够，没发出', en: 'Not enough in the demo wallet; not posted' }); return this.say(thread, 'no_money', { avail, fee: terms.fee }); }
     return this.ask(thread, { kind: 'post', event: 'card_ready', facts: this.facts(terms), options: [
-      { id: 'post', label: { zh: `发出（冻结 ${terms.fee} 积分）`, en: `Post it (freeze ${terms.fee} pts)` } },
+      { id: 'post', label: { zh: `发出（冻结 ¥${terms.fee}）`, en: `Post it (freeze ¥${terms.fee})` } },
       { id: 'no', label: { zh: '先不发', en: 'Not now' } },
     ], terms: terms });
   }
@@ -350,7 +350,7 @@ class Tuntun {
     if (st.stage !== 'draft') return;
     if (msg.body.decision !== 'yes') {
       st.stage = 'cancelled'; this.w.stats.declined++;
-      this.w.touch(st.id, { stage: 'cancelled', outcome: 'owner_declined_post' }, { stage: 'cancelled', zh: '主人没同意发出，一个积分都没动', en: 'Owner said no; no points moved' });
+      this.w.touch(st.id, { stage: 'cancelled', outcome: 'owner_declined_post' }, { stage: 'cancelled', zh: '主人没同意发出，一分钱都没动', en: 'Owner said no; no money moved' });
       return this.say(st.id, 'not_posted', {}, 'cancelled');
     }
     const t = st.terms; const hash = termsHash(t);
@@ -369,7 +369,7 @@ class Tuntun {
     const task = { pickup: t.pickup, dropoff: t.dropoff };
     const ids = this.w.onlyContacts ? this.w.onlyContacts.filter((id) => id !== this.c.id) : nearby(this.w.classmates, task, this.c.id);
     st.contacted = ids.map((id) => ({ uid: id, status: 'sent' }));
-    this.w.touch(st.id, { stage: 'matching', contacted: st.contacted, postedAt: this.w.tnow(st.id) }, { stage: 'posted', zh: `冻结 ${t.fee} 积分（${r.orderId}），发给附近 ${ids.length} 位同学的豚豚`, en: `Froze ${t.fee} pts (${r.orderId}); sent to ${ids.length} nearby Tuntuns` });
+    this.w.touch(st.id, { stage: 'matching', contacted: st.contacted, postedAt: this.w.tnow(st.id) }, { stage: 'posted', zh: `冻结 ¥${t.fee}（${r.orderId}），发给附近 ${ids.length} 位同学的豚豚`, en: `Froze ¥${t.fee} (${r.orderId}); sent to ${ids.length} nearby Tuntuns` });
     await this.say(st.id, 'posted', { n: ids.length }, 'posted');
     const reply_by = iso(this.w.tnow(st.id) + Math.max(5, (minOfDay(fromIso(t.deliver_by)) - nowMin) - 10) * 60e3);
     for (const id of ids) {
@@ -403,7 +403,7 @@ class Tuntun {
     if (ct) ct.status = msg.type === 'counter' ? 'countered' : 'offered';
     const c = this.w.byId[uid];
     st.offers.push({ id: msg.id, from: msg.from, uid, type: msg.type, terms: t, terms_hash: msg.body.terms_hash, meetMin: minOfDay(meetMs), rating: c?.rating ?? 4.8, consent: msg.body.consent_ref });
-    this.w.touch(st.id, { contacted: st.contacted, offers: st.offers.map((x) => ({ uid: x.uid, type: x.type, fee: x.terms.fee, meet: hhmm(x.meetMin) })) }, { stage: 'matching', zh: `${c.zh}的豚豚${msg.type === 'counter' ? `还价 ${t.fee} 积分` : '愿意接'}，${hhmm(minOfDay(meetMs))} 送到`, en: `${c.en}'s Tuntun ${msg.type === 'counter' ? `countered at ${t.fee} pts` : 'offered'}, ${hhmm(minOfDay(meetMs))}` });
+    this.w.touch(st.id, { contacted: st.contacted, offers: st.offers.map((x) => ({ uid: x.uid, type: x.type, fee: x.terms.fee, meet: hhmm(x.meetMin) })) }, { stage: 'matching', zh: `${c.zh}的豚豚${msg.type === 'counter' ? `还价 ¥${t.fee}` : '愿意接'}，${hhmm(minOfDay(meetMs))} 送到`, en: `${c.en}'s Tuntun ${msg.type === 'counter' ? `countered at ¥${t.fee}` : 'offered'}, ${hhmm(minOfDay(meetMs))}` });
     await this.say(st.id, 'offer_in', { ...this.facts(t), name: c.zh, nameEn: c.en }, 'matching');
     return this.afterReply(st, true);
   }
@@ -436,9 +436,9 @@ class Tuntun {
     const ranked = rankOffers(st.offers).slice(0, 3);
     const best = ranked[0]; const c = this.w.byId[best.uid];
     const why = ranked.length > 1 ? (ranked[1].terms.fee > best.terms.fee ? { zh: '价格最低', en: 'lowest fee' } : ranked[1].meetMin > best.meetMin ? { zh: '同价里最早到', en: 'earliest at the same fee' } : { zh: '信用分最高', en: 'best rating' }) : { zh: '', en: '' };
-    const opts = ranked.map((o) => { const cc = this.w.byId[o.uid]; return { id: o.id, terms_hash: o.terms_hash, label: { zh: `选${cc.zh}：${o.terms.fee} 积分，${hhmm(o.meetMin)} 到`, en: `${cc.en}: ${o.terms.fee} pts, ${hhmm(o.meetMin)}` } }; });
+    const opts = ranked.map((o) => { const cc = this.w.byId[o.uid]; return { id: o.id, terms_hash: o.terms_hash, label: { zh: `选${cc.zh}：¥${o.terms.fee}，${hhmm(o.meetMin)} 到`, en: `${cc.en}: ¥${o.terms.fee}, ${hhmm(o.meetMin)}` } }; });
     if (pend > 0) opts.push({ id: 'wait', label: { zh: `再等等（还有 ${pend} 位在问主人）`, en: `Wait (${pend} still deciding)` } });
-    opts.push({ id: 'cancel', label: { zh: '不找了，退回积分', en: 'Stop and refund' } });
+    opts.push({ id: 'cancel', label: { zh: '不找了，退回跑腿费', en: 'Stop and refund' } });
     st.dealOpts = Object.fromEntries(ranked.map((o) => [o.id, o]));
     const f = { ...this.facts(best.terms), name: c.zh, nameEn: c.en, count: ranked.length, why: why.zh, whyEn: why.en, ta: c.zh };
     const m = await this.ask(st.id, { kind: 'deal', event: 'deal_prompt', facts: f, options: opts, terms: best.terms });
@@ -462,7 +462,7 @@ class Tuntun {
       this.w.refund(this.c.id, st.escrowRef);
       const r = this.w.spend('reprice', { uid: this.c.id, thread: st.id, consent: msg.id, kind: 'deal', hash: o.terms_hash, amount: o.terms.fee, cmd: { type: 'create', actor: this.c.id, title: st.terms.what, amount: String(o.terms.fee), acceptMins: ESCROW_BACKSTOP_MIN } });
       this.w.order(st.id).escrow.push({ ref: st.escrowRef, pts: st.frozen, op: 'refund' }, { ref: r.orderId, pts: o.terms.fee, op: 'freeze' });
-      this.w.touch(st.id, {}, { stage: 'matching', zh: `按新价改冻结：退回 ${st.frozen}，重新冻结 ${o.terms.fee} 积分（${r.orderId}）`, en: `Re-froze at the new fee: refunded ${st.frozen}, froze ${o.terms.fee} pts (${r.orderId})` });
+      this.w.touch(st.id, {}, { stage: 'matching', zh: `按新价改冻结：退回 ¥${st.frozen}，重新冻结 ¥${o.terms.fee}（${r.orderId}）`, en: `Re-froze at the new fee: refunded ¥${st.frozen}, froze ¥${o.terms.fee} (${r.orderId})` });
       st.escrowRef = r.orderId; st.frozen = o.terms.fee;
     }
     await this.send('accept', o.from, st.id, { ref: o.id, terms: o.terms, terms_hash: o.terms_hash, consent_ref: msg.id, escrow: { ref: st.escrowRef, frozen_pts: st.frozen } });
@@ -480,7 +480,7 @@ class Tuntun {
     this.w.spend('lock', { uid: st.deal.uid, thread: st.id, consent: msg.body.consent_ref, kind: 'take', hash: st.deal.terms_hash, amount: st.frozen, cmd: { type: 'accept', actor: st.deal.uid, orderId: st.escrowRef } });
     st.stage = 'deal';
     const c = this.w.byId[st.deal.uid];
-    this.w.touch(st.id, { stage: 'deal' }, { stage: 'deal', zh: `成交：${c.zh}，${st.deal.terms.fee} 积分，${hhmm(st.deal.meetMin)} 在${placeName(st.terms.dropoff)}${st.terms.spot}`, en: `Deal: ${c.en}, ${st.deal.terms.fee} pts, ${hhmm(st.deal.meetMin)} at ${placeName(st.terms.dropoff, 'en')}` });
+    this.w.touch(st.id, { stage: 'deal' }, { stage: 'deal', zh: `成交：${c.zh}，¥${st.deal.terms.fee}，${hhmm(st.deal.meetMin)} 在${placeName(st.terms.dropoff)}${st.terms.spot}`, en: `Deal: ${c.en}, ¥${st.deal.terms.fee}, ${hhmm(st.deal.meetMin)} at ${placeName(st.terms.dropoff, 'en')}` });
     return this.say(st.id, 'locked', { ...this.facts(st.deal.terms), name: c.zh, nameEn: c.en }, 'deal');
   }
 
@@ -500,7 +500,7 @@ class Tuntun {
     const c = this.w.byId[st.deal.uid];
     this.w.touch(st.id, { stage: 'delivered' }, { at: fromIso(msg.body.at), stage: 'delivered', zh: `${c.zh}送到了${msg.body.spot}`, en: `${c.en} delivered to ${msg.body.spot}` });
     return this.ask(st.id, { kind: 'release', event: 'release_prompt', facts: { ...this.facts(st.deal.terms), name: c.zh, nameEn: c.en, ta: c.zh }, options: [
-      { id: 'got_it', label: { zh: `收到了，付 ${st.deal.terms.fee} 积分`, en: `Got it, pay ${st.deal.terms.fee} pts` } },
+      { id: 'got_it', label: { zh: `收到了，付 ¥${st.deal.terms.fee}`, en: `Got it, pay ¥${st.deal.terms.fee}` } },
       { id: 'not_yet', label: { zh: '还没收到', en: 'Not yet' } },
     ], terms: st.deal.terms });
   }
@@ -511,14 +511,14 @@ class Tuntun {
       await this.say(st.id, 'not_yet', {});
       const c = this.w.byId[st.deal.uid];
       return this.ask(st.id, { kind: 'release', event: 'release_prompt', facts: { ...this.facts(st.deal.terms), name: c.zh, nameEn: c.en, ta: c.zh }, options: [
-        { id: 'got_it', label: { zh: `收到了，付 ${st.deal.terms.fee} 积分`, en: `Got it, pay ${st.deal.terms.fee} pts` } }, { id: 'not_yet', label: { zh: '还没收到', en: 'Not yet' } }], terms: st.deal.terms });
+        { id: 'got_it', label: { zh: `收到了，付 ¥${st.deal.terms.fee}`, en: `Got it, pay ¥${st.deal.terms.fee}` } }, { id: 'not_yet', label: { zh: '还没收到', en: 'Not yet' } }], terms: st.deal.terms });
     }
     this.w.spend('release', { uid: this.c.id, thread: st.id, consent: msg.id, kind: 'release', hash: st.deal.terms_hash, amount: st.frozen, cmd: { type: 'confirm', actor: this.c.id, orderId: st.escrowRef } });
     st.stage = 'paid';
     const c = this.w.byId[st.deal.uid];
     await this.send('receipt', st.deal.from, st.id, { ref: st.deliverId, paid_pts: st.frozen, escrow_ref: st.escrowRef, terms_hash: st.deal.terms_hash, consent_ref: msg.id });
     this.w.order(st.id).escrow.push({ ref: st.escrowRef, pts: st.frozen, op: 'release' });
-    this.w.touch(st.id, { stage: 'paid' }, { stage: 'paid', zh: `主人确认收到，${st.frozen} 积分付给${c.zh}`, en: `Owner confirmed; ${st.frozen} pts paid to ${c.en}` });
+    this.w.touch(st.id, { stage: 'paid' }, { stage: 'paid', zh: `主人确认收到，¥${st.frozen}付给${c.zh}`, en: `Owner confirmed; ¥${st.frozen} paid to ${c.en}` });
     await this.say(st.id, 'paid', { fee: st.frozen, name: c.zh, nameEn: c.en }, 'paid');
     return this.askRate(st, st.deal.uid);
   }
@@ -570,7 +570,7 @@ class Tuntun {
     this.w.refund(this.c.id, st.escrowRef); this.w.stats.refunded++;
     const rs = [...new Set(st.contacted.map((x) => x.reason || (x.status === 'declined' ? 'OWNER_DECLINED' : null)).filter(Boolean))];
     this.w.order(st.id).escrow.push({ ref: st.escrowRef, pts: st.frozen, op: 'refund' });
-    this.w.touch(st.id, { stage: 'cancelled', outcome: 'no_taker', t1: Date.now() }, { stage: 'cancelled', zh: `没人接，${st.frozen} 积分全部退回`, en: `No taker; all ${st.frozen} pts refunded` });
+    this.w.touch(st.id, { stage: 'cancelled', outcome: 'no_taker', t1: Date.now() }, { stage: 'cancelled', zh: `没人接，¥${st.frozen}全部退回`, en: `No taker; all ¥${st.frozen} refunded` });
     for (const ct of st.contacted) await this.send('cancel', `tt:${ct.uid}`, st.id, { reason: 'NO_TAKER', refund_pts: st.frozen, escrow_ref: st.escrowRef });
     this.activeThread = null;
     return this.say(st.id, 'no_taker', { fee: st.frozen, reasons: rs.map((r) => REASONS[r]?.zh || r).join('、') || '附近没人在线', reasonsEn: rs.map((r) => REASONS[r]?.en || r).join(', ') || 'nobody online nearby' }, 'cancelled');
@@ -580,11 +580,11 @@ class Tuntun {
     if (!['matching', 'draft'].includes(st.stage)) return this.say(st.id, 'cannot_cancel', {});
     const wasDraft = st.stage === 'draft';
     st.stage = 'cancelled'; this.activeThread = null;
-    if (wasDraft) { this.w.touch(st.id, { stage: 'cancelled', outcome: 'owner_cancel' }, { stage: 'cancelled', zh: '主人取消，没动积分', en: 'Owner cancelled; no points moved' }); return this.say(st.id, 'not_posted', {}, 'cancelled'); }
+    if (wasDraft) { this.w.touch(st.id, { stage: 'cancelled', outcome: 'owner_cancel' }, { stage: 'cancelled', zh: '主人取消，没动钱', en: 'Owner cancelled; no money moved' }); return this.say(st.id, 'not_posted', {}, 'cancelled'); }
     this.w.refund(this.c.id, st.escrowRef); this.w.stats.refunded++;
     this.w.order(st.id).escrow.push({ ref: st.escrowRef, pts: st.frozen, op: 'refund' });
     for (const ct of st.contacted) await this.send('cancel', `tt:${ct.uid}`, st.id, { reason: 'OWNER_CANCEL', refund_pts: st.frozen, escrow_ref: st.escrowRef });
-    this.w.touch(st.id, { stage: 'cancelled', outcome: 'owner_cancel', t1: Date.now() }, { stage: 'cancelled', zh: `主人取消，${st.frozen} 积分全部退回`, en: `Owner cancelled; ${st.frozen} pts refunded` });
+    this.w.touch(st.id, { stage: 'cancelled', outcome: 'owner_cancel', t1: Date.now() }, { stage: 'cancelled', zh: `主人取消，¥${st.frozen}全部退回`, en: `Owner cancelled; ¥${st.frozen} refunded` });
     return this.say(st.id, 'cancelled', { fee: st.frozen, n: st.contacted.length }, 'cancelled');
   }
 
@@ -621,7 +621,7 @@ class Tuntun {
     this.w.viewContact(msg.thread, this.c.id, { screen: { code: s.code, why: s.why, detour: s.detour } });
     await this.send('ack', msg.from, msg.thread, { ref: msg.id, state: 'asking_owner' });
     return this.ask(msg.thread, { kind: 'take', event: 'take_prompt', facts: { ...f, detour: s.detour, meet: hhmm(meetMin), counter: st.counter, gap: s.counterFee - t.fee, counterFee: s.counterFee }, options: [
-      st.counter ? { id: 'counter', label: { zh: `按 ${s.counterFee} 积分接`, en: `Take it for ${s.counterFee} pts` } } : { id: 'take', label: { zh: `接，${hhmm(meetMin)} 送到`, en: `Take it, there by ${hhmm(meetMin)}` } },
+      st.counter ? { id: 'counter', label: { zh: `按 ¥${s.counterFee}接`, en: `Take it for ¥${s.counterFee}` } } : { id: 'take', label: { zh: `接，${hhmm(meetMin)} 送到`, en: `Take it, there by ${hhmm(meetMin)}` } },
       { id: 'no', label: { zh: '不接', en: 'No thanks' } },
     ], terms: terms });
   }
