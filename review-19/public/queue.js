@@ -11,7 +11,7 @@
   const pending = () => (S.data?.reviews ?? []).filter((r) => r.status !== "sent");
   const shown = (zh, en) => (isEn() && en ? en : zh);
   const reviewText = (r) => shown(r.text, r.cls?.text_en);
-  const draftText = (d) => shown(d.text, d.text_en);
+  const draftText = (d) => d?.text ?? "";
   const isSafety = (r) => (r.tags ?? []).includes("safety");
   function ordered() {
     const skippedAt = (r) => Q.skipped.indexOf(r.id);
@@ -99,12 +99,13 @@
     const b = d?.checks?.blockers ?? [];
     const has = (code) => b.some((x) => x.code === code);
     const items = [
-      [has("pii"), isEn() ? "No customer info" : "不含顾客信息", isEn() ? "Contains customer info" : "含顾客信息"],
-      [has("promise"), isEn() ? "No compensation promise" : "没承诺补偿", isEn() ? "Promises compensation" : "有补偿/认责"],
-      [has("induce"), isEn() ? "No rating request" : "没求好评", isEn() ? "Asks for a good rating" : "有求好评"],
-      [(d?.checks?.stock ?? []).length > 0, isEn() ? "No stock phrases" : "没有套话", isEn() ? "Has stock phrases" : "有套话", true],
-    ];
-    return `<div class="checks">${items.map(([bad, ok, no, soft]) => `<span class="${bad ? (soft ? "warn" : "no") : ""}">${bad ? "✕ " + no : "✓ " + ok}</span>`).join("")}</div>`;
+      [has("pii"), isEn() ? "Contains customer info" : "含顾客信息"],
+      [has("promise"), isEn() ? "Promises compensation" : "有补偿/认责"],
+      [has("induce"), isEn() ? "Asks for a good rating" : "有求好评"],
+      [(d?.checks?.stock ?? []).length > 0, isEn() ? "Has stock phrases" : "有套话", true],
+    ].filter(([bad]) => bad);
+    if (!items.length) return "";
+    return `<div class="checks">${items.map(([bad, text, soft]) => `<span class="${soft ? "warn" : "no"}">✕ ${esc(text)}</span>`).join("")}</div>`;
   }
 
   function draftView(r) {
@@ -120,9 +121,9 @@
     const text = Q.drafts[r.id] ?? r.draft?.text ?? "";
     return `<p class="cap" style="margin-top:8px">${t("chipsH")}</p>
       <div class="chips">${Object.entries(S.data.quickEdits).map(([k, v]) => `<button class="chip ${active.has(k) ? "on" : ""}" data-edit="${k}" aria-pressed="${active.has(k)}" ${Q.busy ? "disabled" : ""}>${Q.busy === k ? `<span class="spinner"></span> ` : ""}${esc(isEn() ? v.en : v.zh)}</button>`).join("")}</div>
+      <div id="liveChecks">${checksHtml(r.draft)}</div>
       <textarea id="editText" aria-label="${esc(t("draftH"))}" ${Q.busy ? "disabled" : ""}>${esc(text)}</textarea>
-      <p class="cap" style="margin-top:4px">${t("editHint")}</p>
-      <div id="liveChecks">${checksHtml(r.draft)}</div>`;
+      <p class="cap" style="margin-top:4px">${t("editHint")}</p>`;
   }
 
   function cardHtml(r) {
@@ -147,7 +148,6 @@
       <div class="draft">
         <div class="draft-h"><h3>${t("draftH")} · ${t("draftWho")}</h3>${d ? `<span class="okpii ${pii ? "no" : ""}" data-tip="${esc(t("noPiiTip"))}">${pii ? t("hasPii") : t("noPii")}</span>` : ""}</div>
         ${Q.mode === "edit" && d ? editView(r) : draftView(r)}
-        ${Q.error ? `<p class="err" role="alert">${esc(Q.error)}</p>` : ""}
       </div>`;
   }
 
@@ -188,7 +188,12 @@
     clearTimeout(checkTimer);
     checkTimer = setTimeout(async () => {
       const { ok, j } = await api("/api/check", { id, text });
-      if (ok && Q.cur === id && $("#liveChecks")) $("#liveChecks").innerHTML = checksHtml(j);
+      if (ok && Q.cur === id && $("#liveChecks")) {
+        $("#liveChecks").innerHTML = checksHtml(j);
+        const pii = (j?.checks?.blockers ?? []).some((x) => x.code === "pii");
+        const badge = document.querySelector(".okpii");
+        if (badge) { badge.classList.toggle("no", pii); badge.textContent = pii ? t("hasPii") : t("noPii"); }
+      }
     }, 250);
   }
 
@@ -213,8 +218,8 @@
       renderActions(r);
       return;
     }
-    if (!ok) { Q.error = errText(j); renderCardPane(); return; }
-    toast("✓ " + t("sentToast", { p: platformName(r.platform) }));
+    if (!ok) { toast(errText(j)); renderActions(r); return; }
+    toast(t("sentToast", { p: platformName(r.platform) }));
     const next = nextAfter(r.id);
     delete Q.drafts[r.id];
     delete Q.edits[r.id];
@@ -250,7 +255,14 @@
     renderCardPane();
     const { ok, j } = await api(`/api/reviews/${encodeURIComponent(r.id)}/draft`, { edits: [...active] });
     Q.busy = null;
-    if (!ok) { Q.error = errText(j); renderCardPane(); return; }
+    if (!ok) {
+      const revert = new Set(Q.edits[r.id] ?? []);
+      if (revert.has(key)) revert.delete(key); else revert.add(key);
+      Q.edits[r.id] = [...revert];
+      toast(errText(j));
+      renderCardPane();
+      return;
+    }
     replaceReview(j);
     Q.drafts[r.id] = j.draft.text;
     renderCardPane();
@@ -264,7 +276,7 @@
     renderCardPane();
     const { ok, j } = await api(`/api/reviews/${encodeURIComponent(r.id)}/label`, { label });
     Q.busy = null;
-    if (!ok) { Q.error = errText(j); renderCardPane(); return; }
+    if (!ok) { toast(errText(j)); renderCardPane(); return; }
     replaceReview(j);
     delete Q.drafts[r.id];
     Q.mode = "view";
@@ -354,7 +366,7 @@
     const { ok, j } = await api("/api/batch-approve", { items, confirm: true });
     $("#batchDlg").close();
     if (!ok) { toast(errText(j)); return; }
-    toast("✓ " + t("batchDone", { n: j.sent }));
+    toast(t("batchDone", { n: j.sent }));
     await load();
   };
 

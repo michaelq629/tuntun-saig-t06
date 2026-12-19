@@ -5,7 +5,10 @@
   const readPref = (key, fallback) => { try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; } };
   const writePref = (key, value) => { try { localStorage.setItem(key, value); } catch { return false; } return true; };
 
-  const S = { data: null, lang: readPref("r19-lang", "zh"), view: "queue", judge: {}, renderers: {} };
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  addEventListener("pageshow", () => scrollTo(0, 0));
+
+  const S = { data: null, lang: readPref("r19-lang", "zh"), view: "home", judge: {}, renderers: {} };
   const isEn = () => S.lang === "en";
   const t = (key, vars = {}) => {
     const raw = String(I18N[S.lang]?.[key] ?? I18N.zh[key] ?? key).replace(/\{(\w+)\}/g, (_, x) => vars[x] ?? "");
@@ -89,21 +92,31 @@
     document.title = t("brand");
   }
 
-  const VIEWS = ["queue", "week", "settings", "sent", "judge", "guide"];
-  const TAB_OF = { queue: "queue", sent: "queue", week: "week", settings: "settings", guide: "settings", judge: "queue" };
-  function go(view, { keepScroll = false } = {}) {
-    S.view = VIEWS.includes(view) ? view : "queue";
+  const VIEWS = ["home", "queue", "week", "settings", "admin", "sent", "judge", "guide"];
+  const TAB_OF = { queue: "queue", sent: "queue", week: "week", settings: "settings", guide: "settings", judge: "queue", home: "", admin: "" };
+  const normalize = (view) => (!view ? "home" : VIEWS.includes(view) ? view : "queue");
+  function go(view, { keepScroll = false, replace = false } = {}) {
+    S.view = normalize(view);
     if (S.view !== "queue" && S.queue?.open) window.R19Queue.closeCard();
     $$(".view").forEach((v) => (v.hidden = v.id !== "view-" + S.view));
-    $$("[data-nav]").forEach((a) => a.classList.toggle("on", a.closest(".tabbar,.toptabs") ? a.dataset.nav === TAB_OF[S.view] : false));
-    if (location.hash.slice(1) !== S.view) history.replaceState(null, "", "#" + S.view);
+    $$("[data-nav]").forEach((a) => a.classList.toggle("on", a.closest(".tabbar,.toptabs") ? a.dataset.nav === TAB_OF[S.view] && TAB_OF[S.view] !== "" : false));
+    const hash = "#" + S.view;
+    if (location.hash !== hash) {
+      if (replace) history.replaceState({ view: S.view }, "", hash);
+      else history.pushState({ view: S.view }, "", hash);
+    }
+    document.body.classList.toggle("at-home", S.view === "home");
+    document.body.classList.toggle("at-admin", S.view === "admin");
+    const tourBtn = $("#tourBtn");
+    if (tourBtn) tourBtn.hidden = !["queue", "week", "settings", "sent", "guide"].includes(S.view);
     renderAll();
     if (!keepScroll) scrollTo(0, 0);
   }
   function renderAll() {
+    if (S.view === "admin") S.renderers.admin?.();
     if (!S.data) return;
     S.renderers.chrome?.();
-    S.renderers[S.view]?.();
+    if (S.view !== "admin") S.renderers[S.view]?.();
   }
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-nav]");
@@ -111,7 +124,7 @@
     e.preventDefault();
     go(a.dataset.nav);
   });
-  addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v !== S.view && VIEWS.includes(v)) go(v); });
+  addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v !== S.view) go(v, { replace: true }); });
 
   $("#langBtn").onclick = () => {
     S.lang = isEn() ? "zh" : "en";

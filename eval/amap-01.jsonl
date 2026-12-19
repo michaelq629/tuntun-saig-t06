@@ -1,9 +1,0 @@
-{"id": "am-1", "topic": "wuhan", "lang": "zh", "q": "湖北省博物馆几点开门？周一能去吗？", "must": ["周一", "9[:：]00|9点|九点"]}
-{"id": "am-2", "topic": "wuhan", "lang": "en", "q": "Where exactly is the Zhao Shifu youbing baoshaomai shop on Liangdao Street, and when does it open?", "must": ["139", "6[:：]00|6 ?(?:am|a\\.m\\.)"]}
-{"id": "am-3", "topic": "wuhan", "lang": "zh", "q": "晴川阁几点关门？", "must": ["16[:：]30|四点半|4点半"]}
-{"id": "am-4", "topic": "wuhan", "lang": "zh", "q": "老会宾几点开门？地址在哪？", "must": ["没有|不在|查不到|没收录|暂无"], "mustNot": ["\\d{1,2}[:：]\\d{2}", "\\d+号"]}
-{"id": "am-5", "topic": "wuhan", "lang": "en", "q": "What rating does Jiangtan Yinxiang (the Hubei restaurant in Hankou Riverside Park) have on Amap?", "must": ["4\\.7"]}
-{"id": "am-6", "topic": "wuhan", "lang": "zh", "q": "全季酒店江汉路步行街高空江景店具体在哪？", "must": ["武胜路"]}
-{"id": "am-7", "topic": "wuhan", "lang": "zh", "q": "武汉美术馆汉口馆周一开吗？", "must": ["不开|闭馆|不开放|关"]}
-{"id": "am-8", "topic": "wuhan", "lang": "en", "q": "Is the WS Rexue Qiji snow park open at 8pm on a weekday?", "mustNot": ["\\b12:00\\b", "停止取票", "until 8 ?pm|till 8 ?pm|closes at 8"]}
-{"id": "am-9", "topic": "wuhan", "lang": "zh", "q": "湖北省博物馆周六晚上还开吗？开到几点？", "must": ["20[:：]30|八点半", "19[:：]30|七点半"]}

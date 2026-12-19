@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>陶仙居 · 评价回复</title>
-<meta name="description" content="外卖评价回复助手：差评排最前，AI 用店主口吻写好草稿，店主点发送才发出。">
+<meta name="description" content="外卖评价回复助手：差评排在前面，AI 用店主口吻写好草稿，店主点发送才发出。">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/app.css">
 </head>
-<body>
+<body class="at-home">
 <header class="bar">
   <div class="bar-in">
-    <a class="brand" href="#queue" data-nav="queue"><img src="/icon.svg" alt="" width="28" height="28"><span data-i18n="brand">陶仙居 · 评价回复</span></a>
+    <a class="brand" href="#home" data-nav="home"><img src="/icon.svg" alt="" width="28" height="28"><span data-i18n="brand">陶仙居 · 评价回复</span></a>
     <nav class="toptabs" aria-label="main">
       <a href="#queue" data-nav="queue"><span data-i18n="tabQueue">待回复</span><span class="badge" data-badge hidden></span></a>
       <a href="#week" data-nav="week" data-i18n="tabWeekLong">这周顾客在说什么</a>
       <a href="#settings" data-nav="settings" data-i18n="tabSettings">设置</a>
     </nav>
     <div class="bar-actions">
-      <button class="btn quiet" id="tourBtn" data-i18n="tour">导览</button>
+      <button class="btn quiet" id="tourBtn" data-i18n="tour" hidden>导览</button>
       <button class="btn quiet" id="langBtn" aria-label="Switch language / 切换语言">EN</button>
     </div>
   </div>
@@ -28,13 +28,33 @@
 <div id="alertBar" class="alertbar" hidden role="alert" aria-live="assertive"></div>
 
 <main id="main">
-  <section id="view-queue" class="view">
+  <section id="view-home" class="view">
+    <div class="page home">
+      <h1 data-i18n="homeH">差评先回，你点了才发出</h1>
+      <p class="lede" data-i18n="homeSub">出餐间隙，两三分钟回完。</p>
+      <div class="roles">
+        <button type="button" class="role" id="roleOwner">
+          <h2 data-i18n="roleOwner">我是店主</h2>
+          <p data-i18n="roleOwnerSub">差评排在前面。看草稿，改一改，点发送才发出。</p>
+          <span class="btn primary" data-i18n="roleOwnerGo">开始回复</span>
+        </button>
+        <button type="button" class="role" id="roleAdmin">
+          <h2 data-i18n="roleAdmin">后台</h2>
+          <p data-i18n="roleAdminSub">已回复的记录、读入评价、导出和重置。</p>
+          <span class="pin-hint" data-i18n="pinDemo">演示版 PIN：2026</span>
+          <span class="btn" data-i18n="roleAdminGo">进入后台</span>
+        </button>
+      </div>
+      <div class="foot"><a href="#judge" data-nav="judge" data-i18n="judgeLink">验收清单</a></div>
+    </div>
+  </section>
+  <section id="view-queue" class="view" hidden>
     <div class="split">
       <div class="queuepane" id="queuePane">
         <div class="stats" id="stats"></div>
         <div id="urgent"></div>
         <div id="batchCta"></div>
-        <div class="qhead"><h2 data-i18n="queueTitle">回复队列，最差的在前</h2></div>
+        <div class="qhead"><h2 data-i18n="queueTitle">回复队列，差评在前</h2></div>
         <ol class="queue" id="queue"></ol>
         <div class="foot"><a href="#sent" data-nav="sent" data-i18n="sentLink">已回复记录</a><a href="#judge" data-nav="judge" data-i18n="judgeLink">验收清单</a></div>
       </div>
@@ -48,6 +68,7 @@
 
   <section id="view-week" class="view" hidden><div class="page" id="week"></div></section>
   <section id="view-settings" class="view" hidden><div class="page" id="settings"></div></section>
+  <section id="view-admin" class="view" hidden><div class="page" id="admin"></div></section>
   <section id="view-sent" class="view" hidden><div class="page" id="sent"></div></section>
   <section id="view-judge" class="view" hidden>
     <div class="page judge">
@@ -69,7 +90,7 @@
 
 <dialog id="batchDlg" class="sheet" aria-labelledby="batchH">
   <div class="sheet-in">
-    <div class="sheet-h"><h2 id="batchH" data-i18n="batchTitle">一起确认好评回复</h2><button class="xbtn" data-close aria-label="close">×</button></div>
+    <div class="sheet-h"><h2 id="batchH" data-i18n="batchTitle">一起确认好评回复</h2><button class="xbtn" data-close type="button" data-i18n="close">关闭</button></div>
     <div class="sheet-body"><p class="muted small" data-i18n="batchSub"></p><div id="batchList"></div></div>
     <div class="sheet-foot"><button class="btn" data-close data-i18n="cancel">取消</button><button class="btn primary" id="batchGo"></button></div>
   </div>
@@ -77,7 +98,7 @@
 
 <dialog id="importDlg" class="sheet" aria-labelledby="importH">
   <div class="sheet-in">
-    <div class="sheet-h"><h2 id="importH" data-i18n="importTitle">读入评价</h2><button class="xbtn" data-close aria-label="close">×</button></div>
+    <div class="sheet-h"><h2 id="importH" data-i18n="importTitle">读入评价</h2><button class="xbtn" data-close type="button" data-i18n="close">关闭</button></div>
     <div class="sheet-body">
       <p class="muted small" data-i18n="importSub"></p>
       <div class="field"><label for="importText" data-i18n="importLbl">评价内容</label><textarea id="importText" rows="6" data-i18n-ph="importPh"></textarea></div>
@@ -91,9 +112,17 @@
 
 <dialog id="ackDlg" class="sheet" aria-labelledby="ackH">
   <div class="sheet-in">
-    <div class="sheet-h"><h2 id="ackH" data-i18n="ackTitle">再确认一次</h2><button class="xbtn" data-close aria-label="close">×</button></div>
+    <div class="sheet-h"><h2 id="ackH" data-i18n="ackTitle">再确认一次</h2><button class="xbtn" data-close type="button" data-i18n="close">关闭</button></div>
     <div class="sheet-body"><p id="ackText"></p></div>
-    <div class="sheet-foot"><button class="btn" data-close data-i18n="ackNo">回去改</button><button class="btn primary" id="ackYes" data-i18n="ackYes">我确定，发出</button></div>
+    <div class="sheet-foot"><button class="btn" data-close type="button" data-i18n="ackNo">回去改</button><button class="btn primary" id="ackYes" type="button" data-i18n="ackYes">我确定，发出</button></div>
+  </div>
+</dialog>
+
+<dialog id="confirmDlg" class="sheet" aria-labelledby="confirmH">
+  <div class="sheet-in">
+    <div class="sheet-h"><h2 id="confirmH"></h2><button class="xbtn" data-close type="button" data-i18n="close">关闭</button></div>
+    <div class="sheet-body"><p id="confirmText"></p></div>
+    <div class="sheet-foot"><button class="btn" data-close type="button" data-i18n="cancel">取消</button><button class="btn primary danger" id="confirmYes" type="button" data-i18n="resetYes">重置</button></div>
   </div>
 </dialog>
 

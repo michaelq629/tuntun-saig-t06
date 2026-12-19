@@ -3,7 +3,7 @@
   const isDesktop = () => matchMedia("(min-width: 960px)").matches;
   const STEPS = [
     { sel: () => visible("#stats"), before: () => { window.R19.go("queue"); window.R19Queue.closeCard(); },
-      zh: ["今天要回的", "三个数：还没回的、其中的差评、今天已经回了几条。差评已经排在最前面。"],
+      zh: ["今天要回的", "三个数：还没回的、其中的差评、今天已经回了几条。差评已经排在前面。"],
       en: ["What needs a reply", "Three numbers: reviews waiting, how many are negative, and how many you answered today. Negative ones are already at the top."] },
     { sel: () => visible("#startBtn") || visible("#queue .qitem"),
       zh: ["一次只看一条", "点这里开始。每张卡片写着顾客说了什么、点了什么、哪里出了问题，回复草稿已经用你的口吻写好。"],
@@ -68,8 +68,8 @@
     start,
     end,
     maybeAuto() {
-      const ownerHome = ["", "#queue"].includes(location.hash);
-      if (!isDone() && ownerHome && !/[?&]notour/.test(location.search)) start();
+      if (location.hash !== "#queue") return;
+      if (!isDone() && !/[?&]notour/.test(location.search)) start();
     },
   };
 })();

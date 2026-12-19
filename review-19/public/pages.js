@@ -61,23 +61,18 @@
         <div class="field"><span class="flabel" id="warmthLbl">${t("warmth")}</span><div class="seg" role="radiogroup" aria-labelledby="warmthLbl" id="vWarmth">${WARMTH.map((k) => `<button type="button" role="radio" aria-checked="${s.tone === k}" class="${s.tone === k ? "on" : ""}" data-warmth="${k}">${t("w_" + k)}</button>`).join("")}</div><p class="help">${t("warmthHelp")}</p></div>
         <div class="field"><label for="vMentions">${t("mentions")}</label><input id="vMentions" maxlength="120" value="${esc(v.mentions.join("、"))}" placeholder="${esc(t("mentionsPh"))}"><p class="help">${t("mentionsHelp")}</p></div>
         <div class="field"><label for="vBanned">${t("banned")}</label><input id="vBanned" maxlength="120" value="${esc(v.banned.join("、"))}" placeholder="${esc(t("bannedPh"))}"><p class="help">${t("bannedHelp")}</p></div>
-        <div class="row" style="margin-top:16px"><button class="btn primary" id="saveVoice">${t("saveVoice")}</button></div>
+        <div class="row" style="margin-top:16px"><button class="btn primary" id="saveVoice" type="button">${t("saveVoice")}</button></div>
       </section>
       <section class="group" id="alertGroup">
-        <h2>${t("setAlert")}</h2><p class="sub">${t("setAlertSub")}</p>
+        <h2>${t("setAlert")}</h2>
         <label class="switch"><span>${t("optSound")}</span><input type="checkbox" id="optSound" ${s.sound ? "checked" : ""}></label>
         <label class="switch"><span>${t("optNotify")}</span><input type="checkbox" id="optNotify" ${notifyOn ? "checked" : ""}></label>
-        <div class="stack"><button class="btn" id="simBadBtn">${t("simBad")}</button><button class="btn quiet" id="simAnyBtn">${t("simAny")}</button></div>
-        <div class="how"><h3>${t("phoneH")}</h3><ol class="steps"><li>${t("phone1")}</li><li>${t("phone2")}</li><li>${t("phone3")}</li><li>${t("phone4")}</li></ol><p>${t("phoneNow")}</p></div>
+        <div class="stack"><button class="btn" id="simBadBtn" type="button">${t("simBad")}</button><button class="btn quiet" id="simAnyBtn" type="button">${t("simAny")}</button></div>
         <p class="locked">${t("noAuto")}</p>
       </section>
       <section class="group">
-        <h2>${t("setData")}</h2>
-        <div class="stack"><button class="btn" id="importBtn">${t("importBtn")}</button><a class="btn" href="#sent" data-nav="sent">${t("sentLink")}</a><a class="btn" href="/api/sent.csv" download>${t("exportCsv")}</a><button class="btn danger" id="resetBtn">${t("resetBtn")}</button></div>
-      </section>
-      <section class="group">
         <h2>${t("setHelp")}</h2>
-        <div class="stack"><a class="btn" href="#guide" data-nav="guide">${t("guideLink")}</a><button class="btn" id="tourAgain">${t("tourLink")}</button></div>
+        <div class="stack"><a class="btn" href="#guide" data-nav="guide">${t("guideLink")}</a><button class="btn" id="tourAgain" type="button">${t("tourLink")}</button><a class="btn" href="#admin" data-nav="admin">${t("adminLink")}</a></div>
       </section>
       <div class="foot"><a href="#judge" data-nav="judge">${t("judgeLink")}</a></div>`;
   }
@@ -89,8 +84,6 @@
     if (id === "saveVoice") return saveVoice();
     if (id === "simBadBtn") return simulate("bad");
     if (id === "simAnyBtn") return simulate("any");
-    if (id === "importBtn") return openImport();
-    if (id === "resetBtn") return resetData();
     if (id === "tourAgain") return window.R19Tour.start();
   });
   $("#settings").addEventListener("change", async (e) => {
@@ -116,8 +109,22 @@
     await load();
   }
 
+  function askConfirm(title, text, yesLabel) {
+    const dlg = $("#confirmDlg");
+    $("#confirmH").textContent = title;
+    $("#confirmText").textContent = text;
+    const yes = $("#confirmYes");
+    yes.textContent = yesLabel;
+    return new Promise((resolve) => {
+      let settled = false;
+      const finish = (ok) => { if (settled) return; settled = true; resolve(ok); };
+      yes.onclick = () => { finish(true); dlg.close(); };
+      dlg.addEventListener("close", () => finish(false), { once: true });
+      dlg.showModal();
+    });
+  }
   async function resetData() {
-    if (!confirm(t("resetAsk"))) return;
+    if (!await askConfirm(t("resetBtn"), t("resetAsk"), t("resetYes"))) return;
     await api("/api/reset", {});
     S.queue.skipped = [];
     toast(t("resetOk"));
@@ -126,15 +133,89 @@
     loadThemes();
   }
 
+  function sentTable(list, id) {
+    if (!list.length) return `<div class="empty">${t("sentEmpty")}</div>`;
+    const rows = list.map((s) => `<tr>
+      <td>${esc(ago(s.approvedAt))}</td>
+      <td><span class="lbl ${esc(s.label)}">${esc(labelName(s.label))}</span></td>
+      <td><div class="clamp2">${esc(s.reviewText)}</div></td>
+      <td><div class="clamp2">${esc(s.text)}</div></td>
+    </tr>`).join("");
+    return `<div class="tablewrap sticky"><table class="senttable" id="${id}"><colgroup><col class="c-time"><col class="c-lbl"><col><col></colgroup><thead><tr>
+      <th>${t("sentColTime")}</th><th>${t("sentColWho")}</th><th>${t("sentColReview")}</th><th>${t("sentColReply")}</th>
+    </tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
   function renderSent() {
     const list = S.data.sent;
     $("#sent").innerHTML = `<a class="backlink" href="#queue" data-nav="queue">${t("backToQueue")}</a>
       <div class="page-h"><h1>${t("sentTitle")}</h1><p>${t("sentSub")}</p></div>
-      ${list.length ? list.map((s) => `<div class="sentrow">
-        <div class="cmeta"><span class="lbl ${esc(s.label)}">${esc(labelName(s.label))}</span><span>${esc(platformName(s.platform))}</span><span>· ${esc(ago(s.approvedAt))}</span><span>· ${s.edited ? t("editedYes") : t("editedNo")}</span>${s.sample ? `<span class="sample" data-tip="${esc(t("sampleTip"))}">${t("samplePast")}</span>` : ""}</div>
-        <p class="q">${esc(s.reviewText)}</p><p class="a">${esc(s.text)}</p></div>`).join("") : `<div class="empty">${t("sentEmpty")}</div>`}
-      <div class="row" style="margin-top:16px"><a class="btn" href="/api/sent.csv" download>${t("exportCsv")}</a></div>`;
+      ${sentTable(list, "sentTable")}`;
   }
+
+  const ADMIN_KEY = "r19-admin";
+  const adminOn = () => { try { return sessionStorage.getItem(ADMIN_KEY) === "1"; } catch { return false; } };
+  function renderAdmin() {
+    const back = `<a class="backlink" href="#home" data-nav="home">${t("backHome")}</a>`;
+    if (!adminOn()) {
+      const prev = $("#pinInput");
+      if (prev && prev.dataset.lang === S.lang) return;
+      const keep = prev?.value ?? "";
+      const showErr = !!(prev && $("#pinErr") && !$("#pinErr").hidden);
+      $("#admin").innerHTML = `${back}
+        <div class="gate">
+          <div class="page-h"><h1>${t("pinTitle")}</h1><p class="pin-hint">${t("pinDemo")}</p></div>
+          <div class="field"><label for="pinInput">${t("pinLabel")}</label>
+            <input id="pinInput" inputmode="numeric" autocomplete="off" maxlength="8">
+            <p class="field-err" id="pinErr" hidden></p>
+          </div>
+          <div class="row" style="margin-top:16px"><button class="btn primary" id="pinGo" type="button">${t("pinGo")}</button></div>
+        </div>`;
+      const input = $("#pinInput");
+      input.value = keep;
+      input.dataset.lang = S.lang;
+      if (showErr) { const err = $("#pinErr"); err.hidden = false; err.textContent = t("pinBad"); }
+      return;
+    }
+    const list = S.data?.sent ?? [];
+    $("#admin").innerHTML = `${back}
+      <div class="admin-head">
+        <div><h1>${t("roleAdmin")}</h1><p class="admin-sub">${t("adminSentN", { n: list.length })}</p></div>
+        <div class="admin-tools">
+          <button class="btn primary" id="importBtn" type="button">${t("importBtn")}</button>
+          <a class="btn" href="/api/sent.csv" download>${t("exportCsv")}</a>
+        </div>
+      </div>
+      ${sentTable(list, "adminTable")}
+      <div class="admin-foot">
+        <button class="btn quiet danger" id="resetBtn" type="button">${t("resetBtn")}</button>
+        <button class="btn quiet" id="pinOut" type="button">${t("pinOut")}</button>
+      </div>`;
+  }
+  function submitPin() {
+    const input = $("#pinInput");
+    if (!input) return;
+    if (input.value.trim() === "2026") {
+      try { sessionStorage.setItem(ADMIN_KEY, "1"); } catch { /* private mode */ }
+      renderAdmin();
+      return;
+    }
+    const err = $("#pinErr");
+    err.hidden = false;
+    err.textContent = t("pinBad");
+  }
+  $("#admin").addEventListener("click", (e) => {
+    const id = e.target.closest("button")?.id;
+    if (id === "pinGo") return submitPin();
+    if (id === "importBtn") return openImport();
+    if (id === "resetBtn") return resetData();
+    if (id === "pinOut") {
+      try { sessionStorage.removeItem(ADMIN_KEY); } catch { /* private mode */ }
+      renderAdmin();
+    }
+  });
+  $("#admin").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.id === "pinInput") submitPin();
+  });
 
   const importDlg = $("#importDlg");
   function openImport() { $("#importInfo").textContent = ""; importDlg.showModal(); setTimeout(() => $("#importText").focus(), 50); }
@@ -205,6 +286,7 @@
   }
 
   let titleTimer = null;
+  function quietTitle() { clearInterval(titleTimer); document.title = t("brand"); }
   function showAlert(a) {
     if (P.seenAlerts.has(a.id)) return;
     P.seenAlerts.add(a.id);
@@ -212,20 +294,21 @@
     const t0 = P.alertT0.shift();
     bar.innerHTML = `<b>${t("newBad")} · ${esc(platformName(a.platform))}${a.stars ? " · " + "★".repeat(a.stars) : ""}</b>
       <p>「${esc(a.text)}」</p>
-      <div class="row"><button class="btn go" id="alertGo">${t("toReply")}</button><button class="btn later" id="alertX">${t("later")}</button><span class="ms" id="alertMs" data-tip="${esc(t("alertTip"))}"></span></div>`;
+      <div class="row"><button class="btn go" id="alertGo" type="button">${t("toReply")}</button><button class="btn later" id="alertX" type="button">${t("later")}</button></div>`;
     bar.hidden = false;
     bar.dataset.reviewId = a.reviewId;
+    quietTitle();
     $("#alertGo").onclick = async () => {
       bar.hidden = true;
+      quietTitle();
       window.R19.go("queue");
       if (!S.data.reviews.some((r) => r.id === a.reviewId)) await load();
       window.R19Queue.openCard(a.reviewId);
     };
-    $("#alertX").onclick = () => (bar.hidden = true);
+    $("#alertX").onclick = () => { bar.hidden = true; quietTitle(); };
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const ms = t0 != null ? Math.round(performance.now() - t0) : null;
       if (ms == null) return;
-      $("#alertMs").textContent = t("alertMs", { ms });
       api("/api/alert-ack", { id: a.id, ms });
       S.lastAlert = { ms, server: a.serverMs, id: a.id };
       document.dispatchEvent(new CustomEvent("r19-alert", { detail: S.lastAlert }));
@@ -253,12 +336,13 @@
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (!$("#tour").hidden) window.R19Tour.end();
-    else if (!$("#alertBar").hidden) $("#alertBar").hidden = true;
+    else if (!$("#alertBar").hidden) { $("#alertBar").hidden = true; quietTitle(); }
     else if (S.queue.open) history.back();
   });
 
   S.renderers.week = renderWeek;
   S.renderers.settings = renderSettings;
   S.renderers.sent = renderSent;
+  S.renderers.admin = renderAdmin;
   window.R19Pages = { simulate, showAlert, connect, loadThemes, chime };
 })();
