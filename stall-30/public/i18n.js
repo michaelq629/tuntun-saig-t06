@@ -11,31 +11,30 @@ const DICT = {
   tourSkip: ["跳过教程", "Skip tour"],
   tourFinish: ["完成，自己试试", "Done — try it yourself"],
   tourReplay: ["再看一遍", "Replay"],
-  tourBuilding: ["正在用示例做店，几秒钟就好…", "Building the sample shop — a few seconds…"],
   tour1: ["第 1 步：摊主从这里开始。点“开我的店”。", "Step 1: stall owners start here. Tap “Open my shop”."],
-  tour2: ["第 2 步：三个问题，每个说一句。这里已经替你填好了示例（阿梅的皮具摊）；平时可以点 🎤 说话，或自己打字修改。", "Step 2: three questions, one sentence each. A sample (A Mei's leather stall) is already filled in; normally you tap 🎤 to speak, or type and edit."],
+  tour2: ["第 2 步：三个问题，每个写一句。这里已经替你填好了示例（阿梅的皮具摊），可以直接改。", "Step 2: three questions, one sentence each. A sample (A Mei's leather stall) is already filled in; edit it as you like."],
   tour3: ["第 3 步：上面可以选卡片样式和页面语言（已选好默认）。点“生成我的店”，几秒钟就做好。", "Step 3: above you can pick the card style and page language (defaults are set). Tap “Build my shop” — it takes a few seconds."],
   tour4: ["第 4 步：店做好了。这是你的二维码，打印贴在摊位上，游客一扫就能看。下面的“摊主页面”用来补答游客的问题，“改选项”可以换样式重新生成。", "Step 4: your shop is ready. This is your QR code — print it for your stall; visitors scan it. Below, the owner page is where you answer visitors' questions, and “Change options” rebuilds with another style."],
   tour5: ["第 5 步：现在当一回游客。问题已经填好，点“发送”。", "Step 5: now be a visitor. A question is filled in — tap “Send”."],
   tour6: ["完成！回答只来自摊主说过的话；摊主没说过的，会请游客当面问摊主。", "Done! Answers come only from what the owner said; anything else, visitors are asked to check with the owner."],
   // home
-  heroTitle: ["说三句话，开一家店", "Say 3 sentences, open your shop"],
-  heroSub: ["给黎黄陂路市集的摊主：说三句话，马上得到一个手机店铺页和一张二维码。游客用手机扫码，就能看到你的商品和价格，还能问问题。", "For Lihuangpi Road market stall owners: say three sentences and get a phone shop page and a QR code. Visitors scan it with their phone to see your products and prices, and ask questions."],
+  heroTitle: ["写三句话，开一家店", "Write 3 sentences, open your shop"],
+  heroSub: ["给黎黄陂路市集的摊主：写三句话，马上得到一个手机店铺页和一张二维码。游客扫码就能看商品、价格，还能提问。", "For Lihuangpi Road market stall owners: write three sentences and get a phone shop page and a QR code. Visitors scan it to see your products and prices, and ask questions."],
   startCta: ["开我的店", "Open my shop"],
-  how: ["① 说三句话　② 店铺页自动做好　③ 打印二维码贴在摊位上", "① Say 3 sentences  ② Your shop page is built  ③ Print the QR code for your stall"],
+  how: ["① 写三句话　② 店铺页自动做好　③ 打印二维码贴在摊位上", "① Write 3 sentences  ② Your shop page is built  ③ Print the QR code for your stall"],
   samplesTitle: ["看看别人的店", "See example shops"],
   samplesNote: ["5 家虚构的示例摊位，都是用这个工具从三句话做出来的。点开看看游客会看到什么。", "5 made-up example stalls, each built by this tool from three sentences. Open one to see what visitors see."],
   liveIn: ["开店用时", "Built in"],
-  liveExplain: ["开店用时：从摊主开始输入，到店铺页能打开为止（测试脚本按每字 0.04 秒打字）。", "Built in: from the owner's first keystroke until the shop page opens (the test script types at 0.04 s per character)."],
+  liveExplain: ["开店用时：从摊主开始输入，到店铺页能打开为止。", "Built in: from the owner's first keystroke until the shop page opens."],
   productsCount: ["件商品", "products"],
   linkSop: ["实施步骤和价格（给市集方）", "Rollout plan & pricing (for market organisers)"],
   linkAdmin: ["市集管理后台（给市集方）", "Organiser dashboard (for the market)"],
   linkEval: ["问答准确率测试", "Answer accuracy test"],
   // new
-  newTitle: ["说三句话，开你的店", "Say 3 sentences to open your shop"],
-  newIntro: ["回答下面三个问题，每个说一句。点 🎤 说话，或者直接打字。", "Answer the three questions below, one sentence each. Tap 🎤 to speak, or type."],
+  newTitle: ["写三句话，开你的店", "Write 3 sentences to open your shop"],
+  newIntro: ["回答下面三个问题，每个写一句。", "Answer the three questions below, one sentence each."],
   timerLabel: ["用时（目标 10 分钟内）", "Time so far (goal: under 10 min)"],
-  timerHow: ["从你第一次输入开始计时，到店铺页能打开为止。", "Counts from your first input until your shop page opens."],
+  timerHow: ["从你开始输入算起，到店铺页能打开为止。", "Counts from your first input until your shop page opens."],
   timerIdle: ["还没开始", "Not started"],
   timerRunning: ["计时中", "Timing"],
   timerDone: ["完成", "Done"],
@@ -45,15 +44,6 @@ const DICT = {
   q2ph: ["例：卡包38块，钥匙扣25块，都能免费刻名字缩写。", "e.g. A5 prints 30 yuan, postcards 10 yuan each or 3 for 25."],
   q3: ["③ 什么时候出摊、怎么付款", "③ Hours and payment"],
   q3ph: ["例：每周五到周日下午两点到晚上九点，微信支付宝都行。", "e.g. Friday to Sunday, 2pm to 9pm. WeChat Pay or Alipay."],
-  mic: ["🎤 说话", "🎤 Speak"],
-  micStop: ["■ 说完了", "■ Done speaking"],
-  micListening: ["正在听…说完点“说完了”。最长 10 秒，一句说不完就分两次说。", "Listening… tap “Done speaking” when you finish. 10 s max — if a sentence is longer, say it in two parts."],
-  micTranscribing: ["正在识别…", "Transcribing…"],
-  micDone: ["已识别，请检查文字，不对可以直接改。", "Done — check the text and fix anything that's wrong."],
-  micNo: ["这个浏览器不能录音，请直接打字。", "This browser can't record audio — please type instead."],
-  micDenied: ["没有麦克风权限。请允许使用麦克风，或者直接打字。", "No microphone permission. Allow the microphone, or type instead."],
-  micErr: ["没听清，请再说一次，或者直接打字。", "Didn't catch that — say it again, or type it."],
-  micNet: ["网络断了，录音没发出去。请再试一次，或者直接打字。", "No connection — the recording wasn't sent. Try again, or type."],
   fillExample: ["用示例试试", "Try with an example"],
   clear: ["全部清空", "Clear all"],
   create: ["生成我的店", "Build my shop"],
@@ -65,11 +55,11 @@ const DICT = {
   needThree: ["三个问题都要回答（每个至少两个字）。", "Please answer all three questions (at least two characters each)."],
   netErr: ["网络断了，没发出去。你写的内容都还在，连上网后再点“生成我的店”。", "No connection — nothing was sent. What you wrote is still here; tap “Build my shop” again when you're back online."],
   lastTitle: ["你刚做好的店", "Your shop"],
-  lastWhy: ["这是你在这台手机上最近做好的店。摊主页面的链接只在这里和做好时显示，请收藏。", "The shop you last built on this phone. The owner-page link only appears here and on the ready screen — bookmark it."],
+  lastWhy: ["这是你在这台手机上次做好的店。摊主页面的链接只在这里和做好时显示，请收藏。", "The shop you last built on this phone. The owner-page link only appears here and on the ready screen — bookmark it."],
   lastView: ["查看店铺", "View shop"],
   lastOwner: ["打开我的摊主页面", "Open my owner page"],
   getTitle: ["你会得到：", "You'll get:"],
-  getWhat: ["一个店铺页 + 商品卡 + 能回答游客问题的助手 + 可打印的二维码。下面两项已选好默认，可以改。", "a shop page + product cards + an assistant that answers visitors' questions + a QR code to print. The two choices below have defaults; change them if you like."],
+  getWhat: ["店铺页、商品卡、能回答游客问题的助手，还有可打印的二维码。", "a shop page, product cards, an assistant that answers visitors, and a QR code to print."],
   optCards: ["商品卡样式", "Card style"],
   optCardsSimple: ["简洁", "Simple"],
   optCardsSimpleHelp: ["文字卡片：商品名、价格、一句说明。", "Text cards: name, price and one line."],
@@ -87,7 +77,7 @@ const DICT = {
   optToneFriendly: ["亲切", "Friendly"],
   optToneFriendlyHelp: ["先打个招呼，语气更亲切；同样不夸大。", "Starts with a greeting, warmer tone; still no hype."],
   regenTitle: ["改选项，重新生成", "Change options and rebuild"],
-  regenWhy: ["用你刚才说的三句话重新做，不用重说；店铺链接和二维码不变。", "Rebuilds from the same three sentences — no need to say them again. The link and QR code stay the same."],
+  regenWhy: ["用同样的三句话重新做；店铺链接和二维码不变。", "Rebuilds from the same three sentences. The link and QR code stay the same."],
   regenBtn: ["按新选项重新生成", "Rebuild with these options"],
   regenBusy: ["正在重新生成…", "Rebuilding…"],
   regenDone: ["已按新选项重新生成。", "Rebuilt with the new options."],
@@ -96,14 +86,14 @@ const DICT = {
   measured: ["开店用时", "Time to build"],
   within10: ["在 10 分钟目标内 ✓", "within the 10-minute goal ✓"],
   over10: ["超过了 10 分钟目标", "over the 10-minute goal"],
-  measuredExplain: ["从你第一次输入，到店铺页真的能打开为止，由你的手机计时。其中自动生成用了", "Timed by your phone from your first input until the shop page actually opened. Building it took"],
-  checkNone: ["已检查：店铺页上没有“最好、第一”这类夸大的话，也没有你没说过的价格或说法。", "Checked: your page has no “best / No.1” style exaggeration, and no price or claim you didn't say."],
-  boastsKept: ["你说过的这些夸大的话没有写进店铺页（规定不能夸大）：", "These exaggerated words you said were kept off the page (exaggeration isn't allowed):"],
+  measuredExplain: ["从你开始输入，到店铺页真的能打开为止，由你的手机计时。其中自动生成用了", "Timed by your phone from your first input until the shop page actually opened. Building it took"],
+  checkNone: ["已检查：店铺页上没有夸大的话，也没有你没说过的价格或说法。", "Checked: no exaggeration, and no price or claim you didn't say."],
+  boastsKept: ["这些夸大的说法没有写进店铺页", "Kept off your page as exaggeration"],
   checkRemoved: ["这些内容你没说过，已自动删掉：", "These were removed because you didn't say them:"],
   step1: ["① 看看你的店", "① View your shop"],
   step1btn: ["查看店铺", "View shop"],
   step2: ["② 下载二维码，打印出来", "② Download the QR code and print it"],
-  qrWhy: ["打印这个二维码，贴在你的摊位上。游客用手机扫一下，就能看到你的商品和价格，还能问问题。", "Print this QR code and stick it on your stall. Visitors scan it with their phone to see your products and prices, and to ask questions."],
+  qrWhy: ["贴在摊位上，游客扫码就能看商品和价格，还能提问。", "Stick it on your stall. Visitors scan it to see your products and prices, and ask questions."],
   downloadQr: ["下载二维码", "Download QR code"],
   copyLink: ["复制店铺链接（发微信用）", "Copy shop link (to send by message)"],
   copied: ["链接已复制，可以粘贴发给别人了", "Link copied — paste it to send"],
@@ -111,7 +101,7 @@ const DICT = {
   step3: ["③ 像游客一样问一句试试", "③ Ask a question like a visitor would"],
   step3why: ["看看你的店会怎么回答游客。", "See how your shop answers visitors."],
   step3btn: ["试问一个问题", "Try asking a question"],
-  ownerWhy: ["游客问到你没说过的事，这里会答“请问摊主”，问题会记到你的摊主页面。在那里写一句答案，下次就能自动回答。", "When a visitor asks something you haven't said, your page replies “please ask the owner” and saves the question to your owner page. Write one answer there and it will be answered automatically next time."],
+  ownerWhy: ["游客问到你没说过的事，问题会记到摊主页面；你答一句，下次自动回答。", "Questions you haven't answered yet are saved to your owner page. Answer once and the page answers next time."],
   ownerPage: ["打开我的摊主页面（请收藏，不要分享这个链接）", "Open my owner page (bookmark it; don't share this link)"],
   another: ["重新开一家店", "Start another shop"],
   // shop
@@ -143,7 +133,7 @@ const DICT = {
   copyLinkShort: ["复制链接", "Copy link"],
   close: ["关闭", "Close"],
   liveFooter: ["这个页面是用摊主说的三句话自动做的，用时", "This page was built automatically from three sentences the stall owner said, in"],
-  hypeFooter: ["已检查：没有“最好、第一”这类夸大的话，没有摊主没说过的价格或说法。", "Checked: no “best / No.1” style exaggeration, and no price or claim the owner didn't say."],
+  hypeFooter: ["已检查：没有夸大的话，也没有摊主没说过的价格或说法。", "Checked: no exaggeration, and no price or claim the owner didn't say."],
   openOwn: ["我也是摊主，开我的店 →", "I run a stall too — open my shop →"],
   tryHint: ["像游客一样，在下面问一个问题试试。", "Ask a question below, like a visitor would."],
   ownerTitle: ["摊主页面：游客问过、但这里答不上的问题", "Owner page: questions visitors asked that this page couldn't answer"],
@@ -173,7 +163,7 @@ const I18N = {
   init() {
     let l = new URLSearchParams(location.search).get("lang");
     if (!l) { try { l = localStorage.getItem("lang"); } catch {} }
-    if (!l) l = (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en";
+    if (!l) l = "zh";
     this.lang = l === "en" ? "en" : "zh";
     this.apply();
     document.querySelectorAll("[data-act=lang]").forEach((b) => b.addEventListener("click", () => this.set(this.lang === "zh" ? "en" : "zh")));
@@ -188,6 +178,7 @@ const I18N = {
     document.documentElement.lang = this.lang === "zh" ? "zh-CN" : "en";
     document.querySelectorAll("[data-i]").forEach((el) => (el.textContent = this.t(el.dataset.i)));
     document.querySelectorAll("[data-i-ph]").forEach((el) => (el.placeholder = this.t(el.dataset.iPh)));
+    document.querySelectorAll("[data-i-title]").forEach((el) => (el.title = this.t(el.dataset.iTitle)));
     document.querySelectorAll("[data-i-aria]").forEach((el) => el.setAttribute("aria-label", this.t(el.dataset.iAria)));
     document.querySelectorAll("[data-lang]").forEach((el) => el.classList.toggle("hidden", el.dataset.lang !== this.lang));
   },

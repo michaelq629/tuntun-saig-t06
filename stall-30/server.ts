@@ -8,7 +8,6 @@ import QRCode from "qrcode";
 import { generateShop, type Shop } from "./lib/generate.ts";
 import { answer, type Lang } from "./lib/agent.ts";
 import { getShop, saveShop, samples, logQuestion, questionsOf, ROOT } from "./lib/store.ts";
-import { transcribe, SttError, STT_MAX_BYTES } from "./lib/stt.ts";
 import { dashboard, exportXlsx, type Filters } from "./lib/admin.ts";
 import { readOptions } from "./lib/generate.ts";
 
@@ -42,9 +41,6 @@ const readFilters = (b: any): Filters => ({
   status: ["needs-owner", "ok", "quiet"].includes(b.status) ? b.status : undefined, includeTest: b.includeTest === true,
 });
 
-// Speech-to-text limits: per visitor IP at most 8 recordings a minute, and at most 2 transcriptions at once.
-const sttHits = new Map<string, number[]>();
-let sttBusy = 0;
 // The visitor's IP: Cloudflare's header is trusted only when the request comes from the local tunnel.
 const clientIp = (req: IncomingMessage) => {
   const peer = req.socket.remoteAddress ?? "";
@@ -52,23 +48,6 @@ const clientIp = (req: IncomingMessage) => {
   const cf = req.headers["cf-connecting-ip"];
   return local && typeof cf === "string" && cf ? cf.trim() : peer;
 };
-// Reads an upload of at most `max` bytes within 10 s; a slow or stalled upload is cut off so it can't hold a
-// transcription slot.
-async function rawBody(req: IncomingMessage, max: number): Promise<Buffer> {
-  const chunks: Buffer[] = [];
-  let size = 0, late = false;
-  const deadline = setTimeout(() => { late = true; req.destroy(); }, 10000);
-  try {
-    for await (const c of req) {
-      size += c.length;
-      if (size > 4 * max) { req.destroy(); break; }
-      if (size <= max) chunks.push(c as Buffer);
-    }
-  } catch { /* destroyed */ } finally { clearTimeout(deadline); }
-  if (late) throw Object.assign(new Error("upload too slow"), { status: 408 });
-  if (size > max) throw Object.assign(new Error("too large"), { status: 413 });
-  return Buffer.concat(chunks);
-}
 
 const PORT = Number(process.env.PORT ?? 5730);
 const BASE = (process.env.PUBLIC_BASE_URL ?? `http://localhost:${PORT}`).replace(/\/$/, "");
@@ -76,7 +55,7 @@ const PUB = join(ROOT, "public");
 const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml", ".json": "application/json; charset=utf-8", ".md": "text/markdown; charset=utf-8" };
 
 const send = (res: ServerResponse, code: number, body: string | Buffer, type = "application/json; charset=utf-8") => {
-  res.writeHead(code, { "content-type": type, "cache-control": "no-store" });
+  res.writeHead(code, { "content-type": type, "cache-control": "no-store, no-transform" });
   res.end(body);
 };
 const json = (res: ServerResponse, code: number, v: unknown) => send(res, code, JSON.stringify(v));
@@ -186,29 +165,6 @@ const server = createServer(async (req, res) => {
         console.log(`shop ${id} live, model ${shop.model}, ${shop.genMs} ms`);
         return json(res, 200, { id, url: shopUrl(id), path: `/s/${id}`, ownerKey: shop.ownerKey, name: shop.name, genMs: shop.genMs, check: shop.check, options: shop.options });
       }
-      if (p === "/api/stt") {
-        const ip = clientIp(req), now = Date.now();
-        const hits = (sttHits.get(ip) ?? []).filter((t) => now - t < 60000);
-        if (hits.length >= 8 || sttBusy >= 2) {
-          await rawBody(req, STT_MAX_BYTES).catch(() => {});
-          return err(res, 429, "录音太频繁了，请稍等一会儿再试，或者直接打字。", "Too many recordings — wait a moment and try again, or type.");
-        }
-        hits.push(now);
-        sttHits.delete(ip); sttHits.set(ip, hits); // re-insert so the map stays oldest-first
-        while (sttHits.size > 5000) sttHits.delete(sttHits.keys().next().value!);
-        sttBusy++; // the slot is held from here, through reading the body, until the reply
-        try {
-          let audio: Buffer;
-          try { audio = await rawBody(req, STT_MAX_BYTES); }
-          catch { return err(res, 413, "录音太长了（最长 10 秒），请分两次说。", "That recording is too long (10 s max) — say it in two parts."); }
-          if (audio.length < 200) return err(res, 422, "没录到声音，请再试一次，或者直接打字。", "No sound recorded — try again, or type.");
-          const text = await transcribe(audio, url.searchParams.get("lang") === "en" ? "en" : "zh");
-          return json(res, 200, { text });
-        } catch (e) {
-          if (e instanceof SttError) return err(res, e.status, e.zh, e.en);
-          throw e;
-        } finally { sttBusy--; }
-      }
       // Change a choice and rebuild from the same three sentences: same link, same QR code, owner key required.
       let m = p.match(/^\/api\/shops\/([a-z0-9-]+)\/regenerate$/);
       if (m) {
@@ -229,7 +185,7 @@ const server = createServer(async (req, res) => {
         if (ok === "bad") return err(res, 403, "PIN 不对。", "Wrong PIN.");
         const f = readFilters(b);
         if (p === "/api/admin/stats") return json(res, 200, dashboard(f));
-        res.writeHead(200, { "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "content-disposition": `attachment; filename="stalls-${new Date().toISOString().slice(0, 10)}.xlsx"`, "cache-control": "no-store" });
+        res.writeHead(200, { "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "content-disposition": `attachment; filename="stalls-${new Date().toISOString().slice(0, 10)}.xlsx"`, "cache-control": "no-store, no-transform" });
         return res.end(await exportXlsx(f));
       }
       m = p.match(/^\/api\/shops\/([a-z0-9-]+)\/live$/);

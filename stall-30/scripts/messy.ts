@@ -164,19 +164,8 @@ r = await post("/api/shops/nope/ask", JSON.stringify({ q: "hi" }));
 check(r.status === 404 && !!r.body?.error?.en, "API: asking a shop that doesn't exist → 404");
 r = await post("/api/shops/amei-leather/ask", JSON.stringify({ q: "   " }));
 check(r.status === 400, "API: empty question → 400");
-// Speech-to-text API (real Whisper on our own server).
-const raw = (path: string, body: Buffer, type = "audio/webm") => fetch(BASE + path, { method: "POST", headers: { "content-type": type, "x-stall-test": TEST_KEY }, body }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) }));
-r = await raw("/api/stt?lang=zh", Buffer.alloc(3 * 1024 * 1024, 1));
-check(r.status === 413 && !!r.body?.error?.zh && !!r.body?.error?.en, "STT: recording over 2 MB → 413 with a zh+en message", JSON.stringify(r).slice(0, 200));
-r = await raw("/api/stt?lang=zh", Buffer.alloc(5000, 7));
-check(r.status === 422 && !!r.body?.error?.en, "STT: unreadable audio → 422 with a zh+en message (never 5xx)", JSON.stringify(r).slice(0, 200));
-const TTS = "/home/michael/tuntun-public/data/tts-cache/092b74abb5462bf5b81a0d44bb0b9c0b.mp3";
-const { existsSync, readFileSync } = await import("node:fs");
-if (existsSync(TTS)) {
-  const t0 = Date.now();
-  r = await raw("/api/stt?lang=en", readFileSync(TTS), "audio/mpeg");
-  check(r.status === 200 && /welcome/i.test(r.body?.text ?? ""), `STT: a real English clip is transcribed on our own Whisper server in ${((Date.now() - t0) / 1000).toFixed(1)} s (“${String(r.body?.text).slice(0, 40)}…”)`, JSON.stringify(r).slice(0, 200));
-}
+r = await post("/api/stt?lang=zh", "x");
+check(r.status === 404, "voice input is retired: /api/stt no longer exists (owners type their three sentences)", `${r.status}`);
 // Organiser dashboard and rebuild: owner keys never leak, wrong keys and PINs are refused.
 r = await post("/api/admin/stats", JSON.stringify({ pin: "2026", includeTest: true }));
 check(r.status === 200 && !JSON.stringify(r.body).includes("ownerKey") && r.body.rows.length > 0, `admin API: correct PIN → ${r.body?.rows?.length} stalls, no owner keys in the data`);

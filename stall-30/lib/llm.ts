@@ -1,13 +1,14 @@
-// LLM calls. Grok (xAI, OpenAI-compatible) first; Michael's Claude CLI as the fallback.
+// LLM calls. Grok (xAI, OpenAI-compatible) first; a local Claude CLI as the fallback.
 // The token is read at call time from a file outside the repo and never logged.
 import { readFileSync } from "node:fs";
 import { execFile } from "node:child_process";
-import { tmpdir } from "node:os";
+import { tmpdir, homedir } from "node:os";
+import { join } from "node:path";
 
-const TOKEN_FILE = process.env.XAI_TOKEN_FILE ?? "/home/michael/tuntun-public/data/xai-token";
+const TOKEN_FILE = process.env.XAI_TOKEN_FILE ?? join(homedir(), "tuntun-public/data/xai-token");
 export const FAST = "grok-4.20-0309-non-reasoning";
 export const SMART = "grok-4.20-0309-reasoning";
-const CLAUDE = process.env.CLAUDE_BIN ?? "/home/michael/.local/bin/claude";
+const CLAUDE = process.env.CLAUDE_BIN ?? join(homedir(), ".local/bin/claude");
 
 // Token usage of every Grok call in this process, for the cost figures (eval/run.ts reads it).
 export const usageLog: { model: string; prompt: number; cached: number; completion: number }[] = [];

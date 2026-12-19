@@ -117,11 +117,7 @@ async function run(ctx: BrowserContext, lang: string) {
   await click(page, page.locator("a[data-act=eval]"), "home");
   check(new URL(page.url()).pathname === "/eval" && /\d+\/\d+/.test((await page.locator("#score").textContent())!), `[${lang}] home: eval link → /eval with score`);
   await go("/");
-  await click(page, page.locator("button[data-act=tour]"), "home");
-  await page.locator(".tour-tip").waitFor({ timeout: 5000 });
-  check((await page.locator(".tour-ring").isVisible()) && /1 \/ 6/.test((await page.locator(".tour-tip").textContent()) ?? ""), `[${lang}] home: “show me how” starts the tour at step 1`);
-  await page.locator(".tour-tip [data-tour=skip]").click();
-  check((await page.locator(".tour-tip").count()) === 0, `[${lang}] home: “skip tour” closes it`);
+  check((await page.locator("[data-act=tour]").count()) === 0 && (await page.locator(".tour-tip").count()) === 0, `[${lang}] home: no tutorial button or tour bubble on the stall owner's screens`);
   await go("/");
   await click(page, page.locator("a[data-act=admin]"), "home");
   check(new URL(page.url()).pathname === "/admin" && (await page.locator("#pin").isVisible()), `[${lang}] home: organiser dashboard link → PIN screen`);
@@ -135,12 +131,7 @@ async function run(ctx: BrowserContext, lang: string) {
   await click(page, page.locator("a[data-act=home]"), "new");
   check(new URL(page.url()).pathname === "/", `[${lang}] new: brand link → home`);
   await go("/new");
-  await click(page, page.locator("button[data-act=tour]"), "new");
-  await page.waitForURL((u) => u.pathname === "/", { timeout: 10000 });
-  await page.locator(".tour-tip").waitFor({ timeout: 5000 });
-  check(/1 \/ 6/.test((await page.locator(".tour-tip").textContent()) ?? ""), `[${lang}] new: “show me how” goes home and starts the tour`);
-  await page.locator(".tour-tip [data-tour=skip]").click();
-  await go("/new");
+  check((await page.locator("[data-act=tour], [data-mic]").count()) === 0, `[${lang}] new: typing only — no voice buttons, no tutorial button`);
   // Choices before building: each one selects, and its explanation changes with it.
   for (const [opt, val] of [["cards", "illustrated"], ["lang", "zh"], ["cards", "simple"], ["lang", "bi"]]) {
     const help0 = await page.locator(`#choices [data-opt=${opt}]`).first().locator("xpath=../following-sibling::span").textContent();
@@ -154,25 +145,6 @@ async function run(ctx: BrowserContext, lang: string) {
     await click(page, page.locator(`#choices [data-opt=tone][data-val=${val}]`), "new");
     check((await page.locator(`#choices [data-opt=tone][data-val=${val}]`).getAttribute("aria-pressed")) === "true", `[${lang}] new: “more options” → tone ${val}`);
   }
-  // Mic: records with MediaRecorder (fake microphone in this browser) and posts to /api/stt, stubbed here
-  // so the e2e doesn't load the shared Whisper server. Tap to start, tap to stop, text lands in the box.
-  const STUB = lang === "zh" ? "测试语音文字" : "voice test text";
-  let sttCalls = 0;
-  await page.route("**/api/stt**", (route) => { sttCalls++; route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ text: STUB }) }); });
-  for (const id of ["s1", "s2", "s3"]) {
-    const mic = page.locator(`[data-mic=${id}]`);
-    await click(page, mic, "new");
-    await page.waitForTimeout(700);
-    const listening = (await page.locator(`#m-${id}`).textContent()) ?? "";
-    const label = (await mic.textContent()) ?? "";
-    await mic.click(); // stop
-    await page.waitForFunction(([sel, txt]) => (document.querySelector(sel) as HTMLTextAreaElement).value.includes(txt), [`#${id}`, STUB] as const, { timeout: 10000 }).catch(() => {});
-    const val = await page.locator(`#${id}`).inputValue();
-    const done = (await page.locator(`#m-${id}`).textContent()) ?? "";
-    check(/正在听|Listening/.test(listening) && /说完了|Done speaking/.test(label) && val.includes(STUB) && inLang(done, lang), `[${lang}] new: mic ${id} → “${listening.slice(0, 12)}…” → stop → transcribed text in the box (“${done.slice(0, 20)}…”)`, JSON.stringify({ listening, label, val, done }));
-  }
-  check(sttCalls === 3, `[${lang}] new: each recording sent once to our own /api/stt (no Google)`, `${sttCalls}`);
-  await page.unroute("**/api/stt**");
   await click(page, page.locator("#clear"), "new");
   await click(page, page.locator("#example"), "new");
   const vals = await Promise.all(["#s1", "#s2", "#s3"].map((s) => page.locator(s).inputValue()));
@@ -394,6 +366,13 @@ async function run(ctx: BrowserContext, lang: string) {
   await click(page, page.locator("a[data-act=home]"), "admin");
   check(new URL(page.url()).pathname === "/", `[${lang}] admin: brand link → home`);
   await go("/admin");
+  await click(page, page.locator("button[data-act=tour]"), "admin");
+  await page.waitForURL((u) => u.pathname === "/", { timeout: 10000 });
+  await page.locator(".tour-tip").waitFor({ timeout: 5000 });
+  check(/1 \/ 6/.test((await page.locator(".tour-tip").textContent()) ?? ""), `[${lang}] admin: “show me how” goes home and starts the tour at step 1`);
+  await page.locator(".tour-tip [data-tour=skip]").click();
+  check((await page.locator(".tour-tip").count()) === 0, `[${lang}] admin: “skip tour” closes it`);
+  await go("/admin");
   await page.locator("#stalls").waitFor({ timeout: 15000 });
   await langToggle(page, lang, "admin", "h1");
 
@@ -466,11 +445,19 @@ async function runTour(lang: string, size: { width: number; height: number }, en
   const step = async (n: number) => { await page.waitForFunction((n) => (document.querySelector(".tour-tip")?.textContent || "").includes(`${n} / 6`), n, { timeout: 60000 }); await page.waitForTimeout(250); };
   const tipNext = () => page.locator(".tour-tip [data-tour=next]").click();
   await page.goto(`${BASE}/?lang=${lang}`);
-  await step(1); check(await ringOn("a[data-act=start]"), `${tag}: first visit starts by itself; step 1 highlights “open my shop”`);
+  await page.waitForTimeout(600);
+  check((await page.locator(".tour-tip").count()) === 0, `${tag}: a first visit never starts the tour by itself`);
+  await page.goto(`${BASE}/admin?lang=${lang}`);
+  await page.locator("button[data-act=tour]").click();
+  await page.waitForURL((u) => u.pathname === "/");
+  await step(1); check(await ringOn("a[data-act=start]"), `${tag}: the organiser's “show me how” starts it; step 1 highlights “open my shop”`);
   await tipNext(); await page.waitForURL((u) => u.pathname === "/new");
   await step(2); check((await ringOn("#boxes")) && (await page.locator("#s1").inputValue()).length > 5, `${tag}: step 2 highlights the 3 boxes, filled with the sample`);
   await tipNext(); await step(3); check(await ringOn("#create"), `${tag}: step 3 highlights “build my shop”`);
-  await tipNext(); await page.locator("#qrCard").waitFor({ timeout: 90000 });
+  await tipNext();
+  await page.locator("#building:not(.hidden)").waitFor({ timeout: 5000 });
+  check((await page.locator(".tour-tip").count()) === 0 && (await page.locator("#form").isHidden()), `${tag}: while building, one progress card replaces the form (no tour bubble on top)`);
+  await page.locator("#qrCard").waitFor({ timeout: 90000 });
   await step(4); check(await ringOn("#qrCard"), `${tag}: step 4 highlights the QR code on the ready screen (owner page link below)`);
   await tipNext(); await page.waitForURL((u) => u.pathname.startsWith("/s/"));
   await step(5); check((await ringOn("#composer")) && (await page.locator("#q").inputValue()).length > 0, `${tag}: step 5 highlights the question box, a sample question filled in`);

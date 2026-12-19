@@ -1,11 +1,10 @@
 // Guided tour for first-time users (rule 12): six steps on the built-in sample, one highlighted spot at a time.
-// Starts by itself on the first visit to the home page; "演示教程 / Show me how" replays it; "跳过" skips it.
+// Started only from the organiser dashboard's "演示教程 / Show me how" button; "跳过" skips it.
 // The step lives in sessionStorage so it follows the user from page to page.
 const TOUR = {
   total: 6,
   get() { try { return Number(sessionStorage.getItem("tourStep")) || 0; } catch { return 0; } },
   set(n) { try { n ? sessionStorage.setItem("tourStep", String(n)) : sessionStorage.removeItem("tourStep"); } catch {} },
-  seen() { try { return localStorage.getItem("tourDone") === "1"; } catch { return true; } },
   finish() { try { localStorage.setItem("tourDone", "1"); } catch {} this.set(0); this.hide(); },
   start() { this.set(1); if (location.pathname !== "/") location.href = `/?lang=${I18N.lang}`; else this.show(1); },
   // Each step: where it runs, what it highlights, and what happens on "next" or on tapping the highlighted spot.
@@ -26,12 +25,6 @@ const TOUR = {
     return (this.els = { ring, tip });
   },
   hide() { if (this.els) { this.els.ring.remove(); this.els.tip.remove(); this.els = null; } cancelAnimationFrame(this.raf); this.cur = 0; },
-  waiting(textKey) { // between steps (e.g. while the shop is being built)
-    const { ring, tip } = this.build();
-    ring.style.display = "none";
-    tip.innerHTML = `<p class="small" style="margin:0">${t(textKey)}</p>`;
-    tip.style.left = "16px"; tip.style.right = "16px"; tip.style.top = "auto"; tip.style.bottom = "120px";
-  },
   show(n) {
     const st = this.steps[n];
     if (!st || !st.path.test(location.pathname)) return;
@@ -52,7 +45,7 @@ const TOUR = {
     tip.querySelector("[data-tour=replay]")?.addEventListener("click", () => this.start());
     // Tapping the highlighted spot itself also moves the tour on.
     if (n === 1) target.addEventListener("click", () => this.set(2), { once: true, capture: true });
-    if (n === 3) target.addEventListener("click", () => { this.set(4); this.waiting("tourBuilding"); }, { once: true, capture: true });
+    if (n === 3) target.addEventListener("click", () => { this.set(4); this.hide(); }, { once: true, capture: true });
     const place = () => {
       if (this.cur !== n || !this.els) return;
       const el = document.querySelector(st.target);
@@ -73,8 +66,7 @@ const TOUR = {
   init() {
     document.querySelectorAll("[data-act=tour]").forEach((b) => b.addEventListener("click", () => this.start()));
     const n = this.get();
-    if (n) { if (n === 4 && !document.querySelector("#qrCard")) this.waiting("tourBuilding"); else this.show(n); return; }
-    if (location.pathname === "/" && !this.seen()) this.show(1); // first visit
+    if (n && !(n === 4 && !document.querySelector("#qrCard"))) this.show(n);
     document.addEventListener("langchange", () => this.cur && this.show(this.cur));
   },
 };

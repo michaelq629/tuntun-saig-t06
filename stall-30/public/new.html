@@ -4,23 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>开我的店 · Open my shop</title>
-<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/app.css?v=1219">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏮%3C/text%3E%3C/svg%3E">
 </head>
-<body>
+<body class="new">
 <!--DATA-->
 <header class="top"><div class="wrap">
   <a class="brand" href="/" data-act="home"><span class="dot">店</span><span data-i="brand"></span></a>
-  <button data-act="tour" data-i="tourBtn"></button>
   <button data-act="lang" data-i="langBtn" data-i-aria="langAria"></button>
 </div></header>
 <main class="wrap narrow">
   <h1 data-i="newTitle"></h1>
   <p class="small" data-i="newIntro"></p>
   <section class="card stack hidden" id="lastShop" aria-live="polite"></section>
-  <div class="timer" id="timer" title="">
+  <div class="timer" id="timer" data-i-title="timerHow">
     <span class="clock" id="clock">00:00</span>
-    <span class="tiny"><span data-i="timerLabel"></span> · <span id="tstate" data-i="timerIdle"></span><br><span data-i="timerHow"></span></span>
+    <span class="small"><span data-i="timerLabel"></span> · <span id="tstate" class="pill" data-i="timerIdle"></span></span>
   </div>
 
   <form id="form" class="stack" autocomplete="off" novalidate>
@@ -28,17 +27,14 @@
     <div class="card q">
       <label for="s1" data-i="q1"></label>
       <textarea id="s1" maxlength="400" data-i-ph="q1ph"></textarea>
-      <div class="row"><button type="button" class="mic" data-mic="s1" data-i="mic"></button><span class="tiny micmsg" id="m-s1" role="status"></span></div>
     </div>
     <div class="card q">
       <label for="s2" data-i="q2"></label>
       <textarea id="s2" maxlength="400" data-i-ph="q2ph"></textarea>
-      <div class="row"><button type="button" class="mic" data-mic="s2" data-i="mic"></button><span class="tiny micmsg" id="m-s2" role="status"></span></div>
     </div>
     <div class="card q">
       <label for="s3" data-i="q3"></label>
       <textarea id="s3" maxlength="400" data-i-ph="q3ph"></textarea>
-      <div class="row"><button type="button" class="mic" data-mic="s3" data-i="mic"></button><span class="tiny micmsg" id="m-s3" role="status"></span></div>
     </div>
     </div>
     <div class="row">
@@ -48,22 +44,25 @@
     <section class="card stack" id="choices"></section>
     <div class="composer" id="composer">
       <div class="err hidden" id="err" role="alert"></div>
-      <div class="hidden" id="progress" aria-live="polite">
-        <ol class="progress">
-          <li data-step="1" data-i="pg1"></li>
-          <li data-step="2" data-i="pg2"></li>
-          <li data-step="3" data-i="pg3"></li>
-          <li data-step="4" data-i="pg4"></li>
-        </ol>
-      </div>
       <button type="submit" class="primary big" id="create" data-i="create"></button>
     </div>
   </form>
 
+  <section class="card building hidden" id="building" aria-live="polite">
+    <span class="spinner big" aria-hidden="true"></span>
+    <h2 data-i="creating"></h2>
+    <ol class="progress">
+      <li data-i="pg1"></li>
+      <li data-i="pg2"></li>
+      <li data-i="pg3"></li>
+      <li data-i="pg4"></li>
+    </ol>
+  </section>
+
   <section class="hidden stack" id="result" aria-live="polite"></section>
 </main>
-<script src="/i18n.js"></script>
-<script src="/tour.js"></script>
+<script src="/i18n.js?v=1219b"></script>
+<script src="/tour.js?v=1219"></script>
 <script>
 const EXAMPLES = [
   ["我叫阿梅，在黎黄陂路市集17号摊位，卖自己手工缝的牛皮小物，我家皮具是整条街最好的。", "卡包38块，钥匙扣25块，零钱包45块，都可以现场免费刻名字缩写。", "每周五到周日下午两点到晚上九点出摊，微信支付宝都行，下雨天不出摊。"],
@@ -80,7 +79,7 @@ let opts = { cards: "simple", lang: "bi", tone: "brief" };
 function choicesHtml(prefix, o, open) {
   const one = (c) => `<div class="choice"><span class="small"><b>${t(c.label)}</b></span>
     <div class="seg" role="group" aria-label="${escHtml(t(c.label))}">${c.vals.map(([v, k]) => `<button type="button" data-opt="${c.key}" data-val="${v}" data-scope="${prefix}" aria-pressed="${o[c.key] === v}">${t(k)}</button>`).join("")}</div>
-    <span class="tiny">${t(c.vals.find(([v]) => v === o[c.key])[2])}</span></div>`;
+    <span class="small">${t(c.vals.find(([v]) => v === o[c.key])[2])}</span></div>`;
   return OPTS.filter((c) => !c.more).map(one).join("") + `<details${open ? " open" : ""} data-more="${prefix}"><summary data-act="more-${prefix}">${t("moreOpts")}</summary>${OPTS.filter((c) => c.more).map(one).join("")}</details>`;
 }
 function renderChoices() {
@@ -141,50 +140,10 @@ $("example").addEventListener("click", () => {
 });
 $("clear").addEventListener("click", () => {
   ids.forEach((i) => ($(i).value = "")); store.set("draft", null); resetTimer(); hideErr();
-  $("result").classList.add("hidden"); $("progress").classList.add("hidden"); $("form").classList.remove("hidden");
+  $("result").classList.add("hidden"); $("building").classList.add("hidden"); $("form").classList.remove("hidden"); $("timer").classList.remove("hidden");
   document.querySelectorAll("[data-i=newTitle], [data-i=newIntro]").forEach((e) => e.classList.remove("hidden"));
   document.body.classList.add("has-composer");
 });
-
-// Voice: record in the browser (MediaRecorder), transcribe on our own server with open-source Whisper.
-// Tap once to start, tap again to stop (stops by itself after 10 s, the speech server's audio window). No audio goes to Google or any cloud.
-let rec = null, recBtn = null, recTimer = null;
-const micMsg = (msg, key, extra = "") => { msg.dataset.i = key; msg.textContent = key ? t(key) + extra : ""; };
-const micIdle = (btn) => { btn.classList.remove("on"); btn.dataset.i = "mic"; btn.textContent = t("mic"); btn.disabled = false; };
-document.querySelectorAll("[data-mic]").forEach((btn) => btn.addEventListener("click", async () => {
-  const target = btn.dataset.mic, msg = $("m-" + target);
-  if (rec) { if (recBtn === btn) rec.stop(); return; }
-  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { micMsg(msg, "micNo"); return; }
-  let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-  catch { micMsg(msg, "micDenied"); return; }
-  startTimer();
-  const chunks = [];
-  rec = new MediaRecorder(stream); recBtn = btn;
-  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
-  rec.onstop = async () => {
-    clearTimeout(recTimer);
-    stream.getTracks().forEach((tr) => tr.stop());
-    rec = null; recBtn = null;
-    btn.classList.remove("on"); btn.dataset.i = "mic"; btn.textContent = t("mic"); btn.disabled = true;
-    micMsg(msg, "micTranscribing");
-    try {
-      const blob = new Blob(chunks, { type: chunks[0]?.type || "audio/webm" });
-      const r = await fetch(`/api/stt?lang=${I18N.lang}`, { method: "POST", headers: { "content-type": blob.type || "application/octet-stream" }, body: blob });
-      const data = await r.json().catch(() => ({}));
-      if (!r.ok) { msg.dataset.i = ""; msg.textContent = I18N.pick(data.error) || t("micErr"); return; }
-      const box = $(target);
-      box.value = (box.value.trim() ? box.value.trim() + " " : "") + data.text;
-      saveDraft();
-      micMsg(msg, "micDone");
-    } catch { micMsg(msg, "micNet"); }
-    finally { micIdle(btn); }
-  };
-  rec.start();
-  btn.classList.add("on"); btn.dataset.i = "micStop"; btn.textContent = t("micStop");
-  micMsg(msg, "micListening");
-  recTimer = setTimeout(() => rec?.state === "recording" && rec.stop(), 10000);
-}));
 
 function showErr(text, key) { const e = $("err"); e.textContent = text; e.dataset.key = key || ""; e.classList.remove("hidden"); }
 function hideErr() { $("err").classList.add("hidden"); $("err").textContent = ""; }
@@ -192,10 +151,16 @@ function hideErr() { $("err").classList.add("hidden"); $("err").textContent = ""
 let stepTimer = [];
 function progress(on) {
   stepTimer.forEach(clearTimeout); stepTimer = [];
-  const lis = [...document.querySelectorAll("#progress li")];
+  const lis = [...document.querySelectorAll("#building li")];
   lis.forEach((li) => (li.className = ""));
-  if (!on) { $("progress").classList.add("hidden"); return; }
-  $("progress").classList.remove("hidden");
+  const intro = document.querySelectorAll("[data-i=newTitle], [data-i=newIntro], #lastShop");
+  $("form").classList.toggle("hidden", on);
+  $("building").classList.toggle("hidden", !on);
+  document.body.classList.toggle("has-composer", !on);
+  intro.forEach((e) => e.classList.toggle("is-building", on));
+  if (!on) return;
+  programmaticScroll = true;
+  window.scrollTo({ top: 0, behavior: "instant" });
   const mark = (n) => lis.forEach((li, i) => (li.className = i < n - 1 ? "done" : i === n - 1 ? "on" : ""));
   mark(1);
   stepTimer.push(setTimeout(() => mark(2), 1200), setTimeout(() => mark(3), 2600));
@@ -232,6 +197,7 @@ $("form").addEventListener("submit", async (ev) => {
     $("form").classList.add("hidden");
     document.querySelectorAll("[data-i=newTitle], [data-i=newIntro]").forEach((e) => e.classList.add("hidden"));
     document.body.classList.remove("has-composer");
+    $("timer").classList.add("hidden");
     renderResult();
     if (TOUR.get() === 4) setTimeout(() => TOUR.show(4), 50);
     // The result starts at the top of the screen: title, measured time and QR without scrolling.
@@ -239,6 +205,7 @@ $("form").addEventListener("submit", async (ev) => {
     window.scrollTo({ top: 0, behavior: "instant" });
   } catch (e) {
     progress(false);
+    $("composer").scrollIntoView({ block: "end", behavior: "instant" });
     if (e.server) { lastServerErr = e.server; showErr(I18N.pick(e.server), "server"); }
     else showErr(t("netErr"), "netErr");
   } finally {
@@ -246,6 +213,10 @@ $("form").addEventListener("submit", async (ev) => {
   }
 });
 
+function boastPhrase(word) {
+  const clause = ids.map((i) => $(i).value).join("。").split(/[，。！？；,.!?;]/).find((c) => c.includes(word));
+  return clause ? clause.trim() : word;
+}
 function renderResult() {
   if (!result) return;
   const r = result, el = $("result");
@@ -253,10 +224,10 @@ function renderResult() {
   const boasts = r.check.ownerBoasts || [];
   if (!regenOpts) regenOpts = { ...(r.options || opts) };
   el.innerHTML = `
-    <h1 style="margin-bottom:0">🎉 ${t("readyTitle")}</h1>
-    <p class="small" style="margin-top:4px"><b>${t("measured")} <span id="liveTime">${clock(r.liveMs)}</span></b>
-      <span class="pill ${r.liveMs <= 600000 ? "ok" : "bad"}">${r.liveMs <= 600000 ? t("within10") : t("over10")}</span><br>
-      <span class="tiny">${t("measuredExplain")} ${(r.genMs / 1000).toFixed(1)} ${t("sec")}${I18N.lang === "zh" ? "。" : "."}</span></p>
+    <h1 class="ready-h">${t("readyTitle")}</h1>
+    <p class="small ready-time" title="${escHtml(`${t("measuredExplain")} ${(r.genMs / 1000).toFixed(1)} ${t("sec")}`)}"><b>${t("measured")} <span id="liveTime">${clock(r.liveMs)}</span></b>
+      <span class="pill ${r.liveMs <= 600000 ? "ok" : "bad"}">${r.liveMs <= 600000 ? t("within10") : t("over10")}</span></p>
+    ${boasts.length ? `<div class="flag" id="boasts"><span class="pill warn">${t("boastsKept")}</span>${boasts.map((w) => `<s class="chip">${escHtml(boastPhrase(w))}</s>`).join("")}</div>` : ""}
     <div class="ready-grid stack">
       <div class="card stack">
         <h2 style="margin:0">${t("step1")}</h2>
@@ -266,7 +237,7 @@ function renderResult() {
         <h2 style="margin:0">${t("step2")}</h2>
         <p class="small">${t("qrWhy")}</p>
         <img class="qr big" src="/qr/${r.id}.svg" alt="QR" id="qrimg">
-        <p class="tiny" style="text-align:center;word-break:break-all" id="shopUrl">${escHtml(r.url)}</p>
+        <p class="small" style="text-align:center;word-break:break-all" id="shopUrl">${escHtml(r.url)}</p>
         <a class="btn primary big" href="/qr/${r.id}.png" download="shop-${r.id}-qr.png" data-act="download">${t("downloadQr")}</a>
         <button type="button" id="copy">${t("copyLink")}</button>
       </div>
@@ -281,9 +252,8 @@ function renderResult() {
       </div>
       <div class="card stack" id="regen"></div>
     </div>
-    <p class="tiny">${t("checkNone")}</p>
-    ${boasts.length ? `<p class="tiny" id="boasts">${t("boastsKept")} ${boasts.map((w) => `“${escHtml(w)}”`).join(" ")}</p>` : ""}
-    ${removed.length ? `<p class="tiny" id="removed">${t("checkRemoved")} ${removed.map((i) => `“${escHtml(i.term)}”（${t("kind_" + i.kind)}）`).join(" ")}</p>` : ""}
+    <p class="small">${t("checkNone")}</p>
+    ${removed.length ? `<p class="small" id="removed">${t("checkRemoved")} ${removed.map((i) => `“${escHtml(i.term)}”（${t("kind_" + i.kind)}）`).join(" ")}</p>` : ""}
     <button type="button" class="ghost" id="another">${t("another")}</button>`;
   el.classList.remove("hidden");
   renderRegen();
@@ -296,8 +266,8 @@ function renderRegen() {
   const el = $("regen");
   if (!el || !result) return;
   const open = document.querySelector("details[data-more=regen]")?.open;
-  el.innerHTML = `<h2 style="margin:0">${t("regenTitle")}</h2><p class="tiny">${t("regenWhy")}</p>${choicesHtml("regen", regenOpts, open)}
-    <button type="button" class="primary" id="regenBtn"${regenBusy ? " disabled" : ""}>${t(regenBusy ? "regenBusy" : "regenBtn")}</button><span class="tiny" id="regenMsg" role="status"></span>`;
+  el.innerHTML = `<h2 style="margin:0" title="${escHtml(t("regenWhy"))}">${t("regenTitle")}</h2>${choicesHtml("regen", regenOpts, open)}
+    <button type="button" class="primary" id="regenBtn"${regenBusy ? " disabled" : ""}>${t(regenBusy ? "regenBusy" : "regenBtn")}</button><span class="small" id="regenMsg" role="status"></span>`;
   $("regenBtn").onclick = async () => {
     if (regenBusy) return;
     regenBusy = true; renderRegen();
@@ -323,7 +293,7 @@ function renderLast() {
   const el = $("lastShop");
   if (!last?.id || result) { el.classList.add("hidden"); return; }
   el.innerHTML = `<h2 style="margin:0">${t("lastTitle")}：${escHtml(I18N.pick(last.name) || last.id)}</h2>
-    <p class="tiny">${t("lastWhy")}</p>
+    <p class="small">${t("lastWhy")}</p>
     <div class="row"><a class="btn primary" href="${last.path}" data-act="last-view">${t("lastView")}</a>
     <a class="btn" href="${last.path}?owner=${encodeURIComponent(last.ownerKey)}" data-act="last-owner">${t("lastOwner")}</a></div>`;
   el.classList.remove("hidden");

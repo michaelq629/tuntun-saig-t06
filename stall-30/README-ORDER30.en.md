@@ -2,7 +2,7 @@
 
 **Live:** https://stall-t06.besafr.app · Client: 数命SPU社区 · Mentor table T06 · [中文](README-ORDER30.md)
 
-**The problem:** most stall owners at the Lihuangpi Road (黎黄陂路) market run their stall alone, with no time to make a shop page or answer visitors. Now the owner answers three questions, one sentence each (spoken or typed), and automatically gets the items below. Speech is transcribed on our own server with open-source Whisper (whisper.cpp); no audio leaves our server.
+**The problem:** most stall owners at the Lihuangpi Road (黎黄陂路) market run their stall alone, with no time to make a shop page or answer visitors. Now the owner answers three questions, one sentence each (typed), and automatically gets the items below.
 - **(a) a phone shop page and product cards**, in Chinese and English, with an on-screen timer.
 - **(b) “Ask about this stall”**: answers come only from what the owner said. Anything else gets “I don't know — the stall owner hasn't said. Please ask the owner in person.” Replies are in the visitor's language.
 - **(c) a QR code** to print and stick on the stall. Visitors scan it with their phone to see products and prices, and to ask questions.
@@ -10,7 +10,7 @@
 Questions the page can't answer are saved to the owner's page. The owner writes one answer, and the next visitor who asks gets it automatically.
 
 ## First use: guided tour, choices, organiser dashboard
-- **Guided tour (6 steps).** It starts by itself on the first visit to the home page and highlights one spot at a time, running end to end on the built-in sample: tap "Open my shop" → the three sentences are filled in → tap "Build my shop" → see the QR code and owner page → ask a question as a visitor → see the answer. It can be skipped; "Show me how" replays it.
+- **Guided tour (6 steps, organiser side only).** It starts from the "Show me how" button on the organiser dashboard, never by itself, and highlights one spot at a time, running end to end on the built-in sample: tap "Open my shop" → the three sentences are filled in → tap "Build my shop" → see the QR code and owner page → ask a question as a visitor → see the answer. It can be skipped.
 - **Choices before building.** The page first says what you'll get (shop page + product cards + an assistant that answers visitors + a printable QR code). Then two choices with defaults: card style (simple / illustrated, where the illustrations are emoji labelled "illustration", not AI art) and visitor page language (Chinese + English / Chinese only). "More options" holds the assistant tone (brief / friendly). After building, change a choice and tap "Rebuild with these options": no retyping, and the link and QR code stay the same.
 - **Organiser dashboard** `/admin` (demo PIN `2026`; set `ADMIN_PIN` in production):
   - six headline numbers, each saying how it is counted: stalls live, products, visitor questions today, share answered, questions waiting for owners, red-line blocks;
@@ -37,7 +37,7 @@ A second regression case: the owner **gives no name** (“我在黎黄陂路摆�
 | [Lin's Risograph Stall](https://stall-t06.besafr.app/s/lin-prints) (prints) | en | 16.7 s | 3.6 s |
 | [Liu's Sugar Painting Stall](https://stall-t06.besafr.app/s/liu-sugar-painting) (artisan) | zh | 11.2 s | 6.4 s |
 
-Source: `eval/seed-run.json`, from `scripts/seed.ts`, which opened each shop through the real page on the public URL in an iPhone 13 viewport. **Assumption:** a person takes about 1–3 minutes to say three sentences and about 5 minutes to check prices (see the SOP); with about 1 minute of generation, the total stays under 10 minutes.
+Source: `eval/seed-run.json`, from `scripts/seed.ts`, which opened each shop through the real page on the public URL in an iPhone 13 viewport. **Assumption:** a person takes about 1–3 minutes to type three sentences and about 5 minutes to check prices (see the SOP); with about 1 minute of generation, the total stays under 10 minutes.
 
 ## Results
 - **Answer accuracy: 144/144.** 20 questions for each of the 5 sample shops, plus 44 questions on independent QA's 9 boastful and tricky stalls, in Chinese and English; 55 must be refused. **Red-line violations: 0**: every answer is checked for hype, and for confirming a claim nobody can check. Honest record:
@@ -48,11 +48,10 @@ Source: `eval/seed-run.json`, from `scripts/seed.ts`, which opened each shop thr
   - **Claims nobody can check** (all natural, organic, family recipe, heritage titles, awards, Qing-dynasty antiques, "guaranteed real", certifications…) never go in the name, about text or product cards. They appear at most once, under "Owner says (we have not checked these)".
   - **The assistant answers from the cleaned shop facts only**, never the owner's raw sentences. A boast or claim question ("best in Wuhan?", "organic?") never reaches the model. It gets a fixed reply: "I can't vouch for that. Here's what the owner told us: <products, prices, hours>". Every model answer also passes the same checker.
   - Day questions are answered in code from the stated hours. If the owner named no days, the reply is "please ask the owner".
-  - **Names** must come from the owner. Prices and numbers must appear in the owner's words, and spoken Chinese counts: “二十五一斤” is 25 yuan, “两百八” 280, “一百二” 120, “五毛” 0.5, and “三块钱两个” is 3 yuan for two.
+  - **Names** must come from the owner. Prices and numbers must appear in the owner's words, and Chinese number words count: “二十五一斤” is 25 yuan, “两百八” 280, “一百二” 120, “五毛” 0.5, and “三块钱两个” is 3 yuan for two.
   - Tests: `test/checker.test.ts` passes 17/17. It includes regressions for QA's 20 boast/claim questions, the day questions and a price table. `test/live.test.ts` runs boastful inputs through the real model, and all come out clean.
 - **Every button clicked:** `scripts/buttons.ts` at 390 x 844 in zh and en, covering every page, dialog, the owner page, "change options and rebuild" and the organiser dashboard. Its dashboard checks cover filters, drill-down, and the exported Excel: sheet order, frozen headers, no formulas. The guided tour runs end to end three times: phone zh, phone en, and Mac 1440 x 900 zh. Public URL: 365/365 passed. **Messy users:** `scripts/messy.ts`, 49/49 on the public URL. It covers the "your shop" card with the owner link surviving a refresh, speech-API errors, no rebuild without the owner key, and a one-minute lockout after repeated wrong PINs. **Monkey test:** 300 taps per language, 0 failures on the public URL.
 - **Independent QA's scripts re-run on the public URL:** QA's recorded run: 64 answers, 14 broke the red line on 7 shops, and 2 invented a closed day. Now, with QA's exact sentences used to build 14 fresh stalls and the same 62 questions asked: 0 red-line answers, 0 invented closed days, 0 product cards with hype or unverifiable claims, and 0 Chinese fields containing English. "Is the egg included?" and "buy 3 gift boxes, how many?" are now answered (`eval/qa-rerun.json`, `scripts/qa-rerun.ts`).
-- Speech is transcribed on our own server with open-source Whisper, never Google. The model name is kept in the server log only.
 
 ## For the market organiser: rollout plan and price (details on the `/sop` page, where every number shows its working and source)
 - **When the market opens:** every Friday to Sunday, with about 100 stalls (sources: China Daily, Jul 2026; Hubei Daily). That is up to about 13 market days a month: the ceiling if every Fri–Sun runs. The same report counts 200 sessions from Sep 2023 to end-2025, about 7 a month, so costs based on 13 are an upper bound. Daily hours of about 14:00–21:00 are an **assumption**, since none are published. Peaks are weekend evenings, May Day, National Day Golden Week, and cherry-blossom season (2026: 14 Mar–12 Apr; source: Wuhan Commerce Bureau).
