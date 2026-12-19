@@ -74,7 +74,7 @@ test('pages carry no-transform caching and versioned scripts', async () => {
   assert.match(await page('/app01.js'), /from '\/common\.js\?v=/);
 });
 
-test('boot data has the public-dataset samples and no #05 false-alarm block', async () => {
+test('boot data has the public-dataset samples and no #05 false-alarm block', needsAssets, async () => {
   const boot = await (await fetch(`${base}/api/boot`)).json();
   assert.ok(boot.sets.ds.length > 0);
   assert.equal(boot.selftest.falseAlarm, undefined);

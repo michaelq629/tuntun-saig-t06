@@ -1,184 +1,111 @@
-# 大客流风险识别与预警（#01）
+# 大客流预警 · #01
 
-**一句话：** 在本机用两个小模型数清画面里每个区域有多少人，按你设的阈值给出蓝/黄/橙/红预警、预测 10 分钟后的人数、统计出入口进出——只出“提示”，交民警复核，不认人、不联网。
+**数清画面里每个区域有多少人，超过你设的阈值就亮蓝/黄/橙/红，并预测 10 分钟后的人数。全程本机离线，不认人脸。**
 
-`离线运行` · `不识别人脸、不比对身份` · `单张约 0.5 秒（演示服务器空闲时）` · `街道场景误差 8.5%` · `EN / 中文`
+[在线演示](https://crowd-t01.besafr.app) · [评审演示（按验收标准逐条演示）](https://crowd-t01.besafr.app/#judge) · [工作原理](https://crowd-t01.besafr.app/guide#how) · Mac 离线版：`./run-mac.sh` · EN / 中文
 
-发单方 江岸区公安分局 · 导师席 T01 · SAIG 黑客松
+![画面按预警等级上色，右上角等级色牌，10 分钟预测](shots/01-sequence-mac.jpg)
 
-| 在线演示 | 入口 |
-|---|---|
-| #01 大客流预警 | https://crowd-t01.besafr.app |
-| 评审演示（按验收标准逐条自动演示） | 任一页面右上角橙色按钮“评审演示（按验收标准）” |
-| 工作原理（流程图 + 代码地图 + 技术栈） | https://crowd-t01.besafr.app/guide#how |
-| 说明与演示脚本 · 提示记录（管理） | https://crowd-t01.besafr.app/guide · https://crowd-t01.besafr.app/admin |
+## 亮点
 
-![#01：画面按预警等级上色、右上角等级色牌、预警设置、10 分钟预测](shots/01-sequence-mac.jpg)
+- **人数误差 8.5%**：在 ShanghaiTech B 公开测试集上，70% 的图误差 ≤10%。
+- **每张 0.3–0.6 秒**：在共享 CPU 上空闲时测得，繁忙时约 1 秒。不需要 GPU。
+- **画面颜色就是预警等级**：改阈值，颜色立刻跟着变；色牌写明触发了哪条阈值。
+- **出入口进出计数**：人框连成短轨迹，脚点跨线才计一次。
+- **鼠标放到任何数字上都能看到解释**：写明它是什么、怎么算的、来自哪里。
 
-## 亮点 / 与众不同之处
+## 产品考量（为什么这样做）
 
-- **评审演示面板：** 每条验收标准一步，点“演示这一步”就用内置样例自动操作，标出证明数字（如“3 张中 3 张误差 ≤10% ✓”），最后给出全部标准的汇总。不熟悉界面也能演示完。
-- **每个数字都能解释：** 鼠标放到任何数字上，显示它是什么、用哪些输入怎么算的、来自哪里；耗时把模型时间、排队和网络往返分开写。
-- **诚实的自测：** 准确率用公开数据集的人工标注逐张核对；连夜间、雾、模糊、低清、压缩这些情况也测了，弱点和对策写明（见“边界测试”）。
-- **密度 + 检测双模型：** 人多时用 DM-Count 密度图求和（人挤在一起也能数），人少时用 YOLO11n 人框；超密集 / 街道两套权重自动选。出入口线附近再单独检测一遍，人框连成短轨迹再计进出。
-- **画面颜色就是预警等级：** 每一处按“如果整个区域都这么挤会是几级”上色，改阈值颜色立刻跟着变；右上角大色牌写明触发了哪条阈值。
-- **Mac 一条命令离线运行：** `./run-mac.sh`；`./bench-mac.sh` 在本机测速并给出“每张 ≤1 秒”PASS/FAIL。
+- **本机离线运行**：画面不出本机，断网照常工作。唯一可选的出站请求是推送到 #10 统一看板。
+- **只出提示，不做处置**：每条提示的状态固定为“待人工复核”，由民警决定。系统里没有自动处置代码。
+- **只数人，不认人**：模型只有人群密度图和“person”人框，不存储也不比对任何外观特征。
+- **阈值交给现场**：在主屏用滑块调，按人数或人/㎡都可以。每个场所情况不同，不写死。
+- **人多、人少用两种方法**：人群挤在一起时用密度图求和，少于 12 人时数检测框。170 人的切换点是在 197 张测试图上比出来的。
+- **如实写弱点**：恶劣条件下系统会少数人，不会多报。边界测试表把这点写明了。
 
-## 验收标准 → 代码位置
+## 验收标准 → 实测
 
-**#01 大客流风险识别与预警（S · 100 分）**
-
-| 标准 | 分 | 实现 | 自测结果 |
-|---|---|---|---|
-| ① 人数统计误差 ≤10%（3 张公开数据集图片） | 30 | DM-Count 密度图求和，自动选街道/超密集权重，人很少时数检测框：[lib/infer.mjs](lib/infer.mjs) `analyzeNow`；评测 [scripts/eval.mjs](scripts/eval.mjs) | ShanghaiTech B 平均误差 8.5%，70% 的图 ≤10%；A（超密集）16.5% |
-| ② 四级预警触发正确、阈值可配置 | 25 | 主屏“预警设置”（滑块＋数字，按人数/按密度）；区域人数 ÷ 面积 → 人/㎡ → 等级；画面按等级上色：[public/app01.js](public/app01.js) `levelOf` `levelHeat` `setThr` | 浏览器测试：红色阈值改到人数以下 → 红色色牌＋画面变红，改回即恢复 |
-| ③ 单张图片处理 ≤1 秒 | 20 | INT8 量化；浏览器先缩到 768 像素；内置样例按名字在服务端分析并缓存，显示的耗时都是本机真实运行：[lib/infer.mjs](lib/infer.mjs)、[server.mjs](server.mjs) `analyzeSample` | 演示服务器（与他人共用 CPU）空闲时 0.3–0.6 秒，繁忙时约 1 秒；Mac 上 `./bench-mac.sh` 实测 |
-| ④ 热力图和看板一眼看懂 | 15 | 画面颜色＝预警等级、大色牌、10 分钟预测曲线、每个数字悬停解释：[public/common.js](public/common.js) `heatCanvas` `holt` `lineChart` | 评审演示面板逐条演示：[public/common.js](public/common.js) `judgePanel` |
-| ⑤ 部署说明完整 | 10 | [说明页 public/guide.html](public/guide.html)（工作原理、硬件、部署、模型许可证、准确率、边界测试、SOP、演示脚本）和本 README | — |
-
-自动选模型的阈值（170 人）是在 197 张 A+B 测试图上比较两套权重定的：两类平均误差 12.5%，比只用任一套都低。几百人、人头只有几像素的照片误差会超过 10%，这是公开方法的普遍水平。
-
-**其他自测**
-
-| 项目 | 结果 | 怎么测的 |
+| 标准 | 分 | 实测 |
 |---|---|---|
-| 出入口进出 | 进 2 / 出 11（人工数约 15–18 人过线） | [tests/gate.mjs](tests/gate.mjs)；人工数用 [scripts/build/slitscan.py](scripts/build/slitscan.py) 把过线条带按时间叠起来逐个数 |
-| 速度 | 空闲 0.3–0.6 秒、繁忙约 1 秒 / 张 | 页面“处理耗时”与 [scripts/bench.mjs](scripts/bench.mjs)；只计解码＋人数模型，排队和网络往返另列 |
+| 人数误差 ≤10% | 30 | ShanghaiTech B 平均误差 8.5%，70% 的图 ≤10%；超密集的 A 集为 16.5% |
+| 四级预警正确、阈值可配 | 25 | 浏览器测试：红色阈值调到当前人数以下 → 色牌和画面变红；调回后恢复 |
+| 单张 ≤1 秒 | 20 | 空闲 0.3–0.6 秒，繁忙约 1 秒；Mac 上可用 `./bench-mac.sh` 实测 |
+| 热力图和看板一眼看懂 | 15 | 按等级上色、大色牌、预测曲线；评审演示逐条展示 |
+| 部署说明完整 | 10 | [说明页](https://crowd-t01.besafr.app/guide)、本 README、[技术细节](docs/DETAILS.md) |
 
 ## 边界测试
 
-20 张 ShanghaiTech B 测试图用 [scripts/build/degrade.py](scripts/build/degrade.py) 合成恶劣条件，再用网页同一流程计数。条件是合成近似，不等于真实夜景或雾天。
+测试集是 20 张 ShanghaiTech B 图，恶劣条件由合成得到。
 
-| 条件 | 平均误差 | ≤10% | 偏差 |
-|---|---|---|---|
-| 原图 | 7.4% | 75% | −2.2% |
-| 雨丝 | 7.9% | 75% | −4.2% |
-| JPEG 质量 10 | 22.4% | 25% | −18.6% |
-| 夜间（变暗 + 噪点） | 22.9% | 20% | −22.2% |
-| 运动模糊（11 像素） | 45.8% | 10% | −45.1% |
-| 雾 / 霾 | 46.0% | 10% | −40.6% |
-| 低分辨率（缩到 1/4 再放大） | 54.2% | 5% | −52.2% |
+| 条件 | 平均误差 | ≤10% 的比例 |
+|---|---|---|
+| 原图 | 7.4% | 75% |
+| 雨丝 | 7.9% | 75% |
+| JPEG 质量 10 | 22.4% | 25% |
+| 夜间（变暗 + 噪点） | 22.9% | 20% |
+| 运动模糊 | 45.8% | 10% |
+| 雾 / 霾 | 46.0% | 10% |
+| 低分辨率（1/4） | 54.2% | 5% |
 
-已测试的补救——自动拉伸对比度（10 张）：雾 52.2% → **12.7%**，原图 8.0% → 7.6%，夜间 27.4% → 25.0%，JPEG q10 26.7% → 23.2%（尚未默认开启）。
-
-**弱点：** 恶劣条件下系统都是**少数人**——预警晚到或漏报，但不会多报。**对策：** 雾天开启自动拉伸对比度；夜间用红外/低照度摄像头、夜间时段降低阈值、标定时夜间再人工核对 20 张；摄像头 ≥1080p、快门 ≤1/250 秒、抓拍 JPEG 质量 ≥70；建议加“画面质量提示”（尚未实现）。详见 [/guide#edge](https://crowd-t01.besafr.app/guide#edge)。
+自动拉伸对比度可以把雾天误差从 52.2% 降到 12.7%（10 张），但目前还没有默认开启。
 
 ## 工作原理
 
 ```
-浏览器（public/）                                    本机服务 server.mjs（Node.js，无框架）
- 上传 → 缩到 768px JPEG ─────── POST /api/analyze ──▶ lib/infer.mjs（ONNX Runtime，CPU / Mac 上可用 CoreML）
- 内置样例 ───────────────────── GET  /api/analyze?sample= / ?set=（服务端缓存）
-                                                      1. DM-Count 超密集权重 @512 先估：>170 人 → 用这个结果
-                                                         否则 DM-Count 街道权重 @768 → 密度图（1/8 分辨率，所有格子加起来＝人数）
-                                                      2. YOLO11n @640 人框 → NMS；<12 人时按框计数
-                                                      3. 有出入口线时，线附近区域再检测一遍（人更大，少漏检）
- ◀── 人数 + 密度图（uint8/base64）+ 人框 + 分项耗时 ──┘
- 区域多边形内求和 → 人数；÷ 面积 → 人/㎡ → 对比阈值 → 蓝/黄/橙/红；画面逐处按等级上色
- Holt 双指数平滑 → 10 分钟预测；人框连成短轨迹，脚点明确跨线 → 进/出
- 提示 ── POST /api/alerts ──▶ data/alerts.jsonl（只追加）＋ 转发 #10 统一预警看板（截图 ≤200 KB），民警复核
+图片 → DM-Count 密度图（人多）/ YOLO11n 人框（人少）→ 按区域求和 → 人/㎡ → 四级预警
+                                                    └→ Holt 平滑 → 10 分钟预测
+                                                    └→ 出入口线附近再检测一遍 → 进 / 出
 ```
 
-图形版流程图见 [说明页“工作原理”](https://crowd-t01.besafr.app/guide#how)。
-
-## 代码地图
-
-| 文件 | 做什么 | 关键函数 |
+| 模型 | 用途 | 许可证 |
 |---|---|---|
-| [lib/infer.mjs](lib/infer.mjs) | 本机推理：解码、缩放归一化、三个 ONNX 模型、自动选模型、出入口区域二次检测、计时 | `analyzeNow` `density` `detect` |
-| [server.mjs](server.mjs) | HTTP 服务：分析接口、样例缓存与本机重新计时、提示记录（只追加）并转发 #10 看板、给脚本加版本号、gzip、旧 `/gathering` 链接 301 跳转到 https://gather-t01.besafr.app | `analyzeSample` `handleAlert` |
-| [public/geometry.js](public/geometry.js) | 区域内求人数；出入口轨迹与跨线计数（页面和 Node 脚本共用） | `zoneCount` `lineCounts` |
-| [public/common.js](public/common.js) | 页面共用：上传与请求、按等级上色、Holt 预测、曲线、提示框、看大图、评审演示面板 | `analyze` `heatCanvas` `holt` `judgePanel` |
-| [public/app01.js](public/app01.js) · [index.html](public/index.html) | #01 页面：等级判定、画面上色、提示 | `levelOf` `levelHeat` `checkAlerts` |
-| [public/admin.html](public/admin.html) | 提示记录：汇总、筛选、详情、导出 CSV | — |
-| [public/i18n.js](public/i18n.js) | EN / 中文 切换 | `tr` `initLang` |
-| [scripts/](scripts) | `eval.mjs` 准确率 · `bench.mjs` 速度 · `build/` 模型导出与测试图生成 · `build-mac.sh` Mac 离线包 · `promote.sh`/`staging.sh` 部署 | — |
-| [tests/](tests) | 服务端测试（node:test，不开浏览器）＋ 浏览器测试（Playwright） | — |
+| DM-Count（ShanghaiTech A/B 权重，INT8） | 人群密度 → 人数 | MIT |
+| YOLO11n（COCO） | 行人框 | AGPL-3.0（商用需另取许可或换检测器） |
+| onnxruntime-node | CPU 推理 | MIT |
 
 ## 一键运行
 
-**Mac（Apple Silicon，离线）**
-
 ```bash
-./run-mac.sh      # 清除隔离属性、检查 Node 18+、启动并打开 http://localhost:5741
-./bench-mac.sh    # 测速：每张图 ≤1 秒 PASS/FAIL
+./run-mac.sh                     # Mac（Apple Silicon）离线包：启动后打开 http://localhost:5741
+./bench-mac.sh                   # 在本机测速，给出“每张 ≤1 秒”的 PASS/FAIL
+npm install && scripts/build/export-models.sh <ShanghaiTech A 测试图目录> && PORT=5741 node server.mjs   # Linux
+npm test                         # 服务端测试
+npm run test:ui                  # 浏览器测试（Playwright）
 ```
 
-启动后终端显示 `已启动 http://localhost:5741 （样例缓存 N 张已就绪）`。离线包由 [scripts/build-mac.sh](scripts/build-mac.sh) 生成（含模型、示例、Node.js 和只含 macOS arm64 的 ONNX Runtime）。
+## 红线
 
-**Linux**
+- 不做人脸识别和身份比对，不输出任何身份信息。
+- 只出提示，由人工复核，不自动处置。
+- 运行时不联网。
 
-```bash
-npm install
-scripts/build/export-models.sh <ShanghaiTech Part A 测试图目录>   # 一次，从公开权重生成 models/
-PORT=5741 node server.mjs
-```
+## AI 使用与引用
 
-可选环境变量：`PORT`、`HOST`（默认 127.0.0.1）、`BOARD_URL`（#10 看板，空＝不推送）、`DATA_DIR`、`ACCESS_KEY`（设置后提示接口需要密钥）、`ORT_THREADS`。硬件：4 核以上 CPU、4 GB 内存，不需要 GPU。
+- **AI 辅助开发声明：本项目全部代码由 AI 编程助手编写。** 选手负责产品方向、需求取舍（只数人不认人、阈值交给现场、人多人少两种方法、如实写弱点）、验收和测试标准；AI 编程助手负责实现、重构和编写测试。
+- **模型：** DM-Count 人群密度模型（ShanghaiTech A/B 权重，来自 LWCC 发布包，MIT）；YOLO11n 行人检测（Ultralytics，COCO，AGPL-3.0）；均导出为 INT8 ONNX，由 onnxruntime-node（MIT）在本机 CPU 离线推理。
+- **测试数据：** 准确率自测和示例图片来自 ShanghaiTech Part A/B 测试集（学术研究用途，自带逐人头人工标注）；客流上涨、院门出入口的连续画面由 xAI Grok Imagine 在构建时生成，不是真实监控。
+- **参考文献：** Wang et al., *Distribution Matching for Crowd Counting* (DM-Count), NeurIPS 2020；Zhang et al., *Single-Image Crowd Counting via Multi-Column Convolutional Neural Network* (ShanghaiTech), CVPR 2016。
 
-**测试**
+## 已知不足
 
-```bash
-npm test          # 服务端测试：起临时服务，检查页面、接口、旧链接跳转、提示只收 #01（不需要浏览器）
-npm run test:ui   # 浏览器测试：起临时服务，跑全部 Playwright 测试后关闭（需要 models/、samples/ 和 Chromium，可用 CHROME_PATH 指定）
-```
+- 雾、运动模糊和低分辨率会让人数**严重偏少**（误差 46–54%），预警可能晚到或漏报。对策：用 ≥1080p 的摄像头，快门 ≤1/250 秒，雾天开启对比度拉伸。
+- 超密集人群（几百人，人头只有几个像素）的误差是 16.5%，超过 10%。公开方法普遍在这个水平。
+- 出入口计数会漏人：一段测试中系统数到进 2、出 11，人工数约 15–18 人过线。
+- YOLO11n 是 AGPL 许可，正式商用要换检测器或购买许可。
 
-| 测试 | 内容 | 最近结果 |
-|---|---|---|
-| [tests/ui01.mjs](tests/ui01.mjs) | #01 每个按钮、阈值改动后画面变红再恢复、评审演示每一步、管理页、说明页；只访问本站、每个脚本带版本号、无页面错误 | 86 通过 / 0 失败 |
-| [tests/server.test.mjs](tests/server.test.mjs) | 服务端：首页只有 #01、`/gathering` 301 跳转到 #05 新网址、说明页无 #05、示例分析、提示只收 #01、版本号与 no-transform | 见 `npm test` |
-| [tests/gate.mjs](tests/gate.mjs) | 出入口进出：院门示例、手画线结果一致、中途累计、清除重画 | 10 通过 / 0 失败 |
-| [tests/lang.mjs](tests/lang.mjs) | EN/中文 切换：英文模式下无残留中文，切换不丢状态 | 14 通过 / 0 失败 |
-| [tests/slow3g.mjs](tests/slow3g.mjs) | 慢速网络下首屏、首个结果、预测出现时间 | 首个结果 4.3 秒 |
-
-## 红线保证
-
-| 承诺 | 怎么保证 |
-|---|---|
-| 不做人脸识别、身份比对，不输出身份 | 只有两种模型：人群密度图（每个位置有几个人）和 COCO “person” 人框（[lib/infer.mjs](lib/infer.mjs)）。出入口进出只比较相邻几张图里人框的位置（[public/geometry.js](public/geometry.js) `lineCounts`），不存、不比对任何外观特征。 |
-| 结果只是“提示”，人工复核 | 服务端只有“记录提示并转发到 #10 看板”（[server.mjs](server.mjs) `handleAlert`），状态固定为“待人工复核”，没有任何自动处置代码；每个页面都写着“仅作提示”。 |
-| 本地离线 | 运行时不访问外网：模型、脚本、样式都在本机；唯一的出站请求是可选的 #10 看板（`BOARD_URL`，空＝关闭）。测试检查页面所有请求都只到本站。 |
-
-## 技术栈
-
-| 类别 | 工具 / 模型 | 版本 | 许可证 | 用途 |
-|---|---|---|---|---|
-| 运行时 | Node.js | 22.23.2（≥18） | MIT | 本机服务和脚本，Mac 离线包自带 |
-| | onnxruntime-node | 1.31.1 | MIT | CPU 推理 INT8 模型 |
-| | jpeg-js | 0.4.4 | BSD-3-Clause | 服务端解码 JPEG |
-| 模型 | DM-Count（Wang et al., NeurIPS 2020），ShanghaiTech A/B 权重（[LWCC 发布包](https://github.com/tersekmatija/lwcc_weights)） | INT8，各 21 MB | MIT | 人群密度图 → 人数 |
-| | YOLO11n（Ultralytics，COCO） | 10.7 MB | **AGPL-3.0** | 行人框；正式商用需商业许可或换检测器 |
-| 构建时 | PyTorch（CPU）· Ultralytics · ONNX Runtime 量化 · ffmpeg · Pillow | 2.16 · 8.4 · 1.32 | BSD-3 · AGPL-3.0 · MIT | 导出 ONNX、INT8 量化（[scripts/build/](scripts/build)）、视频抽帧 |
-| 数据 | ShanghaiTech Part A/B 测试集 | — | 学术研究用途 | 准确率自测和示例图片 |
-| | xAI Grok Imagine | 仅构建时 | xAI 条款 | 生成演示用连续画面（不是真实监控），运行时不调用 |
-| 测试 | Playwright（playwright-core） | 1.57.0 | Apache-2.0 | 浏览器测试 |
-| 运维 | systemd 用户服务 · Cloudflare Tunnel | — | — | 演示服务器常驻；Tunnel 只用于公开演示网址 |
-
-模型文件和示例图片不进 git，由 [scripts/build/export-models.sh](scripts/build/export-models.sh) 从公开来源重建，或随 Mac 离线包分发。INT8 比 FP32 快约 4 倍，误差不变（SHA 测试集 30 张：14.7% vs 14.6%）。开发中使用了 AI 编程助手（Claude）；全部代码经过审阅，并由上面的自动测试验证。
-
-## 截图
-
-| | |
-|---|---|
-| ![评审演示汇总](shots/01-judge-summary.jpg) 评审演示：逐条演示后汇总 | ![超密集人群](shots/01-dense-tooltip-mac.jpg) 超密集人群，悬停数字看计算过程 |
-| ![出入口](shots/01-gate-in-out.jpg) 出入口进出：线附近再检测、人框轨迹 | ![说明页](shots/03-guide-demo-script.jpg) 说明与演示脚本 |
-| ![提示记录](shots/02-admin-alert-log.jpg) 提示记录（管理）：汇总、筛选、导出 | ![工作原理](shots/04-how-it-works-mac.jpg) 工作原理：流程图、代码地图、技术栈 |
-| ![英文界面](shots/01-english-mac.jpg) EN / 中文 切换 | ![手机](shots/01-sequence-phone.jpg) 手机 390×844 |
-
-## 数据来源
-
-- 示例图片：ShanghaiTech Part A/B 测试集（学术研究用途），附数据集人工标注人数。
-- 连续画面（客流上涨、院门出入口）：xAI Grok Imagine 在**构建时**生成的 AI 视频抽帧，不是真实监控画面；运行时不调用任何 AI 接口。
+完整方法、代码地图、测试清单和数据来源见 [docs/DETAILS.md](docs/DETAILS.md)。
 
 ---
 
-## English summary
+## English
 
-**Crowd risk detection & warning (#01)** for the Jiang’an District Public Security Bureau (SAIG hackathon, mentor desk T01). Live: https://crowd-t01.besafr.app · [How it works](https://crowd-t01.besafr.app/guide#how). The UI has an EN / 中文 switch.
+**Crowd-risk warning (#01).** Counts the people in each drawn zone and raises blue, yellow, orange or red alerts against thresholds you set. It forecasts the count 10 minutes ahead and counts people in and out at an entrance. It runs fully offline and does no face recognition.
 
-- Counts people per drawn zone with a DM-Count density model (ShanghaiTech A/B weights, INT8 ONNX) plus YOLO11n person boxes for sparse scenes; four alert levels from thresholds editable on the main screen (people or people/m²); the picture is coloured by alert level; Holt 10-minute forecast; entrance in/out from short box tracks crossing a line.
-- Self-tests: ShanghaiTech B 8.5% mean count error (70% of images within 10%), A 16.5%; edge cases (night, rain, fog, blur, low-res, JPEG q10) with an honest weak-spot list.
-- Red lines: no face recognition or identity output, prompts only (no automatic action), fully offline at runtime.
-- Run: `./run-mac.sh` on a Mac (offline), `PORT=5741 node server.mjs` on Linux; `npm test` runs the server tests (no browser), `npm run test:ui` the Playwright browser tests.
-- Abnormal gathering detection (#05) is a separate product with its own site: https://gather-t01.besafr.app (old `/gathering` links redirect there).
-- Built with AI coding assistance (Claude); all code reviewed and covered by the automated tests.
+- Live: https://crowd-t01.besafr.app · judge walkthrough: https://crowd-t01.besafr.app/#judge
+- Accuracy: 8.5% mean count error on ShanghaiTech B (70% of images within 10%). The extra-dense set A gives 16.5%.
+- Speed: 0.3–0.6 s per image on a shared CPU, with no GPU.
+- Models: DM-Count density (MIT) and YOLO11n person boxes (AGPL-3.0), both INT8 ONNX.
+- Design choices: it only raises prompts and a human reviews each one. It counts people without identifying them, thresholds are set on site, and the page documents its weak spots.
+- Edge cases: fog, blur and low resolution all make it under-count. Contrast stretching cuts the fog error from 52% to 13%, but it is not on by default.
+- AI use: all code was written by AI coding assistants; the player owned product direction, trade-offs and acceptance testing. Accuracy uses the ShanghaiTech test sets; demo sequences were generated with xAI Grok Imagine.
+- Run it with `./run-mac.sh` (Mac, offline) or `PORT=5741 node server.mjs` (Linux). `npm test` runs the server tests. Details are in [docs/DETAILS.md](docs/DETAILS.md).
