@@ -200,3 +200,131 @@ dialog.desk .ctrip{display:block;font-size:14px;font-weight:600;color:#2F7BF6;ma
 .caps p{text-wrap:pretty}
 .callacts{justify-content:flex-start;padding:12px 18px 0}
 @media (min-width:900px){#call .callacts{width:100%;max-width:620px;margin:0 auto;padding:14px 0 0}}
+
+/* ===== Bagong House (巴公房子) visual identity: warm stone surfaces, one brick-red accent taken from the 1910 facade.
+   Scoped to html[data-mode=bagong] so the Wuhan page (index.html) keeps its own look. Spacing: 4/8/12/16/24/32/48. ===== */
+html[data-mode=bagong]{
+  --bg:oklch(0.972 0.004 60);--card:#fff;--ink:oklch(0.235 0.012 40);--muted:oklch(0.50 0.012 50);--line:oklch(0.905 0.006 60);
+  --accent:oklch(0.48 0.125 32);--accent-press:oklch(0.42 0.12 32);--accent-soft:oklch(0.955 0.018 32);--accent-ink:oklch(0.42 0.12 32);
+  --blue:var(--accent);--navy:var(--accent);--green:oklch(0.62 0.14 150);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html[data-mode=bagong] body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:var(--bg)}
+html[data-mode=bagong] .phone{background:var(--bg)}
+[data-mode=bagong] svg.i{width:20px;height:20px;stroke-width:1.75;flex:none}
+[data-mode=bagong] button:focus-visible,[data-mode=bagong] a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Top bar */
+[data-mode=bagong] #home .top{padding:calc(env(safe-area-inset-top) + 12px) 16px 8px}
+[data-mode=bagong] .mark{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink)}
+[data-mode=bagong] .mark .arch{color:var(--accent);width:22px;height:22px}
+[data-mode=bagong] .lang{background:var(--card);border-color:var(--line);padding:2px}
+[data-mode=bagong] .lang button{min-height:40px;min-width:48px;padding:0 12px;font-size:14px;transition:background .15s var(--ease-out),color .15s var(--ease-out)}
+[data-mode=bagong] .lang button.on{background:var(--ink);color:#fff}
+
+/* Hero: left-aligned, one promise, one sub-line */
+[data-mode=bagong] #home .hero{align-items:flex-start;text-align:left;padding:24px 16px 0}
+[data-mode=bagong] .eyebrow{font-size:14px;font-variant-numeric:tabular-nums;color:var(--accent-ink)}
+[data-mode=bagong] #home .hero h1{font-size:32px;line-height:1.25;font-weight:600;letter-spacing:0;margin-top:12px;text-wrap:balance}
+[data-mode=bagong] #home .hero p{font-size:16px;line-height:1.7;color:var(--muted);margin-top:8px;max-width:none}
+html[data-mode=bagong][lang=en] #home .hero h1{letter-spacing:-.02em;line-height:1.15}
+
+/* Concierge card: who you're talking to, the primary action, and the two quick actions */
+[data-mode=bagong] .concierge{margin:24px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgb(0 0 0/.03),0 8px 24px -12px rgb(60 30 20/.10)}
+[data-mode=bagong] .who-row{display:flex;align-items:center;gap:12px}
+[data-mode=bagong] .concierge .ava{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:var(--accent-soft);box-shadow:none;animation:none;position:relative;overflow:visible;flex:none}
+[data-mode=bagong] .concierge .ava img{width:36px;border-radius:0 0 50% 50%}
+[data-mode=bagong] .on-dot{position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:var(--green);border:2px solid #fff}
+[data-mode=bagong] .who-txt{flex:1;min-width:0}
+[data-mode=bagong] .who-txt .nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+[data-mode=bagong] .who-txt b{font-size:16px;font-weight:600}
+[data-mode=bagong] .who-txt .ts{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+[data-mode=bagong] .ailabel{margin:0;padding:1px 8px;white-space:nowrap;font-size:12px;font-weight:400;color:var(--muted);background:var(--bg);border-color:var(--line)}
+[data-mode=bagong] #home .cta{margin:16px 0 0;width:100%;min-height:52px;border-radius:12px;background:var(--accent);box-shadow:0 1px 2px rgb(0 0 0/.08);font-size:17px;font-weight:600;padding:0 20px;gap:8px;transition:transform .14s var(--ease-out),background .14s var(--ease-out)}
+[data-mode=bagong] #home .cta:active{transform:scale(.98);background:var(--accent-press)}
+[data-mode=bagong] .desk-row{margin:8px 0 0;gap:8px}
+[data-mode=bagong] .desk-cta{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:600;box-shadow:none;cursor:pointer;transition:transform .14s var(--ease-out),background .14s var(--ease-out),border-color .14s var(--ease-out)}
+[data-mode=bagong] .desk-cta svg{color:var(--accent)}
+[data-mode=bagong] .desk-cta:active{transform:scale(.98);background:var(--bg)}
+
+/* Topics: an index list, not a card grid */
+[data-mode=bagong] .topics{margin:32px 16px 0}
+[data-mode=bagong] .topics h2{font-size:14px;font-weight:600;color:var(--muted);padding:0 4px 8px}
+[data-mode=bagong] #home .grid{display:block;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+[data-mode=bagong] .tile{display:flex;align-items:center;gap:16px;min-height:64px;padding:12px 16px;border:0;border-radius:0;background:none;transition:background .14s var(--ease-out)}
+[data-mode=bagong] .tile+.tile{border-top:1px solid var(--line)}
+[data-mode=bagong] .tile:active{transform:none;background:var(--bg)}
+[data-mode=bagong] .tile .n{display:inline;font-family:var(--mono);font-size:12px;color:var(--accent-ink);margin:0;width:20px;flex:none}
+[data-mode=bagong] .tile .tx{display:block;flex:1;min-width:0;margin:0;color:var(--ink)}
+[data-mode=bagong] .tile b{margin:0;font-size:16px;font-weight:600}
+[data-mode=bagong] .tile .tx span{color:var(--muted);font-size:14px;margin-top:2px;line-height:1.5}
+[data-mode=bagong] .tile .chev{color:var(--muted);width:18px;height:18px}
+@media (hover:hover){
+  [data-mode=bagong] #home .cta:hover{background:var(--accent-press)}
+  [data-mode=bagong] .desk-cta:hover{border-color:oklch(0.80 0.01 50)}
+  [data-mode=bagong] .tile:hover{background:oklch(0.985 0.003 60)}
+  [data-mode=bagong] .tile:hover .chev{color:var(--accent)}
+}
+
+/* Footer links */
+[data-mode=bagong] .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:16px 16px 0;padding:0 4px 128px}
+[data-mode=bagong] .statslink,[data-mode=bagong] .adminlink{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:14px;font-weight:600;color:var(--accent-ink);text-align:left;opacity:1}
+[data-mode=bagong] .adminlink{font-weight:400;color:var(--muted)}
+
+/* Composer and chat, in the same tokens */
+[data-mode=bagong] .composer{background:linear-gradient(180deg,rgb(245 244 242/0),var(--bg) 30%)}
+[data-mode=bagong] .bar{border-color:var(--line);box-shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px -12px rgb(60 30 20/.14)}
+[data-mode=bagong] .icb{background:oklch(0.95 0.004 60)}
+[data-mode=bagong] .icb.send{background:var(--accent)}
+[data-mode=bagong] .chathead{background:rgb(255 255 255/.9)}
+[data-mode=bagong] .chathead .mini{background:var(--accent-soft)}
+[data-mode=bagong] .deskhead{display:inline-flex;align-items:center;gap:6px;min-height:36px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:600}
+[data-mode=bagong] .deskhead svg.i{width:16px;height:16px;color:var(--accent)}
+[data-mode=bagong] .me{background:var(--accent)}
+[data-mode=bagong] .bot sup{color:var(--accent-ink)}
+[data-mode=bagong] .srcs a,[data-mode=bagong] .chip{color:var(--accent-ink);background:var(--accent-soft)}
+[data-mode=bagong] .quick button{border-color:var(--line)}
+[data-mode=bagong] .deskbtn{border-color:var(--line);background:var(--card);color:var(--ink)}
+[data-mode=bagong] .aidisc{background:var(--bg)}
+[data-mode=bagong] dialog.desk{border-radius:20px 20px 0 0}
+[data-mode=bagong] dialog.desk::backdrop{background:rgb(0 0 0/.4)}
+[data-mode=bagong] dialog.desk input,[data-mode=bagong] dialog.desk textarea,[data-mode=bagong] dialog.desk select{border-radius:10px}
+[data-mode=bagong] dialog.desk .row button{border-radius:12px;font-weight:600;min-height:48px}
+[data-mode=bagong] dialog.desk .go{background:var(--accent)}
+[data-mode=bagong] dialog.desk .noid{color:var(--accent-ink)}
+[data-mode=bagong] dialog.desk .ctrip{color:var(--accent-ink)}
+
+/* Call screen: same palette, warm dark instead of navy */
+[data-mode=bagong] #call{background:radial-gradient(120% 70% at 50% 30%,oklch(0.33 0.05 35) 0%,oklch(0.22 0.02 38) 50%,oklch(0.15 0.008 40) 100%)}
+[data-mode=bagong] .orb span{border-color:oklch(0.85 0.06 40/.5)}
+[data-mode=bagong] .orb .face{box-shadow:0 0 60px oklch(0.85 0.06 40/.35)}
+[data-mode=bagong] .orb[data-s=listening] span,[data-mode=bagong] .orb[data-s=off] span,[data-mode=bagong] .orb[data-s=starting] span{border-color:oklch(0.85 0.06 40/.32)}
+[data-mode=bagong] .orb[data-s=speaking] span{border-color:oklch(0.88 0.07 40/.8)}
+[data-mode=bagong] .orb[data-s=thinking]::after{border-top-color:oklch(0.88 0.07 40);border-right-color:oklch(0.88 0.07 40/.4)}
+[data-mode=bagong] .callact{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;border-width:1px}
+[data-mode=bagong] .callact svg.i{width:18px;height:18px}
+[data-mode=bagong] .callact.ping{color:oklch(0.25 0.02 38)}
+[data-mode=bagong] .caps p.cap-you::before{content:none}
+[data-mode=bagong] .c button.on{color:oklch(0.25 0.02 38)}
+
+@media (min-width:640px) and (max-width:899px){
+  [data-mode=bagong] #home .top,[data-mode=bagong] #home .hero{padding-left:24px;padding-right:24px}
+  [data-mode=bagong] .concierge,[data-mode=bagong] .topics,[data-mode=bagong] .foot{margin-left:24px;margin-right:24px}
+}
+@media (min-width:900px){
+  html[data-mode=bagong] body{background:var(--bg)}
+  [data-mode=bagong] .phone{grid-template-columns:minmax(380px,440px) minmax(480px,640px);gap:64px;padding:48px}
+  [data-mode=bagong] #home{justify-content:center}
+  [data-mode=bagong] #home .top{padding:0 0 8px}
+  [data-mode=bagong] #home .hero{padding:24px 0 0}
+  [data-mode=bagong] #home .hero h1{font-size:40px}
+  [data-mode=bagong] .concierge,[data-mode=bagong] .topics,[data-mode=bagong] .foot{margin-left:0;margin-right:0}
+  [data-mode=bagong] .topics{margin-top:24px}
+  [data-mode=bagong] .foot{padding-bottom:0;margin-top:8px}
+  [data-mode=bagong] #chat{border-radius:20px;box-shadow:0 1px 2px rgb(0 0 0/.03),0 24px 64px -32px rgb(60 30 20/.22),0 0 0 1px var(--line)}
+  [data-mode=bagong] #chat .msgs{background:oklch(0.988 0.002 60)}
+  [data-mode=bagong] #chat .composer{background:linear-gradient(180deg,rgb(251 250 249/0),oklch(0.988 0.002 60) 35%)}
+}
+@media (prefers-reduced-motion:reduce){[data-mode=bagong] *{transition:none!important}}

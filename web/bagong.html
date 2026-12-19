@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F6F7F9">
+<meta name="theme-color" content="#F5F4F2">
 <meta name="description" content="Bagong House (巴公房子) guest assistant: check-in, breakfast, the building's history with sources, nearby and transport, in English and Chinese, with one tap to the front desk.">
 <title>巴公房子住客助手</title>
 <link rel="icon" href="/tuntun.png">
@@ -13,27 +13,33 @@
 <div class="phone">
 
 <section class="screen" id="home">
-  <div class="top">
-    <span class="place" data-t="place"></span>
+  <header class="top">
+    <span class="mark"><svg class="i arch" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18M12 4v17M5 14h14"/></svg><span data-t="place"></span></span>
     <div class="lang"><button data-l="en">EN</button><button data-l="zh">中文</button></div>
-  </div>
+  </header>
   <div class="hero">
-    <div class="ava"><img src="/tuntun.png" alt="豚豚（AI 生成形象）Tuntun (AI-generated image)"></div>
-    <span class="ailabel" data-t="aiImg"></span>
+    <span class="eyebrow" data-t="since"></span>
     <h1 data-t="hi"></h1>
     <p data-t="sub"></p>
   </div>
-  <button class="cta" data-go="call"><span class="dot"></span><span data-t="talk"></span></button>
-  <div class="cta-sub" data-t="talkSub"></div>
-  <div class="desk-row"><button class="cta desk-cta" type="button" data-desk>🛎️ <span data-t="desk"></span></button><button class="cta desk-cta" type="button" data-book>🛏️ <span data-t="book"></span></button></div>
-  <div class="grid">
-    <button class="tile" data-ask="f1q"><div class="ic" style="background:#FFF1E6">🛏️</div><b data-t="f1"></b><span data-t="f1s"></span></button>
-    <button class="tile" data-ask="f2q"><div class="ic" style="background:#E8F1FF">🏛️</div><b data-t="f2"></b><span data-t="f2s"></span></button>
-    <button class="tile" data-ask="f3q"><div class="ic" style="background:#EEF9EF">🚶</div><b data-t="f3"></b><span data-t="f3s"></span></button>
-    <button class="tile" data-ask="f4q"><div class="ic" style="background:#FFF6D9">🚇</div><b data-t="f4"></b><span data-t="f4s"></span></button>
-    <a class="statslink" href="/bagong-rules.html" data-t="statsLink"></a>
+  <div class="concierge">
+    <div class="who-row">
+      <div class="ava"><img src="/tuntun.png" alt="豚豚（AI 生成形象）Tuntun (AI-generated image)"><i class="on-dot"></i></div>
+      <div class="who-txt"><div class="nm"><b data-t="name"></b><span class="ailabel" data-t="aiImg"></span></div><span class="ts" data-t="talkSub"></span></div>
+    </div>
+    <button class="cta" data-go="call"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-t="talk"></span></button>
+    <div class="desk-row"><button class="desk-cta" type="button" data-desk><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1zM20 16a8 8 0 1 0-16 0M12 4v4M10 4h4"/></svg><span data-t="desk"></span></button><button class="desk-cta" type="button" data-book><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 18h20"/></svg><span data-t="book"></span></button></div>
   </div>
-  <a class="adminlink" href="/admin.html" data-t="adminLink"></a>
+  <div class="topics">
+    <h2 data-t="topics"></h2>
+    <div class="grid">
+      <button class="tile" data-ask="f1q"><span class="n">01</span><span class="tx"><b data-t="f1"></b><span data-t="f1s"></span></span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="tile" data-ask="f2q"><span class="n">02</span><span class="tx"><b data-t="f2"></b><span data-t="f2s"></span></span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="tile" data-ask="f3q"><span class="n">03</span><span class="tx"><b data-t="f3"></b><span data-t="f3s"></span></span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="tile" data-ask="f4q"><span class="n">04</span><span class="tx"><b data-t="f4"></b><span data-t="f4s"></span></span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+  </div>
+  <footer class="foot"><a class="statslink" href="/bagong-rules.html" data-t="statsLink"></a><a class="adminlink" href="/admin.html" data-t="adminLink"></a></footer>
   <form class="composer" data-form><div class="bar"><textarea name="q" data-ph="ask" rows="1" autocomplete="off" enterkeyhint="send"></textarea><button type="button" class="icb" data-go="call" aria-label="Voice"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="icb send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div></form>
 </section>
 
@@ -42,7 +48,7 @@
     <button class="icb" data-go="home" style="background:none" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="mini"><img src="/tuntun.png" alt="AI 生成形象 AI-generated image"></div>
     <div class="who"><b data-t="name"></b><span data-t="online"></span></div>
-    <button class="deskhead" type="button" data-desk>🛎️ <span data-t="desk"></span></button>
+    <button class="deskhead" type="button" data-desk><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1zM20 16a8 8 0 1 0-16 0M12 4v4M10 4h4"/></svg><span data-t="desk"></span></button>
     <button class="icb" data-go="call" aria-label="Call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>
   </div>
   <div class="aidisc" data-t="aiText"></div>
@@ -58,7 +64,7 @@
     <div class="hint" data-t="interrupt"></div>
   </div>
   <div class="caps" id="captions"></div>
-  <div class="callacts"><button type="button" class="callact" data-call-desk>🛎️ <span data-t="desk"></span></button><button type="button" class="callact" data-call-book>🛏️ <span data-t="book"></span></button></div>
+  <div class="callacts"><button type="button" class="callact" data-call-desk><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1zM20 16a8 8 0 1 0-16 0M12 4v4M10 4h4"/></svg><span data-t="desk"></span></button><button type="button" class="callact" data-call-book><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 18h20"/></svg><span data-t="book"></span></button></div>
   <div class="ctrls">
     <div class="c"><button id="mute" aria-label="Mute"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18"/></svg></button><span data-t="mute"></span></div>
     <div class="c"><button class="end" data-go="chat" aria-label="End"><svg viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M3 15c5-5 13-5 18 0l-2 3-4-1v-3a10 10 0 0 0-6 0v3l-4 1z" fill="currentColor" stroke="none"/></svg></button><span data-t="end"></span></div>

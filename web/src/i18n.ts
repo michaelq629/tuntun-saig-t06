@@ -91,6 +91,8 @@ const en = {
   bookCtrip: "Or book now on Ctrip →",
   deskBusy: "You already have 3 requests open with the front desk (the limit stops one phone from flooding the desk). Staff will get to them shortly; for anything urgent, call or walk to the desk on the ground floor.",
   aiImg: "AI-generated image",
+  since: "",
+  topics: "Ask about",
   aiText: "Answers are AI-generated. For anything important, the front desk has the final word.",
 };
 
@@ -183,16 +185,21 @@ const zh: typeof en = {
   bookCtrip: "也可以直接在携程预订 →",
   deskBusy: "你已经有 3 个请求在等前台处理（这个上限是为了防止一部手机刷屏前台），工作人员马上会看到；紧急情况请直接到一楼前台或打电话。",
   aiImg: "AI 生成形象",
+  since: "",
+  topics: "可以问",
   aiText: "回答由 AI 生成，重要事项以前台为准。",
 };
 
 // Bagong House (巴公房子) guest-assistant wording, used when <html data-mode="bagong">.
 export const BAGONG: { en: Partial<typeof en>; zh: Partial<typeof en> } = {
   en: {
-    place: "Bagong House · Hankou",
-    hi: "Welcome to Bagong House.",
-    sub: "I'm Tuntun, your guest assistant. Ask about your stay, the building's history or the neighbourhood, in English or Chinese.",
-    talkSub: "Voice call · English or Chinese",
+    place: "Bagong House",
+    since: "Built 1910 · Old Russian Concession, Hankou",
+    hi: "Bagong House guest assistant",
+    sub: "Check-in, history, the neighbourhood: ask Tuntun.",
+    talk: "Start a voice call",
+    talkSub: "Talk or type · English or Chinese",
+    topics: "Guests often ask",
     f1: "Check-in & breakfast",
     f1s: "Times, Wi-Fi, rules",
     f2: "This building's story",
@@ -211,10 +218,13 @@ export const BAGONG: { en: Partial<typeof en>; zh: Partial<typeof en> } = {
     statsLink: "Guest information sheet →",
   },
   zh: {
-    place: "巴公房子 · 汉口",
-    hi: "欢迎入住巴公房子。",
-    sub: "我是豚豚，你的住客助手。入住、这栋楼的历史、周边怎么玩，中文英文都可以问。",
-    talkSub: "语音通话 · 中英文都行",
+    place: "巴公房子",
+    since: "1910 年建成 · 汉口原俄租界",
+    hi: "巴公房子住客助手",
+    sub: "入住、历史、周边，问豚豚。",
+    talk: "语音通话",
+    talkSub: "说话或打字 · 中英文都行",
+    topics: "住客常问",
     f1: "入住和早餐",
     f1s: "时间、Wi-Fi、须知",
     f2: "这栋楼的故事",
