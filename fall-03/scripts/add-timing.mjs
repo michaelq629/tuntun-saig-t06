@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+const here = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
+const [file, key, label] = process.argv.slice(2);
+const b = JSON.parse(fs.readFileSync(file, 'utf8').trim().split('\n').pop());
+const R = JSON.parse(fs.readFileSync(path.join(here, 'eval', 'results.json'), 'utf8'));
+R.timing ||= {};
+R.timing[key] = { label: label || `${b.cpu}（${b.platform}，${b.threads} 线程）`, fullOnly: b.fullOnly, tilesOnDemand: b.tilesOnDemand, alwaysTiles: b.alwaysTiles, frames: b.fullOnly?.frames, raw: b };
+fs.writeFileSync(path.join(here, 'eval', 'results.json'), JSON.stringify(R, null, 1));
+execFileSync(process.execPath, [path.join(here, 'scripts', 'fill-readme.mjs')], { stdio: 'inherit' });

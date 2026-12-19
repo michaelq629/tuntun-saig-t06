@@ -5,12 +5,12 @@
   "type": "module",
   "description": "SAIG #03 有人晕倒、跌倒识别 — local offline ONNX Runtime (RTMO-s pose, Apache-2.0)",
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test tests/*.test.mjs",
-    "eval": "nice -n 19 node scripts/eval.mjs"
+    "eval": "nice -n 19 node scripts/eval.mjs && nice -n 19 node scripts/edge-eval.mjs"
   },
   "dependencies": {
     "jpeg-js": "^0.4.4",

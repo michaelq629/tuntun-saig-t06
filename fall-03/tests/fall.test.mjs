@@ -1,9 +1,7 @@
-// 姿态判定与时序规则的单元测试（npm test）。用手写的关节点坐标模拟各种姿势。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { classify, runSequence, DEFAULTS } from '../public/fall.js';
 
-// 由几个关键点生成一个人：sh 肩、hip 髋、knee 膝、ank 踝、head 鼻（左右同点）
 function person({ head, sh, hip, knee, ank }, score = 0.9) {
   const kp = Array.from({ length: 17 }, () => [0, 0, 0]);
   const put = (i, p) => { if (p) kp[i] = [p[0], p[1], 0.9]; };
@@ -13,12 +11,12 @@ function person({ head, sh, hip, knee, ank }, score = 0.9) {
   const x0 = Math.min(...xs) - 10, y0 = Math.min(...ys) - 10;
   return { box: [x0, y0, Math.max(...xs) + 10 - x0, Math.max(...ys) + 10 - y0], score, kp };
 }
-const STAND = person({ head: [100, 60], sh: [100, 100], hip: [100, 200], knee: [100, 285], ank: [100, 370] }); // 腿长约 1.7 倍躯干
+const STAND = person({ head: [100, 60], sh: [100, 100], hip: [100, 200], knee: [100, 285], ank: [100, 370] });
 const LIE = person({ head: [60, 300], sh: [100, 300], hip: [200, 305], knee: [260, 308], ank: [320, 310] });
-const BEND = person({ head: [60, 215], sh: [100, 200], hip: [200, 200], knee: [200, 260], ank: [200, 320] }); // 弯腰系鞋带
+const BEND = person({ head: [60, 215], sh: [100, 200], hip: [200, 200], knee: [200, 260], ank: [200, 320] });
 const SQUAT = person({ head: [100, 70], sh: [100, 100], hip: [105, 185], knee: [135, 190], ank: [110, 225] });
-const SIT_GROUND = person({ head: [100, 70], sh: [100, 100], hip: [100, 200], knee: [160, 205], ank: [220, 210] }); // 坐地伸腿
-const KNEEL_PHOTO = person({ head: [100, 120], sh: [105, 150], hip: [130, 230], knee: [170, 250], ank: [120, 260] }); // 蹲拍
+const SIT_GROUND = person({ head: [100, 70], sh: [100, 100], hip: [100, 200], knee: [160, 205], ank: [220, 210] });
+const KNEEL_PHOTO = person({ head: [100, 120], sh: [105, 150], hip: [130, 230], knee: [170, 250], ank: [120, 260] });
 
 test('standing, sitting and squatting are not lying', () => {
   assert.equal(classify(STAND).pose, 'stand');
@@ -65,4 +63,20 @@ test('one missed frame does not reset the timer; the hold time is adjustable', (
 test('a single stray lying frame is not confirmed (2-frame confirmation)', () => {
   const { perFrame } = runSequence(seq([STAND, LIE, STAND]), DEFAULTS);
   assert.equal(perFrame[1].people[0].down, 0);
+});
+test('lying along the line of sight (head towards camera, torso foreshortened) is lying', () => {
+  const p = person({ head: [200, 330], sh: [200, 310], hip: [200, 290], knee: [180, 250], ank: [175, 225] });
+  p.box = [120, 215, 170, 130];
+  assert.equal(classify(p).pose, 'lie');
+});
+test('a box clearly wider than tall is lying even when the joints look upright', () => {
+  const p = person({ head: [100, 300], sh: [100, 310], hip: [105, 330], knee: [110, 340], ank: [112, 350] });
+  p.box = [40, 295, 150, 60];
+  assert.equal(classify(p).pose, 'lie');
+});
+test('collapsed onto the knees, face down towards the camera, is lying; bending to tie a shoe is not', () => {
+  const slump = person({ head: [200, 340], sh: [200, 320], hip: [200, 290], knee: [205, 280], ank: [210, 270] });
+  slump.box = [150, 260, 110, 95];
+  assert.equal(classify(slump).pose, 'lie');
+  assert.notEqual(classify(BEND).pose, 'lie');
 });

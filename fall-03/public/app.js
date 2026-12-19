@@ -1,23 +1,19 @@
-// #03 主屏：选示例序列或上传多张图 → 每帧姿态（骨架）→ 时序规则（倒地持续 ≥ 设定秒数）→ 提示（截图、时间、位置）。
-import { $, esc, toast, initTips, lightbox, loadImage, fileToJpeg, analyze, api } from '/ui.js';
+import { $, esc, toast, initTips, lightbox, loadImage, fileToJpeg, analyze, api, fmtTime } from '/ui.js';
 import { L, initLang } from '/i18n.js';
 import { DEFAULTS, runSequence, POSE_ZH, POSE_EN } from '/fall.js';
 import { drawScene, hitTest, snapshot } from '/scene.js';
 import { initJudge } from '/judge.js';
 import { initTour } from '/tour.js';
 
-export const CAMERAS = { C01: ['黎黄陂路·中山大道口', 'Lihuangpi Rd × Zhongshan Ave'], C02: ['黎黄陂路·胜利街口', 'Lihuangpi Rd × Shengli St'], C03: ['巴公房子正门', 'Ba Gong House, main gate'],
-  C04: ['黎黄陂路·鄱阳街口', 'Lihuangpi Rd × Poyang St'], C05: ['江滩公园·三阳路广场', 'Riverside Park, Sanyang Rd plaza'], C06: ['黎黄陂路·洞庭街口', 'Lihuangpi Rd × Dongting St'],
-  C07: ['沿江大道公交站', 'Yanjiang Ave bus stop'], C08: ['洞庭街西段', 'Dongting St west'], C09: ['胜利街西段', 'Shengli St west'], C10: ['中山公园东门', 'Zhongshan Park east gate'] };
+import { CAMERAS } from '/cameras.js';
 const S = { boot: null, items: [], cur: null, seq: null, run: null, people: [], hover: null, prompts: [], sent: new Set(), speed: 1 };
 const cv = $('#cv');
 const cfg = () => ({ ...DEFAULTS, holdSec: Number($('#hold').value), confirm: Number($('#confirm').value) });
 
-// ---------- 启动 ----------
 initLang(); initTips();
-$('#camera').innerHTML = Object.entries(CAMERAS).map(([k, v]) => `<option value="${k}">${k} ${esc(v[0])}</option>`).join('');
+const renderCameras = () => { const v = $('#camera').value; $('#camera').innerHTML = Object.entries(CAMERAS).map(([k, c]) => `<option value="${k}">${k} ${esc(L(c[0], c[1]))}</option>`).join(''); if (v) $('#camera').value = v; };
+renderCameras();
 S.boot = await api('/api/boot').catch((e) => { toast(e.message); return { sets: {} }; });
-// 示例顺序：倒地在前，正常动作在后，同类内按名字
 for (const [set, s] of Object.entries(S.boot.sets).sort(([a], [b]) => a.localeCompare(b))) {
   S.items.push({ set, s, name: set, camera: s.camera, zh: s.title.zh, en: s.title.en, thumb: `/samples/${set}/${s.thumb || s.frames[Math.min(6, s.frames.length - 1)]}` });
 }
@@ -29,7 +25,7 @@ function renderSamples() {
 }
 $('#samples').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) open(S.items[Number(b.dataset.i)]).then(() => play()); });
 $('#btnSample').addEventListener('click', () => open(S.items[0]).then(() => play()));
-for (const b of ['#btnUpload', '#btnUpload2']) $(b).addEventListener('click', () => $('#file').click());
+$('#btnUpload2').addEventListener('click', () => $('#file').click());
 $('#file').addEventListener('change', async (e) => {
   const files = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })).slice(0, 60); e.target.value = '';
   if (files.length) runUpload(files);
@@ -37,7 +33,6 @@ $('#file').addEventListener('change', async (e) => {
 $('#btnRetry').addEventListener('click', () => S.cur && (S.cur.kind === 'seq' ? open(byName(S.cur.name)) : runUpload(S.cur.files)));
 const byName = (name) => S.items.find((it) => it.name === name);
 
-// ---------- 载入 ----------
 function setLoading(on, text) { $('#viewer').classList.toggle('loading', on); if (text) $('#busyText').textContent = text; }
 async function open(it) {
   if (!it) { toast(L('没有安装示例画面', 'No samples installed')); return; }
@@ -79,16 +74,13 @@ async function load(cur, get) {
   } finally { if (S.cur === cur) setLoading(false); }
 }
 
-// 时序规则在浏览器里跑（和自测脚本同一份 fall.js）：改阈值立即生效
 function recompute() {
   const q = S.seq; if (!q) return;
   S.run = runSequence(q.frames.map((f, i) => ({ t: i * q.interval, people: f.people })), cfg());
-  // 时间轴上标出"开始倒地"和"提示"的位置
   const n = q.frames.length - 1 || 1, at = (t) => `${(t / q.interval / n) * 100}%`;
   $('#marks').innerHTML = S.run.events.map((e) => `<i class="since" style="left:${at(e.since)}" title="${L('开始倒地', 'Down from')}"></i><i class="alert" style="left:${at(e.t)}" title="${L('提示', 'Prompt')}"></i>`).join('');
 }
 
-// ---------- 播放 ----------
 function showFrame(i) {
   const q = S.seq; q.i = i;
   const pf = S.run.perFrame[i];
@@ -125,7 +117,6 @@ cv.addEventListener('mouseleave', () => { if (S.hover) { S.hover = null; redraw(
 cv.addEventListener('click', () => lightbox(cv.toDataURL('image/jpeg', 0.9), S.cur?.title || ''));
 for (const id of ['#hold', '#confirm']) $(id).addEventListener('input', () => { $('#holdVal').textContent = $('#hold').value; if (S.seq) { recompute(); showFrame(S.seq.i); } });
 
-// ---------- 状态与数字 ----------
 function renderStatus() {
   const c = cfg(), ps = S.people, st = $('#status');
   const alarm = ps.filter((p) => p.pose === 'lie' && p.down >= c.holdSec), timing = ps.filter((p) => p.pose === 'lie' && p.down > 0), lying = ps.filter((p) => p.pose === 'lie');
@@ -141,20 +132,20 @@ function renderStatus() {
   st.className = `status ${cls}`; $('#statusBig').textContent = big; $('#statusSub').textContent = sub;
 }
 function renderKpis() {
-  const q = S.seq, ev = S.run?.events[0], f = q?.frames[q.i], c = cfg();
+  const q = S.seq, f = q?.frames[q.i], c = cfg();
+  const ev = S.run?.events.find((e) => q && e.t <= S.run.perFrame[q.i].t);
   const lyingNow = S.people.filter((p) => p.pose === 'lie').length;
   const num = (v, label, tip, cls = '') => `<div class="num" data-tip="${esc(tip)}"><b class="${cls}">${v}</b><span>${label}</span></div>`;
   $('#kpis').innerHTML = [
     num(q ? S.people.length : '–', L('画面人数', 'People in view'), L('本帧检测到的人数（RTMO-s 姿态模型，人框置信度 ≥30%）。只数人、画关节点，不识别是谁。', 'People detected in this frame (RTMO-s pose model, box confidence ≥30%). Counted and posed only, never identified.')),
     num(q ? lyingNow : '–', L('躺地姿态', 'Lying on ground'), L('躯干和双腿都接近水平（与竖直方向夹角 ≥55° / ≥45°）的人；腿看不到时看人框宽高比。坐、蹲、弯腰系鞋带时腿是竖着撑地的，不算。', 'People whose torso and legs are both near horizontal (≥55° / ≥45° from vertical); if the legs are hidden, the box shape decides. Sitting, squatting or bending to tie a shoelace keeps the legs upright, so it never counts.'), lyingNow ? 'accent' : ''),
     `<div class="minor">
-      <div data-tip="${esc(L(`从“第一帧躺地”到“发出提示”的画面时间。规则：连续 ${c.confirm} 帧躺地确认，持续 ≥${c.holdSec} 秒提示，所以时延 ≈ 设定时间 + 不到 1 帧。验收要求 ≤15 秒。`, `Picture time from the first frame on the ground to the prompt. Rule: ${c.confirm} frames in a row confirm, ≥${c.holdSec} s prompts, so latency ≈ the set time + under one frame. Required ≤15 s.`))}"><b class="${ev ? (ev.latency <= 15 ? 'good' : 'accent') : ''}">${ev ? ev.latency.toFixed(1) : '–'}<small>${L(' 秒', ' s')}</small></b><span>${L('倒地→提示', 'Down → prompt')}${ev ? (ev.latency <= 15 ? ' · ≤15 ✓' : ' · >15') : ''}</span></div>
+      <div data-tip="${esc(L(`从“第一帧躺地”到“发出提示”的画面时间。规则：连续 ${c.confirm} 帧躺地确认，持续 ≥${c.holdSec} 秒提示，所以时延 ≈ 设定时间 + 不到 1 帧。验收要求 ≤15 秒。`, `Picture time from the first frame on the ground to the prompt. Rule: ${c.confirm} frames in a row confirm, ≥${c.holdSec} s prompts, so latency ≈ the set time + under one frame. Required ≤15 s.`))}"><b class="${ev ? (ev.latency <= 15 ? 'good' : 'accent') : ''}">${ev ? `${ev.latency.toFixed(1)}<small>${L(' 秒', ' s')}</small>` : '–'}</b><span>${L('倒地→提示', 'Down → prompt')}${ev ? (ev.latency <= 15 ? ' · ≤15 ✓' : ' · >15') : ''}</span></div>
       <div data-tip="${esc(f?.ms ? L(`服务器处理这一帧：解码 ${f.ms.decode} ms + 模型 ${f.ms.model} ms + 后处理 ${f.ms.post} ms。示例结果来自缓存，时间为当时实测值。`, `Server time for this frame: decode ${f.ms.decode} ms + model ${f.ms.model} ms + post ${f.ms.post} ms. Sample results are cached; the time is the one measured then.`) : L('每帧处理时间', 'Time per frame'))}"><b>${f?.ms ? (f.ms.total / 1000).toFixed(2) : '–'}<small>${L(' 秒', ' s')}</small></b><span>${L('每帧处理', 'Per frame')}</span></div>
     </div>`,
   ].join('');
 }
 
-// ---------- 提示 ----------
 async function firePrompt(e) {
   const c = cfg(), key = `${S.cur.name}|${c.holdSec}|${c.confirm}|${e.id}|${e.t}`;
   if (S.sent.has(key)) return;
@@ -178,16 +169,16 @@ function renderPrompts() {
   $('#prompts').innerHTML = S.prompts.slice(0, 20).map((p) => `<div class="prompt">
     ${p.snapshot ? `<img src="${p.snapshot}" alt="" class="zoom">` : '<span></span>'}
     <div><b>${L('疑似倒地', 'Possible fall')}</b><span class="lv ${p.level}">${p.level === 'red' ? L('红色', 'Red') : L('橙色', 'Orange')}</span>
-    <div class="meta">🕒 ${new Date(p.time).toLocaleString()}</div>
+    <div class="meta">🕒 ${fmtTime(p.time)}</div>
     <div class="meta">📍 ${p.camera} ${esc(L(CAMERAS[p.camera][0], CAMERAS[p.camera][1]))} · ${L('画面位置', 'at')} (${p.location.x.toFixed(2)}, ${p.location.y.toFixed(2)})</div>
     <div class="meta">${L(`倒地 ${p.downSec.toFixed(1)} 秒后提示 · 置信度 ${Math.round(p.confidence * 100)}%`, `Prompted ${p.downSec.toFixed(1)} s after the fall · confidence ${Math.round(p.confidence * 100)}%`)}</div>
     <div class="state">${L('待人工复核', 'Awaiting review')} · ${L('看板', 'Board')} ${esc(p.board === 'ok' ? L('已推送', 'sent') : p.board)}</div></div></div>`).join('');
 }
 $('#prompts').addEventListener('click', (e) => { if (e.target.matches('img.zoom')) lightbox(e.target.src); });
 $('#camera').addEventListener('change', (e) => { if (S.cur) S.cur.camera = e.target.value; });
-document.addEventListener('langchange', () => { renderSamples(); renderKpis(); renderPrompts(); if (S.seq) showFrame(S.seq.i); if (S.cur?.kind === 'seq') $('#source').textContent = L(S.cur.item.s.source.zh, S.cur.item.s.source.en); });
+addEventListener('resize', () => redraw());
+document.addEventListener('langchange', () => { renderCameras(); renderSamples(); renderKpis(); renderPrompts(); if (S.seq) showFrame(S.seq.i); if (S.cur?.kind === 'seq') $('#source').textContent = L(S.cur.item.s.source.zh, S.cur.item.s.source.en); });
 
-// 评审面板和教程驱动的是同一个界面，和人手点击完全一样
 const app = {
   open: (name) => open(byName(name)), play, stopPlay, setHold: (v) => { $('#hold').value = v; $('#hold').dispatchEvent(new Event('input')); },
   get state() { return S; }, cfg,

@@ -1,20 +1,30 @@
-// 接口端到端测试：在临时端口起一个服务 → 示例帧出关节点 → 提示保存、字段完整、时间不在未来（npm test）。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { classify } from '../public/fall.js';
 
-const PORT = 5790 + Math.floor(Math.random() * 9);
+const freePort = () => new Promise((resolve, reject) => {
+  const probe = net.createServer().once('error', reject).listen(0, '127.0.0.1', () => {
+    const { port } = probe.address();
+    probe.close(() => resolve(port));
+  });
+});
+const PORT = await freePort();
 const BASE = `http://localhost:${PORT}`;
 const DATA = fs.mkdtempSync(path.join(os.tmpdir(), 'fall03-'));
 let srv;
 test.before(async () => {
   srv = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(PORT), DATA_DIR: DATA, BOARD_URL: '', NO_WARM: '1', ORT_THREADS: process.env.ORT_THREADS || '2' }, stdio: 'ignore' });
-  for (let i = 0; i < 80; i++) { try { if ((await (await fetch(`${BASE}/api/health`)).json()).ok) return; } catch { /* 启动中 */ } await new Promise((r) => setTimeout(r, 250)); }
-  throw new Error('server did not start');
+  let lastError = null;
+  for (let attempt = 0; attempt < 80; attempt++) {
+    try { if ((await (await fetch(`${BASE}/api/health`)).json()).ok) return; } catch (error) { lastError = error; }
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  throw new Error(`server did not start: ${lastError?.message ?? 'model not loaded'}`);
 });
 test.after(() => { srv.kill(); fs.rmSync(DATA, { recursive: true, force: true }); });
 const json = async (p, o) => { const r = await fetch(BASE + p, o); return { status: r.status, body: await r.json() }; };

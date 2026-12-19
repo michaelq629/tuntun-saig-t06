@@ -1,12 +1,30 @@
-# 运行时依赖与数据
 node_modules
+node_modules/
+.env
+.DS_Store
+*.log
 data/
 data-staging/
-*.log
-# 模型权重与测试图片是构建产物（scripts/fetch-models.sh、scripts/gen-sequences.mjs），不进 git；index.json 标签进 git
 models/*.onnx
 samples/**/*.jpg
 eval/videos/
 eval/dets.json
+eval/tiles.json
 eval/edge/
+eval/real/
+eval/dev/**/*.jpg
+eval/holdout/**/*.jpg
+bench/
 shots/_*
+public/dl/
+VERSION
+*.orig-strip
+models/
+*.bak*
+*.orig
+.scratch/
+.cache/
+test-results/
+coverage/
+scripts/promote.sh
+scripts/staging.sh

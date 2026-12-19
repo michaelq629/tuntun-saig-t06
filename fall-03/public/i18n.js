@@ -1,9 +1,9 @@
-// EN / 中文 switch. Static text carries its English next to it (data-en, data-tip-en); text built in code uses
-// L(zh, en). Switching never reloads, so the picture, zones and prompts stay. The choice lasts for the tab session.
-export const lang = () => { try { return sessionStorage.getItem('lang') || 'zh'; } catch { return 'zh'; } };
+let langWithoutStorage = 'zh';
+const saveLang = (value) => { try { sessionStorage.setItem('lang', value); return true; } catch { return false; } };
+export const lang = () => { try { return sessionStorage.getItem('lang') || langWithoutStorage; } catch { return langWithoutStorage; } };
 export const L = (zh, en) => (lang() === 'en' ? en : zh);
 
-export function applyLang(root = document) {
+function applyLang(root = document) {
   const en = lang() === 'en';
   document.documentElement.lang = en ? 'en' : 'zh-CN';
   for (const el of root.querySelectorAll('[data-en]')) {
@@ -23,7 +23,8 @@ export function applyLang(root = document) {
 export function initLang() {
   const b = document.getElementById('btnLang');
   b?.addEventListener('click', () => {
-    try { sessionStorage.setItem('lang', lang() === 'en' ? 'zh' : 'en'); } catch { /* private mode */ }
+    const next = lang() === 'en' ? 'zh' : 'en';
+    if (!saveLang(next)) langWithoutStorage = next;
     applyLang();
     document.dispatchEvent(new Event('langchange'));
   });

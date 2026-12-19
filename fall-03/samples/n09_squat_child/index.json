@@ -11,8 +11,8 @@
  "generatedSeconds": 8,
  "paddedSeconds": 14,
  "source": {
-  "zh": "xAI Grok Imagine 生成的 8 秒视频，每秒取 1 帧，末帧延长 14 秒模拟\"一直躺着\"（scripts/gen-sequences.mjs），非真实监控。",
-  "en": "8-second xAI Grok Imagine video, 1 frame/s, last frame held 14 s to simulate \"stays down\" (scripts/gen-sequences.mjs); not real surveillance."
+  "zh": "xAI Grok Imagine 生成的 8 秒视频，每秒取 1 帧，末帧延长 14 秒模拟“一直躺着”，非真实监控。",
+  "en": "8-second xAI Grok Imagine video, 1 frame/s, last frame held 14 s to simulate 'stays down'; not real surveillance."
  },
  "frames": [
   "f00.jpg",

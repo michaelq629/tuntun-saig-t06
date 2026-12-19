@@ -10,7 +10,7 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><i class="mark"></i><span data-en="Fall Alert">倒地提示</span><small data-en="#03 · Jiang’an Police">#03 · 江岸区公安分局</small></a>
+  <a class="brand" href="/"><i class="mark"></i><span data-en="Fall Alert">倒地提示</span><small data-en="#03 · Jiang'an Police">#03 · 江岸区公安分局</small></a>
   <nav class="seg">
     <a href="/" data-en="Detect">识别</a>
     <a href="/admin" data-en="Prompts">提示记录</a>
@@ -45,20 +45,22 @@
       <tr><th data-en="Part">部分</th><th data-en="What">内容</th><th data-en="Licence">许可证</th></tr>
       <tr><td data-en="Pose model">姿态模型</td><td data-en="RTMO-s (OpenMMLab MMPose), body7-trained, official ONNX export, input 640×640, 17 COCO joints; boxes + joints in one pass">RTMO-s（OpenMMLab MMPose），body7 数据训练，官方 ONNX，输入 640×640，17 个 COCO 关节点；人框与关节一次推理</td><td>Apache-2.0</td></tr>
       <tr><td data-en="Runtime">推理</td><td data-en="ONNX Runtime on the CPU of this machine; no network at runtime">ONNX Runtime，本机 CPU，运行时不联网</td><td>MIT</td></tr>
-      <tr><td data-en="Test sequences">测试序列</td><td data-en="AI-generated at build time with xAI Grok Imagine video (scripts/gen-sequences.mjs); no real surveillance footage, no real people">构建时用 xAI Grok Imagine 视频生成（scripts/gen-sequences.mjs）；不含真实监控画面、不含真实人物</td><td data-en="generated for this project">本项目生成</td></tr>
+      <tr><td data-en="Real-actor check">真实演员复核</td><td data-en="GMDCSA-24 (Alam et al. 2024): actors staged falls and daily activities indoors; evaluation only, not used for tuning, not in the repository">GMDCSA-24（Alam 等，2024）：演员在室内摆拍的跌倒与日常动作；只用于复核测试，不参与调参，不进仓库</td><td>MIT / CC BY 4.0</td></tr>
+      <tr><td data-en="Test sequences">测试序列</td><td data-en="AI-generated at build time with xAI Grok Imagine video ; no real surveillance footage, no real people">构建时用 xAI Grok Imagine 视频生成；不含真实监控画面、不含真实人物</td><td data-en="generated for this project">本项目生成</td></tr>
     </table>
     <h2 data-en="Hardware">硬件要求</h2>
-    <p data-en="Any Mac with Apple Silicon (8 GB RAM) or a PC with a 4-core x86 CPU and 8 GB RAM; no GPU. About 0.4 GB of memory while running. At 1 frame per second per camera, one 4-core machine keeps up with one camera in real time; for 10 cameras use a 10-core machine or sample every 2 s (the 10 s rule still holds).">任一 Apple Silicon 的 Mac（8 GB 内存），或 4 核 x86、8 GB 内存的电脑，不需要显卡；运行时约占 0.4 GB 内存。每路摄像头每秒 1 帧时，一台 4 核机器可实时处理 1 路；10 路建议 10 核以上，或每 2 秒取 1 帧（10 秒规则仍成立）。</p>
+    <p data-en="Any Mac with Apple Silicon (8 GB RAM) or a PC with a 4-core x86 CPU and 8 GB RAM; no GPU; about 0.3–0.5 GB of memory while running. Measured per frame with tiles on demand (mean): Mac M4 0.17 s, so one Mac keeps up with about 5 cameras at 1 frame per second; the shared x86 server (i9-12900HK) at 2 threads 0.89 s, about 1 camera. For 10 cameras use a 10-core machine or sample every 2 s (the 10 s rule still holds). Full table under “Self-test results”.">任一 Apple Silicon 的 Mac（8 GB 内存），或 4 核 x86、8 GB 内存的电脑，不需要显卡；运行时约占 0.3–0.5 GB 内存。按需分块时每帧实测（平均）：Mac M4 0.17 秒，一台 Mac 按每秒 1 帧可同时处理约 5 路摄像头；共享的 x86 服务器（i9-12900HK，2 线程）0.89 秒，约 1 路。10 路建议 10 核以上，或每 2 秒取 1 帧（10 秒规则仍成立）。完整表格见上方“准确率自测结果”。</p>
     <h2 data-en="Code map">代码地图</h2>
     <table><tr><th data-en="File">文件</th><th data-en="Role">作用</th><th data-en="Key functions">关键函数</th></tr>
       <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/public/fall.js">public/fall.js</a></td><td data-en="Posture rules and the time rule (shared by browser and self-test)">姿态判定与时序规则（浏览器与自测共用）</td><td><code>classify(), runSequence()</code></td></tr>
-      <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/lib/detect.mjs">lib/detect.mjs</a></td><td data-en="RTMO-s: letterbox, ONNX run, boxes and joints">RTMO-s 推理：缩放、ONNX、人框与关节点</td><td><code>detect()</code></td></tr>
+      <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/lib/detect.mjs">lib/detect.mjs</a></td><td data-en="RTMO-s: letterbox, ONNX run, boxes and joints, tiled re-check for distant people">RTMO-s 推理：缩放、ONNX、人框与关节点、远处小人分块补检</td><td><code>detect(), tileCandidates()</code></td></tr>
       <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/server.mjs">server.mjs</a></td><td data-en="HTTP server: samples by name with cache, uploads, prompt API">HTTP 服务：示例按名识别并缓存、上传识别、提示接口</td><td><code>/api/analyze, /api/alerts</code></td></tr>
       <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/lib/alerts.mjs">lib/alerts.mjs</a></td><td data-en="Store prompts, forward to the #10 board">保存提示并推送到 #10 看板</td><td><code>createAlert()</code></td></tr>
       <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/public/app.js">public/app.js</a></td><td data-en="Main page: play, status, prompts">识别页：播放、状态、提示</td><td><code>recompute(), firePrompt()</code></td></tr>
       <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/public/scene.js">public/scene.js</a></td><td data-en="Skeleton overlay, non-overlapping labels, snapshot">骨架叠加、不重叠标签、截图</td><td><code>drawScene(), snapshot()</code></td></tr>
       <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/public/judge.js">public/judge.js</a></td><td data-en="Judge demo: runs each acceptance line">评审演示：逐条运行验收标准</td><td><code>STEPS</code></td></tr>
       <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/scripts/eval.mjs">scripts/eval.mjs</a></td><td data-en="Recall / false-prompt / latency self-test">召回、误报、时延自测</td><td><code>score()</code></td></tr>
+      <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/scripts/real-eval.mjs">scripts/real-eval.mjs</a></td><td data-en="Real-actor check on GMDCSA-24">真实演员数据 GMDCSA-24 复核</td><td></td></tr>
       <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/scripts/gen-sequences.mjs">scripts/gen-sequences.mjs</a></td><td data-en="Build-time AI test sequences">构建时生成 AI 测试序列</td><td><code>SEQUENCES</code></td></tr>
       <tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-fall/fall-03/tests/">tests/</a></td><td data-en="npm test: posture/time-rule unit tests and API end-to-end">npm test：姿态与时序规则单元测试、接口端到端测试</td><td></td></tr>
     </table>

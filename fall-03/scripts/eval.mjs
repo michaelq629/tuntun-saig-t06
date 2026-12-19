@@ -1,56 +1,60 @@
-// 自测：在带标签的 AI 生成图片序列上测"倒地事件召回"、"正常动作误报"和"从倒地到提示"的时延。
-// 标签在 samples/<name>/index.json 的 label 字段（fall = 应提示；normal = 不应提示）。写出 eval/results.json，
-// 说明页和评审面板直接读它。检测结果缓存在 eval/dets.json（只跑一次模型，换阈值不用重跑）。
-// 用法：nice -n 19 node scripts/eval.mjs [--redetect]
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { detect } from '../lib/detect.mjs';
-import { runSequence, DEFAULTS } from '../public/fall.js';
+import { detect, mergeTiles, needsTiles } from '../lib/detect.mjs';
+import { waitForMemory } from './lib/memguard.mjs';
+import { DEFAULTS } from '../public/fall.js';
+import { loadSets, score } from './lib/score.mjs';
 
 const here = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
-const SAMPLES = path.join(here, 'samples');
-const DETS = path.join(here, 'eval', 'dets.json');
-const cache = !process.argv.includes('--redetect') && fs.existsSync(DETS) ? JSON.parse(fs.readFileSync(DETS, 'utf8')) : {};
-const sets = fs.readdirSync(SAMPLES).filter((d) => fs.existsSync(path.join(SAMPLES, d, 'index.json'))).sort()
-  .map((d) => ({ name: d, ...JSON.parse(fs.readFileSync(path.join(SAMPLES, d, 'index.json'), 'utf8')) })).filter((s) => s.label);
+const GROUPS = { sample: path.join(here, 'samples'), dev: path.join(here, 'eval', 'dev'), holdout: path.join(here, 'eval', 'holdout') };
+const HOLDOUT = process.argv.includes('--holdout');
+const use = HOLDOUT ? ['holdout'] : ['sample', 'dev'];
+const DETS = path.join(here, 'eval', 'dets.json'), TILES = path.join(here, 'eval', 'tiles.json'), RESULTS = path.join(here, 'eval', 'results.json');
+const read = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {});
+const full = read(DETS), tiles = read(TILES);
+const keyOf = (g, set, f) => (g === 'sample' ? `${set}/${f}` : `${g}:${set}/${f}`);
 
+const sets = use.flatMap((g) => (fs.existsSync(GROUPS[g]) ? loadSets(GROUPS[g]).map((s) => ({ ...s, group: g, key: `${g}:${s.name}` })) : []));
 let n = 0; const ms = []; const byHash = {};
+const save = () => { fs.writeFileSync(DETS, JSON.stringify(full)); fs.writeFileSync(TILES, JSON.stringify(tiles)); };
 for (const s of sets) for (const f of s.frames) {
-  const key = `${s.name}/${f}`;
-  if (!cache[key]) {
-    const buf = fs.readFileSync(path.join(SAMPLES, key));
-    // 末尾延长的帧是同一张图：按内容哈希复用结果，不重复跑模型
+  const key = keyOf(s.group, s.name, f);
+  if (!full[key] || !tiles[key]) {
+    const buf = fs.readFileSync(path.join(GROUPS[s.group], s.name, f));
     const h = crypto.createHash('sha1').update(buf).digest('hex');
-    if (byHash[h]) { cache[key] = byHash[h]; continue; }
-    const r = await detect(buf);
-    cache[key] = byHash[h] = { w: r.w, h: r.h, people: r.people, ms: r.ms };
-    if (++n % 20 === 0) { fs.writeFileSync(DETS, JSON.stringify(cache)); console.log('detected', n); }
+    if (byHash[h]) { full[key] ||= byHash[h].full; tiles[key] ||= byHash[h].tiles; } else {
+      await waitForMemory();
+      const r = await detect(buf, { only: full[key] ? 'tiles' : undefined, tiles: true });
+      full[key] ||= { w: r.w, h: r.h, people: r.people.filter((p) => !p.tile), ms: r.ms };
+      tiles[key] = r.cands;
+      if (!full[key].msTiles) full[key].msTiles = r.ms.total;
+      byHash[h] = { full: full[key], tiles: tiles[key] };
+      if (++n % 20 === 0) { save(); console.log('detected', n); }
+    }
   }
-  ms.push(cache[key].ms.total);
+  ms.push(full[key].ms.total);
 }
-fs.writeFileSync(DETS, JSON.stringify(cache));
+save();
 
-export function score(cfg) {
-  const rows = sets.map((s) => {
-    const frames = s.frames.map((f, i) => ({ t: i * (s.interval || 1), people: cache[`${s.name}/${f}`].people }));
-    const { events } = runSequence(frames, cfg);
-    const hit = events.length > 0;
-    return { name: s.name, label: s.label, cond: s.cond, title: s.title, alerted: hit, ok: s.label === 'fall' ? hit : !hit, latency: hit ? events[0].latency : null, alertAt: hit ? events[0].t : null, events: events.length };
-  });
-  const falls = rows.filter((r) => r.label === 'fall'), normals = rows.filter((r) => r.label === 'normal');
-  const lat = falls.filter((r) => r.latency != null).map((r) => r.latency);
-  return {
-    recall: falls.length ? falls.filter((r) => r.alerted).length / falls.length : null, falls: falls.length, fallsHit: falls.filter((r) => r.alerted).length,
-    fpRate: normals.length ? normals.filter((r) => r.alerted).length / normals.length : null, normals: normals.length, normalsAlerted: normals.filter((r) => r.alerted).length,
-    latencyMax: lat.length ? Math.max(...lat) : null, latencyAvg: lat.length ? Math.round(lat.reduce((a, b) => a + b, 0) / lat.length * 10) / 10 : null,
-    rows,
-  };
-}
-const main = score(DEFAULTS);
+const withTiles = (g, set, f) => { const key = keyOf(g, set, f), det = full[key]; return needsTiles(det.people, det.h) ? mergeTiles(det.people, tiles[key] || []) : det.people; };
+const noTiles = (g, set, f) => full[keyOf(g, set, f)].people;
+const run = (peopleOf, cfg = DEFAULTS, only) => score(sets.filter((s) => !only || s.group === only), (key, f) => { const [g, set] = key.split(':'); return peopleOf(g, set, f); }, cfg);
+for (const s of sets) { s.title ||= { zh: s.name, en: s.name }; s.display = s.name; s.name = s.key; }
+
+const main = run(withTiles), before = run(noTiles);
 const sorted = [...ms].sort((a, b) => a - b);
-const out = { at: new Date().toISOString(), cfg: DEFAULTS, model: 'RTMO-s 640 (OpenMMLab, Apache-2.0)', ...main, msPerFrame: { median: sorted[Math.floor(sorted.length / 2)], p90: sorted[Math.floor(sorted.length * 0.9)] }, frames: ms.length,
-  holdSweep: [5, 8, 10, 12].map((h) => { const r = score({ ...DEFAULTS, holdSec: h }); return { holdSec: h, recall: r.recall, fpRate: r.fpRate, latencyMax: r.latencyMax }; }) };
-fs.writeFileSync(path.join(here, 'eval', 'results.json'), JSON.stringify(out, null, 1));
-for (const r of main.rows) console.log(r.ok ? '✓' : '✗', r.label.padEnd(6), r.name.padEnd(20), r.alerted ? `提示 @${r.alertAt}s 时延 ${r.latency}s` : '无提示');
-console.log(`召回 ${main.fallsHit}/${main.falls}  误报 ${main.normalsAlerted}/${main.normals}  最大时延 ${main.latencyMax}s  每帧 ${out.msPerFrame.median} ms`);
+const fmt = (r) => ({ recall: r.recall, fallsHit: r.fallsHit, falls: r.falls, fpRate: r.fpRate, normalsAlerted: r.normalsAlerted, normals: r.normals, latencyMax: r.latencyMax, latencyAvg: r.latencyAvg });
+const out = read(RESULTS);
+if (HOLDOUT) {
+  out.holdout = { at: new Date().toISOString(), cfg: DEFAULTS, ...main, noTiles: fmt(before), sequences: sets.length };
+} else {
+  Object.assign(out, { at: new Date().toISOString(), cfg: DEFAULTS, model: 'RTMO-s 640 + 按需分块 / tiles on demand (OpenMMLab, Apache-2.0)', ...main,
+    groups: Object.fromEntries(use.map((g) => [g, fmt(run(withTiles, DEFAULTS, g))])), noTiles: fmt(before),
+    msPerFrame: { median: sorted[Math.floor(sorted.length / 2)], p90: sorted[Math.floor(sorted.length * 0.9)] }, frames: ms.length,
+    holdSweep: [5, 8, 10, 12, 15].map((h) => { const r = run(withTiles, { ...DEFAULTS, holdSec: h }); return { holdSec: h, recall: r.recall, fpRate: r.fpRate, latencyMax: r.latencyMax }; }) });
+}
+fs.writeFileSync(RESULTS, JSON.stringify(out, null, 1));
+for (const r of main.rows) console.log(r.ok ? '✓' : '✗', r.label.padEnd(6), r.name.padEnd(28), r.alerted ? `提示 @${r.alertAt}s 时延 ${r.latency}s` : '无提示');
+console.log(`${HOLDOUT ? '留出集' : '开发集'}（分块）召回 ${main.fallsHit}/${main.falls}  误报 ${main.normalsAlerted}/${main.normals}  最长时延 ${main.latencyMax}s`);
+console.log(`${HOLDOUT ? '留出集' : '开发集'}（不分块）召回 ${before.fallsHit}/${before.falls}  误报 ${before.normalsAlerted}/${before.normals}`);

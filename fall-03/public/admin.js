@@ -1,5 +1,5 @@
-// 提示记录（管理视图）：汇总数字、按等级筛选、截图放大、导出 CSV。只读：复核在 #10 看板完成。
-import { $, $$, esc, initTips, lightbox, api } from '/ui.js';
+import { $, $$, esc, initTips, lightbox, api, fmtTime } from '/ui.js';
+import { CAMERAS } from '/cameras.js';
 import { L, initLang } from '/i18n.js';
 
 const LV = { red: ['红色', 'Red'], orange: ['橙色', 'Orange'] };
@@ -11,9 +11,9 @@ function render() {
   $('#sum').innerHTML = [[all.length, L('提示总数', 'Prompts'), L('本机保存的全部提示条数（data/alerts.jsonl）', 'All prompts stored on this machine (data/alerts.jsonl)')], [today, L('今天', 'Today'), L('今天本机时间生成的提示', 'Prompts created today, local time')], [cams, L('涉及摄像头', 'Cameras'), L('有提示的摄像头个数', 'Cameras with at least one prompt')]]
     .map(([v, t, tip]) => `<div class="num" data-tip="${esc(tip)}"><b>${v}</b><span>${t}</span></div>`).join('');
   $('#rows').innerHTML = rows.length ? rows.map((a) => `<tr>
-    <td>${new Date(a.time).toLocaleString()}</td>
+    <td>${fmtTime(a.time)}</td>
     <td>${a.snap ? `<img src="${a.snap}" alt="" class="zoom">` : ''}</td>
-    <td><b>${esc(a.camera)}</b> ${esc(a.location_name || '')}<div class="hint">${esc(a.title)}</div></td>
+    <td><b>${esc(a.camera)}</b> ${esc(L(a.location_name || CAMERAS[a.camera]?.[0] || '', CAMERAS[a.camera]?.[1] || a.location_name || ''))}<div class="hint">${esc(L(a.title, `Person down for over ${a.downSec != null ? Math.round(a.downSec) : 10} s — please review`))}</div></td>
     <td>${a.downSec != null ? `${a.downSec} ${L('秒', 's')}` : '—'}</td>
     <td><span class="lv ${a.level}">${L(...(LV[a.level] || [a.level, a.level]))}</span></td>
     <td>${Math.round(a.confidence * 100)}%</td>
@@ -26,7 +26,7 @@ $('#filters').addEventListener('click', (e) => {
 });
 $('#btnCsv').addEventListener('click', () => {
   const head = ['time', 'camera', 'location', 'type', 'level', 'downSec', 'confidence', 'x', 'y', 'status', 'board'];
-  const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const q = (v) => { let t = String(v ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = `'${t}`; return `"${t.replace(/"/g, '""')}"`; };
   const csv = [head.join(','), ...all.filter((a) => !filter || a.level === filter).map((a) => [a.time, a.camera, a.location_name, a.type, a.level, a.downSec, a.confidence, a.location?.x, a.location?.y, a.status, a.board].map(q).join(','))].join('\n');
   const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
   Object.assign(document.createElement('a'), { href: url, download: `fall-prompts-${new Date().toISOString().slice(0, 10)}.csv` }).click();

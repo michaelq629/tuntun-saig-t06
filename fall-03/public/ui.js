@@ -1,4 +1,3 @@
-// Small shared browser helpers: DOM, tooltips (hover or tap), lightbox, toast, network calls with progress.
 import { L } from '/i18n.js';
 
 export const $ = (s, el = document) => el.querySelector(s);
@@ -11,8 +10,6 @@ export function toast(msg, ms = 2600) {
   t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, ms);
 }
 
-// Every element with data-tip explains itself: on hover (mouse) or on tap (touch). Tips may contain simple HTML
-// written by this app (never user text).
 export function initTips() {
   const tip = document.createElement('div'); tip.className = 'tipbox'; tip.hidden = true; document.body.append(tip);
   let cur = null;
@@ -35,7 +32,6 @@ export function initTips() {
   addEventListener('scroll', hide, { passive: true });
 }
 
-// Click any picture to see it large.
 export function lightbox(src, caption = '') {
   const box = document.createElement('div'); box.className = 'lightbox';
   box.innerHTML = `<img alt=""><div class="cap"></div><button class="close" aria-label="close">×</button>`;
@@ -50,8 +46,6 @@ export function loadImage(src) {
   return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error(L('图片无法读取', 'Cannot read the picture'))); im.src = src; });
 }
 
-// Any browser-readable image → JPEG with the longest side ≤ 960 px (the model sees 640), so slow links upload
-// ~100 KB instead of 5 MB and the server decodes it quickly.
 export async function fileToJpeg(file, maxSide = 960) {
   const url = URL.createObjectURL(file);
   try {
@@ -65,8 +59,6 @@ export async function fileToJpeg(file, maxSide = 960) {
   } finally { URL.revokeObjectURL(url); }
 }
 
-// GET a built-in sample by name (nothing uploaded) or POST an uploaded JPEG. onStage reports progress for the
-// loading overlay; a 25 s timeout means the page never hangs silently on a bad link.
 export function analyze(input, onStage = () => {}) {
   const q = new URLSearchParams();
   if (input.sample) q.set('sample', input.sample);
@@ -98,4 +90,9 @@ export async function api(path, opts = {}) {
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
   return j;
+}
+
+export function fmtTime(t) {
+  const d = new Date(t), z = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`;
 }

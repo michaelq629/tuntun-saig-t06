@@ -10,13 +10,13 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><i class="mark"></i><span data-en="Fall Alert">倒地提示</span><small data-en="#03 · Jiang’an Police">#03 · 江岸区公安分局</small></a>
+  <a class="brand" href="/"><i class="mark"></i><span data-en="Fall Alert">倒地提示</span><small data-en="#03 · Jiang'an Police">#03 · 江岸区公安分局</small></a>
   <nav class="seg">
     <a href="/" class="cur" data-en="Detect">识别</a>
     <a href="/admin" data-en="Prompts">提示记录</a>
     <a href="/guide" data-en="Guide">说明</a>
   </nav>
-  <div class="actions"><button id="btnTour" class="pill" data-en="Show me how">演示教程</button><button id="btnJudge" class="pill judge" data-en="Judge demo">评审演示</button><button id="btnLang" class="pill" title="Switch language / 切换语言">EN</button></div>
+  <div class="actions"><button id="btnTour" class="pill tour-btn" data-en="Show me how" aria-label="演示教程 / Show me how">演示教程</button><button id="btnJudge" class="pill judge" data-en="Judge demo">评审演示</button><button id="btnLang" class="pill" title="Switch language / 切换语言">EN</button></div>
 </header>
 <p class="redline" data-en="Every result is only a prompt for human review — the system never decides or acts. No face recognition, no identity: only body-joint geometry. Runs offline on this machine.">所有结果只是“提示”，进入人工复核，系统不自动定性、不自动处置。不做人脸识别、不做身份比对，只用人体关节点的几何位置。全部在本机离线运行。</p>
 
@@ -33,7 +33,6 @@
           <p data-en="Finds people lying on the ground and prompts once they stay down longer than a set time (10 s by default). Sitting, squatting, tying shoelaces or crouching for a photo never prompt.">找出躺在地上的人；持续超过设定时间（默认 10 秒）才提示。坐下、蹲下、系鞋带、蹲拍照片都不提示。</p>
           <div class="cta">
             <button class="primary big" id="btnSample" data-en="Play a sample">播放示例画面</button>
-            <button class="big quiet" id="btnUpload" data-en="Upload pictures">上传图片</button>
           </div>
           <p class="fine" data-en="Samples are AI-generated (xAI Grok Imagine), not real surveillance. Upload several pictures to test them as a time sequence.">示例为 AI 生成（xAI Grok Imagine），不是真实监控。可一次上传多张图片，按时间顺序测试。</p>
         </div>

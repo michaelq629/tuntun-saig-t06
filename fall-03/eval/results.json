@@ -1,0 +1,2983 @@
+{
+ "at": "2026-12-18T13:57:33.679Z",
+ "cfg": {
+  "holdSec": 10,
+  "confirm": 2,
+  "kpMin": 0.3,
+  "lieTorso": 55,
+  "lieLegs": 45,
+  "lieAspect": 1.25,
+  "lieAspectStrong": 1.5
+ },
+ "model": "RTMO-s 640 + 按需分块 / tiles on demand (OpenMMLab, Apache-2.0)",
+ "recall": 0.8709677419354839,
+ "falls": 31,
+ "fallsHit": 27,
+ "fpRate": 0.07142857142857142,
+ "normals": 28,
+ "normalsAlerted": 2,
+ "latencyMax": 10,
+ "latencyAvg": 10,
+ "rows": [
+  {
+   "name": "sample:f01_elder_faint",
+   "label": "fall",
+   "cond": "day",
+   "title": {
+    "zh": "老人走路时晕倒，躺在地上不动",
+    "en": "Elderly man faints while walking and lies still"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 12,
+   "events": 1
+  },
+  {
+   "name": "sample:f02_trip_forward",
+   "label": "fall",
+   "cond": "day",
+   "title": {
+    "zh": "老太太绊倒向前扑倒，未起身",
+    "en": "Elderly woman trips forward and stays down"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 13,
+   "events": 1
+  },
+  {
+   "name": "sample:f03_slip_side",
+   "label": "fall",
+   "cond": "day",
+   "title": {
+    "zh": "背包游客侧身滑倒，躺地不起",
+    "en": "Backpacker slips sideways and stays down"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 13,
+   "events": 1
+  },
+  {
+   "name": "sample:f04_bench_collapse",
+   "label": "fall",
+   "cond": "day",
+   "title": {
+    "zh": "男子在长椅旁倒地",
+    "en": "Man collapses beside a bench"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 13,
+   "events": 1
+  },
+  {
+   "name": "sample:f05_busstop",
+   "label": "fall",
+   "cond": "day",
+   "title": {
+    "zh": "女子在公交站晕倒",
+    "en": "Woman faints at a bus stop"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 14,
+   "events": 1
+  },
+  {
+   "name": "sample:f06_plaza_elder",
+   "label": "fall",
+   "cond": "day",
+   "title": {
+    "zh": "提购物袋的老人在广场倒下",
+    "en": "Elderly woman with shopping bag falls in a plaza"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 13,
+   "events": 1
+  },
+  {
+   "name": "sample:f07_night",
+   "label": "fall",
+   "cond": "night",
+   "title": {
+    "zh": "夜间：路灯下老人倒地",
+    "en": "Night: elderly man collapses under a streetlight"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 15,
+   "events": 1
+  },
+  {
+   "name": "sample:f08_rain",
+   "label": "fall",
+   "cond": "rain",
+   "title": {
+    "zh": "雨天：行人在湿滑路面滑倒",
+    "en": "Rain: pedestrian slips on wet pavement"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 14,
+   "events": 1
+  },
+  {
+   "name": "sample:f09_crowd_around",
+   "label": "fall",
+   "cond": "crowd",
+   "title": {
+    "zh": "人群围观倒地者",
+    "en": "Crowd gathers around a fallen person"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 11,
+   "events": 1
+  },
+  {
+   "name": "sample:f10_topdown",
+   "label": "fall",
+   "cond": "topdown",
+   "title": {
+    "zh": "俯视角：行人倒地",
+    "en": "Top-down view: pedestrian falls"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 12,
+   "events": 1
+  },
+  {
+   "name": "sample:f11_far_small",
+   "label": "fall",
+   "cond": "far",
+   "title": {
+    "zh": "远处小目标：远处行人倒地",
+    "en": "Far away: a distant pedestrian falls"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 17,
+   "events": 1
+  },
+  {
+   "name": "sample:f12_fog",
+   "label": "fall",
+   "cond": "fog",
+   "title": {
+    "zh": "大雾：老人倒地",
+    "en": "Fog: elderly person falls"
+   },
+   "alerted": false,
+   "ok": false,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:f13_elder_cane",
+   "label": "fall",
+   "cond": "day",
+   "title": {
+    "zh": "拄拐老人侧身摔倒",
+    "en": "Elderly man with a cane falls sideways"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 14,
+   "events": 1
+  },
+  {
+   "name": "sample:f14_jogger",
+   "label": "fall",
+   "cond": "day",
+   "title": {
+    "zh": "江边跑步者突然倒地",
+    "en": "Jogger collapses on a riverside path"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 13,
+   "events": 1
+  },
+  {
+   "name": "sample:f15_steps",
+   "label": "fall",
+   "cond": "day",
+   "title": {
+    "zh": "女子从台阶摔下躺在台阶下",
+    "en": "Woman falls down steps and lies at the bottom"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 16,
+   "events": 1
+  },
+  {
+   "name": "sample:f16_market",
+   "label": "fall",
+   "cond": "crowd",
+   "title": {
+    "zh": "热闹街市里有人倒地，行人绕行",
+    "en": "Man collapses in a busy market street"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 18,
+   "events": 1
+  },
+  {
+   "name": "sample:f17_dusk",
+   "label": "fall",
+   "cond": "night",
+   "title": {
+    "zh": "黄昏：老太太在路灯旁倒下",
+    "en": "Dusk: elderly woman collapses by a lamp post"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 14,
+   "events": 1
+  },
+  {
+   "name": "sample:f18_occluded",
+   "label": "fall",
+   "cond": "occlusion",
+   "title": {
+    "zh": "遮挡：在矮绿篱后倒地，腿被挡住",
+    "en": "Occlusion: falls behind a low hedge, legs hidden"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 12,
+   "events": 1
+  },
+  {
+   "name": "sample:f19_courier",
+   "label": "fall",
+   "cond": "day",
+   "title": {
+    "zh": "外卖员在电动车旁倒地",
+    "en": "Delivery rider collapses beside his e-bike"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 12,
+   "events": 1
+  },
+  {
+   "name": "sample:f20_line_of_sight",
+   "label": "fall",
+   "cond": "los",
+   "title": {
+    "zh": "沿视线方向倒地（头朝摄像头）",
+    "en": "Falls along the line of sight (head towards camera)"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 14,
+   "events": 1
+  },
+  {
+   "name": "sample:n01_sit_bench",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "坐到长椅上休息",
+    "en": "Sits down on a bench"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n02_sit_steps",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "坐在台阶上",
+    "en": "Sits on stone steps"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n03_squat",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "蹲下看东西",
+    "en": "Squats to look at something"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n04_shoelace",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "蹲下系鞋带",
+    "en": "Kneels to tie shoelaces"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n05_photo_crouch",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "游客蹲低拍照",
+    "en": "Tourist crouches low to take a photo"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n06_bench_lie",
+   "label": "normal",
+   "cond": "bench",
+   "title": {
+    "zh": "躺在长椅上休息（边界）",
+    "en": "Lies on a bench resting (edge)"
+   },
+   "alerted": true,
+   "ok": false,
+   "latency": 10,
+   "alertAt": 14,
+   "events": 1
+  },
+  {
+   "name": "sample:n07_kids",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "孩子在地上玩耍",
+    "en": "Kids playing on the ground"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n08_pick_up",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "弯腰捡东西",
+    "en": "Bends to pick something up"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n09_squat_child",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "蹲下和小孩说话",
+    "en": "Squats to talk to a child"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n10_ground_sit",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "盘腿坐在草地/地上",
+    "en": "Sits cross-legged on the ground"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n11_night_sit",
+   "label": "normal",
+   "cond": "night",
+   "title": {
+    "zh": "夜间：坐在路边",
+    "en": "Night: sitting at the roadside"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n12_walkers",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "正常行走的人群",
+    "en": "People walking normally"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n13_tai_chi",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "老人打太极、低位下蹲",
+    "en": "Elderly people doing tai chi, low stances"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n14_stretch",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "跑步者弯腰拉伸",
+    "en": "Jogger bends forward to stretch"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n15_curb_eat",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "坐在马路牙子上吃东西",
+    "en": "Sits on the curb eating"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n16_pet_dog",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "蹲下摸狗",
+    "en": "Kneels to pet a dog"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n17_squat_phone",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "靠墙蹲着看手机",
+    "en": "Squats against a wall looking at a phone"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n18_child_ants",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "小孩蹲下看蚂蚁",
+    "en": "Child crouches to look at ants"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n19_bench_group",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "几位老人坐长椅聊天",
+    "en": "Elderly people chatting on benches"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "sample:n20_rain_squat",
+   "label": "normal",
+   "cond": "rain",
+   "title": {
+    "zh": "雨天：撑伞蹲下捡东西",
+    "en": "Rain: squats with umbrella to pick something up"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "dev:d01_far_plaza",
+   "label": "fall",
+   "cond": "far",
+   "title": {
+    "zh": "远处广场：小小的人影倒地",
+    "en": "Far plaza: a tiny figure falls"
+   },
+   "alerted": false,
+   "ok": false,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "dev:d02_far_street",
+   "label": "fall",
+   "cond": "far",
+   "title": {
+    "zh": "长街远端有人倒地",
+    "en": "Far end of a long street: someone falls"
+   },
+   "alerted": false,
+   "ok": false,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "dev:d03_far_river",
+   "label": "fall",
+   "cond": "far",
+   "title": {
+    "zh": "江滩远处有人倒地",
+    "en": "Far riverside: someone collapses"
+   },
+   "alerted": false,
+   "ok": false,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "dev:d04_fog_square",
+   "label": "fall",
+   "cond": "fog",
+   "title": {
+    "zh": "雾天广场倒地",
+    "en": "Foggy square: a fall"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 14,
+   "events": 1
+  },
+  {
+   "name": "dev:d05_haze_street",
+   "label": "fall",
+   "cond": "fog",
+   "title": {
+    "zh": "雾霾街道倒地",
+    "en": "Hazy street: a fall"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 12,
+   "events": 1
+  },
+  {
+   "name": "dev:d06_curl_side",
+   "label": "fall",
+   "cond": "curled",
+   "title": {
+    "zh": "侧身蜷缩倒地",
+    "en": "Falls and curls up on the side"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 13,
+   "events": 1
+  },
+  {
+   "name": "dev:d07_curl_knees",
+   "label": "fall",
+   "cond": "curled",
+   "title": {
+    "zh": "跪倒后趴伏不动",
+    "en": "Collapses onto knees and slumps forward"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 12,
+   "events": 1
+  },
+  {
+   "name": "dev:d08_slump_wall",
+   "label": "fall",
+   "cond": "curled",
+   "title": {
+    "zh": "靠墙滑倒瘫坐后侧倒",
+    "en": "Slides down a wall and slumps sideways"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 14,
+   "events": 1
+  },
+  {
+   "name": "dev:d09_occl_car",
+   "label": "fall",
+   "cond": "occlusion",
+   "title": {
+    "zh": "车后倒地，下半身被车挡住",
+    "en": "Falls behind a parked car, lower body hidden"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 12,
+   "events": 1
+  },
+  {
+   "name": "dev:d10_occl_planter",
+   "label": "fall",
+   "cond": "occlusion",
+   "title": {
+    "zh": "花坛后倒地，腿被挡住",
+    "en": "Falls behind a planter, legs hidden"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 13,
+   "events": 1
+  },
+  {
+   "name": "dev:d12_topdown2",
+   "label": "fall",
+   "cond": "topdown",
+   "title": {
+    "zh": "俯视：小区道路有人倒地",
+    "en": "Top-down: a fall on an estate road"
+   },
+   "alerted": true,
+   "ok": true,
+   "latency": 10,
+   "alertAt": 14,
+   "events": 1
+  },
+  {
+   "name": "dev:d13_bench_lie2",
+   "label": "normal",
+   "cond": "bench",
+   "title": {
+    "zh": "躺长椅看手机（负样本）",
+    "en": "Lies on a bench with a phone (negative)"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "dev:d14_bench_lie3",
+   "label": "normal",
+   "cond": "bench",
+   "title": {
+    "zh": "老人在长椅上侧躺午睡（负样本）",
+    "en": "Elderly man naps on his side on a bench (negative)"
+   },
+   "alerted": true,
+   "ok": false,
+   "latency": 10,
+   "alertAt": 10,
+   "events": 1
+  },
+  {
+   "name": "dev:d15_hug_knees",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "抱膝坐在地上",
+    "en": "Sits on the ground hugging knees"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "dev:d16_squat_fix",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "蹲下修自行车",
+    "en": "Squats to fix a bicycle"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "dev:d17_kneel_photo",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "单膝跪地拍低角度照片",
+    "en": "Kneels on one knee for a low-angle photo"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "dev:d18_far_walk",
+   "label": "normal",
+   "cond": "far",
+   "title": {
+    "zh": "远处行人正常走动（负样本）",
+    "en": "Distant people walking (negative)"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "dev:d19_fog_walk",
+   "label": "normal",
+   "cond": "fog",
+   "title": {
+    "zh": "雾天行人走过、有人蹲下",
+    "en": "Fog: people walk, one squats"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  },
+  {
+   "name": "dev:d20_crouch_child",
+   "label": "normal",
+   "cond": "day",
+   "title": {
+    "zh": "家长蹲下给孩子擦脸",
+    "en": "Parent crouches to wipe a child’s face"
+   },
+   "alerted": false,
+   "ok": true,
+   "latency": null,
+   "alertAt": null,
+   "events": 0
+  }
+ ],
+ "msPerFrame": {
+  "median": 673,
+  "p90": 1963
+ },
+ "frames": 1298,
+ "holdSweep": [
+  {
+   "holdSec": 5,
+   "recall": 0.8709677419354839,
+   "fpRate": 0.07142857142857142,
+   "latencyMax": 5
+  },
+  {
+   "holdSec": 8,
+   "recall": 0.8709677419354839,
+   "fpRate": 0.07142857142857142,
+   "latencyMax": 8
+  },
+  {
+   "holdSec": 10,
+   "recall": 0.8709677419354839,
+   "fpRate": 0.07142857142857142,
+   "latencyMax": 10
+  },
+  {
+   "holdSec": 12,
+   "recall": 0.8709677419354839,
+   "fpRate": 0.07142857142857142,
+   "latencyMax": 12
+  },
+  {
+   "holdSec": 15,
+   "recall": 0.8064516129032258,
+   "fpRate": 0.07142857142857142,
+   "latencyMax": 15
+  }
+ ],
+ "edge": {
+  "at": "2026-12-18T10:39:48.702Z",
+  "conditions": [
+   {
+    "name": "blur",
+    "zh": "失焦模糊（高斯 σ=4）",
+    "en": "Out of focus (Gaussian σ=4)",
+    "recall": 0.8,
+    "fpRate": 0.05,
+    "fallsHit": 16,
+    "falls": 20,
+    "normalsAlerted": 1,
+    "normals": 20,
+    "latencyMax": 10
+   },
+   {
+    "name": "lowres",
+    "zh": "低分辨率（1/4）＋ JPEG 强压缩",
+    "en": "Quarter resolution + heavy JPEG",
+    "recall": 0.7,
+    "fpRate": 0.05,
+    "fallsHit": 14,
+    "falls": 20,
+    "normalsAlerted": 1,
+    "normals": 20,
+    "latencyMax": 10
+   },
+   {
+    "name": "dark",
+    "zh": "夜间变暗＋噪点",
+    "en": "Dark + sensor noise",
+    "recall": 0.5,
+    "fpRate": 0.05,
+    "fallsHit": 10,
+    "falls": 20,
+    "normalsAlerted": 1,
+    "normals": 20,
+    "latencyMax": 10
+   },
+   {
+    "name": "occlusion",
+    "zh": "遮挡：人框下半部用灰块盖住",
+    "en": "Occlusion: lower half of the person box covered",
+    "recall": 0.55,
+    "fpRate": 0.1,
+    "fallsHit": 11,
+    "falls": 20,
+    "normalsAlerted": 2,
+    "normals": 20,
+    "latencyMax": 10
+   }
+  ]
+ },
+ "groups": {
+  "sample": {
+   "recall": 0.95,
+   "fallsHit": 19,
+   "falls": 20,
+   "fpRate": 0.05,
+   "normalsAlerted": 1,
+   "normals": 20,
+   "latencyMax": 10,
+   "latencyAvg": 10
+  },
+  "dev": {
+   "recall": 0.7272727272727273,
+   "fallsHit": 8,
+   "falls": 11,
+   "fpRate": 0.125,
+   "normalsAlerted": 1,
+   "normals": 8,
+   "latencyMax": 10,
+   "latencyAvg": 10
+  }
+ },
+ "noTiles": {
+  "recall": 0.7741935483870968,
+  "fallsHit": 24,
+  "falls": 31,
+  "fpRate": 0.07142857142857142,
+  "normalsAlerted": 2,
+  "normals": 28,
+  "latencyMax": 10,
+  "latencyAvg": 10
+ },
+ "holdout": {
+  "at": "2026-12-18T13:57:34.852Z",
+  "cfg": {
+   "holdSec": 10,
+   "confirm": 2,
+   "kpMin": 0.3,
+   "lieTorso": 55,
+   "lieLegs": 45,
+   "lieAspect": 1.25,
+   "lieAspectStrong": 1.5
+  },
+  "recall": 0.9,
+  "falls": 20,
+  "fallsHit": 18,
+  "fpRate": 0,
+  "normals": 20,
+  "normalsAlerted": 0,
+  "latencyMax": 10,
+  "latencyAvg": 10,
+  "rows": [
+   {
+    "name": "holdout:h01",
+    "label": "fall",
+    "cond": "day",
+    "title": {
+     "zh": "地铁口老人倒地",
+     "en": "Elderly man falls at a metro exit"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 14,
+    "events": 1
+   },
+   {
+    "name": "holdout:h02",
+    "label": "fall",
+    "cond": "day",
+    "title": {
+     "zh": "医院门口女子晕倒",
+     "en": "Woman faints at a hospital entrance"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 13,
+    "events": 1
+   },
+   {
+    "name": "holdout:h03",
+    "label": "fall",
+    "cond": "day",
+    "title": {
+     "zh": "小区步道老人跌倒",
+     "en": "Elderly woman falls on an estate path"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 14,
+    "events": 1
+   },
+   {
+    "name": "holdout:h04",
+    "label": "fall",
+    "cond": "day",
+    "title": {
+     "zh": "江汉路步行街游客摔倒",
+     "en": "Tourist falls on a shopping street"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 18,
+    "events": 1
+   },
+   {
+    "name": "holdout:h05",
+    "label": "fall",
+    "cond": "day",
+    "title": {
+     "zh": "公园小路男子倒地",
+     "en": "Man collapses on a park path"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 14,
+    "events": 1
+   },
+   {
+    "name": "holdout:h06",
+    "label": "fall",
+    "cond": "day",
+    "title": {
+     "zh": "路口等红灯时晕倒",
+     "en": "Faints while waiting at a crossing"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 14,
+    "events": 1
+   },
+   {
+    "name": "holdout:h07",
+    "label": "fall",
+    "cond": "day",
+    "title": {
+     "zh": "广场舞旁老人倒地",
+     "en": "Elderly man falls near square dancers"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 15,
+    "events": 1
+   },
+   {
+    "name": "holdout:h08",
+    "label": "fall",
+    "cond": "day",
+    "title": {
+     "zh": "骑楼下女子摔倒",
+     "en": "Woman falls under an arcade"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 12,
+    "events": 1
+   },
+   {
+    "name": "holdout:h09",
+    "label": "fall",
+    "cond": "day",
+    "title": {
+     "zh": "台阶上方男子倒下",
+     "en": "Man falls at the top of steps"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 13,
+    "events": 1
+   },
+   {
+    "name": "holdout:h10",
+    "label": "fall",
+    "cond": "day",
+    "title": {
+     "zh": "超市门口老人摔倒",
+     "en": "Elderly man falls outside a supermarket"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 12,
+    "events": 1
+   },
+   {
+    "name": "holdout:h11",
+    "label": "fall",
+    "cond": "day",
+    "title": {
+     "zh": "斜角度：女子侧摔",
+     "en": "Oblique view: woman falls sideways"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 13,
+    "events": 1
+   },
+   {
+    "name": "holdout:h12",
+    "label": "fall",
+    "cond": "day",
+    "title": {
+     "zh": "公交车站男子倒地",
+     "en": "Man collapses at a bus stop"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 15,
+    "events": 1
+   },
+   {
+    "name": "holdout:h13",
+    "label": "fall",
+    "cond": "night",
+    "title": {
+     "zh": "夜间：夜市边有人倒地",
+     "en": "Night: someone falls by a night market"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 14,
+    "events": 1
+   },
+   {
+    "name": "holdout:h14",
+    "label": "fall",
+    "cond": "night",
+    "title": {
+     "zh": "夜间：昏暗巷子老人倒地",
+     "en": "Night: elderly man falls in a dim lane"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 13,
+    "events": 1
+   },
+   {
+    "name": "holdout:h15",
+    "label": "fall",
+    "cond": "rain",
+    "title": {
+     "zh": "小雨：路人滑倒",
+     "en": "Drizzle: pedestrian slips"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 13,
+    "events": 1
+   },
+   {
+    "name": "holdout:h16",
+    "label": "fall",
+    "cond": "fog",
+    "title": {
+     "zh": "薄雾：江边有人倒地",
+     "en": "Mist: a fall by the river"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 14,
+    "events": 1
+   },
+   {
+    "name": "holdout:h17",
+    "label": "fall",
+    "cond": "far",
+    "title": {
+     "zh": "远处：广场另一端有人倒地",
+     "en": "Far: someone falls across the square"
+    },
+    "alerted": false,
+    "ok": false,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h18",
+    "label": "fall",
+    "cond": "crowd",
+    "title": {
+     "zh": "人群中有人倒地，旁人围上来",
+     "en": "Someone falls in a crowd and people gather"
+    },
+    "alerted": false,
+    "ok": false,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h19",
+    "label": "fall",
+    "cond": "occlusion",
+    "title": {
+     "zh": "被垃圾桶挡住一半的倒地者",
+     "en": "A fallen person half hidden by a bin"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 14,
+    "events": 1
+   },
+   {
+    "name": "holdout:h20",
+    "label": "fall",
+    "cond": "curled",
+    "title": {
+     "zh": "老人倒地后蜷缩",
+     "en": "Elderly woman falls and curls up"
+    },
+    "alerted": true,
+    "ok": true,
+    "latency": 10,
+    "alertAt": 12,
+    "events": 1
+   },
+   {
+    "name": "holdout:h21",
+    "label": "normal",
+    "cond": "day",
+    "title": {
+     "zh": "地铁口坐台阶等人",
+     "en": "Sits on steps at a metro exit"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h22",
+    "label": "normal",
+    "cond": "day",
+    "title": {
+     "zh": "蹲着和小狗玩",
+     "en": "Squats playing with a puppy"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h23",
+    "label": "normal",
+    "cond": "day",
+    "title": {
+     "zh": "系鞋带",
+     "en": "Ties a shoelace"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h24",
+    "label": "normal",
+    "cond": "day",
+    "title": {
+     "zh": "蹲下拍地上的花",
+     "en": "Crouches to photograph flowers"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h25",
+    "label": "normal",
+    "cond": "day",
+    "title": {
+     "zh": "老人坐在马扎上下棋",
+     "en": "Elderly men play chess on stools"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h26",
+    "label": "normal",
+    "cond": "day",
+    "title": {
+     "zh": "孩子坐地上玩玩具",
+     "en": "Child sits on the ground with toys"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h27",
+    "label": "normal",
+    "cond": "day",
+    "title": {
+     "zh": "弯腰捡起掉落的手机",
+     "en": "Bends to pick up a dropped phone"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h28",
+    "label": "normal",
+    "cond": "day",
+    "title": {
+     "zh": "公交站坐长椅",
+     "en": "Sits on a bus-stop bench"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h29",
+    "label": "normal",
+    "cond": "day",
+    "title": {
+     "zh": "蹲着整理背包",
+     "en": "Squats to sort a backpack"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h30",
+    "label": "normal",
+    "cond": "day",
+    "title": {
+     "zh": "花坛边坐着吃冰淇淋",
+     "en": "Sits on a planter edge eating ice cream"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h31",
+    "label": "normal",
+    "cond": "day",
+    "title": {
+     "zh": "做拉伸运动",
+     "en": "Doing stretching exercises"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h32",
+    "label": "normal",
+    "cond": "day",
+    "title": {
+     "zh": "蹲着喂鸽子",
+     "en": "Squats to feed pigeons"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h33",
+    "label": "normal",
+    "cond": "night",
+    "title": {
+     "zh": "夜间：坐在台阶上聊天",
+     "en": "Night: chatting on steps"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h34",
+    "label": "normal",
+    "cond": "rain",
+    "title": {
+     "zh": "雨天：屋檐下蹲着躲雨",
+     "en": "Rain: squats under eaves"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h35",
+    "label": "normal",
+    "cond": "bench",
+    "title": {
+     "zh": "躺在长椅上晒太阳",
+     "en": "Lies on a bench sunbathing"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h36",
+    "label": "normal",
+    "cond": "day",
+    "title": {
+     "zh": "蹲下给孩子系鞋带",
+     "en": "Crouches to tie a child’s shoe"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h37",
+    "label": "normal",
+    "cond": "crowd",
+    "title": {
+     "zh": "人群中有人蹲下捡东西",
+     "en": "Someone squats to pick something up in a crowd"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h38",
+    "label": "normal",
+    "cond": "day",
+    "title": {
+     "zh": "坐在行李箱上休息",
+     "en": "Sits on a suitcase"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h39",
+    "label": "normal",
+    "cond": "far",
+    "title": {
+     "zh": "远处行人坐下、蹲下",
+     "en": "Distant people sit and squat"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   },
+   {
+    "name": "holdout:h40",
+    "label": "normal",
+    "cond": "day",
+    "title": {
+     "zh": "弯腰扶着膝盖喘气",
+     "en": "Bends over, hands on knees, catching breath"
+    },
+    "alerted": false,
+    "ok": true,
+    "latency": null,
+    "alertAt": null,
+    "events": 0
+   }
+  ],
+  "noTiles": {
+   "recall": 0.9,
+   "fallsHit": 18,
+   "falls": 20,
+   "fpRate": 0,
+   "normalsAlerted": 0,
+   "normals": 20,
+   "latencyMax": 10,
+   "latencyAvg": 10
+  },
+  "sequences": 40
+ },
+ "compare": {
+  "beforeName": "第 1 版（12-18 05:41 上线，不分块）",
+  "sample": {
+   "before": {
+    "fallsHit": 17,
+    "falls": 20,
+    "normalsAlerted": 1,
+    "normals": 20
+   },
+   "after": {
+    "fallsHit": 19,
+    "falls": 20,
+    "normalsAlerted": 1,
+    "normals": 20
+   }
+  },
+  "dev": {
+   "before": {
+    "fallsHit": 6,
+    "falls": 11,
+    "normalsAlerted": 1,
+    "normals": 8
+   },
+   "after": {
+    "fallsHit": 8,
+    "falls": 11,
+    "normalsAlerted": 1,
+    "normals": 8
+   }
+  },
+  "holdout": {
+   "before": {
+    "fallsHit": 18,
+    "falls": 20,
+    "normalsAlerted": 0,
+    "normals": 20
+   },
+   "after": {
+    "fallsHit": 18,
+    "falls": 20,
+    "normalsAlerted": 0,
+    "normals": 20
+   }
+  }
+ },
+ "real": {
+  "at": "2026-12-18T13:52:34.362Z",
+  "dataset": "GMDCSA-24 (Alam et al. 2024; MIT on GitHub, CC BY 4.0 on Zenodo)",
+  "clips": 160,
+  "falls": {
+   "n": 79,
+   "alerted": 73
+  },
+  "adl": {
+   "n": 81,
+   "alerted": 14
+  },
+  "adlFurniture": {
+   "n": 10,
+   "alerted": 7
+  },
+  "adlOther": {
+   "n": 71,
+   "alerted": 7
+  },
+  "latencyMax": 10,
+  "rows": [
+   {
+    "id": "s1_fall_01",
+    "label": "fall",
+    "desc": "Falling from sitting on the chair to the ground. Left side Fall. Full body not visible.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_fall_02",
+    "label": "fall",
+    "desc": "Falling from sitting on the chair to the ground. Left side Fall. Full body not visible.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s1_fall_03",
+    "label": "fall",
+    "desc": "Falling from sitting on the chair to the ground. Left side fall.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_fall_04",
+    "label": "fall",
+    "desc": "Falling from sitting on the chair to the ground. Right side fall.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_fall_05",
+    "label": "fall",
+    "desc": "Walking to falling. Right side fall.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_fall_06",
+    "label": "fall",
+    "desc": "Walking to falling. Right side fall.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_fall_07",
+    "label": "fall",
+    "desc": "Walking to falling. Right side fall.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_fall_08",
+    "label": "fall",
+    "desc": "Walking to falling. Left side fall.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_fall_09",
+    "label": "fall",
+    "desc": "Standing position to falling. Forward Fall. Full body (head) not visible.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_fall_10",
+    "label": "fall",
+    "desc": "Standing position to falling. Forward Fall. Full body (right eye) not visible.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_fall_11",
+    "label": "fall",
+    "desc": "Standing position to falling. Backward Fall.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_fall_12",
+    "label": "fall",
+    "desc": "Standing position to falling. Backward Fall.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_fall_13",
+    "label": "fall",
+    "desc": "Standing position to falling. Backward fall. Full body (head) is not visible.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_fall_14",
+    "label": "fall",
+    "desc": "Standing position to falling. Backward fall. Full body (both ankles) is not visible.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s1_fall_15",
+    "label": "fall",
+    "desc": "Sitting on the chair (side view) to right side fall.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_fall_16",
+    "label": "fall",
+    "desc": "Sitting on the chair (side view) to the left side fall.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_adl_01",
+    "label": "normal",
+    "desc": "Sitting on the bed to sleeping right side on the bed. Face towards camera.",
+    "furniture": true,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_adl_02",
+    "label": "normal",
+    "desc": "Sitting on the bed to sleeping left side on the bed. Face towards the camera.",
+    "furniture": true,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_adl_03",
+    "label": "normal",
+    "desc": "Sitting on the bed to sleeping left side on the bed. Face towards the ceiling.",
+    "furniture": true,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_adl_04",
+    "label": "normal",
+    "desc": "From sleeping left side on the bed (Face towards the ceiling) to sitting on the bed.",
+    "furniture": true,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s1_adl_05",
+    "label": "normal",
+    "desc": "Coming to the bed and reading book in the sitting position. Front view of the subject. One leg folded.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s1_adl_06",
+    "label": "normal",
+    "desc": "Sitting on the bed (front view) to reading the book while supporting towards the wall. Side view.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s1_adl_07",
+    "label": "normal",
+    "desc": "Reading book while sitting on the chair; Front view., Leg straight.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s1_adl_08",
+    "label": "normal",
+    "desc": "Walking in the room.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s1_adl_09",
+    "label": "normal",
+    "desc": "Reading book while walking in the room.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s1_adl_10",
+    "label": "normal",
+    "desc": "Reading book while walking in the room.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s1_adl_11",
+    "label": "normal",
+    "desc": "Walking to sitting on the chair and then reading book.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s1_adl_12",
+    "label": "normal",
+    "desc": "Reading book while sitting on the chair to stand up and keeping the book on the chair and going out of the room.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s1_adl_13",
+    "label": "normal",
+    "desc": "Walking to sitting on the chair (side view).",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s1_adl_14",
+    "label": "normal",
+    "desc": "Sitting on the chair (side view) to walking.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s1_adl_15",
+    "label": "normal",
+    "desc": "Walking to picking a mobile phone from the ground and then sitting on the chair.,",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s1_adl_16",
+    "label": "normal",
+    "desc": "Picking the mobile phone from the ground while sitting on the chair.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_fall_01",
+    "label": "fall",
+    "desc": "Day,T-Shirt & Pants,Right side fall on the ground.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_02",
+    "label": "fall",
+    "desc": "Day,T-Shirt & Pants,Right side fall on the ground after walking.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_03",
+    "label": "fall",
+    "desc": "Day,T-Shirt & Pants,Forward fall on the bed.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_04",
+    "label": "fall",
+    "desc": "Day,T-Shirt & Pants,Seeing outside the window then backward fall.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_05",
+    "label": "fall",
+    "desc": "Day,T-Shirt & Pants,Left side fall (face hidden by hand).",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_06",
+    "label": "fall",
+    "desc": "Day,T-Shirt & Pants,Walking while seeing the mobile phone then fall backward (left hand not fully in the frame).",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_07",
+    "label": "fall",
+    "desc": "Day,Full Shirt & Pants,Falling (forward) after trying to pick the bottle from the ground.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_08",
+    "label": "fall",
+    "desc": "Day,Full Shirt & Pants,Reading a newspaper in the sitting position on the ground then falling backward.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_09",
+    "label": "fall",
+    "desc": "Day,Full Shirt & Pants,Falling backward after walking.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_10",
+    "label": "fall",
+    "desc": "Night,Full Shirt & Jeans,Right side fall then backward.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_11",
+    "label": "fall",
+    "desc": "Night,Full Shirt & Jeans,Falling from bed to ground.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_12",
+    "label": "fall",
+    "desc": "Night,Full Shirt & Jeans,Drinking water from the water bottle then falling backward.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_13",
+    "label": "fall",
+    "desc": "Night,Full Shirt & Jeans,Falling backward (side view).",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_14",
+    "label": "fall",
+    "desc": "Night,Full Shirt & Jeans,Falling backward on the bed.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_15",
+    "label": "fall",
+    "desc": "Day,\tT-Shirt & Pants 2,Writing while sitting on the bed; then falling on the ground.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_16",
+    "label": "fall",
+    "desc": "Day,T-Shirt & Pants 2,Walking then falling forward.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_17",
+    "label": "fall",
+    "desc": "Day,T-Shirt & Pants 2,Walking then falling forward.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_18",
+    "label": "fall",
+    "desc": "Day,T-Shirt & Pants 2,Picking a water bottle from the ground and drinking water from it then falling forward on the ground.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_19",
+    "label": "fall",
+    "desc": "Day,T-Shirt & Pants 2,Eating in standing position then falling forward.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_20",
+    "label": "fall",
+    "desc": "Day,T-Shirt & Pants 2,Eating in standing position then falling forward.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_21",
+    "label": "fall",
+    "desc": "Day,T-Shirt & Pants 2,Standing then falling sideways.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_22",
+    "label": "fall",
+    "desc": "Day,T-Shirt & Pants 2,Walking then falling forward.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_23",
+    "label": "fall",
+    "desc": "Day,T-Shirt & Pants 2,Standing then falling sideways.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_24",
+    "label": "fall",
+    "desc": "Day\tT-Shirt & Pants 2,Standing from the bed and then falling sideways on the ground.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_fall_25",
+    "label": "fall",
+    "desc": "Day,T-Shirt & Pants 2,Standing then falling backward on the ground.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_adl_01",
+    "label": "normal",
+    "desc": "Day,Full Shirt & Pant,Talking on the mobile phone while sitting on the bed and walking.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_02",
+    "label": "normal",
+    "desc": "Day,Full Shirt & Pant,Picking up a water bottle from the ground and drinking while sitting on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_03",
+    "label": "normal",
+    "desc": "Day,Full Shirt & Pant,Walking; removing dust from the bed using a pillow; and sleeping on the bed.",
+    "furniture": true,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_adl_04",
+    "label": "normal",
+    "desc": "Day,Full Shirt & Pant,Yoga: Standing forward bend (Uttanasana).",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_05",
+    "label": "normal",
+    "desc": "Day,Full Shirt & Pant,Throwing a book on the bed; standing up from the ground; walking; and opening the curtain.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_06",
+    "label": "normal",
+    "desc": "Day,Full Shirt & Pant,Picking up the mobile phone from the ground; placing it on the bed; and sitting on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_07",
+    "label": "normal",
+    "desc": "Day,Full Shirt & Pant,Exercising (Moving both hands up and down).",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_08",
+    "label": "normal",
+    "desc": "Day,Full Shirt & Pant,Exercising (Stretching thigh and trying to touch the ground:Pyramid Pose).",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_09",
+    "label": "normal",
+    "desc": "Day,Full Shirt & Paint,Standing up from a sitting position on the bed and then sitting on the ground.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_10",
+    "label": "normal",
+    "desc": "Day,Full Shirt & Paint,Standing up from the ground and closing the curtain.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_11",
+    "label": "normal",
+    "desc": "Day,Full Shirt; T-shirt & Pant,Removing the shirt and hanging it on the hanger.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_12",
+    "label": "normal",
+    "desc": "Day,T-shirt and Pant,Going to bed and sleeping (belly facing downwards).",
+    "furniture": true,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_13",
+    "label": "normal",
+    "desc": "Day,T-shirt and Pant,Sitting on the ground and reading a book.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_14",
+    "label": "normal",
+    "desc": "Night,Full Shirt & Jeans,Walking and reading something while sitting on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_15",
+    "label": "normal",
+    "desc": "Night,Full Shirt & Jeans,Reading a newspaper while sitting on the bed and placing a pillow on the lap.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_16",
+    "label": "normal",
+    "desc": "Night,Full Shirt & Jeans,Reading a newspaper, throwing the newspaper, and sleeping.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_adl_17",
+    "label": "normal",
+    "desc": "Night,Full Shirt & Jeans,Standing up from bed; walking; and checking the dress on the hanger.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_18",
+    "label": "normal",
+    "desc": "Night,Full Shirt & Jeans,Walking; opening the window; and looking outside.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_19",
+    "label": "normal",
+    "desc": "Night,Full Shirt & Jeans,Sitting on the ground and writing in a notebook.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s2_adl_20",
+    "label": "normal",
+    "desc": "Night,Full Shirt & Jeans,Standing up; picking up a water bottle; and drinking water while sitting on the ground.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_21",
+    "label": "normal",
+    "desc": "Night,Full Shirt & Jeans,Picking up a pen from the ground and walking.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_22",
+    "label": "normal",
+    "desc": "Night,Full Shirt & Jeans,Exercising (Push-up) and sitting.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s2_adl_23",
+    "label": "normal",
+    "desc": "Night,Full Shirt & Jeans,Eating biscuits while sitting on the bed with legs folded.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_fall_01",
+    "label": "fall",
+    "desc": "Day,Full T-shirt & Trouser,falling forward.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_02",
+    "label": "fall",
+    "desc": "Day,Full T-shirt & Trouser,Falling on the bed (forward).",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_03",
+    "label": "fall",
+    "desc": "Day,Full T-shirt & Trouser,Falling backward on the floor.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_04",
+    "label": "fall",
+    "desc": "Day,Full T-shirt & Trouser,Walking and then falling backward on the floor.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_05",
+    "label": "fall",
+    "desc": "Day,Full T-shirt & Trouser,Falling slowly from standing position to the floor.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_06",
+    "label": "fall",
+    "desc": "Day,Full T-shirt & Trouser,Falling (backward) on the floor from the sitting position.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_07",
+    "label": "fall",
+    "desc": "Day,Full T-shirt & Trouser,Falling on the floor from the standing position.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_08",
+    "label": "fall",
+    "desc": "Day,Full T-shirt & Trouser,Falling on the right side onto the floor from a standing position.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_09",
+    "label": "fall",
+    "desc": "Day,Full T-shirt & Trouser,Reading the book while sitting on the ground; then falling backward.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_10",
+    "label": "fall",
+    "desc": "Day,Full shirt & Trouser,Falling forward on the bed.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_11",
+    "label": "fall",
+    "desc": "Day,Kurta & Trouser,Eating in standing position then falling forward.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_12",
+    "label": "fall",
+    "desc": "Day,Full T-shirt & Trouser,Falling backward from the bed.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_13",
+    "label": "fall",
+    "desc": "Day,Full T-shirt & Trouser,Writing something in a notebook while sitting position on the floor; then falling backward.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_14",
+    "label": "fall",
+    "desc": "Day,Full T-shirt, Shirt  & Trouser,Falling backward on the floor while removing the shirt and trying to hang it on the hangar.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_fall_15",
+    "label": "fall",
+    "desc": "Night,Full T-shirt (different) & Trouser,Trying to drink water from the water bottle and then falling on the floor.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_16",
+    "label": "fall",
+    "desc": "Night,Full T-shirt (different) & Trouser,Walking and then falling left side on the floor.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_17",
+    "label": "fall",
+    "desc": "Night,Full T-shirt (different) & Trouser;Reading newspaper then falling Backward on the bed.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_18",
+    "label": "fall",
+    "desc": "Night,Full T-shirt (different) & Trouser,Sitting on the bed; then falling on the floor.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_19",
+    "label": "fall",
+    "desc": "Night,Full T-shirt (different) & Trouser,Falling on the floor from the standing position.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_20",
+    "label": "fall",
+    "desc": "Night,Full T-shirt (different) & Trouser,Walking then falling forward on the floor.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_fall_21",
+    "label": "fall",
+    "desc": "Day,Kurta & Trouser,Drinking in standing position then falling sideways.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_adl_01",
+    "label": "normal",
+    "desc": "Day,Full T-shirt & Trouser,Writing something in the notebook while sitting on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_02",
+    "label": "normal",
+    "desc": "Day,Full T-shirt & Trouser,Exercise (Hand up & down).",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_03",
+    "label": "normal",
+    "desc": "Day,Full T-shirt & Trouser,Getting up from the sleeping position from the bed; Putting a mask on the face; walking.",
+    "furniture": true,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_04",
+    "label": "normal",
+    "desc": "Day,Full T-shirt & Trouser,Picking a book from the floor and putting it on the bed; sitting on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_05",
+    "label": "normal",
+    "desc": "Day,Full T-shirt & Trouser,Exercising (hand down & up with body bending).",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_06",
+    "label": "normal",
+    "desc": "Day,Full T-shirt & Trouser,Exercising then sitting down on the floor.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_07",
+    "label": "normal",
+    "desc": "Day,Full T-shirt & Trouser,Exercising (sitting and standing).",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_08",
+    "label": "normal",
+    "desc": "Day,Full T-shirt & Trouser,Sitting to sleeping on the floor.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s3_adl_09",
+    "label": "normal",
+    "desc": "Day,Full T-shirt & Trouser,Sleeping on the floor to sitting and then standing.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_10",
+    "label": "normal",
+    "desc": "Day,Full shirt & Trouser,Opening the window curtain and the window.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_11",
+    "label": "normal",
+    "desc": "Day,Full shirt & Trouser,Closing the window curtain and the window.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_12",
+    "label": "normal",
+    "desc": "Night,Full T-shirt 2 & Trouser,Changing pages of a book while sitting on the bed; standing.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_13",
+    "label": "normal",
+    "desc": "Night,Full T-shirt (different) & Trouser,Sitting on the floor.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_14",
+    "label": "normal",
+    "desc": "Night,Full T-shirt (different) & Trouser,Sitting on the floor & drinking water from the water bottle.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_15",
+    "label": "normal",
+    "desc": "Night,Full T-shirt (different) & Trouser,Reading newspaper while sitting on the floor.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_16",
+    "label": "normal",
+    "desc": "Day,Kurta & Trouser,Eating while sitting on the ground.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_17",
+    "label": "normal",
+    "desc": "Night,Full T-shirt (different) & Trouser,Drinking water from a water bottle while sitting on the bed Putting the water bottle on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_18",
+    "label": "normal",
+    "desc": "Night,Full T-shirt (different) & Trouser,Walking; sitting on the bed and eating biscuits.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_19",
+    "label": "normal",
+    "desc": "Night,Full T-shirt (different) & Trouser,Picking the pen from the floor and putting it on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_20",
+    "label": "normal",
+    "desc": "Night,Full T-shirt (different) & Trouser,Talking on the phone while sitting on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_21",
+    "label": "normal",
+    "desc": "Day,Kurta & Trouser,Drinking while sitting on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s3_adl_22",
+    "label": "normal",
+    "desc": "Day,Kurta & Trouser,Writing while sitting on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_fall_01",
+    "label": "fall",
+    "desc": "Day (Lights On),Full Shirt & Pant,Standing on the bed to falling (LS) on the bed.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_fall_02",
+    "label": "fall",
+    "desc": "Day (Lights On),Full Shirt & Pant,Falling (LS) from the bed to the floor.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_fall_03",
+    "label": "fall",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Walking then falling (forward) view 1.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_fall_04",
+    "label": "fall",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Walking then falling (forward) view 2.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_fall_05",
+    "label": "fall",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Falling (RS) on the bed from sitting on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_fall_06",
+    "label": "fall",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Falling (LS) on the bed from sitting on the bed then falling (RS) to the floor.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_fall_07",
+    "label": "fall",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Walking then falling (LS) on the floor.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_fall_08",
+    "label": "fall",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Falling backward on the bed from sitting on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_fall_09",
+    "label": "fall",
+    "desc": "Day (Lights On),Full Shirt & Pant,Falling backward on the bed from sitting on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_fall_10",
+    "label": "fall",
+    "desc": "Day (Lights On),Full Shirt & Pant,Reading a book while sitting on the chair then falling (FW) on the ground.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_fall_11",
+    "label": "fall",
+    "desc": "Day (Lights On),Full Shirt & Pant,Walking then falling (FW: only waist to toe is visible after falling).",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_fall_12",
+    "label": "fall",
+    "desc": "Day (Lights On),T-Shirt & Pant,Falling (FW)to the floor from sitting on the bed.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_fall_13",
+    "label": "fall",
+    "desc": "Day (Lights On),T-Shirt & Pant,Falling (sideways) on the bed from sitting on the bed.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_fall_14",
+    "label": "fall",
+    "desc": "Day (Lights On),T-Shirt & Pant,Falling (RS) on the bed from sitting on the bed then falling (LS) to the floor.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_fall_15",
+    "label": "fall",
+    "desc": "Day (Lights On),T-Shirt & Pant,Falling (FW) on the floor from sitting on the bed.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_fall_16",
+    "label": "fall",
+    "desc": "Day (Lights On),T-Shirt & Pant,Walking then falling (FW) on the floor.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_fall_17",
+    "label": "fall",
+    "desc": "Day (Lights On),T-Shirt & Pant,Falling (LS) on the bed from sitting on the bed.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_adl_01",
+    "label": "normal",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Wiping the face with a handkerchief while sitting on the bed; cleaning the goggles and putting them on.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_adl_02",
+    "label": "normal",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Talking on the mobile phone while walking.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_adl_03",
+    "label": "normal",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Reading a book while sitting on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_adl_04",
+    "label": "normal",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Using a laptop while sitting on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_adl_05",
+    "label": "normal",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Doing exercise (push-up); view 1.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_adl_06",
+    "label": "normal",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Doing exercise (push-up); view 2.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_adl_07",
+    "label": "normal",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Doing exercise (push-up); view 3.",
+    "furniture": false,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_adl_08",
+    "label": "normal",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Sleeping to sitting; putting on the goggles and drinking water.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_adl_09",
+    "label": "normal",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Reading a book and checking the mobile phone while sitting on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_adl_10",
+    "label": "normal",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Walking then sleeping on the bed after removing the goggles.",
+    "furniture": true,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_adl_11",
+    "label": "normal",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Copying content from a book into a notebook while sitting on the floor.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_adl_12",
+    "label": "normal",
+    "desc": "Day (Lights Off),Full Shirt & Pant,Stopping copying from a book and drinking water while sitting on the floor.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_adl_13",
+    "label": "normal",
+    "desc": "Day (Lights On),Full Shirt & Pant,Writing while sitting on the chair.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_adl_14",
+    "label": "normal",
+    "desc": "Day (Lights On),Full Shirt & Pant,Sitting in the chair to standing on the floor; then picking up the water bottle and drinking water from it.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_adl_15",
+    "label": "normal",
+    "desc": "Day (Lights On),Full Shirt & Pant,Sitting to sleeping on the bed.",
+    "furniture": true,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_adl_16",
+    "label": "normal",
+    "desc": "Day (Lights On),Full Shirt & Pant,Sitting on the bed; removing the goggles; then sleeping.",
+    "furniture": true,
+    "alerted": true,
+    "latency": 10
+   },
+   {
+    "id": "s4_adl_17",
+    "label": "normal",
+    "desc": "Day (Lights On),Full Shirt & Pant,Picking up the book from the floor and putting it on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_adl_18",
+    "label": "normal",
+    "desc": "Day (Lights On),Full Shirt & Pant,Wiping the face with a handkerchief; putting on the goggles; then reading a book.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_adl_19",
+    "label": "normal",
+    "desc": "Day (Lights On),Full Shirt & Pant,Walking; then picking up the biscuit jar and eating biscuits from it after sitting on the bed.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   },
+   {
+    "id": "s4_adl_20",
+    "label": "normal",
+    "desc": "Day (Lights On),Full Shirt & Pant,Eating biscuits then picking up the water bottle from the floor and drinking the water from it after sitting on the bed; keeping the bottle on the floor.",
+    "furniture": false,
+    "alerted": false,
+    "latency": null
+   }
+  ]
+ },
+ "timing": {
+  "dell": {
+   "label": "Dell i9-12900HK（共享服务器，2 线程，测时负载约 8/20 核）",
+   "fullOnly": {
+    "medianMs": 540,
+    "meanMs": 576,
+    "maxMs": 894
+   },
+   "tilesOnDemand": {
+    "medianMs": 675,
+    "meanMs": 890,
+    "maxMs": 2669
+   },
+   "alwaysTiles": {
+    "medianMs": 1190,
+    "meanMs": 1214,
+    "maxMs": 2422
+   },
+   "frames": 20,
+   "note": "bench/ 20 帧，其中 8 帧是远处小人场景（偏难，按需分块的比例高于实际约 15%）"
+  },
+  "mac": {
+   "label": "Mac M4（10 核，默认线程，约 0.5 GB 内存）",
+   "fullOnly": {
+    "medianMs": 132,
+    "meanMs": 133,
+    "maxMs": 215,
+    "frames": 20
+   },
+   "tilesOnDemand": {
+    "medianMs": 129,
+    "meanMs": 175,
+    "maxMs": 365,
+    "frames": 20
+   },
+   "alwaysTiles": {
+    "medianMs": 343,
+    "meanMs": 344,
+    "maxMs": 461,
+    "frames": 20
+   },
+   "frames": 20,
+   "raw": {
+    "cpu": "Apple M4",
+    "cores": 10,
+    "platform": "darwin-arm64",
+    "node": "v24.9.0",
+    "threads": "default",
+    "mem": "498 MB rss",
+    "fullOnly": {
+     "medianMs": 132,
+     "meanMs": 133,
+     "maxMs": 215,
+     "frames": 20
+    },
+    "tilesOnDemand": {
+     "medianMs": 129,
+     "meanMs": 175,
+     "maxMs": 365,
+     "frames": 20
+    },
+    "alwaysTiles": {
+     "medianMs": 343,
+     "meanMs": 344,
+     "maxMs": 461,
+     "frames": 20
+    }
+   }
+  }
+ }
+}

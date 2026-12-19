@@ -1,131 +1,120 @@
-# #03 有人晕倒、跌倒识别 · 倒地提示
+# 倒地提示 · #03
 
-> **有人倒地超过 10 秒没起来，就提示值班民警，附截图、时间、摄像头位置。坐下、蹲下、系鞋带、蹲拍照不提示。**
-> 本机离线运行 · 不做人脸识别 · 只作提示、人工复核
+**有人倒地超过 10 秒没起来，就提示值班民警，并附上截图、时间和摄像头位置。坐下、蹲下、系鞋带、蹲着拍照都不会提示。**
 
-| 倒地事件召回 | 正常动作误报 | 倒地→提示 | 每帧处理 | 模型 | 运行 |
-|---|---|---|---|---|---|
-| **@@RECALL@@** | **@@FP@@** | **@@LAT@@** | @@MS@@ | RTMO-s（Apache-2.0） | 本机 CPU、离线 |
-
-**在线演示：** https://fall-t01.besafr.app　·　**评审演示：** 打开后点右上角「评审演示」，每条验收标准一个「演示这一步」按钮
-**发单方：** 江岸区公安分局　**验收导师席：** T01 公共安全视觉 AI　**难度：** A · 80 分
+[在线演示](https://fall-t01.besafr.app) · [评审演示](https://fall-t01.besafr.app/?notour=1)（点右上角“评审演示”，每条验收标准都能单独演示） · [说明页](https://fall-t01.besafr.app/guide) · Mac 离线包：[fall03-full.tgz](https://fall-t01.besafr.app/dl/fall03-full.tgz) 解压后运行 `./run-mac.sh`
 
 ![主界面：倒地计时与提示](shots/hero.jpg)
 
-## 亮点 / 与众不同之处
+## 亮点
 
-- **看骨架，不看脸。** 用 RTMO-s 多人姿态模型一次推理同时得到人框和 17 个关节点；判定只用关节几何（躯干角、腿角、髋到脚落差、框形状），天然满足“不做人脸识别、不做身份比对”。
-- **“躯干横 + 腿横”才算倒地。** 系鞋带、蹲拍照时躯干会前倾，但腿仍竖着撑地；坐、蹲时躯干是竖的。只有整个人贴地才计时，这是把蹲坐误报压下去的关键（`public/fall.js` 的 `classify()`）。
-- **时间规则可调、即时生效。** 连续 2 帧躺地确认 → 持续 ≥10 秒（右侧滑块 3–30 秒）→ 提示，同一个人只提示一次。浏览器和自测脚本用同一份 `fall.js`，网页上看到的就是测出来的。
-- **画面干净。** 细线骨架、虚线细框；只有倒地者、鼠标悬停的人或画面 ≤3 人时才有标签，标签互不重叠。大字状态：正常 → 倒地计时 6 / 10 秒 → 疑似倒地 12 秒。
-- **评审一键复现。** 「评审演示」按验收标准逐条在同一个界面上真实播放，并给出自测数字；「边界条件演示」连播夜间、雨天、人群围观和躺长椅。
-- **提示可直接派单。** 截图（≤200 KB）、提示时间、倒地开始时间、摄像头编号与地点、画面位置、倒地时长、置信度，状态固定“待人工复核”，同时推送到 #10 统一预警看板。
+- **留出集召回 90%，误报 0%**（18/20 次倒地，0/20 次正常动作）。规则定稿后才跑这一组，没有用它调过参。
+- **从倒地到提示最长 10 秒**，验收要求是 ≤15 秒。
+- **真实演员复核**：在公开数据集 GMDCSA-24 上，跌倒召回 92.4%（73/79）。
+- **Mac M4 上每帧 0.17 秒**，可以带约 5 路摄像头；共享 x86 服务器上每帧 0.89 秒。不需要显卡。
 
-## 验收标准 → 代码位置
+## 产品考量（为什么这样做）
 
-| 验收标准 | 分 | 怎么做到的 | 代码 |
-|---|---|---|---|
-| 倒地事件召回 ≥85% | 35 | RTMO-s 关节点 → 躯干/腿角度判定躺地；腿不可见时用框形状兜底；漏检 1–2 帧不中断计时 | `public/fall.js` `classify()`、`runSequence()`；`lib/detect.mjs` |
-| 蹲、坐等正常动作误报 ≤10% | 25 | 要求躯干 **和** 腿都接近水平；连续 2 帧确认；坐、蹲、弯腰永不计时 | `public/fall.js` `classify()` |
-| 从倒地到提示 ≤15 秒 | 15 | 从第一帧躺地起计时，满 10 秒（可调）立即提示；每帧处理 < 1 秒，按每秒 1 帧跟得上 | `public/fall.js` `runSequence()`；`public/app.js` `firePrompt()` |
-| 提示信息完整（截图、时间、位置） | 15 | 截图 JPEG、ISO 时间（不晚于当前）、摄像头 C01–C10 与地点名、画面坐标、倒地时长 | `public/app.js` `firePrompt()`；`lib/alerts.mjs` `createAlert()` |
-| 说明完整 | 10 | 网页「说明」页 + 本 README：模型、许可证、自测方法与结果、边界测试、硬件、SOP | `public/guide.html`、`public/guide.js` |
+- **看骨架，不看脸**：只用 17 个关节点的几何关系判断，不提取外貌特征，从源头上做不到人脸识别。
+- **躯干和腿都横着才算倒地**：系鞋带时躯干前倾，但腿还竖着撑地，这样就不会误报蹲坐这类动作。
+- **持续时间交给现场**：默认 10 秒，滑块可以在 3–30 秒之间调。网页和自测脚本共用同一份规则代码，网页上看到的结果就是测出来的结果。
+- **同一个人只提示一次**：提示附带截图（≤200 KB）、时间、摄像头位置和倒地时长，可以直接派单。
+- **远处的人才分块放大**：整图里找不到人，或者人都很小时（约 15% 的帧），才多推理两次。这样既补回了远处的人，又守住了每帧 1 秒的预算。
+- **三层测试**：开发集用来调规则，留出集只跑一次，真实演员数据只做复核。
 
-## 实测结果
+## 验收标准 → 实测
 
-@@RESULTS@@
-
-复现：`npm run eval`（写出 `eval/results.json`，说明页和评审面板直接读它）。
+| 标准 | 分 | 实测 |
+|---|---|---|
+| 倒地事件召回 ≥85% | 35 | 留出集 90%，开发集 87.1% |
+| 蹲、坐等正常动作误报 ≤10% | 25 | 留出集 0%，开发集 7.1% |
+| 倒地→提示 ≤15 秒 | 15 | 最长 10 秒 |
+| 提示信息完整（截图、时间、位置） | 15 | 截图、时间、摄像头编号与地点、画面坐标、倒地时长 |
+| 说明完整 | 10 | [说明页](https://fall-t01.besafr.app/guide)、本 README、[技术细节](docs/DETAILS.md) |
 
 ## 边界测试 / Edge cases
 
-@@EDGE@@
+<!-- auto:edge -->
+① 生成的场景条件（开发集 + 留出集，每种条件单独生成的视频）：
 
-**薄弱点（如实说明）**
-- **俯视角**：正上方往下看时“躯干横着”看不出来，只能靠框形状；对策：摄像头俯角不超过 60°。
-- **沿视线方向躺倒**（头或脚朝向摄像头）：透视下人像是竖的，角度规则失效；对策：同一区域两个方向的摄像头，或缩短持续时间靠人工复核。
-- **蜷缩倒地**（跪趴、侧蜷）：躯干和腿都不水平，像蹲着，规则法最大的弱点；后续可加“蹲姿长时间不动”提示。
-- **躺长椅**：姿态规则分不出椅面和地面，躺满设定时间会被提示，由人工复核排除。
-- **远处小人**（高 < 40 像素）关节点不可靠，改用框形状；夜间、大雾、强压缩会降低检出。
+| 条件 | 倒地被提示 | 正常被误报 | 判错的序列 |
+|---|---|---|---|
+| 白天（基准） | 22/22 | 0/36 | 全部判对 |
+| 夜间 / 黄昏 | 4/4 | 0/2 | 全部判对 |
+| 雨天 | 2/2 | 0/2 | 全部判对 |
+| 人群围观 / 拥挤 | 2/3 | 0/1 | 人群中有人倒地，旁人围上来 |
+| 俯视角 | 2/2 | — | 全部判对 |
+| 远处小目标 | 1/5 | 0/2 | 远处广场：小小的人影倒地；长街远端有人倒地；江滩远处有人倒地；远处：广场另一端有人倒地 |
+| 大雾 | 3/4 | 0/1 | 大雾：老人倒地 |
+| 部分遮挡（腿被挡） | 4/4 | — | 全部判对 |
+| 沿视线方向倒地 | 1/1 | — | 全部判对 |
+| 躺长椅（不应提示） | — | 2/4 | 躺在长椅上休息（边界）；老人在长椅上侧躺午睡（负样本） |
+| 蜷缩 / 跪倒趴伏 | 4/4 | — | 全部判对 |
+
+② 合成退化（界面示例 40 段加处理后重跑，第 1 版规则、不含分块补检，属保守值；scripts/edge-eval.mjs）：
+
+| 处理 | 召回 | 误报 |
+|---|---|---|
+| 失焦模糊（高斯 σ=4） | 16/20 = 80% ❌ | 1/20 = 5% ✅ |
+| 低分辨率（1/4）＋ JPEG 强压缩 | 14/20 = 70% ❌ | 1/20 = 5% ✅ |
+| 夜间变暗＋噪点 | 10/20 = 50% ❌ | 1/20 = 5% ✅ |
+| 遮挡：人框下半部用灰块盖住 | 11/20 = 55% ❌ | 2/20 = 10% ✅ |
+<!-- /auto -->
 
 ## 工作原理
 
 ```
-图片序列（每秒 1 帧，带时间）
-   │
-   ▼
-RTMO-s 姿态模型（ONNX Runtime，本机 CPU）── 人框 + 17 个关节点
-   │
-   ▼
-姿态判定 classify()：躯干角 ≥55° 且 腿角 ≥45° → 躺地；否则 站 / 坐 / 蹲 / 弯腰
-   │
-   ▼
-跟踪（框中心匹配）→ 连续 2 帧躺地确认 → 计时
-   │
-   ▼
-持续 ≥10 秒（可调）→ 提示：截图 + 时间 + 摄像头位置 → 待人工复核 → #10 统一预警看板
+每秒 1 帧 → RTMO-s 姿态模型（本机 CPU）→ 人框 + 17 个关节点
+        → 躯干角 ≥55° 且腿角 ≥45° → 判为躺地 → 连续 2 帧确认 → 持续 ≥10 秒 → 提示（待人工复核）→ #10 看板
 ```
 
-## 代码地图
-
-| 文件 | 作用 |
-|---|---|
-| `public/fall.js` | 姿态判定 `classify()` 与时序规则 `runSequence()`，浏览器与自测共用 |
-| `lib/detect.mjs` | RTMO-s 推理：缩放填充、ONNX、人框与关节点 |
-| `server.mjs` | HTTP 服务：示例按名识别并缓存、上传识别、提示接口、`?v=` 版本戳 |
-| `lib/alerts.mjs` | 保存提示、推送 #10 看板（时间不晚于当前） |
-| `public/app.js` | 识别页：播放、状态大字、阈值滑块、提示卡片 |
-| `public/scene.js` | 骨架叠加、不重叠标签、≤200 KB 截图 |
-| `public/judge.js` | 评审演示：逐条运行验收标准 |
-| `public/tour.js` | 首次访问 4 步引导（可跳过、可重放） |
-| `public/guide.*`、`public/admin.*` | 说明页、提示记录（筛选、导出 CSV） |
-| `scripts/eval.mjs` | 召回 / 误报 / 时延自测 |
-| `scripts/gen-sequences.mjs` | 构建时用 Grok Imagine 生成测试视频并抽帧 |
-| `tests/` | `npm test`：姿态与时序规则单元测试、接口端到端测试 |
+| 组件 | 用途 | 许可证 |
+|---|---|---|
+| RTMO-s（OpenMMLab MMPose，官方 ONNX） | 多人姿态 | Apache-2.0 |
+| onnxruntime-node | 本机 CPU 推理 | MIT |
+| GMDCSA-24 | 真实演员复核，不进仓库 | MIT / CC BY 4.0 |
 
 ## 一键运行
 
-**Mac（Apple Silicon，8 GB 内存即可，不需要显卡）**
 ```bash
-# 下载演示站点 /dl/fall03-full.tgz 解压后：
-cd fall-live && ./run-mac.sh          # 自动打开 http://localhost:5748
+./run-mac.sh                                    # Mac：打开 http://localhost:5748
+npm install && sh scripts/fetch-models.sh && npm start   # 从源码运行
+npm test                                        # 规则单元测试 + 接口端到端测试
+npm run eval                                    # 复现召回、误报和边界测试
 ```
 
-**从源码**
-```bash
-cd fall-03
-npm install
-sh scripts/fetch-models.sh                                   # RTMO-s ONNX（只在安装时联网）
-node scripts/gen-sequences.mjs <xai-token 文件>               # 可选：重新生成测试序列（构建期）
-npm start                                                    # http://localhost:5748
-npm test && npm run eval
-```
+## 红线
 
-**硬件要求：** Apple Silicon Mac 或 4 核 x86、8 GB 内存，无需 GPU；运行约占 0.4 GB 内存。每路摄像头每秒 1 帧时，4 核机器可实时处理 1 路。
+- 不做人脸识别和身份比对，也不输出身份信息。
+- 只出提示，由人工复核，不自动定性。
+- 运行时不联网。测试视频全部由 AI 生成，不使用真实监控。
 
-## 红线保证
+## AI 使用与引用
 
-- **不做人脸识别、不做身份比对、不输出身份信息**：模型只输出关节点位置；不提取、不保存、不比对任何人脸或外貌特征。
-- **所有结果只作“提示”**：状态固定为“待人工复核”，系统不自动定性、不自动处置。
-- **本地离线**：运行时不调用任何云端接口；唯一的对外请求是本机 #10 看板。测试数据全部为 AI 生成，未使用任何真实监控图片。
+- **AI 辅助开发声明：本项目全部代码由 AI 编程助手编写。** 选手负责产品方向、需求取舍、规则设计的验收和测试标准；AI 编程助手负责实现、重构和编写测试。
+- **测试数据：** 开发集和留出集视频全部由 xAI Grok Imagine 生成（仅构建期生成，不使用真实监控画面）。
+- **模型：** RTMO-s 多人姿态模型（OpenMMLab MMPose，Apache-2.0），通过 onnxruntime-node（MIT）在本机 CPU 离线推理。
+- **参考文献：** Lu et al., *RTMO: Towards High-Performance One-Stage Real-Time Multi-Person Pose Estimation*, CVPR 2024；Alam et al., *GMDCSA-24: A dataset for human fall detection in videos*, Data in Brief 2024（只用于复核，不进仓库）。
 
-## 技术栈
+## 已知不足
 
-| 工具 | 用途 | 许可证 |
-|---|---|---|
-| RTMO-s（OpenMMLab MMPose，body7，官方 ONNX） | 多人姿态（人框 + 17 关节点） | Apache-2.0 |
-| onnxruntime-node | 本机 CPU 推理 | MIT |
-| Node.js 22、jpeg-js | 服务与 JPEG 解码 | MIT、BSD-3-Clause |
-| xAI Grok Imagine（仅构建期） | 生成测试视频，运行时不调用 | — |
-| ffmpeg（仅构建期） | 抽帧、缩略图 | LGPL |
-| node:test、playwright-core | 自动化测试、截图 | MIT、Apache-2.0 |
+- **远处的小人**：边界测试里 5 次只提示了 1 次。人高不到约 25 像素时很难检出，需要在近处装摄像头。
+- **躺长椅、躺床**：规则分不出椅面和地面，4 次里有 2 次被误报（真实演员数据中，床上和沙发上睡下 10 次被提示 7 次），需要人工复核排除。
+- **夜间变暗加噪、人框下半部被挡**：召回会降到 50–55%。对策：补光，遮挡多的点位加第二个角度。
+- **俯视角和蜷缩倒地**：躯干是不是横着很难看出来。建议摄像头俯角不超过 60°。
 
-AI 辅助编程（Claude），全部代码经自动化测试（`npm test`）。
+阈值和设定理由、逐段结果、代码地图、环境变量见 [docs/DETAILS.md](docs/DETAILS.md)。
 
 ---
 
 ## English
 
-**Fall Alert (#03, Jiang’an Police).** Prompts duty officers when someone stays on the ground longer than a set time (10 s by default), with screenshot, time and camera location; sitting, squatting, tying shoelaces or crouching for a photo do not prompt. RTMO-s pose model (Apache-2.0) via ONNX Runtime on the local CPU, fully offline. A person counts as lying only when both torso and legs are near horizontal; 2-frame confirmation; one prompt per person. No face recognition or identity — only joint geometry; every output is a prompt for human review.
+**Fall alert (#03).** If someone stays on the ground for more than 10 s, the duty officer gets a prompt with a screenshot, the time and the camera location. Sitting, squatting, tying shoelaces and crouching for a photo do not trigger one.
 
-Measured on @@N@@ AI-generated sequences (xAI Grok Imagine, build time only; no real surveillance): fall recall **@@RECALL@@**, false prompts on normal actions **@@FP@@**, fall-to-prompt latency **@@LAT@@**. Weak spots: top-down cameras, falls along the line of sight, curled-up falls, lying on a bench. Live demo: https://fall-t01.besafr.app (“Judge demo” replays each acceptance line). Run: `./run-mac.sh` or `npm install && sh scripts/fetch-models.sh && npm start`.
+- Live: https://fall-t01.besafr.app. The judge walkthrough is the button at the top right. A Mac offline package is available.
+- Held-out set (run once, never used for tuning): recall 90% (18/20), false prompts 0% (0/20), at most 10 s from fall to prompt. On the real-actor dataset GMDCSA-24, recall is 92.4%.
+- Speed: 0.17 s per frame on a Mac M4 and 0.89 s on a shared x86 server, with no GPU.
+- AI use: all code was written by AI coding assistants; the player owned product direction, trade-offs and acceptance testing. Test videos were generated with xAI Grok Imagine.
+- Design choices: it reads joints and never faces. A fall needs both torso and legs horizontal. The hold time is adjustable, each person gets one prompt, and a human reviews every prompt.
+- Weak spots: very distant people, lying on a bench or bed, and dark or occluded scenes.
+- Model: RTMO-s (Apache-2.0) on ONNX Runtime. Run it with `./run-mac.sh` or `npm start`. `npm test` runs the tests and `npm run eval` repeats the self-test. Details are in [docs/DETAILS.md](docs/DETAILS.md).

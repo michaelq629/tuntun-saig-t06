@@ -1,7 +1,5 @@
 #!/bin/bash
-# Mac 上一条命令：./run-mac.sh → 启动离线服务并打开 http://localhost:5748
 cd "$(dirname "$0")" || exit 1
-# Copied/AirDropped files are quarantined by macOS, which blocks the ONNX Runtime library; this is our own package.
 xattr -dr com.apple.quarantine . 2>/dev/null
 NODE=node; [ -x ./runtime/node ] && NODE=./runtime/node
 if ! command -v "$NODE" >/dev/null 2>&1; then echo "需要 Node.js 18+ / Node.js 18+ needed:  brew install node"; exit 1; fi
