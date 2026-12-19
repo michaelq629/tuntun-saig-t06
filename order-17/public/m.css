@@ -262,3 +262,25 @@ html.big .w-talk-label { font-size: 20px; }
 @keyframes callRing { 0%, 100% { transform: none; } 20% { transform: scale(1.04) rotate(-1deg); } 40% { transform: scale(1.04) rotate(1deg); } 60% { transform: scale(1.02); } }
 .callout:not([hidden]) ~ .done-check { display: none; }
 .cline.made .nm::after { content: " ✓"; color: var(--green); }
+
+/* Voice waiter panel: never wider or taller than the viewport. Full screen on phones; a floating right panel on desktop. */
+.waiter .sheet-in { box-sizing: border-box; width: 100%; max-width: 100%; height: 100vh; height: 100dvh; max-height: 100dvh; border-radius: 0; overflow: hidden; }
+.waiter .w-head .grow { min-width: 0; }
+.waiter .w-head h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.waiter .w-head .ghost { flex: none; }
+.waiter .w-body { overflow-x: hidden; justify-content: flex-end; }
+.waiter .w-foot, .waiter .w-chips, .waiter .w-talk-row { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.w-say { font-size: 20px; line-height: 1.4; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w-say:empty, .w-cart[hidden] { display: none; }
+html.big .w-say { font-size: 24px; }
+.w-note { text-align: center; }
+.w-chips { justify-content: safe center; }
+.w-chips .chip { font-size: 14px; color: var(--muted); }
+.w-talk-label { text-align: center; }
+[data-state=speak] .w-talk { box-shadow: 0 0 0 6px rgba(228, 87, 46, .18), 0 12px 32px rgba(201, 70, 31, .4); }
+@media (min-width: 760px) {
+  .sheet.waiter { justify-content: flex-end; align-items: stretch; padding: 16px; }
+  .waiter .sheet-in { width: 480px; max-width: 100%; height: auto; max-height: none; border-radius: 20px; box-shadow: 0 24px 64px rgba(0, 0, 0, .25); animation: side .22s ease; }
+}
+@keyframes side { from { transform: translateX(32px); opacity: .4; } }
+.w-chips .chip { min-height: 44px; padding: 0 12px; }

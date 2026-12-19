@@ -13,9 +13,9 @@ const KITCHEN_SAMPLE = [
 const b = await launch();
 const login = async (p: any) => { await p.goto(`${BASE}/kitchen?lang=${lang}`); if (await p.$("#pin")) { await p.fill("#pin", "2026"); await p.click("#pinGo"); } await p.waitForSelector("#app:not([hidden])"); };
 const step = async (p: any, q: string) => {
-  const before = await p.textContent("#wSay");
+  const done = p.waitForResponse((r: any) => r.url().includes("/api/waiter"), { timeout: 30000 });
   if (q.startsWith("chip:")) await p.click(`[data-wsay=${q.slice(5)}]`); else await p.evaluate((x: string) => (window as any).__waiterSay(x), q);
-  await p.waitForFunction((bf: string) => document.getElementById("wSay")?.textContent !== bf, before, { timeout: 30000 });
+  await done;
   await p.waitForTimeout(600);
 };
 try {
@@ -25,7 +25,7 @@ try {
 
   c = await ctx(b, PHONE); p = await c.newPage();
   await p.goto(`${BASE}/m?t=5&s=qr&lang=${lang}`); await p.waitForSelector("#items .item");
-  await p.click("#waiterBtn"); await p.waitForFunction(() => /欢迎|Welcome/.test(document.getElementById("wSay")?.textContent ?? "") && !(document.getElementById("wTalk") as HTMLButtonElement).disabled);
+  await p.click("#waiterBtn"); await p.waitForFunction(() => !(document.getElementById("wTalk") as HTMLButtonElement).disabled);
   await step(p, lang === "zh" ? "来一碗鱼籽炸酱面大碗，再加两个卤蛋" : "One large fish-roe noodles and two braised eggs please");
   await step(p, lang === "zh" ? "就这些，在店里吃" : "That's all, eating here");
   await p.screenshot({ path: join(out, "2-phone-waiter.png") }); await c.close();

@@ -7,6 +7,9 @@ function findChrome(): string | undefined {
   for (const d of readdirSync(root).filter((d) => d.startsWith("chromium-")).sort().reverse()) {
     for (const sub of ["chrome-linux64", "chrome-linux"]) { const p = `${root}/${d}/${sub}/chrome`; if (existsSync(p)) return p; }
   }
+  for (const d of readdirSync(root).filter((d) => d.startsWith("chromium_headless_shell-")).sort().reverse()) {
+    const p = `${root}/${d}/chrome-headless-shell-linux64/chrome-headless-shell`; if (existsSync(p)) return p;
+  }
 }
 export const BASE = (process.env.BASE ?? "http://localhost:5772").replace(/\/$/, "");
 export const TEST_KEY = (() => { try { return readFileSync(process.env.ORDER17_TEST_KEY_FILE ?? "", "utf8").trim(); } catch { return ""; } })();

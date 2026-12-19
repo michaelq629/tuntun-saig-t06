@@ -372,14 +372,15 @@ for (const [vname, vp] of [["mac", MAC], ["phone", PHONE]] as const) {
       rec(tag, "老人：大字模式下底栏也不挡任何“+”", !bigCover.covered.length && bigCover.lastClear, bigCover.covered.join(","));
     }
     await ph.click("#bigBtn");
+    let talkFirst = 0; const onReq = (r: any) => { if (/\/api\/(waiter|tts)/.test(r.url())) talkFirst++; }; ph.on("request", onReq);
     await ph.click("#waiterBtn");
-    const waiterIdle = () => ph.waitForFunction(() => !!document.getElementById("wSay")!.textContent && !(document.getElementById("wTalk") as HTMLButtonElement).disabled, null, { timeout: 30000 });
-    await waiterIdle();
-    rec(tag, "服务员：点底栏按钮打开全屏服务员，先打招呼", (await ph.isVisible("#waiterSheet")) && ((await ph.textContent("#wSay")) || "").length > 4);
-    const hello = await ph.textContent("#wSay");
+    const waiterIdle = () => ph.waitForFunction(() => !(document.getElementById("wTalk") as HTMLButtonElement).disabled && document.getElementById("waiterSheet")!.dataset.state !== "think", null, { timeout: 30000 });
+    await waiterIdle(); await ph.waitForTimeout(1500); ph.off("request", onReq);
+    rec(tag, "服务员：点底栏按钮打开服务员，安静等客人先说（不自动说话、没有大段字）", (await ph.isVisible("#waiterSheet")) && talkFirst === 0 && !((await ph.textContent("#wSay")) || "").length);
+    const recResp = ph.waitForResponse((r) => r.url().includes("/api/waiter"), { timeout: 30000 }).catch(() => null);
     await ph.click("[data-wsay=wcRec]");
-    await ph.waitForFunction((h) => document.getElementById("wSay")!.textContent !== h && !(document.getElementById("wTalk") as HTMLButtonElement).disabled, hello, { timeout: 30000 }).catch(() => null);
-    rec(tag, "服务员：点“有什么推荐？”得到回答", (await ph.textContent("#wSay")) !== hello, ((await ph.textContent("#wSay")) || "").slice(0, 30));
+    const rr = await recResp; await waiterIdle().catch(() => null);
+    rec(tag, "服务员：点“有什么推荐？”得到回答（念出来，屏幕上只留一行短字）", !!rr && rr.status() === 200 && ((await ph.textContent("#wSay")) || "").length <= 20, ((await ph.textContent("#wSay")) || "").slice(0, 30));
     const sug = await ph.$("#wSug [data-sug]");
     if (sug) { const before = Number(await ph.textContent("#cartCount")); await sug.click(); rec(tag, "服务员：推荐下面的“＋”按钮能加菜", Number(await ph.textContent("#cartCount")) === before + 1); }
     await ph.click("#wTypeBtn");
@@ -397,7 +398,7 @@ for (const [vname, vp] of [["mac", MAC], ["phone", PHONE]] as const) {
     const listening = await ph.waitForSelector("#wTalk.rec", { timeout: 5000 }).then(() => true).catch(() => false);
     await ph.waitForTimeout(1200); await ph.click("#wTalk");
     await ph.waitForFunction(() => !document.getElementById("wTalk")!.classList.contains("rec") && !(document.getElementById("wTalk") as HTMLButtonElement).disabled, null, { timeout: 30000 }).catch(() => null);
-    rec(tag, "服务员：点一下麦克风开始听，再点一下发送（测试用的是假麦克风）", listening, ((await ph.textContent("#wNote")) || (await ph.textContent("#wHeard")) || "").slice(0, 30));
+    rec(tag, "服务员：点一下麦克风开始听，再点一下发送（测试用的是假麦克风）", listening, ((await ph.textContent("#wNote")) || "").slice(0, 30));
     await ph.click("[data-close=waiterSheet]");
     rec(tag, "服务员：关闭回到菜单", !(await ph.isVisible("#waiterSheet")));
     await ph.close();

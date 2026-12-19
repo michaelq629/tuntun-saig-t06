@@ -4,9 +4,11 @@ I18N.add({
   dine: ["在店里吃", "Eat here"], take: ["打包带走", "Takeaway"],
   tableN: ["{n} 号桌", "Table {n}"], counter: ["门口扫码", "Front counter"],
   wAva: ["服务员", "Waiter"], wTitle: ["跟服务员说", "Talk to the waiter"],
-  wStListen: ["正在听", "Listening"], wStThink: ["在想", "Thinking"], wStSpeak: ["正在说", "Speaking"],
-  wTalkIdle: ["按住说话", "Hold to talk"], wTalkRec: ["正在听…松开就发送", "Listening… let go to send"], wTalkRecTap: ["正在听…说完再点一下", "Listening… tap again when done"], wTalkBusy: ["服务员在想…", "The waiter is thinking…"],
-  wHeard: ["您说：{q}", "You said: {q}"], wNoVoice: ["声音暂时放不出来，请看上面的大字。", "The voice can't play right now — please read the large text above."],
+  wStListen: ["正在听", "Listening"], wStThink: ["在想", "Thinking"], wStSpeak: ["正在说…", "Speaking…"],
+  wTalkIdle: ["点一下，说您想吃什么", "Tap and say what you'd like"], wTalkRecTap: ["正在听…再点一下结束", "Listening… tap again to finish"], wTalkBusy: ["服务员在想…", "The waiter is thinking…"], wTalkSpeak: ["正在说…点一下就能打断", "Speaking… tap to interrupt"],
+  wMiss: ["没听清，再说一次或点“打字”", "Didn't catch that — try again or tap “Type”"], wSlow: ["网络有点慢，请再说一次", "The network is slow — please say it again"],
+  capAdd: ["已加入：{n}", "Added: {n}"], capAddN: ["已加入 {n} 样菜", "Added {n} dishes"], capDel: ["已去掉：{n}", "Removed: {n}"], capSug: ["推荐的菜在下面，点一下加入", "Picks below — tap to add"],
+  capConfirm: ["合计 {t}，说“对”就下单", "Total {t} — say “yes” to order"], capMode: ["在店里吃，还是打包？", "Eat here or takeaway?"], capPlaced: ["已下单，取餐号 {n}", "Ordered — number {n}"],
   wCartTitle: ["您点的", "Your order"], wTotal: ["合计", "Total"], wEmpty: ["还没点菜", "Nothing ordered yet"],
   wcRec: ["有什么推荐？", "What do you recommend?"], wcDone: ["就这些，下单", "That's all, place it"], wcRead: ["我点了什么？", "What did I order?"], wcDine: ["在店里吃", "Eating here"], wcTake: ["打包带走", "Takeaway"],
   wcYes: ["对，下单", "Yes, place it"], wcNo: ["不对，要改", "No, change it"], wcAgain: ["再说一遍", "Say that again"],
@@ -388,27 +390,42 @@ function micUi(on) {
 $("mic").onclick = toggleMic;
 
 const SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA";
-const waiter = { stage: "order", modeSet: false, expected: null, history: [], busy: false, say: "", heard: "", suggest: [], quote: null, audio: new Audio(), rec: null, chunks: [], pressAt: 0, stopWhenReady: false, timer: 0, tapMode: false };
+// Voice waiter: the customer speaks first. Tap the mic to listen, tap again (or pause ~1.5 s) to send.
+// The reply is spoken aloud; on screen there is only one short caption plus the dish buttons and the cart.
+const STT_TIMEOUT_MS = 8000, TURN_TIMEOUT_MS = 20000, SILENCE_MS = 1500, MAX_REC_MS = 10000;
+const waiter = { stage: "order", modeSet: false, expected: null, history: [], busy: false, starting: false, say: "", caption: "", suggest: [], audio: new Audio(), rec: null, chunks: [], timer: 0, seq: 0, speaking: false, discard: false };
 function openWaiter() {
   $("waiterSheet").hidden = false;
   try { waiter.audio.src = SILENT_WAV; waiter.audio.play().catch(() => null); } catch { waiter.audio = new Audio(); }
-  if (!waiter.say) waiterCall({ hello: true }); else renderWaiter();
+  renderWaiter();
+}
+function stopVoice() {
+  waiter.seq++;
+  try { waiter.audio.pause(); waiter.audio.currentTime = 0; } catch { /* nothing playing */ }
+  waiter.speaking = false;
+}
+function closeWaiter() {
+  stopVoice();
+  if (waiter.rec) { waiter.discard = true; waiter.rec.stop(); }
 }
 function waiterChips() {
-  const chips = waiter.stage === "confirm" ? [["wcYes", "primary"], ["wcNo", ""]] : waiter.stage === "mode" ? [["wcDine", ""], ["wcTake", ""]] : [["wcRec", ""], ["wcDone", ""], ["wcRead", ""]];
-  return [...chips, ["wcAgain", "ghost"]].map(([k, cls]) => `<button class="chip ${cls}" data-wsay="${k}">${t(k)}</button>`).join("");
+  const chips = waiter.stage === "confirm" ? [["wcYes", "primary"], ["wcNo", ""]] : waiter.stage === "mode" ? [["wcDine", ""], ["wcTake", ""]] : [["wcRec", ""], ["wcRead", ""], ["wcDone", ""]];
+  return [...chips, ...(waiter.say ? [["wcAgain", "ghost"]] : [])].map(([k, cls]) => `<button class="chip ${cls}" data-wsay="${k}">${t(k)}</button>`).join("");
+}
+function talkLabel() {
+  if (waiter.rec) return t("wTalkRecTap");
+  if (waiter.busy) return t("wTalkBusy");
+  if (waiter.speaking) return t("wTalkSpeak");
+  return t("wTalkIdle");
 }
 function renderWaiter() {
-  $("wSay").textContent = waiter.busy && !waiter.say ? t("wTalkBusy") : waiter.say;
-  $("wHeard").textContent = waiter.heard ? t("wHeard", { q: waiter.heard }) : "";
+  $("wSay").textContent = waiter.caption;
   $("wSug").innerHTML = waiter.suggest.filter((s) => !cart.has(`${s.itemId}|${s.specId}`)).map((s) => { const it = itemOf(s.itemId), sp = specOf(it, s.specId); return it && sp && !it.soldOut ? `<button class="soft" data-sug="${s.itemId}|${s.specId}">${t("sugAdd", { n: escHtml(I18N.pick(it.name)) })} ${money(sp.price)}</button>` : ""; }).join("");
   const ls = lines();
   const { total } = totals();
-  $("wCart").innerHTML = `<h3>${t("wCartTitle")} · ${mode === "dine" ? t("dine") : t("take")}</h3>` + (ls.length ? ls.map((l) => { const it = itemOf(l.itemId), sp = specOf(it, l.specId); return it && sp ? `<div class="w-line"><span>${escHtml(I18N.pick(it.name))}${it.specs.length > 1 ? ` · ${escHtml(I18N.pick(sp.name))}` : ""} × ${l.qty}</span><b>${money(sp.price * l.qty)}</b></div>` : ""; }).join("") + `<div class="w-line w-total"><span>${t("wTotal")}</span><b ${tipAttr(t("wTotalTip"))}>${money(total)}</b></div>` : `<p class="small">${t("wEmpty")}</p>`);
+  $("wCart").hidden = !ls.length;
+  $("wCart").innerHTML = ls.length ? `<h3>${t("wCartTitle")} · ${mode === "dine" ? t("dine") : t("take")}</h3>` + ls.map((l) => { const it = itemOf(l.itemId), sp = specOf(it, l.specId); return it && sp ? `<div class="w-line"><span>${escHtml(I18N.pick(it.name))}${it.specs.length > 1 ? ` · ${escHtml(I18N.pick(sp.name))}` : ""} × ${l.qty}</span><b>${money(sp.price * l.qty)}</b></div>` : ""; }).join("") + `<div class="w-line w-total"><span>${t("wTotal")}</span><b ${tipAttr(t("wTotalTip"))}>${money(total)}</b></div>` : "";
   $("wChips").innerHTML = waiterChips();
-  $("wTalkTxt").textContent = waiter.rec ? t(waiter.tapMode ? "wTalkRecTap" : "wTalkRec") : waiter.busy ? t("wTalkBusy") : t("wTalkIdle");
-  $("wTalk").classList.toggle("rec", !!waiter.rec);
-  $("wTalk").disabled = waiter.busy && !waiter.rec;
   renderWaiterState();
 }
 function waiterState() { return waiter.rec ? "listen" : waiter.busy ? "think" : waiter.speaking ? "speak" : "idle"; }
@@ -416,6 +433,10 @@ function renderWaiterState() {
   const state = waiterState();
   $("waiterSheet").dataset.state = state;
   $("wStatus").textContent = { listen: t("wStListen"), think: t("wStThink"), speak: t("wStSpeak"), idle: "" }[state];
+  $("wTalkTxt").textContent = talkLabel();
+  $("wTalk").setAttribute("aria-label", talkLabel());
+  $("wTalk").classList.toggle("rec", !!waiter.rec);
+  $("wTalk").disabled = waiter.busy && !waiter.rec;
 }
 const WAVE_BARS = () => [...$("wWave").children];
 function drawWave() {
@@ -424,14 +445,20 @@ function drawWave() {
   const buf = new Uint8Array(an.fftSize);
   an.getByteTimeDomainData(buf);
   const bars = WAVE_BARS(), step = Math.floor(buf.length / bars.length);
+  let loudest = 0;
   bars.forEach((b, i) => {
     let peak = 0;
     for (let j = i * step; j < (i + 1) * step; j++) peak = Math.max(peak, Math.abs(buf[j] - 128));
+    loudest = Math.max(loudest, peak);
     b.style.transform = `scaleY(${Math.min(1, 0.12 + peak / 48)})`;
   });
+  const now = Date.now();
+  if (loudest > 12) { waiter.spoke = true; waiter.lastLoud = now; }
+  if (waiter.spoke && now - waiter.lastLoud > SILENCE_MS && waiter.rec.state === "recording") { waiter.rec.stop(); return; }
   requestAnimationFrame(drawWave);
 }
 function watchLevel(stream) {
+  waiter.spoke = false; waiter.lastLoud = Date.now();
   try {
     const ac = waiter.ac || (waiter.ac = new AudioContext());
     ac.resume?.();
@@ -441,79 +468,108 @@ function watchLevel(stream) {
     requestAnimationFrame(drawWave);
   } catch { waiter.analyser = null; }
 }
-async function speak(text) {
-  $("wNote").textContent = "";
+const clip = (s, n = 18) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+const dishName = (a) => { const it = itemOf(a.itemId), sp = specOf(it, a.specId); return it ? I18N.pick(it.name) + (it.specs.length > 1 && sp ? `·${I18N.pick(sp.name)}` : "") : ""; };
+// One short line (≤ ~20 characters) built by code from what the reply actually did. Prices come from totals(), never from the AI text.
+function captionOf(r) {
+  if (r.order) return t("capPlaced", { n: r.order.no });
+  if (r.stage === "confirm") return t("capConfirm", { t: money(totals().total) });
+  if (r.stage === "mode") return t("capMode");
+  const adds = (r.actions || []).filter((a) => a.op === "add"), dels = (r.actions || []).filter((a) => a.op === "remove");
+  if (adds.length === 1) return clip(t("capAdd", { n: `${dishName(adds[0])} ×${adds[0].qty}` }), 20);
+  if (adds.length > 1) return t("capAddN", { n: adds.length });
+  if (dels.length) return clip(t("capDel", { n: dishName(dels[0]) }), 20);
+  if ((r.suggest || []).length) return t("capSug");
+  return "";
+}
+function firstLine(s) { return clip((s.split(/[。！？!?\n]/)[0] || s).trim(), 20); }
+async function speak(text, fallback = "") {
+  stopVoice();
+  const seq = waiter.seq;
   if (!text) return;
+  const fail = () => { if (seq !== waiter.seq) return; waiter.speaking = false; if (!waiter.caption) { waiter.caption = fallback || firstLine(text); $("wSay").textContent = waiter.caption; } renderWaiterState(); };
   try {
-    const r = await fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, lang: I18N.lang }) });
+    const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 12000);
+    const r = await fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, lang: I18N.lang }), signal: ac.signal });
+    clearTimeout(to);
     if (!r.ok) throw new Error("tts");
-    waiter.audio.pause();
-    waiter.audio.src = URL.createObjectURL(await r.blob());
-    waiter.audio.onplaying = () => { waiter.speaking = true; renderWaiterState(); };
-    waiter.audio.onended = waiter.audio.onpause = () => { waiter.speaking = false; renderWaiterState(); };
+    const blob = await r.blob();
+    if (seq !== waiter.seq) return; // the customer tapped the mic (barge-in) or closed the sheet while the voice was loading
+    waiter.audio.src = URL.createObjectURL(blob);
+    waiter.audio.onplaying = () => { if (seq === waiter.seq) { waiter.speaking = true; renderWaiterState(); } };
+    waiter.audio.onended = waiter.audio.onpause = () => { if (seq === waiter.seq) { waiter.speaking = false; renderWaiterState(); } };
     await waiter.audio.play();
     window.__waiterSpoke = (window.__waiterSpoke || 0) + 1;
-  } catch { $("wNote").textContent = t("wNoVoice"); }
+  } catch { fail(); }
 }
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(t("wSlow"))), ms))]);
 async function waiterCall(extra) {
   if (waiter.busy) return;
-  waiter.busy = true; renderWaiter();
+  stopVoice();
+  waiter.busy = true; waiter.caption = ""; $("wNote").textContent = ""; renderWaiter();
+  const seq = waiter.seq;
   try {
-    const r = await api("/api/waiter", { lang: I18N.lang, lines: lines(), mode, modeSet: waiter.modeSet, stage: waiter.stage, expectedTotal: waiter.expected, sid, history: waiter.history, bigMode: big, taps, notes: [...notes], ...extra });
+    const r = await withTimeout(api("/api/waiter", { lang: I18N.lang, lines: lines(), mode, modeSet: waiter.modeSet, stage: waiter.stage, expectedTotal: waiter.expected, sid, history: waiter.history, bigMode: big, taps, notes: [...notes], ...extra }), TURN_TIMEOUT_MS);
+    if (seq !== waiter.seq) return;
     if (extra.q) { waiter.history.push({ role: "user", text: extra.q }, { role: "bot", text: r.say }); waiter.history = waiter.history.slice(-6); usedChat = true; if (extra.voice) usedVoice = true; }
     cart = new Map(r.lines.map((l) => [`${l.itemId}|${l.specId}`, l.qty])); saveCart();
     mode = r.mode; waiter.modeSet = r.modeSet; waiter.stage = r.stage; waiter.expected = r.expectedTotal; waiter.say = r.say; waiter.suggest = r.suggest || [];
+    waiter.caption = captionOf(r);
     renderAll();
     if (r.order) {
       cart.clear(); saveCart(); notes.clear();
       ss.set("lastOrder", { id: r.order.id, secret: r.secret });
-      Object.assign(waiter, { stage: "order", modeSet: false, expected: null, history: [], say: "", heard: "", suggest: [] });
+      Object.assign(waiter, { stage: "order", modeSet: false, expected: null, history: [], suggest: [] });
       showDone(r.order, r.secret);
-      toast(r.say, 6000);
     }
-    speak(r.say);
-  } catch (e) { $("wNote").textContent = e.message; } finally { waiter.busy = false; if (!$("waiterSheet").hidden) renderWaiter(); }
+    waiter.busy = false;
+    if (!$("waiterSheet").hidden) renderWaiter();
+    speak(r.say, waiter.caption);
+  } catch (e) { if (seq === waiter.seq) $("wNote").textContent = e.message || t("netErr"); } finally { if (seq === waiter.seq) { waiter.busy = false; if (!$("waiterSheet").hidden) renderWaiter(); } }
 }
-function waiterSay(q, voice = false) { waiter.heard = q; waiterCall({ q, voice }); }
+function waiterSay(q, voice = false) { waiterCall({ q, voice }); }
 window.__waiterSay = (q) => waiterSay(q, true);
+window.__waiterAudio = () => waiter.audio; // test hook: lets the browser test check that a mic tap really stops the voice
+const missed = () => { waiter.busy = false; $("wNote").textContent = t("wMiss"); renderWaiter(); };
 async function startListening() {
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { $("wNote").textContent = t("micNo"); return; }
-  waiter.audio.pause();
+  stopVoice(); // barge-in: tapping the mic always silences the waiter first
+  waiter.starting = true; $("wNote").textContent = ""; renderWaiterState();
   let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { $("wNote").textContent = t("micDenied"); return; }
-  waiter.chunks = [];
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { waiter.starting = false; $("wNote").textContent = t("micDenied"); renderWaiterState(); return; }
+  waiter.starting = false;
+  if ($("waiterSheet").hidden) { stream.getTracks().forEach((x) => x.stop()); return; }
+  waiter.chunks = []; waiter.discard = false;
   const rec = new MediaRecorder(stream);
   rec.ondataavailable = (e) => e.data.size && waiter.chunks.push(e.data);
   rec.onstop = async () => {
     clearTimeout(waiter.timer); stream.getTracks().forEach((x) => x.stop());
     const blob = new Blob(waiter.chunks, { type: rec.mimeType || "audio/webm" });
-    waiter.rec = null; waiter.busy = true; renderWaiter();
+    waiter.rec = null;
+    if (waiter.discard) { waiter.discard = false; renderWaiter(); return; }
+    waiter.busy = true; waiter.caption = ""; renderWaiter();
+    const seq = waiter.seq;
     try {
-      const r = await fetch(`/api/stt?lang=${I18N.lang}`, { method: "POST", body: blob });
-      const j = await r.json();
-      if (!r.ok) throw new Error(I18N.pick(j.error));
+      const ac = new AbortController(); const to = setTimeout(() => ac.abort(), STT_TIMEOUT_MS);
+      const r = await fetch(`/api/stt?lang=${I18N.lang}`, { method: "POST", body: blob, signal: ac.signal });
+      const j = await r.json().catch(() => ({}));
+      clearTimeout(to);
+      if (seq !== waiter.seq) return;
+      if (!r.ok || !String(j.text || "").trim()) return missed();
       waiter.busy = false; waiterSay(j.text, true);
-    } catch (e) { waiter.busy = false; $("wNote").textContent = e.message || t("netErr"); renderWaiter(); }
+    } catch { if (seq === waiter.seq) missed(); }
   };
-  rec.start(); waiter.rec = rec; $("wNote").textContent = ""; renderWaiter(); watchLevel(stream);
-  waiter.timer = setTimeout(() => rec.state === "recording" && rec.stop(), 10000);
-  if (waiter.stopWhenReady) { waiter.stopWhenReady = false; rec.stop(); }
+  rec.start(); waiter.rec = rec; renderWaiter(); watchLevel(stream);
+  waiter.timer = setTimeout(() => rec.state === "recording" && rec.stop(), MAX_REC_MS);
 }
-const HOLD_MS = 450;
-$("wTalk").addEventListener("pointerdown", (e) => {
-  e.preventDefault();
-  if (waiter.busy) return;
-  if (waiter.rec) { waiter.rec.stop(); return; }
-  waiter.pressAt = Date.now(); waiter.tapMode = false; waiter.stopWhenReady = false;
+// Tap to start, tap again to stop — works at any moment, including while the waiter is talking (barge-in).
+$("wTalk").addEventListener("click", () => {
+  if (waiter.rec) { if (waiter.rec.state === "recording") waiter.rec.stop(); return; }
+  if (waiter.busy || waiter.starting) return;
   startListening();
 });
-$("wTalk").addEventListener("pointerup", () => {
-  if (!waiter.pressAt) return;
-  const held = Date.now() - waiter.pressAt; waiter.pressAt = 0;
-  if (held < HOLD_MS) { waiter.tapMode = true; renderWaiter(); return; }
-  if (waiter.rec) waiter.rec.stop(); else waiter.stopWhenReady = true;
-});
-$("wTalk").addEventListener("click", (e) => { if (e.detail === 0) { if (waiter.rec) waiter.rec.stop(); else { waiter.tapMode = true; startListening(); } } });
+document.addEventListener("click", (e) => { if (e.target.closest("[data-close=waiterSheet]") || e.target === $("waiterSheet")) closeWaiter(); }, true);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("waiterSheet").hidden) closeWaiter(); }, true);
 $("wTalk").addEventListener("contextmenu", (e) => e.preventDefault());
 $("waiterBtn").onclick = openWaiter;
 $("wTypeBtn").onclick = () => {
@@ -531,7 +587,7 @@ $("wCompose").addEventListener("submit", (e) => {
 });
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-wsay]"); if (!b) return;
-  if (b.dataset.wsay === "wcAgain") { if (waiter.say) speak(waiter.say); return; }
+  if (b.dataset.wsay === "wcAgain") { if (waiter.say) speak(waiter.say, waiter.caption); return; }
   waiterSay(t(b.dataset.wsay));
 });
 

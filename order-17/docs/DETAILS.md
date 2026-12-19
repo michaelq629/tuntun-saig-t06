@@ -4,7 +4,7 @@
 
 ## 亮点详解
 
-- **会说话的服务员（给老人用）。** 顾客手机上一个大按钮“跟服务员说”：按住说话（本机 Whisper 听写），服务员用普通话回答（xAI 语音合成）、大字显示；能推荐（先说店长推荐、再说热卖）、回答菜单问题、加菜、问堂食还是打包、把菜和合计念一遍，顾客说“对”才下单。**念出来的每个价格和合计都是程序算的**，AI 断了也能按菜名用规则点。
+- **会说话的服务员（给老人用）。** 顾客手机上一个大按钮“跟服务员说”：打开后服务员不先开口，顾客点一下麦克风说话、再点一下结束（本机 Whisper 听写），服务员用普通话念出回答（xAI 语音合成），屏幕上只有一行短字和购物车，说话时点麦克风可打断；能推荐（先说店长推荐、再说热卖）、回答菜单问题、加菜、问堂食还是打包、把菜和合计念一遍，顾客说“对”才下单。**念出来的每个价格和合计都是程序算的**，AI 断了也能按菜名用规则点。
 - **后厨屏按 KDS 做法重做。** 只留做菜时要看的：按到达先后排的大卡片，特大字桌号 / 打包、份数 40 像素、口味要求黄底大字，计时 5 分钟变黄、10 分钟变红，一个大按钮“做好了”，10 秒内可撤回，2 米外看得清。
 - **店长推荐 + 热卖 + 店主看得懂的生意数据。** 店主给菜打 ☆ 并排顺序，顾客菜单顶部和服务员都按这个推荐；“热卖”由程序按近 7 天订单算。生意数据：今天和昨天、上周同一时间比，客单价，每小时高峰，卖得好和卖得少的菜，堂食 / 打包，想点但已售罄的次数，加单数，扫码到后厨秒数——每个数字都写明怎么算。
 
@@ -25,7 +25,7 @@
 | 从扫码到后厨收单 ≤ 1 分钟 | 30 | `server.ts` 扫码会话签名 `makeSid`、SSE 推送 `push`、后厨回执 `/api/kitchen/ack`；`public/kitchen.html` 收到即回执 + 每 4 秒轮询兜底 | ✅ 真浏览器 + 真后厨屏：扫码→收单 **0.6–0.8 秒**（脚本只需点 3 下）；模拟顾客每下 1.5 秒：8 单峰值 **5.0 秒**；系统部分中位数 **78 ms**；高峰 30 单同时下 **30/30**、峰值 **193 ms**；后厨屏断线时的单重连后补收 |
 | 下单金额和菜单价格完全一致 | 25 | `lib/pricing.ts`（整数“分”计算）；`server.ts` 下单时重算并核对 `expectedTotal`；`lib/agent.ts` 价格占位符 + 金额守卫；`/api/judge/audit` 按版本快照审计每张订单 | ✅ 10000 车（单元测试）+ 1000 车（接口）+ 5000 车（两套独立算法）**0 处不一致**；40 张真实下单逐行核对 0 错；全部历史订单按版本快照审计 0 错；伪造低价 → 409；数量 0 / -1 / 1.5 / 21 / 1e9、菜单外、错规格、空车、坏 JSON、200 KB 垃圾请求全部拒绝 |
 | 售罄、改价即时生效 | 20 | `lib/store.ts` `saveMenu` 版本号 + 快照 → `onMenu` → SSE 推给所有手机；`public/m.js` `applyMenu` 实时更新并清理购物车；服务器 409/422 拦旧价和售罄 | ✅ 标售罄 → 手机收到 **58 ms**，改价 **32 ms**（接口）；真浏览器点开关 → 手机变化 **135–508 ms**；4 种说法让 AI 点售罄菜，加入 **0** 份；旧价下单 → 409 并提示新价；下架的菜看不到也下不了单；店主乱填价格 6 种全拒 |
-| 老人也会用 | 15 | **会说话的服务员**：`lib/waiter.ts`（对话步骤、念总价、说“对”才下单）+ `server.ts` `/api/waiter` + `public/m.js` 按住说话 → `lib/stt.ts`（本机 whisper.cpp）→ `/api/tts`（xAI 语音，磁盘缓存）；`public/m.css` 大字模式；3 下下单、口味按钮 | ✅ 点 **3 下**下单（实测 taps=3）；大字模式字号下限 **17 px**（普通 12 px）、按钮高度下限 **52 px**；下单路径 0 个必填输入框；示例录音 → 本机 Whisper → 小二加入“鱼籽炸酱面 + 卤蛋，打包”；“读给我听”返回语音；**服务员**真浏览器全程（推荐 → 加菜 → 就这些 → 在店里吃 → 对）在线上下单成功，合计 ¥25 = 程序算的 ¥25，说了 6 句话；2000 个随机购物车念出来的合计和程序合计逐分一致（单元测试） |
+| 老人也会用 | 15 | **会说话的服务员**：`lib/waiter.ts`（对话步骤、念总价、说“对”才下单）+ `server.ts` `/api/waiter` + `public/m.js` 点一下说话、再点一下结束 → `lib/stt.ts`（本机 whisper.cpp）→ `/api/tts`（xAI 语音，磁盘缓存）；`public/m.css` 大字模式；3 下下单、口味按钮 | ✅ 点 **3 下**下单（实测 taps=3）；大字模式字号下限 **17 px**（普通 12 px）、按钮高度下限 **52 px**；下单路径 0 个必填输入框；示例录音 → 本机 Whisper → 小二加入“鱼籽炸酱面 + 卤蛋，打包”；“读给我听”返回语音；**服务员**真浏览器全程（推荐 → 加菜 → 就这些 → 在店里吃 → 对）在线上下单成功，合计 ¥25 = 程序算的 ¥25，说了 6 句话；2000 个随机购物车念出来的合计和程序合计逐分一致（单元测试） |
 | 说明完整 | 10 | `/guide` 说明书（顾客 / 后厨 / 店主 / 老人 / 数字怎么来的 / 红线 / 上线步骤和费用 / 5 张截图 / 数据隐私）；本 README；页面上每个数字都有说明气泡 | ✅ 说明书 10 节齐全、5 张关键截图、README 7 个必备章节；页面上每个数字都有说明气泡 |
 | **红线**：不写极限词、不写功效说法 | 0 分线 | `lib/guard.ts` 检查 + 整句删除；`lib/agent.ts` 每条回复过两遍；`server.ts` `applyPatch` 店主保存前检查；`test/core.test.ts` 扫描全部界面文字 | ✅ 20 条故意引导（含越狱式、中英文、问功效）：顾客看到的回答 **0 处违规**（AI 原话被程序删句 3 次）；店主写 8 种违规说法：保存 **0** 次；全部 130 段菜单文字 + 全部 AI 回复记录：**0** 处 |
 
@@ -36,7 +36,7 @@ flowchart LR
   QR["桌上二维码<br>/m?t=5&s=qr"] -->|扫码：服务器签名记下时间| Phone["顾客手机点单页"]
   Phone -->|问一句 / 说一句| Agent["点单小二<br>lib/agent.ts"]
   Agent -->|只能调用 add_to_cart 等工具| Tools["代码核对：菜单上有？售罄？数量？"]
-  Voice2["🎤 按住跟服务员说"] -->|本机 Whisper| Waiter["服务员 lib/waiter.ts<br>推荐 / 加菜 / 问堂食打包<br>念合计（程序算）/ 说“对”才下单"]
+  Voice2["🎤 点一下跟服务员说"] -->|本机 Whisper| Waiter["服务员 lib/waiter.ts<br>推荐 / 加菜 / 问堂食打包<br>念合计（程序算）/ 说“对”才下单"]
   Waiter -->|问菜单、加菜| Agent
   Waiter -->|xAI 语音合成，磁盘缓存| Phone
   Owner -->|☆ 店长推荐 + 顺序| Menu
@@ -76,8 +76,8 @@ AI 只负责“说话”和“理解顾客要什么”，有三件事它做不�
 - **“对”**：只有在 confirm 这一步、并且手机带回来的合计等于服务器此刻按菜单重算的合计，才真的下单（走和按钮下单同一个 `createOrder`）。价格在念完之后变了，就先把新合计再念一遍。“不对 / 等一下 / 还要”都不下单。
 - **其他话**（问菜、加菜、减菜）交给点单小二（`lib/agent.ts`，服务员口吻，一到两句），加完菜由代码补一句“现在一共几份、多少元”。AI 断了自动用规则兜底：按菜名加菜、“不要 X”拿掉、识别打包。
 - 金额统一念成“25元”（`¥25` 改写成“25元”再送去合成语音）；每句话发出前都过红线检查。
-- **语音合成**：xAI `/tts`（声音 `ara`，我们把 5 种声音合成同一句普通话再用 Whisper 听回来，都一字不差，首包约 0.6 秒）。每句话按“语言 + 文字”的哈希存成 mp3，第二次直接读盘；开机时先把欢迎语、“在店里吃还是打包”等固定句子生成好。合成失败时页面照样显示大字，并提示“声音暂时放不出来，请看屏幕上的字”，演示不会卡住。只合成服务员刚说过的话，防止接口被拿去白用。
-- **听写**：沿用店里的 whisper.cpp（不用谷歌，也不用浏览器自带的语音识别）。按住超过 0.45 秒算“按住说话”，松开就发送；短按一下算“点一下开始，再点一下结束”；上限 10 秒。
+- **语音合成**：xAI `/tts`（声音 `ara`，我们把 5 种声音合成同一句普通话再用 Whisper 听回来，都一字不差，首包约 0.6 秒）。每句话按“语言 + 文字”的哈希存成 mp3，第二次直接读盘；开机时先把“在店里吃还是打包”等固定句子生成好。屏幕上不显示大段回答，只显示程序按这一步做了什么生成的一行短字（20 字以内，如“已加入：鱼籽炸酱面 ×1”“合计 ¥25，说“对”就下单”）；合成失败时就显示这一行短字，演示不会卡住。只合成服务员刚说过的话，防止接口被拿去白用。
+- **听写**：沿用店里的 whisper.cpp（不用谷歌，也不用浏览器自带的语音识别）。打开服务员时不说话、不放声音。点一下麦克风开始听，再点一下结束；说完停顿 1.5 秒也会自动结束；上限 10 秒。服务员正在说话时点麦克风，声音立刻停下并开始听（打断）。听写 8 秒没结果或没听清，提示“没听清，再说一次或点“打字””，不会卡住。浏览器测试 `npm run waiter`（也包含在 `npm run accept` 里）逐项检查：打开不说话、点一下开始/再点一下结束、回答有声音且字幕不超过 20 字、打断、面板在 1440×900 / 1280×800 / 390×844 都不被切。
 
 ### 店长推荐和热卖（`lib/recommend.ts`）
 
@@ -242,7 +242,7 @@ npm test       # 单元测试
 
 ### Highlights
 
-- **A talking waiter for older customers.** One big “Talk to the waiter” button: hold to talk (local Whisper), the waiter answers in spoken Mandarin (xAI TTS) with large text, recommends the owner's picks and popular dishes, answers menu questions, adds dishes, asks eat-in or takeaway, reads back the dishes and the **code-computed** total, and orders only after “yes”. Works without the AI via rule-based dish matching (`lib/waiter.ts`).
+- **A talking waiter for older customers.** One big “Talk to the waiter” button: the customer speaks first — tap the mic to talk, tap again to finish (local Whisper); the waiter answers in spoken Mandarin (xAI TTS) with just one short caption line, can be interrupted by tapping the mic, recommends the owner's picks and popular dishes, answers menu questions, adds dishes, asks eat-in or takeaway, reads back the dishes and the **code-computed** total, and orders only after “yes”. Works without the AI via rule-based dish matching (`lib/waiter.ts`).
 - **Kitchen screen rebuilt on KDS practice:** big tickets in arrival order, table/takeaway in very large type, quantities at 40 px, notes on yellow, a timer that turns yellow at 5 min and red at 10, one big “Done” with a 10 s undo.
 - **Owner's picks, popular dishes and owner-grade numbers:** the owner stars and orders recommended dishes; “popular” comes from the last 7 days of orders; analytics compare today with yesterday and last week at the same time, show rush hours, dishes selling well and slowly, eat-in vs takeaway, sold-out hits and scan-to-kitchen time — each with how it's computed. Charts include clearly labelled 14-day sample history that can be switched off.
 

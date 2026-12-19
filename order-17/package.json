@@ -12,6 +12,7 @@
     "test": "node --import tsx --test test/*.test.ts",
     "accept": "node --import tsx scripts/accept.ts",
     "clicks": "node --import tsx scripts/clicks.ts",
+    "waiter": "node --import tsx scripts/waiter-ui.ts",
     "shots": "node --import tsx scripts/shots.ts",
     "sync": "node --import tsx scripts/sync.ts"
   },

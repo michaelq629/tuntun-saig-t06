@@ -2,6 +2,7 @@ import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { BASE, TEST_KEY } from "./browser.ts";
 import { check } from "../lib/guard.ts";
+import { waiterChecks } from "./waiter-ui.ts";
 
 const H = { "content-type": "application/json", "x-order17-test": TEST_KEY };
 const results: { rubric: string; check: string; measured: string; pass: boolean }[] = [];
@@ -264,6 +265,8 @@ await post("/api/admin/reset", { k });
   const pii = JSON.stringify(o.j.order);
   rec("隐私", "订单里没有姓名、电话、微信号", `字段：${Object.keys(o.j.order).join(",").slice(0, 60)}…`, !/phone|name\"\s*:\s*\"[^{]|wechat|openid/i.test(pii.replace(/"name":\{[^}]*\}/g, "")));
 }
+
+await waiterChecks(rec);
 
 const pass = results.filter((r) => r.pass).length;
 console.log(`\n${pass}/${results.length} passed`);
