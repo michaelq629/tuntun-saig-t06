@@ -237,21 +237,28 @@ export function createApp(deps: Deps, voice: Voice | null = null, handoffs: Hand
     }
   };
   // Deny by default: with no key set, nobody can read or answer guest requests.
-  // The front desk admin page also opens with a short PIN (ADMIN_PIN, default 2026). 10 wrong PINs from one
-  // network lock that network out for 15 minutes, so the PIN cannot be guessed by trying them all.
+  // The front desk admin page also opens with a short PIN (ADMIN_PIN, default 2026 for the demo; set ADMIN_PIN
+  // to a longer one for a real hotel). 10 wrong PINs from one network lock that network out for 15 minutes, and
+  // 50 wrong PINs site-wide shut PIN login for everyone for 15 minutes, so trying all 10,000 PINs from many
+  // addresses does not work either. The long front desk key keeps working throughout.
   const adminPin = () => process.env.ADMIN_PIN || "2026";
   const pinFails = new Map<string, number[]>();
+  let siteFails: number[] = [];
   const pinOk = (c: Context) => {
     const got = c.req.header("x-admin-pin");
     if (got === undefined) return false;
     const ip = ipOf(c);
     const now = Date.now();
-    const fails = (pinFails.get(ip) ?? []).filter((t) => now - t < 15 * 60_000);
-    if (fails.length >= 10) return false;
+    const recent = (t: number) => now - t < 15 * 60_000;
+    siteFails = siteFails.filter(recent);
+    const fails = (pinFails.get(ip) ?? []).filter(recent);
+    if (fails.length >= 10 || siteFails.length >= 50) return false;
     const pin = adminPin();
     if (got.length === pin.length && timingSafeEqual(Buffer.from(got), Buffer.from(pin))) return true;
+    siteFails.push(now);
+    pinFails.delete(ip);
     pinFails.set(ip, [...fails, now]);
-    if (pinFails.size > 5000) pinFails.clear();
+    if (pinFails.size > 5000) pinFails.delete(pinFails.keys().next().value!);
     return false;
   };
   const staff = (c: Context) => {
