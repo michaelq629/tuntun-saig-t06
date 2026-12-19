@@ -3,89 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>排班与打卡 · SPU 远程咖啡馆</title>
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.js"></script>
+  <title>班表 · SPU 远程咖啡馆</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261219w">
+  <script type="module" src="app.js?v=20261219w"></script>
 </head>
 <body>
   <a class="skip" href="#main" data-t="skipMain">跳到主要内容</a>
-  <a class="skip" href="#cmd" data-t="skipCmd">跳到指令输入框</a>
-
   <header class="top">
     <div class="brand">
-      <p class="cafe" id="cafe-name">SPU 远程咖啡馆（示例）</p>
-      <h1 id="title" data-t="title">排班与打卡</h1>
-      <p class="sub" data-t="subtitle">远程操作咖啡馆机器人的团队工作台</p>
-      <p class="sample" data-t="sampleNote">示例数据：20 位员工都是虚构人物。</p>
+      <svg class="mark" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3v2.5M12.5 3v2.5"/><path d="M3.5 8.5h13v5.5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M16.5 10.5h1.25a2.75 2.75 0 0 1 0 5.5H16.5"/><path d="M10 11.5V14.5l2 1.2"/></svg>
+      <span class="wordmark" data-t="product">班表</span>
+      <span class="tenant" data-t="brand">SPU 远程咖啡馆</span>
     </div>
-    <div class="tools" role="group" aria-labelledby="settings-label">
-      <span id="settings-label" class="sr-only" data-t="settings">显示与语言</span>
-      <button type="button" id="lang-btn" lang="en">English</button>
-      <button type="button" id="large-btn" aria-pressed="false" data-t="largeText">大字模式</button>
-      <label class="check"><input type="checkbox" id="speak-box"> <span data-t="readAloud">朗读回复</span></label>
-      <button type="button" id="tour-btn" data-t="tourBtn">演示教程</button>
-    </div>
-    <div class="me">
-      <label for="me" data-t="iAm">我是</label>
-      <select id="me"></select>
-    </div>
+    <nav class="top-tools" aria-label="页面工具">
+      <button type="button" id="assist-btn" class="secondary assist-btn" hidden aria-expanded="false" aria-controls="assist"><span data-t="assistBtn">问助手</span><kbd class="kbd" aria-hidden="true">⌘K</kbd></button>
+      <span id="who" class="who" hidden></span>
+      <a id="guide-link" class="quiet" href="/guide/员工" hidden data-t="guide">使用指南</a>
+      <button type="button" id="switch-btn" class="secondary switch-btn" hidden data-t="switchRole">切换身份</button>
+      <button type="button" id="lang-btn" class="quiet-btn" lang="en">English</button>
+    </nav>
   </header>
-
-  <section class="voice" aria-labelledby="voice-h">
-    <h2 id="voice-h" data-t="voiceH">语音和文字指令</h2>
-    <div class="voice-row">
-      <button type="button" id="mic-btn" class="mic" aria-pressed="false" aria-describedby="cmd-hint">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9h-2Z"/></svg>
-        <span id="mic-label" data-t="voiceBtn">语音指令</span>
-      </button>
-      <form id="cmd-form" class="cmd">
-        <label for="cmd" data-t="cmdLabel">输入指令</label>
-        <input id="cmd" name="cmd" type="text" autocomplete="off" maxlength="200" aria-describedby="cmd-hint">
-        <button type="submit" id="cmd-go" data-t="cmdGo">执行</button>
-      </form>
-    </div>
-    <p id="cmd-hint" class="hint" data-t="cmdHint"></p>
-    <div class="chips" role="group" aria-labelledby="chips-label"><span id="chips-label" data-t="chipsLabel">试试这样说：</span><span id="chips"></span></div>
-    <div class="msg">
-      <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
-      <p id="alert" role="alert" aria-atomic="true"></p>
-    </div>
-    <div id="confirm" class="confirm" hidden>
-      <span id="confirm-text"></span>
-      <button type="button" id="confirm-yes" class="primary" data-t="confirmYes">确认</button>
-      <button type="button" id="confirm-no" data-t="confirmNo">取消</button>
-    </div>
-  </section>
-
-  <nav class="tabs-wrap" aria-labelledby="tabs-label">
-    <span id="tabs-label" class="sr-only" data-t="tabsLabel">功能</span>
-    <div role="tablist" id="tabs" aria-labelledby="tabs-label"></div>
-  </nav>
-
   <main id="main" tabindex="-1">
-    <section role="tabpanel" id="panel-shifts" aria-labelledby="tab-shifts" tabindex="-1"></section>
-    <section role="tabpanel" id="panel-clock" aria-labelledby="tab-clock" tabindex="-1" hidden></section>
-    <section role="tabpanel" id="panel-training" aria-labelledby="tab-training" tabindex="-1" hidden></section>
-    <section role="tabpanel" id="panel-schedule" aria-labelledby="tab-schedule" tabindex="-1" hidden></section>
-    <section role="tabpanel" id="panel-pay" aria-labelledby="tab-pay" tabindex="-1" hidden></section>
-    <section role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard" tabindex="-1" hidden></section>
-    <section role="tabpanel" id="panel-assumptions" aria-labelledby="tab-assumptions" tabindex="-1" hidden></section>
-    <section role="tabpanel" id="panel-sop" aria-labelledby="tab-sop" tabindex="-1" hidden></section>
+    <p class="loading" data-t="loading">正在加载…</p>
   </main>
-  <div id="tour" class="tour" role="dialog" aria-modal="false" aria-labelledby="tour-title" aria-describedby="tour-body" hidden>
-    <p id="tour-step" class="muted"></p>
-    <h2 id="tour-title" tabindex="-1"></h2>
-    <p id="tour-body"></p>
-    <div class="row">
-      <button type="button" id="tour-back" data-t="tourBack">上一步</button>
-      <button type="button" id="tour-next" class="primary" data-t="tourNext">下一步</button>
-      <button type="button" id="tour-skip" data-t="tourSkip">跳过</button>
-    </div>
-  </div>
-  <dialog id="calc-dlg" aria-labelledby="calc-title">
-    <h2 id="calc-title" data-t="calcTitle">怎么算的</h2>
-    <p id="calc-text"></p>
-    <button type="button" id="calc-close" data-t="close">关闭</button>
+  <footer class="foot"><span class="foot-name" data-t="brand">SPU 远程咖啡馆</span><span aria-hidden="true"> · 2026 · </span><a href="/guide/员工" id="foot-guide" data-t="guide">使用指南</a><span aria-hidden="true"> · </span><a href="/proofs.html" id="proofs-link" data-t="proofs">验收清单</a></footer>
+  <aside id="assist" class="assist" hidden aria-labelledby="assist-h">
+    <div class="assist-head"><h2 id="assist-h" data-t="assistH">助手</h2><button type="button" id="assist-close" class="secondary sm" data-t="close">关闭</button></div>
+    <div id="assist-log" class="assist-log" role="log" aria-live="polite"></div>
+    <div id="assist-chips" class="assist-chips"></div>
+    <form id="assist-form" class="assist-form">
+      <label for="assist-q" class="sr-only" data-t="assistH">助手</label>
+      <input id="assist-q" autocomplete="off" maxlength="200" data-t-ph="assistPh" placeholder="说要做什么或想看什么">
+      <button type="submit" class="send" data-t-label="send" aria-label="发送" title="发送"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </form>
+  </aside>
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-head"><h2 id="sheet-title"></h2><button type="button" id="sheet-close" class="icon-btn" data-t-label="close" aria-label="关闭"><span aria-hidden="true">×</span></button></div>
+    <div id="sheet-body"></div>
+    <div id="sheet-actions" class="sheet-actions" hidden></div>
   </dialog>
   <noscript><p>这个页面需要 JavaScript。This page needs JavaScript.</p></noscript>
 </body>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>店长使用指南 · SPU 远程咖啡馆</title>
+  <link rel="stylesheet" href="/guide.css?v=20261219w">
+  <script type="module" src="/guide.js?v=20261219w"></script>
+</head>
+<body data-lang="zh">
+  <div class="bar"><a href="/" lang="zh-CN">← 返回排班</a><button type="button" id="lang-btn">English</button></div>
+  <main>
+    <section data-l="zh" lang="zh-CN">
+      <h1>店长使用指南</h1>
+      <p class="sub">一页看完。每天花 5 分钟：看四个数、批申请、补空缺；每周导出一次工资表。</p>
+      <ol class="steps">
+        <li><strong>进入后台</strong>点“我是店长”，输入 PIN（演示 PIN 2026）。</li>
+        <li><strong>看四个数</strong>排班覆盖（空缺几段）、人工成本占预算多少、待审批几条、几个人接近每周工时上限。鼠标停在数字上，或用 Tab 键移过去，会显示怎么算的。</li>
+        <li><strong>批申请</strong>右边“待审批申请”里，换班、请假、提前走已经推荐好接班人：已检查可用时间、培训和工时上限，优先本周工时少的人。可以改接班人，再按“批准”或“拒绝”。员工的原话也显示在卡片上。</li>
+        <li><strong>改排班</strong>点任意班次，选“换给某人”或“设为空缺”。电脑上也可以把班次拖到另一位员工那一行的同一天。不合规的改动会被拒绝，并说明原因。</li>
+        <li><strong>补空缺</strong>红色虚线是没人上的时段。点空缺选人，或按“自动补排空缺”一次补齐。补排只会排可用、已培训、没超工时的人，补不上的说明这个时段缺人。</li>
+        <li><strong>发工资</strong>“工资”表按打卡记录算，迟到、缺卡、未下班打卡都有提醒。按“导出工资表 Excel”下载：汇总、明细和原始打卡记录，只有数值，没有公式。非全日制工资至少每 15 天结算一次（《劳动合同法》第 72 条）。</li>
+        <li><strong>提前排下周</strong>顶部切换“本周 / 下周”。下周的班提前一周定好，员工就能提前换班。</li>
+      </ol>
+      <h2>规则与假设</h2>
+      <ul class="rules" id="rules"></ul>
+    </section>
+    <section data-l="en" lang="en">
+      <h1>Manager guide</h1>
+      <p class="sub">One page. Five minutes a day: read four numbers, approve requests, fill gaps; export payroll once a week.</p>
+      <ol class="steps">
+        <li><strong>Sign in</strong>Tap "I'm the manager" and enter the PIN (demo PIN 2026).</li>
+        <li><strong>Read four numbers</strong>Coverage (how many gaps), labour cost against budget, requests waiting, and how many people are near their weekly limit. Hover or Tab to a number to see how it's worked out.</li>
+        <li><strong>Approve requests</strong>Each swap, leave or leave-early request already has a suggested cover: available, trained, under their limits, with the fewest hours this week first. Change the cover if you like, then Approve or Reject. The person's own words are on the card.</li>
+        <li><strong>Change the schedule</strong>Tap any shift and pick "Give to …" or "Leave as a gap". On a computer you can also drag a shift to another person's row on the same day. Changes that break a rule are refused with the reason.</li>
+        <li><strong>Fill gaps</strong>Red dashed blocks are uncovered times. Tap one to pick a person, or press "Auto-fill gaps". Auto-fill only uses people who are available, trained and under their limits.</li>
+        <li><strong>Pay people</strong>The payroll table comes from clock records and flags late, missed and open clock-ins. "Export payroll (Excel)" gives a summary, the detail and raw records: values only, no formulas. Part-time pay is settled at least every 15 days (Art. 72).</li>
+        <li><strong>Plan next week</strong>Switch between "This week" and "Next week" at the top.</li>
+      </ol>
+      <h2>Rules and assumptions</h2>
+      <ul class="rules" id="rules-en"></ul>
+    </section>
+  </main>
+</body>
+</html>

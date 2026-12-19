@@ -2,17 +2,21 @@
   "name": "cafe-34",
   "private": true,
   "type": "module",
-  "description": "SAIG order #34: shifts, training and time clock for a remote-robot café. Uses tsx and playwright-core from ../node_modules.",
+  "description": "SAIG order #34: scheduling for a remote-robot café. Two roles: team members ask by voice, the manager approves, reassigns and runs payroll.",
   "scripts": {
     "start": "node --import tsx server.ts",
     "test": "node --import tsx --test test/*.test.ts",
     "schedule": "node --import tsx scripts/run-schedule.ts",
-    "e2e": "node --import tsx scripts/e2e.ts"
+    "e2e": "node --import tsx scripts/e2e.ts",
+    "eval:voice": "node --import tsx scripts/eval-voice.ts"
   },
   "devDependencies": {
-    "axe-core": "4.10.2"
+    "axe-core": "4.10.2",
+    "playwright-core": "^1.65.2"
   },
   "dependencies": {
-    "exceljs": "^4.4.0"
+    "exceljs": "^4.4.0",
+    "opencc-js": "^1.4.2",
+    "tsx": "^4.19.0"
   }
 }

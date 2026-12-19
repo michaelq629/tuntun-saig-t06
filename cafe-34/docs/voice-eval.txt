@@ -1,0 +1,29 @@
+PASS  model   669 ms  我下周三下午有课，帮我换个班  ->  {"intent":"drop","date":"2026-12-23","part":"afternoon"}
+PASS  model   555 ms  我今天提前一小时走  ->  {"intent":"early","date":"2026-12-19","minutes":60}
+PASS  model   435 ms  我这周想多排两个班  ->  {"intent":"more","count":2,"period":"week"}
+PASS  model   584 ms  查一下我这个月工资  ->  {"intent":"pay","period":"month"}
+PASS  model   502 ms  下周五我要请一天假  ->  {"intent":"leave","date":"2026-12-25"}
+PASS  model  1074 ms  明天我来不了，能找人替我吗  ->  {"intent":"drop","date":"2026-12-20"}
+PASS  model   756 ms  周一上午我要去办签证，帮我换个班  ->  {"intent":"drop","date":"2026-12-21","part":"morning"}
+PASS  model   481 ms  下周二晚上有事去不了  ->  {"intent":"drop","date":"2026-12-22","part":"evening"}
+PASS  model   556 ms  今天四点我就得走  ->  {"intent":"early","date":"2026-12-19","leaveAt":"16:00"}
+PASS  model   507 ms  今天能不能早点走，提前半小时  ->  {"intent":"early","date":"2026-12-19","minutes":30}
+PASS  model   426 ms  下周我想多上几个班，多排三个  ->  {"intent":"more","count":3,"period":"nextWeek"}
+PASS  model   548 ms  我这周挣了多少钱  ->  {"intent":"pay","period":"week"}
+PASS  model   418 ms  我下一班是什么时候  ->  {"intent":"next"}
+PASS  model   433 ms  下周我有哪些班  ->  {"intent":"week","period":"nextWeek"}
+PASS  model   421 ms  帮我上班打卡  ->  {"intent":"clockIn"}
+PASS  model   442 ms  我要下班打卡  ->  {"intent":"clockOut"}
+PASS  model   473 ms  下周四全天请假  ->  {"intent":"leave","date":"2026-12-24"}
+PASS  model   405 ms  后天下午我有考试，帮我调个班  ->  {"intent":"drop","date":"2026-12-21","part":"afternoon"}
+PASS  model   492 ms  我下周想多干点，加两个班  ->  {"intent":"more","count":2,"period":"nextWeek"}
+PASS  model  1121 ms  12月23号那天我去不了  ->  {"intent":"drop","date":"2026-12-23"}
+PASS  model   436 ms  星期三的班能不能换给别人  ->  {"intent":"drop","date":"2026-12-23"}
+PASS  model   616 ms  这个月到现在工资多少  ->  {"intent":"pay","period":"month"}
+PASS  model   771 ms  I can't make my shift next Wednesday afternoon  ->  {"intent":"drop","date":"2026-12-23","part":"afternoon"}
+PASS  model   458 ms  Can I leave an hour early today?  ->  {"intent":"early","date":"2026-12-19","minutes":60}
+PASS  model   450 ms  How much have I earned this month?  ->  {"intent":"pay","period":"month"}
+PASS  model   572 ms  I'd like two more shifts next week  ->  {"intent":"more","count":2,"period":"nextWeek"}
+PASS  rules   480 ms  唱首歌  ->  {"intent":"none"}
+
+today 2026-12-19; 27/27 understood correctly (26 by the model, 1 by the offline rules after the model missed or failed)

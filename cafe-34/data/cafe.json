@@ -161,5 +161,6 @@
       "s14"
     ]
   },
-  "openDaysPerMonth": 30
+  "openDaysPerMonth": 30,
+  "weeklyBudget": 8500
 }

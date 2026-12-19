@@ -1,0 +1,32 @@
+{
+  "today": "2026-12-19",
+  "cases": [
+    { "text": "我下周三下午有课，帮我换个班", "want": { "intent": "drop", "date": "2026-12-23", "part": "afternoon" } },
+    { "text": "我今天提前一小时走", "want": { "intent": "early", "date": "2026-12-19", "minutes": 60 } },
+    { "text": "我这周想多排两个班", "want": { "intent": "more", "count": 2 } },
+    { "text": "查一下我这个月工资", "want": { "intent": "pay", "period": "month" } },
+    { "text": "下周五我要请一天假", "want": { "intent": "leave", "date": "2026-12-25" } },
+    { "text": "明天我来不了，能找人替我吗", "want": { "intent": "drop", "date": "2026-12-20" } },
+    { "text": "周一上午我要去办签证，帮我换个班", "want": { "intent": "drop", "date": "2026-12-21", "part": "morning" } },
+    { "text": "下周二晚上有事去不了", "want": { "intent": "drop", "date": "2026-12-22", "part": "evening" } },
+    { "text": "今天四点我就得走", "want": { "intent": "early", "date": "2026-12-19", "leaveAt": "16:00" } },
+    { "text": "今天能不能早点走，提前半小时", "want": { "intent": "early", "date": "2026-12-19", "minutes": 30 } },
+    { "text": "下周我想多上几个班，多排三个", "want": { "intent": "more", "count": 3, "period": "nextWeek" } },
+    { "text": "我这周挣了多少钱", "want": { "intent": "pay", "period": "week" } },
+    { "text": "我下一班是什么时候", "want": { "intent": "next" } },
+    { "text": "下周我有哪些班", "want": { "intent": "week", "period": "nextWeek" } },
+    { "text": "帮我上班打卡", "want": { "intent": "clockIn" } },
+    { "text": "我要下班打卡", "want": { "intent": "clockOut" } },
+    { "text": "下周四全天请假", "want": { "intent": "leave", "date": "2026-12-24" } },
+    { "text": "后天下午我有考试，帮我调个班", "want": { "intent": "drop", "date": "2026-12-21", "part": "afternoon" } },
+    { "text": "我下周想多干点，加两个班", "want": { "intent": "more", "count": 2, "period": "nextWeek" } },
+    { "text": "12月23号那天我去不了", "want": { "intent": "drop", "date": "2026-12-23" } },
+    { "text": "星期三的班能不能换给别人", "want": { "intent": "drop", "date": "2026-12-23" } },
+    { "text": "这个月到现在工资多少", "want": { "intent": "pay", "period": "month" } },
+    { "text": "I can't make my shift next Wednesday afternoon", "want": { "intent": "drop", "date": "2026-12-23", "part": "afternoon" } },
+    { "text": "Can I leave an hour early today?", "want": { "intent": "early", "date": "2026-12-19", "minutes": 60 } },
+    { "text": "How much have I earned this month?", "want": { "intent": "pay", "period": "month" } },
+    { "text": "I'd like two more shifts next week", "want": { "intent": "more", "count": 2, "period": "nextWeek" } },
+    { "text": "唱首歌", "want": { "intent": "none" } }
+  ]
+}

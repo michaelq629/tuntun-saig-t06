@@ -142,3 +142,16 @@ export async function buildWorkbook(o: { purpose: Purpose; lang: "zh" | "en"; st
 
   return { buffer: Buffer.from(await wb.xlsx.writeBuffer()), report: rep, sheetNames: wb.worksheets.map((w) => w.name) };
 }
+
+export async function buildViewWorkbook(view: { title: string; summary: string; columns: { id: string; type: string; label: string }[]; rows: Record<string, any>[] }) {
+  const wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet(view.title.slice(0, 31).replace(/[\\/?*[\]:]/g, " "));
+  const fmt = (type: string) => (type === "fen" ? CURRENCY : type === "min" ? DURATION : type === "pct" ? PCT : type === "date" ? "yyyy-mm-dd" : undefined);
+  const val = (type: string, v: any) => (type === "fen" ? v / 100 : type === "min" ? v / 1440 : type === "pct" ? v / 100 : type === "date" ? excelDate(v) : v);
+  ws.addRow(view.columns.map((c) => c.label));
+  for (const r of view.rows) ws.addRow(view.columns.map((c) => val(c.type, r[c.id])));
+  styleTable(ws, view.columns.map((c) => (c.type === "text" ? 16 : 14)), view.columns.map((c) => fmt(c.type)), view.columns[0]?.type === "text");
+  ws.addRow([]);
+  ws.addRow([view.summary]).font = { italic: true };
+  return Buffer.from(await wb.xlsx.writeBuffer());
+}

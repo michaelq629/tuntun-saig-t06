@@ -1,826 +1,1028 @@
-// Order #34 page logic. Plain ES modules, no framework, no build step.
-import { t } from "./i18n.js";
-import { parseCommand } from "./commands.js";
-import { ASSUMPTIONS, SOP } from "./content.js";
-import { buildReport } from "./report.js";
+import { DICT, t as tr } from "./i18n.js?v=20261219w";
+import { buildReport, dateOf, minutesOf } from "./report.js?v=20261219w";
+import { parseCommand } from "./commands.js?v=20261219w";
+import { runView } from "./views.js?v=20261219w";
 
-const $ = (id) => document.getElementById(id);
+const STT_TIMEOUT_MS = 8000;
+const ASSIST_TIMEOUT_MS = 15000;
+const MAX_RECORD_MS = 12000;
+const RISK_SHARE = 0.9;
+const STORE = "cafe34";
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const main = $("#main");
+const live = $("#live");
+const sheet = $("#sheet");
+
+const saved = (() => {
+  try { return JSON.parse(localStorage.getItem(STORE) ?? "{}"); } catch { return {}; }
+})();
+const urlLang = new URLSearchParams(location.search).get("lang");
+const app = {
+  lang: urlLang === "en" || urlLang === "zh" ? urlLang : saved.lang === "en" ? "en" : "zh",
+  role: null,
+  lastRole: saved.role ?? null,
+  staffId: saved.staffId ?? null,
+  pin: (() => { try { return sessionStorage.getItem(`${STORE}-pin`); } catch { return null; } })(),
+  weekIdx: null,
+  data: null,
+  pending: null,
+  chat: [],
+  payAll: false,
+};
+const persist = () => {
+  try { localStorage.setItem(STORE, JSON.stringify({ lang: app.lang, role: app.lastRole, staffId: app.staffId })); } catch {}
+};
+const t = (key, vars) => tr(app.lang, key, vars);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const store = {
-  get(k) { try { return localStorage.getItem(`cafe34.${k}`); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem(`cafe34.${k}`, v); } catch { /* private mode */ } },
-};
-const params = new URLSearchParams(location.search);
-const TABS = ["shifts", "clock", "training", "schedule", "pay", "dashboard", "assumptions", "sop"];
-const TZ = "Asia/Shanghai";
-const ui = {
-  lang: ["zh", "en"].includes(params.get("lang") || store.get("lang")) ? (params.get("lang") || store.get("lang")) : "zh", // only zh or en, never raw input
-  large: (params.get("large") ?? store.get("large")) === "1",
-  me: params.get("me") || store.get("me") || "s01",
-  tab: TABS.includes(params.get("tab")) ? params.get("tab") : "shifts",
-  speak: store.get("speak") === "1",
-};
-let data = null;
-let listening = false;
-let rec = null;
+const announce = (msg) => { live.textContent = ""; setTimeout(() => { live.textContent = msg; }, 30); };
 
-const tr = (k, v) => t(ui.lang, k, v);
-const L = (o) => o?.[ui.lang] ?? o?.en ?? "";
-const sep = () => (ui.lang === "zh" ? "、" : ", ");
-const toMin = (hhmm) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
-const yuan = (fen) => (fen / 100).toFixed(2);
-const meStaff = () => data.staff.find((s) => s.id === ui.me) ?? data.staff[0];
-const stationName = (id) => L(data.cafe.stations.find((s) => s.id === id)?.name);
-const moduleName = (id) => L(data.cafe.modules.find((m) => m.id === id)?.name);
-const at = (sh, which) => Date.parse(`${sh.date}T${sh[which]}:00+08:00`);
-const range = (a, b) => tr("range", { a, b });
-
-function fmtDur(min) {
+const dayNames = () => t("days").split(",");
+const DAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+const dowOf = (date) => (new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7;
+const fmtDate = (date) => `${dayNames()[dowOf(date)]} ${Number(date.slice(5, 7))}/${Number(date.slice(8, 10))}`;
+const dur = (min) => {
   const h = Math.floor(min / 60);
   const m = min % 60;
-  if (!h) return tr("durM", { m });
-  return m ? tr("dur", { h, m }) : tr("durH", { h });
-}
-const fmtClock = (ms) => new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(ms));
-const shanghaiDate = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ms));
-function fmtDate(ymd) {
-  const d = new Date(`${ymd}T00:00:00Z`);
-  return ui.lang === "zh" ? `${d.getUTCMonth() + 1}月${d.getUTCDate()}日` : new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "short" }).format(d);
-}
+  return m ? t("hm", { h, m }) : t("h", { h });
+};
+const yuan = (fen) => (fen / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const station = (id) => t(`station_${id}`);
+const person = (id) => {
+  const s = app.data.staff.find((x) => x.id === id);
+  return s ? s.name[app.lang] : id;
+};
+const toMin = (hhmm) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
+const shiftKey = (sh) => `${sh.date}|${sh.station}|${sh.start}`;
+const shiftText = (sh) => `${fmtDate(sh.date)} ${sh.start}–${sh.end} ${station(sh.station)}`;
+const capOf = (s) => Math.min(s.maxWeeklyHours * 60, app.data.cafe.legalWeeklyMaxMinutes);
+const rateFen = (s) => Math.round(s.hourlyRate * 100);
+const payFor = (minutes, s) => Math.round((minutes * rateFen(s)) / 60);
+const inWeek = (w) => (x) => x.date >= w.dates.mon && x.date <= w.dates.sun;
+const isOver = (sh) => sh.date < app.data.now.date || (sh.date === app.data.now.date && sh.end <= app.data.now.time);
 
-// ---------- data helpers ----------
-const myShifts = (s = meStaff()) => data.schedule.shifts.filter((x) => x.staffId === s.id);
-const openEntry = (s = meStaff()) => data.entries.find((e) => e.staffId === s.id && !e.end);
-
-function nextShiftText(s = meStaff()) {
-  const now = Date.now();
-  const mine = myShifts(s);
-  const cur = mine.find((x) => at(x, "start") <= now && now < at(x, "end"));
-  if (cur) return tr("nowShift", { start: cur.start, end: cur.end, station: stationName(cur.station) });
-  const nx = mine.find((x) => at(x, "start") > now);
-  if (nx) return tr("nextShift", { day: tr(nx.day), date: fmtDate(nx.date), start: nx.start, end: nx.end, station: stationName(nx.station) });
-  return tr("noNext");
-}
-const PP = () => data.cafe.payPolicy;
-// A number you can tap: opens the shared "how it's calculated" dialog with this text.
-const calcBtn = (text, calc) => `<button type="button" class="num-btn" aria-haspopup="dialog" data-calc="${esc(calc)}">${esc(text)}</button>`;
-function rateCalc(s, rateFen) {
-  const b = data.rateBasis[s.id];
-  return tr("calcRate", { base: PP().baseRate, per: PP().perStation, n: b.robots, robots: tr(b.robots === 1 ? "robots1" : "robotsN"), mentor: b.mentor ? tr("mentorPart", { bonus: PP().mentorBonus }) : "", rate: yuan(rateFen) });
-}
-function rateWhy(s = meStaff()) {
-  const b = data.rateBasis[s.id];
-  return tr("rateWhy", { rate: s.hourlyRate, base: PP().baseRate, per: PP().perStation, n: b.robots, robots: tr(b.robots === 1 ? "robots1" : "robotsN"), mentor: b.mentor ? tr("mentorPart", { bonus: PP().mentorBonus }) : "" });
-}
-function workingText(s, r) {
-  const b = data.rateBasis[s.id];
-  return tr("working", { min: r.totalMinutes, rate: yuan(r.hourlyRateFen), pay: yuan(r.payFen), base: PP().baseRate, per: PP().perStation, n: b.robots, mentor: b.mentor ? `+${PP().mentorBonus}` : "" });
-}
-function totalText(s = meStaff()) {
-  const p = data.schedule.plan.find((x) => x.staffId === s.id);
-  return tr("myTotal", { n: p.shifts, h: fmtDur(p.minutes), pay: yuan(p.payFen) });
-}
-function missingTraining(s = meStaff()) {
-  // The station that needs the fewest extra modules, and what is still missing for it.
-  const options = data.cafe.stations.map((st) => st.requires.filter((m) => !s.training.includes(m)));
-  return options.sort((a, b) => a.length - b.length)[0] ?? [];
-}
-function myPayText(s = meStaff()) {
-  const r = data.pay.rows.find((x) => x.staffId === s.id);
-  const p = data.schedule.plan.find((x) => x.staffId === s.id);
-  return tr("myPay", { name: L(s.name), h: fmtDur(r.totalMinutes), pay: yuan(r.payFen), planned: fmtDur(p.minutes) });
-}
-function violationText(v) {
-  const who = v.staffId ? L(data.staff.find((s) => s.id === v.staffId)?.name) || v.staffId : "";
-  const parts = [tr(`rule_${v.rule}`), who, v.day ? tr(v.day) : "", v.start ? range(v.start, v.end) : "", v.station ? stationName(v.station) : "", v.minutes != null ? fmtDur(v.minutes) : ""];
-  return parts.filter(Boolean).join(tr("comma"));
-}
-function checkText() {
-  const v = data.schedule.violations;
-  return v.length ? `${tr("checkBad", { n: v.length })} ${v.map(violationText).join(ui.lang === "zh" ? "；" : "; ")}` : tr("checkOk", { n: data.schedule.shifts.length });
-}
-function trainingText(s = meStaff()) {
-  return tr("trainingProgress", { done: data.cafe.modules.filter((m) => s.training.includes(m.id)).length, all: data.cafe.modules.length });
-}
-
-// ---------- rendering ----------
-function render() {
-  const activeId = document.activeElement?.id;
-  document.documentElement.lang = ui.lang === "zh" ? "zh-CN" : "en";
-  document.documentElement.classList.toggle("large", ui.large);
-  syncUrl();
-  document.title = tr("pageTitle");
-  document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = tr(el.dataset.t); });
-  $("cafe-name").textContent = L(data.cafe.name);
-  const lb = $("lang-btn");
-  lb.textContent = tr("langBtn");
-  lb.lang = ui.lang === "zh" ? "en" : "zh-CN";
-  $("large-btn").setAttribute("aria-pressed", String(ui.large));
-  $("speak-box").checked = ui.speak;
-  updateMic();
-  $("chips").innerHTML = [0, 1, 2, 3, 4].map((i) => `<button type="button" class="chip" id="chip-${i}">${esc(tr(`chip${i}`))}</button>`).join("");
-  const sel = $("me");
-  sel.innerHTML = data.staff.map((s) => `<option value="${s.id}">${esc(L(s.name))}</option>`).join("");
-  sel.value = ui.me;
-
-  $("tabs").innerHTML = TABS.map((id) =>
-    `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${id === ui.tab}" tabindex="${id === ui.tab ? 0 : -1}">${esc(tr(`tab_${id}`))}</button>`).join("");
-  for (const id of TABS) $(`panel-${id}`).hidden = id !== ui.tab;
-
-  $("panel-shifts").innerHTML = renderShifts();
-  $("panel-clock").innerHTML = renderClock();
-  $("panel-training").innerHTML = renderTraining();
-  $("panel-schedule").innerHTML = renderSchedule();
-  $("panel-pay").innerHTML = renderPay();
-  $("panel-assumptions").innerHTML = renderAssumptions();
-  $("panel-sop").innerHTML = renderSop();
-  $("panel-dashboard").innerHTML = renderDashboard();
-  if (tourAt >= 0) highlightTour();
-  document.querySelectorAll("table.rtable").forEach(tableRoles);
-  if (activeId && document.activeElement?.id !== activeId) $(activeId)?.focus();
-}
-
-function syncUrl() {
+async function api(path, body, { timeout = 15000 } = {}) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeout);
   try {
-    const u = new URL(location.href);
-    u.searchParams.set("lang", ui.lang);
-    u.searchParams.set("me", ui.me);
-    u.searchParams.set("tab", ui.tab);
-    u.searchParams.set("large", ui.large ? "1" : "0");
-    if (u.href !== location.href) history.replaceState(null, "", u);
-  } catch { /* e.g. sandboxed frame */ }
-}
-
-function updateMic() {
-  $("mic-btn").setAttribute("aria-pressed", String(listening));
-  $("mic-label").textContent = listening ? tr("voiceStop") : tr("voiceBtn");
-}
-
-// Stacked tables on narrow screens use display:block, which drops table semantics in some browsers. Explicit roles keep them.
-function tableRoles(table) {
-  table.setAttribute("role", "table");
-  table.querySelectorAll("thead, tbody, tfoot").forEach((g) => g.setAttribute("role", "rowgroup"));
-  table.querySelectorAll("tr").forEach((r) => r.setAttribute("role", "row"));
-  table.querySelectorAll("thead th").forEach((c) => c.setAttribute("role", "columnheader"));
-  table.querySelectorAll("tbody th, tfoot th").forEach((c) => c.setAttribute("role", "rowheader"));
-  table.querySelectorAll("td").forEach((c) => c.setAttribute("role", "cell"));
-}
-
-function renderShifts() {
-  const s = meStaff();
-  const mine = myShifts(s);
-  const dates = data.week.dates;
-  let h = `<h2 id="h-shifts" tabindex="-1">${esc(tr("myShiftsH", { name: L(s.name) }))}</h2>`;
-  h += `<p class="muted">${esc(tr("weekRange", { from: fmtDate(dates.mon), to: fmtDate(dates.sun) }))}</p>`;
-  const plan = data.schedule.plan.find((x) => x.staffId === s.id);
-  h += `<div class="card"><p class="big">${esc(nextShiftText(s))}</p><p>${esc(totalText(s))}</p>
-    <p class="muted" id="why-shifts">${esc(tr("planWhy", { h: fmtDur(plan.minutes), rate: s.hourlyRate }))} ${esc(rateWhy(s))}</p></div>`;
-  if (!mine.length) {
-    h += `<p>${esc(tr("noShifts"))}</p>`;
-    const miss = missingTraining(s);
-    if (miss.length) h += `<p>${esc(tr("needTraining", { list: miss.map(moduleName).join(sep()) }))}</p>`;
-  } else {
-    h += `<table class="rtable"><caption>${esc(tr("myShiftsCaption"))}</caption><thead><tr>
-      <th scope="col">${esc(tr("thDate"))}</th><th scope="col">${esc(tr("thTime"))}</th><th scope="col">${esc(tr("thStation"))}</th><th scope="col" class="num">${esc(tr("thHours"))}</th></tr></thead><tbody>`;
-    for (const x of mine) {
-      const isToday = x.date === data.today.date;
-      h += `<tr class="${isToday ? "today" : ""}"><th scope="row">${esc(`${tr(x.day)} ${fmtDate(x.date)}${isToday ? tr("todayTag") : ""}`)}</th>
-        <td data-label="${esc(tr("thTime"))}">${esc(range(x.start, x.end))}</td>
-        <td data-label="${esc(tr("thStation"))}">${esc(stationName(x.station))}</td>
-        <td data-label="${esc(tr("thHours"))}" class="num">${esc(fmtDur(x.minutes))}</td></tr>`;
-    }
-    h += `</tbody></table>`;
-  }
-  const fits = mine.every((sh) => (s.availability[sh.day] ?? []).some(([a, b]) => toMin(a) <= toMin(sh.start) && toMin(sh.end) <= toMin(b)));
-  h += `<h3>${esc(tr("myAvailH"))}</h3><ul class="plain">`;
-  for (const d of data.cafe.days) {
-    const w = s.availability[d] ?? [];
-    h += `<li><strong>${esc(tr(d))}</strong>${esc(tr("colon"))}${esc(w.length ? w.map(([a, b]) => range(a, b)).join(sep()) : tr("notAvailable"))}</li>`;
-  }
-  h += `</ul><p>${esc(tr("weeklyLimit", { h: Math.min(s.maxWeeklyHours, 24) }))}</p><p class="muted">${esc(tr("capWhy", { cap: Math.min(s.maxWeeklyHours, 24), own: s.maxWeeklyHours }))}</p>`;
-  if (mine.length && fits) h += `<p class="ok"><span aria-hidden="true">✓ </span>${esc(tr("availFit"))}</p>`;
-  return h;
-}
-
-function statusText(s = meStaff()) {
-  const open = openEntry(s);
-  if (!open) return tr("statusOut");
-  if (open.kind === "training") return tr("statusTraining", { module: moduleName(open.moduleId) });
-  return tr("statusIn", { since: fmtClock(Date.parse(open.start)), dur: fmtDur(Math.max(0, Math.round((Date.now() - Date.parse(open.start)) / 60000))) });
-}
-
-function renderClock() {
-  const s = meStaff();
-  let h = `<h2 id="h-clock" tabindex="-1">${esc(tr("clockH"))}</h2>`;
-  h += `<div class="card"><p class="big" id="clock-status">${esc(statusText(s))}</p><p>${esc(nextShiftText(s))}</p>
-    <div class="row clock-btns"><button type="button" id="btn-clock-in" class="primary">${esc(tr("clockIn"))}</button>
-    <button type="button" id="btn-clock-out">${esc(tr("clockOut"))}</button></div></div>`;
-  const today = shanghaiDate(Date.now());
-  const todays = data.entries.filter((e) => e.staffId === s.id && (!e.end || shanghaiDate(Date.parse(e.start)) === today || shanghaiDate(Date.parse(e.end)) === today));
-  h += `<h3>${esc(tr("todayRecords"))}</h3><p class="muted">${esc(tr("recWhy"))}</p>`;
-  if (!todays.length) h += `<p>${esc(tr("noRecords"))}</p>`;
-  else {
-    h += `<ul class="plain">`;
-    for (const e of todays) {
-      const what = e.kind === "shift" ? tr("recShift") : tr("recTraining", { module: moduleName(e.moduleId) });
-      const span = e.end ? `${range(fmtClock(Date.parse(e.start)), fmtClock(Date.parse(e.end)))}${tr("comma")}${fmtDur(Math.round((Date.parse(e.end) - Date.parse(e.start)) / 60000))}` : `${fmtClock(Date.parse(e.start))}${tr("comma")}${tr("inProgress")}`;
-      h += `<li><strong>${esc(what)}</strong>${esc(tr("colon"))}${esc(span)}</li>`;
-    }
-    h += `</ul>`;
-  }
-  return h;
-}
-
-function renderTraining() {
-  const s = meStaff();
-  const open = openEntry(s);
-  let h = `<h2 id="h-training" tabindex="-1">${esc(tr("trainingH"))}</h2>`;
-  const allDone = data.cafe.modules.every((m) => s.training.includes(m.id));
-  h += `<p id="training-intro">${esc(tr(allDone ? "allDone" : "trainingIntro"))}</p><p class="big" id="training-progress">${esc(trainingText(s))}</p><div class="modules">`;
-  for (const m of data.cafe.modules) {
-    const done = s.training.includes(m.id);
-    const now = open?.kind === "training" && open.moduleId === m.id;
-    const badge = done ? `<span class="badge done">${esc(tr("done"))}</span>` : now ? `<span class="badge now">${esc(tr("inTraining"))}</span>` : `<span class="badge todo">${esc(tr("notDone"))}</span>`;
-    const uses = data.cafe.stations.filter((st) => st.requires.includes(m.id)).map((st) => L(st.name)).join(sep());
-    h += `<div class="card" id="card-${m.id}"><h3 id="mod-${m.id}">${esc(L(m.name))}</h3><p>${badge} <span class="muted">${esc(tr("aboutMin", { n: m.minutes }))}</span></p>
-      <p class="muted">${esc(tr("unlocks", { list: uses }))}</p>`;
-    if (!done) {
-      const label = now ? tr("finish") : tr("start");
-      h += `<button type="button" id="train-${m.id}" data-module="${m.id}" data-action="${now ? "finish" : "start"}" class="${now ? "primary" : ""}" aria-label="${esc(`${label}${tr("colon")}${L(m.name)}`)}">${esc(label)}</button>`;
-    }
-    h += `</div>`;
-  }
-  h += `</div>`;
-  const runs = data.cafe.stations.filter((st) => st.requires.every((m) => s.training.includes(m))).map((st) => L(st.name));
-  h += `<p class="big" id="can-run">${esc(runs.length ? tr("canRun", { list: runs.join(sep()) }) : tr("canRunNone"))}</p>`;
-  if (s.training.length < data.cafe.modules.length) h += `<p class="muted">${esc(tr("rebuildHint"))}</p>`;
-  return h;
-}
-
-function renderSchedule() {
-  const dates = data.week.dates;
-  const name = (id) => L(data.staff.find((s) => s.id === id).name);
-  let h = `<h2 id="h-schedule" tabindex="-1">${esc(tr("schedH"))}</h2>`;
-  const ok = !data.schedule.violations.length;
-  h += `<div class="card"><p class="big ${ok ? "ok" : "gap"}">${ok ? '<span aria-hidden="true">✓ </span>' : ""}${esc(checkText())}</p>
-    <p id="coverage">${esc(coverageText())}</p>
-    <p id="calc-line">${esc(tr("violWord"))} ${calcBtn(String(data.schedule.violations.length), tr("calcViol", { shifts: data.schedule.shifts.length, n: data.schedule.violations.length }))} · ${esc(tr("gapsWord"))} ${calcBtn(String(data.schedule.gaps.length), tr("calcGaps", { n: data.schedule.gaps.length, t: fmtDur(data.schedule.gaps.reduce((n, g) => n + toMin(g.end) - toMin(g.start), 0)) }))}<span class="muted">${esc(tr("calcHint"))}</span></p>
-    <p class="muted">${esc(tr("peaksLine", { list: data.cafe.peaks.map((p) => `${L(p.name)} ${range(p.start, p.end)}`).join(sep()) }))}</p>
-    </div>${renderOptions()}`;
-  h += `<table class="rtable"><caption>${esc(tr("schedCaption", { from: fmtDate(dates.mon), to: fmtDate(dates.sun) }))}</caption><thead><tr><th scope="col">${esc(tr("thDay"))}</th>`;
-  for (const st of data.cafe.stations) h += `<th scope="col">${esc(L(st.name))}</th>`;
-  h += `</tr></thead><tbody>`;
-  for (const d of data.cafe.days) {
-    const isToday = dates[d] === data.today.date;
-    h += `<tr class="${isToday ? "today" : ""}"><th scope="row">${esc(`${tr(d)} ${fmtDate(dates[d])}${isToday ? tr("todayTag") : ""}`)}</th>`;
-    for (const st of data.cafe.stations) {
-      const items = [
-        ...data.schedule.shifts.filter((x) => x.day === d && x.station === st.id).map((x) => ({ start: x.start, html: x.staffId === ui.me ? `<strong>${esc(`${range(x.start, x.end)} ${name(x.staffId)}`)}</strong>` : esc(`${range(x.start, x.end)} ${name(x.staffId)}`) })),
-        ...data.schedule.gaps.filter((g) => g.day === d && g.station === st.id).map((g) => ({ start: g.start, html: `<span class="gap">${esc(`${range(g.start, g.end)} ${tr("empty")}`)}</span>` })),
-      ].sort((a, b) => a.start.localeCompare(b.start));
-      h += `<td data-label="${esc(L(st.name))}">${items.map((i) => `<span class="slot">${i.html}</span>`).join("")}</td>`;
-    }
-    h += `</tr>`;
-  }
-  h += `</tbody></table>`;
-  h += `<h3>${esc(tr("gapsH"))}</h3>`;
-  if (!data.schedule.gaps.length) h += `<p>${esc(tr("noGaps"))}</p>`;
-  else {
-    h += `<p class="muted">${esc(tr("gapsNote"))}</p><ul class="plain">`;
-    for (const g of data.schedule.gaps) h += `<li>${esc(`${tr(g.day)} ${fmtDate(g.date)}${tr("comma")}${range(g.start, g.end)}${tr("comma")}${stationName(g.station)}`)}</li>`;
-    h += `</ul>`;
-  }
-  return h;
-}
-
-function renderPay() {
-  const s = meStaff();
-  let h = `<h2 id="h-pay" tabindex="-1">${esc(tr("payH"))}</h2>`;
-  const mine = data.pay.rows.find((x) => x.staffId === s.id);
-  h += `<div class="card"><p class="big">${esc(myPayText(s))}</p><p id="why-pay">${esc(tr("payWhy", { h: fmtDur(mine.totalMinutes), rate: yuan(mine.hourlyRateFen), pay: yuan(mine.payFen) }))}</p>
-    <p class="muted">${esc(rateWhy(s))}</p><p class="muted">${esc(tr("payRule"))}</p></div>`;
-  const cols = ["thName", "thRate", "thPlanned", "thShift", "thTrain", "thTotal", "thPay", "thOpen"];
-  h += `<table class="rtable"><caption>${esc(tr("payCaption"))}</caption><thead><tr>${cols.map((c, i) => `<th scope="col"${i ? ' class="num"' : ""}>${esc(tr(c))}</th>`).join("")}</tr></thead><tbody>`;
-  for (const r of data.pay.rows) {
-    const p = data.staff.find((x) => x.id === r.staffId);
-    const plan = data.schedule.plan.find((x) => x.staffId === r.staffId);
-    const cells = [calcBtn(tr("perHour", { rate: yuan(r.hourlyRateFen) }), rateCalc(p, r.hourlyRateFen)), esc(fmtDur(plan.minutes)), esc(fmtDur(r.shiftMinutes)), esc(fmtDur(r.trainingMinutes)), esc(fmtDur(r.totalMinutes)),
-      calcBtn(`¥${yuan(r.payFen)}`, `${tr("calcPay", { h: fmtDur(r.totalMinutes), rate: yuan(r.hourlyRateFen), pay: yuan(r.payFen) })} ${rateCalc(p, r.hourlyRateFen)}`), esc(String(r.openEntries))];
-    h += `<tr class="${r.staffId === ui.me ? "me-row" : ""}"><th scope="row">${esc(L(p.name))}</th>${cells.map((c, i) => `<td class="num" data-label="${esc(tr(cols[i + 1]))}">${c}</td>`).join("")}</tr>`;
-  }
-  const tot = data.pay.totals;
-  const planned = data.schedule.plan.reduce((n, x) => n + x.minutes, 0);
-  const shiftT = data.pay.rows.reduce((n, r) => n + r.shiftMinutes, 0);
-  const trainT = data.pay.rows.reduce((n, r) => n + r.trainingMinutes, 0);
-  const foot = ["", esc(fmtDur(planned)), esc(fmtDur(shiftT)), esc(fmtDur(trainT)), esc(fmtDur(tot.totalMinutes)), calcBtn(`¥${yuan(tot.payFen)}`, tr("calcTotal", { n: data.pay.rows.length, pay: yuan(tot.payFen) })), esc(String(tot.openEntries))];
-  h += `</tbody><tfoot><tr><th scope="row">${esc(tr("total"))}</th>${foot.map((c, i) => `<td class="num" data-label="${esc(tr(cols[i + 1]))}">${c}</td>`).join("")}</tr></tfoot></table>`;
-  const v = { base: PP().baseRate, per: PP().perStation, bonus: PP().mentorBonus };
-  h += `<h3>${esc(tr("colNotesH"))}</h3><ul class="plain">${["col_rate", "col_planned", "col_shift", "col_train", "col_total", "col_pay", "col_open", "col_sum"].map((k) => `<li>${esc(tr(k, v))}</li>`).join("")}</ul>`;
-  // ?t= makes every download a fresh copy, even past a cache.
-  h += `<p class="muted">${esc(tr("openNote"))}</p><p><a id="xlsx-pay-link" class="btnlink" href="${esc(`/api/report.xlsx?${new URLSearchParams({ purpose: "pay", lang: ui.lang === "en" ? "en" : "zh", t: String(Date.now()) })}`)}" download>${esc(tr("xlsxPay"))}</a></p>`;
-  return h;
-}
-
-// ---------- schedule options (rule 13): the choices that matter, defaults picked, the rest under "More options" ----------
-function optValues() { return { ...data.options, ...(ui.optDraft ?? {}) }; }
-function renderOptions() {
-  const o = optValues();
-  const dates = data.week.dates;
-  const sel = (id, vals, cur) => `<select id="${id}">${vals.map((v) => `<option value="${v}"${v === cur ? " selected" : ""}>${esc(tr("hoursN", { n: v }))}</option>`).join("")}</select>`;
-  return `<div class="card opts" id="opts"><h3 id="opts-h">${esc(tr("optH"))}</h3>
-    <p class="muted">${esc(tr("optIntro", { from: fmtDate(dates.mon), to: fmtDate(dates.sun) }))}</p>
-    <div class="opt"><label class="check"><input type="checkbox" id="opt-peak"${o.peakRobot ? " checked" : ""} aria-describedby="opt-peak-hint"> <span>${esc(tr("optPeak"))}</span></label>
-      <p class="hint" id="opt-peak-hint">${esc(tr("optPeakHint"))}</p></div>
-    <div class="opt"><label for="opt-daily">${esc(tr("optDaily"))}</label> ${sel("opt-daily", [2, 3, 4], o.maxDailyHours)}
-      <p class="hint" id="opt-daily-hint">${esc(tr("optDailyHint"))}</p></div>
-    <details id="opt-more"${ui.optMore ? " open" : ""}><summary>${esc(tr("optMore"))}</summary>
-      <div class="row"><label for="opt-min">${esc(tr("optMin"))}</label> ${sel("opt-min", [1, 2], o.minShiftHours)}
-      <label for="opt-max">${esc(tr("optMax"))}</label> ${sel("opt-max", [2, 3, 4], o.maxShiftHours)}</div></details>
-    <p class="muted" id="opt-now">${esc(tr("optNow", { peak: tr(data.options.peakRobot ? "peakOn" : "peakOff"), daily: data.options.maxDailyHours, min: data.options.minShiftHours, max: Math.min(data.options.maxShiftHours, data.options.maxDailyHours) }))}</p>
-    <button type="button" id="btn-rebuild" class="primary">${esc(tr("rebuild"))}</button></div>`;
-}
-
-// ---------- manager dashboard (rule 14) ----------
-function dashState() {
-  ui.dash ??= { from: data.week.dates.mon, to: data.week.dates.sun, station: "all", status: "all", person: null };
-  return ui.dash;
-}
-function dashReport() {
-  const d = dashState();
-  return buildReport({ staff: data.staff, cafe: data.cafe, shifts: data.schedule.shifts, gaps: data.schedule.gaps, entries: data.entries, from: d.from, to: d.to, station: d.station, status: d.status });
-}
-function xlsxHref(purpose) {
-  const d = dashState();
-  const q = new URLSearchParams({ purpose, lang: ui.lang === "en" ? "en" : "zh", from: d.from, to: d.to, station: d.station, status: d.status, t: String(Date.now()) });
-  return `/api/report.xlsx?${q}`;
-}
-function renderDashboard() {
-  const d = dashState();
-  const rep = dashReport();
-  const k = rep.kpis;
-  let h = `<h2 id="h-dashboard" tabindex="-1">${esc(tr("dashH"))}</h2><p class="muted">${esc(tr("dashIntro"))}</p>`;
-  const opt = (v, label, cur) => `<option value="${v}"${v === cur ? " selected" : ""}>${esc(label)}</option>`;
-  h += `<div class="filters" role="group" aria-label="${esc(tr("fStatus"))}">
-    <div><label for="f-from">${esc(tr("fFrom"))}</label><input type="date" id="f-from" value="${d.from}"></div>
-    <div><label for="f-to">${esc(tr("fTo"))}</label><input type="date" id="f-to" value="${d.to}"></div>
-    <div><label for="f-robot">${esc(tr("fRobot"))}</label><select id="f-robot">${opt("all", tr("robotAll"), d.station)}${data.cafe.stations.map((st) => opt(st.id, L(st.name), d.station)).join("")}</select></div>
-    <div><label for="f-status">${esc(tr("fStatus"))}</label><select id="f-status">${["all", "missing", "late", "overcap", "training"].map((s) => opt(s, tr(`st_${s}`), d.status)).join("")}</select></div></div>`;
-  const tile = (label, value, calc) => `<li class="kpi"><span class="kpi-label">${esc(label)}</span><span class="kpi-value">${calcBtn(value, calc)}</span></li>`;
-  const done = rep.rows.reduce((n, r) => n + r.trainingDone, 0);
-  const all = rep.rows.reduce((n, r) => n + r.trainingAll, 0);
-  h += `<ul class="kpis" aria-label="${esc(tr("dashH"))}">
-    ${tile(tr("kHours"), fmtDur(k.totalMinutes), tr("kHoursCalc", { n: k.people, v: fmtDur(k.totalMinutes) }))}
-    ${tile(tr("kPay"), `¥${yuan(k.payFen)}`, tr("kPayCalc", { n: k.people, v: yuan(k.payFen) }))}
-    ${tile(tr("kOver"), tr("kOverVal", { n: k.overPeople }), tr("kOverCalc", { n: k.overPeople, v: fmtDur(k.overMinutes) }))}
-    ${tile(tr("kMissing"), tr("kMissingVal", { n: k.missingOut + k.missedIn }), tr("kMissingCalc", { out: k.missingOut, in: k.missedIn, late: k.late }))}
-    ${tile(tr("kGaps"), tr("kGapsVal", { n: k.gaps }), tr("kGapsCalc", { n: k.gaps, t: fmtDur(k.gapMinutes) }))}
-    ${tile(tr("kTraining"), `${k.trainingPct}%`, tr("kTrainingCalc", { done, all, pct: k.trainingPct }))}</ul>`;
-  h += `<div class="card export"><h3>${esc(tr("exportH"))}</h3><p class="muted">${esc(tr("exportIntro"))}</p><div class="row">
-    <a id="x-pay" class="btnlink" href="${esc(xlsxHref("pay"))}" download>${esc(tr("xPay"))}</a>
-    <a id="x-hours" class="btnlink" href="${esc(xlsxHref("hours"))}" download>${esc(tr("xHours"))}</a>
-    <a id="x-issues" class="btnlink" href="${esc(xlsxHref("issues"))}" download>${esc(tr("xIssues"))}</a></div></div>`;
-  h += `<div class="dash-grid"><div class="dash-table">`;
-  if (!rep.rows.length) h += `<p>${esc(tr("noRows"))}</p>`;
-  else {
-    const cols = ["thName", "thTotal", "thPay", "thShifts", "thLate", "thMissing", "thOver", "thTraining"];
-    h += `<table class="rtable" id="dash-table"><caption>${esc(tr("dashCaption", { from: fmtDate(d.from), to: fmtDate(d.to) }))}</caption><thead><tr>${cols.map((c, i) => `<th scope="col"${i ? ' class="num"' : ""}>${esc(tr(c))}</th>`).join("")}</tr></thead><tbody>`;
-    for (const r of rep.rows) {
-      const s = data.staff.find((x) => x.id === r.staffId);
-      const flag = (n) => (n ? `<strong class="gap">${n}</strong>` : "0");
-      const cells = [esc(fmtDur(r.totalMinutes)), esc(`¥${yuan(r.payFen)}`), esc(String(r.shifts)), flag(r.late), flag(r.missingOut + r.missedIn), r.overMinutes ? `<strong class="gap">${esc(fmtDur(r.overMinutes))}</strong>` : "0", esc(tr("trainingOf", { done: r.trainingDone, all: r.trainingAll }))];
-      h += `<tr class="${d.person === r.staffId ? "me-row" : ""}"><th scope="row"><button type="button" class="person" id="p-${r.staffId}" data-person="${r.staffId}" aria-pressed="${d.person === r.staffId}">${esc(L(s.name))}</button></th>${cells.map((c, i) => `<td class="num" data-label="${esc(tr(cols[i + 1]))}">${c}</td>`).join("")}</tr>`;
-    }
-    h += `</tbody></table>`;
-  }
-  h += `</div><aside class="card drill" id="drill" aria-labelledby="drill-h">${renderDrill(rep)}</aside></div>`;
-  return h;
-}
-function renderDrill(rep) {
-  const d = dashState();
-  const row = rep.rows.find((r) => r.staffId === d.person);
-  if (!row) return `<h3 id="drill-h" tabindex="-1">${esc(tr("drillShifts"))}</h3><p class="muted">${esc(tr("pickPerson"))}</p>`;
-  const s = data.staff.find((x) => x.id === row.staffId);
-  let h = `<h3 id="drill-h" tabindex="-1">${esc(tr("drillH", { name: L(s.name) }))}</h3><h4>${esc(tr("drillShifts"))}</h4><ul class="plain">`;
-  for (const c of row.checks) {
-    const state = c.state === "ok" ? tr("chkOk") : c.state === "late" ? tr("chkLate", { m: c.lateMin }) : c.state === "noRecord" ? tr("chkNoRecord") : tr("chkUpcoming");
-    h += `<li><strong>${esc(`${tr(c.shift.day)} ${fmtDate(c.shift.date)}`)}</strong> ${esc(range(c.shift.start, c.shift.end))} · ${esc(stationName(c.shift.station))} · <span class="${c.state === "late" || c.state === "noRecord" ? "gap" : ""}">${esc(state)}</span></li>`;
-  }
-  if (!row.checks.length) h += `<li>${esc(tr("noShifts"))}</li>`;
-  h += `</ul><h4>${esc(tr("drillRecords"))}</h4><ul class="plain">`;
-  for (const e of row.entries) {
-    const what = e.kind === "shift" ? tr("recShift") : tr("recTraining", { module: moduleName(e.moduleId) });
-    const when = e.end ? `${range(fmtClock(Date.parse(e.start)), fmtClock(Date.parse(e.end)))}${tr("comma")}${fmtDur(Math.round((Date.parse(e.end) - Date.parse(e.start)) / 60000))}` : `${fmtClock(Date.parse(e.start))}${tr("comma")}${tr("chkOpen")}`;
-    h += `<li><strong>${esc(fmtDate(shanghaiDate(Date.parse(e.start))))}</strong> ${esc(what)}${esc(tr("colon"))}${esc(when)}</li>`;
-  }
-  if (!row.entries.length) h += `<li>${esc(tr("noRecords"))}</li>`;
-  return `${h}</ul>`;
-}
-
-// ---------- guided tour (rule 12): one step at a time, on the sample data; skippable; "Show me how" replays it ----------
-const TOUR = [
-  { target: "#me", tab: null, me: "s01" },
-  { target: "#tab-shifts", tab: "shifts" },
-  { target: "#btn-clock-in", tab: "clock" },
-  { target: "#tab-pay", tab: "pay" },
-  { target: "#tab-dashboard", tab: "dashboard" },
-  { target: "#x-pay", tab: "dashboard" },
-];
-let tourAt = -1;
-function highlightTour() {
-  document.querySelectorAll(".tour-target").forEach((el) => el.classList.remove("tour-target"));
-  const step = TOUR[tourAt];
-  const el = step && document.querySelector(step.target);
-  if (el) { el.classList.add("tour-target"); el.scrollIntoView({ block: "center", behavior: "instant" }); }
-}
-function showTour(i) {
-  tourAt = i;
-  const step = TOUR[i];
-  if (step.me && ui.me !== step.me) { ui.me = step.me; store.set("me", ui.me); }
-  if (step.tab) ui.tab = step.tab;
-  render();
-  $("tour").hidden = false;
-  $("tour-step").textContent = tr("tourOf", { i: i + 1, n: TOUR.length });
-  $("tour-title").textContent = tr(`tour${i + 1}T`);
-  $("tour-body").textContent = tr(`tour${i + 1}B`);
-  $("tour-back").hidden = i === 0;
-  $("tour-next").textContent = tr(i === TOUR.length - 1 ? "tourDone" : "tourNext");
-  highlightTour();
-  $("tour-next").focus();
-}
-function endTour() {
-  if (tourAt < 0) return;
-  tourAt = -1;
-  $("tour").hidden = true;
-  document.querySelectorAll(".tour-target").forEach((el) => el.classList.remove("tour-target"));
-  store.set("toured", "1");
-  $("tour-btn").focus();
-}
-
-function coverageText() {
-  const need = data.neededMinutesPerDay * data.cafe.days.length;
-  const done = data.schedule.shifts.reduce((n, x) => n + x.minutes, 0);
-  const gapMin = data.schedule.gaps.reduce((n, g) => n + toMin(g.end) - toMin(g.start), 0);
-  return tr("coverage", { pct: ((done / need) * 100).toFixed(1), done: fmtDur(done), need: fmtDur(need), perDay: fmtDur(data.neededMinutesPerDay), gaps: data.schedule.gaps.length, gapTime: fmtDur(gapMin) });
-}
-
-function renderAssumptions() {
-  const fill = (s) => s.replace(/\{(\w+)\}/g, (_, k) => ({ base: PP().baseRate, per: PP().perStation, bonus: PP().mentorBonus, perDay: fmtDur(data.neededMinutesPerDay), week: fmtDur(data.neededMinutesPerDay * data.cafe.days.length) })[k] ?? `{${k}}`);
-  let h = `<h2 id="h-assumptions" tabindex="-1">${esc(tr("assumpH"))}</h2><p>${esc(tr("assumpIntro"))}</p><ul class="plain">`;
-  for (const a of ASSUMPTIONS[ui.lang]) h += `<li><span class="badge todo">${esc(a.tag)}</span> <strong>${esc(a.title)}</strong>${esc(tr("colon"))}${esc(fill(a.body))}</li>`;
-  return `${h}</ul>`;
-}
-
-function renderSop() {
-  const s = SOP[ui.lang];
-  let h = `<h2 id="h-sop" tabindex="-1">${esc(tr("sopH"))}</h2><p>${esc(s.intro)}</p>`;
-  for (const ph of s.phases) {
-    h += `<div class="card"><h3>${esc(ph.name)}</h3><dl class="sop">`;
-    for (const k of ["when", "steps", "cafe", "us", "staff", "deliver", "check"]) h += `<dt>${esc(s.labels[k])}</dt><dd>${esc(ph[k])}</dd>`;
-    h += `</dl></div>`;
-  }
-  return h;
-}
-
-// ---------- announcements ----------
-function announce(msg, isError = false) {
-  const target = isError ? $("alert") : $("status");
-  (isError ? $("status") : $("alert")).textContent = "";
-  target.textContent = "";
-  // Clear, then set on the next tick, so the same message is read again when it repeats.
-  setTimeout(() => { target.textContent = msg; }, 60);
-  if (ui.speak && "speechSynthesis" in window) {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(msg);
-    u.lang = ui.lang === "zh" ? "zh-CN" : "en-US";
-    speechSynthesis.speak(u);
-  }
-}
-
-// ---------- actions ----------
-let busy = false;
-async function post(path, body) {
-  if (busy) return null;
-  busy = true;
-  try { return await api(path, body); } finally { busy = false; }
-}
-let lastJson = "";
-async function api(path, body) {
-  try {
-    const r = await fetch(path, { method: body ? "POST" : "GET", headers: { "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    const headers = { "content-type": "application/json" };
+    if (app.pin) headers["x-admin-pin"] = app.pin;
+    const r = await fetch(path, { method: "POST", headers, body: JSON.stringify(body ?? {}), signal: ctrl.signal });
     const j = await r.json();
-    if (!body && j.staff) lastJson = JSON.stringify(j);
+    if (j.data) app.data = j.data;
     return j;
-  } catch {
-    return { ok: false, code: "network" };
+  } catch (e) {
+    return { ok: false, code: e.name === "AbortError" ? "timeout" : "offline" };
+  } finally {
+    clearTimeout(timer);
   }
 }
-// Any code without its own message falls back to the general server message, so no raw code ever shows.
-const errText = (code) => (code === "network" ? tr("network") : t(ui.lang, `err_${code}`) !== `err_${code}` ? tr(`err_${code}`) : tr("err_server_error"));
+async function loadData() {
+  const r = await fetch("/api/bootstrap", { cache: "no-store" });
+  app.data = await r.json();
+}
+const errText = (res) => {
+  if (res.code === "timeout") return t("sttTimeout");
+  const vars = { part: res.part ? t(`part_${res.part}`) : "", date: res.date ? fmtDate(res.date) : "", rules: (res.rules ?? []).map((r) => t(`rule_${r}`)).join("、") };
+  return DICT[app.lang][`err_${res.code}`] ? t(`err_${res.code}`, vars) : t("err_server_error");
+};
 
-async function clock(action) {
-  const j = await post("/api/clock", { staffId: ui.me, action });
-  if (!j) return null;
-  if (j.data) { data = j.data; lastJson = JSON.stringify(j.data); render(); }
-  if (!j.ok && j.code === "network") refreshSoon();
-  if (!j.ok) return { msg: errText(j.code), error: true };
-  const e = j.entry;
-  if (action === "in") {
-    const t0 = Date.parse(e.start);
-    const scheduled = myShifts().some((x) => at(x, "start") - 15 * 60000 <= t0 && t0 < at(x, "end"));
-    return { msg: tr("clockedIn", { time: fmtClock(t0) }) + (scheduled ? "" : ` ${tr("offSchedule")}`) };
-  }
-  return { msg: tr("clockedOut", { time: fmtClock(Date.parse(e.end)), dur: fmtDur(Math.round((Date.parse(e.end) - Date.parse(e.start)) / 60000)) }) };
+function applyChrome() {
+  document.documentElement.lang = app.lang === "en" ? "en" : "zh-CN";
+  document.title = t("pageTitle");
+  for (const el of document.querySelectorAll("[data-t]")) el.textContent = t(el.dataset.t);
+  for (const el of document.querySelectorAll("[data-t-label]")) el.setAttribute("aria-label", t(el.dataset.tLabel));
+  for (const el of document.querySelectorAll("[data-t-ph]")) el.placeholder = t(el.dataset.tPh);
+  for (const el of document.querySelectorAll("[data-t-label][title]")) el.title = t(el.dataset.tLabel);
+  const lb = $("#lang-btn");
+  lb.textContent = t("langBtn");
+  lb.lang = app.lang === "en" ? "zh-CN" : "en";
+  $("#switch-btn").hidden = !app.role;
+  const g = $("#guide-link");
+  g.hidden = !app.role;
+  g.href = `/guide/${app.role === "admin" ? "店长" : "员工"}${app.lang === "en" ? "?lang=en" : ""}`;
+  $("#foot-guide").href = `/guide/员工${app.lang === "en" ? "?lang=en" : ""}`;
+  $("#proofs-link").href = `/proofs.html${app.lang === "en" ? "?lang=en" : ""}`;
+  const who = $("#who");
+  const me = app.role === "staff" ? app.data?.staff.find((x) => x.id === app.staffId) : null;
+  who.hidden = !app.role;
+  $("#assist-btn").hidden = app.role !== "admin";
+  if (app.role !== "admin" && !$("#assist").hidden) { $("#assist").hidden = true; document.body.classList.remove("assist-open"); }
+  who.textContent = app.role === "admin" ? t("roleAdmin") : me ? `${t("roleStaff")} · ${me.name[app.lang]}` : "";
+  document.body.dataset.screen = app.role ?? "entry";
 }
 
-async function training(moduleId, action) {
-  const j = await post("/api/training", { staffId: ui.me, moduleId, action });
-  if (!j) return null;
-  if (j.data) { data = j.data; lastJson = JSON.stringify(j.data); render(); }
-  if (!j.ok) return { msg: errText(j.code), error: true };
-  if (action === "start") return { msg: tr("started", { module: moduleName(moduleId) }) };
-  return { msg: tr("finished", { module: moduleName(moduleId), dur: fmtDur(Math.round((Date.parse(j.entry.end) - Date.parse(j.entry.start)) / 60000)) }) };
+function render() {
+  applyChrome();
+  scrollTo(0, 0);
+  if (app.role === "staff" && app.data.staff.some((s) => s.id === app.staffId)) return renderStaff();
+  if (app.role === "admin" && app.pin) return renderAdmin();
+  app.role = null;
+  return renderEntry(app.step);
 }
 
-function selectTab(id, focus) {
-  ui.tab = id;
+function enterStaff(id) {
+  app.role = "staff";
+  app.lastRole = "staff";
+  app.staffId = id;
+  app.step = null;
+  persist();
   render();
-  if (focus === "tab") $(`tab-${id}`).focus();
-  if (focus === "heading") $(`h-${id}`)?.focus();
+  $("#hello")?.focus();
 }
-function setLarge(on) { ui.large = on; store.set("large", on ? "1" : "0"); render(); }
-function setLang(l) { ui.lang = l; store.set("lang", l); render(); if (tourAt >= 0) showTour(tourAt); }
 
-async function doAction(action) {
-  switch (action) {
-    case "myShifts": selectTab("shifts", "heading"); return { msg: `${nextShiftText()} ${totalText()}` };
-    case "nextShift": return { msg: nextShiftText() };
-    case "clockIn": return clock("in");
-    case "clockOut": return clock("out");
-    case "training": selectTab("training", "heading"); return { msg: trainingText() };
-    case "pay": selectTab("pay", "heading"); return { msg: myPayText() };
-    case "fullSchedule": selectTab("schedule", "heading"); return { msg: checkText() };
-    case "largeText": setLarge(true); return { msg: tr("largeOn") };
-    case "normalText": setLarge(false); return { msg: tr("largeOff") };
-    case "english": setLang("en"); return { msg: tr("langSwitched") };
-    case "chinese": setLang("zh"); return { msg: tr("langSwitched") };
-    case "help": return { msg: tr("help") };
+function goStep(step) {
+  app.step = step;
+  render();
+  (step === "admin" ? $("#pin") : $("#entry-h"))?.focus();
+}
+
+function lastShortcut() {
+  const me = app.data.staff.find((s) => s.id === app.staffId);
+  if (app.lastRole === "staff" && me) return `<button type="button" id="continue-btn" class="link-btn">${esc(t("continueLast", { who: `${t("roleStaff")} · ${me.name[app.lang]}` }))} →</button>`;
+  if (app.lastRole === "admin" && app.pin) return `<button type="button" id="continue-btn" class="link-btn">${esc(t("continueLast", { who: t("roleAdmin") }))} →</button>`;
+  return "";
+}
+
+function previewStaff() {
+  const d = app.data;
+  const next = d.shifts.find((x) => x.date > d.now.date);
+  const who = next ? d.staff.find((s) => s.id === next.staffId) : null;
+  return `<div class="pv pv-staff" aria-hidden="true">
+    <div class="pv-meta"><span>${t("pvNext")}</span><span>${who ? esc(who.name[app.lang]) : ""}</span></div>
+    <p class="pv-big">${next ? `${esc(fmtDate(next.date))} <span class="mono">${next.start}–${next.end}</span>` : ""}</p>
+    <p class="pv-say"><span class="pv-type" data-text="${esc(t("pvSay"))}">${esc(t("pvSay"))}</span></p>
+    <p class="pv-meta pv-sent"><span>${t("pvSent")}</span></p>
+  </div>`;
+}
+
+function previewAdmin() {
+  const d = app.data;
+  const w = d.weeks[1] ?? d.weeks[0];
+  const days = Object.values(w.dates);
+  const stations = d.cafe.stations.map((s) => s.id);
+  const cell = (st, date) => (w.gaps.some((g) => g.station === st && g.date === date) ? "gap" : d.shifts.some((x) => x.station === st && x.date === date) ? "on" : "off");
+  const n = d.requests.filter((r) => r.status === "pending").length;
+  return `<div class="pv pv-admin" aria-hidden="true">
+    <div class="pv-meta"><span>${t("pvWeekNext")}</span><span>${t("pvGaps", { n: `<span class="mono">${w.gaps.length}</span>` })}${n ? ` · ${t("pvPending", { n: `<span class="mono">${n}</span>` })}` : ""}</span></div>
+    <div class="pv-grid" style="--cols:${days.length}">${stations.map((st) => days.map((date) => `<span class="c-${cell(st, date)}"></span>`).join("")).join("")}</div>
+  </div>`;
+}
+
+function proofs() {
+  const d = app.data;
+  const w = d.weeks[1] ?? d.weeks[0];
+  const shifts = d.shifts.filter((x) => x.date >= w.dates.mon && x.date <= w.dates.sun).length;
+  return [
+    [String(shifts), t("proof1")],
+    [String(d.staff.length), t("proof2")],
+    [`${Math.round(d.cafe.legalWeeklyMaxMinutes / 60)}h`, t("proof3")],
+  ];
+}
+
+function typePreview() {
+  const el = $(".pv-type");
+  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const text = el.dataset.text;
+  const sent = $(".pv-sent");
+  sent.classList.add("wait");
+  let i = 0;
+  el.textContent = "";
+  const timer = setInterval(() => {
+    if (!el.isConnected) return clearInterval(timer);
+    el.textContent = text.slice(0, ++i);
+    if (i >= text.length) { clearInterval(timer); sent.classList.remove("wait"); }
+  }, 70);
+}
+
+function renderEntry(step) {
+  if (step === "staff") {
+    main.innerHTML = `
+    <section class="entry" aria-labelledby="entry-h">
+      <button type="button" class="link-btn back-btn" id="back-btn">← ${t("back")}</button>
+      <h1 id="entry-h" tabindex="-1">${t("pickMe")}</h1>
+      <ul class="names card" aria-labelledby="entry-h">
+        ${app.data.staff.map((s) => `<li><button type="button" class="name-btn" data-staff="${s.id}"><span class="avatar" aria-hidden="true">${esc(s.name.zh.slice(-2, -1) || s.name.zh[0])}</span>${esc(s.name[app.lang])}</button></li>`).join("")}
+      </ul>
+    </section>`;
+    $("#back-btn").addEventListener("click", () => goStep(null));
+    for (const b of main.querySelectorAll("[data-staff]")) b.addEventListener("click", () => enterStaff(b.dataset.staff));
+    return;
   }
-  return { msg: tr("help") };
-}
-
-// Confirm step for a clock action the model suggested ("要上班打卡吗？ [确认] [取消]").
-let pending = null;
-function askConfirm(action, heard = "") {
-  pending = action;
-  $("confirm-text").textContent = tr(action === "clockIn" ? "confirmIn" : "confirmOut");
-  $("confirm").hidden = false;
-  announce(heard + tr(action === "clockIn" ? "confirmIn" : "confirmOut"));
-  $("confirm-yes").focus();
-}
-function closeConfirm() { pending = null; $("confirm").hidden = true; }
-
-// While the model reads a command: say so in the result region (busy) and hold the Go button.
-let thinkingNow = false;
-let busyKey = "thinking";
-function thinking(on, key = "thinking") {
-  thinkingNow = on;
-  const st = $("status");
-  st.setAttribute("aria-busy", String(on));
-  $("cmd-go").setAttribute("aria-disabled", String(on));
-  if (on) { busyKey = key; $("alert").textContent = ""; st.textContent = tr(key); } else if (st.textContent === tr(busyKey)) st.textContent = "";
-}
-
-async function run(text, source) {
-  const said = String(text ?? "").trim().replace(/[。.!！?？]+$/u, "");
-  if (!said) {
-    if (source === "voice") return announce(tr("voiceNoSpeech"), true);
-    $("cmd").focus();
-    return announce(tr("emptyCmd"), true);
-  }
-  const shown = [...said].length > 40 ? `${[...said].slice(0, 40).join("")}…` : said;
-  const heard = source === "voice" ? `${tr("heard", { text: shown })} ` : "";
-  // Fixed phrases first (exact, instant). Only when none matches is the sentence read by the language model.
-  let action = parseCommand(said);
-  let reply = "";
-  if (!action) {
-    thinking(true);
-    const ai = await api("/api/intent", { text: said.slice(0, 300), staffId: ui.me, lang: ui.lang, tab: ui.tab }).finally(() => thinking(false));
-    action = ai?.ok && ai.action !== "none" ? ai.action : null;
-    reply = ai?.ok && typeof ai.reply === "string" ? ai.reply : "";
-    // The model alone never clocks anyone in or out: ask first.
-    if (action === "clockIn" || action === "clockOut") return askConfirm(action, heard);
-  }
-  if (!action) return reply ? announce(heard + reply) : announce(heard + tr("unknownCmd", { text: shown }), true);
-  const r = await doAction(action);
-  if (!r) return; // the same action is already on its way
-  // One message, never two: the model's reply when it has one, else the page's own message. Actions that change
-  // something (and the help list) always show the real result.
-  const own = ["clockIn", "clockOut", "largeText", "normalText", "english", "chinese", "help"].includes(action);
-  announce(heard + (reply && !own && !r.error ? reply : r.msg), !!r.error);
-}
-
-// ---------- voice: record in the browser, transcribe on our own server (open-source Whisper) ----------
-const CAN_RECORD = !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
-let audio = null;
-function earcon() {
-  try {
-    const ctx = (audio ??= new AudioContext());
-    const o = ctx.createOscillator();
-    const g = ctx.createGain();
-    o.frequency.value = 880;
-    g.gain.value = 0.08;
-    o.connect(g).connect(ctx.destination);
-    o.start();
-    o.stop(ctx.currentTime + 0.15);
-  } catch { /* no audio */ }
-}
-function handleSpeech(alternatives) {
-  const pick = alternatives.find((a) => parseCommand(a)) ?? alternatives[0] ?? "";
-  return run(pick, "voice");
-}
-let recorder = null;
-let stopTimer = null;
-function voiceFailed(key) { announce(tr(key), true); $("cmd").focus(); }
-async function toggleVoice() {
-  if (recorder?.state === "recording") { recorder.stop(); return; }
-  if (!CAN_RECORD) return voiceFailed("voiceUnsupported");
-  let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { return voiceFailed("voiceDenied"); }
-  const type = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"].find((t) => window.MediaRecorder.isTypeSupported?.(t)) ?? "";
-  try { recorder = new MediaRecorder(stream, type ? { mimeType: type } : undefined); } catch { stream.getTracks().forEach((t) => t.stop()); return voiceFailed("voiceUnsupported"); }
-  const chunks = [];
-  recorder.ondataavailable = (e) => { if (e.data?.size) chunks.push(e.data); };
-  recorder.onstop = async () => {
-    clearTimeout(stopTimer);
-    stream.getTracks().forEach((t) => t.stop());
-    listening = false;
-    updateMic();
-    thinking(false);
-    await sendClip(new Blob(chunks, { type: recorder.mimeType || type || "audio/webm" }));
-  };
-  recorder.start();
-  listening = true;
-  updateMic();
-  thinking(true, "listening");
-  earcon(); // a short tone, not a spoken message, so the screen reader is not picked up by the microphone
-  stopTimer = setTimeout(() => { if (recorder?.state === "recording") recorder.stop(); }, 10_000); // 10 s at most (the speech server reads a 10-second window)
-}
-async function sendClip(blob) {
-  if (!blob.size) return voiceFailed("voiceNoSpeech");
-  if (blob.size > 2 * 1024 * 1024) return voiceFailed("err_too_big");
-  thinking(true, "transcribing");
-  let j;
-  try {
-    const r = await fetch("/api/stt", { method: "POST", headers: { "content-type": blob.type || "application/octet-stream" }, body: blob, signal: AbortSignal.timeout(30_000) });
-    j = await r.json();
-  } catch { j = { ok: false, code: "stt_failed" }; }
-  thinking(false);
-  if (!j.ok) return voiceFailed(j.code === "too_big" ? "err_too_big" : j.code === "busy" ? "err_busy" : "voiceNetwork");
-  if (!String(j.text ?? "").trim()) return voiceFailed("voiceNoSpeech");
-  return handleSpeech([j.text]);
-}
-// Test hook: drives the exact path a real recognition result takes.
-window.__cafe34 = { simulateSpeech: (text) => handleSpeech([text]), parseCommand };
-
-// ---------- events ----------
-function wire() {
-  $("lang-btn").addEventListener("click", (e) => {
-    if (e.detail > 1) return; setLang(ui.lang === "zh" ? "en" : "zh"); announce(tr("langSwitched")); });
-  $("large-btn").addEventListener("click", (e) => {
-    if (e.detail > 1) return; setLarge(!ui.large); announce(tr(ui.large ? "largeOn" : "largeOff")); });
-  $("speak-box").addEventListener("change", (e) => { ui.speak = e.target.checked; store.set("speak", ui.speak ? "1" : "0"); });
-  $("me").addEventListener("change", (e) => { ui.me = e.target.value; store.set("me", ui.me); render(); announce(tr("nowShowing", { name: L(meStaff().name) })); });
-  $("mic-btn").addEventListener("click", (e) => { if (e.detail <= 1) toggleVoice(); });
-  $("cmd-go").addEventListener("click", (e) => { if (e.detail > 1) e.preventDefault(); });
-  $("confirm-yes").addEventListener("click", async (e) => {
-    if (e.detail > 1 || !pending) return;
-    const action = pending;
-    closeConfirm();
-    const r = await doAction(action);
-    if (r) announce(r.msg, !!r.error);
-  });
-  $("confirm-no").addEventListener("click", (e) => { if (e.detail > 1) return; closeConfirm(); announce(tr("cancelled")); $("cmd").focus(); });
-  $("chips").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (c && e.detail <= 1) run(c.textContent, "typed"); });
-  // Shared "how it's calculated" dialog. Native <dialog>: Esc closes it; focus goes back to the number.
-  const dlg = $("calc-dlg");
-  let opener = null;
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-calc]");
-    if (!b || dlg.open) return;
-    opener = b;
-    $("calc-text").textContent = b.dataset.calc;
-    dlg.showModal();
-    $("calc-close").focus();
-  });
-  $("calc-close").addEventListener("click", () => dlg.close());
-  dlg.addEventListener("close", () => { $("calc-text").textContent = ""; if (opener?.isConnected) opener.focus(); opener = null; });
-  // Skip links: move focus to the target, not only the scroll position.
-  document.querySelectorAll("a.skip").forEach((a) => a.addEventListener("click", (e) => {
-    const target = $(a.getAttribute("href").slice(1));
-    if (!target) return;
-    e.preventDefault();
-    target.focus();
-    target.scrollIntoView({ block: "start" });
-  }));
-  $("cmd-form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (thinkingNow) return; // Go is held while the last command is being read
-    const input = $("cmd");
-    const text = input.value;
-    await run(text, "typed");
-    if (parseCommand(text)) input.value = "";
-  });
-
-  const tabs = $("tabs");
-  tabs.addEventListener("click", (e) => {
-    const b = e.target.closest("[role=tab]");
-    if (b) selectTab(b.id.slice(4), "tab");
-  });
-  tabs.addEventListener("keydown", (e) => {
-    const i = TABS.indexOf(ui.tab);
-    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: TABS.length - 1 }[e.key];
-    if (next === undefined) return;
-    e.preventDefault();
-    selectTab(TABS[(next + TABS.length) % TABS.length], "tab");
-  });
-
-  $("main").addEventListener("click", async (e) => {
-    const b = e.target.closest("button");
-    if (!b || e.detail > 1) return;
-    let r = null;
-    if (b.id === "btn-clock-in") r = await clock("in");
-    else if (b.id === "btn-clock-out") r = await clock("out");
-    else if (b.dataset.module) r = await training(b.dataset.module, b.dataset.action);
-    else if (b.dataset.person) {
-      dashState().person = b.dataset.person;
+  if (step === "admin") {
+    main.innerHTML = `
+    <section class="entry entry-narrow" aria-labelledby="entry-h">
+      <button type="button" class="link-btn back-btn" id="back-btn">← ${t("back")}</button>
+      <h1 id="entry-h" tabindex="-1">${t("entryAdmin")}</h1>
+      <form id="pin-form" class="card stack">
+        <label for="pin" class="label">${t("pinLabel")}</label>
+        <input id="pin" inputmode="numeric" autocomplete="off" maxlength="8" aria-describedby="pin-hint pin-err">
+        <p id="pin-hint" class="muted small">${t("pinHint")}</p>
+        <p id="pin-err" class="error" role="alert"></p>
+        <button type="submit" class="primary big">${t("pinGo")}</button>
+      </form>
+    </section>`;
+    $("#back-btn").addEventListener("click", () => goStep(null));
+    $("#pin-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      app.pin = $("#pin").value.trim();
+      const r = await api("/api/admin/login", {});
+      if (!r.ok) { app.pin = null; $("#pin-err").textContent = errText(r); $("#pin").focus(); return; }
+      try { sessionStorage.setItem(`${STORE}-pin`, app.pin); } catch {}
+      app.role = "admin";
+      app.lastRole = "admin";
+      app.step = null;
+      persist();
       render();
-      $("drill-h")?.focus();
-      return;
-    }
-    else if (b.id === "btn-rebuild") {
-      const j = await post("/api/schedule/rebuild", optValues());
-      if (j?.ok) ui.optDraft = null;
-      if (!j) return;
-      if (j.data) { data = j.data; lastJson = JSON.stringify(j.data); render(); }
-      r = j.ok ? { msg: tr("rebuilt", { n: data.schedule.shifts.length, gaps: data.schedule.gaps.length }) } : { msg: errText(j.code), error: true };
-    }
-    if (r) announce(r.msg, !!r.error);
-  });
-
-  // Schedule options and dashboard filters: remember the choice, redraw (focus stays on the control).
-  $("main").addEventListener("change", (e) => {
-    const el = e.target;
-    const id = el.id;
-    if (id === "opt-peak") ui.optDraft = { ...ui.optDraft, peakRobot: el.checked };
-    else if (id === "opt-daily") ui.optDraft = { ...ui.optDraft, maxDailyHours: Number(el.value) };
-    else if (id === "opt-min") ui.optDraft = { ...ui.optDraft, minShiftHours: Number(el.value) };
-    else if (id === "opt-max") ui.optDraft = { ...ui.optDraft, maxShiftHours: Number(el.value) };
-    else if (id === "f-from" && el.value) dashState().from = el.value;
-    else if (id === "f-to" && el.value) dashState().to = el.value;
-    else if (id === "f-robot") dashState().station = el.value;
-    else if (id === "f-status") dashState().status = el.value;
-    else return;
-    render();
-  });
-  $("main").addEventListener("toggle", (e) => { if (e.target.id === "opt-more") ui.optMore = e.target.open; }, true);
-  $("tour-btn").addEventListener("click", (e) => { if (e.detail <= 1) showTour(0); });
-  $("tour-next").addEventListener("click", (e) => { if (e.detail > 1) return; if (tourAt >= TOUR.length - 1) endTour(); else showTour(tourAt + 1); });
-  $("tour-back").addEventListener("click", (e) => { if (e.detail <= 1 && tourAt > 0) showTour(tourAt - 1); });
-  $("tour-skip").addEventListener("click", endTour);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && tourAt >= 0 && !$("calc-dlg").open) endTour(); });
-
-  // Keep "worked so far" current without re-rendering the page under a screen reader.
-  setInterval(() => { const el = $("clock-status"); if (el && data) el.textContent = statusText(); }, 30_000);
-  // Pick up changes made elsewhere (another tab, a lost response): re-render only when the data really changed.
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
-  window.addEventListener("focus", refresh);
-  window.addEventListener("online", refresh);
-  setInterval(refresh, 10_000);
-}
-
-async function refresh() {
-  if (busy || !data || $("calc-dlg").open) return;
-  const before = lastJson;
-  const j = await api("/api/bootstrap");
-  if (j.staff && lastJson !== before) { data = j; render(); }
-}
-function refreshSoon() { setTimeout(refresh, 1500); }
-
-async function start() {
-  let j = await api("/api/bootstrap");
-  // No connection on first load: say so and keep retrying, so the page never stays empty.
-  while (!j.staff) {
-    announce(tr("reconnecting"), true);
-    await new Promise((ok) => setTimeout(ok, 3000));
-    j = await api("/api/bootstrap");
+      $("#admin-h")?.focus();
+    });
+    return;
   }
-  $("alert").textContent = "";
-  data = j;
-  if (!data.staff.some((s) => s.id === ui.me)) ui.me = data.staff[0].id;
-  wire();
-  render();
-  // First visit with no settings in the address: start the guided tour (sample data is already loaded).
-  if ((FIRST_VISIT_PLAIN && store.get("toured") !== "1") || params.get("tour") === "1") showTour(0);
+  main.innerHTML = `
+    <section class="landing" aria-labelledby="entry-h">
+      <header class="hero reveal">
+        <p class="kicker">${t("brand")}</p>
+        <h1 id="entry-h" tabindex="-1"><span class="h1-part">${t("heroA")}</span><span class="h1-part">${t("heroB")}</span></h1>
+        <p class="lede">${t("entryPitch")}</p>
+        ${lastShortcut()}
+      </header>
+      <div class="roles">
+        <section class="role-card reveal" aria-labelledby="e-staff">
+          ${previewStaff()}
+          <div class="role-body">
+            <h2 id="e-staff">${t("entryStaff")}</h2>
+            <p class="muted">${t("entryStaffHint")}</p>
+            <button type="button" id="go-staff" class="primary big">${t("entryStaffGo")}</button>
+          </div>
+        </section>
+        <section class="role-card reveal" aria-labelledby="e-admin">
+          ${previewAdmin()}
+          <div class="role-body">
+            <h2 id="e-admin">${t("entryAdmin")}</h2>
+            <p class="muted">${t("entryAdminHint")}</p>
+            <button type="button" id="go-admin" class="primary big">${t("entryAdminGo")}</button>
+          </div>
+        </section>
+      </div>
+      <dl class="proofs reveal">${proofs().map(([n, txt]) => `<div><dt class="mono">${esc(n)}</dt><dd>${esc(txt)}</dd></div>`).join("")}</dl>
+      <ol class="steps reveal" aria-label="${esc(t("stepsLabel"))}">${[1, 2, 3].map((i) => `<li><span class="mono">0${i}</span><span>${t(`step${i}`)}</span></li>`).join("")}</ol>
+    </section>`;
+  typePreview();
+  $("#go-staff").addEventListener("click", () => goStep("staff"));
+  $("#go-admin").addEventListener("click", () => goStep("admin"));
+  $("#continue-btn")?.addEventListener("click", () => {
+    if (app.lastRole === "staff") return enterStaff(app.staffId);
+    app.role = "admin";
+    render();
+    $("#admin-h")?.focus();
+  });
 }
-const FIRST_VISIT_PLAIN = location.search === "";
-start();
+
+function myView() {
+  const d = app.data;
+  const me = d.staff.find((s) => s.id === app.staffId);
+  const mine = d.shifts.filter((x) => x.staffId === me.id);
+  const upcoming = mine.filter((x) => !isOver(x));
+  const open = d.entries.find((e) => e.staffId === me.id && !e.end && e.kind === "shift");
+  const thisWeek = d.weeks[0];
+  const weekEntries = d.entries.filter((e) => e.staffId === me.id && dateOf(e.start) >= thisWeek.dates.mon && dateOf(e.start) <= thisWeek.dates.sun);
+  const monthEntries = d.entries.filter((e) => e.staffId === me.id && dateOf(e.start).slice(0, 7) === d.now.date.slice(0, 7));
+  const sumMin = (list) => list.reduce((n, e) => n + minutesOf(e), 0);
+  const plannedMin = (w) => mine.filter(inWeek(w)).reduce((n, x) => n + x.minutes, 0);
+  return { me, mine, upcoming, open, weekMin: sumMin(weekEntries), monthMin: sumMin(monthEntries), plannedMin };
+}
+
+function renderStaff() {
+  const d = app.data;
+  const v = myView();
+  const { me } = v;
+  const next = v.upcoming[0];
+  const onNow = next && next.date === d.now.date && next.start <= d.now.time;
+  const reqs = d.requests.filter((r) => r.staffId === me.id);
+  const cap = capOf(me);
+  const month = Number(d.now.date.slice(5, 7));
+  main.innerHTML = `
+    <div class="staff-wrap">
+      <h1 id="hello" tabindex="-1">${t("hello", { name: esc(me.name[app.lang]) })}</h1>
+      <section class="card next" aria-labelledby="next-h">
+        <h2 id="next-h" class="label">${onNow ? t("nowOnShift") : t("nextShift")}</h2>
+        <p class="next-time">${next ? `${esc(fmtDate(next.date))} <strong>${next.start}–${next.end}</strong>` : t("noNextShift")}</p>
+        ${next ? `<p class="muted">${station(next.station)}</p>` : ""}
+        <div class="row">
+          <button type="button" id="clock-btn" class="secondary">${v.open ? t("clockOut") : t("clockIn")}</button>
+          ${v.open ? `<span class="muted small">${t("clockedInAt", { time: new Date(v.open.start).toLocaleTimeString("zh-CN", { timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hour12: false }) })}</span>` : ""}
+        </div>
+      </section>
+      <section class="card ask" aria-labelledby="ask-h">
+        <h2 id="ask-h">${t("askH")}</h2>
+        <button type="button" id="mic-btn" class="mic primary" aria-pressed="false">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9h-2Z"/></svg>
+          <span id="mic-label">${t("micStart")}</span>
+        </button>
+        <form id="ask-form" class="ask-form">
+          <label for="ask-input" class="label">${t("typeLabel")}</label>
+          <div class="input-row">
+            <input id="ask-input" type="text" lang="zh-CN" autocomplete="off" maxlength="200" placeholder="${esc(t("typePlaceholder"))}">
+            <button type="submit" class="secondary">${t("send")}</button>
+          </div>
+        </form>
+        <div class="chips" role="group" aria-labelledby="try-label"><span id="try-label" class="muted small">${t("try")}</span>
+          ${["ex1", "ex2", "ex3", "ex4"].map((k) => `<button type="button" class="chip" lang="zh-CN" data-ex="${esc(DICT.zh[k])}">${esc(DICT.zh[k])}</button>`).join("")}
+        </div>
+        <div id="ask-out" class="ask-out" role="status" aria-live="polite"></div>
+        <div id="confirm" class="confirm" hidden>
+          <p id="confirm-text"></p>
+          <div class="row"><button type="button" id="confirm-yes" class="primary">${t("confirm")}</button><button type="button" id="confirm-no" class="secondary">${t("cancel")}</button></div>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="stats-h">
+        <h2 id="stats-h">${t("myStats")}</h2>
+        <dl class="stats">
+          ${stat(t("stPlanned"), `${dur(v.plannedMin(d.weeks[0]))}`, t("stPlannedTip", { cap: dur(cap) }), t("ofCap", { cap: dur(cap) }))}
+          ${stat(t("stWorked"), dur(v.weekMin), t("stWorkedTip"))}
+          ${stat(t("stPayWeek"), `¥${yuan(payFor(v.weekMin, me))}`, t("stPayWeekTip", { rate: me.hourlyRate }))}
+          ${stat(t("stPayMonth"), `¥${yuan(payFor(v.monthMin, me))}`, t("stPayMonthTip", { month, rate: me.hourlyRate }))}
+        </dl>
+      </section>
+      <section class="card" aria-labelledby="req-h">
+        <h2 id="req-h">${t("myRequests")}</h2>
+        ${reqs.length ? `<ul class="req-list">${reqs.map(myRequestItem).join("")}</ul>` : `<p class="muted">${t("noRequests")}</p>`}
+      </section>
+      <section class="card" aria-labelledby="shifts-h">
+        <h2 id="shifts-h">${t("myShifts")}</h2>
+        ${d.weeks.map((w, i) => {
+          const list = v.mine.filter(inWeek(w));
+          return `<h3 class="label">${i ? t("nextWeek") : t("thisWeek")} · ${dur(v.plannedMin(w))}</h3>
+          <ul class="shift-list">${list.length ? list.map((sh) => `<li class="${isOver(sh) ? "past" : ""}${sh.date === d.now.date ? " today" : ""}"><span>${esc(fmtDate(sh.date))}</span><strong>${sh.start}–${sh.end}</strong><span class="muted">${station(sh.station)}</span></li>`).join("") : `<li class="muted">${t("aWeekNone", { week: i ? t("nextWeek") : t("thisWeek") })}</li>`}</ul>`;
+        }).join("")}
+      </section>
+      <section class="card avail" id="avail" aria-labelledby="avail-h">
+        <div class="avail-head"><h2 id="avail-h">${t("availH")}</h2><button type="button" id="avail-edit" class="secondary">${t("availEdit")}</button></div>
+        <p class="avail-sum">${esc(availSummary(me))}</p>
+        <p class="muted small">${t("availHint")}</p>
+      </section>
+    </div>`;
+  wireStaff(me);
+}
+
+let tipSeq = 0;
+const info = (tip) => `<span class="has-tip info" tabindex="0" role="img" aria-label="${esc(tip)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span class="tip" aria-hidden="true">${esc(tip)}</span></span>`;
+const stat = (label, value, tip, extra = "") => {
+  const id = `tip${++tipSeq}`;
+  return `<div class="stat has-tip" tabindex="0" aria-describedby="${id}"><dt>${label}</dt><dd><span class="num">${value}</span> <span class="muted small">${extra}</span><span class="tip" role="tooltip" id="${id}">${esc(tip)}</span></dd></div>`;
+};
+
+function myRequestItem(r) {
+  const status = { pending: t("sPending"), approved: t("sApproved"), rejected: t("sRejected") }[r.status];
+  const outcome = r.status === "approved" && r.kind !== "more" ? (r.replacementId ? t("replacedBy", { name: esc(person(r.replacementId)) }) : t("becameGap")) : "";
+  return `<li class="req">
+    <div><span class="badge ${r.status}">${status}</span> <strong>${esc(requestTitle(r))}</strong></div>
+    <p class="muted small" lang="zh-CN">“${esc(r.note)}”</p>
+    ${outcome ? `<p class="small">${outcome}</p>` : ""}
+    ${r.status === "pending" ? `<button type="button" class="link-btn" data-withdraw="${r.id}">${t("withdraw")}</button>` : ""}
+  </li>`;
+}
+
+function requestTitle(r) {
+  const sh = app.data.shifts.find((x) => shiftKey(x) === r.shiftKeys[0]) ?? parseKey(r.shiftKeys[0]);
+  if (r.kind === "drop") return t("reqDrop", { date: fmtDate(r.date), time: sh ? `${sh.start}${sh.end ? `–${sh.end}` : ""}` : "" });
+  if (r.kind === "leave") return t("reqLeave", { date: fmtDate(r.date), n: r.shiftKeys.length });
+  if (r.kind === "early") return t("reqEarly", { date: fmtDate(r.date), newEnd: r.newEnd });
+  return t("reqMore", { n: r.offers?.length ?? r.count ?? 1 });
+}
+const parseKey = (key) => {
+  if (!key) return null;
+  const [date, st, start] = key.split("|");
+  return { date, station: st, start };
+};
+
+function availSummary(me) {
+  const names = dayNames();
+  const parts = [];
+  DAY_KEYS.forEach((k, i) => {
+    const w = (me.availability[k] ?? [])[0];
+    const win = w ? `${w[0]}–${w[1]}` : null;
+    const last = parts[parts.length - 1];
+    if (win && last && last.win === win && last.to === i - 1) last.to = i;
+    else if (win) parts.push({ from: i, to: i, win });
+  });
+  if (!parts.length) return t("availNone");
+  return parts.map((p) => `${p.from === p.to ? names[p.from] : `${names[p.from]}–${names[p.to]}`} ${p.win}`).join(" · ");
+}
+
+function openAvail(me) {
+  openSheet(t("availH"), `<form id="avail-form">${availEditor(me)}<button type="submit" class="primary">${t("saveAvail")}</button></form>`);
+  const body = $("#sheet-body");
+  for (const fs of body.querySelectorAll(".avail-day")) {
+    const on = $(".av-on", fs);
+    on.addEventListener("change", () => {
+      for (const s of fs.querySelectorAll("select")) s.disabled = !on.checked;
+    });
+  }
+  $("#avail-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const availability = {};
+    for (const fs of body.querySelectorAll(".avail-day")) {
+      if (!$(".av-on", fs).checked) continue;
+      const a = $(".av-from", fs).value;
+      const b = $(".av-to", fs).value;
+      if (toMin(a) < toMin(b)) availability[fs.dataset.day] = [[a, b]];
+    }
+    const r = await api("/api/availability", { staffId: me.id, availability });
+    const msg = !r.ok ? errText(r) : r.conflicts.length ? t("availConflicts", { n: r.conflicts.length }) : t("availSaved");
+    sheet.close();
+    renderStaff();
+    toast(msg, { tone: r.ok ? "ok" : "error" });
+    $("#avail-edit").focus();
+  });
+}
+
+function availEditor(me) {
+  const times = [];
+  for (let m = toMin(app.data.cafe.open); m <= toMin(app.data.cafe.close); m += 30) times.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
+  const opt = (sel) => times.map((x) => `<option${x === sel ? " selected" : ""}>${x}</option>`).join("");
+  return `<div class="avail-grid">${DAY_KEYS.map((k, i) => {
+    const w = (me.availability[k] ?? [])[0];
+    return `<fieldset class="avail-day" data-day="${k}">
+      <legend>${dayNames()[i]}</legend>
+      <label class="check"><input type="checkbox" class="av-on" ${w ? "checked" : ""}> <span>${t("availOn")}</span></label>
+      <label><span class="sr-only">${dayNames()[i]} ${t("availFrom")}</span><select class="av-from" ${w ? "" : "disabled"}>${opt(w?.[0] ?? "07:30")}</select></label>
+      <span aria-hidden="true">–</span>
+      <label><span class="sr-only">${dayNames()[i]} ${t("availTo")}</span><select class="av-to" ${w ? "" : "disabled"}>${opt(w?.[1] ?? "11:30")}</select></label>
+    </fieldset>`;
+  }).join("")}</div>`;
+}
+
+function wireStaff(me) {
+  $("#clock-btn").addEventListener("click", async () => {
+    const v = myView();
+    const r = await api("/api/clock", { staffId: me.id, action: v.open ? "out" : "in" });
+    toast(r.ok ? (v.open ? t("clockOut") : t("clockIn")) : errText(r), { tone: r.ok ? "ok" : "error" });
+    if (r.ok) { renderStaff(); $("#clock-btn").focus(); }
+  });
+  $("#ask-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = $("#ask-input").value.trim();
+    if (text) assist(text);
+  });
+  for (const c of main.querySelectorAll("[data-ex]")) c.addEventListener("click", () => { $("#ask-input").value = c.dataset.ex; assist(c.dataset.ex); });
+  $("#mic-btn").addEventListener("click", toggleMic);
+  $("#confirm-no").addEventListener("click", () => { hideConfirm(); say(t("cancelled")); $("#ask-input").focus(); });
+  $("#confirm-yes").addEventListener("click", confirmPending);
+  for (const b of main.querySelectorAll("[data-withdraw]")) b.addEventListener("click", async () => {
+    const r = await api("/api/requests/cancel", { staffId: me.id, id: b.dataset.withdraw });
+    toast(r.ok ? t("withdrawn") : errText(r), { tone: r.ok ? "ok" : "error" });
+    renderStaff();
+    $("#req-h").focus();
+  });
+  $("#avail-edit").addEventListener("click", () => openAvail(me));
+}
+
+function say(html, { focus = false } = {}) {
+  const out = $("#ask-out");
+  if (!out) return;
+  out.innerHTML = html;
+  if (focus) out.focus();
+}
+function hideConfirm() { $("#confirm").hidden = true; app.pending = null; }
+
+const rec = { mr: null, chunks: [], timer: null, stream: null };
+async function toggleMic() {
+  if (rec.mr) { rec.mr.stop(); return; }
+  hideConfirm();
+  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") { say(esc(t("micUnsupported"))); $("#ask-input").focus(); return; }
+  try {
+    rec.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch {
+    say(esc(t("micDenied")));
+    $("#ask-input").focus();
+    return;
+  }
+  rec.chunks = [];
+  rec.mr = new MediaRecorder(rec.stream);
+  rec.mr.ondataavailable = (e) => e.data.size && rec.chunks.push(e.data);
+  rec.mr.onstop = onRecorded;
+  rec.mr.start();
+  rec.timer = setTimeout(() => rec.mr?.state === "recording" && rec.mr.stop(), MAX_RECORD_MS);
+  setMic(true);
+  say(esc(t("listening")));
+}
+function setMic(on) {
+  const b = $("#mic-btn");
+  if (!b) return;
+  b.setAttribute("aria-pressed", String(on));
+  b.classList.toggle("recording", on);
+  $("#mic-label").textContent = on ? t("micStop") : t("micStart");
+}
+async function onRecorded() {
+  clearTimeout(rec.timer);
+  rec.stream?.getTracks().forEach((x) => x.stop());
+  const blob = new Blob(rec.chunks, { type: rec.mr?.mimeType || "audio/webm" });
+  rec.mr = null;
+  setMic(false);
+  if (blob.size < 800) { say(esc(t("noSpeech"))); return; }
+  say(`<span class="spinner" aria-hidden="true"></span>${esc(t("transcribing"))}`);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), STT_TIMEOUT_MS);
+  try {
+    const r = await fetch("/api/stt", { method: "POST", body: blob, signal: ctrl.signal });
+    const j = await r.json();
+    if (!j.ok) { say(esc(errText(j))); $("#ask-input").focus(); return; }
+    if (!j.text) { say(esc(t("noSpeech"))); return; }
+    $("#ask-input").value = j.text;
+    assist(j.text);
+  } catch (e) {
+    say(esc(e.name === "AbortError" ? t("sttTimeout") : t("sttFailed")));
+    $("#ask-input").focus();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function assist(text) {
+  hideConfirm();
+  const local = parseCommand(text);
+  if (local === "english" || local === "chinese") { app.lang = local === "english" ? "en" : "zh"; persist(); render(); return; }
+  say(`<p class="heard">${esc(t("heard", { text }))}</p><p><span class="spinner" aria-hidden="true"></span>${esc(t("thinking"))}</p>`);
+  const r = await api("/api/assist", { staffId: app.staffId, text }, { timeout: ASSIST_TIMEOUT_MS });
+  const heard = `<p class="heard">${esc(t("heard", { text }))}</p>`;
+  if (!r.ok) { say(`${heard}<p>${esc(r.code === "timeout" ? t("err_server_error") : errText(r))}</p>`); return; }
+  const u = r.understood;
+  if (r.proposal) return showConfirm(heard, proposalText(r.proposal), { kind: "request", text, understood: u });
+  if (u.intent === "clockIn" || u.intent === "clockOut") return showConfirm(heard, t(u.intent === "clockIn" ? "pClockIn" : "pClockOut"), { kind: "clock", action: u.intent === "clockIn" ? "in" : "out" });
+  if (["pay", "next", "week"].includes(u.intent)) return say(`${heard}<p class="answer">${esc(answer(u))}</p>`);
+  say(`${heard}<p>${esc(t("notUnderstood"))}</p>`);
+}
+
+function proposalText(p) {
+  const list = (keys) => keys.map((k) => app.data.shifts.find((x) => shiftKey(x) === k)).filter(Boolean).map(shiftText).join("、");
+  if (p.kind === "drop") return t("pDrop", { shifts: list(p.shiftKeys) });
+  if (p.kind === "leave") return t("pLeave", { date: fmtDate(p.date), n: p.shiftKeys.length, shifts: list(p.shiftKeys) });
+  if (p.kind === "early") {
+    const sh = app.data.shifts.find((x) => shiftKey(x) === p.shiftKeys[0]);
+    return t("pEarly", { date: fmtDate(p.date), start: sh.start, newEnd: p.newEnd });
+  }
+  const shifts = p.offers.map((o) => `${shiftText(o)}${o.fromStaffId ? t("fromColleague", { name: person(o.fromStaffId) }) : ""}`).join("、");
+  const vars = { n: p.offers.length, want: p.count, shifts, used: dur(p.weekMinutes), cap: dur(p.capMinutes) };
+  return p.offers.length < p.count ? t("pMoreFew", vars) : t("pMore", vars);
+}
+
+function answer(u) {
+  const d = app.data;
+  const v = myView();
+  if (u.intent === "pay") {
+    if (u.period === "month") return t("aPayMonth", { month: Number(d.now.date.slice(5, 7)), hours: dur(v.monthMin), rate: v.me.hourlyRate, pay: yuan(payFor(v.monthMin, v.me)) });
+    if (u.period === "nextWeek") return t("aPayNextWeek", { planned: dur(v.plannedMin(d.weeks[1])), plannedPay: yuan(payFor(v.plannedMin(d.weeks[1]), v.me)) });
+    return t("aPayWeek", { hours: dur(v.weekMin), rate: v.me.hourlyRate, pay: yuan(payFor(v.weekMin, v.me)), planned: dur(v.plannedMin(d.weeks[0])), plannedPay: yuan(payFor(v.plannedMin(d.weeks[0]), v.me)) });
+  }
+  if (u.intent === "next") return v.upcoming[0] ? t("aNext", { shift: shiftText(v.upcoming[0]) }) : t("noNextShift");
+  const w = d.weeks[u.period === "nextWeek" ? 1 : 0];
+  const label = u.period === "nextWeek" ? t("nextWeek") : t("thisWeek");
+  const list = v.mine.filter(inWeek(w));
+  return list.length ? t("aWeek", { week: label, n: list.length, hours: dur(v.plannedMin(w)), shifts: list.map(shiftText).join("、") }) : t("aWeekNone", { week: label });
+}
+
+function showConfirm(heard, text, pending) {
+  say(heard);
+  app.pending = pending;
+  $("#confirm-text").textContent = text;
+  $("#confirm").hidden = false;
+  $("#confirm-yes").focus();
+  announce(text);
+}
+
+async function confirmPending() {
+  const p = app.pending;
+  if (!p) return;
+  const btn = $("#confirm-yes");
+  btn.disabled = true;
+  const r = p.kind === "clock"
+    ? await api("/api/clock", { staffId: app.staffId, action: p.action })
+    : await api("/api/requests", { staffId: app.staffId, text: p.text, understood: p.understood });
+  hideConfirm();
+  const msg = r.ok ? (p.kind === "clock" ? t(p.action === "in" ? "clockIn" : "clockOut") : t("submitted")) : errText(r);
+  renderStaff();
+  say(`<p class="answer">${esc(msg)}</p>`);
+  announce(msg);
+  $(r.ok && p.kind === "request" ? "#req-h" : "#ask-input")?.focus();
+}
+
+function weekLabelOf(w) {
+  const i = app.data.weeks.indexOf(w);
+  const md = (x) => `${Number(x.slice(5, 7))}/${Number(x.slice(8))}`;
+  return `${i ? t("nextWeek") : t("thisWeek")} ${md(w.dates.mon)}–${md(w.dates.sun)}`;
+}
+
+function adminWeek() {
+  if (app.weekIdx === null) app.weekIdx = dowOf(app.data.now.date) >= 4 ? 1 : 0;
+  return app.data.weeks[app.weekIdx];
+}
+
+function renderAdmin() {
+  const d = app.data;
+  const w = adminWeek();
+  const shifts = d.shifts.filter(inWeek(w));
+  const need = neededMinutes() * 7;
+  const have = shifts.reduce((n, x) => n + x.minutes, 0);
+  const pending = d.requests.filter((r) => r.status === "pending");
+  const handled = d.requests.filter((r) => r.status !== "pending");
+  const load = (id) => shifts.filter((x) => x.staffId === id).reduce((n, x) => n + x.minutes, 0);
+  const risky = d.staff.filter((s) => load(s.id) >= capOf(s) * RISK_SHARE);
+  const pct = Math.round((w.plannedFen / w.budgetFen) * 100);
+  const weekLabel = (x) => weekLabelOf(x);
+  main.innerHTML = `
+    <div class="admin-wrap">
+      <div class="admin-bar">
+        <h1 id="admin-h" tabindex="-1">${t("adminH")}</h1>
+        <div class="seg" role="group" aria-label="${esc(t("thisWeek"))} / ${esc(t("nextWeek"))}">
+          ${d.weeks.map((x, i) => `<button type="button" class="seg-btn" data-week="${i}" aria-pressed="${i === app.weekIdx}">${weekLabel(x)}</button>`).join("")}
+        </div>
+        <div class="bar-actions">
+          <a class="secondary btn" href="/api/report.xlsx?purpose=pay&lang=${app.lang}&monday=${w.monday}" download>${t("exportPay")}</a>
+          <button type="button" id="autofill" class="primary">${t("autofill")}</button>
+        </div>
+      </div>
+      <dl class="kpis">
+        ${kpi(t("kpiCover"), `${Math.round((have / need) * 100)}%`, t("kpiGaps", { n: w.gaps.length }), t("kpiCoverTip", { have: dur(have), need: dur(need), gaps: w.gaps.length }), w.gaps.length ? "warn" : "")}
+        ${kpi(t("kpiCost"), `¥${yuan(w.plannedFen)}`, t("kpiBudgetOf", { budget: yuan(w.budgetFen), pct }), t("kpiCostTip", { budget: yuan(w.budgetFen) }), pct > 100 ? "bad" : pct >= 95 ? "warn" : "", Math.min(pct, 100))}
+        ${kpi(t("kpiReq"), String(pending.length), pending.length ? pending.slice(0, 2).map((r) => person(r.staffId)).join("、") : t("inboxEmpty"), t("kpiReqTip"), pending.length ? "warn" : "")}
+        ${kpi(t("kpiRisk"), String(risky.length), risky.length ? risky.slice(0, 3).map((s) => s.name[app.lang]).join("、") : t("kpiRiskNone"), t("kpiRiskTip"), risky.length ? "warn" : "")}
+      </dl>
+      <div class="admin-main">
+        <section class="card grid-card" aria-labelledby="grid-h">
+          <div class="card-head"><div class="head-title"><h2 id="grid-h">${t("gridLabel", { week: weekLabel(w) })}</h2>${info(t("dragHint"))}</div><p class="legend" aria-hidden="true">${d.cafe.stations.map((st) => `<span class="lg st-${st.id}">${station(st.id)}</span>`).join("")}<span class="lg gap">${t("gapRow")}</span></p></div>
+          ${scheduleGrid(w, shifts, load)}
+        </section>
+        <section class="card inbox" aria-labelledby="inbox-h">
+          <h2 id="inbox-h">${t("inbox")} <span class="count">${pending.length}</span></h2>
+          ${pending.length ? `<ul class="inbox-list">${pending.map(inboxItem).join("")}</ul>` : `<p class="muted">${t("inboxEmpty")}</p>`}
+          ${handled.length ? `<details class="history"><summary>${t("history", { n: handled.length })}</summary><ul class="inbox-list">${handled.map(inboxItem).join("")}</ul></details>` : ""}
+        </section>
+      </div>
+      ${payroll(d.weeks[0])}
+    </div>`;
+  wireAdmin(w);
+}
+
+const kpi = (label, value, sub, tip, tone = "", bar = null) => {
+  const id = `tip${++tipSeq}`;
+  return `<div class="kpi has-tip ${tone}" tabindex="0" aria-describedby="${id}">
+  <dt>${esc(label)}</dt><dd class="num">${esc(value)}</dd><dd class="muted small">${esc(sub)}${bar === null ? "" : `<span class="meter" aria-hidden="true"><span style="width:${bar}%"></span></span>`}<span class="tip" role="tooltip" id="${id}">${esc(tip)}</span></dd></div>`;
+};
+
+function neededMinutes() {
+  const c = app.data.cafe;
+  return c.stations.reduce((n, st) => n + (st.hours ?? [[c.open, c.close]]).reduce((m, [a, b]) => m + toMin(b) - toMin(a), 0), 0);
+}
+
+function scheduleGrid(w, shifts, load) {
+  const d = app.data;
+  const dates = DAY_KEYS.map((k) => w.dates[k]);
+  const block = (sh) => `<button type="button" class="blk st-${sh.station}${isOver(sh) ? " past" : ""}" draggable="${!isOver(sh)}" data-key="${esc(shiftKey(sh))}" data-staff="${sh.staffId}" aria-label="${esc(`${person(sh.staffId)} ${shiftText(sh)}`)}" title="${esc(`${person(sh.staffId)} ${shiftText(sh)}`)}">${sh.start}–${sh.end}</button>`;
+  const gapBlk = (g) => `<button type="button" class="blk gap gap-${g.station}" data-gap="${esc(JSON.stringify({ date: g.date, station: g.station, start: g.start, end: g.end }))}" aria-label="${esc(t("gapTitle", { date: fmtDate(g.date), start: g.start, end: g.end, station: station(g.station) }))}" title="${esc(t("gapTitle", { date: fmtDate(g.date), start: g.start, end: g.end, station: station(g.station) }))}">${g.start}–${g.end}</button>`;
+  return `<div class="grid-scroll" tabindex="0" aria-labelledby="grid-h">
+    <table class="sched">
+      <thead><tr><th scope="col" class="name-col">${t("gridName")}</th>${dates.map((x) => `<th scope="col" class="${x === d.now.date ? "is-today" : ""}">${esc(fmtDate(x))}${x === d.now.date ? ` <span class="muted small">${t("today")}</span>` : ""}</th>`).join("")}<th scope="col" class="hours-col">${t("gridHours")}</th></tr></thead>
+      <tbody>
+        <tr class="gap-row"><th scope="row" class="name-col">${t("gapRow")} <span class="count bad">${w.gaps.length}</span></th>${dates.map((x) => `<td><div class="gap-cell">${w.gaps.filter((g) => g.date === x).map(gapBlk).join("")}</div></td>`).join("")}<td class="hours-col"></td></tr>
+        ${d.staff.map((s) => {
+          const used = load(s.id);
+          const cap = capOf(s);
+          const tone = used >= cap ? "bad" : used >= cap * RISK_SHARE ? "warn" : "";
+          return `<tr><th scope="row" class="name-col"><span class="nm">${esc(s.name[app.lang])}</span><span class="muted small">${t("perHour", { rate: s.hourlyRate })}</span></th>${dates.map((x) => `<td class="drop" data-date="${x}" data-staff="${s.id}">${shifts.filter((sh) => sh.staffId === s.id && sh.date === x).map(block).join("")}</td>`).join("")}<td class="hours-col ${tone}"><span class="num-sm">${(used / 60).toFixed(1)}</span><span class="muted small"> / ${cap / 60} h</span></td></tr>`;
+        }).join("")}
+      </tbody>
+    </table></div>`;
+}
+
+function inboxItem(r) {
+  const s = app.data.staff.find((x) => x.id === r.staffId);
+  const ago = agoText(r.createdAt);
+  const kind = { drop: t("kDrop"), leave: t("kLeave"), early: t("kEarly"), more: t("kMore") }[r.kind];
+  let body = "";
+  if (r.status === "pending" && r.kind !== "more" && r.shiftKeys.length === 1) {
+    const opts = r.suggest.map((id, i) => `<option value="${id}"${i === 0 ? " selected" : ""}>${esc(person(id))}${i === 0 ? ` (${t("suggested")})` : ""}</option>`).join("");
+    body = `<label class="small">${t("replaceWith")} <select data-rep="${r.id}">${opts}<option value=""${r.suggest.length ? "" : " selected"}>${t("noReplace")}</option></select></label>`;
+  } else if (r.kind === "more" && r.offers?.length) {
+    body = `<ul class="small offers">${r.offers.map((o) => `<li>${esc(shiftText(o))}${o.fromStaffId ? esc(t("fromColleague", { name: person(o.fromStaffId) })) : ""}</li>`).join("")}</ul>`;
+  } else if (r.status === "approved" && r.kind !== "more") {
+    body = `<p class="small">${r.replacementId ? t("replacedBy", { name: esc(person(r.replacementId)) }) : t("becameGap")}</p>`;
+  }
+  const status = { pending: "", approved: `<span class="badge approved">${t("approved")}</span>`, rejected: `<span class="badge rejected">${t("rejected")}</span>` }[r.status];
+  return `<li class="req">
+    <div class="req-top"><strong>${esc(s.name[app.lang])}</strong><span class="badge kind">${kind}</span>${status}<span class="muted small req-ago">${esc(ago)}</span></div>
+    <p class="req-what">${esc(requestTitle(r))}</p>
+    <p class="muted small" lang="zh-CN">“${esc(r.note)}”</p>
+    ${body}
+    ${r.status === "pending" ? `<div class="row"><button type="button" class="primary sm" data-approve="${r.id}">${t("approve")}</button><button type="button" class="secondary sm" data-reject="${r.id}">${t("reject")}</button></div>` : ""}
+  </li>`;
+}
+
+function agoText(iso) {
+  const min = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60000));
+  if (min < 60) return t("reqAt", { ago: t("agoMin", { n: min }) });
+  if (min < 1440) return t("reqAt", { ago: t("agoHour", { n: Math.round(min / 60) }) });
+  return t("reqAt", { ago: t("agoDay", { n: Math.round(min / 1440) }) });
+}
+
+function payroll(w) {
+  const d = app.data;
+  const report = buildReport({ staff: d.staff, cafe: d.cafe, shifts: d.shifts, gaps: w.gaps, entries: d.entries, from: w.dates.mon, to: w.dates.sun });
+  const flags = (r) => [r.late && t("flagLate", { n: r.late }), r.missedIn && t("flagMissed", { n: r.missedIn }), r.missingOut && t("flagOpen", { n: r.missingOut }), r.scheduledMinutes >= r.capMinutes * RISK_SHARE && t("flagCap")].filter(Boolean);
+  const sorted = [...report.rows].sort((a, b) => flags(b).length - flags(a).length || b.late + b.missedIn + b.missingOut - (a.late + a.missedIn + a.missingOut));
+  const flagged = sorted.filter((r) => flags(r).length);
+  const shown = app.payAll || !flagged.length ? sorted : flagged;
+  const hidden = sorted.length - shown.length;
+  return `<section class="card pay-card" aria-labelledby="pay-h">
+    <div class="card-head"><div class="head-title"><h2 id="pay-h">${t("payrollH", { week: weekLabelOf(w) })}</h2>${info(t("payTip"))}</div>${flagged.length && flagged.length < sorted.length ? `<button type="button" id="pay-toggle" class="secondary" aria-pressed="${app.payAll}">${app.payAll ? t("payFocus") : t("payAll", { n: sorted.length })}</button>` : ""}</div>
+    <div class="table-scroll" tabindex="0" aria-labelledby="pay-h">
+      <table class="pay">
+        <thead><tr><th scope="col">${t("thName")}</th><th scope="col" class="n">${t("thRate")}</th><th scope="col" class="n">${t("thPlanned")}</th><th scope="col" class="n">${t("thWorked")}</th><th scope="col" class="n">${t("thPay")}</th><th scope="col">${t("thFlags")}</th></tr></thead>
+        <tbody>${shown.map((r) => `<tr class="${flags(r).length ? "flagged" : ""}">
+          <th scope="row" data-l="${t("thName")}">${esc(person(r.staffId))}</th>
+          <td class="n" data-l="${t("thRate")}">¥${(r.rateFen / 100).toFixed(2)}</td>
+          <td class="n" data-l="${t("thPlanned")}">${dur(r.scheduledMinutes)}</td>
+          <td class="n" data-l="${t("thWorked")}">${dur(r.totalMinutes)}</td>
+          <td class="n" data-l="${t("thPay")}">¥${yuan(r.payFen)}</td>
+          <td data-l="${t("thFlags")}">${flags(r).map((f) => `<span class="badge warn">${esc(f)}</span>`).join(" ")}</td></tr>`).join("")}${hidden ? `<tr class="rest-row"><td colspan="6" class="muted">${t("payRestOk", { n: hidden })}</td></tr>` : ""}</tbody>
+        <tfoot><tr><th scope="row">${t("total")}</th><td></td><td class="n">${dur(report.rows.reduce((n, r) => n + r.scheduledMinutes, 0))}</td><td class="n">${dur(report.kpis.totalMinutes)}</td><td class="n">¥${yuan(report.kpis.payFen)}</td><td></td></tr></tfoot>
+      </table>
+    </div>
+  </section>`;
+}
+
+function actionText(a) {
+  if (a.kind === "reassign") return t("cmdReassign", { date: fmtDate(a.date), time: `${a.start}–${a.end}`, station: station(a.station), from: person(a.fromId), to: person(a.toId) });
+  if (a.kind === "decide") return t(a.approve ? "cmdApprove" : "cmdReject", { name: person(a.staffId), kind: t(`k${a.reqKind[0].toUpperCase()}${a.reqKind.slice(1)}`), date: fmtDate(a.date) });
+  if (a.kind === "autofill") return t("cmdAutofill", { n: a.gaps });
+  if (a.kind === "unavailable") return t("cmdUnavailable", { name: person(a.staffId), date: fmtDate(a.date), n: a.n });
+  return t("cmdExport");
+}
+
+function adminMsg(msg, ok = true) {
+  toast(msg, { tone: ok ? "ok" : "error" });
+}
+
+async function autofillFlow(monday) {
+  const p = await api("/api/admin/autofill", { monday, dryRun: true });
+  if (!p.ok) return toast(errText(p), { tone: "error" });
+  if (!p.preview.length) {
+    return toast(p.left ? t("autofillNoneLeft", { n: p.left }) : t("autofillNone"), { tone: "info", action: p.left ? { label: t("showGaps", { n: p.left }), onClick: showGaps } : undefined });
+  }
+  const list = `<ul class="plan-list">${p.preview.map((x) => `<li><span>${esc(fmtDate(x.date))} <span class="mono">${x.start}–${x.end}</span> ${esc(station(x.station))}</span><strong>${esc(person(x.staffId))}</strong></li>`).join("")}</ul>${p.left ? `<p class="muted small">${esc(t("autofillLeft", { n: p.left }))}</p>` : ""}`;
+  confirmDialog(t("autofillWill", { n: p.preview.length }), list, t("autofillGo"), async () => {
+    const r = await api("/api/admin/autofill", { monday });
+    renderAdmin();
+    if (!r.ok) return toast(errText(r), { tone: "error" });
+    toast(r.added ? t("autofillDone", { n: r.added }) : t("autofillNone"));
+    $("#autofill")?.focus();
+  });
+}
+
+function showGaps() {
+  const row = $(".gap-row");
+  if (!row) return;
+  row.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  row.classList.remove("flash");
+  void row.offsetWidth;
+  row.classList.add("flash");
+}
+
+function wireAdmin(w) {
+  $("#pay-toggle")?.addEventListener("click", () => { app.payAll = !app.payAll; renderAdmin(); $("#pay-toggle").focus(); });
+  for (const b of main.querySelectorAll("[data-week]")) b.addEventListener("click", () => { app.weekIdx = Number(b.dataset.week); renderAdmin(); $(`[data-week="${app.weekIdx}"]`).focus(); });
+  $("#autofill").addEventListener("click", () => autofillFlow(w.monday));
+  for (const b of main.querySelectorAll("[data-approve],[data-reject]")) b.addEventListener("click", async () => {
+    const id = b.dataset.approve ?? b.dataset.reject;
+    const sel = main.querySelector(`[data-rep="${id}"]`);
+    const body = { id, approve: Boolean(b.dataset.approve) };
+    if (sel) body.replacementId = sel.value || null;
+    const req = app.data.requests.find((x) => x.id === id);
+    const kind = t(`k${req.kind[0].toUpperCase()}${req.kind.slice(1)}`);
+    const rep = body.replacementId ? t("decideRep", { name: person(body.replacementId) }) : "";
+    confirmDialog(body.approve ? t("decideApproveH") : t("decideRejectH"), `<p>${esc(t(body.approve ? "cmdApprove" : "cmdReject", { name: person(req.staffId), kind, date: fmtDate(req.date) }).replace(/，可以吗？$|\?$/, ""))}${rep ? `<br><span class="muted">${esc(rep)}</span>` : ""}</p>`, body.approve ? t("approve") : t("reject"), async () => {
+      const r = await api("/api/admin/decide", body);
+      renderAdmin();
+      toast(r.ok ? (body.approve ? t("approved") : t("rejected")) : errText(r), { tone: r.ok ? "ok" : "error" });
+      $("#inbox-h")?.focus();
+    });
+  });
+  for (const b of main.querySelectorAll(".blk[data-key]")) {
+    b.addEventListener("click", () => openShiftSheet(b.dataset.key));
+    b.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", b.dataset.key); e.dataTransfer.effectAllowed = "move"; });
+  }
+  for (const b of main.querySelectorAll(".blk[data-gap]")) b.addEventListener("click", () => openGapSheet(JSON.parse(b.dataset.gap)));
+  for (const td of main.querySelectorAll("td.drop")) {
+    td.addEventListener("dragover", (e) => { e.preventDefault(); td.classList.add("over"); });
+    td.addEventListener("dragleave", () => td.classList.remove("over"));
+    td.addEventListener("drop", async (e) => {
+      e.preventDefault();
+      td.classList.remove("over");
+      const key = e.dataTransfer.getData("text/plain");
+      if (!key || !key.startsWith(td.dataset.date)) { adminMsg(t("err_rule_broken", { rules: t("rule_outside-availability") }), false); return; }
+      await assign(key, td.dataset.staff);
+    });
+  }
+}
+
+async function assign(key, staffId) {
+  const r = await api("/api/admin/assign", { key, staffId });
+  if (sheet.open) sheet.close();
+  renderAdmin();
+  const msg = r.ok ? (staffId ? t("assigned", { name: person(staffId) }) : t("madeGap")) : errText(r);
+  adminMsg(msg, r.ok);
+}
+
+async function openShiftSheet(key) {
+  const sh = app.data.shifts.find((x) => shiftKey(x) === key);
+  if (!sh) return;
+  openSheet(t("sheetShift"), `<p><strong>${esc(person(sh.staffId))}</strong> · ${esc(shiftText(sh))}</p><div class="head-title"><p class="small">${t("canTake")}</p>${info(t("canTakeTip"))}</div><div id="cands"><p class="muted">${t("loading")}</p></div><button type="button" class="secondary" id="make-gap">${t("makeGap")}</button>`);
+  $("#make-gap").addEventListener("click", () => assign(key, null));
+  const r = await fetch(`/api/candidates?key=${encodeURIComponent(key)}`).then((x) => x.json()).catch(() => ({ staffIds: [] }));
+  const w = app.data.weeks.find((x) => sh.date >= x.dates.mon && sh.date <= x.dates.sun);
+  const used = (id) => app.data.shifts.filter(inWeek(w)).filter((x) => x.staffId === id).reduce((n, x) => n + x.minutes, 0);
+  $("#cands").innerHTML = r.staffIds.length ? `<ul class="cand-list">${r.staffIds.slice(0, 8).map((id) => `<li><button type="button" class="secondary cand" data-to="${id}">${esc(t("giveTo", { name: person(id) }))}</button><span class="muted small">${(used(id) / 60).toFixed(1)} / ${capOf(app.data.staff.find((s) => s.id === id)) / 60} h</span></li>`).join("")}</ul>` : `<p class="muted">${t("noneCanTake")}</p>`;
+  for (const b of sheet.querySelectorAll("[data-to]")) b.addEventListener("click", () => assign(key, b.dataset.to));
+}
+
+async function openGapSheet(g) {
+  openSheet(t("sheetGap"), `<p>${esc(t("gapTitle", { date: fmtDate(g.date), start: g.start, end: g.end, station: station(g.station) }))}</p><div class="head-title"><p class="small">${t("canTake")}</p>${info(t("canTakeTip"))}</div><div id="cands"><p class="muted">${t("loading")}</p></div>`);
+  const q = new URLSearchParams(g).toString();
+  const r = await fetch(`/api/candidates?${q}`).then((x) => x.json()).catch(() => ({ staffIds: [] }));
+  $("#cands").innerHTML = r.staffIds.length ? `<ul class="cand-list">${r.staffIds.slice(0, 8).map((id) => `<li><button type="button" class="secondary cand" data-to="${id}">${esc(t("fillWith", { name: person(id) }))}</button></li>`).join("")}</ul>` : `<p class="muted">${t("noneCanTake")}</p>`;
+  for (const b of sheet.querySelectorAll("[data-to]")) b.addEventListener("click", async () => {
+    const res = await api("/api/admin/fill-gap", { gap: g, staffId: b.dataset.to });
+    sheet.close();
+    renderAdmin();
+    const msg = res.ok ? t("assigned", { name: person(b.dataset.to) }) : errText(res);
+    adminMsg(msg, res.ok);
+  });
+}
+
+function openSheet(title, html, actions = []) {
+  $("#sheet-title").textContent = title;
+  $("#sheet-body").innerHTML = html;
+  const bar = $("#sheet-actions");
+  bar.hidden = !actions.length;
+  bar.innerHTML = actions.map((a, i) => `<button type="button" class="${a.primary ? "primary" : "secondary"}" data-act="${i}">${esc(a.label)}</button>`).join("");
+  actions.forEach((a, i) => $(`[data-act="${i}"]`, bar).addEventListener("click", () => (a.onClick ? a.onClick() : sheet.close())));
+  sheet.showModal();
+  (actions.find((a) => a.primary) && $(`[data-act="${actions.findIndex((a) => a.primary)}"]`, bar))?.focus();
+}
+
+function confirmDialog(title, html, confirmLabel, run) {
+  openSheet(title, html, [
+    { label: t("cmdNo") },
+    { label: confirmLabel, primary: true, onClick: async () => { sheet.close(); await run(); } },
+  ]);
+}
+
+function toast(msg, { tone = "ok", action } = {}) {
+  const box = $("#toasts");
+  const el = document.createElement("div");
+  el.className = `toast ${tone}`;
+  el.setAttribute("role", tone === "error" ? "alert" : "status");
+  el.innerHTML = `<span>${esc(msg)}</span>${action ? `<button type="button" class="toast-act">${esc(action.label)}</button>` : ""}`;
+  if (action) $(".toast-act", el).addEventListener("click", () => { action.onClick(); el.remove(); });
+  box.append(el);
+  setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 200); }, action ? 6000 : tone === "error" ? 5000 : 3000);
+}
+
+$("#sheet-close").addEventListener("click", () => sheet.close());
+main.addEventListener("click", (e) => {
+  const a = e.target.closest("a[download]");
+  if (!a) return;
+  toast(t("downloadStarted"));
+});
+sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+$("#lang-btn").addEventListener("click", () => {
+  app.lang = app.lang === "en" ? "zh" : "en";
+  persist();
+  const u = new URL(location.href);
+  u.searchParams.delete("lang");
+  history.replaceState(null, "", u);
+  render();
+  $("#lang-btn").focus();
+});
+$("#switch-btn").addEventListener("click", () => {
+  app.role = null;
+  app.step = null;
+  render();
+  $("#entry-h")?.focus();
+});
+
+const SUGGEST = ["cex1", "cex3", "vex1", "vex2"];
+const HELP_SUGGEST = ["vex1", "cex2", "vex4"];
+let msgSeq = 0;
+
+function viewTable(spec) {
+  const r = runView(spec, app.data, { lang: app.lang, label: t });
+  const cell = (c, row) => { const raw = row[c.id]; const txt = c.type === "fen" ? `¥${yuan(raw)}` : c.type === "min" ? dur(raw) : c.type === "pct" ? `${raw}%` : c.type === "date" ? fmtDate(raw) : raw; return esc(txt); };
+  const href = `/api/view.xlsx?lang=${app.lang}&spec=${encodeURIComponent(JSON.stringify(spec))}`;
+  const num = (c) => (c.type === "text" || c.type === "date" ? "" : "n");
+  return `<p class="v-title">${esc(r.title)}</p><p class="v-sum">${esc(r.summary)}</p>
+    ${r.rows.length ? `<div class="v-scroll"><table class="view-table"><thead><tr>${r.columns.map((c) => `<th scope="col" class="${num(c)}${c.id === r.key ? " key" : ""}">${esc(c.label)}</th>`).join("")}</tr></thead>
+    <tbody>${r.rows.map((row) => `<tr>${r.columns.map((c) => `<td class="${num(c)}${c.id === r.key ? " key" : ""}">${cell(c, row)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="muted">${t("viewEmpty")}</p>`}
+    <a class="link-btn v-export" href="${href}" download>${t("viewExport")}</a>`;
+}
+
+function msgHtml(m) {
+  if (m.role === "user") return `<div class="msg me" data-id="${m.id}"><p>${esc(m.text)}</p></div>`;
+  if (m.kind === "typing") return `<div class="msg bot typing" data-id="${m.id}" aria-label="${esc(t("thinking"))}"><span></span><span></span><span></span></div>`;
+  if (m.kind === "view") return `<div class="msg bot wide view-msg" data-id="${m.id}">${viewTable(m.spec)}</div>`;
+  if (m.kind === "action") {
+    const a = m.action;
+    const btns = m.state !== "pending" ? `<p class="muted small">${m.state === "cancelled" ? t("cmdCancelled") : t("cmdSent")}</p>`
+      : `<div class="confirm-btns">${a.kind === "export" ? `<a class="primary btn act-yes" href="/api/report.xlsx?purpose=pay&lang=${app.lang}&monday=${a.monday}" download data-msg="${m.id}">${t("cmdYes")}</a>` : `<button type="button" class="primary act-yes" data-msg="${m.id}">${t("cmdYes")}</button>`}<button type="button" class="secondary act-no" data-msg="${m.id}">${t("cmdNo")}</button></div>`;
+    return `<div class="msg bot action-msg" data-id="${m.id}"><p class="act-text">${esc(actionText(a))}</p>${btns}</div>`;
+  }
+  const chips = m.suggest ? `<div class="msg-chips">${m.suggest.map((k) => `<button type="button" class="chip" data-say="${esc(t(k))}">${t(k)}</button>`).join("")}</div>` : "";
+  return `<div class="msg bot ${m.kind ?? ""}" data-id="${m.id}"><p>${esc(m.text)}</p>${chips}</div>`;
+}
+
+function renderChat() {
+  const log = $("#assist-log");
+  log.innerHTML = app.chat.length ? app.chat.map(msgHtml).join("") : `<div class="assist-empty"><p class="assist-hi">${t("assistHi")}</p></div>`;
+  $("#assist-chips").innerHTML = app.chat.length ? "" : SUGGEST.map((k) => `<button type="button" class="chip" data-say="${esc(t(k))}">${t(k)}</button>`).join("");
+  log.scrollTop = log.scrollHeight;
+}
+
+function pushMsg(m) {
+  const msg = { id: ++msgSeq, ...m };
+  app.chat.push(msg);
+  renderChat();
+  return msg;
+}
+
+async function ask(text) {
+  const q = text.trim();
+  if (!q) return;
+  $("#assist-q").value = "";
+  pushMsg({ role: "user", text: q });
+  const typing = pushMsg({ role: "bot", kind: "typing" });
+  const r = await api("/api/admin/command", { text: q }, { timeout: 12000 });
+  app.chat = app.chat.filter((m) => m !== typing);
+  if (!r.ok) pushMsg({ role: "bot", kind: "refused", text: errText(r) });
+  else if (r.action) pushMsg({ role: "bot", kind: "action", action: r.action, state: "pending" });
+  else if (r.view) pushMsg({ role: "bot", kind: "view", spec: r.view });
+  else pushMsg({ role: "bot", kind: "help", text: t("assistHelp"), suggest: HELP_SUGGEST });
+  $("#assist-q").focus();
+}
+
+async function runAction(m) {
+  const a = m.action;
+  m.state = "sent";
+  renderChat();
+  const r = a.kind === "reassign" ? await api("/api/admin/assign", { key: a.key, staffId: a.toId })
+    : a.kind === "decide" ? await api("/api/admin/decide", { id: a.id, approve: a.approve })
+    : a.kind === "autofill" ? await api("/api/admin/autofill", { monday: a.monday })
+    : await api("/api/admin/unavailable", { staffId: a.staffId, date: a.date });
+  const msg = !r.ok ? t("cmdRefused", { why: errText(r) })
+    : a.kind === "reassign" ? t("assigned", { name: person(a.toId) })
+    : a.kind === "decide" ? t(a.approve ? "cmdApproved" : "cmdRejected")
+    : a.kind === "autofill" ? (r.added ? t("autofillDone", { n: r.added }) : t("autofillNone"))
+    : t("cmdUnavailableDone", { n: r.removed, m: r.refilled });
+  pushMsg({ role: "bot", kind: r.ok ? "result" : "result refused", text: msg });
+  if (app.role === "admin") renderAdmin();
+  toast(msg, { tone: r.ok ? "ok" : "error" });
+  $("#assist-q").focus();
+}
+
+function openAssist() {
+  const p = $("#assist");
+  p.hidden = false;
+  document.body.classList.add("assist-open");
+  $("#assist-btn")?.setAttribute("aria-expanded", "true");
+  renderChat();
+  $("#assist-q").focus();
+}
+
+function closeAssist() {
+  $("#assist").hidden = true;
+  document.body.classList.remove("assist-open");
+  $("#assist-btn")?.setAttribute("aria-expanded", "false");
+  $("#assist-btn")?.focus();
+}
+
+$("#assist-btn").addEventListener("click", () => ($("#assist").hidden ? openAssist() : closeAssist()));
+$("#assist-close").addEventListener("click", closeAssist);
+$("#assist-form").addEventListener("submit", (e) => { e.preventDefault(); ask($("#assist-q").value); });
+$("#assist").addEventListener("keydown", (e) => { if (e.key === "Escape") closeAssist(); });
+addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && app.role === "admin") { e.preventDefault(); $("#assist").hidden ? openAssist() : closeAssist(); }
+});
+$("#assist").addEventListener("click", (e) => {
+  const say = e.target.closest("[data-say]");
+  if (say) return ask(say.dataset.say);
+  const yes = e.target.closest(".act-yes");
+  const no = e.target.closest(".act-no");
+  const m = app.chat.find((x) => x.id === Number((yes ?? no)?.dataset.msg));
+  if (!m || m.state !== "pending") return;
+  if (no) { m.state = "cancelled"; renderChat(); return; }
+  if (m.action.kind === "export") { m.state = "sent"; setTimeout(() => { pushMsg({ role: "bot", kind: "result", text: t("downloadStarted") }); toast(t("downloadStarted")); }, 0); return; }
+  runAction(m);
+});
+
+try { history.scrollRestoration = "manual"; } catch {}
+addEventListener("pageshow", () => scrollTo(0, 0));
+loadData().then(render).catch(() => { main.innerHTML = `<p class="error" role="alert">${t("err_offline")}</p>`; });

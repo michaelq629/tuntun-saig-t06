@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>验收清单 · SPU 远程咖啡馆</title>
+  <link rel="stylesheet" href="/guide.css?v=20261219w">
+  <script type="module" src="/guide.js?v=20261219w"></script>
+</head>
+<body data-lang="zh">
+  <div class="bar"><a href="/" lang="zh-CN">← 返回排班</a><button type="button" id="lang-btn">English</button></div>
+  <main>
+    <section data-l="zh" lang="zh-CN">
+      <h1>验收清单</h1>
+      <p class="sub">每一项都能在本页面或代码里自己核对。命令都在 app/ 目录下运行。</p>
+      <table>
+        <thead><tr><th>评分项</th><th>实测</th><th>怎么核对</th></tr></thead>
+        <tbody>
+          <tr><td>排班符合可用时间（30）</td><td>本周和下周共 178 个班，超出可用时间 0 个；店长后台顶部和每次改动都重新检查。换班推荐、自动补排、拖动换人都先过同一套规则，不合规直接拒绝并说明原因。</td><td><code>test/schedule.test.ts</code>（独立检查，并用故意放错的班证明能查出问题）、<code>test/roster.test.ts</code>（每个推荐接班人和每个补排的班都独立复查）</td></tr>
+          <tr><td>工时与工资正确（25）</td><td>4 个手算例子全部一致，合计 ¥412.13；按分计算，结尾四舍五入一次。员工端“本周/本月工资”、店长工资表和 Excel 用同一个算法。</td><td><code>test/pay.test.ts</code>、<code>test/xlsx.test.ts</code>（Excel 只有数值，没有公式）</td></tr>
+          <tr><td>读屏与语音（25）</td><td>浏览器端到端 32/32 通过；axe-core WCAG 2.2 AA 0 个问题（入口、员工首页、店长后台，中英文）。自然说话理解 27/27（Grok），离线规则 27/27 兜底；日期由代码算。</td><td><code>scripts/e2e.ts</code> → <code>docs/e2e-output.txt</code>；<code>scripts/eval-voice.ts</code> → <code>docs/voice-eval.txt</code></td></tr>
+          <tr><td>说明文档（20）</td><td>中文 README、员工和店长各一页指南、8 张截图。</td><td><a href="/guide/员工">员工指南</a> · <a href="/guide/店长">店长指南</a></td></tr>
+        </tbody>
+      </table>
+      <h2>单元测试</h2>
+      <p><code>node --import tsx --test cafe-34/test/*.test.ts</code>：51 个，全部通过。</p>
+    </section>
+    <section data-l="en" lang="en">
+      <h1>Acceptance checklist</h1>
+      <p class="sub">Each item can be checked on this site or in the code. Run commands from app/.</p>
+      <table>
+        <thead><tr><th>Criterion</th><th>Measured</th><th>How to check</th></tr></thead>
+        <tbody>
+          <tr><td>Schedule fits availability (30)</td><td>178 shifts over this week and next, 0 outside availability. Every change is re-checked; swap suggestions, auto-fill and drag-to-reassign go through the same rules and are refused with a reason when they break one.</td><td><code>test/schedule.test.ts</code> (independent check plus a planted bad shift), <code>test/roster.test.ts</code> (every suggested cover and every auto-filled shift re-checked)</td></tr>
+          <tr><td>Hours and pay correct (25)</td><td>4 hand-worked cases match, total ¥412.13; money in fen, rounded once. Employee pay, the payroll table and Excel share one calculation.</td><td><code>test/pay.test.ts</code>, <code>test/xlsx.test.ts</code> (values only, no formulas)</td></tr>
+          <tr><td>Screen reader and voice (25)</td><td>Browser end-to-end 32/32; axe-core WCAG 2.2 AA: 0 issues (entry, employee home, manager, zh and en). Free speech understood 27/27 (Grok), offline rules 27/27 as fallback; code works out the dates.</td><td><code>scripts/e2e.ts</code> → <code>docs/e2e-output.txt</code>; <code>scripts/eval-voice.ts</code> → <code>docs/voice-eval.txt</code></td></tr>
+          <tr><td>Documentation (20)</td><td>Chinese README, a one-page guide per role, 8 screenshots.</td><td><a href="/guide/staff?lang=en">Team guide</a> · <a href="/guide/admin?lang=en">Manager guide</a></td></tr>
+        </tbody>
+      </table>
+      <h2>Unit tests</h2>
+      <p><code>node --import tsx --test cafe-34/test/*.test.ts</code>: 51, all passing.</p>
+    </section>
+  </main>
+</body>
+</html>
