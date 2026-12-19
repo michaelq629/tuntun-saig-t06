@@ -32,14 +32,15 @@
   </div>
 </main>
 
-<button class="waiter-fab" id="waiterBtn"><span class="fab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></span><span data-i="wTitle"></span></button>
-
+<div class="dock" id="dock">
+  <button class="waiter-fab" id="waiterBtn" data-i-aria="wTitle"><span class="fab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></span><span class="fab-lab" data-i="wTitle" aria-hidden="true"></span></button>
 <div class="cartbar" id="cartbar" hidden>
   <button class="cartbtn" id="openCart">
     <span class="cart-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><b id="cartCount">0</b></span>
     <span class="grow cart-sum"><span id="cartTotal" class="cart-total"></span><span class="cart-hint" id="cartHint"></span></span>
     <span class="go" data-i="goOrder"></span>
   </button>
+</div>
 </div>
 
 <div class="sheet" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cartH" hidden>

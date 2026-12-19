@@ -144,9 +144,9 @@ function cartLinesHtml() {
 
 function renderCart() {
   const { total, count } = totals();
-  $("cartbar").hidden = count === 0 || !$("doneView").hidden;
-  document.body.classList.toggle("has-cart", !$("cartbar").hidden);
-  $("waiterBtn").hidden = !$("doneView").hidden;
+  $("dock").hidden = !$("doneView").hidden;
+  $("cartbar").hidden = count === 0;
+  document.body.classList.toggle("has-cart", count > 0 && $("doneView").hidden);
   $("cartCount").textContent = count;
   $("cartTotal").textContent = money(total);
   $("cartTotal").dataset.tip = t("totalTip", { v: menu.version });
@@ -223,7 +223,7 @@ let orderStream = null, cur = null;
 function showDone(o, secret) {
   cur = o;
   $("cartSheet").hidden = true; $("chatSheet").hidden = true; $("waiterSheet").hidden = true;
-  $("menuView").hidden = true; $("doneView").hidden = false; $("cartbar").hidden = true; $("waiterBtn").hidden = true;
+  $("menuView").hidden = true; $("doneView").hidden = false; $("dock").hidden = true;
   document.body.classList.remove("has-cart");
   scrollTo(0, 0);
   renderDone();
