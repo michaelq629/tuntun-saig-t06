@@ -177,6 +177,13 @@ node tests/e2e.mjs http://localhost:5743        # 点遍每个按钮的页面测
 
 自研：准确率自测、颜色核对与颜色测试、一键导出、评审演示。本项目在 AI 编程助手（Claude）协助下编写，所有代码都经过单元测试和点遍每个按钮的页面测试。
 
+## AI 使用与引用
+
+- **AI 辅助开发声明：本项目全部代码由 AI 编程助手编写。** 选手负责产品方向、需求取舍（逐人比对、颜色二次核对、“不凑数”、白色匹配框）、验收和测试标准；AI 编程助手负责实现、重构和编写测试。
+- **测试数据：** 320 张模拟抓拍全部由 xAI Grok Imagine（grok-imagine-image）在构建时生成，不含任何真实监控图片；20 条测试描述和判定规则见 `eval/queries.json`。
+- **模型：** Chinese-CLIP ViT-B/16（OFA-Sys，ONNX 版来自 Xenova，Apache-2.0）做中文描述与图片的相似度；YOLOX-s（Megvii，Apache-2.0）找人；通过 onnxruntime-node（MIT）在本机 CPU 离线推理。
+- **参考文献：** Yang et al., *Chinese CLIP: Contrastive Vision-Language Pretraining in Chinese*, arXiv:2211.01335；Radford et al., *Learning Transferable Visual Models From Natural Language Supervision* (CLIP), ICML 2021；Ge et al., *YOLOX: Exceeding YOLO Series in 2021*, arXiv:2107.08430。
+
 ---
 
 ## English summary
@@ -184,3 +191,5 @@ node tests/e2e.mjs http://localhost:5743        # 点遍每个按钮的页面测
 **Search camera snapshots with one Chinese sentence**, fully offline. A duty officer types e.g. “下午3点后穿红外套、背黑色双肩包的人” and gets matching snapshots with camera and time, time / camera filters (also understood from the sentence) and a one-click zip export. Every person in every snapshot is detected (YOLOX-s, Apache-2.0) and embedded separately (Chinese-CLIP ViT-B/16, Apache-2.0) on ONNX Runtime (CPU, no PyTorch); a snapshot scores by its best-matching person. Garment colours named in the sentence are double-checked on the person's white-balanced torso / legs, so yellow↔green and yellow↔brown false accepts are 0. The main grid shows only verified, close matches; the rest are listed as “possibly related” with the reason.
 
 Measured on 320 generated snapshots and 20 test descriptions: top-5 hit **20/20** (first 10: 10/10), top-1 15/20, main-grid precision 45%, median query 0.11 s. Red lines: no face recognition or identity output, results are hints for human review only, no cloud API at runtime. Test images are AI-generated (xAI Grok Imagine, build time only); no real surveillance footage. Not yet tested: rain / fog / blur / heavy compression, and real camera footage (expect lower accuracy than on the generated set). Built with AI coding assistance (Claude); all code is covered by unit tests and a click-every-button browser test.
+
+- AI use: all code was written by AI coding assistants; the player owned product direction, trade-offs and acceptance testing. Test snapshots were generated with xAI Grok Imagine.

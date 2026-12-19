@@ -1,3 +1,4 @@
+node_modules
 # runtime deps, data and build outputs (models, images and the prebuilt index ship in the release package)
 node_modules/
 models/
@@ -11,3 +12,5 @@ dist/
 VERSION
 *.log
 shots/_*
+scripts/promote.sh
+scripts/staging.sh
