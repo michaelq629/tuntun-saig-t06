@@ -70,7 +70,7 @@ test('the guide covers every part of criterion ⑤ and the admin page opens', as
   assert.equal((await fetch(`${base}/admin`)).status, 200);
 });
 
-test('boot data lists only the four #05 sample sets and a false-alarm rate within the rubric', async () => {
+test('boot data lists only the four #05 sample sets and a false-alarm rate within the rubric', needsAssets, async () => {
   const boot = await getJson('/api/boot');
   assert.deepEqual(Object.keys(boot.sets).sort(), ['normal5', 'perf', 'queue', 'surge']);
   assert.ok(boot.selftest.falseAlarm.perHour <= 3);
@@ -107,7 +107,7 @@ test('an uploaded JPEG is counted, and non-JPEG uploads are refused', needsAsset
   assert.equal(png.status, 415);
 });
 
-test('unknown sample sets are 404, including #01-only ones', async () => {
+test('unknown sample sets are 404, including #01-only ones', needsAssets, async () => {
   assert.equal((await fetch(`${base}/api/analyze?set=ds`)).status, 404);
   assert.equal((await fetch(`${base}/api/analyze?set=gate`)).status, 404);
 });
