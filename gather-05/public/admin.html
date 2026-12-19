@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>提示记录 · 异常聚集识别 #05</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">提示记录<small>聚集哨 · #05 异常聚集</small></div>
+  <nav>
+    <a href="/">聚集识别</a>
+    <a href="/admin" class="cur">提示记录</a>
+    <a href="/guide#how">工作原理</a>
+    <a href="/guide">说明与演示脚本</a>
+  </nav>
+</header>
+<div class="redline"><b>仅作提示：</b>这里只列出系统发出的提示；确认、误报、已处置由值班民警在 <a href="https://board-t01.besafr.app" target="_blank" rel="noopener">#10 统一预警看板</a> 复核处理，本系统不自动处置。</div>
+<main>
+  <div class="kpis" id="kpis" style="grid-template-columns:repeat(4,1fr);margin-bottom:12px"></div>
+  <div class="panel">
+    <div class="row" style="margin-bottom:10px">
+      <label class="row">类型 <select id="fLv"><option value="">全部</option><option value="orange">人数突增</option><option value="yellow">长时间围聚</option></select></label>
+      <label class="row">日期 <input type="date" id="fFrom"> 至 <input type="date" id="fTo"></label>
+      <button id="btnCsv">导出 CSV</button>
+      <button id="btnReload">刷新</button>
+    </div>
+    <table class="log"><thead><tr><th>时间</th><th>类型</th><th>内容</th><th class="num">人数</th><th>状态</th><th>#10 看板</th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="hint" id="note" style="margin-top:8px"></div>
+  </div>
+  <div class="panel" id="detail" hidden></div>
+</main>
+<script type="module">
+import { $, esc, fmt, initTips, initLightbox, imgTag } from '/common.js';
+import { initLang } from '/i18n.js';
+initLang();
+initTips(); initLightbox();
+const LVZ = { orange: '人数突增', yellow: '长时间围聚' };
+let all = [];
+const day = (iso) => new Date(iso).toLocaleDateString('sv');
+function filtered() {
+  const l = $('#fLv').value, a = $('#fFrom').value, b = $('#fTo').value;
+  return all.filter((x) => (!l || x.level === l) && (!a || day(x.time) >= a) && (!b || day(x.time) <= b));
+}
+function render() {
+  const rows = filtered();
+  const ok = rows.filter((x) => String(x.board).startsWith('ok')).length;
+  $('#kpis').innerHTML = [
+    ['提示总数', rows.length, '按上面的筛选条件统计'], ['人数突增', rows.filter((x) => x.level === 'orange').length, '短时间内人数明显上涨'],
+    ['长时间围聚', rows.filter((x) => x.level === 'yellow').length, '人多且基本不动、持续够久'], ['已送达 #10 看板', `${ok}/${rows.length}`, '看板返回成功的条数'],
+  ].map(([l, v, x]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="x">${x}</div></div>`).join('');
+  $('#rows').innerHTML = rows.slice().reverse().map((x, i) => `<tr data-i="${all.indexOf(x)}" style="cursor:pointer"><td>${esc(new Date(x.time).toLocaleString('zh-CN', { hour12: false }))}</td><td><span class="level ${esc(x.level)}">${LVZ[x.level] || esc(x.level)}</span></td><td>${esc(x.title)}</td><td class="num">${x.count == null ? '—' : fmt(x.count)}</td><td>${esc(x.status)}</td><td>${esc(x.board)}</td></tr>`).join('') || '<tr><td colspan="6" class="hint">没有符合条件的提示</td></tr>';
+  $('#note').textContent = `共 ${all.length} 条记录（本机 data/alerts.jsonl，只追加）。点一行看截图和详情。`;
+}
+async function load() { try { all = await (await fetch('/api/alerts')).json(); } catch { all = []; } render(); }
+$('#rows').addEventListener('click', (e) => {
+  const tr = e.target.closest('tr[data-i]'); if (!tr) return; const x = all[tr.dataset.i]; const d = $('#detail'); d.hidden = false;
+  d.innerHTML = `<h2>${esc(x.title)}</h2><div class="two" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px"><div>${imgTag(x.snap, x.title, 'adm')}</div><div><p>时间：${esc(new Date(x.time).toLocaleString('zh-CN', { hour12: false }))}<br>类型：${esc(x.type)}<br>摄像头：${esc(x.camera)} · 区域：${esc(x.zone)}<br>人数：${x.count == null ? '—' : fmt(x.count)} · 置信度：${fmt(x.confidence, 2)}<br>依据：${esc(x.detail)}<br>状态：${esc(x.status)}（在 #10 看板复核）<br>#10 看板：${esc(x.board)}</p></div></div>`;
+  d.scrollIntoView({ behavior: 'smooth' });
+});
+for (const id of ['fLv', 'fFrom', 'fTo']) $(`#${id}`).addEventListener('change', render);
+$('#btnReload').addEventListener('click', load);
+$('#btnCsv').addEventListener('click', () => {
+  const head = ['时间', '类型', '摄像头', '区域', '内容', '人数', '置信度', '依据', '状态', '看板'];
+  const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const lines = filtered().map((x) => [new Date(x.time).toLocaleString('zh-CN', { hour12: false }), x.type, x.camera, x.zone, x.title, x.count ?? '', x.confidence, x.detail, x.status, x.board].map(q).join(','));
+  const blob = new Blob(['﻿' + [head.map(q).join(','), ...lines].join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `异常聚集提示记录-${new Date().toLocaleDateString('sv')}.csv`; a.click();
+});
+load();
+</script>
+</body>
+</html>

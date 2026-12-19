@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>说明与演示脚本 · 异常聚集识别 #05</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  .doc { max-width: 980px; margin: 0 auto; }
+  .doc h1 { font-size: 22px; margin: 8px 0 4px; }
+  .doc h2 { font-size: 17px; margin: 0 0 8px; }
+  .doc h3 { font-size: 15px; margin: 14px 0 6px; }
+  .doc p, .doc li { font-size: 14px; }
+  .doc table { margin: 6px 0; }
+  .doc code { background: #0a101a; padding: 1px 5px; border-radius: 4px; }
+  .doc pre { background: #0a101a; padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+  @media (max-width: 800px) { .doc table { display: block; overflow-x: auto; } .doc pre { white-space: pre-wrap; } }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 10px; }
+  .flow .st { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; line-height: 1.35; }
+  .flow .st.m { border-color: var(--accent); background: #10302c; }
+  .flow .st.lv { border-color: #f59e0b; background: #3a2a0c; }
+  .flow .st small { color: var(--muted); font-size: 11px; }
+  .flow .ar { color: var(--muted); font-size: 16px; }
+  .how { border-color: var(--accent); }
+  table.codemap code { font-size: 12px; }
+  @media print { header.top, .redline { display: none; } body { background: #fff; color: #000; } .panel { border-color: #ccc; background: #fff; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">说明与演示脚本<small>聚集哨 · #05 异常聚集</small></div>
+  <nav>
+    <a href="/">聚集识别</a>
+    <a href="/admin">提示记录</a>
+    <a href="/guide#how">工作原理</a>
+    <a href="/guide" class="cur">说明与演示脚本</a>
+  </nav>
+  <button id="btnPrint" class="ghost">打印本页</button>
+</header>
+<div class="redline"><b>红线承诺：</b>不做人脸识别、不做身份比对、不输出任何人的身份信息；所有结果只是“提示”，进入人工复核，系统不自动定性、不自动处置；全部本机离线运行，运行时不调用任何云端接口。</div>
+<main class="doc lang-zh">
+  <h1>异常聚集识别（#05）· 聚集哨</h1>
+  <p class="hint">发单方：江岸区公安分局 · 导师席 T01 · 场景：巴公房子、黎黄陂路节假日/活动日。同一机位的连续画面里，识别“人数突然变多”和“一群人长时间不走”，排队区、表演区和活动时段按白名单只记录不提示。</p>
+
+  <section class="panel how" id="how">
+    <h2>工作原理</h2>
+    <p class="hint">全部在本机运行（ONNX Runtime，不联网）。只算“每个区域有几个人、人群动没动”，不识别是谁；所有结果都是提示，由民警在 #10 看板复核。</p>
+    <div class="flow"><span class="st">同一机位连续画面</span><span class="ar">→</span><span class="st">浏览器缩到 768 px JPEG</span><span class="ar">→</span><span class="st m">DM-Count 密度图（ONNX INT8）<br><small>超密集模型 512 px 先估：>170 人用它，否则街道模型 768 px</small></span><span class="ar">→</span><span class="st">各区域人数<br><small>普通区域扣掉白名单区域</small></span></div>
+    <div class="flow"><span class="st">静止度 = 1 − Σ|相邻两张密度差| ÷ Σ(两张之和)</span><span class="ar">→</span><span class="st m">evaluate()</span><span class="ar">→</span><span class="st">突增：5 分钟内比最低值 +≥15 人且 +≥60%，连续 2 张</span><span class="ar">→</span><span class="st">围聚：≥12 人、静止度 ≥0.5、持续 ≥4 分钟</span><span class="ar">→</span><span class="st">同区同类 15 分钟冷却</span></div>
+    <div class="flow"><span class="st">白名单？排队区 / 表演区 / 活动时段</span><span class="ar">→</span><span class="st">是：只记录（曲线上灰线）</span><span class="ar">→</span><span class="st lv">否：提示 + 截图（右下角嵌人数曲线）</span><span class="ar">→</span><span class="st lv">#10 看板，民警复核</span></div>
+    <h3>代码地图 <span class="hint">（链接到 GitHub 分支 t01-gather，目录 gather-05）</span></h3>
+    <table class="codemap"><thead><tr><th>文件</th><th>做什么</th><th>关键函数</th></tr></thead><tbody><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/lib/infer.mjs" target="_blank" rel="noopener"><code>lib/infer.mjs</code></a></td><td>本机推理：解码、缩放归一化、两个 DM-Count 密度模型 + YOLO11n、自动选模型、计时</td><td><code>analyze() · detectPeople()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/lib/samples.mjs" target="_blank" rel="noopener"><code>lib/samples.mjs</code></a></td><td>内置示例：按名字分析、结果缓存、本机重新计时</td><td><code>createSampleCache()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/lib/alerts.mjs" target="_blank" rel="noopener"><code>lib/alerts.mjs</code></a></td><td>提示校验（只收 #05）、只追加记录、转发 #10 看板</td><td><code>normalizeAlert() · createAlertLog()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/lib/http.mjs" target="_blank" rel="noopener"><code>lib/http.mjs</code></a></td><td>HTTP 工具：gzip、no-transform、给脚本/样式加 ?v= 版本号</td><td><code>send() · stampVersion()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/server.mjs" target="_blank" rel="noopener"><code>server.mjs</code></a></td><td>入口：路由接到上面的函数</td><td><code>route()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/public/gather-rules.js" target="_blank" rel="noopener"><code>public/gather-rules.js</code></a></td><td>识别规则（纯函数）：静止度、活动时段、突增/围聚/确认/冷却/白名单</td><td><code>evaluate() · stillness() · inPeriod()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/public/geometry.js" target="_blank" rel="noopener"><code>public/geometry.js</code></a></td><td>区域多边形内求人数（普通区域扣掉白名单区域）</td><td><code>zoneCount() · inZone()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/public/app.js" target="_blank" rel="noopener"><code>public/app.js</code></a></td><td>页面：逐张算区域人数和静止度、发提示、截图里画人数曲线、评审演示</td><td><code>recompute() · alertSnapshot()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/public/common.js" target="_blank" rel="noopener"><code>public/common.js</code></a></td><td>上传压缩与请求、热力图、曲线、教程、看大图、评审演示面板</td><td><code>analyze() · lineChart() · judgePanel()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/scripts/falsealarm.mjs" target="_blank" rel="noopener"><code>scripts/falsealarm.mjs</code></a></td><td>误报自测：同一模型和规则跑正常人流画面，算每小时误报次数</td><td><code>—</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/scripts/edgecases05.mjs" target="_blank" rel="noopener"><code>scripts/edgecases05.mjs</code></a></td><td>边界测试：夜间 / 雾条件下重跑同一套规则</td><td><code>—</code></td></tr></tbody></table>
+    <h3>技术栈与工具</h3>
+    <table class="codemap"><thead><tr><th>类别</th><th>工具 / 模型</th><th>版本</th><th>许可证</th><th>用来做什么</th></tr></thead><tbody>
+<tr><td>运行时</td><td>Node.js</td><td>≥20（演示服务器 22）</td><td>MIT</td><td>本机 HTTP 服务和脚本，无框架</td></tr>
+<tr><td></td><td>onnxruntime-node (ONNX Runtime)</td><td>1.22+</td><td>MIT</td><td>CPU 推理 INT8 模型；Mac 上检测器可用 CoreML</td></tr>
+<tr><td></td><td>jpeg-js</td><td>0.4.4</td><td>BSD-3-Clause</td><td>服务端解码 JPEG（纯 JS）</td></tr>
+<tr><td>模型</td><td>DM-Count（Wang et al., NeurIPS 2020）</td><td>ShanghaiTech A / B 权重</td><td>MIT</td><td>人群密度图 → 区域人数和静止度</td></tr>
+<tr><td></td><td>YOLO11n（Ultralytics, COCO）</td><td>8.4 export</td><td>AGPL-3.0</td><td>人很少时数人框、画人框</td></tr>
+<tr><td>数据</td><td>xAI Grok Imagine</td><td>仅构建时</td><td>xAI 条款</td><td>生成演示和误报自测用的连续画面（不是真实监控）；运行时不调用</td></tr>
+<tr><td>测试</td><td>node:test（Node 内置）</td><td>—</td><td>MIT</td><td>单元测试 + 端到端测试（规则、接口、真模型跑示例）</td></tr>
+<tr><td></td><td>Playwright（playwright-core）</td><td>1.57</td><td>Apache-2.0</td><td>可选浏览器测试：点遍每个按钮、评审演示 5 步</td></tr>
+<tr><td>运维</td><td>systemd 用户服务 · Cloudflare Tunnel</td><td>—</td><td>—</td><td>演示服务器常驻运行（:5816）；隧道只用于公开演示网址</td></tr>
+</tbody></table>
+    <p class="hint">开发中使用了 AI 编程助手（Claude）；全部代码经过审阅，并由自动测试验证。</p>
+  </section>
+
+  <section class="panel" id="script">
+    <h2>演示脚本（按验收标准顺序，约 4 分钟）</h2>
+    <p>最省事：首页右上角点 <b>“评审演示”</b>，每一步点“演示这一步”，程序用内置示例自动操作并给出证明数字；最后一页是汇总。</p>
+    <table><thead><tr><th>验收标准</th><th class="num">分</th><th>点什么 / 说什么</th></tr></thead><tbody>
+      <tr><td>① 突增和围聚两类都能识别</td><td class="num">35</td><td>点“突然聚集＋围聚”：先出“人数突增”，再出“长时间围聚”。</td></tr>
+      <tr><td>② 白名单区域和时段生效</td><td class="num">25</td><td>点“售票处排队（排队区白名单）”：灰线＝拦下不提示。“白名单”页签把第一张时间设为 14:10，突增示例也不提示。</td></tr>
+      <tr><td>③ 误报每小时 ≤3 次</td><td class="num">20</td><td>点“正常人流”：0 条提示；“误报自测”显示全部正常画面折合每小时次数。</td></tr>
+      <tr><td>④ 提示带截图和人数曲线</td><td class="num">10</td><td>“提示”页签：截图（右下角嵌人数曲线）＋曲线，点图看大图。</td></tr>
+      <tr><td>⑤ 说明完整</td><td class="num">10</td><td>本页：规则、模型与许可证、误报自测、硬件要求、部署步骤、SOP。</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="panel" id="rules">
+    <h2>识别规则、白名单和默认值的理由</h2>
+    <ul>
+      <li><b>突增：</b>某区域人数在 5 分钟内比这段时间的最低值多 ≥15 人且 ≥60%，连续 2 张都满足才提示。同时要求“绝对人数”和“比例”，避免人少时 3→6 或人多时 200→215 这类波动误报；和窗口内最低值比，而不是和上一张比，因为人数是逐渐涨上来的。</li>
+      <li><b>围聚：</b>区域内 ≥12 人、静止度 ≥0.5（相邻两张密度图的重合程度，正常走动的人流约 0.2–0.3），持续 ≥4 分钟。三个条件缺一不可；短暂停留（等红灯、拍照）不提示。静止度只比较人群分布，不跟踪任何人。</li>
+      <li><b>白名单：</b>区域设为排队区/表演区，或时间落在活动时段（可跨午夜，如 22:00–02:00）里，就只记录不提示；普通区域（例如“全画面”）会自动扣掉白名单区域，排队区里的人不会“从后门”触发提示。</li>
+      <li><b>误报控制：</b>连续 2 张确认 + 同一区域同类提示 15 分钟冷却。所有规则在首页“识别规则”页签里可改，改完立即重新判定。</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="models">
+    <h2>用了哪些模型、许可证</h2>
+    <table><thead><tr><th>用途</th><th>模型</th><th>来源与许可证</th><th>本项目怎么用</th></tr></thead><tbody>
+      <tr><td>人群密度（区域人数、静止度）</td><td>DM-Count（VGG19 骨干，NeurIPS 2020）两套权重：ShanghaiTech A（超密集）、B（街道）</td><td>模型代码 cvlab-stonybrook/DM-Count，MIT；权重取自 LWCC 发布包，MIT</td><td>导出 ONNX（动态尺寸）后 INT8 静态量化，每个 21 MB，比 FP32 快约 4 倍</td></tr>
+      <tr><td>行人检测（人很少时数人、画人框）</td><td>YOLO11n（COCO，只用“person”类）</td><td>Ultralytics，<b>AGPL-3.0</b>（商用需另购许可或换检测器）</td><td>构建时导出 ONNX（10.7 MB）；运行时只用 ONNX Runtime</td></tr>
+      <tr><td>推理引擎</td><td>ONNX Runtime（onnxruntime-node）</td><td>MIT</td><td>CPU 推理，Mac 上检测器可用 CoreML</td></tr>
+    </tbody></table>
+    <p class="hint">不含任何人脸、属性或身份模型。示例连续画面为 xAI Grok Imagine 在构建时生成的 AI 视频抽帧，不是真实监控。</p>
+  </section>
+
+  <section class="panel" id="falsealarm">
+    <h2>误报自测</h2>
+    <p><b>方法：</b><code>scripts/falsealarm.mjs</code> 用与网页相同的模型和默认规则，跑 8 段正常人流的连续画面（含排队区、表演区白名单场景），共 96 张，按每张间隔 90 秒折合 2.2 小时。这些画面里没有异常聚集，所以任何提示都算误报。</p>
+    <table><thead><tr><th>项目</th><th class="num">结果</th></tr></thead><tbody>
+      <tr><td>正常人流误报</td><td class="num">0 次 / 2.2 小时 = <b>0 次/小时</b>（要求 ≤3）</td></tr>
+      <tr><td>“突然聚集＋围聚”示例</td><td class="num">突增、围聚两类都识别</td></tr>
+    </tbody></table>
+    <p class="hint">诚实说明：相邻两张实际只隔约 0.8 秒，人走动得比真实 90 秒间隔少，静止度偏高，所以这个测法偏严（更容易误报“围聚”）。</p>
+  </section>
+
+  <section class="panel" id="edge">
+    <h2>边界测试</h2>
+    <p>方法：<code>scripts/edgecases05.mjs</code> 把突增示例和一段正常人流用 <code>scripts/build/degrade.py</code> 合成夜间 / 雾条件，再用同一套模型和规则重跑。条件是合成的近似，不等于真实夜景或雾天。</p>
+    <table><thead><tr><th>条件</th><th>突增 / 围聚 示例</th><th class="num">正常人流误报</th></tr></thead><tbody>
+      <tr><td>原图（AI 示例）</td><td>第 8 张 突增，第 12 张 围聚</td><td class="num">0（2.2 小时）</td></tr>
+      <tr><td>夜间（变暗 + 噪点）</td><td>第 10 张 突增（晚 2 张）；围聚 漏报</td><td class="num">0</td></tr>
+      <tr><td>雾 / 霾</td><td>突增、围聚 都漏报</td><td class="num">0</td></tr>
+    </tbody></table>
+    <ul><li>恶劣条件下系统都是<b>少数人</b>：提示来得晚或不来，而<b>不是</b>多报——正常人流在夜间、雾里都没有误报。</li><li>夜间：用红外 / 低照度摄像头；标定阶段在夜间再核对，夜间时段可放宽围聚人数阈值。</li><li>雾 / 霾：开启自动拉伸对比度（同一计数模型在 ShanghaiTech 合成雾图上误差 52% → 12.7%），尚未默认开启。</li></ul>
+  </section>
+
+  <section class="panel" id="hw">
+    <h2>硬件要求</h2>
+    <ul>
+      <li>最低：4 核 x86-64 或 Apple Silicon CPU，4 GB 内存，不需要 GPU；磁盘约 200 MB（程序＋模型＋示例）。</li>
+      <li>推荐：Apple M 系列 Mac 或 8 核以上 CPU，8 GB 内存。每路摄像头每 90 秒 1 张时，一台机器可轮询几十路。</li>
+      <li>软件：Node.js 20 以上。浏览器：Chrome / Safari / Edge 最新版。</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="deploy">
+    <h2>部署步骤</h2>
+    <pre>cd gather-05
+npm install --omit=dev
+scripts/build/export-models.sh &lt;校准图片目录&gt;   # 一次，生成 models/（只在构建时需要 Python）
+PORT=5816 node server.mjs                        # 打开 http://localhost:5816</pre>
+    <p>Mac（Apple Silicon）：<code>./run-mac.sh</code> 清除隔离属性、检查 Node、启动并打开浏览器。示例连续画面放在 <code>samples/</code>（不进 git）。</p>
+    <p>可选环境变量：<code>PORT</code>（默认 5816）、<code>HOST</code>（默认 127.0.0.1）、<code>BOARD_URL</code>（#10 看板地址，空＝不推送）、<code>ACCESS_KEY</code>（设置后提示接口需要密钥）、<code>DATA_DIR</code>、<code>ORT_THREADS</code>。</p>
+  </section>
+
+  <section class="panel" id="sop">
+    <h2>实施 SOP</h2>
+    <table><thead><tr><th>阶段</th><th>做什么</th><th>分局</th><th>我方</th><th>交付与验收</th><th>时长</th></tr></thead><tbody>
+      <tr><td>1 勘察</td><td>确定摄像头点位、每路关注区域、排队区和表演区</td><td>指定对接民警，提供点位清单和活动日程</td><td>现场踏勘</td><td>点位与区域表；双方签字</td><td>2 天</td></tr>
+      <tr><td>2 安装</td><td>内网服务器安装，接入抓拍图片目录</td><td>提供内网机器和图片权限</td><td>安装、离线自检</td><td>健康检查通过</td><td>1 天</td></tr>
+      <tr><td>3 标定</td><td>每路画面上画区域，设白名单区域和活动时段，按场地调突增/围聚阈值</td><td>确认白名单和阈值</td><td>标定并用一天的正常画面跑误报自测</td><td>误报 ≤3 次/小时/路</td><td>2 天</td></tr>
+      <tr><td>4 试运行</td><td>提示推送 #10 看板，值班民警复核</td><td>每天复核并标注误报</td><td>按误报调确认张数、冷却时间</td><td>误报 ≤3 次/小时/路</td><td>7 天</td></tr>
+      <tr><td>5 验收</td><td>按验收标准逐条演示</td><td>验收组</td><td>演示＋文档</td><td>验收单</td><td>1 天</td></tr>
+    </tbody></table>
+  </section>
+</main>
+
+<main class="doc lang-en" data-noi18n>
+  <h1>Abnormal Gathering Detection (#05)</h1>
+  <p class="hint">Client: Jiang'an District Public Security Bureau · mentor desk T01 · scene: Bagong House and Li Huangpi Road on holidays and event days. In a sequence from one camera it spots “people suddenly piling up” and “a crowd that stays put”; queue zones, stage zones and event periods are recorded but never prompted.</p>
+
+  <section class="panel how" id="how-en">
+    <h2>How it works</h2>
+    <p class="hint">Everything runs on this machine (ONNX Runtime, offline). It only measures how many people are in each zone and whether the crowd moves, never who; every result is a prompt reviewed by officers on the #10 board.</p>
+    <div class="flow"><span class="st">Frames from one camera</span><span class="ar">→</span><span class="st">Browser resizes to 768 px JPEG</span><span class="ar">→</span><span class="st m">DM-Count density grid (ONNX INT8)<br><small>dense model at 512 px first: >170 people → use it, else street model at 768 px</small></span><span class="ar">→</span><span class="st">Count per zone<br><small>ordinary zones exclude whitelist areas</small></span></div>
+    <div class="flow"><span class="st">Stillness = 1 − Σ|frame-to-frame density change| ÷ Σ(both)</span><span class="ar">→</span><span class="st m">evaluate()</span><span class="ar">→</span><span class="st">Rise: +≥15 people and +≥60% over the 5-min low, 2 frames in a row</span><span class="ar">→</span><span class="st">Gathering: ≥12 people, stillness ≥0.5, for ≥4 min</span><span class="ar">→</span><span class="st">15-min quiet time per zone and type</span></div>
+    <div class="flow"><span class="st">Whitelisted? queue / stage / event period</span><span class="ar">→</span><span class="st">Yes: recorded only (grey line)</span><span class="ar">→</span><span class="st lv">No: prompt + snapshot (people curve inset)</span><span class="ar">→</span><span class="st lv">#10 board, officer reviews</span></div>
+    <h3>Code map <span class="hint">(links to GitHub branch t01-gather, folder gather-05)</span></h3>
+    <table class="codemap"><thead><tr><th>File</th><th>What it does</th><th>Key functions</th></tr></thead><tbody><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/lib/infer.mjs" target="_blank" rel="noopener"><code>lib/infer.mjs</code></a></td><td>Local inference: decode, resize/normalise, two DM-Count density models + YOLO11n, automatic model choice, timing</td><td><code>analyze() · detectPeople()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/lib/samples.mjs" target="_blank" rel="noopener"><code>lib/samples.mjs</code></a></td><td>Built-in samples: analysed by name, cached, re-timed on this machine</td><td><code>createSampleCache()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/lib/alerts.mjs" target="_blank" rel="noopener"><code>lib/alerts.mjs</code></a></td><td>Alert validation (#05 only), append-only log, forwarding to the #10 board</td><td><code>normalizeAlert() · createAlertLog()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/lib/http.mjs" target="_blank" rel="noopener"><code>lib/http.mjs</code></a></td><td>HTTP helpers: gzip, no-transform, ?v= version on scripts and styles</td><td><code>send() · stampVersion()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/server.mjs" target="_blank" rel="noopener"><code>server.mjs</code></a></td><td>Entry point: wires routes to the functions above</td><td><code>route()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/public/gather-rules.js" target="_blank" rel="noopener"><code>public/gather-rules.js</code></a></td><td>Rules (pure functions): stillness, event periods, rise / gathering / confirmation / quiet time / whitelist</td><td><code>evaluate() · stillness() · inPeriod()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/public/geometry.js" target="_blank" rel="noopener"><code>public/geometry.js</code></a></td><td>People inside a zone polygon (ordinary zones leave whitelist areas out)</td><td><code>zoneCount() · inZone()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/public/app.js" target="_blank" rel="noopener"><code>public/app.js</code></a></td><td>Page: per-frame zone counts and stillness, prompts, snapshot with the people curve, judge demo</td><td><code>recompute() · alertSnapshot()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/public/common.js" target="_blank" rel="noopener"><code>public/common.js</code></a></td><td>Upload resize and requests, heatmap, chart, tutorial, lightbox, judge demo panel</td><td><code>analyze() · lineChart() · judgePanel()</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/scripts/falsealarm.mjs" target="_blank" rel="noopener"><code>scripts/falsealarm.mjs</code></a></td><td>False-alarm self-test: same model and rules over normal-flow footage, alerts per hour</td><td><code>—</code></td></tr><tr><td><a href="https://github.com/michaelq629/tuntun-saig-t06/blob/t01-gather/gather-05/scripts/edgecases05.mjs" target="_blank" rel="noopener"><code>scripts/edgecases05.mjs</code></a></td><td>Edge cases: the same rules under night / fog</td><td><code>—</code></td></tr></tbody></table>
+    <h3>Tools &amp; stack</h3>
+    <table class="codemap"><thead><tr><th>Kind</th><th>Tool / model</th><th>Version</th><th>Licence</th><th>Used for</th></tr></thead><tbody>
+<tr><td>Runtime</td><td>Node.js</td><td>≥20 (demo server 22)</td><td>MIT</td><td>Local HTTP server and scripts, no framework</td></tr>
+<tr><td></td><td>onnxruntime-node (ONNX Runtime)</td><td>1.22+</td><td>MIT</td><td>CPU inference of the INT8 models; CoreML for the detector on a Mac</td></tr>
+<tr><td></td><td>jpeg-js</td><td>0.4.4</td><td>BSD-3-Clause</td><td>JPEG decoding on the server (pure JS)</td></tr>
+<tr><td>Models</td><td>DM-Count (Wang et al., NeurIPS 2020)</td><td>ShanghaiTech A / B weights</td><td>MIT</td><td>Crowd density map → zone counts and stillness</td></tr>
+<tr><td></td><td>YOLO11n (Ultralytics, COCO)</td><td>8.4 export</td><td>AGPL-3.0</td><td>Counting boxes when sparse, drawing boxes</td></tr>
+<tr><td>Data</td><td>xAI Grok Imagine</td><td>build time only</td><td>xAI terms</td><td>Generated the demo and false-alarm footage (not real surveillance); never called at runtime</td></tr>
+<tr><td>Testing</td><td>node:test (built into Node)</td><td>—</td><td>MIT</td><td>Unit + end-to-end tests (rules, API, real models on the samples)</td></tr>
+<tr><td></td><td>Playwright (playwright-core)</td><td>1.57</td><td>Apache-2.0</td><td>Optional browser test: every button, all 5 judge steps</td></tr>
+<tr><td>Ops</td><td>systemd user service · Cloudflare Tunnel</td><td>—</td><td>—</td><td>Keeps the demo server running (:5816); the tunnel is only for the public URL</td></tr>
+</tbody></table>
+    <p class="hint">Built with AI coding assistance (Claude); all code was reviewed and is checked by automated tests.</p>
+  </section>
+
+  <section class="panel" id="script-en">
+    <h2>Demo script (rubric order, about 4 minutes)</h2>
+    <p>Easiest: click <b>“Judge demo”</b> at the top right of the home page; for each step click “Show me” — the app runs it on built-in samples and shows the proving number; the last page is a summary.</p>
+    <table><thead><tr><th>Criterion</th><th class="num">Pts</th><th>What to click / say</th></tr></thead><tbody>
+      <tr><td>① Detects both rises and gatherings</td><td class="num">35</td><td>“Sudden gathering + circle”: first “Sudden rise”, then “Long gathering”.</td></tr>
+      <tr><td>② Whitelist zones and periods work</td><td class="num">25</td><td>“Ticket queue”: grey line = held, no prompt. Set the first-frame time to 14:10 under “Whitelist”: the rise sample is held too.</td></tr>
+      <tr><td>③ ≤3 false alarms per hour</td><td class="num">20</td><td>“Normal flow”: 0 prompts; “False-alarm test” shows the rate over all normal footage.</td></tr>
+      <tr><td>④ Prompt carries snapshot + people curve</td><td class="num">10</td><td>“Prompts” tab: snapshot with the curve inset, plus the curve; click to enlarge.</td></tr>
+      <tr><td>⑤ Complete guide</td><td class="num">10</td><td>This page: rules, models and licences, false-alarm test, hardware, deployment, SOP.</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="panel"><h2>Rules, whitelist and why the defaults</h2><ul>
+    <li><b>Sudden rise:</b> within 5 minutes the zone count rises ≥15 people and ≥60% over the window's lowest value, on 2 frames in a row. Requiring both an absolute and a relative rise avoids 3→6 in a quiet street or 200→215 in a busy one; comparing with the window's low (not the previous frame) catches a rise that builds up gradually.</li>
+    <li><b>Gathering:</b> ≥12 people, stillness ≥0.5 (overlap of consecutive density maps; walking crowds measure 0.2–0.3), for ≥4 minutes. All three must hold; a short stop (red light, photo) is not prompted. Stillness compares the crowd's distribution only and never tracks anyone.</li>
+    <li><b>Whitelist:</b> queue/stage zones or event periods (may cross midnight, e.g. 22:00–02:00) are recorded but not prompted; ordinary zones such as “whole frame” leave whitelisted areas out, so a queue cannot trigger through the back door.</li>
+    <li><b>False alarms:</b> 2-frame confirmation + 15-minute quiet time per zone and type. Every rule is editable under “Rules” on the home page and re-applies at once.</li></ul></section>
+
+  <section class="panel"><h2>Models and licences</h2><table><thead><tr><th>Use</th><th>Model</th><th>Source &amp; licence</th><th>How it is used</th></tr></thead><tbody>
+    <tr><td>Crowd density (zone counts, stillness)</td><td>DM-Count (VGG19, NeurIPS 2020), ShanghaiTech A (dense) and B (street) weights</td><td>cvlab-stonybrook/DM-Count, MIT; weights from the LWCC release, MIT</td><td>Exported to ONNX (dynamic size), INT8 static quantisation: 21 MB each, ~4× faster than FP32</td></tr>
+    <tr><td>Person detection (sparse scenes, boxes)</td><td>YOLO11n (COCO “person”)</td><td>Ultralytics, <b>AGPL-3.0</b> (commercial use needs a licence or another detector)</td><td>Exported to ONNX at build time (10.7 MB); runtime uses ONNX Runtime only</td></tr>
+    <tr><td>Inference</td><td>ONNX Runtime (onnxruntime-node)</td><td>MIT</td><td>CPU; CoreML for the detector on a Mac</td></tr></tbody></table>
+    <p class="hint">No face, attribute or identity model. The sample sequences are frames from AI videos generated with xAI Grok Imagine at build time, not real surveillance.</p></section>
+
+  <section class="panel"><h2>False-alarm self-test</h2>
+    <p><b>Method:</b> <code>scripts/falsealarm.mjs</code> runs the page's model and default rules over 8 normal-flow sequences (including the queue and stage whitelist scenes), 96 frames, which at 90 s per frame is 2.2 hours. There is no abnormal gathering in this footage, so any prompt is a false alarm.</p>
+    <table><thead><tr><th>Item</th><th class="num">Result</th></tr></thead><tbody>
+      <tr><td>False alarms on normal flow</td><td class="num">0 in 2.2 hours = <b>0 per hour</b> (required ≤3)</td></tr>
+      <tr><td>“Sudden gathering + circle” sample</td><td class="num">both rise and gathering detected</td></tr></tbody></table>
+    <p class="hint">Honest note: consecutive frames are really ~0.8 s apart, so people move less than in a real 90 s interval and stillness reads high; the test is therefore stricter than reality (more likely to raise a false “gathering”).</p></section>
+
+  <section class="panel" id="edge-en"><h2>Edge cases</h2>
+    <p>Method: <code>scripts/edgecases05.mjs</code> re-runs the gathering sample and a normal-flow clip, degraded to night / fog with <code>scripts/build/degrade.py</code>, through the same model and rules. Synthetic approximations, not real night or fog footage.</p>
+    <table><thead><tr><th>Condition</th><th>Rise / gathering sample</th><th class="num">False alarms on normal flow</th></tr></thead><tbody>
+      <tr><td>Original (AI sample)</td><td>rise at frame 8, gathering at frame 12</td><td class="num">0 (2.2 hours)</td></tr>
+      <tr><td>Night (darkened + noise)</td><td>rise at frame 10 (2 frames late); gathering missed</td><td class="num">0</td></tr>
+      <tr><td>Fog / haze</td><td>rise and gathering both missed</td><td class="num">0</td></tr></tbody></table>
+    <ul><li>Bad conditions make the system <b>undercount</b>: prompts come late or not at all, <b>not</b> extra false alarms — normal flow raised none at night or in fog.</li><li>Night: IR / low-light cameras; re-check during calibration at night and lower the gathering head-count at night.</li><li>Fog / haze: turn on automatic contrast stretch (with the same counting model, error on synthetic-fog ShanghaiTech images fell from 52% to 12.7%); not on by default yet.</li></ul></section>
+
+  <section class="panel"><h2>Hardware</h2><ul><li>Minimum: 4-core x86-64 or Apple Silicon CPU, 4 GB RAM, no GPU; ~200 MB disk.</li><li>Recommended: Apple M-series Mac or 8+ cores, 8 GB RAM. At one frame per camera every 90 s, one machine can poll dozens of cameras.</li><li>Software: Node.js 20+. Browser: current Chrome / Safari / Edge.</li></ul></section>
+
+  <section class="panel"><h2>Deployment</h2><pre>cd gather-05
+npm install --omit=dev
+scripts/build/export-models.sh &lt;calibration-image-dir&gt;   # once, builds models/ (Python only at build time)
+PORT=5816 node server.mjs                                 # opens http://localhost:5816</pre>
+    <p>Mac (Apple Silicon): <code>./run-mac.sh</code> clears quarantine, checks Node, starts and opens the browser. Sample sequences live in <code>samples/</code> (not in git).</p>
+    <p>Optional: <code>PORT</code> (default 5816), <code>HOST</code> (default 127.0.0.1), <code>BOARD_URL</code> (#10 board, empty = off), <code>ACCESS_KEY</code>, <code>DATA_DIR</code>, <code>ORT_THREADS</code>.</p></section>
+
+  <section class="panel"><h2>Implementation SOP</h2><table><thead><tr><th>Phase</th><th>Work</th><th>Bureau</th><th>Us</th><th>Acceptance</th><th>Days</th></tr></thead><tbody>
+    <tr><td>1 Survey</td><td>Cameras, zones, queue and stage areas</td><td>Contact officer, camera list, event calendar</td><td>Site visit</td><td>Signed zone table</td><td>2</td></tr>
+    <tr><td>2 Install</td><td>Intranet server, image feed</td><td>Machine and access</td><td>Install, offline self-check</td><td>Health check passes</td><td>1</td></tr>
+    <tr><td>3 Calibrate</td><td>Zones, whitelist zones and periods, rise/gathering thresholds per site</td><td>Approve whitelist and thresholds</td><td>Calibrate, run the false-alarm test on a day of normal footage</td><td>≤3 false alarms/h/camera</td><td>2</td></tr>
+    <tr><td>4 Trial</td><td>Prompts to the #10 board, officers review</td><td>Daily review, mark false alarms</td><td>Tune confirmation frames and quiet time</td><td>≤3 false alarms/h/camera</td><td>7</td></tr>
+    <tr><td>5 Acceptance</td><td>Rubric demo</td><td>Panel</td><td>Demo + docs</td><td>Signed form</td><td>1</td></tr></tbody></table></section>
+</main>
+<script type="module">
+import { initLang, lang } from '/i18n.js';
+initLang();
+const jumpToEnglishSection = () => {
+  const target = { '#how': 'how-en', '#script': 'script-en', '#edge': 'edge-en' }[location.hash];
+  if (target && lang() === 'en') document.getElementById(target).scrollIntoView();
+};
+jumpToEnglishSection();
+document.addEventListener('langchange', jumpToEnglishSection);
+document.getElementById('btnPrint').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>

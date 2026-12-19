@@ -1,0 +1,25 @@
+{
+  "name": "gather-t05",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SAIG #05 异常聚集识别 — 人数突增与长时间围聚提示，本机离线 ONNX Runtime",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test \"tests/unit/*.test.mjs\" \"tests/e2e/*.test.mjs\"",
+    "test:ui": "sh tests/ui/run.sh",
+    "lint": "node scripts/check-no-comments.mjs",
+    "falsealarm": "node scripts/falsealarm.mjs"
+  },
+  "dependencies": {
+    "jpeg-js": "^0.4.4",
+    "onnxruntime-node": "^1.22.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.57.0"
+  },
+  "license": "MIT"
+}
