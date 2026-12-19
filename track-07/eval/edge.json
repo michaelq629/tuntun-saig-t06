@@ -1,0 +1,142 @@
+{
+ "at": "2026-12-18T11:31:06.179Z",
+ "th": {
+  "z": 2.4,
+  "zPossible": 1.5,
+  "minHeight": 0.15
+ },
+ "rows": [
+  {
+   "key": "白天路线（其余 6 个目标）",
+   "zh": "白天路线（其余 6 个目标）",
+   "en": "Daytime routes (other 6 targets)",
+   "recall": 0.8888888888888888,
+   "precision": 0.8205128205128205,
+   "found": 64,
+   "want": 72,
+   "hits": 78,
+   "noteZh": "AI 生成的原图，未加干扰",
+   "noteEn": "generated images, no synthetic change"
+  },
+  {
+   "key": "傍晚 / 夜间路线（T6、T7）",
+   "zh": "傍晚 / 夜间路线（T6、T7）",
+   "en": "Dusk / night routes (T6, T7)",
+   "recall": 0.625,
+   "precision": 0.8333333333333334,
+   "found": 15,
+   "want": 24,
+   "hits": 18,
+   "noteZh": "AI 生成的原图，未加干扰",
+   "noteEn": "generated images, no synthetic change"
+  },
+  {
+   "key": "night",
+   "zh": "夜间偏色（变暗 + 橙色路灯光）",
+   "en": "Night cast (darker + orange street light)",
+   "recall": 0.8229166666666666,
+   "precision": 0.8229166666666666,
+   "found": 79,
+   "want": 96,
+   "hits": 96,
+   "noteZh": "人为加在查询图上",
+   "noteEn": "applied to the query image"
+  },
+  {
+   "key": "rain",
+   "zh": "雨（亮色雨丝）",
+   "en": "Rain (bright streaks)",
+   "recall": 0.75,
+   "precision": 0.7741935483870968,
+   "found": 72,
+   "want": 96,
+   "hits": 93,
+   "noteZh": "人为加在查询图上",
+   "noteEn": "applied to the query image"
+  },
+  {
+   "key": "fog",
+   "zh": "雾（50% 灰白叠加）",
+   "en": "Fog (50% grey-white veil)",
+   "recall": 0.8125,
+   "precision": 0.7959183673469388,
+   "found": 78,
+   "want": 96,
+   "hits": 98,
+   "noteZh": "人为加在查询图上",
+   "noteEn": "applied to the query image"
+  },
+  {
+   "key": "blur",
+   "zh": "运动/对焦模糊（8 像素）",
+   "en": "Blur (8 px)",
+   "recall": 0.40625,
+   "precision": 0.5492957746478874,
+   "found": 39,
+   "want": 96,
+   "hits": 71,
+   "noteZh": "人为加在查询图上",
+   "noteEn": "applied to the query image"
+  },
+  {
+   "key": "lowres",
+   "zh": "低分辨率（320×180 放大回原尺寸）",
+   "en": "Low resolution (320×180 upscaled)",
+   "recall": 0.6145833333333334,
+   "precision": 0.7763157894736842,
+   "found": 59,
+   "want": 96,
+   "hits": 76,
+   "noteZh": "人为加在查询图上",
+   "noteEn": "applied to the query image"
+  },
+  {
+   "key": "jpeg",
+   "zh": "JPEG 重度压缩（质量 8）",
+   "en": "Heavy JPEG (quality 8)",
+   "recall": 0.40625,
+   "precision": 0.639344262295082,
+   "found": 39,
+   "want": 96,
+   "hits": 61,
+   "noteZh": "人为加在查询图上",
+   "noteEn": "applied to the query image"
+  },
+  {
+   "key": "occlude",
+   "zh": "下半身被遮挡 40%（栏杆/车辆）",
+   "en": "Lower 40% occluded (railing / car)",
+   "recall": 0.6666666666666666,
+   "precision": 0.7529411764705882,
+   "found": 64,
+   "want": 96,
+   "hits": 85,
+   "noteZh": "人为加在查询图上",
+   "noteEn": "applied to the query image"
+  },
+  {
+   "key": "mirror",
+   "zh": "镜像（反方向行走）",
+   "en": "Mirrored (walking the other way)",
+   "recall": 0.7708333333333334,
+   "precision": 0.7474747474747475,
+   "found": 74,
+   "want": 96,
+   "hits": 99,
+   "noteZh": "人为加在查询图上",
+   "noteEn": "applied to the query image"
+  },
+  {
+   "key": "decoy",
+   "zh": "撞衫干扰（同一人只换一种颜色，8 张）",
+   "en": "Look-alike decoys (same person, one colour changed; 8 images)",
+   "recall": 0.8229166666666666,
+   "precision": 0.8229166666666666,
+   "found": 79,
+   "want": 96,
+   "hits": 96,
+   "noteZh": "32 次检索中，干扰图被误报 10 次",
+   "noteEn": "decoys wrongly returned 10 times in 32 searches"
+  }
+ ]
+}

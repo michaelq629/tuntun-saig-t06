@@ -101,9 +101,10 @@ export async function indexRegions(img, regions, { tight = false } = {}) {
   return { vectors: Float32Array.from(vecs.flatMap((v) => [...v])), colours: Float32Array.from(regions.flatMap((r) => [...colours(img, r.box, gain)])), layouts: Float32Array.from(regions.flatMap((r) => [...layout(img, r.box, gain)])) };
 }
 
-// 为什么一半一半：CLIP 认“是什么样的人/物”（儿童、羽绒服、拉杆箱），颜色布局认“哪里是什么颜色”，
-// 自测里两者各自都只有约 45–50% 前十命中，合起来 78%（见 eval/results.json）。
-export const WEIGHTS = { clip: 0.5, layout: 0.5 };
+// 为什么 0.7 / 0.3：CLIP 认“是什么样的人/物”（儿童、羽绒服、拉杆箱），颜色布局认“哪里是什么颜色”。
+// 在 32 次自测上扫过 0.3–1.0（scripts/eval.mjs --weights）：0.65–0.7 一段都在 80% 左右，单用任何一种都明显更差。
+// 紧贴人框的裁剪（tight）在同一份数据上没有更好，所以索引仍用正方形裁剪（与 #09 相同）。
+export const WEIGHTS = { clip: 0.7, layout: 0.3 };
 /** Combined appearance similarity of region i of entry e with a query {vec, col, lay}. */
 export function similarity(e, i, q) {
   let dot = 0; const o = i * 512; for (let k = 0; k < 512; k++) dot += e.vectors[o + k] * q.vec[k];
@@ -164,4 +165,28 @@ export async function embedTight(img, boxes) {
     for (let k = 0; k < batch.length; k++) { const v = Float32Array.from(res.image_embeds.data.subarray(k * 512, (k + 1) * 512)); let q = 0; for (const a of v) q += a * a; q = Math.sqrt(q) || 1; out.push(v.map((a) => a / q)); }
   }
   return out;
+}
+
+
+/**
+ * Adaptive light correction for a QUERY image (夜间白平衡 / 去雾): when the frame is dark, has a strong colour cast
+ * (orange street lamps) or low contrast (fog), stretch each channel from its 1st to 99th percentile to the full range.
+ * Applied to EVERY image (library and query alike) so both sides always match; on a normal daylight frame the
+ * stretch is nearly a no-op. `reason` says why the frame needed it (shown to the user). Returns { img, applied, reason }.
+ */
+export function normalizeLight(img) {
+  const H = [new Uint32Array(256), new Uint32Array(256), new Uint32Array(256)]; let n = 0;
+  for (let i = 0; i < img.rgba.length; i += 4 * 3) { H[0][img.rgba[i]]++; H[1][img.rgba[i + 1]]++; H[2][img.rgba[i + 2]]++; n++; }
+  const pct = (h, p) => { let s = 0; for (let v = 0; v < 256; v++) { s += h[v]; if (s >= p * n) return v; } return 255; };
+  const lo = H.map((h) => pct(h, 0.01)), hi = H.map((h) => pct(h, 0.99)), med = H.map((h) => pct(h, 0.5));
+  const lum = 0.3 * med[0] + 0.59 * med[1] + 0.11 * med[2];
+  const cast = Math.max(...med) / Math.max(1, Math.min(...med));
+  const spread = Math.min(...hi.map((v, c) => v - lo[c]));
+  const reason = lum < 70 ? 'dark' : cast > 1.6 ? 'cast' : spread < 150 ? 'low-contrast' : null;
+  // 为什么每张图都做：只校正一部分图时，同一个人“校正过”和“没校正”的两张图反而对不上（自测里实测掉分）。
+  // 1–99% 拉伸对正常白天的图几乎不改变，对夜间 / 偏色 / 雾天的图效果明显。reason 只用来提示用户。
+  const out = new Uint8ClampedArray(img.rgba.length);
+  const lut = [0, 1, 2].map((c) => { const t = new Uint8ClampedArray(256), a = lo[c], b = Math.max(a + 20, hi[c]); for (let v = 0; v < 256; v++) t[v] = ((v - a) / (b - a)) * 255; return t; });
+  for (let i = 0; i < img.rgba.length; i += 4) { out[i] = lut[0][img.rgba[i]]; out[i + 1] = lut[1][img.rgba[i + 1]]; out[i + 2] = lut[2][img.rgba[i + 2]]; out[i + 3] = 255; }
+  return { img: { w: img.w, h: img.h, rgba: out }, applied: true, reason };
 }

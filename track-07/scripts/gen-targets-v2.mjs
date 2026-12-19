@@ -25,7 +25,8 @@ const jobs = truth.images.filter((im) => !im.query).filter((im) => process.argv.
   const t = TARGETS.find((x) => x.id === (im.target || im.lookalikeOf));
   const ref = path.join(fs.existsSync(path.join(OLD, `${t.id}-1.jpg`)) ? OLD : IMG, `${t.id}-1.jpg`);
   const scene = `Show this exact same ${subject[t.kind]} (identical clothing, colours, bag, build and hair) seen from a fixed security camera about 4 meters high, wide angle, looking down at ${SCENES[im.camera]}. Time of day: ${light(im.time.slice(11, 16))}. They are in the foreground, walking; several other ordinary pedestrians in dark neutral clothes nearby and in the background. ${NOTEXT}`;
-  const prompt = im.lookalikeOf ? `${scene} Change exactly one thing: ${t.alt} — keep everything else identical.` : scene;
+  // the first D6 run kept the orange hoodie: state the colour change twice and forbid the old colour
+  const prompt = im.lookalikeOf ? `${scene} IMPORTANT colour change: ${t.alt}. The garment colour must clearly differ from the reference image (do NOT keep the original colour); everything else identical.` : scene;
   return { im, ref, prompt };
 });
 

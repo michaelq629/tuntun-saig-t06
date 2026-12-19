@@ -2,7 +2,7 @@
   --accent: #4f46e5; --accent-2: #6366f1; --accent-soft: #eef0ff; --accent-ink: #312e81;
   --bg: #f6f7fb; --card: #ffffff; --ink: #14161f; --ink-2: #5a6072; --ink-3: #8b90a0; --line: #e6e8ef;
   --good: #0f9d6b; --warn: #c2410c; --radius: 18px; --shadow: 0 1px 2px rgba(20,22,31,.04), 0 8px 30px rgba(20,22,31,.06);
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
@@ -145,4 +145,17 @@ footer { text-align: center; color: var(--ink-3); font-size: 12px; padding: 0 0 
   .demos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .demo span { display: none; }
   .chosen { grid-template-columns: 1fr; }
+}
+
+/* ---- design pass 2026-12-18: calm quick wins ---- */
+.demo span, .thumb small { font-size: 12px; }
+.goHint { margin: -6px 0 0; font-size: 13px; color: var(--ink-3); text-align: center; }
+#goBtn:not(:disabled) + .goHint { display: none; }
+.rub button.primary { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.rub button.primary:hover:not(:disabled) { background: var(--accent-soft); }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 620px) {
+  .actions button, .tab, .chip, .rub button, .tourBtns button, #sheetClose { min-height: 44px; }
+  .actions button, #sheetClose { min-width: 44px; }
+  .redline { font-size: 13px; }
 }

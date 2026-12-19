@@ -1,94 +1,94 @@
 {
- "at": "2026-12-18T09:36:32.706Z",
+ "at": "2026-12-18T11:25:10.859Z",
  "th": {
-  "z": 2,
-  "zPossible": 1.25,
+  "z": 2.4,
+  "zPossible": 1.5,
   "minHeight": 0.15
  },
- "recall": 0.5520833333333334,
- "precision": 0.5578947368421052,
- "found": 53,
+ "recall": 0.8229166666666666,
+ "precision": 0.8229166666666666,
+ "found": 79,
  "want": 96,
- "hits": 95,
+ "hits": 96,
  "orderOk": 32,
  "queries": 32,
- "slowestMs": 63.41035300000112,
+ "slowestMs": 82.26897300000019,
  "sweep": [
   {
    "th": 1.5,
-   "recall": 0.625,
-   "precision": 0.496,
-   "hits": 121,
+   "recall": 0.927,
+   "precision": 0.712,
+   "hits": 125,
    "orderOk": 32
   },
   {
    "th": 1.75,
-   "recall": 0.573,
-   "precision": 0.509,
-   "hits": 108,
+   "recall": 0.927,
+   "precision": 0.736,
+   "hits": 121,
    "orderOk": 32
   },
   {
    "th": 2,
-   "recall": 0.552,
-   "precision": 0.558,
-   "hits": 95,
+   "recall": 0.896,
+   "precision": 0.761,
+   "hits": 113,
    "orderOk": 32
   },
   {
-   "th": 2.25,
-   "recall": 0.479,
-   "precision": 0.59,
-   "hits": 78,
+   "th": 2.2,
+   "recall": 0.865,
+   "precision": 0.79,
+   "hits": 105,
+   "orderOk": 32
+  },
+  {
+   "th": 2.3,
+   "recall": 0.854,
+   "precision": 0.804,
+   "hits": 102,
+   "orderOk": 32
+  },
+  {
+   "th": 2.4,
+   "recall": 0.823,
+   "precision": 0.823,
+   "hits": 96,
    "orderOk": 32
   },
   {
    "th": 2.5,
-   "recall": 0.427,
-   "precision": 0.594,
-   "hits": 69,
+   "recall": 0.781,
+   "precision": 0.843,
+   "hits": 89,
    "orderOk": 32
   },
   {
    "th": 2.75,
-   "recall": 0.313,
-   "precision": 0.6,
-   "hits": 50,
+   "recall": 0.698,
+   "precision": 0.838,
+   "hits": 80,
    "orderOk": 32
   },
   {
    "th": 3,
-   "recall": 0.25,
-   "precision": 0.706,
-   "hits": 34,
-   "orderOk": 32
-  },
-  {
-   "th": 3.25,
-   "recall": 0.198,
-   "precision": 0.731,
-   "hits": 26,
+   "recall": 0.656,
+   "precision": 0.863,
+   "hits": 73,
    "orderOk": 32
   },
   {
    "th": 3.5,
-   "recall": 0.167,
-   "precision": 0.762,
-   "hits": 21,
-   "orderOk": 32
-  },
-  {
-   "th": 3.75,
-   "recall": 0.125,
-   "precision": 0.706,
-   "hits": 17,
+   "recall": 0.5,
+   "precision": 0.889,
+   "hits": 54,
    "orderOk": 32
   },
   {
    "th": 4,
-   "recall": 0.073,
-   "precision": 0.7,
-   "hits": 10,
+   "recall": 0.25,
+   "precision": 0.923,
+   "hits": 26,
    "orderOk": 32
   }
  ],
@@ -104,7 +104,7 @@
     "C01-021"
    ],
    "order": true,
-   "ms": 48.67623100000128,
+   "ms": 60.66210300000057,
    "possible": 0
   },
   {
@@ -113,55 +113,52 @@
    "query": "T1-2",
    "found": 3,
    "want": 3,
-   "hits": 4,
-   "wrong": [
-    "D5"
-   ],
+   "hits": 3,
+   "wrong": [],
    "order": true,
-   "ms": 49.22239500000069,
+   "ms": 60.06548599999951,
    "possible": 0
   },
   {
    "target": "T1",
    "zh": "走失儿童：红色连帽衫、蓝牛仔裤、黄色双肩包",
    "query": "T1-3",
-   "found": 2,
+   "found": 3,
    "want": 3,
    "hits": 4,
    "wrong": [
-    "C01-021",
-    "C03-045"
+    "D1"
    ],
    "order": true,
-   "ms": 50.090024000000994,
-   "possible": 1
+   "ms": 58.319790999999896,
+   "possible": 0
   },
   {
    "target": "T1",
    "zh": "走失儿童：红色连帽衫、蓝牛仔裤、黄色双肩包",
    "query": "T1-4",
-   "found": 3,
+   "found": 2,
    "want": 3,
-   "hits": 4,
+   "hits": 3,
    "wrong": [
-    "C04-047"
+    "D1"
    ],
    "order": true,
-   "ms": 50.3737770000007,
-   "possible": 0
+   "ms": 58.66394700000092,
+   "possible": 1
   },
   {
    "target": "T2",
    "zh": "粉色拉杆箱（米色长大衣女子拖行）",
    "query": "T2-1",
-   "found": 2,
+   "found": 3,
    "want": 3,
-   "hits": 3,
+   "hits": 4,
    "wrong": [
-    "C02-027"
+    "D2"
    ],
    "order": true,
-   "ms": 11.385985000000801,
+   "ms": 13.447468000000299,
    "possible": 0
   },
   {
@@ -172,40 +169,37 @@
    "want": 3,
    "hits": 4,
    "wrong": [
-    "C02-017"
+    "C02-027"
    ],
    "order": true,
-   "ms": 11.266454000000522,
+   "ms": 13.70482500000071,
    "possible": 0
   },
   {
    "target": "T2",
    "zh": "粉色拉杆箱（米色长大衣女子拖行）",
    "query": "T2-3",
-   "found": 2,
+   "found": 3,
    "want": 3,
    "hits": 4,
    "wrong": [
-    "C01-002",
-    "C02-017"
+    "C01-005"
    ],
    "order": true,
-   "ms": 13.142330000000584,
-   "possible": 1
+   "ms": 14.26063400000021,
+   "possible": 0
   },
   {
    "target": "T2",
    "zh": "粉色拉杆箱（米色长大衣女子拖行）",
    "query": "T2-4",
-   "found": 2,
+   "found": 3,
    "want": 3,
    "hits": 3,
-   "wrong": [
-    "C02-047"
-   ],
+   "wrong": [],
    "order": true,
-   "ms": 10.697748999999021,
-   "possible": 1
+   "ms": 13.696003000000928,
+   "possible": 0
   },
   {
    "target": "T3",
@@ -215,50 +209,48 @@
    "want": 3,
    "hits": 3,
    "wrong": [
-    "D1"
+    "D3"
    ],
    "order": true,
-   "ms": 50.374674999999115,
-   "possible": 0
+   "ms": 60.873349999999846,
+   "possible": 1
   },
   {
    "target": "T3",
    "zh": "绿夹克、灰裤、黑色棒球帽、黑双肩包男子",
    "query": "T3-2",
-   "found": 2,
+   "found": 3,
    "want": 3,
    "hits": 3,
-   "wrong": [
-    "C01-033"
-   ],
+   "wrong": [],
    "order": true,
-   "ms": 50.976268999998865,
+   "ms": 58.57887599999958,
    "possible": 0
   },
   {
    "target": "T3",
    "zh": "绿夹克、灰裤、黑色棒球帽、黑双肩包男子",
    "query": "T3-3",
-   "found": 0,
+   "found": 2,
    "want": 3,
-   "hits": 1,
+   "hits": 3,
    "wrong": [
-    "C01-051"
+    "C02-004"
    ],
    "order": true,
-   "ms": 51.746580000000904,
+   "ms": 67.78691199999957,
    "possible": 1
   },
   {
    "target": "T3",
    "zh": "绿夹克、灰裤、黑色棒球帽、黑双肩包男子",
    "query": "T3-4",
-   "found": 1,
+   "found": 2,
    "want": 3,
-   "hits": 1,
+   "hits": 2,
    "wrong": [],
    "order": true,
-   "ms": 55.91546300000118,
+   "ms": 57.94455200000084,
    "possible": 0
   },
   {
@@ -270,23 +262,22 @@
    "hits": 3,
    "wrong": [],
    "order": true,
-   "ms": 53.695707999999286,
+   "ms": 57.69742899999983,
    "possible": 0
   },
   {
    "target": "T4",
    "zh": "藏青羽绒服、棕裤、灰毛线帽、拄拐杖老人",
    "query": "T4-2",
-   "found": 1,
+   "found": 3,
    "want": 3,
-   "hits": 3,
+   "hits": 4,
    "wrong": [
-    "T1-3",
-    "D6"
+    "D4"
    ],
    "order": true,
-   "ms": 53.63900400000057,
-   "possible": 1
+   "ms": 57.278065999998944,
+   "possible": 0
   },
   {
    "target": "T4",
@@ -294,42 +285,37 @@
    "query": "T4-3",
    "found": 3,
    "want": 3,
-   "hits": 4,
-   "wrong": [
-    "C04-022"
-   ],
+   "hits": 3,
+   "wrong": [],
    "order": true,
-   "ms": 54.11287799999991,
+   "ms": 58.81389200000012,
    "possible": 0
   },
   {
    "target": "T4",
    "zh": "藏青羽绒服、棕裤、灰毛线帽、拄拐杖老人",
    "query": "T4-4",
-   "found": 2,
+   "found": 3,
    "want": 3,
-   "hits": 3,
+   "hits": 4,
    "wrong": [
     "C01-031"
    ],
    "order": true,
-   "ms": 63.31347300000016,
-   "possible": 1
+   "ms": 57.519828999998936,
+   "possible": 0
   },
   {
    "target": "T5",
    "zh": "紫色羽绒服、黑短裙、白色斜挎包女孩",
    "query": "T5-1",
-   "found": 2,
+   "found": 3,
    "want": 3,
-   "hits": 4,
-   "wrong": [
-    "C04-002",
-    "C02-037"
-   ],
+   "hits": 3,
+   "wrong": [],
    "order": true,
-   "ms": 49.3173139999999,
-   "possible": 1
+   "ms": 59.18672200000037,
+   "possible": 0
   },
   {
    "target": "T5",
@@ -337,12 +323,10 @@
    "query": "T5-2",
    "found": 3,
    "want": 3,
-   "hits": 4,
-   "wrong": [
-    "C03-032"
-   ],
+   "hits": 3,
+   "wrong": [],
    "order": true,
-   "ms": 63.41035300000112,
+   "ms": 57.96447400000034,
    "possible": 0
   },
   {
@@ -353,26 +337,23 @@
    "want": 3,
    "hits": 4,
    "wrong": [
-    "C02-009"
+    "D5"
    ],
    "order": true,
-   "ms": 50.10538400000041,
+   "ms": 55.2848869999998,
    "possible": 0
   },
   {
    "target": "T5",
    "zh": "紫色羽绒服、黑短裙、白色斜挎包女孩",
    "query": "T5-4",
-   "found": 1,
+   "found": 3,
    "want": 3,
    "hits": 3,
-   "wrong": [
-    "C01-001",
-    "C02-009"
-   ],
+   "wrong": [],
    "order": true,
-   "ms": 47.989338999999745,
-   "possible": 1
+   "ms": 56.44771299999957,
+   "possible": 0
   },
   {
    "target": "T6",
@@ -385,62 +366,58 @@
     "D6"
    ],
    "order": true,
-   "ms": 4.0907010000009905,
+   "ms": 3.136481999999887,
    "possible": 3
   },
   {
    "target": "T6",
    "zh": "橙色卫衣骑白色电动车男子",
    "query": "T6-2",
-   "found": 0,
+   "found": 1,
    "want": 3,
    "hits": 1,
-   "wrong": [
-    "D6"
-   ],
+   "wrong": [],
    "order": true,
-   "ms": 2.4932609999996203,
+   "ms": 2.9662159999988944,
    "possible": 2
   },
   {
    "target": "T6",
    "zh": "橙色卫衣骑白色电动车男子",
    "query": "T6-3",
-   "found": 1,
+   "found": 2,
    "want": 3,
-   "hits": 1,
-   "wrong": [],
+   "hits": 3,
+   "wrong": [
+    "D6"
+   ],
    "order": true,
-   "ms": 2.530953999999838,
-   "possible": 1
+   "ms": 3.005474999999933,
+   "possible": 0
   },
   {
    "target": "T6",
    "zh": "橙色卫衣骑白色电动车男子",
    "query": "T6-4",
-   "found": 1,
+   "found": 0,
    "want": 3,
-   "hits": 1,
+   "hits": 0,
    "wrong": [],
    "order": true,
-   "ms": 3.1663789999984147,
+   "ms": 2.9984590000003664,
    "possible": 2
   },
   {
    "target": "T7",
    "zh": "白色长大衣、黑裤、红色手提包女子",
    "query": "T7-1",
-   "found": 1,
+   "found": 3,
    "want": 3,
-   "hits": 4,
-   "wrong": [
-    "C03-017",
-    "C04-068",
-    "C01-073"
-   ],
+   "hits": 3,
+   "wrong": [],
    "order": true,
-   "ms": 50.68947399999888,
-   "possible": 1
+   "ms": 55.79763599999933,
+   "possible": 0
   },
   {
    "target": "T7",
@@ -450,41 +427,35 @@
    "want": 3,
    "hits": 4,
    "wrong": [
-    "C04-060"
+    "D7"
    ],
    "order": true,
-   "ms": 44.79186200000004,
+   "ms": 57.03211300000112,
    "possible": 0
   },
   {
    "target": "T7",
    "zh": "白色长大衣、黑裤、红色手提包女子",
    "query": "T7-3",
-   "found": 2,
+   "found": 3,
    "want": 3,
-   "hits": 4,
-   "wrong": [
-    "T2-4",
-    "C01-067"
-   ],
+   "hits": 3,
+   "wrong": [],
    "order": true,
-   "ms": 50.347287000000506,
+   "ms": 82.26897300000019,
    "possible": 0
   },
   {
    "target": "T7",
    "zh": "白色长大衣、黑裤、红色手提包女子",
    "query": "T7-4",
-   "found": 0,
+   "found": 3,
    "want": 3,
-   "hits": 2,
-   "wrong": [
-    "C01-067",
-    "C03-071"
-   ],
+   "hits": 3,
+   "wrong": [],
    "order": true,
-   "ms": 51.07342499999868,
-   "possible": 1
+   "ms": 58.282860000001165,
+   "possible": 0
   },
   {
    "target": "T8",
@@ -495,56 +466,50 @@
    "hits": 2,
    "wrong": [],
    "order": true,
-   "ms": 9.939033000000563,
-   "possible": 0
+   "ms": 12.843876999999338,
+   "possible": 1
   },
   {
    "target": "T8",
    "zh": "银色拉杆箱（黑色皮夹克男子拖行）",
    "query": "T8-2",
-   "found": 0,
+   "found": 3,
    "want": 3,
    "hits": 4,
    "wrong": [
-    "C02-021",
-    "D8",
-    "C03-029",
-    "C04-065"
+    "C02-021"
    ],
    "order": true,
-   "ms": 10.189800999998624,
-   "possible": 2
+   "ms": 12.977047000000312,
+   "possible": 0
   },
   {
    "target": "T8",
    "zh": "银色拉杆箱（黑色皮夹克男子拖行）",
    "query": "T8-3",
-   "found": 0,
+   "found": 1,
    "want": 3,
    "hits": 2,
    "wrong": [
-    "C02-021",
-    "D8"
+    "C01-009"
    ],
    "order": true,
-   "ms": 12.361581000001024,
-   "possible": 2
+   "ms": 12.39732499999991,
+   "possible": 1
   },
   {
    "target": "T8",
    "zh": "银色拉杆箱（黑色皮夹克男子拖行）",
    "query": "T8-4",
-   "found": 0,
+   "found": 2,
    "want": 3,
    "hits": 3,
    "wrong": [
-    "C02-021",
-    "D8",
-    "C03-029"
+    "D8"
    ],
    "order": true,
-   "ms": 9.472643000000971,
-   "possible": 2
+   "ms": 12.986949000000095,
+   "possible": 1
   }
  ]
 }

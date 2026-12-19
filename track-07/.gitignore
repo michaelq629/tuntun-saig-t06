@@ -15,3 +15,7 @@ VERSION
 *.log
 shots/_*
 library/images-v1/
+library/vectors-*.bin
+scripts/promote.sh
+scripts/staging.sh
+scripts/promote-tree.sh

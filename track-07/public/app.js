@@ -6,7 +6,8 @@ const L = (zh, en) => (lang === 'en' ? en : zh);
 
 const I18N = {
   title: ['跨摄像头轨迹溯源', 'Cross-camera trajectory'],
-  subtitle: ['给一个人或一件物品，在 4 个摄像头的抓拍图里找出它，按时间画出去向', 'Pick a person or an object, find it in 4 cameras’ snapshots, and draw where it went in time order'],
+  subtitle: ['给一个人或一件物品，在 4 个摄像头的抓拍图里找出它，按时间画出去向', 'Pick a person or an object, find it in 4 cameras\' snapshots, and draw where it went in time order'],
+  goHint: ['先选一个目标', 'Pick a target first'],
   tour: ['演示教程', 'Show me how'], judge: ['评审演示', 'Judge demo'],
   redline: ['只看外观（衣着颜色、背包、行李箱、电动车），不用人脸、不做身份比对、不输出身份信息 · 结果只是“提示”，须人工复核 · 全部本地离线运行', 'Appearance only (clothing colours, bags, suitcases, e-bikes) — no faces, no identity matching, no identity output · Results are hints for human review only · Runs fully offline'],
   step1: ['选目标', 'Pick a target'], tabDemo: ['示例目标', 'Examples'], tabBrowse: ['从抓拍图里点选', 'Click in a snapshot'], tabUpload: ['上传图片', 'Upload'],
@@ -135,7 +136,8 @@ async function upload(f) {
     const orig = setTarget; target = null;
     $('#stage').querySelectorAll('.box').forEach((b, i) => b.onclick = () => { orig({ upload: r.upload, region: i, kind: r.regions[i].kind, im }); $('#stage').querySelectorAll('.box').forEach((x, j) => x.classList.toggle('on', j === i)); });
     if (r.regions.length === 1) $('#stage').querySelector('.box').click();
-    drop.querySelector('span').textContent = L(`检测到 ${r.regions.length} 个目标（${r.ms} ms）。在下方点选要追踪的那一个。`, `Found ${r.regions.length} candidates (${r.ms} ms). Click the one to track below.`);
+    const fix = r.light ? L({ dark: '（画面偏暗，已自动提亮）', cast: '（路灯偏色，已自动白平衡）', 'low-contrast': '（画面发灰，已自动去雾增强）' }[r.light], { dark: ' (dark frame: brightened)', cast: ' (colour cast: white-balanced)', 'low-contrast': ' (hazy: contrast restored)' }[r.light]) : '';
+    drop.querySelector('span').textContent = L(`检测到 ${r.regions.length} 个目标（${r.ms} ms）${fix}。在下方点选要追踪的那一个。`, `Found ${r.regions.length} candidates (${r.ms} ms)${fix}. Click the one to track below.`);
   } catch (e) { drop.querySelector('span').textContent = e.message; }
 }
 
@@ -218,7 +220,7 @@ function drawMap(route) {
     });
     svg.append(g);
   }
-  if (!route.length) svg.append(S('text', { x: MAPW / 2, y: MAPH / 2 + 4, 'text-anchor': 'middle', 'font-size': 13, fill: '#8b90a0' }, L('选目标后，这里画出它的去向', 'The route appears here after tracking')));
+  if (!route.length) svg.append(S('text', { x: MAPW / 2, y: 64, 'text-anchor': 'middle', 'font-size': 13, fill: '#8b90a0' }, L('选目标后，这里画出它的去向', 'The route appears here after tracking')));
 }
 
 // ---- accuracy ----
@@ -226,14 +228,15 @@ function renderAcc() {
   const s = meta.selftest, pct = (v) => `${(v * 100).toFixed(0)}%`;
   const a = $('#acc'); a.innerHTML = '';
   a.append(el('div', { class: 'accGrid' },
-    el('div', { class: 'kpi', 'data-tip': L(`找回率 = 找回的目标图片 / 应找回的目标图片 = ${s.found} / ${s.want}。${s.targets} 个目标 × 4 个起点 = ${s.queries} 次检索，每次应找回另外 3 个摄像头的图片。验收要求 ≥ 80%。`, `Recall = target images found / expected = ${s.found} / ${s.want}. ${s.targets} targets × 4 starting images = ${s.queries} searches, each should find the other 3 cameras’ images. Requirement ≥ 80%.`) }, el('b', {}, pct(s.recall)), el('span', {}, L('找回率（≥80% 达标）', 'Recall (≥80% required)'))),
+    el('div', { class: 'kpi', 'data-tip': L(`找回率 = 找回的目标图片 / 应找回的目标图片 = ${s.found} / ${s.want}。${s.targets} 个目标 × 4 个起点 = ${s.queries} 次检索，每次应找回另外 3 个摄像头的图片。验收要求 ≥ 80%。`, `Recall = target images found / expected = ${s.found} / ${s.want}. ${s.targets} targets × 4 starting images = ${s.queries} searches, each should find the other 3 cameras\' images. Requirement ≥ 80%.`) }, el('b', {}, pct(s.recall)), el('span', {}, L('找回率（≥80% 达标）', 'Recall (≥80% required)'))),
     el('div', { class: 'kpi', 'data-tip': L(`准确率 = 命中里真正是目标的 / 全部命中 = ${s.found} / ${s.hits}。另有 8 张“撞衫”干扰图（同款衣着只换一个颜色）和 #09 的 320 张路人图一起参与比对。`, `Precision = true target images / all confident hits = ${s.found} / ${s.hits}. 8 look-alike decoys (same outfit, one colour changed) and 320 other snapshots are in the pool.`) }, el('b', {}, pct(s.precision)), el('span', {}, L('准确率（命中里有多少是对的）', 'Precision (hits that are right)'))),
     el('div', { class: 'kpi', 'data-tip': L(`轨迹顺序正确的检索次数 / 全部检索 = ${s.orderOk} / ${s.queries}：把找回的图片按拍摄时间排，摄像头先后与真实路线一致。`, `Searches whose found images, sorted by time, follow the true camera order: ${s.orderOk} / ${s.queries}.`) }, el('b', {}, `${s.orderOk}/${s.queries}`), el('span', {}, L('轨迹顺序正确', 'Route order correct'))),
     el('div', { class: 'kpi', 'data-tip': L(`服务器端单次检索（比对全部 ${meta.regions} 个区域）的最长用时。要求 ≤ 60 秒。`, `Slowest single search on the server (all ${meta.regions} regions). Requirement ≤ 60 s.`) }, el('b', {}, `${s.maxMs.toFixed(0)} ms`), el('span', {}, L('最慢一次检索', 'Slowest search')))));
   const tb = el('tbody');
   for (const r of s.rows) tb.append(el('tr', {}, el('td', {}, r.target), el('td', {}, lang === 'en' ? r.query : `${r.zh}`), el('td', {}, r.query), el('td', { class: r.found / r.want >= 0.8 ? 'ok' : 'bad' }, `${r.found}/${r.want}`), el('td', {}, String(r.wrong.length)), el('td', { class: r.order ? 'ok' : 'bad' }, r.order ? '✓' : '✗')));
   a.append(el('div', { class: 'tableWrap' }, el('table', {}, el('thead', {}, el('tr', {}, ...[L('目标', 'Target'), L('描述', 'Description'), L('起点图', 'Query image'), L('找回', 'Found'), L('误报', 'False hits'), L('顺序', 'Order')].map((x) => el('th', {}, x)))), tb)));
-  a.append(el('p', { class: 'method' }, L(`方法：图库 = #09 的 320 张 AI 生成抓拍图（4 个摄像头）+ 本题新生成的 40 张：8 个目标（6 人 + 拉杆箱 + 电动车相关）各按一条路线经过 4 个摄像头，外加 8 张“撞衫”干扰图。全部为 AI 生成（xAI grok-imagine-image，构建时），不含真实监控。判定：比图库平均高 z ≥ ${meta.th.z} 个标准差、且是该摄像头里最像的一张才算命中；z ≥ ${meta.th.zPossible} 的放进“可能相关”。`, `Method: pool = #09’s 320 AI-generated snapshots (4 cameras) + 40 new ones: 8 targets each walking past all 4 cameras on its own route, plus 8 look-alike decoys. All AI-generated at build time (xAI grok-imagine-image); no real surveillance. Rule: a hit must score z ≥ ${meta.th.z} standard deviations above the average snapshot and be the best in its camera; z ≥ ${meta.th.zPossible} goes to “possibly related”.`)));
+  if (meta.crossval) a.append(el('p', { class: 'method', 'data-tip': L('门槛和权重是在这 32 次检索上选的。为避免“自己考自己”，再做留一交叉验证：每次拿 7 个目标选参数、在第 8 个目标上打分，8 轮汇总。', 'The cut-off and weights were chosen on these 32 searches. To avoid grading our own exam: leave-one-target-out — choose parameters on 7 targets, score the 8th, sum over 8 rounds.') }, L(`留一交叉验证（更保守的估计）：找回率 ${pct(meta.crossval.recall)}，准确率 ${pct(meta.crossval.precision)}。`, `Leave-one-target-out (more conservative): recall ${pct(meta.crossval.recall)}, precision ${pct(meta.crossval.precision)}.`)));
+  a.append(el('p', { class: 'method' }, L(`方法：图库 = #09 的 320 张 AI 生成抓拍图（4 个摄像头）+ 本题新生成的 40 张：8 个目标（6 人 + 拉杆箱 + 电动车相关）各按一条路线经过 4 个摄像头，外加 8 张“撞衫”干扰图。全部为 AI 生成（xAI grok-imagine-image，构建时），不含真实监控。判定：比图库平均高 z ≥ ${meta.th.z} 个标准差、且是该摄像头里最像的一张才算命中；z ≥ ${meta.th.zPossible} 的放进“可能相关”。`, `Method: pool = #09\'s 320 AI-generated snapshots (4 cameras) + 40 new ones: 8 targets each walking past all 4 cameras on its own route, plus 8 look-alike decoys. All AI-generated at build time (xAI grok-imagine-image); no real surveillance. Rule: a hit must score z ≥ ${meta.th.z} standard deviations above the average snapshot and be the best in its camera; z ≥ ${meta.th.zPossible} goes to “possibly related”.`)));
 }
 
 // ---- judge sheet ----
@@ -249,13 +252,19 @@ function renderSheet() {
     L('演示这一步', 'Demo this step'), async () => { closeSheet(); await demoTarget('T1'); $('#timelineCard').scrollIntoView({ behavior: 'smooth' }); });
   rub(L('2 · 轨迹时间顺序正确，画在平面图上', '2 · Route in time order on a street plan'), L('25 分', '25 pts'), L('追踪拉杆箱（粉色）：结果按拍摄时间编号 1→4，平面图上按顺序画箭头。', 'Track the pink suitcase: results numbered 1→4 by time, arrows drawn in order on the plan.'),
     L(`自测：${s.orderOk}/${s.queries} 次检索顺序与真实路线一致`, `Self-test: ${s.orderOk}/${s.queries} searches follow the true route order`), L('演示这一步', 'Demo this step'), async () => { closeSheet(); await demoTarget('T2'); $('#mapCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-  rub(L('3 · 检索一次 ≤1 分钟', '3 · One search ≤ 1 minute'), L('15 分', '15 pts'), L('点“演示”：上方绿色标签显示本次检索用时（含网络）。模型和图库在启动时载入，检索只做向量比对。', 'Press demo: the green badge shows this search’s time (incl. network). Models and index load at start-up; a search is only vector comparisons.'),
+  rub(L('3 · 检索一次 ≤1 分钟', '3 · One search ≤ 1 minute'), L('15 分', '15 pts'), L('点“演示”：上方绿色标签显示本次检索用时（含网络）。模型和图库在启动时载入，检索只做向量比对。', 'Press demo: the green badge shows this search\'s time (incl. network). Models and index load at start-up; a search is only vector comparisons.'),
     L(`自测最慢一次：${s.maxMs.toFixed(0)} ms（服务器端，${meta.regions} 个区域）`, `Slowest self-test search: ${s.maxMs.toFixed(0)} ms (server, ${meta.regions} regions)`), L('演示这一步', 'Demo this step'), async () => { closeSheet(); await demoTarget('T6'); $('#stats').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-  rub(L('4 · 只用外观特征，未用人脸', '4 · Appearance only, no face'), L('15 分', '15 pts'), L('特征 = 整个人（或物品）的裁剪图向量 + 上身/下身衣着颜色直方图。不检测人脸、不提取人脸特征、不做身份比对；抓拍图里人脸只有十几个像素。点“演示”：追踪的是背影与衣着，悬停相似度可看到拆分。', 'Features = whole-body (or object) crop embedding + upper/lower clothing colour histograms. No face detection, no face features, no identity matching. Hover a similarity to see the breakdown.'),
+  rub(L('4 · 只用外观特征，未用人脸', '4 · Appearance only, no face'), L('15 分', '15 pts'), L('特征 = 整个人（或物品）的裁剪图向量 + 从头到脚的衣着颜色布局。不检测人脸、不提取人脸特征、不做身份比对；抓拍图里人脸只有十几个像素。点“演示”：追踪的是背影与衣着，悬停相似度可看到拆分。', 'Features = whole-body (or object) crop embedding + head-to-toe clothing colour layout. No face detection, no face features, no identity matching. Hover a similarity to see the breakdown.'),
     L('模型：YOLOX-s（只用于框出行人/行李箱/背包/电动车）+ Chinese-CLIP ViT-B/16 图像编码器，均 Apache-2.0，ONNX Runtime 本地 CPU 运行', 'Models: YOLOX-s (boxes for person / suitcase / bag / e-bike only) + Chinese-CLIP ViT-B/16 image encoder, both Apache-2.0, ONNX Runtime on local CPU'), L('演示这一步', 'Demo this step'), async () => { closeSheet(); await demoTarget('T4'); const sc = document.querySelector('.tl:not(.q) .score'); if (sc) { sc.scrollIntoView({ behavior: 'smooth', block: 'center' }); sc.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })); } });
   rub(L('5 · 说明完整', '5 · Documentation'), L('10 分', '10 pts'), L('“工作原理”页：流程图、实测结果、边界测试、代码地图、技术栈与许可证；GitHub README 写明运行方法和硬件要求。', 'The “How it works” page: pipeline, measured results, edge cases, code map, stack and licences; the GitHub README covers running and hardware.'),
     null, L('打开工作原理', 'Open How it works'), () => window.open('/guide', '_blank'));
+  // bonus: hard targets, one per click (night route, dark outfit with a red-jacket twin, dark jacket + silver suitcase)
+  const HARD = [['T7', L('夜间路线：白色长大衣女子', 'Night route: woman in a long white coat')], ['T3', L('深色衣着 + 同一人换红夹克的“撞衫”干扰', 'Dark outfit with a red-jacket twin decoy')], ['T8', L('黑皮夹克 + 银色拉杆箱，背景人多', 'Dark jacket + silver suitcase in a crowd')]];
+  const nextHard = HARD[hardI % HARD.length];
+  rub(L('加分 · 难例', 'Bonus · Hard cases'), L('边界', 'edge'), L('每点一次换一个难例，看系统在哪里会漏、会误报（误报会以“提示”形式出现，交人工判断）。边界测试表见“工作原理”页。', 'Each click runs the next hard case, to show where it misses or over-reports (false hits stay hints for a human). The edge-case table is on the How it works page.'),
+    L(`下一个：${nextHard[0]} · ${nextHard[1]}`, `Next: ${nextHard[0]} · ${nextHard[1]}`), L('演示难例', 'Run hard case'), async () => { hardI++; closeSheet(); await demoTarget(nextHard[0]); $('#mapCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
 }
+let hardI = 0;
 
 // ---- tour ----
 const TOUR = [
@@ -269,12 +278,12 @@ let tourI = -1;
 function tourStep() {
   document.querySelectorAll('.spot').forEach((n) => n.classList.remove('spot'));
   if (tourI >= TOUR.length) { $('#tour').classList.add('hidden'); try { localStorage.setItem('t07tour', '1'); } catch {} return; }
-  const [sel, text] = TOUR[tourI]; const n = $(sel); n.scrollIntoView({ block: 'center', behavior: 'smooth' }); n.classList.add('spot');
+  const [sel, text] = TOUR[tourI]; const n = $(sel); const r0 = n.getBoundingClientRect(); if (!(r0.top >= 0 && r0.top < innerHeight * 0.5)) n.scrollIntoView({ block: 'center', behavior: 'smooth' }); n.classList.add('spot');
   $('#tourText').textContent = `${tourI + 1}/${TOUR.length} · ${text[lang === 'en' ? 1 : 0]}`; $('#tour').classList.remove('hidden');
-  setTimeout(() => { const r = n.getBoundingClientRect(), c = $('.tourCard'); c.style.left = `${Math.max(12, Math.min(innerWidth - 340, r.left))}px`; c.style.top = `${r.bottom + 12 + 150 > innerHeight ? Math.max(12, r.top - c.offsetHeight - 12) : r.bottom + 12}px`; }, 350);
+  setTimeout(() => { const r = n.getBoundingClientRect(), c = $('.tourCard'); const below = r.bottom + 12 + 150 <= innerHeight, beside = !below && r.right + 356 <= innerWidth; c.style.left = `${beside ? r.right + 16 : Math.max(12, Math.min(innerWidth - 340, r.left))}px`; c.style.top = `${below ? r.bottom + 12 : beside ? Math.max(12, r.top) : r.top - c.offsetHeight - 12 >= 12 ? r.top - c.offsetHeight - 12 : Math.max(12, innerHeight - c.offsetHeight - 16)}px`; }, 350);
 }
 $('#tourNext').onclick = async () => { const f = TOUR[tourI]?.[2]; if (f) await f(); tourI++; tourStep(); };
-$('#tourSkip').onclick = () => { tourI = TOUR.length; tourStep(); };
+$('#tourSkip').onclick = () => { tourI = TOUR.length; tourStep(); scrollTo({ top: 0, behavior: 'smooth' }); };
 $('#tourBtn').onclick = () => { tourI = 0; tourStep(); };
 
 $('#langBtn').onclick = () => { lang = lang === 'en' ? 'zh' : 'en'; try { localStorage.setItem('t07lang', lang); } catch {} applyLang(); renderDemos(); renderAcc(); if (last) renderResult(); else drawMap([]); if ($('#browseGrid').children.length) loadBrowse(); if (target) setTarget(target); if ($('#sheet').classList.contains('open')) renderSheet(); };

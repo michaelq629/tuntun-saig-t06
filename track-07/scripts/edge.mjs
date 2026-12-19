@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import jpeg from 'jpeg-js';
 import { decode, resample } from '../lib/image.mjs';
-import { embedTight, layout, colours, whiteBalance } from '../lib/track.mjs';
+import { embedTight, layout, colours, whiteBalance, normalizeLight } from '../lib/track.mjs';
 import { embedRegions } from '../lib/models.mjs';
 import { squareBox } from '../lib/image.mjs';
 import { loadLibrary, track, TH } from '../lib/library.mjs';
@@ -37,7 +37,8 @@ for (const [key, d] of Object.entries(DEGRADE).filter(([k]) => !ONLY || ONLY.spl
   let found = 0, want = 0, hits = 0;
   for (const { r, want: w } of queries.slice(0, LIMIT)) {
     const src = img0(r.e); let box = r.e.regions[r.i].box;
-    const img = d.f(copy(src), box);
+    // the query goes through the same light correction as the library (lib/track.mjs normalizeLight)
+    const img = normalizeLight(d.f(copy(src), box)).img;
     if (d.flipBox) box = [img.w - box[0] - box[2], box[1], box[2], box[3]];
     const [vec] = lib.tight ? await embedTight(img, [box]) : await embedRegions(img, [squareBox(box)]);
     const g = whiteBalance(img);

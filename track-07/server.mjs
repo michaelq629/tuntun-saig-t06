@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { load } from './lib/models.mjs';
 import { decode } from './lib/image.mjs';
-import { detect, indexRegions, ZH } from './lib/track.mjs';
+import { detect, indexRegions, normalizeLight, ZH } from './lib/track.mjs';
 import { loadLibrary, track, TH } from './lib/library.mjs';
 import { evaluate, targetRegions, queryOf as queryFrom } from './lib/evaluate.mjs';
 
@@ -62,14 +62,14 @@ async function runTrack(body) {
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.md': 'text/markdown; charset=utf-8' };
 function send(res, code, body, type = 'application/json; charset=utf-8') {
-  res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' });
+  res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store, no-transform' });
   res.end(type.startsWith('application/json') ? JSON.stringify(body) : body);
 }
 function file(res, f, cache = 'no-cache') {
   if (!fs.existsSync(f) || !fs.statSync(f).isFile()) return send(res, 404, { error: '文件不存在' });
   let body = fs.readFileSync(f);
   if (f.endsWith('.html')) body = body.toString().replace(/(src|href)="(\/[\w./-]+\.(?:js|css))"/g, `$1="$2?v=${VERSION}"`);
-  res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'cache-control': cache });
+  res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'cache-control': `${cache}, no-transform` });
   res.end(body);
 }
 const readBody = (req, limit) => new Promise((resolve, reject) => {
@@ -86,6 +86,7 @@ const routes = {
     version: VERSION, cameras: lib.cameras.map((c) => ({ ...c, count: lib.images.filter((e) => e.camera === c.id).length })),
     images: lib.images.length, regions: lib.images.reduce((s, e) => s + e.regions.length, 0), targetImages: truth.images.length,
     demos, th: TH, buildMs: lib.buildMs, modelLoadMs: models.loadMs,
+    crossval: (() => { try { const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'eval/crossval.json'), 'utf8')); return { recall: c.recall, precision: c.precision, found: c.found, want: c.want, hits: c.hits }; } catch { return null; } })(),
     selftest: { ...selftest, rows: selftest.rows.map(({ ms, ...r }) => ({ ...r, ms: Math.round(ms * 10) / 10 })) },
   }),
   'GET /api/images': (req, url) => {
@@ -97,7 +98,8 @@ const routes = {
   'POST /api/upload': async (req) => {
     const buf = await readBody(req, 20e6);
     const t0 = performance.now();
-    const img = decode(buf);
+    // same light correction as the library (dark / orange street light / fog), see lib/track.mjs normalizeLight
+    const light = normalizeLight(decode(buf)), img = light.img;
     const regions = await detect(img, { minHeight: 0.05 });
     if (!regions.length) throw Object.assign(new Error('图中没有检测到行人或行李箱 / 背包 / 电动车，请换一张'), { code: 422 });
     const { vectors, colours, layouts } = await indexRegions(img, regions, { tight: lib.tight });
@@ -105,7 +107,7 @@ const routes = {
     const url = `data:${buf[0] === 0xff ? 'image/jpeg' : 'image/png'};base64,${buf.toString('base64')}`;
     uploads.set(id, { regions, vectors, colours, layouts, w: img.w, h: img.h, url });
     while (uploads.size > 20) uploads.delete(uploads.keys().next().value);
-    return { upload: id, w: img.w, h: img.h, regions: regions.map((r) => ({ kind: r.kind, kindZh: ZH[r.kind], box: r.box })), ms: Math.round(performance.now() - t0) };
+    return { upload: id, light: light.reason, w: img.w, h: img.h, regions: regions.map((r) => ({ kind: r.kind, kindZh: ZH[r.kind], box: r.box })), ms: Math.round(performance.now() - t0) };
   },
 };
 

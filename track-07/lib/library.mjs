@@ -4,9 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CDIM, LDIM, family, similarity } from './track.mjs';
 
-export function loadLibrary(dir) {
+export function loadLibrary(dir, { vectorsFile = 'vectors.bin' } = {}) {
   const { images, builtAt, ms, vectors: kind } = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
-  const vb = fs.readFileSync(path.join(dir, 'vectors.bin')), cb = fs.readFileSync(path.join(dir, 'colours.bin'));
+  const vb = fs.readFileSync(path.join(dir, vectorsFile)), cb = fs.readFileSync(path.join(dir, 'colours.bin'));
   const lb = fs.readFileSync(path.join(dir, 'layouts.bin'));
   const V = new Float32Array(vb.buffer, vb.byteOffset, vb.byteLength / 4), C = new Float32Array(cb.buffer, cb.byteOffset, cb.byteLength / 4), LY = new Float32Array(lb.buffer, lb.byteOffset, lb.byteLength / 4);
   let r = 0;
@@ -16,7 +16,7 @@ export function loadLibrary(dir) {
     e.url = `/library/${e.file}`;
   }
   const cameras = JSON.parse(fs.readFileSync(path.join(dir, 'cameras.json'), 'utf8')).cameras;
-  return { images, cameras, builtAt, buildMs: ms, tight: kind === 'tight', byId: new Map(images.map((e) => [e.id, e])) };
+  return { images, cameras, builtAt, buildMs: ms, tight: kind === 'tight' && vectorsFile === 'vectors.bin', byId: new Map(images.map((e) => [e.id, e])) };
 }
 
 /**
@@ -25,7 +25,7 @@ export function loadLibrary(dir) {
  * snapshot's best region scores above the average snapshot. Confident = z >= z and the best match in its camera
  * (a person passes one camera at a time); "possibly related" = the next ones with z >= zPossible, for review.
  */
-export const TH = { z: 2, zPossible: 1.25, minHeight: 0.15 };
+export const TH = { z: 2.4, zPossible: 1.5, minHeight: 0.15 };
 
 /** Track a query region across all cameras. Returns { hits (time order), possible (best first), compared, ms }. */
 export function track(lib, q, { exclude, th = TH } = {}) {

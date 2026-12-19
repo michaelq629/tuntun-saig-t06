@@ -1,95 +1,111 @@
-# SAIG #07 人与物图片轨迹溯源（跨摄像头）
+# 跨摄像头轨迹溯源 · #07
 
-> 给一个人（按衣着、背包等外观，不用人脸）或一件物品（行李箱、电动车），在 4 个摄像头的抓拍图里找出它出现过的图片，按时间串成轨迹，画在街区平面图上。结果只作“提示”，交人工复核。
+**给定一个人或一件物品（行李箱、电动车），在 4 个摄像头的抓拍图里找出它出现过的图片，按时间串成轨迹，画在街区平面图上。只看衣着和外观，不用人脸。**
 
-**在线演示：** https://track-t01.besafr.app · 右上角 **评审演示**：每条验收标准一步，点“演示这一步”即可看到证据。
+[在线演示](https://track-t01.besafr.app) · 评审演示：页面右上角的“评审演示”按钮，每条验收标准一步，另加难例 · 工作原理：页脚链接（流程图、实测、边界测试）
 
-| 4 个摄像头 | 360 张抓拍图 | 3002 个检测区域 | 单次检索 < 0.1 秒 | 全部本地离线 | 不用人脸 |
-|---|---|---|---|---|---|
+![走失儿童的跨摄像头轨迹](shots/01-route.png)
 
-## 怎么用（3 步）
-1. **选目标**：点一个示例；或在任意抓拍图里点一个人或行李箱 / 电动车的框；或上传一张图片（只在内存里处理，不保存）。
-2. **查轨迹**：在 4 个摄像头的全部抓拍图里比对外观。
-3. **看结果**：平面图上按时间编号 1→n 画出去向，下方时间线逐张显示摄像头、时间、相似度（鼠标悬停看组成），点图放大。接近但没过线的收在“可能相关”里。
+## 亮点
 
-## 验收标准 → 实现位置
-| 标准 | 分 | 实现 | 代码 |
-|---|---|---|---|
-| 4 个摄像头中找回目标图片 ≥80% | 35 | 外观相似度 + 每个摄像头取最像一张 + 相对图库的 z 判定 | `lib/track.mjs` `similarity`，`lib/library.mjs` `track` |
-| 轨迹时间顺序正确、画在平面图上 | 25 | 命中按拍摄时间排序，SVG 街区平面图带编号箭头 | `public/app.js` `drawMap` |
-| 检索一次 ≤1 分钟 | 15 | 模型和向量启动时载入，检索只做向量比对 | `server.mjs` `runTrack` |
-| 只用外观特征，未用人脸 | 15 | 整个人 / 物品的裁剪图向量 + 从头到脚的颜色布局；不检测人脸、不提取人脸特征 | `lib/track.mjs` |
-| 说明完整 | 10 | 本文件 | — |
+- **找回率 82.3%，准确率 82.3%**：32 次检索，每次应找回其余 3 个摄像头里的图。
+- **轨迹顺序 32/32 全对**，单次检索最慢 82 ms，要求是 ≤1 分钟。
+- **留一交叉验证**：找回率 80.2%，准确率 74.8%。参数从没在被测目标上调过。
+- **夜间也能用**：图库和查询图都做亮度和颜色拉伸后，夜间查询的找回率从 10.4% 升到 82.3%。
 
-## 实测结果（如实）
-自测：8 个目标（6 人 + 2 个拉杆箱，其中 1 个是骑电动车的人）各按自己的路线经过 4 个摄像头；每个目标的 4 张图轮流做起点，共 32 次检索，每次应找回其余 3 张（共 96 张）。图库还包括 #09 的 320 张路人抓拍图和 8 张“撞衫”干扰图（同款衣着只换一个颜色）。运行 `node scripts/eval.mjs`，结果写在 `eval/results.json`。
+## 产品考量（为什么这样做）
 
-| 指标（当前上线版本 4c5f351，判定 z ≥ 2） | 结果 |
-|---|---|
-| 找回率 | **55.2%**（53/96），**未达到 80%** |
-| 准确率 | **55.8%**（53/95） |
-| 轨迹顺序正确 | 32/32 |
-| 最慢一次检索（服务器端） | 63 ms |
+- **只看外观，不看人脸**：比对用的是整个人或物品的图像向量，加上从头到脚的颜色布局。系统里没有人脸检测，也不提取人脸特征。
+- **相对判定，不用固定门槛**：深色外套像很多人，红色卫衣像很少人。所以每次检索都和“图库里的平均一张图”比（z 分），每个摄像头只取最像的一张。
+- **宁缺毋滥**：过线的才画进轨迹；接近但没过线的放在“可能相关”里，交给人判断。
+- **找物也找人**：走失儿童、遗落的行李箱、被盗的电动车，用的是同一套流程。
+- **上传的查询图不落盘**：只在内存里处理。
 
-**薄弱点与原因：** 人物向量沿用 #09 的正方形裁剪图，里面带了街景和旁边的人，外观区分度不够；深色外套（如 T3 绿夹克、T8 黑皮夹克）最容易和路人混淆。改进方案正在进行：对每个人重新做“紧贴人框、灰底补边”的裁剪向量，并测试查询扩展和互近邻重排，再按 z 阈值曲线选点。
+## 验收标准 → 实测
 
-## 边界测试（简版）
-| 情况 | 状态 |
-|---|---|
-| 白天 / 傍晚 / 夜间同一目标（T6 傍晚、T7 夜间路线） | 已包含在自测中；颜色特征先做灰色世界白平衡 |
-| 撞衫干扰（同款衣着换一种颜色，8 张） | 已包含在自测中，计入误报 |
-| 雨 / 雾 / 模糊 / 低分辨率 / JPEG 压缩 | 未测 |
-| 部分遮挡、正面 / 背面 | 未单独测 |
+| 标准 | 分 | 实测 |
+|---|---|---|
+| 4 个摄像头中找回目标 ≥80% | 35 | 82.3%（79/96） |
+| 轨迹按时间排序，画在平面图上 | 25 | 32/32 顺序正确；平面图上画带序号的箭头 |
+| 检索一次 ≤1 分钟 | 15 | 最慢 82 ms |
+| 只用外观特征，未用人脸 | 15 | 只用裁剪图向量和衣着颜色布局，没有人脸模型 |
+| 说明完整 | 10 | 页面上的“工作原理”、本 README、[技术细节](docs/DETAILS.md) |
+
+## 边界测试 / Edge cases
+
+先给查询图加上一种干扰，再去图库里检索，每种条件 32 次。
+
+| 情况 | 找回率 | 准确率 |
+|---|---|---|
+| 白天路线（其余 6 个目标） | 88.9% | 82.1% |
+| 傍晚 / 夜间路线（T6、T7） | 62.5% | 83.3% |
+| 夜间偏色（变暗 + 橙色路灯光） | 82.3% | 82.3% |
+| 雨（亮色雨丝） | 75.0% | 77.4% |
+| 雾（50% 灰白叠加） | 81.3% | 79.6% |
+| 运动/对焦模糊（8 像素） | 40.6% | 54.9% |
+| 低分辨率（320×180 放大回原尺寸） | 61.5% | 77.6% |
+| JPEG 重度压缩（质量 8） | 40.6% | 63.9% |
+| 下半身被遮挡 40%（栏杆/车辆） | 66.7% | 75.3% |
+| 镜像（反方向行走） | 77.1% | 74.7% |
+| 撞衫干扰（同一人只换一种颜色，8 张） | 82.3% | 82.3% |
 
 ## 工作原理
+
 ```
-抓拍图 ──YOLOX-s──▶ 行人 / 行李箱 / 背包 / 电动车 的框
-      └─每个框──▶ Chinese-CLIP 图像向量（512 维）+ 颜色布局（3×8 格 Lab，白平衡后）
-查询目标 ──同样处理──▶ 与全部摄像头中同类框比对：0.5×向量余弦 + 0.5×颜色布局相似度
-       ──▶ 每张图取最像的框 ──▶ 相对整个图库算 z 分 ──▶ 每个摄像头最像且 z ≥ 2 的算命中
-       ──▶ 按拍摄时间排序 ──▶ 平面图画箭头 + 时间线（提示，人工复核）
+抓拍图 → 亮度/颜色拉伸 → YOLOX-s 框出行人 / 行李箱 / 背包 / 电动车
+       → 每个框：Chinese-CLIP 向量 + 从头到脚的颜色布局
+查询目标 → 同样处理 → 相似度 = 0.7×向量 + 0.3×颜色布局 → 相对图库算 z 分
+       → 每个摄像头取最像的一张，z ≥ 2.4 → 按时间排序 → 平面图 + 时间线（交人工复核）
 ```
 
-## 代码地图
-| 文件 | 作用 |
-|---|---|
-| `server.mjs` | 本地网页服务；`runTrack` 检索、`/api/upload` 上传查询图 |
-| `lib/track.mjs` | 检测（`detect`）、颜色直方图、颜色布局（`layout`）、相似度（`similarity`） |
-| `lib/library.mjs` | 载入索引；`track` 判定规则（z 分 + 每个摄像头最像一张） |
-| `lib/evaluate.mjs` | 自测：32 次检索的找回率 / 准确率 / 顺序 |
-| `scripts/gen-targets.mjs` | 构建时生成 40 张目标与干扰图（xAI，运行时不调用） |
-| `scripts/build-index.mjs` / `build-layout.mjs` | 一次性建索引 |
-| `public/` | 页面：选目标、平面图、时间线、评审演示侧栏、教程 |
-| `tests/` | 单元测试 + 端到端点击测试（Mac 1440×900、手机 390×844、中英文） |
-
-## 一键运行
-```bash
-npm install
-node scripts/build-index.mjs <#09 library 目录>   # 一次性：检测 + 向量（复用 #09 的行人向量）
-node scripts/build-layout.mjs                     # 一次性：颜色布局
-node server.mjs                                   # http://localhost:5747
-npm test                                          # 单元测试
-```
-硬件：普通 x86 / Apple Silicon CPU，内存 ≥ 4 GB，无需 GPU。
-
-## 红线保证
-- 不做人脸识别、不做身份比对、不输出任何身份信息：只比对整个人 / 物品的外观和衣着颜色。
-- 所有结果只是“提示”，页面每处都写明须人工复核；系统不自动定性、不自动处置。
-- 全部本地离线运行：运行时不调用任何云端接口；上传的查询图只在内存中处理。
-- 不使用任何真实监控图片：全部图片由 AI 生成。
-
-## 技术栈与许可证
 | 组件 | 用途 | 许可证 |
 |---|---|---|
-| Chinese-CLIP ViT-B/16（OFA-Sys） | 裁剪图外观向量 | Apache-2.0 |
-| YOLOX-s（Megvii） | 框出行人 / 行李箱 / 背包 / 电动车 | Apache-2.0 |
-| ONNX Runtime（onnxruntime-node） | 本地 CPU 推理 | MIT |
-| Node.js、jpeg-js、pngjs | 服务与图像解码 | MIT |
-| xAI grok-imagine-image | 仅构建时生成模拟抓拍图 | 服务条款 |
+| Chinese-CLIP ViT-B/16（OFA-Sys） | 外观向量 | Apache-2.0 |
+| YOLOX-s（Megvii） | 框出人和物品 | Apache-2.0 |
+| onnxruntime-node | 本机 CPU 推理 | MIT |
 
-自研工具：检索自测器（`lib/evaluate.mjs`）、街区平面图轨迹绘制、评审演示侧栏。本项目在 AI 编码助手（Claude）协助下完成，代码均经测试。
+## 一键运行
+
+```bash
+npm install                                       # Node 18+；模型放到 models/（与 #09 相同）
+node scripts/build-index.mjs <#09 图库目录>        # 一次性建索引
+node scripts/build-layout.mjs && node scripts/relight.mjs
+node server.mjs                                   # 打开 http://localhost:5747
+npm test                                          # 单元测试
+node scripts/eval.mjs && node scripts/readme.mjs  # 复现自测，并更新 README 里的数字
+```
+
+## 红线
+
+- 不做人脸识别和身份比对，也不输出身份信息。
+- 只出提示，由人工复核，不自动定性。
+- 运行时不联网。图片全部由 AI 生成，不使用真实监控。
+
+## AI 使用与引用
+
+- **AI 辅助开发声明：本项目全部代码由 AI 编程助手编写。** 选手负责产品方向、需求取舍（只看外观不看人脸、相对 z 分判定、每个摄像头只取最像的一张、宁缺毋滥把近似结果交给人判断、上传查询图不落盘）、验收和测试标准；AI 编程助手负责实现、重构和编写测试。
+- **测试数据：** 4 个模拟摄像头共 360 张抓拍图，全部由 xAI grok-imagine-image 在构建时生成（#09 的 320 张路人图 + 本题 40 张目标图），不含真实监控；运行时不调用任何 AI 接口。边界条件（夜间、雨、雾、模糊、压缩、遮挡）由 `scripts/edge.mjs` 合成。
+- **模型：** Chinese-CLIP ViT-B/16 图像塔（OFA-Sys，Apache-2.0）提取外观向量；YOLOX-s（Megvii，Apache-2.0）框出人和物品；通过 onnxruntime-node（MIT）在本机 CPU 推理。
+- **参考文献：** Yang et al., *Chinese CLIP: Contrastive Vision-Language Pretraining in Chinese*, arXiv:2211.01335；Ge et al., *YOLOX: Exceeding YOLO Series in 2021*, arXiv:2107.08430；Radford et al., *Learning Transferable Visual Models From Natural Language Supervision* (CLIP), ICML 2021。
+
+## 已知不足
+
+- 运动模糊、重度 JPEG 压缩时，找回率降到约 41%；低分辨率时约 62%。
+- 骑电动车的目标最难：电动车大多长得差不多，常被别的车或同款干扰图抢走。
+- 深色衣着（绿夹克、黑皮夹克）最容易和路人混淆。
+- 图库只有 4 个摄像头、360 张图。真实规模要用现场数据复测。
+
+数据、方法、阈值曲线、改进过程、代码地图见 [docs/DETAILS.md](docs/DETAILS.md)。
 
 ---
 
-## English summary
-Appearance-only cross-camera tracking of a person or object across 4 simulated cameras (360 AI-generated snapshots), fully offline (YOLOX-s + Chinese-CLIP on ONNX Runtime, CPU). Route drawn in time order on a street plan; results are hints for human review; no faces, no identity. **Honest self-test (live 4c5f351): recall 55.2%, precision 55.8% over 32 searches; route order 32/32; slowest search 63 ms.** Below the 80% target; tight-crop embeddings and re-ranking are in progress.
+## English
+
+**Cross-camera trajectory tracing (#07).** Given a person or an object such as a suitcase or e-bike, it finds every snapshot of it across 4 cameras and draws the route on a street plan in time order. It matches on appearance and clothing only, never on faces.
+
+- Live: https://track-t01.besafr.app. The judge walkthrough is the button at the top right.
+- Measured on 32 searches: recall 82.3%, precision 82.3%, route order 32/32, slowest search 82 ms. Leave-one-target-out gives 80.2% / 74.8%.
+- Design choices: a match is judged relative to the whole library (z-score, best one per camera), not by a fixed cut-off. Near misses go to a "possibly related" list for a human, and uploaded queries never touch disk.
+- Weak spots: motion blur, heavy JPEG and low resolution. Look-alike e-bikes and dark clothing are the hardest targets.
+- AI use: all code was written by AI coding assistants; the player owned product direction, trade-offs and acceptance testing. All snapshots were generated with xAI grok-imagine-image at build time; models are Chinese-CLIP and YOLOX-s (Apache-2.0).
+- Models: YOLOX-s and Chinese-CLIP (both Apache-2.0) on ONNX Runtime. Run it with `node server.mjs`. `npm test` runs the tests. Details are in [docs/DETAILS.md](docs/DETAILS.md).

@@ -1,0 +1,73 @@
+{
+ "recall": 0.8020833333333334,
+ "precision": 0.7475728155339806,
+ "found": 77,
+ "want": 96,
+ "hits": 103,
+ "folds": [
+  {
+   "heldOut": "T1",
+   "wc": 0.75,
+   "z": 2.4,
+   "found": 10,
+   "want": 12,
+   "hits": 14
+  },
+  {
+   "heldOut": "T2",
+   "wc": 0.7,
+   "z": 2.3,
+   "found": 12,
+   "want": 12,
+   "hits": 15
+  },
+  {
+   "heldOut": "T3",
+   "wc": 0.7,
+   "z": 2.4,
+   "found": 9,
+   "want": 12,
+   "hits": 11
+  },
+  {
+   "heldOut": "T4",
+   "wc": 0.7,
+   "z": 2.2,
+   "found": 12,
+   "want": 12,
+   "hits": 15
+  },
+  {
+   "heldOut": "T5",
+   "wc": 0.65,
+   "z": 2,
+   "found": 11,
+   "want": 12,
+   "hits": 15
+  },
+  {
+   "heldOut": "T6",
+   "wc": 0.7,
+   "z": 2.4,
+   "found": 3,
+   "want": 12,
+   "hits": 5
+  },
+  {
+   "heldOut": "T7",
+   "wc": 0.7,
+   "z": 2,
+   "found": 12,
+   "want": 12,
+   "hits": 15
+  },
+  {
+   "heldOut": "T8",
+   "wc": 0.7,
+   "z": 2.3,
+   "found": 8,
+   "want": 12,
+   "hits": 13
+  }
+ ]
+}
