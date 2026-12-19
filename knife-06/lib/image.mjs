@@ -1,4 +1,3 @@
-// 纯 JS 图片解码 / 缩放 / 编码（jpeg-js），不依赖任何本地图像库，同一份 node_modules 在 Linux 和 macOS 都能跑。
 import jpeg from 'jpeg-js';
 
 export function decodeJpeg(buf) {
@@ -7,7 +6,6 @@ export function decodeJpeg(buf) {
 }
 export const encodeJpeg = (img, q = 85) => Buffer.from(jpeg.encode({ width: img.w, height: img.h, data: img.rgba }, q).data);
 
-/** 把 [x,y,w,h]（可超出边界，超出部分填灰）缩放成 W×H RGBA。缩小时按面积平均（不出锯齿），放大时双线性。 */
 export function resample(src, [x, y, w, h], W, H, fill = [124, 116, 104]) {
   const out = new Uint8ClampedArray(W * H * 4);
   const sx = w / W, sy = h / H;
@@ -16,7 +14,6 @@ export function resample(src, [x, y, w, h], W, H, fill = [124, 116, 104]) {
     for (let ox = 0; ox < W; ox++) {
       const o = (oy * W + ox) * 4;
       if (sx > 1.5 || sy > 1.5) {
-        // 大幅缩小：最多取 3×3 采样点平均，够抗锯齿又不慢
         for (let c = 0; c < 3; c++) {
           let s = 0;
           for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) s += px(Math.floor(x + (ox + (i + 0.5) / 3) * sx), Math.floor(y + (oy + (j + 0.5) / 3) * sy), c);
@@ -33,7 +30,6 @@ export function resample(src, [x, y, w, h], W, H, fill = [124, 116, 104]) {
   return { w: W, h: H, rgba: out };
 }
 
-/** 以框中心取正方形，再外扩 margin（给验证模型一点上下文：手、胳膊）。 */
 export function squareBox([x, y, w, h], margin = 0.3, min = 0) {
   const side = Math.max(w, h, min) * (1 + margin);
   return [x + w / 2 - side / 2, y + h / 2 - side / 2, side, side];

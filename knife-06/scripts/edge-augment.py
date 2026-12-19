@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""边界测试图：对正样本（道具刀）和误报对照图做程序合成的夜间、雨、雾、反光、虚焦、运动模糊、低清 JPEG（构建时运行，Pillow）。
-Edge-case pictures by synthetic augmentation (build time only). Deterministic: fixed random seed.
-Usage: python3 -I scripts/edge-augment.py <samples dir> <out dir>
-  writes <out>/<condition>/<set>__<file>.jpg for the eval, and a few judge-demo pictures into <samples>/edge/
-"""
+"""Usage: python3 -I scripts/edge-augment.py <samples dir> <out dir>"""
 import os
 import random
 import sys
@@ -14,14 +10,14 @@ def noise(im, amount, rnd):
     return Image.blend(im, n, 0.18)
 
 
-def night(im, rnd):  # dark street at night, sensor noise, slight blue cast
+def night(im, rnd):
     im = ImageEnhance.Brightness(im).enhance(0.28)
     r, g, b = im.split()
     im = Image.merge('RGB', (r.point(lambda v: v * 0.85), g, b.point(lambda v: min(255, v * 1.15 + 4))))
     return noise(im, 40, rnd)
 
 
-def rain(im, rnd):  # slanted light streaks, darker and softer
+def rain(im, rnd):
     im = ImageEnhance.Brightness(im).enhance(0.8)
     layer = Image.new('RGBA', im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
@@ -33,15 +29,15 @@ def rain(im, rnd):  # slanted light streaks, darker and softer
     return im.filter(ImageFilter.GaussianBlur(0.8))
 
 
-def fog(im, rnd):  # haze: blend towards light grey, lose detail
+def fog(im, rnd):
     return Image.blend(im, Image.new('RGB', im.size, (205, 208, 212)), 0.55).filter(ImageFilter.GaussianBlur(1.2))
 
 
-def overcast(im, rnd):  # flat light, low contrast
+def overcast(im, rnd):
     return ImageEnhance.Contrast(ImageEnhance.Brightness(im).enhance(0.85)).enhance(0.35)
 
 
-def glare(im, rnd):  # backlight: bright radial glow from the top, washed out
+def glare(im, rnd):
     w, h = im.size
     mask = Image.radial_gradient('L').resize((w * 2, h * 2)).crop((w // 2, 0, w // 2 + w, h))
     mask = mask.point(lambda v: max(0, 255 - v) * 0.9)
@@ -49,18 +45,18 @@ def glare(im, rnd):  # backlight: bright radial glow from the top, washed out
     return ImageEnhance.Contrast(im).enhance(0.7)
 
 
-def blur(im, rnd):  # out of focus
+def blur(im, rnd):
     return im.filter(ImageFilter.GaussianBlur(max(2, im.size[0] / 220)))
 
 
-def motion(im, rnd):  # horizontal motion blur (camera shake / fast pan)
+def motion(im, rnd):
     k = ImageFilter.Kernel((5, 5), [0] * 10 + [1] * 5 + [0] * 10, 5)
     for _ in range(3):
         im = im.filter(k)
     return im
 
 
-def lowres(im, rnd):  # quarter resolution, then saved at JPEG quality 10 by the caller
+def lowres(im, rnd):
     w, h = im.size
     return im.resize((max(1, w // 4), max(1, h // 4)), Image.BILINEAR).resize((w, h), Image.BILINEAR)
 
@@ -73,11 +69,26 @@ def save(im, path, cond):
     im.save(path, quality=10 if cond == 'lowres' else 85)
 
 
-# 评测用：全部 24 张正样本 + 每类误报对照各 2 张（共 16 张）
 DEMO = [('blade', 'b03.jpg', 'night'), ('blade', 'b06.jpg', 'rain'), ('blade', 'b03.jpg', 'fog'), ('blade', 'b06.jpg', 'motion'), ('blade', 'b03.jpg', 'lowres'), ('confuser', 'umbrella_1.jpg', 'night')]
 
 
+def held(samples, out):
+    pick = [('holdout', f) for f in sorted(os.listdir(os.path.join(samples, 'holdout'))) if f.startswith('t') and f.endswith('.jpg')]
+    pick += [('holdout', f) for f in sorted(os.listdir(os.path.join(samples, 'holdout'))) if f.endswith('_t1.jpg')]
+    pick += [('conceal2', f) for f in sorted(os.listdir(os.path.join(samples, 'conceal2'))) if f.startswith('k') and int(f[1:3]) % 2 == 0]
+    for cond, fn in CONDITIONS.items():
+        os.makedirs(os.path.join(out, cond), exist_ok=True)
+        rnd = random.Random(2)
+        for s, f in pick:
+            dst = os.path.join(out, cond, f'{s}__{f}')
+            if not os.path.exists(dst):
+                save(fn(Image.open(os.path.join(samples, s, f)).convert('RGB'), rnd), dst, cond)
+    print(len(CONDITIONS), 'conditions x', len(pick), 'held-out pictures')
+
+
 def main():
+    if sys.argv[1] == '--held':
+        return held(sys.argv[2], sys.argv[3])
     samples, out = sys.argv[1], sys.argv[2]
     pick = [('blade', f) for f in sorted(os.listdir(os.path.join(samples, 'blade'))) if f.endswith('.jpg')]
     pick += [('confuser', f) for f in sorted(os.listdir(os.path.join(samples, 'confuser'))) if f.endswith(('_1.jpg', '_2.jpg'))]

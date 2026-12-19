@@ -1,4 +1,3 @@
-// 截图检查（开发用）：node scripts/shot.mjs <url> <out.png> [width] [height] [action]
 import os from 'node:os';
 import { chromium } from 'playwright-core';
 const [url, out, W = 1512, H = 982, action = ''] = process.argv.slice(2);

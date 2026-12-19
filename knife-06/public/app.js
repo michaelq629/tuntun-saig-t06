@@ -1,22 +1,21 @@
-// 识别页：选图/上传 → 服务器两阶段识别 → 画面上细框标出疑似刀具 → 右侧放大图 + 置信度 → 超过阈值生成提示（交人工复核）。
 import { $, esc, toast, initTips, lightbox, loadImage, fileToJpeg, analyze, api } from '/ui.js';
 import { L, initLang } from '/i18n.js';
 import { hits, DEFAULT_THRESHOLD } from '/rules.js';
 import { initJudge } from '/judge.js';
 import { initTour } from '/tour.js';
+const rememberThreshold = (value) => { try { sessionStorage.setItem('thr', value); return true; } catch { return false; } };
 
-const KIND = { umbrella: ['雨伞', 'umbrella'], selfie: ['自拍杆', 'selfie stick'], baguette: ['长面包', 'baguette'], fan: ['扇子', 'fan'], phone: ['手机', 'phone'], stick: ['棍/拐杖', 'stick/cane'], rod: ['钓鱼竿', 'fishing rod'], poster: ['纸筒/海报', 'tube/poster'] };
+const KIND = { umbrella: ['雨伞', 'umbrella'], selfie: ['自拍杆', 'selfie stick'], baguette: ['长面包', 'baguette'], fan: ['扇子', 'fan'], phone: ['手机', 'phone'], stick: ['棍/拐杖', 'stick/cane'], rod: ['钓鱼竿', 'fishing rod'], poster: ['纸筒/海报', 'tube/poster'], pocket: ['口袋/包里的日常物品', 'everyday item in a pocket or bag'] };
 const kindName = (k) => (KIND[k] ? L(KIND[k][0], KIND[k][1]) : k);
-// 显示上限 99%：模型概率不是“确定”，复核员不应看到 100%
 const pct = (x) => `${Math.min(99, Math.round(x * 100))}%`;
-const SET_ORDER = ['blade', 'confuser', 'edge', 'holdout'];
-const SET_SHORT = { blade: ['道具刀', 'Blades'], confuser: ['长条物', 'Look-alikes'], edge: ['边界', 'Edge'], holdout: ['留出集', 'Held-out'] };
+const SET_ORDER = ['blade', 'conceal', 'confuser', 'edge', 'holdout', 'conceal2'];
+const SET_SHORT = { blade: ['道具刀', 'Blades'], conceal: ['隐蔽携带', 'Concealed'], confuser: ['长条物', 'Look-alikes'], edge: ['边界', 'Edge'], holdout: ['新图测试', 'Unseen test'], conceal2: ['新图·隐蔽', 'Unseen · concealed'] };
+const WHERE = { hand: ['手部', 'hand'], waist: ['腰间/口袋', 'waist/pocket'], upper: ['上身/袖口/背包', 'upper body/sleeve/backpack'], bag: ['包', 'bag'] };
 
 const state = { boot: null, set: 'blade', cur: null, res: null, img: null, sel: 0, prompts: [], sent: new Set(),
   thr: Number(sessionStorage.getItem('thr')) || DEFAULT_THRESHOLD };
 const cv = $('#cv'), ctx = cv.getContext('2d');
 
-// ---- picture + thin boxes ----
 function draw() {
   const { img, res } = state; if (!img) return;
   cv.width = img.naturalWidth; cv.height = img.naturalHeight; cv.hidden = false; $('#empty').hidden = true;
@@ -27,7 +26,6 @@ function draw() {
     const [x, y, w, hh] = h.box;
     ctx.lineWidth = i === state.sel ? lw * 1.4 : lw; ctx.strokeStyle = i === state.sel ? '#5b3fd6' : 'rgba(91,63,214,.7)';
     ctx.beginPath(); ctx.roundRect(x, y, w, hh, lw * 3); ctx.stroke();
-    // 只有一个小标签（≤3 处），放在框上沿外侧；空间不够就放到框内
     const fs = Math.max(13, cv.width / 70), t = pct(h.score), tw = ctx.measureText(t).width;
     ctx.font = `600 ${fs}px -apple-system, "PingFang SC", sans-serif`;
     const ty = y - fs * 1.5 > 0 ? y - fs * 1.5 : y + 4;
@@ -36,7 +34,6 @@ function draw() {
   });
 }
 
-// 放大图：框外扩 35%，取正方形，画到卡片里（复核员看清刀身、手和周围）
 function cropTo(canvas, box, size = 520) {
   const { img } = state; const [x, y, w, h] = box;
   const side = Math.max(w, h) * 1.35, sx = x + w / 2 - side / 2, sy = y + h / 2 - side / 2;
@@ -55,7 +52,7 @@ function renderCard() {
   $('#meterTick').style.left = `calc(${state.thr * 100}% - 1px)`;
   if (!res) return;
   const top = H[state.sel] || null, best = bestCandidate(res);
-  const show = top || (best ? { box: best.tight || best.box, score: best.blade, alt: best.alt, altP: best.altP } : null);
+  const show = top || (best ? { box: best.tight || best.box, score: best.blade, alt: best.alt, altT: best.altT, altP: best.altP, src: best.src } : null);
   crop.innerHTML = '';
   if (show) {
     const c = cropTo(document.createElement('canvas'), show.box); c.title = L('点击放大', 'Click to enlarge');
@@ -63,10 +60,11 @@ function renderCard() {
   } else crop.innerHTML = `<span>${esc(L('画面中没有找到人或长条物候选。', 'No person or long-object candidate in this picture.'))}</span>`;
   v.className = `verdict ${top ? 'hit' : 'clear'}`;
   $('#conf').textContent = show ? pct(show.score) : '0%';
-  $('#what').textContent = top ? L('疑似刀具 · 待人工复核', 'Suspected blade · for review') : L('未达提示阈值', 'Below threshold');
+  $('#what').innerHTML = top ? `${esc(L('疑似刀具 · 待人工复核', 'Suspected blade · for review'))}${top.partial ? ` <span class="chip part" data-tip="${esc(L('只露出一部分（刀柄、刀尖或被手/衣物/包挡住），请放大仔细看。', 'Only part of it shows (handle, tip, or covered by a hand, clothes or a bag) — look closely.'))}">${esc(L('部分可见', 'Partly visible'))}</span>` : ''}` : esc(L('未达提示阈值', 'Below threshold'));
   $('#meterBar').style.width = `${(show ? show.score : 0) * 100}%`;
-  $('#zoomWhere').textContent = top ? L(`第 ${state.sel + 1}/${H.length} 处`, `${state.sel + 1} of ${H.length}`) : show ? L('最可疑的一处', 'Most suspicious spot') : '';
-  const alt = show && show.alt && show.altP > 0.02 ? L(`；更像${kindName(show.alt)}的概率 ${pct(show.altP)}`, `; ${pct(show.altP)} that it is a ${kindName(show.alt)}`) : '';
+  const where = show && WHERE[show.src] ? L(`位置：${WHERE[show.src][0]} · `, `Where: ${WHERE[show.src][1]} · `) : '';
+  $('#zoomWhere').textContent = top ? `${where}${L(`第 ${state.sel + 1}/${H.length} 处`, `${state.sel + 1} of ${H.length}`)}` : show ? `${where}${L('最可疑的一处', 'Most suspicious spot')}` : '';
+  const alt = show && show.alt && show.altP > 0.02 ? L(`；更像${show.altT ? `「${show.altT}」` : kindName(show.alt)}的概率 ${pct(show.altP)}`, `; ${pct(show.altP)} that it is a ${kindName(show.alt)}`) : '';
   $('#note').textContent = top
     ? L(`置信度＝验证模型认为这一处是刀的概率（阈值 ${pct(state.thr)}）${alt}。请人工确认是否为真刀、是否需要处置。`, `Confidence = the verifier's probability that this spot is a blade (threshold ${pct(state.thr)})${alt}. A person decides whether it is real and what to do.`)
     : show ? L(`最可疑处像刀的概率 ${pct(show.score)}，低于阈值 ${pct(state.thr)}，不提示${alt}。`, `Most suspicious spot: ${pct(show.score)} blade-like, below the ${pct(state.thr)} threshold, no prompt${alt}.`) : '';
@@ -75,7 +73,6 @@ function renderCard() {
   H.forEach((h, i) => { const b = document.createElement('button'); b.className = i === state.sel ? 'on' : ''; b.append(cropTo(document.createElement('canvas'), h.box, 68)); b.append(pct(h.score)); b.onclick = () => { state.sel = i; draw(); renderCard(); }; o.append(b); });
 }
 
-// ---- prompts: one per picture, sent to the local log and the #10 board ----
 async function maybePrompt() {
   const { res, cur } = state; const H = res ? hits(res, state.thr) : [];
   if (!H.length || !cur) return;
@@ -90,7 +87,6 @@ async function maybePrompt() {
     state.prompts.unshift({ ...rec, crop: crop.toDataURL('image/jpeg', 0.85) }); renderPrompts();
   } catch (e) { toast(L(`提示没有保存：${e.message}`, `Prompt not saved: ${e.message}`)); }
 }
-// 推送给看板的截图：整张画面（带框）+ 右上角嵌入放大图，压到 ≤200 KB
 function makeSnapshot(h) {
   for (const [W, q] of [[960, 0.72], [800, 0.6], [640, 0.5]]) {
     const s = document.createElement('canvas'), k = Math.min(1, W / cv.width);
@@ -111,7 +107,6 @@ function renderPrompts() {
   el.querySelectorAll('img').forEach((im) => { im.onclick = () => lightbox(state.prompts[im.dataset.i].snap || im.src, L('推送给看板的截图', 'Snapshot sent to the board')); });
 }
 
-// ---- open a picture ----
 async function open(input) {
   const v = $('#viewer'); v.classList.add('loading'); $('#viewErr').hidden = true;
   try {
@@ -120,14 +115,21 @@ async function open(input) {
     const [img, res] = await Promise.all([loadImage(src), analyze(name ? { sample: name, nocache: input?.nocache } : input, (t) => { $('#busyText').textContent = t; })]);
     state.cur = name ? { kind: 'sample', name, key: name } : { kind: 'upload', key: `${input.name}-${Date.now()}`, input };
     state.img = img; state.res = res; state.sel = 0;
-    const item = name ? state.boot.sets[name.split('/')[0]]?.items.find((i) => i.file === name.split('/')[1]) : null;
-    $('#picName').innerHTML = item ? `${esc(L(item.zh, item.en))} <span class="chip" data-tip="${esc(L('样例的人工标注，仅供对照，识别时不使用。', 'The sample’s hand label, for comparison only; not used by the detector.'))}">${esc(L('标注', 'label'))}：${esc(item.blade ? L('有刀', 'blade') : L('无刀', 'no blade'))}</span>` : esc(input.name || '');
-    $('#timing').innerHTML = `<span class="chip" data-tip="${esc(L(`检测 ${res.ms.detect} ms + 验证 ${res.ms.verify} ms（${res.cands.length} 个候选局部图）。${res.cached ? '这次来自样例缓存，点“评审演示→第 4 步”可不用缓存重算。' : ''}`, `Detect ${res.ms.detect} ms + verify ${res.ms.verify} ms (${res.cands.length} candidate crops). ${res.cached ? 'This came from the sample cache; Judge demo step 4 re-runs without it.' : ''}`))}">${esc(L('处理', 'Processed in'))} ${(res.ms.total / 1000).toFixed(2)} ${esc(L('秒', 's'))}</span>`;
+    renderFooter();
     renderThumbs(); draw(); renderCard(); await maybePrompt();
     return res;
   } catch (e) {
     $('#viewErr').hidden = false; $('#viewErr span').textContent = e.message; state.retry = () => open(input); throw e;
   } finally { v.classList.remove('loading'); }
+}
+
+function renderFooter() {
+  const { cur, res } = state; if (!cur || !res) return;
+  const name = cur.kind === 'sample' ? cur.name : null;
+  const item = name ? state.boot.sets[name.split('/')[0]]?.items.find((i) => i.file === name.split('/')[1]) : null;
+  $('#picName').innerHTML = item ? `${esc(L(item.zh, item.en))} <span class="chip" data-tip="${esc(L('样例的人工标注，仅供对照，识别时不使用。', 'The sample’s hand label, for comparison only; not used by the detector.'))}">${esc(L('标注：', 'Label: '))}${esc(item.blade ? L('有刀', 'knife') : L('无刀', 'no knife'))}</span>` : esc(cur.input?.name || '');
+  const ms = res.ms;
+  $('#timing').innerHTML = `<span class="chip ${ms.total <= 1000 ? 'fast' : 'slow'}" data-tip="${esc(L(`服务器端实测（不含网络传输）：解码+检测 ${ms.detect} ms + 验证 ${ms.verify} ms（${ms.crops} 个局部图）。${res.cached ? '这张示例的结果是之前算好存下的，显示的是当时的耗时；评审演示第 5 步会重新计算。' : ''}演示服务器与其他项目共用 CPU，忙时会变慢。`, `Measured on the server (network excluded): decode+detect ${ms.detect} ms + verify ${ms.verify} ms (${ms.crops} crops). ${res.cached ? 'This sample’s result was computed earlier and stored; the time shown is from then. Judge demo step 5 re-computes it. ' : ''}The demo server shares its CPU with other projects and slows down when busy.`))}">${esc(L('处理', 'Processed in'))} ${(ms.total / 1000).toFixed(2)} ${esc(L('秒', 's'))}</span>`;
 }
 
 function renderTabs() {
@@ -138,8 +140,9 @@ function renderThumbs() {
   const set = state.boot.sets[state.set];
   $('#samples').innerHTML = set.items.map((i) => {
     const n = `${state.set}/${i.file}`;
-    return `<button class="thumb ${state.cur?.name === n ? 'cur' : ''}" data-n="${n}" data-tip="${esc(L(i.zh, i.en))}"><img loading="lazy" src="/samples/${n}" alt="">${i.blade ? '' : ''}</button>`;
-  }).join('');
+    return `<button class="thumb ${state.cur?.name === n ? 'cur' : ''}" data-n="${n}" title="${esc(L(i.zh, i.en))}"><img loading="lazy" src="/samples/${n}" alt=""><span class="cap">${esc(L(i.zh, i.en))}</span></button>`;
+  }).join('') + `<button class="thumb up" id="btnUpload3"><span>＋</span><span class="cap">${esc(L('上传图片', 'Upload'))}</span></button>`;
+  $('#btnUpload3').onclick = () => $('#file').click();
 }
 
 async function boot() {
@@ -149,18 +152,18 @@ async function boot() {
   $('#thr').value = state.thr; syncThr();
   renderThumbs();
   $('#setTabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { state.set = b.dataset.s; renderThumbs(); } });
-  $('#samples').addEventListener('click', (e) => { const b = e.target.closest('.thumb'); if (b) open(b.dataset.n).catch(() => {}); });
-  $('#btnSample').onclick = () => open('blade/b03.jpg').catch(() => {});
+  $('#samples').addEventListener('click', (e) => { const b = e.target.closest('.thumb'); if (b) open(b.dataset.n).catch(() => null); });
+  $('#btnSample').onclick = () => open('blade/b03.jpg').catch(() => null);
   for (const id of ['#btnUpload', '#btnUpload2']) $(id).onclick = () => $('#file').click();
-  $('#file').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { await open(await fileToJpeg(f)); } catch { /* shown */ } e.target.value = ''; };
+  $('#file').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; await fileToJpeg(f).then((jpeg) => open(jpeg)).catch(() => null); e.target.value = ''; };
   $('#btnRetry').onclick = () => state.retry?.();
-  $('#thr').oninput = () => { state.thr = Number($('#thr').value); try { sessionStorage.setItem('thr', state.thr); } catch { /* */ } state.sel = 0; syncThr(); draw(); renderCard(); };
+  $('#thr').oninput = () => { state.thr = Number($('#thr').value); rememberThreshold(state.thr); state.sel = 0; syncThr(); draw(); renderCard(); };
   $('#thr').onchange = () => maybePrompt();
   cv.onclick = () => lightbox(cv.toDataURL('image/jpeg', 0.9), $('#picName').textContent);
-  document.addEventListener('langchange', () => { renderThumbs(); syncThr(); if (state.res) { renderCard(); } renderPrompts(); });
+  document.addEventListener('langchange', () => { renderThumbs(); syncThr(); if (state.res) { renderCard(); renderFooter(); } renderPrompts(); });
   initJudge(app); initTour();
-  // 页面上展示本机记录的历史提示（刷新后仍在）
-  try { const old = await api('/api/alerts'); state.prompts = old.slice(0, 20).map((p) => ({ ...p, crop: p.snap })); renderPrompts(); } catch { /* */ }
+  const old = await api('/api/alerts').catch(() => null);
+  if (old) { state.prompts = old.slice(0, 20).map((p) => ({ ...p, crop: p.snap })); renderPrompts(); }
 }
 function syncThr() {
   $('#thrOut').textContent = pct(state.thr);
@@ -175,10 +178,9 @@ export const app = {
   setThr(v) { $('#thr').value = v; $('#thr').oninput(); },
   showSet(s) { state.set = s; renderThumbs(); },
 };
-// rerun without cache: analyze() needs the name and nocache flag
 app.rerun = async () => {
   const name = state.cur?.kind === 'sample' ? state.cur.name : 'blade/b03.jpg';
   const v = $('#viewer'); v.classList.add('loading');
-  try { const res = await analyze({ sample: name, nocache: true }); state.res = res; draw(); renderCard(); return res; } finally { v.classList.remove('loading'); }
+  try { const res = await analyze({ sample: name, nocache: true }); state.res = res; draw(); renderCard(); renderFooter(); return res; } finally { v.classList.remove('loading'); }
 };
 boot().catch((e) => toast(e.message, 6000));

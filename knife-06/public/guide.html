@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><i class="mark"></i><span data-en="Blade Alert">管制刀具提示</span><small data-en="#06 · Jiang’an Police">#06 · 江岸区公安分局</small></a>
+  <a class="brand" href="/"><i class="mark"></i><span data-en="Blade Alert">管制刀具提示</span><small data-en="#06 · Jiang'an Police">#06 · 江岸区公安分局</small></a>
   <nav class="seg">
     <a href="/" data-en="Detect">识别</a>
     <a href="/admin" data-en="Prompts">提示记录</a>
@@ -20,26 +20,30 @@
 <p class="redline" data-en="Every result is only a prompt for human review — the system never decides or acts. No face recognition, no identity matching. Runs offline on this machine.">所有结果只是“提示”，进入人工复核，系统不自动定性、不自动处置。不做人脸识别、不做身份比对。全部在本机离线运行。</p>
 <main class="doc">
   <h1 class="pagetitle" data-en="How it works, and how well">怎么做的，做得怎么样</h1>
-  <p class="lead" data-en="SAIG order #06 for the Jiang’an District Police: spot hand-held or exposed long blades in a picture, keep umbrellas, selfie sticks, baguettes and fans from triggering, and hand every hit to a person with a confidence and a zoomed crop. Two local models, no cloud, no faces.">SAIG #06（江岸区公安分局）：识别画面中手持或露出的长刀，控制雨伞、自拍杆、长面包、扇子等误报，每条提示带置信度和局部放大图交人工复核。两个本地模型，不上云，不碰人脸。</p>
+  <p class="lead" data-en="SAIG order #06 for the Jiang'an District Police: spot hand-held or exposed long blades in a picture, keep umbrellas, selfie sticks, baguettes and fans from triggering, and hand every hit to a person with a confidence and a zoomed crop. Two local models, no cloud, no faces.">SAIG #06（江岸区公安分局）：识别画面中手持或露出的长刀，控制雨伞、自拍杆、长面包、扇子等误报，每条提示带置信度和局部放大图交人工复核。两个本地模型，不上云，不碰人脸。</p>
   <div class="kpis" id="kpis"></div>
-  <p class="hint" id="kpiNote"></p>
+  <div class="hint" id="kpiNote"></div>
 
   <h2 data-en="How it works">工作原理</h2>
   <div class="card"><svg class="flow" viewBox="0 0 960 200" role="img" aria-label="pipeline">
     <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8a8a99"/></marker></defs>
     <g font-family="-apple-system,PingFang SC,sans-serif" font-size="14" text-anchor="middle">
       <rect x="10" y="60" width="140" height="80" rx="14" fill="#f1f1f5"/><text x="80" y="95" fill="#16161d" data-en="Picture (JPEG)">图片（JPEG）</text><text x="80" y="117" fill="#8a8a99" font-size="12">≤1280 px</text>
-      <rect x="200" y="40" width="200" height="120" rx="14" fill="#efebff"/><text x="300" y="72" fill="#3a2499" font-weight="600">① YOLOX-s</text><text x="300" y="96" fill="#16161d" font-size="13" data-en="People → both hand zones">找人 → 每人左右两手区域</text><text x="300" y="118" fill="#16161d" font-size="13" data-en="Thin objects: knife, bat, umbrella…">找刀/棒/伞等细长物</text><text x="300" y="140" fill="#8a8a99" font-size="12" data-en="≤10 candidate crops">≤10 个候选局部图</text>
-      <rect x="450" y="40" width="220" height="120" rx="14" fill="#efebff"/><text x="560" y="72" fill="#3a2499" font-weight="600" data-en="② Chinese-CLIP check">② Chinese-CLIP 验证</text><text x="560" y="96" fill="#16161d" font-size="13" data-en="Crop vs 32 Chinese prompts">局部图 vs 32 条中文描述</text><text x="560" y="118" fill="#16161d" font-size="13" data-en="blade / umbrella / selfie stick…">刀 / 雨伞 / 自拍杆 / 长面包…</text><text x="560" y="140" fill="#8a8a99" font-size="12" data-en="P(blade) = confidence">P(刀) = 置信度</text>
+      <rect x="200" y="40" width="200" height="120" rx="14" fill="#efebff"/><text x="300" y="72" fill="#3a2499" font-weight="600">① YOLOX-tiny</text><text x="300" y="96" fill="#16161d" font-size="13" data-en="People → hands, waist, upper body">找人 → 两手、腰间、上身</text><text x="300" y="118" fill="#16161d" font-size="13" data-en="Bags; thin objects for the box">找包；细长物用于定位</text><text x="300" y="140" fill="#8a8a99" font-size="12" data-en="low contrast: second look">低对比度再看一次</text>
+      <rect x="450" y="40" width="220" height="120" rx="14" fill="#efebff"/><text x="560" y="72" fill="#3a2499" font-weight="600" data-en="② Chinese-CLIP check">② Chinese-CLIP 验证</text><text x="560" y="96" fill="#16161d" font-size="13" data-en="Crop vs Chinese prompts">局部图 vs 中文描述</text><text x="560" y="118" fill="#16161d" font-size="13" data-en="blade, handle showing / umbrella…">刀、露出的刀柄 / 雨伞…</text><text x="560" y="140" fill="#8a8a99" font-size="12" data-en="+ linear layer → P(blade)">+ 线性判定层 → P(刀)</text>
       <rect x="720" y="40" width="230" height="120" rx="14" fill="#5b3fd6"/><text x="835" y="72" fill="#fff" font-weight="600" data-en="③ Prompt (only a prompt)">③ 提示（只是提示）</text><text x="835" y="96" fill="#fff" font-size="13" data-en="P(blade) ≥ threshold → thin box">P(刀) ≥ 阈值 → 细框定位</text><text x="835" y="118" fill="#fff" font-size="13" data-en="Zoomed crop + confidence">放大图 + 置信度</text><text x="835" y="140" fill="#e4dcff" font-size="12" data-en="→ human review / #10 board">→ 人工复核 / #10 看板</text>
       <path d="M150 100H195M400 100H445M670 100H715" stroke="#8a8a99" stroke-width="2" marker-end="url(#ar)"/>
     </g></svg>
-    <p data-en="Why two stages: the COCO detector has a “knife” class, but it learned kitchen knives on tables and misses most blades held by a person in a street scene; it also confuses thin objects. So stage ① only proposes where a blade could be (both hands of each person, plus anything thin it sees), and stage ② — an image-text model — decides whether each crop looks more like a blade or like an umbrella, selfie stick, baguette, fan, phone, stick, fishing rod or rolled poster. Both stages must agree before anything is shown. A hit is then localised with four sub-windows so the box sits on the blade, not on the whole person.">为什么分两阶段：COCO 检测模型虽有“刀”这一类，但学的多是桌上的菜刀，街景里人手中的长刀大多漏掉，还常把细长物认错。所以第①阶段只负责“哪里可能有刀”（每个人的左右两手区域 + 它看到的一切细长物），第②阶段用图文模型判断每个局部图更像刀，还是更像雨伞、自拍杆、长面包、扇子、手机、棍子、钓鱼竿、纸筒。两阶段都认可才提示；命中后再用 4 个子窗口精确定位，框落在刀身上而不是整个人身上。</p>
+    <p data-en="Why this design: the COCO detector has a “knife” class, but it learned kitchen knives on tables and misses most knives carried by a person in a street scene. So stage ① only proposes where a knife could be: both hands and the waist/pocket area of the largest person, both hands of the second person as one crop, plus up to two thin objects; the largest person is scored first and the rest is skipped once a hit is certain it sees (it often mistakes a blade for a bat, toothbrush or phone). Stage ② embeds each crop (small crops enlarged to 224 px) with the Chinese-CLIP image tower and scores it twice: (a) against 32 Chinese prompts — blade vs umbrella, selfie stick, baguette, fan, phone, stick, fishing rod, rolled poster — on the hand crops; (b) with a 513-parameter linear layer trained only on the tuning pictures, which separates a knife handle in a back pocket from a comb or phone. Confidence = max(a, b). Both cut-offs were fixed by a rule decided in advance on the tuning pictures (false alarms ≤2.5%, half the budget). Washed-out crops (fog, overcast, glare, night) get a second, contrast-stretched look and keep the higher score. A hit is then localised so the box sits on the knife, not the whole person.">为什么这样设计：COCO 检测模型虽有“刀”这一类，但学的多是桌上的菜刀，街景里人身上的刀大多漏掉。所以第①阶段只负责“哪里可能有刀”：最大那个人的左右手和腰间/口袋区域、第二个人的两手（合成一个局部图），再加它看到的最多 2 个细长物；最大的人先算，已经确定命中就不再算后面的（它常把刀身认成棒、牙刷、手机）。第②阶段把每个局部图（小图先放大到 224 像素）用 Chinese-CLIP 图像塔编码，打两次分：(a) 手部局部图和 32 条中文描述比（刀 vs 雨伞、自拍杆、长面包、扇子、手机、棍子、钓鱼竿、纸筒）；(b) 一个只用调整集训练的线性层（513 个参数），专门分清“后裤袋里的刀柄”和“后裤袋里的梳子、手机”。置信度＝max(a, b)。两者的分界线都按事先定好的规则在调整集上选定（误报 ≤2.5%，预算的一半）。画面发灰（雾、阴天、逆光、夜间）的局部图会再看一次“拉伸对比度”的版本，取较高分。命中后再细分定位，框落在刀上而不是整个人身上。</p>
   </div>
 
   <h2 data-en="Measured results">实测结果</h2>
   <div id="results"><p class="hint" data-en="Loading self-test…">正在读取自测结果…</p></div>
 
+
+  <h2 data-en="Concealed carry and partly visible knives">隐蔽携带 / 部分可见</h2>
+  <p class="hint" data-en="Real carriers rarely show the knife in daylight. Besides both hands, every person’s waist/pockets and upper body/sleeves/backpack are checked, plus any bag in the picture; each small crop is enlarged to 224 px before the check, and the prompts include “a knife handle showing”, “a blade tip below the sleeve”, “a handle sticking out of a bag”, “a knife tucked in the waistband”. Test pictures: two AI-generated batches with different people and places (24 + 24; the second never used for tuning), 12 cases each, plus 15 + 15 everyday look-alikes (pen, phone, umbrella handle, scallions, keys, comb, hammer handle…).">真实情况里很少有人在大白天把刀亮出来。除了两手，还看每个人的腰间/口袋、上身/袖口/背包，以及画面里的包；每个小局部图先放大到 224 像素再验证，描述里加了“露出的刀柄、刀尖从袖口露出、包里露出刀柄、腰间别着刀”等。测试图：两批人物、场景都不同的 AI 生成图（24 + 24，第二批从未用于调整），各 12 种情形，另有 15 + 15 张日常易混物（笔、手机、伞柄、大葱、钥匙、梳子、锤柄…）。</p>
+  <div id="partial"></div>
   <h2 data-en="False alarms by look-alike">误报对照表（按长条物类别）</h2>
   <div id="confusers"></div>
 
@@ -48,29 +52,37 @@
   <div id="sweep"></div>
 
   <h2 data-en="Edge cases">边界测试</h2>
-  <p class="hint" data-en="The batch-1 prop-blade pictures and two pictures of every look-alike, rendered under each condition by scripts/edge-augment.py (deterministic), plus AI-generated hard scenes.">第一批道具刀图片和每类长条物各 2 张，用 scripts/edge-augment.py（固定随机种子）合成各种条件；另有 AI 直接生成的困难场景。</p>
+  <p class="hint" data-en="Main column: the unseen test pictures (never used for training or calibration) rendered under each condition by scripts/edge-augment.py --held (deterministic): 30 knife pictures and 8 look-alikes per condition. Reference column: batch-1 pictures under the same conditions. Plus AI-generated hard scenes.">主列：新图测试集（从未用于训练或校准）用 scripts/edge-augment.py --held（固定随机种子）合成各种条件，每种 30 张刀具图、8 张易混物图。参考列：第一批图片在同样条件下的结果。另有 AI 直接生成的困难场景。</p>
   <div id="edge"></div>
   <div class="card" id="weak"></div>
 
   <h2 data-en="Models, data and licences">模型、数据与许可证</h2>
   <div class="tblwrap"><table class="tbl"><thead><tr><th data-en="Part">部分</th><th data-en="What">内容</th><th data-en="Licence">许可证</th></tr></thead><tbody>
-    <tr><td data-en="Detector">检测</td><td data-en="YOLOX-s (Megvii), official COCO ONNX, 640×640, 35 MB">YOLOX-s（旷视），官方 COCO ONNX，640×640，35 MB</td><td>Apache-2.0</td></tr>
-    <tr><td data-en="Verifier">验证</td><td data-en="Chinese-CLIP ViT-B/16 image tower (OFA-Sys), split from the ONNX export, int8 dynamic quantisation, 89 MB. The 32 Chinese prompt vectors are computed once at build time with the text tower, which is not loaded at run time.">Chinese-CLIP ViT-B/16 图像塔（OFA-Sys），从 ONNX 导出拆出，int8 动态量化，89 MB。32 条中文描述的向量在构建时用文本塔算好，运行时不加载文本塔。</td><td>Apache-2.0</td></tr>
+    <tr><td data-en="Detector">检测</td><td data-en="YOLOX-tiny (Megvii), official COCO ONNX, 416×416, 20 MB (YOLOX-s 640 in the first version: 6× slower here)">YOLOX-tiny（旷视），官方 COCO ONNX，416×416，20 MB（第一版用 YOLOX-s 640，在这台服务器上慢 6 倍）</td><td>Apache-2.0</td></tr>
+    <tr><td data-en="Verifier">验证</td><td data-en="Chinese-CLIP ViT-B/16 image tower (OFA-Sys), split from the ONNX export, fp32, 345 MB. Version 3 dropped the int8 copy: its scores differed by up to 0.24 between an Apple-silicon Mac and an x86 server, so the same picture could get a different answer on the demo laptop; fp32 gives identical scores on both (checked on 20 pictures). All crops of a picture go through in one batch. The 32 Chinese prompt vectors are computed once at build time with the text tower, which is not loaded at run time.">Chinese-CLIP ViT-B/16 图像塔（OFA-Sys），从 ONNX 导出拆出，fp32，345 MB。第三版不再用 int8：int8 在 Mac（Apple 芯片）和 x86 服务器上算出的分数最多差 0.24，同一张图换台电脑结论可能不同；fp32 两台机器结果一致（20 张图逐一核对）。一张图的所有局部图合成一批一次算完。32 条中文描述的向量在构建时用文本塔算好，运行时不加载文本塔。</td><td>Apache-2.0</td></tr>
+    <tr><td data-en="Decision layer">判定层</td><td data-en="A linear classifier (logistic regression, 512 weights + 1 bias, 6 KB) on the frozen CLIP image vectors, trained by scripts/train-probe.mjs on the tuning pictures only; the unseen pictures never touch it. Zero-shot prompts alone could not tell a knife handle in a back pocket from a comb or a phone. The Chinese prompts are still used to say what a spot looks more like.">冻结的 CLIP 图像向量上的线性分类器（逻辑回归，512 个权重 + 1 个偏置，6 KB），由 scripts/train-probe.mjs 只用调整集训练，新图测试集从不参与。只靠中文描述（零样本）分不清后裤袋里的刀柄和梳子、手机。中文描述仍用来说明“它更像什么”。</td><td data-en="Our own (MIT)">本项目（MIT）</td></tr>
     <tr><td data-en="Runtime">运行时</td><td>ONNX Runtime (CPU), Node.js, jpeg-js</td><td>MIT</td></tr>
     <tr><td data-en="Test pictures">测试图</td><td data-en="AI-generated at build time with the xAI Grok image API: actors holding film-prop blades in Wuhan street scenes, and people with umbrellas, selfie sticks, baguettes, fans, phones, sticks, fishing rods and rolled posters. No real surveillance pictures, no real people. Prompts saved next to each picture (samples/*/prompts.jsonl).">构建时用 xAI Grok 图像接口生成：武汉街景中演员手持影视道具刀；以及拿雨伞、自拍杆、长面包、扇子、手机、棍子、钓鱼竿、纸筒的行人。没有任何真实监控图片、没有真实人物。每张图的生成提示词与图片一起保存（samples/*/prompts.jsonl）。</td><td data-en="Generated for this project">本项目生成</td></tr>
   </tbody></table></div>
 
   <h2 data-en="Code map">代码地图</h2>
   <div class="tblwrap"><table class="tbl"><thead><tr><th data-en="Acceptance line">验收标准</th><th data-en="Where in the code">代码位置</th></tr></thead><tbody>
-    <tr><td data-en="Recall ≥80%">召回 ≥80%</td><td><code>lib/detect.mjs</code> handZones() · decodeYolox() · clipScores()</td></tr>
-    <tr><td data-en="False alarms ≤5%">误报 ≤5%</td><td><code>lib/prompts.mjs</code> · <code>public/rules.js</code> hits()</td></tr>
-    <tr><td data-en="Confidence + zoomed crop">置信度 + 放大图</td><td><code>lib/detect.mjs</code> refine() · <code>public/app.js</code> cropTo() · makeSnapshot() · <code>lib/alerts.mjs</code></td></tr>
-    <tr><td data-en="≤1 s per picture">单张 ≤1 秒</td><td><code>scripts/quantize.py</code> · <code>lib/detect.mjs</code> CFG.maxPersons/maxObjects</td></tr>
-    <tr><td data-en="Self-test">自测</td><td><code>scripts/eval.mjs</code> → <code>eval/results.json</code> · <code>scripts/edge-augment.py</code> · <code>scripts/gen-samples.mjs</code></td></tr>
+    <tr><td data-en="Recall ≥80%">召回 ≥80%</td><td><code>lib/detect.mjs</code> candidates() · handZones() · bodyZones() · embedCrops()</td></tr>
+    <tr><td data-en="False alarms ≤5%">误报 ≤5%</td><td><code>lib/prompts.mjs</code> · <code>lib/probe.json</code> · <code>scripts/train-probe.mjs</code> · <code>public/rules.js</code> hits()</td></tr>
+    <tr><td data-en="Confidence + zoomed crop">置信度 + 放大图</td><td><code>lib/detect.mjs</code> localize() · <code>public/app.js</code> cropTo() · makeSnapshot() · <code>lib/alerts.mjs</code></td></tr>
+    <tr><td data-en="≤1 s per picture">单张 ≤1 秒</td><td><code>models/yolox_tiny.onnx</code> · <code>scripts/quantize.py</code> · <code>lib/detect.mjs</code> CFG.persons/maxObj · load() warm-up</td></tr>
+    <tr><td data-en="Self-test">自测</td><td><code>scripts/eval.mjs</code> → <code>eval/results.json</code> · <code>scripts/dump-features.mjs</code> · <code>scripts/edge-augment.py</code> · <code>scripts/gen-samples.mjs</code></td></tr>
   </tbody></table></div>
 
   <h2 data-en="Tech stack and tools">技术栈与工具</h2>
   <div class="card"><p data-en="Node.js + ONNX Runtime (CPU) + plain HTML/CSS/JS, no framework, no build step. Python only at build time (int8 quantisation, edge-case pictures). AI-assisted programming (Claude); all code is covered by automated tests (unit, API and browser click-through).">Node.js + ONNX Runtime（CPU）+ 原生 HTML/CSS/JS，无框架、无构建步骤。Python 只在构建时用（int8 量化、边界测试图）。AI 辅助编程（Claude），全部代码经自动化测试（单元、接口、浏览器逐个点击）。</p></div>
+
+  <h2 data-en="Demo on a Mac">在 Mac 上演示</h2>
+  <div class="card"><ol>
+    <li data-en="Install or update: <code>bash knife06-install.sh</code> (installs to <code>~/saig-t01/knife-06</code>; models are reused by checksum).">安装或更新：<code>bash knife06-install.sh</code>（装到 <code>~/saig-t01/knife-06</code>，模型按校验和复用）。</li>
+    <li data-en="Start: <code>cd ~/saig-t01/knife-06 &amp;&amp; ./run-mac.sh</code> — fully offline; median 0.18 s per picture on a Mac M4.">启动：<code>cd ~/saig-t01/knife-06 &amp;&amp; ./run-mac.sh</code>，完全离线；Mac M4 上单张中位 0.18 秒。</li>
+    <li data-en="Open <a href=&quot;http://localhost:5749&quot;>http://localhost:5749</a> and run the judge demo (top right).">打开 <a href="http://localhost:5749">http://localhost:5749</a>，点右上角“评审演示”逐条运行。</li>
+  </ol></div>
 
   <h2 data-en="Hardware and one-command run">硬件要求与一键运行</h2>
   <div class="card"><p data-en="Any x86-64 or Apple-silicon computer with 4 CPU cores and 2 GB free memory; no GPU. Mac: download the full package, unpack, run <code>./run-mac.sh</code> — the browser opens http://localhost:5749.">任意 4 核 CPU、2 GB 空闲内存的 x86-64 或 Apple 芯片电脑，不需要显卡。Mac：下载完整包，解压后运行 <code>./run-mac.sh</code>，浏览器自动打开 http://localhost:5749。</p>

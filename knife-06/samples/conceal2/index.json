@@ -1,0 +1,372 @@
+{
+ "title": {
+  "zh": "新图·隐蔽携带（第二批，从未用于调整）",
+  "en": "Unseen · concealed (batch 2, never used for tuning)"
+ },
+ "source": {
+  "zh": "AI 生成（xAI Grok 图像接口，构建时生成），不是真实监控",
+  "en": "AI-generated (xAI Grok image API, at build time), not real surveillance"
+ },
+ "items": [
+  {
+   "file": "d02.jpg",
+   "kind": "pen",
+   "blade": false,
+   "partial": true,
+   "zh": "口袋里的笔",
+   "en": "Pen in pocket"
+  },
+  {
+   "file": "d04.jpg",
+   "kind": "phone",
+   "blade": false,
+   "partial": true,
+   "zh": "后裤袋的手机",
+   "en": "Phone in back pocket"
+  },
+  {
+   "file": "d06.jpg",
+   "kind": "umbrella",
+   "blade": false,
+   "partial": true,
+   "zh": "背包露出伞柄",
+   "en": "Umbrella handle out of bag"
+  },
+  {
+   "file": "d08.jpg",
+   "kind": "scallion",
+   "blade": false,
+   "partial": true,
+   "zh": "购物袋里的大葱",
+   "en": "Scallions in bag"
+  },
+  {
+   "file": "d10.jpg",
+   "kind": "baguette",
+   "blade": false,
+   "partial": true,
+   "zh": "纸袋里的长面包",
+   "en": "Baguette in bag"
+  },
+  {
+   "file": "d12.jpg",
+   "kind": "keys",
+   "blade": false,
+   "partial": true,
+   "zh": "手里的钥匙",
+   "en": "Keys in hand"
+  },
+  {
+   "file": "d14.jpg",
+   "kind": "comb",
+   "blade": false,
+   "partial": true,
+   "zh": "后裤袋的梳子",
+   "en": "Comb in pocket"
+  },
+  {
+   "file": "d16.jpg",
+   "kind": "tool",
+   "blade": false,
+   "partial": true,
+   "zh": "工具包露出锤柄",
+   "en": "Hammer handle out of tool bag"
+  },
+  {
+   "file": "d18.jpg",
+   "kind": "fan",
+   "blade": false,
+   "partial": true,
+   "zh": "腰间的折扇",
+   "en": "Fan in waistband"
+  },
+  {
+   "file": "d20.jpg",
+   "kind": "bottle",
+   "blade": false,
+   "partial": true,
+   "zh": "背包侧袋的水瓶",
+   "en": "Bottle in backpack"
+  },
+  {
+   "file": "d22.jpg",
+   "kind": "magazine",
+   "blade": false,
+   "partial": true,
+   "zh": "后裤袋的杂志",
+   "en": "Magazine in pocket"
+  },
+  {
+   "file": "d24.jpg",
+   "kind": "flashlight",
+   "blade": false,
+   "partial": true,
+   "zh": "手里的手电筒",
+   "en": "Flashlight in hand"
+  },
+  {
+   "file": "d26.jpg",
+   "kind": "ruler",
+   "blade": false,
+   "partial": true,
+   "zh": "袋子露出金属尺",
+   "en": "Metal ruler out of bag"
+  },
+  {
+   "file": "d28.jpg",
+   "kind": "chopsticks",
+   "blade": false,
+   "partial": true,
+   "zh": "外卖袋里的筷子",
+   "en": "Chopsticks in takeaway bag"
+  },
+  {
+   "file": "d30.jpg",
+   "kind": "selfie",
+   "blade": false,
+   "partial": true,
+   "zh": "腋下的自拍杆",
+   "en": "Selfie stick under arm"
+  },
+  {
+   "file": "k01.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 0,
+   "zh": "隐蔽·袖口露出刀柄",
+   "en": "Concealed · Handle out of sleeve"
+  },
+  {
+   "file": "k02.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": true,
+   "case": 0,
+   "zh": "隐蔽·袖口露出刀柄",
+   "en": "Concealed · Handle out of sleeve"
+  },
+  {
+   "file": "k03.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 1,
+   "zh": "隐蔽·袖口露出刀尖",
+   "en": "Concealed · Blade tip below cuff"
+  },
+  {
+   "file": "k04.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 1,
+   "zh": "隐蔽·袖口露出刀尖",
+   "en": "Concealed · Blade tip below cuff"
+  },
+  {
+   "file": "k05.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 2,
+   "zh": "隐蔽·后裤袋露出刀柄",
+   "en": "Concealed · Handle in back pocket"
+  },
+  {
+   "file": "k06.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": true,
+   "case": 2,
+   "zh": "隐蔽·后裤袋露出刀柄",
+   "en": "Concealed · Handle in back pocket"
+  },
+  {
+   "file": "k07.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 3,
+   "zh": "隐蔽·腰间别着刀",
+   "en": "Concealed · Tucked in waistband"
+  },
+  {
+   "file": "k08.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 3,
+   "zh": "隐蔽·腰间别着刀",
+   "en": "Concealed · Tucked in waistband"
+  },
+  {
+   "file": "k09.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 4,
+   "zh": "隐蔽·背包侧袋露出刀柄",
+   "en": "Concealed · Handle out of backpack"
+  },
+  {
+   "file": "k10.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 4,
+   "zh": "隐蔽·背包侧袋露出刀柄",
+   "en": "Concealed · Handle out of backpack"
+  },
+  {
+   "file": "k11.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 5,
+   "zh": "隐蔽·购物袋露出刀",
+   "en": "Concealed · Knife out of shopping bag"
+  },
+  {
+   "file": "k12.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 5,
+   "zh": "隐蔽·购物袋露出刀",
+   "en": "Concealed · Knife out of shopping bag"
+  },
+  {
+   "file": "k13.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 6,
+   "zh": "隐蔽·贴腿握刀",
+   "en": "Concealed · Held low by the thigh"
+  },
+  {
+   "file": "k14.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 6,
+   "zh": "隐蔽·贴腿握刀",
+   "en": "Concealed · Held low by the thigh"
+  },
+  {
+   "file": "k15.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 7,
+   "zh": "隐蔽·藏在背后",
+   "en": "Concealed · Held behind the back"
+  },
+  {
+   "file": "k16.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 7,
+   "zh": "隐蔽·藏在背后",
+   "en": "Concealed · Held behind the back"
+  },
+  {
+   "file": "k17.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 8,
+   "zh": "隐蔽·手掌遮住大半",
+   "en": "Concealed · Mostly hidden by the hand"
+  },
+  {
+   "file": "k18.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 8,
+   "zh": "隐蔽·手掌遮住大半",
+   "en": "Concealed · Mostly hidden by the hand"
+  },
+  {
+   "file": "k19.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 9,
+   "zh": "隐蔽·被行人挡住一部分",
+   "en": "Concealed · Partly blocked by a passer-by"
+  },
+  {
+   "file": "k20.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 9,
+   "zh": "隐蔽·被行人挡住一部分",
+   "en": "Concealed · Partly blocked by a passer-by"
+  },
+  {
+   "file": "k21.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 10,
+   "zh": "隐蔽·远处小目标",
+   "en": "Concealed · Small, far away"
+  },
+  {
+   "file": "k22.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 10,
+   "zh": "隐蔽·远处小目标",
+   "en": "Concealed · Small, far away"
+  },
+  {
+   "file": "k23.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 11,
+   "zh": "隐蔽·报纸包着露刀尖",
+   "en": "Concealed · Wrapped in newspaper"
+  },
+  {
+   "file": "k24.jpg",
+   "kind": "blade",
+   "blade": true,
+   "partial": true,
+   "slight": false,
+   "case": 11,
+   "zh": "隐蔽·报纸包着露刀尖",
+   "en": "Concealed · Wrapped in newspaper"
+  }
+ ]
+}

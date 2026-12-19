@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><i class="mark"></i><span data-en="Blade Alert">管制刀具提示</span><small data-en="#06 · Jiang’an Police">#06 · 江岸区公安分局</small></a>
+  <a class="brand" href="/"><i class="mark"></i><span data-en="Blade Alert">管制刀具提示</span><small data-en="#06 · Jiang'an Police">#06 · 江岸区公安分局</small></a>
   <nav class="seg">
     <a href="/" data-en="Detect">识别</a>
     <a href="/admin" class="cur" data-en="Prompts">提示记录</a>
@@ -28,7 +28,7 @@
     <select id="fConf" class="pill" aria-label="confidence"><option value="0" data-en="Any confidence">任意置信度</option><option value="0.7" data-en="≥70%">≥70%</option><option value="0.9" data-en="≥90%">≥90%</option></select>
     <button id="btnCsv" class="pill" data-en="Export CSV">导出 CSV</button>
   </div>
-  <div class="tblwrap"><table class="tbl"><thead><tr><th data-en="Snapshot">截图</th><th data-en="Time">时间</th><th data-en="Camera">摄像头</th><th data-en="Confidence">置信度</th><th data-en="Status">状态</th><th data-en="Alert board">看板</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="tblwrap"><table class="tbl log"><thead><tr><th data-en="Snapshot">截图</th><th data-en="Time">时间</th><th data-en="Camera">摄像头</th><th data-en="Confidence">置信度</th><th data-en="Status">状态</th><th data-en="Alert board">看板</th></tr></thead><tbody id="rows"></tbody></table></div>
   <p class="hint" data-en="Confidence = the verifier's probability that the spot is a blade. Board ✓ = received by the #10 unified alert board on this machine.">置信度＝验证模型认为该处是刀的概率。看板 ✓＝本机 #10 统一预警看板已收到。</p>
 </main>
 <script type="module" src="/admin.js"></script>

@@ -1,5 +1,3 @@
-// BERT WordPiece tokenizer as used by Chinese-CLIP (RoBERTa-wwm-ext vocab, lower-cased,
-// every CJK character is its own token). Pure JS so the runtime needs no Python.
 import fs from 'node:fs';
 
 const isCjk = (c) => (c >= 0x4e00 && c <= 0x9fff) || (c >= 0x3400 && c <= 0x4dbf) || (c >= 0x20000 && c <= 0x2a6df) || (c >= 0xf900 && c <= 0xfaff) || (c >= 0x2f800 && c <= 0x2fa1f);
@@ -8,11 +6,10 @@ const isPunct = (ch) => /[\p{P}\p{S}]/u.test(ch);
 export class Tokenizer {
   constructor(vocabFile, maxLen = 52) {
     this.vocab = new Map(fs.readFileSync(vocabFile, 'utf8').split('\n').map((t, i) => [t.replace(/\r$/, ''), i]));
-    this.maxLen = maxLen; // Chinese-CLIP was trained with a 52-token context
+    this.maxLen = maxLen;
     this.id = (t) => this.vocab.get(t) ?? this.vocab.get('[UNK]');
   }
 
-  /** Basic tokenisation: lower-case, strip accents, split on spaces, punctuation and around every CJK character. */
   basic(text) {
     let s = '';
     for (const ch of text.normalize('NFD').replace(/\p{Mn}/gu, '').toLowerCase()) {
@@ -23,7 +20,6 @@ export class Tokenizer {
     return s.split(' ').filter(Boolean);
   }
 
-  /** Greedy longest-match WordPiece on one basic token. */
   wordpiece(word) {
     if (word.length > 100) return ['[UNK]'];
     const out = [];
@@ -36,7 +32,6 @@ export class Tokenizer {
     return out;
   }
 
-  /** Token ids with [CLS] … [SEP], truncated to the model context. */
   encode(text) {
     const pieces = this.basic(text).flatMap((w) => this.wordpiece(w)).slice(0, this.maxLen - 2);
     return [this.id('[CLS]'), ...pieces.map(this.id), this.id('[SEP]')];

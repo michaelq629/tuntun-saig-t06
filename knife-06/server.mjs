@@ -1,5 +1,3 @@
-// #06 管制刀具类物品识别 — 本机离线服务。没有任何云端调用；唯一的外发请求是可选的、发往本机 #10 统一预警看板的 POST。
-// Local offline server. No cloud calls; the only outbound request is the optional POST to the local #10 alert board.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,7 +8,7 @@ import { createAlert, listAlerts } from './lib/alerts.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 5749);
-const HOST = process.env.HOST || '127.0.0.1'; // local only; the public demo reaches it through the tunnel on localhost
+const HOST = process.env.HOST || '127.0.0.1';
 const DATA = process.env.DATA_DIR || path.join(here, 'data');
 const SAMPLES = path.join(here, 'samples');
 fs.mkdirSync(DATA, { recursive: true });
@@ -20,10 +18,9 @@ const ROUTES = { '/': 'index.html', '/guide': 'guide.html', '/admin': 'admin.htm
 const VERSION = (() => { try { return fs.readFileSync(path.join(here, 'VERSION'), 'utf8').trim(); } catch { return `dev${Date.now().toString(36)}`; } })();
 const fail = (code, msg) => Object.assign(new Error(msg), { code });
 
-// Text responses are gzipped when the browser accepts it (slow mobile links).
 function send(res, code, body, type = 'application/json; charset=utf-8') {
   let data = typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body);
-  const headers = { 'content-type': type, 'cache-control': 'no-store' };
+  const headers = { 'content-type': type, 'cache-control': 'no-store, no-transform' };
   if (data.length > 1024 && /\bgzip\b/.test(res.req?.headers['accept-encoding'] || '')) { data = zlib.gzipSync(data); headers['content-encoding'] = 'gzip'; headers.vary = 'accept-encoding'; }
   res.writeHead(code, headers); res.end(data);
 }
@@ -35,8 +32,6 @@ function readBody(req, limit) {
     req.on('error', reject);
   });
 }
-// Every local script/style URL and ES-module import gets ?v=<version> at serve time, so a CDN or browser that keeps
-// .js/.css for hours (Cloudflare) can never mix a new page with old code.
 const stamp = (text) => text
   .replace(/(\b(?:src|href)=")(\/[\w./-]+\.(?:js|css))"/g, `$1$2?v=${VERSION}"`)
   .replace(/(\bfrom\s*|\bimport\(\s*)'((?:\/|\.\/)[\w./-]+\.js)'/g, `$1'$2?v=${VERSION}'`);
@@ -50,16 +45,14 @@ function serveStatic(res, rel) {
   }
   fs.stat(p, (err, st) => {
     if (err || !st.isFile()) return send(res, 404, { error: '未找到 / not found' });
-    res.writeHead(200, { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': base === here ? 'max-age=3600' : 'no-cache', 'content-length': st.size });
+    res.writeHead(200, { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': base === here ? 'max-age=3600, no-transform' : 'no-cache, no-transform', 'content-length': st.size });
     fs.createReadStream(p).pipe(res);
   });
 }
 
-// ---- samples: analysed by name (nothing uploaded over slow links), results cached on disk ----
 const readJson = (f, dflt) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return dflt; } };
 const sampleSets = () => Object.fromEntries((fs.existsSync(SAMPLES) ? fs.readdirSync(SAMPLES) : [])
   .map((d) => [d, readJson(path.join(SAMPLES, d, 'index.json'), null)]).filter(([, v]) => v));
-// 缓存文件名带上模型和版本：换模型或改提示词后旧结果自动作废
 const CACHE_FILE = path.join(DATA, `sample-cache-${CFG.detModel}-${CFG.visModel}-${CFG.cacheKey}.json`);
 const cache = new Map(readJson(CACHE_FILE, []));
 async function analyzeSample(name, nocache) {
@@ -68,7 +61,8 @@ async function analyzeSample(name, nocache) {
   if (!fs.existsSync(file)) throw fail(404, 'unknown sample');
   if (!nocache && cache.has(name)) return { ...cache.get(name), cached: true };
   const r = await detect(fs.readFileSync(file));
-  cache.set(name, r); fs.writeFile(CACHE_FILE, JSON.stringify([...cache]), () => {});
+  cache.set(name, r);
+  fs.writeFile(CACHE_FILE, JSON.stringify([...cache]), (error) => { if (error) console.error(`样例缓存未写入 / sample cache not saved: ${error.message}`); });
   return { ...r, cached: false };
 }
 
@@ -106,28 +100,32 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-// Start serving at once; the model loads in the background. If ONNX Runtime cannot load, the pages still open,
-// /api/analyze answers 503, and the console prints the exact fix.
 let modelError = null;
 server.listen(PORT, HOST, () => console.log(`\n已启动 http://localhost:${PORT} （版本 ${VERSION}，样例缓存 ${cache.size} 张）\nStarted http://localhost:${PORT} (version ${VERSION}, ${cache.size} cached sample results)\n`));
-// "localhost" may resolve to ::1 first (macOS): listen there too when IPv6 loopback exists.
-if (HOST === '127.0.0.1') http.createServer(server.listeners('request')[0]).on('error', () => {}).listen(PORT, '::1');
+const IPV6_UNAVAILABLE = new Set(['EADDRNOTAVAIL', 'EAFNOSUPPORT']);
+if (HOST === '127.0.0.1') {
+  http.createServer(server.listeners('request')[0])
+    .on('error', (error) => { if (!IPV6_UNAVAILABLE.has(error.code)) console.error(`::1 未监听 / not listening on ::1: ${error.message}`); })
+    .listen(PORT, '::1');
+}
 server.on('error', (e) => { console.error(e.code === 'EADDRINUSE' ? `端口 ${PORT} 已被占用 / port in use: PORT=5769 ./run-mac.sh` : e); process.exit(1); });
 load().then(() => console.log('模型已加载 / model loaded')).catch((e) => {
   modelError = e;
   console.error(`\n✗ ONNX Runtime 无法加载 / failed to load: ${e.message}`);
   if (process.platform === 'darwin') console.error(`  修复 / fix:  xattr -dr com.apple.quarantine "${here}"  然后重新运行 ./run-mac.sh`);
 });
-// Warm the sample cache in the background (users first) so the first demo click answers at once.
+const DEMO = ['conceal/k12.jpg', 'conceal/k09.jpg', 'conceal/k15.jpg', 'blade/b03.jpg', 'blade/b06.jpg', 'holdout/t05.jpg', 'confuser/umbrella_1.jpg', 'confuser/selfie_1.jpg', 'confuser/baguette_3.jpg', 'confuser/fan_1.jpg',
+  'edge/x_night_b03.jpg', 'edge/x_rain_b06.jpg', 'edge/x_motion_b06.jpg', 'edge/e_bag2.jpg', 'edge/e_angle2.jpg', 'edge/e_conf_night.jpg'];
 (async () => {
-  if (process.env.WARM === '0') return; // 共享机器忙时可关掉预热
+  if (process.env.WARM === '0') return;
   try { await load(); } catch { return; }
   const sets = sampleSets();
-  for (const set of ['demo', ...Object.keys(sets).filter((s) => s !== 'demo')].filter((s) => sets[s])) {
-    for (const f of fs.readdirSync(path.join(SAMPLES, set)).filter((x) => x.endsWith('.jpg')).sort()) {
-      while (pending() > 0) await new Promise((r) => setTimeout(r, 300));
-      try { await analyzeSample(`${set}/${f}`); } catch { /* skip */ }
-    }
+  const rest = process.env.WARM === 'all' ? Object.keys(sets).flatMap((set) => fs.readdirSync(path.join(SAMPLES, set)).filter((x) => x.endsWith('.jpg')).sort().map((f) => `${set}/${f}`)) : [];
+  for (const name of [...DEMO, ...rest]) {
+    if (cache.has(name)) continue;
+    while (pending() > 0) await new Promise((r) => setTimeout(r, 300));
+    try { await analyzeSample(name); } catch (error) { console.error(`预热跳过 / warm-up skipped ${name}: ${error.message}`); }
+    await new Promise((r) => setTimeout(r, 500));
   }
   console.log(`样例缓存已就绪 ${cache.size} 张 / sample cache ready: ${cache.size}`);
 })();

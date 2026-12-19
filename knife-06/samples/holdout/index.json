@@ -1,7 +1,7 @@
 {
  "title": {
-  "zh": "留出测试集（第二批）",
-  "en": "Held-out test (batch 2)"
+  "zh": "新图测试（第二批，从未用于调整）",
+  "en": "Unseen test (batch 2, never used for tuning)"
  },
  "source": {
   "zh": "AI 生成（xAI Grok 图像接口，构建时生成），不是真实监控",

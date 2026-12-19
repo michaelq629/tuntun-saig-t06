@@ -1,4 +1,3 @@
-// 提示记录（管理视图）：顶部汇总数字、筛选（摄像头、日期、置信度）、逐条明细、点截图看大图、导出 CSV。
 import { $, esc, initTips, lightbox, api } from '/ui.js';
 import { L, initLang } from '/i18n.js';
 

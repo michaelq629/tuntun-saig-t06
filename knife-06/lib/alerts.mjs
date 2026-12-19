@@ -1,5 +1,3 @@
-// 提示（只是提示）只交人工复核：存在本机（追加写 JSONL），并转发到 #10 统一预警看板。
-// 系统从不自行确认或处置；状态固定为“待人工复核”。不保存人脸、不做身份比对。
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -16,20 +14,20 @@ export async function createAlert(dir, a) {
     id: `A${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
     source: '06', type: a.type, level: a.level,
     camera: /^C(0[1-9]|10)$/.test(a.camera) ? a.camera : 'C01',
-    time: new Date(Math.min(Date.now(), Number.isFinite(Date.parse(a.time)) ? Date.parse(a.time) : Date.now())).toISOString(), // 不允许未来时间
+    time: new Date(Math.min(Date.now(), Number.isFinite(Date.parse(a.time)) ? Date.parse(a.time) : Date.now())).toISOString(),
     location: a.location && inUnit(a.location.x) && inUnit(a.location.y) ? { x: a.location.x, y: a.location.y } : { x: 0.5, y: 0.5 },
     title: String(a.title || '').slice(0, 120),
     confidence: Math.max(0, Math.min(1, Number(a.confidence) || 0)),
     count: null,
     status: '待人工复核',
   };
-  const snapshot = typeof a.snapshot === 'string' && a.snapshot.startsWith('data:image/jpeg;base64,') && a.snapshot.length < 275000 /* ≈200 KB JPEG */ ? a.snapshot : null;
+  const snapshot = typeof a.snapshot === 'string' && a.snapshot.startsWith('data:image/jpeg;base64,') && a.snapshot.length < 275000  ? a.snapshot : null;
   rec.board = 'off';
   if (BOARD && a.forward !== false) {
     try {
       const r = await fetch(BOARD, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...rec, id: undefined, status: undefined, board: undefined, snapshot }), signal: AbortSignal.timeout(2500) });
       rec.board = r.ok ? 'ok' : `HTTP ${r.status}`;
-    } catch (e) { rec.board = `未连接 / offline (${e.name})`; } // the board is optional; failures never block the prompt
+    } catch (e) { rec.board = `未连接 / offline (${e.name})`; }
   }
   if (snapshot) {
     fs.mkdirSync(path.join(dir, 'snaps'), { recursive: true });
