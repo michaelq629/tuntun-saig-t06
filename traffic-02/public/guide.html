@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><i class="mark"></i><span data-en="Street Traffic">街区车流</span><small data-en="#02 · Jiang’an Police">#02 · 江岸区公安分局</small></a>
+  <a class="brand" href="/"><i class="mark"></i><span data-en="Street Traffic">街区车流</span><small data-en="#02 · Jiang'an Police">#02 · 江岸区公安分局</small></a>
   <nav class="seg">
     <a href="/" data-en="Detect">识别</a>
     <a href="/admin" data-en="Prompts">提示记录</a>
@@ -37,9 +37,9 @@
       <tr><td data-en="Sample pictures">示例画面</td><td data-en="AI-generated at build time with xAI Grok Imagine (scripts/gen-samples.mjs); no real surveillance footage">构建时用 xAI Grok Imagine 生成（scripts/gen-samples.mjs），不含任何真实监控画面</td><td data-en="generated for this project">本项目生成</td></tr>
     </table>
     <h2 data-en="Three classes">三类目标</h2>
-    <p data-en="The detector’s COCO classes are folded into the three classes of the order: motor vehicle = car, bus, truck; non-motor vehicle = bicycle and motorcycle (COCO’s motorcycle covers e-bikes, mopeds and e-scooters); pedestrian = person. A person whose box sits on a bicycle or motorbike is its rider and is not counted as a pedestrian.">检测模型的 COCO 类别合并为题目要求的三类：机动车＝car、bus、truck；非机动车＝bicycle、motorcycle（COCO 的 motorcycle 包含电动车、助力车、电动滑板车）；行人＝person。人框落在自行车/摩托车框上的算骑车人，不计入行人。</p>
+    <p data-en="The detector's COCO classes are folded into the three classes of the order: motor vehicle = car, bus, truck; non-motor vehicle = bicycle and motorcycle (COCO's motorcycle covers e-bikes, mopeds and e-scooters); pedestrian = person. A person whose box sits on a bicycle or motorbike is its rider and is not counted as a pedestrian.">检测模型的 COCO 类别合并为题目要求的三类：机动车＝car、bus、truck；非机动车＝bicycle、motorcycle（COCO 的 motorcycle 包含电动车、助力车、电动滑板车）；行人＝person。人框落在自行车/摩托车框上的算骑车人，不计入行人。</p>
     <h2 data-en="Zones and prompts">区域与提示</h2>
-    <p data-en="Zones are drawn on the picture and saved per camera on this machine (data/zones.json), as fractions of the picture so they fit any resolution. A vehicle’s position is its ground point, the bottom-centre of its box. No-entry zone: any vehicle there creates a prompt (motor vehicle red, non-motor orange). Walking zone: a motor vehicle there creates a yellow prompt. Each prompt is stored here and sent to the unified alert board for human review; nothing is decided or acted on automatically.">区域在画面上画出，按摄像头保存在本机（data/zones.json），坐标按画面比例存，换分辨率也适用。车辆位置取脚点，即框底部中点。禁行区：任何车辆进入都生成提示（机动车红色、非机动车橙色）。步行区：机动车进入生成黄色提示。每条提示保存在本机并推送到统一预警看板，由人工复核；系统不自动定性、不自动处置。</p>
+    <p data-en="Zones are drawn on the picture and saved per camera on this machine (data/zones.json), as fractions of the picture so they fit any resolution. A vehicle's position is its ground point, the bottom-centre of its box. No-entry zone: any vehicle there creates a prompt (motor vehicle red, non-motor orange). Walking zone: a motor vehicle there creates a yellow prompt. Each prompt is stored here and sent to the unified alert board for human review; nothing is decided or acted on automatically.">区域在画面上画出，按摄像头保存在本机（data/zones.json），坐标按画面比例存，换分辨率也适用。车辆位置取脚点，即框底部中点。禁行区：任何车辆进入都生成提示（机动车红色、非机动车橙色）。步行区：机动车进入生成黄色提示。每条提示保存在本机并推送到统一预警看板，由人工复核；系统不自动定性、不自动处置。</p>
     <h2 data-en="Hardware">硬件要求</h2>
     <p data-en="Any Mac with Apple Silicon (8 GB RAM) or a PC with a 4-core x86 CPU and 8 GB RAM; no GPU needed. Measured on the demo server (Intel i9-12900HK, 6 threads): about 0.45 s per picture end to end.">任一 Apple Silicon 的 Mac（8 GB 内存），或 4 核 x86、8 GB 内存的电脑；不需要显卡。在演示服务器（Intel i9-12900HK，6 线程）上实测单张约 0.45 秒。</p>
     <h2 data-en="Code map">代码地图</h2>

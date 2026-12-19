@@ -1,3 +1,4 @@
+node_modules
 # runtime deps and data
 node_modules/
 data/
@@ -11,3 +12,5 @@ eval/coco/
 shots/_*
 eval/seq-dets.json
 eval/edge/
+scripts/promote.sh
+scripts/staging.sh

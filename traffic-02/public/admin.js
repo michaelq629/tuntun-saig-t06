@@ -9,7 +9,7 @@ initLang(); initTips();
 function render() {
   const rows = all.filter((a) => !filter || a.type === filter);
   $('#rows').innerHTML = rows.length ? rows.map((a) => `<tr>
-    <td>${new Date(a.time).toLocaleString()}</td>
+    <td>${new Date(a.time).toLocaleString('sv')}</td>
     <td>${a.snap ? `<img src="${a.snap}" alt="" class="zoom">` : ''}</td>
     <td><b>${esc(L(a.type, EN[a.type] || a.type))}</b><div class="hint">${esc(a.title)}</div></td>
     <td><span class="lv ${a.level}">${L(...(LV[a.level] || [a.level, a.level]))}</span></td>

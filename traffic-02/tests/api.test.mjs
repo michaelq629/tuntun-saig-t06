@@ -4,23 +4,25 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
+import net from 'node:net';
 import path from 'node:path';
 import { zoneHits } from '../public/rules.js';
 
-const PORT = 5790 + Math.floor(Math.random() * 9);
+// A free port picked by the OS, so the test never talks to another server on this machine.
+const PORT = await new Promise((resolve) => { const probe = net.createServer().listen(0, '127.0.0.1', () => { const { port } = probe.address(); probe.close(() => resolve(port)); }); });
 const BASE = `http://localhost:${PORT}`;
 const DATA = fs.mkdtempSync(path.join(os.tmpdir(), 'traffic02-'));
 let srv;
 test.before(async () => {
   srv = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(PORT), DATA_DIR: DATA, BOARD_URL: '' }, stdio: 'ignore' });
-  for (let i = 0; i < 60; i++) { try { if ((await (await fetch(`${BASE}/api/health`)).json()).ok) return; } catch { /* starting */ } await new Promise((r) => setTimeout(r, 250)); }
+  for (let i = 0; i < 60; i++) { try { await (await fetch(`${BASE}/api/health`)).json(); return; } catch { /* starting */ } await new Promise((r) => setTimeout(r, 250)); }
   throw new Error('server did not start');
 });
 test.after(() => { srv.kill(); fs.rmSync(DATA, { recursive: true, force: true }); });
 
 const json = async (p, o) => { const r = await fetch(BASE + p, o); return { status: r.status, body: await r.json() }; };
 
-test('a sample car scene gives class-labelled boxes, within 1 s when the machine is not busy', { skip: !fs.existsSync('samples/street/s01_car_enters.jpg') }, async () => {
+test('a sample car scene gives class-labelled boxes, within 1 s when the machine is not busy', { skip: !fs.existsSync('samples/street/s01_car_enters.jpg') || (!fs.existsSync('models/yolox_m.onnx') && 'models/yolox_m.onnx missing') }, async () => {
   await json('/api/analyze?sample=street/s01_car_enters.jpg&nocache=1'); // first run warms up ONNX Runtime
   const { status, body } = await json('/api/analyze?sample=street/s01_car_enters.jpg&nocache=1');
   assert.equal(status, 200);

@@ -23,7 +23,7 @@ const fail = (code, msg) => Object.assign(new Error(msg), { code });
 // Text responses are gzipped when the browser accepts it (slow mobile links).
 function send(res, code, body, type = 'application/json; charset=utf-8') {
   let data = typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body);
-  const headers = { 'content-type': type, 'cache-control': 'no-store' };
+  const headers = { 'content-type': type, 'cache-control': 'no-store, no-transform' };
   if (data.length > 1024 && /\bgzip\b/.test(res.req?.headers['accept-encoding'] || '')) { data = zlib.gzipSync(data); headers['content-encoding'] = 'gzip'; headers.vary = 'accept-encoding'; }
   res.writeHead(code, headers); res.end(data);
 }
@@ -50,7 +50,7 @@ function serveStatic(res, rel) {
   }
   fs.stat(p, (err, st) => {
     if (err || !st.isFile()) return send(res, 404, { error: '未找到 / not found' });
-    res.writeHead(200, { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': base === here ? 'max-age=3600' : 'no-cache', 'content-length': st.size });
+    res.writeHead(200, { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': base === here ? 'max-age=3600, no-transform' : 'no-cache, no-transform', 'content-length': st.size });
     fs.createReadStream(p).pipe(res);
   });
 }
