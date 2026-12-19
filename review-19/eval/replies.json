@@ -1,0 +1,4444 @@
+{
+ "warm": {
+  "at": "2026-12-19T03:15:27.634Z",
+  "n": 120,
+  "specific": 120,
+  "piiLeaks": 0,
+  "promises": 0,
+  "induce": 0,
+  "stock": 0,
+  "template": 0,
+  "avgLen": 50,
+  "dup": {
+   "n": 120,
+   "total": 4612,
+   "dup": 239,
+   "rate": 0.051821335646140505,
+   "top": [
+    {
+     "phrase": "环节看看哪里出了",
+     "replies": 6
+    },
+    {
+     "phrase": "留言给店长当天回",
+     "replies": 6
+    },
+    {
+     "phrase": "言给店长当天回复",
+     "replies": 6
+    },
+    {
+     "phrase": "节看看哪里出了问",
+     "replies": 5
+    },
+    {
+     "phrase": "看看哪里出了问题",
+     "replies": 5
+    },
+    {
+     "phrase": "鱼籽炸酱面能让你",
+     "replies": 4
+    },
+    {
+     "phrase": "面条口感还是酱的",
+     "replies": 4
+    },
+    {
+     "phrase": "条口感还是酱的味",
+     "replies": 4
+    }
+   ],
+   "sameOpeningMax": 15
+  },
+  "rows": [
+   {
+    "id": "h01",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "炸酱",
+     "酱咸",
+     "咸香",
+     "面条",
+     "条筋"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h02",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "下雨",
+     "雨天",
+     "小哥",
+     "面还",
+     "汤汁",
+     "没洒"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h03",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "孩子",
+     "爱吃",
+     "儿童",
+     "童面",
+     "份量",
+     "不辣"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h04",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "酸梅",
+     "梅汤",
+     "解腻",
+     "炸酱",
+     "酱面",
+     "面味"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h05",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "好吃"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h06",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "表情"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h07",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "终于",
+     "炸酱",
+     "现炒",
+     "炒的",
+     "肉丁",
+     "打工"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h08",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "第一",
+     "一次",
+     "鱼籽",
+     "籽炸",
+     "炸酱",
+     "酱面"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h09",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "手滑",
+     "滑点",
+     "一星",
+     "说明",
+     "推荐"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h10",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "卤蛋",
+     "入味",
+     "酱香",
+     "凉拌",
+     "拌黄",
+     "黄瓜"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h11",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "板还",
+     "还在",
+     "在袋",
+     "袋子",
+     "子上",
+     "上写"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h12",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "比上",
+     "上次",
+     "次那",
+     "那家",
+     "家强",
+     "鱼籽"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h13",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "不坨",
+     "分开",
+     "跟堂",
+     "堂食",
+     "食差",
+     "差不"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h14",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "😂"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h15",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "十点",
+     "还能",
+     "能点",
+     "出餐",
+     "餐快"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h16",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "绝了",
+     "yyds",
+     "yyds"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h17",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "挺好"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h18",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "包装",
+     "筷子",
+     "子纸",
+     "纸巾",
+     "榨菜",
+     "细节"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h19",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "双倍",
+     "倍鱼",
+     "鱼籽",
+     "单独",
+     "独吃",
+     "炸酱"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h20",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "表情"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h21",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "大家",
+     "酱香",
+     "香浓",
+     "团建",
+     "香"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h22",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "骑手",
+     "打电",
+     "电话",
+     "话提",
+     "提醒",
+     "温度"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h23",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "价格",
+     "格也",
+     "等一",
+     "一会",
+     "会儿",
+     "值得"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h24",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "面真",
+     "真好"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h25",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "还行",
+     "预期"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h26",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "预期"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h27",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "了一",
+     "个多",
+     "多小",
+     "小时",
+     "到手",
+     "坨了"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h28",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "炸酱",
+     "咸",
+     "鲜",
+     "咸"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h29",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "道可",
+     "量"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h30",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "价"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h31",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "🙂",
+     "表情"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h32",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "黄瓜",
+     "瓜不",
+     "不新",
+     "新鲜",
+     "鲜",
+     "还行"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h33",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "还行"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h34",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "堂食",
+     "理解"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h35",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "还行",
+     "行吧",
+     "凑合",
+     "还行"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h36",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "骑手",
+     "手态",
+     "态度",
+     "绕路",
+     "晚了",
+     "了二"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h37",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "图片",
+     "没问",
+     "问题",
+     "少",
+     "量"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h38",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "第一",
+     "一次",
+     "可能",
+     "鱼籽",
+     "籽的",
+     "口感"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h39",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "吃完",
+     "油",
+     "腻"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h40",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "😐",
+     "表情"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h41",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "面条",
+     "坨成",
+     "成一",
+     "一坨",
+     "酱也",
+     "凉的"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h42",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "头发"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h43",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "等了",
+     "了一",
+     "个半",
+     "半小",
+     "小时",
+     "凉"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h44",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "了卤",
+     "卤蛋"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h45",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "腥味",
+     "咸",
+     "腥",
+     "咸"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h46",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "骑手",
+     "是好",
+     "好面",
+     "没法",
+     "法吃",
+     "洒"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h47",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "表情"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h48",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "不推",
+     "推荐",
+     "不推荐"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h49",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "吃完",
+     "完拉",
+     "拉肚",
+     "肚子",
+     "到现",
+     "在还"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h50",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "炸酱"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h51",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "备注",
+     "香菜",
+     "面量",
+     "香",
+     "量"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h52",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "客服",
+     "占线",
+     "时间"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h53",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "像沙",
+     "沙子",
+     "子一",
+     "一样"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h54",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "价格",
+     "份量",
+     "价",
+     "量"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h55",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "包装",
+     "装破",
+     "破了",
+     "酱洒",
+     "衣服",
+     "弄脏"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h56",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "了三",
+     "三次",
+     "次电",
+     "电话",
+     "才找",
+     "找到"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h57",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "不满"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h58",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "面是",
+     "是好",
+     "吃的",
+     "是这",
+     "次鱼",
+     "鱼籽"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h59",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "失望"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h60",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "出餐",
+     "时间"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g01",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "回购"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g02",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽炸",
+     "炸酱",
+     "酱面",
+     "酱香",
+     "香浓"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g03",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "双倍",
+     "倍鱼",
+     "鱼籽",
+     "拌匀",
+     "酸梅",
+     "梅汤"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g04",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "巴适",
+     "适得",
+     "得很",
+     "招牌",
+     "牌面",
+     "面安"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g05",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "爽口",
+     "小朋",
+     "朋友"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g06",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "双倍",
+     "倍鱼",
+     "鱼籽",
+     "籽直",
+     "直接",
+     "接封"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g07",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "表情"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g08",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "热乎",
+     "骑手",
+     "手小",
+     "小哥",
+     "哥态",
+     "态度"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g09",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "包装",
+     "扎实",
+     "点没",
+     "没洒",
+     "黄瓜",
+     "瓜也"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g10",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "儿童",
+     "童面",
+     "面小",
+     "小孩",
+     "爱吃",
+     "好了"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g11",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "气死",
+     "死了",
+     "了怎",
+     "么这",
+     "么好",
+     "本来"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g12",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "手滑",
+     "两星",
+     "哈哈",
+     "老北",
+     "北京",
+     "京炸"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g13",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "星给",
+     "给错",
+     "错了",
+     "鱼籽",
+     "籽拌",
+     "拌饭"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g14",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "招牌",
+     "牌鱼",
+     "鱼籽",
+     "籽炸",
+     "炸酱",
+     "酱面"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g15",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "酱香",
+     "香不",
+     "不腻",
+     "鱼籽",
+     "籽给",
+     "骑手"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g16",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "包装",
+     "装稳",
+     "稳阵",
+     "酸梅",
+     "梅汤"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g17",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "老北",
+     "北京",
+     "酱拌",
+     "拌匀",
+     "匀了",
+     "安利"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g18",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽拌",
+     "拌饭",
+     "分开",
+     "开不",
+     "不粘"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g19",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "面条",
+     "条筋",
+     "筋道",
+     "卤蛋",
+     "蛋入",
+     "入味"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g20",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "骑手",
+     "手冒",
+     "冒雨",
+     "雨送",
+     "热乎",
+     "包装"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g21",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "一般",
+     "一般"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g22",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "凑合"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g23",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "还行",
+     "还行"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g24",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "😐"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g25",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "招牌",
+     "牌鱼",
+     "鱼籽",
+     "籽炸",
+     "炸酱",
+     "酱面"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g26",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "双倍",
+     "倍鱼",
+     "鱼籽",
+     "分量",
+     "价"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g27",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "炸酱",
+     "酱面",
+     "还不",
+     "不错",
+     "凉拌",
+     "拌黄"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g28",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "还行",
+     "行吧",
+     "还行吧",
+     "还行"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g29",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "面条",
+     "条稍",
+     "稍微",
+     "微有",
+     "点咸",
+     "咸"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g30",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "嗯"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g31",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "口味",
+     "中等"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g32",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽拌",
+     "拌饭",
+     "饭能",
+     "卤蛋"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g33",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "酸梅",
+     "梅汤",
+     "还行",
+     "甜",
+     "还行"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g34",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "就那",
+     "那样",
+     "就那样"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g35",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "热"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g36",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "表情"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g37",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "老北",
+     "北京",
+     "京炸",
+     "炸酱",
+     "酱面",
+     "慢"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g38",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "价"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g39",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "预期"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g40",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽香",
+     "黄瓜",
+     "香"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g41",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "招牌",
+     "牌鱼",
+     "鱼籽",
+     "籽炸",
+     "炸酱",
+     "酱面"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g42",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "小时",
+     "坨成",
+     "鱼籽",
+     "籽炸",
+     "坨"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g43",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "等了",
+     "了九",
+     "九十",
+     "十分",
+     "分钟",
+     "酱洒"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g44",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "炸酱"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g45",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽拌",
+     "拌饭"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g46",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "卤蛋",
+     "凉拌",
+     "拌黄",
+     "黄瓜",
+     "酸梅",
+     "梅汤"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g47",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "送到",
+     "经馊",
+     "馊了",
+     "了发",
+     "发黏",
+     "没法"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g48",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "盖子",
+     "面条",
+     "黄瓜",
+     "瓜也"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g49",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "上周",
+     "这周",
+     "涨价",
+     "少",
+     "量"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g50",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "酸梅",
+     "梅汤",
+     "客服",
+     "态度"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g51",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "儿童",
+     "童面",
+     "铁丝",
+     "餐盒",
+     "留着"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g52",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "吃完",
+     "招牌",
+     "上吐",
+     "吐下",
+     "下泻",
+     "挂水"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g53",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "难吃"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g54",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "没法",
+     "法吃",
+     "没法吃"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g55",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "反应"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g56",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "馊了",
+     "没法",
+     "法吃"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g57",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "送到",
+     "酱和",
+     "和面",
+     "在一",
+     "一起"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g58",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "腥臭",
+     "炸酱",
+     "哈喇",
+     "喇了",
+     "拌饭"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g59",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "备注",
+     "尽快",
+     "快送",
+     "超时",
+     "分钟",
+     "钟才"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g60",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "卤蛋",
+     "夹生",
+     "流水"
+    ],
+    "source": "ai"
+   }
+  ]
+ },
+ "brief": {
+  "at": "2026-12-18T12:46:21.156Z",
+  "n": 120,
+  "specific": 115,
+  "piiLeaks": 0,
+  "promises": 0,
+  "induce": 0,
+  "stock": 0,
+  "template": 0,
+  "avgLen": 36,
+  "dup": {
+   "n": 120,
+   "total": 3079,
+   "dup": 126,
+   "rate": 0.040922377395258204,
+   "top": [
+    {
+     "phrase": "留言给店长当天回",
+     "replies": 5
+    },
+    {
+     "phrase": "言给店长当天回复",
+     "replies": 5
+    },
+    {
+     "phrase": "是面条口感还是酱",
+     "replies": 4
+    },
+    {
+     "phrase": "面条口感还是酱的",
+     "replies": 4
+    },
+    {
+     "phrase": "条口感还是酱的味",
+     "replies": 4
+    },
+    {
+     "phrase": "口感还是酱的味道",
+     "replies": 4
+    },
+    {
+     "phrase": "看看哪里出了问题",
+     "replies": 4
+    },
+    {
+     "phrase": "是哪道菜或哪个环",
+     "replies": 3
+    }
+   ],
+   "sameOpeningMax": 11
+  },
+  "rows": [
+   {
+    "id": "h01",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽给",
+     "给得",
+     "炸酱",
+     "酱咸",
+     "咸香"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h02",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "下雨",
+     "雨天",
+     "天骑",
+     "骑手",
+     "送得",
+     "面还"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h03",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "孩子",
+     "儿童",
+     "童面",
+     "份量",
+     "不辣",
+     "辣"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h04",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "酸梅",
+     "梅汤",
+     "汤冰",
+     "解腻",
+     "炸酱",
+     "酱面"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h05",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "好吃"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h06",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "😋😋👍👍",
+     "😋",
+     "👍"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h07",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "终于",
+     "于有",
+     "正宗",
+     "的炸",
+     "炸酱",
+     "酱面"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h08",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "第一",
+     "一次",
+     "次吃",
+     "鱼籽",
+     "籽炸",
+     "炸酱"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h09",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "面也",
+     "也足",
+     "手滑",
+     "滑点",
+     "一星"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h10",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "卤蛋",
+     "蛋入",
+     "入味",
+     "酱香",
+     "香浓",
+     "凉拌"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h11",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "在袋",
+     "袋子",
+     "子上",
+     "上写"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h12",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "比上",
+     "上次",
+     "次那",
+     "那家",
+     "家强",
+     "强多"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h13",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "分装",
+     "汤和",
+     "和面",
+     "面分",
+     "分开",
+     "到手"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h14",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "每次",
+     "次都",
+     "都吃",
+     "吃撑",
+     "😂"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h15",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "加班",
+     "班到",
+     "到十",
+     "十点",
+     "点还",
+     "还能"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h16",
+    "label": "好评",
+    "specific": false,
+    "hit": [],
+    "source": "ai"
+   },
+   {
+    "id": "h17",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "挺好",
+     "好的"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h18",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "包装",
+     "装严",
+     "严实",
+     "筷子",
+     "子纸",
+     "纸巾"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h19",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "双倍",
+     "倍鱼",
+     "鱼籽",
+     "籽的",
+     "鲜味",
+     "鲜"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h20",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "👍"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h21",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "四份",
+     "酱香",
+     "香浓",
+     "次团",
+     "团建",
+     "香"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h22",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "送到",
+     "到楼",
+     "楼下",
+     "骑手",
+     "打电",
+     "电话"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h23",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "道在",
+     "在线",
+     "价格",
+     "合理",
+     "要等",
+     "等一"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h24",
+    "label": "好评",
+    "specific": false,
+    "hit": [],
+    "source": "ai"
+   },
+   {
+    "id": "h25",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "还行",
+     "还行"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h26",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "期待"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h27",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "了一",
+     "个多",
+     "多小",
+     "小时",
+     "坨了",
+     "坨"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h28",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "炸酱",
+     "咸",
+     "鲜",
+     "盐"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h29",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "份量",
+     "量"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h30",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "价"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h31",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "表情"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h32",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "不错",
+     "黄瓜"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h33",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "中规",
+     "规中",
+     "中矩",
+     "能吃",
+     "中规中矩能吃",
+     "矩能"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h34",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "堂食"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h35",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "还行",
+     "行吧",
+     "凑合",
+     "还行"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h36",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "骑手",
+     "绕路",
+     "晚了",
+     "了二",
+     "二十",
+     "十分"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h37",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "图片",
+     "没问",
+     "问题",
+     "少",
+     "量"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h38",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽的",
+     "口感"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h39",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "吃是",
+     "油",
+     "腻"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h40",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "😐",
+     "一般"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h41",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "面条",
+     "坨成",
+     "成一",
+     "凉的",
+     "凉",
+     "坨"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h42",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "吃出",
+     "头发"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h43",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "等了",
+     "了一",
+     "个半",
+     "半小",
+     "小时",
+     "凉透"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h44",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "了卤",
+     "卤蛋"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h45",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "咸",
+     "咸"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h46",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "骑手",
+     "把汤",
+     "汤洒",
+     "洒了",
+     "洒"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h47",
+    "label": "差评",
+    "specific": false,
+    "hit": [],
+    "source": "ai"
+   },
+   {
+    "id": "h48",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "不推",
+     "推荐",
+     "不推荐",
+     "不满"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h49",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "吃完",
+     "完拉",
+     "拉肚",
+     "肚子",
+     "在还",
+     "还难"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h50",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "炸酱"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h51",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "香菜",
+     "面量",
+     "香",
+     "量"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h52",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "时间"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h53",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "鱼籽"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h54",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "价格",
+     "份量",
+     "价",
+     "量"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h55",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "包装",
+     "装破",
+     "破了",
+     "酱洒",
+     "洒"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h56",
+    "label": "差评",
+    "specific": false,
+    "hit": [],
+    "source": "ai"
+   },
+   {
+    "id": "h57",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "垃圾"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h58",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "次鱼",
+     "鱼籽",
+     "籽有",
+     "怪味"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h59",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "再也",
+     "也不",
+     "不会",
+     "会点",
+     "点了",
+     "再也不会点了"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h60",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "出餐",
+     "时间"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g01",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "回购"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g02",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽炸",
+     "炸酱",
+     "酱面",
+     "酱香",
+     "香浓"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g03",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "双倍",
+     "倍鱼",
+     "鱼籽",
+     "拌匀",
+     "酸梅",
+     "梅汤"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g04",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "招牌",
+     "牌面",
+     "鱼籽",
+     "新鲜",
+     "吃完",
+     "完还"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g05",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "面条",
+     "爽口",
+     "小朋",
+     "朋友"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g06",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "双倍",
+     "倍鱼",
+     "鱼籽"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g07",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "表情"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g08",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "热乎",
+     "乎着",
+     "骑手",
+     "手小",
+     "小哥",
+     "哥态"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g09",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "包装",
+     "点没",
+     "没洒",
+     "打开",
+     "开就",
+     "黄瓜"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g10",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "儿童",
+     "童面",
+     "小孩",
+     "爱吃",
+     "甜"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g11",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "气死",
+     "死了",
+     "了怎",
+     "么这",
+     "么好",
+     "双倍"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g12",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "老北",
+     "北京",
+     "京炸",
+     "炸酱",
+     "酱面",
+     "面酱"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g13",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽拌",
+     "拌饭",
+     "饭和",
+     "和凉",
+     "凉拌"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g14",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "第一",
+     "一次",
+     "招牌",
+     "牌鱼",
+     "鱼籽",
+     "籽炸"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g15",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "酱香",
+     "鱼籽",
+     "骑手",
+     "门口",
+     "辣椒",
+     "椒包"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g16",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "包装",
+     "点都",
+     "酸梅",
+     "梅汤",
+     "洒"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g17",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "老北",
+     "北京",
+     "酱拌",
+     "拌匀",
+     "安利",
+     "办公"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g18",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽拌",
+     "拌饭",
+     "粒粒",
+     "粒分",
+     "分开"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g19",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "面条",
+     "筋道",
+     "卤蛋",
+     "入味"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g20",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "骑手",
+     "送到",
+     "热乎",
+     "双倍",
+     "倍鱼",
+     "鱼籽"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g21",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "一般",
+     "一般"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g22",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "凑合",
+     "预期"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g23",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "还行",
+     "还行"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g24",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "😐",
+     "表情"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g25",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "招牌",
+     "牌鱼",
+     "鱼籽",
+     "籽炸",
+     "炸酱",
+     "酱面"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g26",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "双倍",
+     "倍鱼",
+     "鱼籽",
+     "分量",
+     "价"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g27",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "炸酱",
+     "酱面",
+     "还不",
+     "不错",
+     "凉拌",
+     "拌黄"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g28",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "还行",
+     "行吧",
+     "还行吧",
+     "预期"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g29",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "面条",
+     "条稍",
+     "稍微",
+     "微有",
+     "点咸",
+     "咸"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g30",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "嗯"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g31",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "收到",
+     "口味"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g32",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽拌",
+     "拌饭",
+     "能吃",
+     "卤蛋"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g33",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "酸梅",
+     "梅汤",
+     "甜"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g34",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "就那",
+     "那样",
+     "就那样"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g35",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "儿童",
+     "童面",
+     "温"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g36",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "哪里"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g37",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "老北",
+     "北京",
+     "京炸",
+     "炸酱",
+     "酱面",
+     "温"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g38",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "价格",
+     "价"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g39",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "平淡"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g40",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "黄瓜",
+     "香"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g41",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "凉透",
+     "透了",
+     "招牌",
+     "牌鱼",
+     "鱼籽",
+     "籽炸"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g42",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "两小",
+     "小时",
+     "鱼籽",
+     "籽炸"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g43",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "洒"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g44",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "头发",
+     "塑料",
+     "料片"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g45",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "拉肚",
+     "肚子",
+     "怪味"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g46",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "卤蛋",
+     "凉拌",
+     "拌黄",
+     "黄瓜",
+     "酸梅",
+     "梅汤"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g47",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "送到",
+     "馊了",
+     "了发",
+     "发黏",
+     "想吐"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g48",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "盖子",
+     "面条",
+     "黄瓜"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g49",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "上周",
+     "这周",
+     "少",
+     "量"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g50",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "少送",
+     "送酸",
+     "酸梅",
+     "梅汤",
+     "客服",
+     "态度"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g51",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "儿童",
+     "童面",
+     "铁丝",
+     "餐盒",
+     "留着"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g52",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "招牌",
+     "牌面",
+     "处理"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g53",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "这么说"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g54",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "没法",
+     "法吃",
+     "没法吃"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g55",
+    "label": "差评",
+    "specific": false,
+    "hit": [],
+    "source": "ai"
+   },
+   {
+    "id": "g56",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "馊了",
+     "没法",
+     "法吃"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g57",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "送到",
+     "洒了",
+     "酱和",
+     "和面",
+     "面糊",
+     "糊在"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g58",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "腥臭",
+     "炸酱",
+     "哈喇",
+     "喇了",
+     "拌饭"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g59",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "老北",
+     "北京",
+     "京炸",
+     "炸酱",
+     "酱面",
+     "面结"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g60",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "卤蛋",
+     "夹生",
+     "流水"
+    ],
+    "source": "ai"
+   }
+  ]
+ },
+ "formal": {
+  "at": "2026-12-18T12:46:24.159Z",
+  "n": 120,
+  "specific": 113,
+  "piiLeaks": 0,
+  "promises": 0,
+  "induce": 0,
+  "stock": 0,
+  "template": 0,
+  "avgLen": 53,
+  "dup": {
+   "n": 120,
+   "total": 5033,
+   "dup": 311,
+   "rate": 0.06179217166699781,
+   "top": [
+    {
+     "phrase": "得到您的认可我们",
+     "replies": 9
+    },
+    {
+     "phrase": "到您的认可我们很",
+     "replies": 8
+    },
+    {
+     "phrase": "您的认可我们很高",
+     "replies": 8
+    },
+    {
+     "phrase": "的认可我们很高兴",
+     "replies": 8
+    },
+    {
+     "phrase": "留言给店长当天回",
+     "replies": 8
+    },
+    {
+     "phrase": "言给店长当天回复",
+     "replies": 8
+    },
+    {
+     "phrase": "招牌鱼籽炸酱面的",
+     "replies": 5
+    },
+    {
+     "phrase": "认可我们会继续保",
+     "replies": 4
+    }
+   ],
+   "sameOpeningMax": 11
+  },
+  "rows": [
+   {
+    "id": "h01",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽给",
+     "给得",
+     "得超",
+     "超级",
+     "级足"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h02",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "下雨",
+     "雨天",
+     "天骑",
+     "骑手",
+     "很快",
+     "是热"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h03",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "孩子",
+     "儿童",
+     "童面",
+     "份量",
+     "不辣",
+     "辣"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h04",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "酸梅",
+     "梅汤",
+     "汤冰",
+     "解腻",
+     "炸酱",
+     "酱面"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h05",
+    "label": "好评",
+    "specific": false,
+    "hit": [],
+    "source": "ai"
+   },
+   {
+    "id": "h06",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "😋",
+     "👍"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h07",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "终于",
+     "的炸",
+     "炸酱",
+     "酱面",
+     "是现",
+     "现炒"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h08",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽炸",
+     "炸酱",
+     "酱面",
+     "不腥",
+     "腥"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h09",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "手滑",
+     "滑点",
+     "点成",
+     "成一",
+     "一星"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h10",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "卤蛋",
+     "入味",
+     "配凉",
+     "凉拌",
+     "拌黄",
+     "黄瓜"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h11",
+    "label": "好评",
+    "specific": false,
+    "hit": [],
+    "source": "ai"
+   },
+   {
+    "id": "h12",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "比上",
+     "上次",
+     "次那",
+     "那家",
+     "家强",
+     "鱼籽"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h13",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "分装",
+     "分开",
+     "到手",
+     "跟堂",
+     "堂食",
+     "食差"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h14",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "每次",
+     "次都",
+     "都吃"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h15",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "十点",
+     "点还",
+     "还能",
+     "出餐",
+     "酱料"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h16",
+    "label": "好评",
+    "specific": false,
+    "hit": [],
+    "source": "ai"
+   },
+   {
+    "id": "h17",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "挺好",
+     "好的",
+     "会回",
+     "回购"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h18",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "包装",
+     "装严",
+     "严实",
+     "筷子",
+     "子纸",
+     "纸巾"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h19",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "双倍",
+     "倍鱼",
+     "鱼籽",
+     "籽版",
+     "炸酱",
+     "籽的"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h20",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "表情"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h21",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "四份",
+     "大家",
+     "次团",
+     "团建",
+     "香"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h22",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "送到",
+     "到楼",
+     "楼下",
+     "骑手",
+     "打电",
+     "电话"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h23",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "道在",
+     "在线",
+     "价格",
+     "合理",
+     "价"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h24",
+    "label": "好评",
+    "specific": false,
+    "hit": [],
+    "source": "ai"
+   },
+   {
+    "id": "h25",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "还行",
+     "一般"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h26",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "期待"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h27",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "到手",
+     "手有",
+     "坨",
+     "时间"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h28",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "炸酱",
+     "咸",
+     "鲜",
+     "咸"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h29",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "男生",
+     "量"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h30",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "价格",
+     "价"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h31",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "表情"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h32",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "黄瓜",
+     "瓜不",
+     "不新",
+     "新鲜",
+     "鲜",
+     "预期"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h33",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "中规",
+     "规中",
+     "中矩",
+     "中规中矩"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h34",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "堂食"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h35",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "还行",
+     "还行"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h36",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "骑手",
+     "二十",
+     "十分",
+     "分钟",
+     "正常",
+     "常发"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h37",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "图片",
+     "差距",
+     "量"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h38",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽的",
+     "口感"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h39",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "吃是",
+     "油"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h40",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "表情"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h41",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "面条",
+     "坨成",
+     "成一",
+     "凉的",
+     "凉",
+     "坨"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h42",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "吃出",
+     "头发"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h43",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "等了",
+     "了一",
+     "个半",
+     "半小",
+     "小时",
+     "凉透"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h44",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "少送",
+     "少"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h45",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "腥味",
+     "咸",
+     "腥",
+     "咸"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h46",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "骑手",
+     "洒"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h47",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "不满"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h48",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "不推",
+     "推荐",
+     "不推荐",
+     "不满"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h49",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "吃完",
+     "拉肚",
+     "肚子",
+     "食材"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h50",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "炸酱",
+     "酱面"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h51",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "备注",
+     "香菜",
+     "面量",
+     "比上",
+     "上次",
+     "次少"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h52",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "送餐",
+     "客服",
+     "配送"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h53",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "鱼籽"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h54",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "价格",
+     "份量",
+     "价",
+     "量"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h55",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "包装",
+     "洒"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h56",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "全凉",
+     "凉"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h57",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "垃圾"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h58",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽有",
+     "有股",
+     "股怪",
+     "怪味",
+     "不敢"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "h59",
+    "label": "差评",
+    "specific": false,
+    "hit": [],
+    "source": "ai"
+   },
+   {
+    "id": "h60",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "出餐",
+     "订单",
+     "分钟",
+     "时间"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g01",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "回购"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g02",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽炸",
+     "炸酱",
+     "酱面",
+     "酱香",
+     "卤蛋"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g03",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "双倍",
+     "倍鱼",
+     "鱼籽",
+     "拌匀",
+     "酸梅",
+     "梅汤"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g04",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "招牌",
+     "鱼籽",
+     "籽新",
+     "新鲜",
+     "吃完",
+     "完还"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g05",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "面条",
+     "爽口",
+     "小朋",
+     "朋友",
+     "次再",
+     "再叫"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g06",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "双倍",
+     "倍鱼",
+     "鱼籽"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g07",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "表情"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g08",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "热乎",
+     "乎着",
+     "骑手",
+     "手小",
+     "小哥",
+     "一绝"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g09",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "包装",
+     "没洒",
+     "打开",
+     "开就",
+     "凉拌",
+     "拌黄"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g10",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "儿童",
+     "童面",
+     "小孩",
+     "孩很",
+     "很爱",
+     "爱吃"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g11",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "减肥",
+     "双倍",
+     "倍鱼",
+     "鱼籽",
+     "完了"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g12",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "手滑",
+     "滑点",
+     "点成",
+     "成两",
+     "两星",
+     "星了"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g13",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "给错",
+     "错了",
+     "鱼籽",
+     "籽拌",
+     "拌饭",
+     "饭和"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g14",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "第一",
+     "一次",
+     "招牌",
+     "牌鱼",
+     "鱼籽",
+     "籽炸"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g15",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "酱香",
+     "鱼籽",
+     "骑手",
+     "门口",
+     "辣椒",
+     "椒包"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g16",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "包装",
+     "酸梅",
+     "梅汤",
+     "洒"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g17",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "老北",
+     "北京",
+     "酱拌",
+     "拌匀",
+     "香"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g18",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽拌",
+     "拌饭",
+     "粒粒",
+     "粒分",
+     "分开"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g19",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "面条",
+     "筋道",
+     "卤蛋",
+     "入味"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g20",
+    "label": "好评",
+    "specific": true,
+    "hit": [
+     "送到",
+     "包装",
+     "双倍",
+     "倍鱼",
+     "鱼籽",
+     "份量"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g21",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "一般",
+     "一般"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g22",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "凑合"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g23",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "还行",
+     "还行"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g24",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "表情"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g25",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "招牌",
+     "牌鱼",
+     "鱼籽",
+     "籽炸",
+     "炸酱",
+     "酱面"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g26",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "双倍",
+     "倍鱼",
+     "鱼籽",
+     "分量",
+     "价"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g27",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "炸酱",
+     "酱面",
+     "凉拌",
+     "拌黄",
+     "黄瓜",
+     "瓜不"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g28",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "还行",
+     "行吧",
+     "还行吧",
+     "还行"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g29",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "面条",
+     "条稍",
+     "稍微",
+     "微有",
+     "点咸",
+     "咸"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g30",
+    "label": "中评",
+    "specific": false,
+    "hit": [],
+    "source": "ai"
+   },
+   {
+    "id": "g31",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "口味",
+     "味中",
+     "中等"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g32",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽拌",
+     "拌饭",
+     "饭能",
+     "卤蛋"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g33",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "酸梅",
+     "梅汤",
+     "还行",
+     "甜",
+     "还行"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g34",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "就那",
+     "那样",
+     "就那样"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g35",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "儿童",
+     "童面",
+     "温"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g36",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "哪里"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g37",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "老北",
+     "北京",
+     "京炸",
+     "炸酱",
+     "酱面",
+     "酱味"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g38",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "价格",
+     "价"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g39",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "期待"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g40",
+    "label": "中评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "黄瓜"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g41",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "凉透",
+     "透了",
+     "招牌",
+     "牌鱼",
+     "鱼籽",
+     "籽炸"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g42",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "送达",
+     "两小",
+     "小时",
+     "坨成",
+     "成一",
+     "一团"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g43",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "洒"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g44",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "炸酱",
+     "酱里",
+     "头发",
+     "蓝色",
+     "色塑",
+     "塑料"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g45",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "籽拌",
+     "拌饭",
+     "拉肚",
+     "肚子",
+     "怪味"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g46",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "卤蛋",
+     "凉拌",
+     "拌黄",
+     "黄瓜",
+     "酸梅",
+     "梅汤"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g47",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "骑手",
+     "发黏"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g48",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "盖子",
+     "面条",
+     "条黏"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g49",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "上周",
+     "少",
+     "量"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g50",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "酸梅",
+     "梅汤",
+     "客服"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g51",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "儿童",
+     "童面",
+     "餐盒"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g52",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "招牌"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g53",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "难吃"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g54",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "没法",
+     "法吃",
+     "没法吃"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g55",
+    "label": "差评",
+    "specific": false,
+    "hit": [],
+    "source": "ai"
+   },
+   {
+    "id": "g56",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "馊了",
+     "热"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g57",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "酱和",
+     "和面",
+     "洒"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g58",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "鱼籽",
+     "腥臭",
+     "炸酱",
+     "哈喇",
+     "拌饭",
+     "拌不"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g59",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "备注",
+     "尽快",
+     "快送",
+     "超时",
+     "五十",
+     "十分"
+    ],
+    "source": "ai"
+   },
+   {
+    "id": "g60",
+    "label": "差评",
+    "specific": true,
+    "hit": [
+     "卤蛋",
+     "夹生",
+     "流水"
+    ],
+    "source": "ai"
+   }
+  ]
+ }
+}

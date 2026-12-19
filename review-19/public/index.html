@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>陶仙居 · 评价回复</title>
+<meta name="description" content="外卖评价回复助手：差评排最前，AI 用店主口吻写好草稿，店主点发送才发出。">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#queue" data-nav="queue"><img src="/icon.svg" alt="" width="28" height="28"><span data-i18n="brand">陶仙居 · 评价回复</span></a>
+    <nav class="toptabs" aria-label="main">
+      <a href="#queue" data-nav="queue"><span data-i18n="tabQueue">待回复</span><span class="badge" data-badge hidden></span></a>
+      <a href="#week" data-nav="week" data-i18n="tabWeekLong">这周顾客在说什么</a>
+      <a href="#settings" data-nav="settings" data-i18n="tabSettings">设置</a>
+    </nav>
+    <div class="bar-actions">
+      <button class="btn quiet" id="tourBtn" data-i18n="tour">导览</button>
+      <button class="btn quiet" id="langBtn" aria-label="Switch language / 切换语言">EN</button>
+    </div>
+  </div>
+</header>
+
+<div id="alertBar" class="alertbar" hidden role="alert" aria-live="assertive"></div>
+
+<main id="main">
+  <section id="view-queue" class="view">
+    <div class="split">
+      <div class="queuepane" id="queuePane">
+        <div class="stats" id="stats"></div>
+        <div id="urgent"></div>
+        <div id="batchCta"></div>
+        <div class="qhead"><h2 data-i18n="queueTitle">回复队列，最差的在前</h2></div>
+        <ol class="queue" id="queue"></ol>
+        <div class="foot"><a href="#sent" data-nav="sent" data-i18n="sentLink">已回复记录</a><a href="#judge" data-nav="judge" data-i18n="judgeLink">验收清单 / Acceptance checklist</a></div>
+      </div>
+      <div class="cardpane" id="cardPane" aria-label="review">
+        <div class="cardtop"><button class="btn quiet backq" id="backQ" data-i18n="backQueue">‹ 队列</button><span class="pos" id="cardPos"></span></div>
+        <div class="cardscroll" id="cardScroll"><article class="rcard" id="card"></article><p class="cap swipe-hint" data-i18n="swipeHint">左右滑动切换评价</p></div>
+        <div class="actbar" id="actBar"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-week" class="view" hidden><div class="page" id="week"></div></section>
+  <section id="view-settings" class="view" hidden><div class="page" id="settings"></div></section>
+  <section id="view-sent" class="view" hidden><div class="page" id="sent"></div></section>
+  <section id="view-judge" class="view" hidden>
+    <div class="page judge">
+      <a class="backlink" href="#queue" data-nav="queue" data-i18n="judgeBack">‹ 回到店铺</a>
+      <div class="page-h"><h1 data-i18n="judgeTitle">评审演示</h1><p data-i18n="judgeSub"></p></div>
+      <div id="judgeSteps"></div>
+    </div>
+  </section>
+  <section id="view-guide" class="view" hidden>
+    <div class="page"><a class="backlink" href="#settings" data-nav="settings" data-i18n="backSettings">‹ 设置</a><article class="guide" id="guide"></article></div>
+  </section>
+</main>
+
+<nav class="tabbar" id="tabbar" aria-label="main">
+  <a href="#queue" data-nav="queue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span data-i18n="tabQueue">待回复</span><span class="badge" data-badge hidden></span></a>
+  <a href="#week" data-nav="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i18n="tabWeek">这周</span></a>
+  <a href="#settings" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-i18n="tabSettings">设置</span></a>
+</nav>
+
+<dialog id="batchDlg" class="sheet" aria-labelledby="batchH">
+  <div class="sheet-in">
+    <div class="sheet-h"><h2 id="batchH" data-i18n="batchTitle">一起确认好评回复</h2><button class="xbtn" data-close aria-label="close">×</button></div>
+    <div class="sheet-body"><p class="muted small" data-i18n="batchSub"></p><div id="batchList"></div></div>
+    <div class="sheet-foot"><button class="btn" data-close data-i18n="cancel">取消</button><button class="btn primary" id="batchGo"></button></div>
+  </div>
+</dialog>
+
+<dialog id="importDlg" class="sheet" aria-labelledby="importH">
+  <div class="sheet-in">
+    <div class="sheet-h"><h2 id="importH" data-i18n="importTitle">读入评价</h2><button class="xbtn" data-close aria-label="close">×</button></div>
+    <div class="sheet-body">
+      <p class="muted small" data-i18n="importSub"></p>
+      <div class="field"><label for="importText" data-i18n="importLbl">评价内容</label><textarea id="importText" rows="6" data-i18n-ph="importPh"></textarea></div>
+      <div class="row" style="margin-top:8px"><label class="btn"><input type="file" id="importFile" accept=".csv,.txt,text/csv,text/plain" hidden><span data-i18n="uploadCsv">上传 CSV / TXT</span></label><a class="link" href="/api/sample.csv" download data-i18n="sampleCsv">下载 CSV 模板</a></div>
+      <p class="cap" id="importInfo" style="margin-top:8px"></p>
+      <p class="cap" data-i18n="importFine" style="margin-top:8px"></p>
+    </div>
+    <div class="sheet-foot"><button class="btn" data-close data-i18n="cancel">取消</button><button class="btn primary" id="importGo" data-i18n="importGo">读入并分类</button></div>
+  </div>
+</dialog>
+
+<dialog id="ackDlg" class="sheet" aria-labelledby="ackH">
+  <div class="sheet-in">
+    <div class="sheet-h"><h2 id="ackH" data-i18n="ackTitle">再确认一次</h2><button class="xbtn" data-close aria-label="close">×</button></div>
+    <div class="sheet-body"><p id="ackText"></p></div>
+    <div class="sheet-foot"><button class="btn" data-close data-i18n="ackNo">回去改</button><button class="btn primary" id="ackYes" data-i18n="ackYes">我确定，发出</button></div>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" hidden role="status"></div>
+<div id="tip" class="tip" hidden></div>
+<div id="tour" class="tour" hidden></div>
+
+<script src="/i18n.js"></script>
+<script src="/core.js"></script>
+<script src="/queue.js"></script>
+<script src="/pages.js"></script>
+<script src="/judge.js"></script>
+<script src="/tour.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>
