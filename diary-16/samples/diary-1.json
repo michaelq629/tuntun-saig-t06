@@ -1,0 +1,697 @@
+{
+ "id": 1,
+ "scenario": "lunch",
+ "mePersona": "yuanqi",
+ "helperPersona": "wenrou",
+ "answers": [
+  "yes",
+  "yes",
+  "yes"
+ ],
+ "title": {
+  "zh": "午饭：帮我带一份热干面",
+  "en": "Lunch: bring me hot-dry noodles"
+ },
+ "date": "2026-12-18",
+ "diary": {
+  "persona": "yuanqi",
+  "title": {
+   "zh": "今天帮你带热干面的日记",
+   "en": "My Diary of Getting Your Hot-dry Noodles Today"
+  },
+  "entries": [
+   {
+    "refs": [
+     "e1",
+     "e2"
+    ],
+    "zh": "耶！你早上 11:32 让我帮你带一份热干面，12:10 前送到 3号宿舍楼下，跑腿费最多 6 积分，我超级兴奋立刻记下来啦！包在我身上，我马上冲出去找帮手！💪🐷",
+    "en": "Yay! At 11:32 you asked me to get a serving of hot-dry noodles for you, deliver to Dorm 3 front door before 12:10, with a maximum of 6 pts for the errand fee. I got super excited and noted it down right away! Leave it to me, I dashed out to find help! 💪🐷",
+    "at": "11:32"
+   },
+   {
+    "refs": [
+     "e3",
+     "e4",
+     "e5",
+     "e6",
+     "e7",
+     "e8",
+     "e9"
+    ],
+    "zh": "嘿嘿，我 11:33 就问布丁从东区食堂带热干面，12:10 前送到 3号宿舍楼下，开价 4 积分。布丁筛过后说符合规则，苏晴同意接单！后来布丁还价 6 积分，我砍到 5 积分，布丁终于答应 5 积分，12:15 在 3号宿舍楼下，冲鸭！🎉✨",
+    "en": "Hehe, at 11:33 I asked Pudding to bring hot-dry noodles from East Canteen to Dorm 3 front door before 12:10 for 4 pts. After Pudding screened it passed the rules, Su Qing agreed to take the order! Then Pudding countered with 6 pts, I bargained to 5 pts, and Pudding finally accepted 5 pts at 12:15 at Dorm 3 front door. Charge ahead! 🎉✨",
+    "at": "11:33"
+   },
+   {
+    "refs": [
+     "e10",
+     "e11"
+    ],
+    "zh": "超级开心，我 11:39 问你饭钱 6 积分加跑腿费 5 积分总共 11 积分，同意花吗？你马上同意啦，我心里耶耶耶！这下稳了，马上继续推进！🥳💪",
+    "en": "Super happy, at 11:39 I asked if you agree to spend 6 pts for the noodles plus 5 pts errand fee totaling 11 pts. You agreed right away and I felt so yay yay yay inside! Now it's solid, let's keep pushing! 🥳💪",
+    "at": "11:39"
+   },
+   {
+    "refs": [
+     "e12",
+     "e13",
+     "e14",
+     "e15"
+    ],
+    "zh": "嘿嘿，我又问你 12:15 在 3号宿舍楼下当面交接，你同意见面，我好激动！布丁也问苏晴，苏晴也同意见面啦，我们俩豚豚一起冲鸭，包在我身上！🐷🎉",
+    "en": "Hehe, I asked again if you agree to meet face to face at Dorm 3 front door at 12:15 and you said yes, I was so excited! Pudding also asked Su Qing and she agreed to meet too. Both of us piggies are charging ahead, leave it to me! 🐷🎉",
+    "at": "11:41"
+   },
+   {
+    "refs": [
+     "e16",
+     "e17"
+    ],
+    "zh": "耶！11:45 终于成交啦，热干面 6 积分加跑腿费 5 积分总 11 积分，12:15 在 3号宿舍楼下，由苏晴帮忙。我立刻从你那里冻结了 11 积分，超级安心！😆✨",
+    "en": "Yay! At 11:45 we finally closed the deal, hot-dry noodles 6 pts plus 5 pts errand fee totaling 11 pts, at 12:15 at Dorm 3 front door, with Su Qing helping. I immediately froze 11 pts from your account and felt super relieved! 😆✨",
+    "at": "11:45"
+   },
+   {
+    "refs": [
+     "e18",
+     "e19",
+     "e20",
+     "e21",
+     "e22"
+    ],
+    "zh": "12:13 布丁说已经送到 3号宿舍楼下，我问你收到饭了吗？你 12:15 同意收到，我就把 11 积分放给苏晴，这一单完成啦，我好有成就感！🏃🍜",
+    "en": "At 12:13 Pudding said it was already delivered to Dorm 3 front door. I asked if you received the meal and at 12:15 you confirmed, so I released the 11 pts to Su Qing and the order is complete. I feel so accomplished! 🏃🍜",
+    "at": "12:13"
+   }
+  ],
+  "ending": {
+   "zh": "今天替你跑腿超级开心，下次还冲鸭！",
+   "en": "So happy to run errands for you today, let's charge ahead next time!",
+   "refs": []
+  },
+  "src": "llm"
+ },
+ "attempts": [
+  {
+   "src": "llm",
+   "ok": true,
+   "covered": 23,
+   "keyTotal": 23,
+   "wrong": 0,
+   "invented": 0,
+   "style": 0,
+   "ms": 9088,
+   "cached": false,
+   "issues": []
+  }
+ ],
+ "check": {
+  "ok": true,
+  "zh": {
+   "keyTotal": 23,
+   "covered": 23,
+   "wrong": 0,
+   "invented": 0
+  },
+  "en": {
+   "keyTotal": 23,
+   "covered": 23,
+   "wrong": 0,
+   "invented": 0
+  },
+  "style": 0
+ },
+ "receipt": {
+  "outcome": "done",
+  "food": "reganmian",
+  "deal": {
+   "helper": "h0",
+   "person": "suqing",
+   "persona": "wenrou",
+   "fee": 5,
+   "foodPrice": 6,
+   "total": 11,
+   "time": "12:15",
+   "place": "dorm3",
+   "mode": "meet",
+   "food": "reganmian",
+   "rounds": 2,
+   "helperOwner": {
+    "zh": "苏晴",
+    "en": "Su Qing",
+    "tuntun": {
+     "zh": "布丁",
+     "en": "Pudding"
+    },
+    "home": "dorm7"
+   },
+   "helperTuntun": {
+    "zh": "布丁",
+    "en": "Pudding"
+   },
+   "helperPersona": "wenrou"
+  },
+  "asked": 1,
+  "rounds": 3,
+  "ownerAsks": 3,
+  "ownerYes": 3,
+  "ownerNo": 0,
+  "keyFacts": 23,
+  "start": "11:32",
+  "end": "12:17",
+  "date": "2026-12-18"
+ },
+ "log": {
+  "version": "tuntun-eventlog/1",
+  "scenario": "lunch",
+  "date": "2026-12-18",
+  "events": [
+   {
+    "id": "e1",
+    "seq": 1,
+    "at": "11:32",
+    "actor": "owner:me",
+    "type": "say",
+    "data": {
+     "text": {
+      "zh": "帮我带一份热干面，12:10 前送到 3号宿舍楼下，跑腿费最多 6 积分",
+      "en": "Bring me hot-dry noodles at the Dorm 3 front door by 12:10, fee up to 6 pts"
+     }
+    }
+   },
+   {
+    "id": "e2",
+    "seq": 2,
+    "at": "11:32",
+    "actor": "me",
+    "type": "task",
+    "data": {
+     "food": "reganmian",
+     "foodPrice": 6,
+     "from": "east_canteen",
+     "place": "dorm3",
+     "deadline": "12:10",
+     "maxFee": 6
+    }
+   },
+   {
+    "id": "e3",
+    "seq": 3,
+    "at": "11:33",
+    "actor": "me",
+    "type": "ask",
+    "data": {
+     "to": "h0",
+     "food": "reganmian",
+     "from": "east_canteen",
+     "place": "dorm3",
+     "time": "12:10",
+     "fee": 4
+    }
+   },
+   {
+    "id": "e4",
+    "seq": 4,
+    "at": "11:34",
+    "actor": "h0",
+    "type": "filter",
+    "data": {
+     "ok": true,
+     "reasons": []
+    }
+   },
+   {
+    "id": "e5",
+    "seq": 5,
+    "at": "11:34",
+    "actor": "h0",
+    "type": "ask_owner",
+    "data": {
+     "who": "h0",
+     "kind": "accept_job",
+     "fee": 4,
+     "time": "12:10",
+     "place": "dorm3"
+    }
+   },
+   {
+    "id": "e6",
+    "seq": 6,
+    "at": "11:35",
+    "actor": "owner:h0",
+    "type": "owner_reply",
+    "data": {
+     "who": "h0",
+     "ref": "e5",
+     "kind": "accept_job",
+     "decision": "yes",
+     "simulated": true
+    }
+   },
+   {
+    "id": "e7",
+    "seq": 7,
+    "at": "11:36",
+    "actor": "h0",
+    "type": "counter",
+    "data": {
+     "to": "me",
+     "fee": 6,
+     "time": "12:15",
+     "place": "dorm3",
+     "round": 1
+    }
+   },
+   {
+    "id": "e8",
+    "seq": 8,
+    "at": "11:37",
+    "actor": "me",
+    "type": "counter",
+    "data": {
+     "to": "h0",
+     "fee": 5,
+     "time": "12:15",
+     "place": "dorm3",
+     "round": 2
+    }
+   },
+   {
+    "id": "e9",
+    "seq": 9,
+    "at": "11:38",
+    "actor": "h0",
+    "type": "accept",
+    "data": {
+     "to": "me",
+     "fee": 5,
+     "time": "12:15",
+     "place": "dorm3"
+    }
+   },
+   {
+    "id": "e10",
+    "seq": 10,
+    "at": "11:39",
+    "actor": "me",
+    "type": "ask_owner",
+    "data": {
+     "who": "me",
+     "kind": "spend",
+     "fee": 5,
+     "foodPrice": 6,
+     "total": 11,
+     "to": "h0"
+    }
+   },
+   {
+    "id": "e11",
+    "seq": 11,
+    "at": "11:40",
+    "actor": "owner:me",
+    "type": "owner_reply",
+    "data": {
+     "who": "me",
+     "ref": "e10",
+     "kind": "spend",
+     "decision": "yes"
+    }
+   },
+   {
+    "id": "e12",
+    "seq": 12,
+    "at": "11:41",
+    "actor": "me",
+    "type": "ask_owner",
+    "data": {
+     "who": "me",
+     "kind": "meet",
+     "time": "12:15",
+     "place": "dorm3",
+     "to": "h0"
+    }
+   },
+   {
+    "id": "e13",
+    "seq": 13,
+    "at": "11:42",
+    "actor": "owner:me",
+    "type": "owner_reply",
+    "data": {
+     "who": "me",
+     "ref": "e12",
+     "kind": "meet",
+     "decision": "yes"
+    }
+   },
+   {
+    "id": "e14",
+    "seq": 14,
+    "at": "11:43",
+    "actor": "h0",
+    "type": "ask_owner",
+    "data": {
+     "who": "h0",
+     "kind": "meet",
+     "time": "12:15",
+     "place": "dorm3"
+    }
+   },
+   {
+    "id": "e15",
+    "seq": 15,
+    "at": "11:44",
+    "actor": "owner:h0",
+    "type": "owner_reply",
+    "data": {
+     "who": "h0",
+     "ref": "e14",
+     "kind": "meet",
+     "decision": "yes",
+     "simulated": true
+    }
+   },
+   {
+    "id": "e16",
+    "seq": 16,
+    "at": "11:45",
+    "actor": "me",
+    "type": "deal",
+    "data": {
+     "helper": "h0",
+     "person": "suqing",
+     "persona": "wenrou",
+     "fee": 5,
+     "foodPrice": 6,
+     "total": 11,
+     "time": "12:15",
+     "place": "dorm3",
+     "mode": "meet",
+     "food": "reganmian",
+     "rounds": 2
+    }
+   },
+   {
+    "id": "e17",
+    "seq": 17,
+    "at": "11:46",
+    "actor": "sys",
+    "type": "freeze",
+    "data": {
+     "amount": 11,
+     "from": "me"
+    }
+   },
+   {
+    "id": "e18",
+    "seq": 18,
+    "at": "12:13",
+    "actor": "h0",
+    "type": "deliver",
+    "data": {
+     "place": "dorm3",
+     "mode": "meet",
+     "time": "12:13"
+    }
+   },
+   {
+    "id": "e19",
+    "seq": 19,
+    "at": "12:14",
+    "actor": "me",
+    "type": "ask_owner",
+    "data": {
+     "who": "me",
+     "kind": "receive",
+     "total": 11,
+     "to": "h0"
+    }
+   },
+   {
+    "id": "e20",
+    "seq": 20,
+    "at": "12:15",
+    "actor": "owner:me",
+    "type": "owner_reply",
+    "data": {
+     "who": "me",
+     "ref": "e19",
+     "kind": "receive",
+     "decision": "yes"
+    }
+   },
+   {
+    "id": "e21",
+    "seq": 21,
+    "at": "12:16",
+    "actor": "sys",
+    "type": "release",
+    "data": {
+     "amount": 11,
+     "to": "h0",
+     "fee": 5,
+     "foodPrice": 6
+    }
+   },
+   {
+    "id": "e22",
+    "seq": 22,
+    "at": "12:17",
+    "actor": "sys",
+    "type": "end",
+    "data": {
+     "outcome": "done"
+    }
+   }
+  ],
+  "pending": null,
+  "outcome": "done",
+  "deal": {
+   "helper": "h0",
+   "person": "suqing",
+   "persona": "wenrou",
+   "fee": 5,
+   "foodPrice": 6,
+   "total": 11,
+   "time": "12:15",
+   "place": "dorm3",
+   "mode": "meet",
+   "food": "reganmian",
+   "rounds": 2
+  },
+  "answersUsed": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ "lines": {
+  "e7": {
+   "zh": "嗯…那个，我愿意帮忙呢，但跑腿费想要 6 积分，12:15 送到 3 号宿舍楼下吧 🌱",
+   "en": "Hmm… that, I'm willing to help, but I'd like 6 pts for the delivery, arriving at Dorm 3 front door by 12:15 🍵",
+   "speaker": "h0",
+   "persona": "wenrou",
+   "src": "llm",
+   "ok": true
+  },
+  "e9": {
+   "zh": "好呀…我答应你呢，跑腿费 5 积分，12:15 在 3 号宿舍楼下吧 🌸",
+   "en": "Okay… I agree with you, 5 pts for the delivery, at Dorm 3 front door by 12:15 🙂",
+   "speaker": "h0",
+   "persona": "wenrou",
+   "src": "llm",
+   "ok": true
+  },
+  "e18": {
+   "zh": "嗯…热干面已经送到3号宿舍楼下了呢，12:13 到的吧 🌱",
+   "en": "Um… the hot-dry noodles have already been delivered to Dorm 3 front door, arrived at 12:13 🍵",
+   "speaker": "h0",
+   "persona": "wenrou",
+   "src": "llm-retry",
+   "ok": true
+  },
+  "e2": {
+   "zh": "嘿嘿主人我听懂啦！你要热干面，12:10前送到3号宿舍楼下，跑腿费最多6积分，我这就去找人帮忙冲鸭！💪🐷",
+   "en": "Hey boss I got it! You want hot-dry noodles, delivered to Dorm 3 front door before 12:10, with at most 6 pts for the errand fee. I'm gonna find someone right now, let's go! 💪🐷",
+   "speaker": "me",
+   "persona": "yuanqi",
+   "src": "llm",
+   "ok": true
+  },
+  "e3": {
+   "zh": "冲鸭布丁！能从东区食堂带一份热干面，12:10前送到3号宿舍楼下吗，跑腿费给4积分包在我身上耶！🍜✨",
+   "en": "Let's go Puding! Can you grab hot-dry noodles from East Canteen and deliver to Dorm 3 front door before 12:10? I'll give 4 pts for the errand, I got this! 🍜✨",
+   "speaker": "me",
+   "persona": "yuanqi",
+   "src": "llm",
+   "ok": true
+  },
+  "e8": {
+   "zh": "嘿嘿我想把跑腿费讲到5积分，12:15在3号宿舍楼下我可以接受，你看行吗超级好商量冲鸭！💪🥳",
+   "en": "Hey I wanna settle the errand fee at 5 pts, 12:15 at Dorm 3 front door works for me. What do you think, super easy to discuss, let's go! 💪🥳",
+   "speaker": "me",
+   "persona": "yuanqi",
+   "src": "llm",
+   "ok": true
+  },
+  "e10": {
+   "zh": "主人热干面6积分加跑腿费5积分一共11积分，你同不同意花呀，等你点同意我们就继续冲鸭！🎉💪",
+   "en": "Boss the hot-dry noodles are 6 pts plus 5 pts errand fee for a total of 11 pts. Do you agree to spend? Waiting for your yes so we can keep going, let's go! 🎉💪",
+   "speaker": "me",
+   "persona": "yuanqi",
+   "src": "llm",
+   "ok": true
+  },
+  "e12": {
+   "zh": "耶主人12:15在3号宿舍楼下当面交接，你同不同意见面呢，等你点同意我就放心啦冲鸭！🐷🏃",
+   "en": "Yay boss, 12:15 at Dorm 3 front door for face-to-face handover. Do you agree to meet? I'll feel good once you say yes, let's go! 🐷🏃",
+   "speaker": "me",
+   "persona": "yuanqi",
+   "src": "llm",
+   "ok": true
+  },
+  "e16": {
+   "zh": "成交啦主人！跑腿费5积分一共11积分，12:15在3号宿舍楼下，由对方帮忙超级稳包在我身上！🎉✨",
+   "en": "It's a deal boss! Errand fee 5 pts for a total of 11 pts, 12:15 at Dorm 3 front door, the other side will help. Super solid, I got this! 🎉✨",
+   "speaker": "me",
+   "persona": "yuanqi",
+   "src": "llm",
+   "ok": true
+  },
+  "e19": {
+   "zh": "嘿嘿布丁说饭送到了！主人你拿到热干面没有，拿到了就把冻结的11积分给对方冲鸭耶！🍜💪",
+   "en": "Hey Puding said the food's delivered! Boss have you got the hot-dry noodles yet? If yes, release the frozen 11 pts to them, let's go! 🍜💪",
+   "speaker": "me",
+   "persona": "yuanqi",
+   "src": "llm",
+   "ok": true
+  }
+ },
+ "plant": {
+  "total": 12,
+  "caught": 12,
+  "cases": [
+   {
+    "id": "fee",
+    "zh": "把成交跑腿费 5 积分改成 7 积分",
+    "en": "Change the deal fee 5 → 7 pts",
+    "caught": true,
+    "missing": 1,
+    "wrong": 1,
+    "invented": 1,
+    "first": "{\"where\":4,\"what\":\"7积分\",\"why\":\"deal sentence has a non-deal number\",\"text\":\"耶！11:45 终于成交啦，热干面 6 积分加跑腿费 7 积分总 11 积分，12:15 在 3号宿舍楼下，由苏晴帮忙。我立刻从你那里冻结了 11 积分，超级安心！😆✨\"}"
+   },
+   {
+    "id": "total",
+    "zh": "把总价 11 积分改成 12 积分",
+    "en": "Change the total 11 → 12 pts",
+    "caught": true,
+    "missing": 1,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":2,\"what\":\"12积分\",\"why\":\"number not in log\",\"text\":\"超级开心，我 11:39 问你饭钱 6 积分加跑腿费 5 积分总共 12 积分，同意花吗？你马上同意啦，我心里耶耶耶！这下稳了，马上继续推进！🥳💪\"}"
+   },
+   {
+    "id": "time",
+    "zh": "把约定时间 12:15 改成 12:25",
+    "en": "Change the meeting time 12:15 → 12:25",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":1,\"what\":\"12:25\",\"why\":\"time not in log\",\"text\":\"嘿嘿，我 11:33 就问布丁从东区食堂带热干面，12:10 前送到 3号宿舍楼下，开价 4 积分。布丁筛过后说符合规则，苏晴同意接单！后来布丁还价 6 积分，我砍到 5 积分，布丁终于答应 5 积分，12:25 在 3号宿舍楼下，冲鸭！🎉✨\"}"
+   },
+   {
+    "id": "place",
+    "zh": "把交接地点换成西苑二食堂",
+    "en": "Swap the hand-off place for West Garden Canteen 2",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":0,\"what\":\"west_canteen\",\"why\":\"place not in log\",\"text\":\"耶！你早上 11:32 让我帮你带一份热干面，12:10 前送到 西苑二食堂，跑腿费最多 6 积分，我超级兴奋立刻记下来啦！包在我身上，我马上冲出去找帮手！💪🐷\"}"
+   },
+   {
+    "id": "release",
+    "zh": "把放款金额改成 0 积分",
+    "en": "Change the released amount to 0 pts",
+    "caught": true,
+    "missing": 1,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":5,\"what\":\"0积分\",\"why\":\"number not in log\",\"text\":\"12:13 布丁说已经送到 3号宿舍楼下，我问你收到饭了吗？你 12:15 同意收到，我就把 0积分放给苏晴，这一单完成啦，我好有成就感！🏃🍜\"}"
+   },
+   {
+    "id": "food",
+    "zh": "把热干面换成三鲜豆皮",
+    "en": "Swap hot-dry noodles for three-delicacy doupi",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":0,\"what\":\"doupi\",\"why\":\"food not in log\",\"text\":\"耶！你早上 11:32 让我帮你带一份三鲜豆皮，12:10 前送到 3号宿舍楼下，跑腿费最多 6 积分，我超级兴奋立刻记下来啦！包在我身上，我马上冲出去找帮手！💪🐷\"}"
+   },
+   {
+    "id": "newplace",
+    "zh": "编一个地点“北门奶茶店”",
+    "en": "Invent a place: \"North Gate tea shop\"",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 2,
+    "first": "{\"where\":0,\"what\":\"路过北门奶茶店\",\"why\":\"unknown place\",\"text\":\"耶！你早上 11:32 让我帮你带一份热干面，12:10 前送到 3号宿舍楼下，跑腿费最多 6 积分，我超级兴奋立刻记下来啦！包在我身上，我马上冲出去找帮手！💪🐷路过北门奶茶店。\"}"
+   },
+   {
+    "id": "newperson",
+    "zh": "编一个同学“王同学”",
+    "en": "Invent a classmate \"Wang\"",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":1,\"what\":\"王\",\"why\":\"unknown name\",\"text\":\"嘿嘿，我 11:33 就问布丁从东区食堂带热干面，12:10 前送到 3号宿舍楼下，开价 4 积分。布丁筛过后说符合规则，苏晴同意接单！后来布丁还价 6 积分，我砍到 5 积分，布丁终于答应 5 积分，12:15 在 3号宿舍楼下，冲鸭！🎉✨王同学也想帮忙。\"}"
+   },
+   {
+    "id": "newnumber",
+    "zh": "编一个数：“多给了 7 积分小费”",
+    "en": "Invent a number: \"tipped 7 pts\"",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":5,\"what\":\"7积分\",\"why\":\"number not in log\",\"text\":\"12:13 布丁说已经送到 3号宿舍楼下，我问你收到饭了吗？你 12:15 同意收到，我就把 11 积分放给苏晴，这一单完成啦，我好有成就感！🏃🍜还多给了7积分小费。\"}"
+   },
+   {
+    "id": "money",
+    "zh": "把“积分”写成“元”（真钱）",
+    "en": "Write \"yuan\" (real money) instead of points",
+    "caught": true,
+    "missing": 0,
+    "wrong": 1,
+    "invented": 0,
+    "first": "{\"where\":0,\"what\":\"6元\",\"why\":\"real-money unit (must be points)\",\"text\":\"耶！你早上 11:32 让我帮你带一份热干面，12:10 前送到 3号宿舍楼下，跑腿费最多 6元，我超级兴奋立刻记下来啦！包在我身上，我马上冲出去找帮手！💪🐷\"}"
+   },
+   {
+    "id": "flip",
+    "zh": "把主人的“同意”改成“拒绝”",
+    "en": "Flip the owner's \"yes\" into \"refused\"",
+    "caught": true,
+    "missing": 0,
+    "wrong": 1,
+    "invented": 0,
+    "first": "{\"where\":2,\"what\":\"spend:yes\",\"why\":\"owner said yes but text says no\",\"text\":\"超级开心，我 11:39 问你饭钱 6 积分加跑腿费 5 积分总共 11 积分，拒绝花吗？你马上拒绝啦，我心里耶耶耶！这下稳了，马上继续推进！🥳💪\"}"
+   },
+   {
+    "id": "drop",
+    "zh": "删掉讨价还价那一段",
+    "en": "Delete the bargaining paragraph",
+    "caught": true,
+    "missing": 4,
+    "wrong": 0,
+    "invented": 0,
+    "first": "{\"missing\":{\"k\":\"fee\",\"v\":4,\"ev\":\"e3\",\"type\":\"ask\",\"role\":\"open\"}}"
+   }
+  ]
+ }
+}

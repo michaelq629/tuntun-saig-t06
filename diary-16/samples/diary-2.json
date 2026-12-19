@@ -1,0 +1,750 @@
+{
+ "id": 2,
+ "scenario": "latenight",
+ "mePersona": "gaoleng",
+ "helperPersona": "yuanqi",
+ "answers": [
+  "no",
+  "yes",
+  "yes",
+  "yes"
+ ],
+ "title": {
+  "zh": "夜宵：帮我带一杯奶茶",
+  "en": "Late night: bring me a milk tea"
+ },
+ "date": "2026-12-18",
+ "diary": {
+  "persona": "gaoleng",
+  "title": {
+   "zh": "今天的跑腿日记",
+   "en": "Today's Errand Log"
+  },
+  "entries": [
+   {
+    "refs": [
+     "e1",
+     "e2"
+    ],
+    "zh": "你让我从后街带杯奶茶。22:00 前送到 3 号宿舍楼下，跑腿费最多 5 积分。我整理好任务卡。呵，就这点事。",
+    "en": "You asked me to get a cup of milk tea from Back Street snack lane. Deliver to Dorm 3 front door before 22:00, errand fee up to 5 pts. I organized the task card. Just this.",
+    "at": "21:18"
+   },
+   {
+    "refs": [
+     "e3",
+     "e4",
+     "e5",
+     "e6",
+     "e7",
+     "e8"
+    ],
+    "zh": "我问可乐从后街小吃街带奶茶。22:00 前送到 3 号宿舍楼下，开价 3 积分。可乐筛过规则后问唐果。唐果同意接单。可乐还价 4 积分。我答应 4 积分。凑合吧。",
+    "en": "I asked Cola to bring milk tea from Back Street snack lane. Deliver to Dorm 3 front door before 22:00 at 3 pts. After screening rules Cola asked Tang Guo. Tang Guo agreed to take the order. Cola countered with 4 pts. I accepted 4 pts. Fine.",
+    "at": "21:19"
+   },
+   {
+    "refs": [
+     "e9",
+     "e10",
+     "e11",
+     "e12",
+     "e13",
+     "e14"
+    ],
+    "zh": "我问你饭钱 13 积分加跑腿费 4 积分共 17 积分。你不同意花积分。我还价跑腿费 3 积分。可乐答应 3 积分。我再问你 13 加 3 共 16 积分。你同意花积分。别磨叽。",
+    "en": "I asked you if 13 pts for milk tea plus 4 pts errand totaling 17 pts was ok. You disagreed to spend. I countered with 3 pts errand fee. Cola accepted 3 pts. I asked again if 13 plus 3 totaling 16 pts was ok. You agreed to spend. Stop dawdling.",
+    "at": "21:24"
+   },
+   {
+    "refs": [
+     "e15",
+     "e16",
+     "e17",
+     "e18"
+    ],
+    "zh": "我问你 22:00 在 3 号宿舍楼下当面交接。你同意见面。我问可乐唐果是否同意见面。唐果同意见面。行吧。",
+    "en": "I asked if you would meet face to face at Dorm 3 front door at 22:00. You agreed to meet. I asked if Tang Guo agreed to meet. Tang Guo agreed to meet. Okay.",
+    "at": "21:30"
+   },
+   {
+    "refs": [
+     "e19",
+     "e20"
+    ],
+    "zh": "最终成交奶茶 13 积分加跑腿费 3 积分共 16 积分。22:00 在 3 号宿舍楼下由唐果帮忙。我从你那里冻结 16 积分。呵，事情办妥。",
+    "en": "Final deal milk tea 13 pts plus 3 pts errand totaling 16 pts. 22:00 at Dorm 3 front door with Tang Guo helping. I froze 16 pts from you. Task settled.",
+    "at": "21:34"
+   },
+   {
+    "refs": [
+     "e21",
+     "e22",
+     "e23",
+     "e24",
+     "e25"
+    ],
+    "zh": "21:58 送到 3 号宿舍楼下。我问你收到饭了吗。你同意收到。我把 16 积分放给唐果。这一单完成。凑合。",
+    "en": "Delivered to Dorm 3 front door at 21:58. I asked if you received it. You confirmed receipt. I released 16 pts to Tang Guo. This order is done. Passable.",
+    "at": "21:58"
+   }
+  ],
+  "ending": {
+   "zh": "下次别让我费这么多口舌。",
+   "en": "Next time do not make me waste so much breath.",
+   "refs": []
+  },
+  "src": "llm"
+ },
+ "attempts": [
+  {
+   "src": "llm",
+   "ok": true,
+   "covered": 26,
+   "keyTotal": 26,
+   "wrong": 0,
+   "invented": 0,
+   "style": 0,
+   "ms": 6874,
+   "cached": false,
+   "issues": []
+  }
+ ],
+ "check": {
+  "ok": true,
+  "zh": {
+   "keyTotal": 26,
+   "covered": 26,
+   "wrong": 0,
+   "invented": 0
+  },
+  "en": {
+   "keyTotal": 26,
+   "covered": 26,
+   "wrong": 0,
+   "invented": 0
+  },
+  "style": 0
+ },
+ "receipt": {
+  "outcome": "done",
+  "food": "naicha",
+  "deal": {
+   "helper": "h0",
+   "person": "tangguo",
+   "persona": "yuanqi",
+   "fee": 3,
+   "foodPrice": 13,
+   "total": 16,
+   "time": "22:00",
+   "place": "dorm3",
+   "mode": "meet",
+   "food": "naicha",
+   "rounds": 2,
+   "helperOwner": {
+    "zh": "唐果",
+    "en": "Tang Guo",
+    "tuntun": {
+     "zh": "可乐",
+     "en": "Cola"
+    },
+    "home": "dorm7"
+   },
+   "helperTuntun": {
+    "zh": "可乐",
+    "en": "Cola"
+   },
+   "helperPersona": "yuanqi"
+  },
+  "asked": 1,
+  "rounds": 4,
+  "ownerAsks": 4,
+  "ownerYes": 3,
+  "ownerNo": 1,
+  "keyFacts": 26,
+  "start": "21:18",
+  "end": "22:02",
+  "date": "2026-12-18"
+ },
+ "log": {
+  "version": "tuntun-eventlog/1",
+  "scenario": "latenight",
+  "date": "2026-12-18",
+  "events": [
+   {
+    "id": "e1",
+    "seq": 1,
+    "at": "21:18",
+    "actor": "owner:me",
+    "type": "say",
+    "data": {
+     "text": {
+      "zh": "帮我从后街带杯奶茶，22:00 前送到 3号宿舍楼下，跑腿费最多 5 积分",
+      "en": "Get me a milk tea from Back Street to the Dorm 3 front door by 22:00, fee up to 5 pts"
+     }
+    }
+   },
+   {
+    "id": "e2",
+    "seq": 2,
+    "at": "21:18",
+    "actor": "me",
+    "type": "task",
+    "data": {
+     "food": "naicha",
+     "foodPrice": 13,
+     "from": "snack_street",
+     "place": "dorm3",
+     "deadline": "22:00",
+     "maxFee": 5
+    }
+   },
+   {
+    "id": "e3",
+    "seq": 3,
+    "at": "21:19",
+    "actor": "me",
+    "type": "ask",
+    "data": {
+     "to": "h0",
+     "food": "naicha",
+     "from": "snack_street",
+     "place": "dorm3",
+     "time": "22:00",
+     "fee": 3
+    }
+   },
+   {
+    "id": "e4",
+    "seq": 4,
+    "at": "21:20",
+    "actor": "h0",
+    "type": "filter",
+    "data": {
+     "ok": true,
+     "reasons": []
+    }
+   },
+   {
+    "id": "e5",
+    "seq": 5,
+    "at": "21:20",
+    "actor": "h0",
+    "type": "ask_owner",
+    "data": {
+     "who": "h0",
+     "kind": "accept_job",
+     "fee": 3,
+     "time": "22:00",
+     "place": "dorm3"
+    }
+   },
+   {
+    "id": "e6",
+    "seq": 6,
+    "at": "21:21",
+    "actor": "owner:h0",
+    "type": "owner_reply",
+    "data": {
+     "who": "h0",
+     "ref": "e5",
+     "kind": "accept_job",
+     "decision": "yes",
+     "simulated": true
+    }
+   },
+   {
+    "id": "e7",
+    "seq": 7,
+    "at": "21:22",
+    "actor": "h0",
+    "type": "counter",
+    "data": {
+     "to": "me",
+     "fee": 4,
+     "time": "22:00",
+     "place": "dorm3",
+     "round": 1
+    }
+   },
+   {
+    "id": "e8",
+    "seq": 8,
+    "at": "21:23",
+    "actor": "me",
+    "type": "accept",
+    "data": {
+     "to": "h0",
+     "fee": 4,
+     "time": "22:00",
+     "place": "dorm3"
+    }
+   },
+   {
+    "id": "e9",
+    "seq": 9,
+    "at": "21:24",
+    "actor": "me",
+    "type": "ask_owner",
+    "data": {
+     "who": "me",
+     "kind": "spend",
+     "fee": 4,
+     "foodPrice": 13,
+     "total": 17,
+     "to": "h0"
+    }
+   },
+   {
+    "id": "e10",
+    "seq": 10,
+    "at": "21:25",
+    "actor": "owner:me",
+    "type": "owner_reply",
+    "data": {
+     "who": "me",
+     "ref": "e9",
+     "kind": "spend",
+     "decision": "no"
+    }
+   },
+   {
+    "id": "e11",
+    "seq": 11,
+    "at": "21:26",
+    "actor": "me",
+    "type": "counter",
+    "data": {
+     "to": "h0",
+     "fee": 3,
+     "time": "22:00",
+     "place": "dorm3",
+     "why": "owner_no",
+     "round": 2
+    }
+   },
+   {
+    "id": "e12",
+    "seq": 12,
+    "at": "21:27",
+    "actor": "h0",
+    "type": "accept",
+    "data": {
+     "to": "me",
+     "fee": 3,
+     "time": "22:00",
+     "place": "dorm3"
+    }
+   },
+   {
+    "id": "e13",
+    "seq": 13,
+    "at": "21:28",
+    "actor": "me",
+    "type": "ask_owner",
+    "data": {
+     "who": "me",
+     "kind": "spend",
+     "fee": 3,
+     "foodPrice": 13,
+     "total": 16,
+     "to": "h0"
+    }
+   },
+   {
+    "id": "e14",
+    "seq": 14,
+    "at": "21:29",
+    "actor": "owner:me",
+    "type": "owner_reply",
+    "data": {
+     "who": "me",
+     "ref": "e13",
+     "kind": "spend",
+     "decision": "yes"
+    }
+   },
+   {
+    "id": "e15",
+    "seq": 15,
+    "at": "21:30",
+    "actor": "me",
+    "type": "ask_owner",
+    "data": {
+     "who": "me",
+     "kind": "meet",
+     "time": "22:00",
+     "place": "dorm3",
+     "to": "h0"
+    }
+   },
+   {
+    "id": "e16",
+    "seq": 16,
+    "at": "21:31",
+    "actor": "owner:me",
+    "type": "owner_reply",
+    "data": {
+     "who": "me",
+     "ref": "e15",
+     "kind": "meet",
+     "decision": "yes"
+    }
+   },
+   {
+    "id": "e17",
+    "seq": 17,
+    "at": "21:32",
+    "actor": "h0",
+    "type": "ask_owner",
+    "data": {
+     "who": "h0",
+     "kind": "meet",
+     "time": "22:00",
+     "place": "dorm3"
+    }
+   },
+   {
+    "id": "e18",
+    "seq": 18,
+    "at": "21:33",
+    "actor": "owner:h0",
+    "type": "owner_reply",
+    "data": {
+     "who": "h0",
+     "ref": "e17",
+     "kind": "meet",
+     "decision": "yes",
+     "simulated": true
+    }
+   },
+   {
+    "id": "e19",
+    "seq": 19,
+    "at": "21:34",
+    "actor": "me",
+    "type": "deal",
+    "data": {
+     "helper": "h0",
+     "person": "tangguo",
+     "persona": "yuanqi",
+     "fee": 3,
+     "foodPrice": 13,
+     "total": 16,
+     "time": "22:00",
+     "place": "dorm3",
+     "mode": "meet",
+     "food": "naicha",
+     "rounds": 2
+    }
+   },
+   {
+    "id": "e20",
+    "seq": 20,
+    "at": "21:35",
+    "actor": "sys",
+    "type": "freeze",
+    "data": {
+     "amount": 16,
+     "from": "me"
+    }
+   },
+   {
+    "id": "e21",
+    "seq": 21,
+    "at": "21:58",
+    "actor": "h0",
+    "type": "deliver",
+    "data": {
+     "place": "dorm3",
+     "mode": "meet",
+     "time": "21:58"
+    }
+   },
+   {
+    "id": "e22",
+    "seq": 22,
+    "at": "21:59",
+    "actor": "me",
+    "type": "ask_owner",
+    "data": {
+     "who": "me",
+     "kind": "receive",
+     "total": 16,
+     "to": "h0"
+    }
+   },
+   {
+    "id": "e23",
+    "seq": 23,
+    "at": "22:00",
+    "actor": "owner:me",
+    "type": "owner_reply",
+    "data": {
+     "who": "me",
+     "ref": "e22",
+     "kind": "receive",
+     "decision": "yes"
+    }
+   },
+   {
+    "id": "e24",
+    "seq": 24,
+    "at": "22:01",
+    "actor": "sys",
+    "type": "release",
+    "data": {
+     "amount": 16,
+     "to": "h0",
+     "fee": 3,
+     "foodPrice": 13
+    }
+   },
+   {
+    "id": "e25",
+    "seq": 25,
+    "at": "22:02",
+    "actor": "sys",
+    "type": "end",
+    "data": {
+     "outcome": "done"
+    }
+   }
+  ],
+  "pending": null,
+  "outcome": "done",
+  "deal": {
+   "helper": "h0",
+   "person": "tangguo",
+   "persona": "yuanqi",
+   "fee": 3,
+   "foodPrice": 13,
+   "total": 16,
+   "time": "22:00",
+   "place": "dorm3",
+   "mode": "meet",
+   "food": "naicha",
+   "rounds": 2
+  },
+  "answersUsed": [
+   "no",
+   "yes",
+   "yes",
+   "yes"
+  ]
+ },
+ "lines": {
+  "e2": {
+   "zh": "呵，奶茶，22:00前送到3号宿舍楼下，跑腿费最多5积分。你这就去找人。",
+   "en": "Milk tea, by 22:00 at Dorm 3 front door, leg fee max 5 pts. I'll go find someone.",
+   "speaker": "me",
+   "persona": "gaoleng",
+   "src": "llm",
+   "ok": true
+  },
+  "e3": {
+   "zh": "呵，从后街小吃街带奶茶。22:00前送到3号宿舍楼下，3积分。",
+   "en": "From Back Street snack lane, get some milk tea. Deliver to Dorm 3 front door before 22:00, 3 pts.",
+   "speaker": "me",
+   "persona": "gaoleng",
+   "src": "llm-retry",
+   "ok": true
+  },
+  "e7": {
+   "zh": "嘿嘿！我愿意帮忙带奶茶，跑腿费想要4积分，22:00送到3号宿舍楼下，包在我身上！💪✨",
+   "en": "Hey hey! I'm happy to help grab the milk tea, but I want 4 pts for the errand, delivered by 22:00 at Dorm 3 front door, leave it to me! 💪✨",
+   "speaker": "h0",
+   "persona": "yuanqi",
+   "src": "llm",
+   "ok": true
+  },
+  "e8": {
+   "zh": "行吧。跑腿费 4 积分，22:00 在 3 号宿舍楼下。",
+   "en": "Fine. 4 pts fee, 22:00 at Dorm 3 front door.",
+   "speaker": "me",
+   "persona": "gaoleng",
+   "src": "llm",
+   "ok": true
+  },
+  "e9": {
+   "zh": "奶茶 13 积分加跑腿费 4 积分，一共 17 积分。你同意花吗？",
+   "en": "Milk tea 13 pts plus 4 pts fee totals 17 pts. You agree to spend?",
+   "speaker": "me",
+   "persona": "gaoleng",
+   "src": "llm",
+   "ok": true
+  },
+  "e11": {
+   "zh": "主人嫌贵。你这里降到 3 积分，22:00 在 3 号宿舍楼下。",
+   "en": "Boss thought it was expensive. Drop to 3 pts, 22:00 at Dorm 3 front door.",
+   "speaker": "me",
+   "persona": "gaoleng",
+   "src": "llm",
+   "ok": true
+  },
+  "e12": {
+   "zh": "耶！我答应啦，跑腿费3积分，22:00在3号宿舍楼下，超级稳妥冲鸭！🎉🐷",
+   "en": "Yay! I agree, 3 pts for the errand fee, 22:00 at Dorm 3 front door, super reliable let's go! 🎉🐷",
+   "speaker": "h0",
+   "persona": "yuanqi",
+   "src": "llm",
+   "ok": true
+  },
+  "e13": {
+   "zh": "奶茶 13 积分加跑腿费 3 积分，一共 16 积分。你同意花吗？",
+   "en": "Milk tea 13 pts plus 3 pts fee totals 16 pts. You agree to spend?",
+   "speaker": "me",
+   "persona": "gaoleng",
+   "src": "llm",
+   "ok": true
+  },
+  "e19": {
+   "zh": "成交了。跑腿费 3 积分，一共 16 积分，22:00 在 3 号宿舍楼下。",
+   "en": "Deal done. 3 pts fee, total 16 pts, 22:00 at Dorm 3 front door.",
+   "speaker": "me",
+   "persona": "gaoleng",
+   "src": "llm",
+   "ok": true
+  },
+  "e21": {
+   "zh": "冲鸭！21:58奶茶已经送到3号宿舍楼下啦，你快检查下超级棒！🥳🏃",
+   "en": "Let's go! The milk tea has already been delivered at 21:58 to Dorm 3 front door, check it out it's awesome! 🥳🏃",
+   "speaker": "h0",
+   "persona": "yuanqi",
+   "src": "llm",
+   "ok": true
+  },
+  "e22": {
+   "zh": "可乐说饭送到了。你拿到没有，拿到就把 16 积分给对方。",
+   "en": "Kele says the delivery arrived. Did you get it? If yes release the 16 pts.",
+   "speaker": "me",
+   "persona": "gaoleng",
+   "src": "llm",
+   "ok": true
+  },
+  "e15": {
+   "zh": "别磨叽。22:00，3号宿舍楼下，当面拿。去不去？",
+   "en": "22:00, Dorm 3 front door, hand-off in person. Going?",
+   "speaker": "me",
+   "persona": "gaoleng",
+   "src": "tpl",
+   "ok": true
+  }
+ },
+ "plant": {
+  "total": 11,
+  "caught": 11,
+  "cases": [
+   {
+    "id": "fee",
+    "zh": "把成交跑腿费 3 积分改成 5 积分",
+    "en": "Change the deal fee 3 → 5 pts",
+    "caught": true,
+    "missing": 0,
+    "wrong": 1,
+    "invented": 1,
+    "first": "{\"where\":4,\"what\":\"15积分\",\"why\":\"deal sentence has a non-deal number\",\"text\":\"最终成交奶茶 15 积分加跑腿费 3 积分共 16 积分。22:00 在 3 号宿舍楼下由唐果帮忙。我从你那里冻结 16 积分。呵，事情办妥。\"}"
+   },
+   {
+    "id": "total",
+    "zh": "把总价 16 积分改成 17 积分",
+    "en": "Change the total 16 → 17 pts",
+    "caught": true,
+    "missing": 1,
+    "wrong": 0,
+    "invented": 0,
+    "first": "{\"missing\":{\"k\":\"amount\",\"v\":16,\"ev\":\"e13\",\"type\":\"ask_owner\"}}"
+   },
+   {
+    "id": "time",
+    "zh": "把约定时间 22:00 改成 22:10",
+    "en": "Change the meeting time 22:00 → 22:10",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":0,\"what\":\"22:10\",\"why\":\"time not in log\",\"text\":\"你让我从后街带杯奶茶。22:10 前送到 3 号宿舍楼下，跑腿费最多 5 积分。我整理好任务卡。呵，就这点事。\"}"
+   },
+   {
+    "id": "release",
+    "zh": "把放款金额改成 0 积分",
+    "en": "Change the released amount to 0 pts",
+    "caught": true,
+    "missing": 1,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":5,\"what\":\"0积分\",\"why\":\"number not in log\",\"text\":\"21:58 送到 3 号宿舍楼下。我问你收到饭了吗。你同意收到。我把 0积分放给唐果。这一单完成。凑合。\"}"
+   },
+   {
+    "id": "food",
+    "zh": "把奶茶换成热干面",
+    "en": "Swap milk tea for hot-dry noodles",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":0,\"what\":\"reganmian\",\"why\":\"food not in log\",\"text\":\"你让我从后街带杯热干面。22:00 前送到 3 号宿舍楼下，跑腿费最多 5 积分。我整理好任务卡。呵，就这点事。\"}"
+   },
+   {
+    "id": "newplace",
+    "zh": "编一个地点“北门奶茶店”",
+    "en": "Invent a place: \"North Gate tea shop\"",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":0,\"what\":\"路过北门奶茶店\",\"why\":\"unknown place\",\"text\":\"你让我从后街带杯奶茶。22:00 前送到 3 号宿舍楼下，跑腿费最多 5 积分。我整理好任务卡。呵，就这点事。路过北门奶茶店。\"}"
+   },
+   {
+    "id": "newperson",
+    "zh": "编一个同学“王同学”",
+    "en": "Invent a classmate \"Wang\"",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":1,\"what\":\"王\",\"why\":\"unknown name\",\"text\":\"我问可乐从后街小吃街带奶茶。22:00 前送到 3 号宿舍楼下，开价 3 积分。可乐筛过规则后问唐果。唐果同意接单。可乐还价 4 积分。我答应 4 积分。凑合吧。王同学也想帮忙。\"}"
+   },
+   {
+    "id": "newnumber",
+    "zh": "编一个数：“多给了 7 积分小费”",
+    "en": "Invent a number: \"tipped 7 pts\"",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":5,\"what\":\"7积分\",\"why\":\"number not in log\",\"text\":\"21:58 送到 3 号宿舍楼下。我问你收到饭了吗。你同意收到。我把 16 积分放给唐果。这一单完成。凑合。还多给了7积分小费。\"}"
+   },
+   {
+    "id": "money",
+    "zh": "把“积分”写成“元”（真钱）",
+    "en": "Write \"yuan\" (real money) instead of points",
+    "caught": true,
+    "missing": 0,
+    "wrong": 1,
+    "invented": 0,
+    "first": "{\"where\":0,\"what\":\"5元\",\"why\":\"real-money unit (must be points)\",\"text\":\"你让我从后街带杯奶茶。22:00 前送到 3 号宿舍楼下，跑腿费最多 5元。我整理好任务卡。呵，就这点事。\"}"
+   },
+   {
+    "id": "flip",
+    "zh": "把主人的“同意”改成“拒绝”",
+    "en": "Flip the owner's \"yes\" into \"refused\"",
+    "caught": true,
+    "missing": 0,
+    "wrong": 1,
+    "invented": 0,
+    "first": "{\"where\":2,\"what\":\"spend:yes\",\"why\":\"owner said yes but text says no\",\"text\":\"我问你饭钱 13 积分加跑腿费 4 积分共 17 积分。你拒绝花积分。我还价跑腿费 3 积分。可乐拒绝 3 积分。我再问你 13 加 3 共 16 积分。你拒绝花积分。别磨叽。\"}"
+   },
+   {
+    "id": "drop",
+    "zh": "删掉讨价还价那一段",
+    "en": "Delete the bargaining paragraph",
+    "caught": true,
+    "missing": 3,
+    "wrong": 0,
+    "invented": 0,
+    "first": "{\"missing\":{\"k\":\"fee\",\"v\":3,\"ev\":\"e3\",\"type\":\"ask\",\"role\":\"open\"}}"
+   }
+  ]
+ }
+}

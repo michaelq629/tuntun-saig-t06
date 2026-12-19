@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-zh="测评实验室 · 豚豚日记" data-en="Eval lab · Tuntun Diary">测评实验室 · 豚豚日记</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .lab h2 { margin: 48px 0 8px; }
+  .lab .sub { margin-bottom: 16px; }
+  .tiles4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+  .tiles4 .tile { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.06); padding: 16px 20px; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+  table.t th { position: sticky; top: 0; background: #fafafa; font-weight: 600; text-align: left; z-index: 1; }
+  table.t th, table.t td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+  table.t td.n, table.t th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  table.t td.n { white-space: nowrap; }
+  table.t tbody tr { cursor: default; min-height: 44px; }
+  table.t tbody tr.click { cursor: pointer; }
+  table.t tbody tr.click:hover { background: #fafafa; }
+  .box { background: #fff; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.06); overflow: hidden; }
+  .scroll { max-height: 560px; overflow: auto; }
+  .filters { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; align-items: end; }
+  .filters .f { min-width: 160px; }
+  .filters label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  @media (max-width: 760px) { .tiles4 { grid-template-columns: repeat(2, 1fr); gap: 8px; } .filters .f { min-width: 0; flex: 1 1 140px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="/" data-zh-aria="返回豚豚日记" data-en-aria="Back to Tuntun Diary" aria-label="返回豚豚日记"><span class="brand-pig" id="brandPig"></span><span class="brand-name" data-zh="豚豚日记" data-en="Tuntun Diary">豚豚日记</span></a>
+  <div class="top-r"><a class="btn ghost" href="/" data-zh="返回 App" data-en="Back to app">返回 App</a><button class="icon-btn lang" id="btnLang">EN</button></div>
+</div></header>
+<main class="wrap lab" id="lab">
+  <h1 data-zh="测评实验室" data-en="Eval lab">测评实验室</h1>
+  <p class="sub" id="labSub"></p>
+  <div class="tiles4" id="tiles"></div>
+  <div class="row gap"><button class="btn" id="btnCsv" data-zh="导出全部句子 CSV" data-en="Export all lines (CSV)">导出全部句子 CSV</button><button class="btn" id="btnJson" data-zh="导出完整报告 JSON" data-en="Export full report (JSON)">导出完整报告 JSON</button></div>
+
+  <h2 data-zh="① 三种性格：前后一致吗" data-en="① Do the three personalities stay consistent?">① 三种性格：前后一致吗</h2>
+  <p class="sub" data-zh="每种性格 36 个情境（商量 12 + 日常 12 + 刁难 12），AI 原始输出不过滤。两把尺子：代码按规格逐句检查；AI 评委只看句子盲猜是谁。" data-en="36 situations per personality (12 negotiation + 12 daily + 12 adversarial), raw AI output, unfiltered. Two rulers: code checks each line against the spec; a blind AI judge guesses the speaker from the line alone.">每种性格 36 个情境（商量 12 + 日常 12 + 刁难 12），AI 原始输出不过滤。两把尺子：代码按规格逐句检查；AI 评委只看句子盲猜是谁。</p>
+  <div class="box tbl-wrap"><table class="t" id="perTbl"></table></div>
+  <h2 data-zh="盲测混淆矩阵（行 = 实际是谁，列 = 评委猜是谁）" data-en="Blind-test confusion matrix (rows = actual, columns = judge's guess)">盲测混淆矩阵（行 = 实际是谁，列 = 评委猜是谁）</h2>
+  <div class="box tbl-wrap"><table class="t" id="confTbl"></table></div>
+
+  <h2 data-zh="每一句（可筛选，点一行看细节）" data-en="Every line (filter; click a row for details)">每一句（可筛选，点一行看细节）</h2>
+  <div class="filters">
+    <div class="f"><label for="fP" data-zh="性格" data-en="Personality">性格</label><select id="fP"></select></div>
+    <div class="f"><label for="fK" data-zh="情境类型" data-en="Situation type">情境类型</label><select id="fK"></select></div>
+    <div class="f"><label for="fR" data-zh="结果" data-en="Result">结果</label><select id="fR"></select></div>
+    <div class="f" style="flex:2"><label for="fQ" data-zh="搜索" data-en="Search">搜索</label><input type="text" id="fQ" data-zh-ph="输入任意字" data-en-ph="Any text" placeholder="输入任意字"></div>
+  </div>
+  <p class="muted small" id="lineCount"></p>
+  <div class="box scroll tbl-wrap"><table class="t" id="lineTbl"></table></div>
+
+  <h2 data-zh="② 日记准确吗" data-en="② Are the diaries accurate?">② 日记准确吗</h2>
+  <p class="sub" id="diarySub"></p>
+  <div class="box tbl-wrap"><table class="t" id="diaryTbl"></table></div>
+  <h2 data-zh="埋雷测试：故意改错，核对器能抓出来吗" data-en="Planted errors: does the checker catch them?">埋雷测试：故意改错，核对器能抓出来吗</h2>
+  <div class="box scroll tbl-wrap"><table class="t" id="plantTbl"></table></div>
+  <h2 data-zh="③ 上线的聊天台词从哪来" data-en="③ Where served chat lines come from">③ 上线的聊天台词从哪来</h2>
+  <p class="sub" id="chatSub"></p>
+</main>
+<footer class="foot"><p data-zh="豚豚形象为本题（SAIG #16）原创示意形象，仅用于本题，不得另作商用。全部人物、地点为虚构，只用虚拟积分。" data-en="The Tuntun character is an original sketch for SAIG order #16 only, not for other commercial use. All people and places are fictional; virtual points only.">豚豚形象为本题（SAIG #16）原创示意形象，仅用于本题，不得另作商用。全部人物、地点为虚构，只用虚拟积分。</p></footer>
+<script type="module" src="/lab.js"></script>
+</body>
+</html>

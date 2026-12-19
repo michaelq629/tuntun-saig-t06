@@ -1,0 +1,25 @@
+{
+  "name": "diary-16",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SAIG #16 豚豚性格和“豚豚日记” — 三种性格、确定性谈判引擎、事件记录、逐条核对事实的日记、本地生成分享图。零运行时依赖。",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "DIARY_LLM_OFF=1 node --test tests/*.test.mjs",
+    "accept": "node tests/acceptance.mjs",
+    "eval": "nice -n 19 node scripts/eval.mjs",
+    "samples": "nice -n 19 node scripts/build-samples.mjs",
+    "warm": "nice -n 19 node scripts/warm.mjs",
+    "lint": "eslint . && node scripts/check-no-comments.mjs"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "playwright-core": "^1.57.0"
+  },
+  "license": "MIT"
+}

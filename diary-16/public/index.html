@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title data-zh="豚豚日记 · 性格与日记" data-en="Tuntun Diary · Personality & Diary">豚豚日记 · 性格与日记</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/" aria-label="豚豚日记"><span class="brand-pig" id="brandPig"></span><span class="brand-name" data-zh="豚豚日记" data-en="Tuntun Diary">豚豚日记</span></a>
+    <nav class="tabs-top" aria-label="主导航">
+      <button class="seg" data-tab="chat" data-zh="聊天" data-en="Chat">聊天</button>
+      <button class="seg" data-tab="diary" data-zh="日记" data-en="Diary">日记</button>
+      <button class="seg" data-tab="me" data-zh="我的豚豚" data-en="My Tuntun">我的豚豚</button>
+    </nav>
+    <div class="top-r">
+      <button class="btn ghost hide-phone" id="btnTour" data-zh="演示教程" data-en="Show me how">演示教程</button>
+      <button class="icon-btn show-phone" id="btnTourPhone" data-zh-aria="演示教程" data-en-aria="Show me how" aria-label="演示教程">?</button>
+      <details class="menu">
+        <summary class="icon-btn" data-zh-aria="更多页面" data-en-aria="More pages" aria-label="更多页面">⋯</summary>
+        <div class="menu-pop">
+          <a href="/lab" data-zh="测评数据：三种性格像不像" data-en="Eval data: do the personalities hold">测评数据：三种性格像不像</a>
+          <a href="#" id="menuIntro" data-zh="重看开场介绍" data-en="Replay the intro">重看开场介绍</a>
+          <a href="/guide" data-zh="一页说明" data-en="One-page guide">一页说明</a>
+          <a href="/samples/diary-1.md" target="_blank" rel="noopener" data-zh="日记原文（文字版）" data-en="Diary text versions">日记原文（文字版）</a>
+          <a href="/docs/event-log.md" target="_blank" rel="noopener" data-zh="经过记录的格式说明" data-en="How the record is stored">经过记录的格式说明</a>
+          <a href="/judge" class="menu-judge" data-zh="验收清单" data-en="Acceptance checklist">验收清单</a>
+        </div>
+      </details>
+      <button class="icon-btn lang" id="btnLang" aria-label="Switch to English">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="tab" id="tab-chat" hidden>
+    <div class="chat-screen">
+      <div class="chat-top">
+        <span class="ct-pig" id="ctPig"></span>
+        <div class="ct-who"><b id="ctName"></b><span class="muted small" id="ctMeta"></span></div>
+        <button class="btn small ghost" id="btnErrandOpts" data-zh="任务设置" data-en="Errand settings">任务设置</button>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="composer">
+        <div class="quick" id="quick"></div>
+        <form class="send-row" id="sendForm" autocomplete="off">
+          <input id="chatInput" type="text" maxlength="120" data-zh-aria="给豚豚发消息" data-en-aria="Message your Tuntun" aria-label="给豚豚发消息" data-zh-ph="跟它说点什么，或者让它帮你带饭" data-en-ph="Say something, or ask it to get you food" placeholder="跟它说点什么，或者让它帮你带饭">
+          <button class="btn pri" id="btnSend" type="submit" data-zh="发送" data-en="Send">发送</button>
+        </form>
+      </div>
+    </div>
+    <div hidden id="setupHold">
+      <div id="setup">
+        <p class="help" data-zh="它会去找同学的豚豚商量价格、时间、地点；花积分和见面都会先问你。全部人物虚构，只用虚拟积分。" data-en="It negotiates price, time and place with a classmate's Tuntun; spending and meeting always ask you first. Everyone is fictional; virtual points only.">它会去找同学的豚豚商量价格、时间、地点；花积分和见面都会先问你。全部人物虚构，只用虚拟积分。</p>
+        <h3 class="h3" data-zh="要它办什么" data-en="What should it do">要它办什么</h3>
+        <div class="errands" id="errands" role="radiogroup"></div>
+        <h3 class="h3" data-zh="对方豚豚是什么性格" data-en="The other Tuntun's personality">对方豚豚是什么性格</h3>
+        <div class="chips" id="helperPick" role="radiogroup"></div>
+        <details class="more" id="moreOpts">
+          <summary data-zh="更多选项：自己出一题" data-en="More options: make your own errand">更多选项：自己出一题</summary>
+          <div class="form" id="customForm">
+            <div class="f"><label for="cFood" data-zh="要带什么" data-en="Food">要带什么</label><select id="cFood"></select></div>
+            <div class="f"><label for="cPlace" data-zh="送到哪" data-en="Deliver to">送到哪</label><select id="cPlace"></select></div>
+            <div class="f"><label for="cTime" data-zh="几点前" data-en="By">几点前</label><input id="cTime" type="time" value="12:10" min="06:00" max="23:30"></div>
+            <div class="f"><label for="cFee" data-zh="跑腿费最多（积分）" data-en="Max fee (points)">跑腿费最多（积分）</label><input id="cFee" type="number" inputmode="numeric" min="1" max="20" value="6"><p class="help" data-zh="1–20 积分。积分是虚拟的，不是钱。" data-en="1–20 points. Points are virtual, not money.">1–20 积分。积分是虚拟的，不是钱。</p></div>
+            <button class="btn" id="btnCustom" type="button" data-zh="用我出的题" data-en="Use my errand">用我出的题</button>
+          </div>
+        </details>
+        <div class="cta-row"><button class="btn pri big" id="btnStart" type="button" data-zh="让它去办" data-en="Send it off">让它去办</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-me" hidden>
+    <div class="wrap narrow">
+      <div class="hero">
+        <div class="hero-pig" id="heroPig"></div>
+        <div>
+          <h1 id="meTitle">给你的豚豚选个性格</h1>
+          <p class="sub" data-zh="选好以后，它跟你聊天、帮你谈价、给你写日记，都是这个口吻。" data-en="It chats with you, bargains for you and writes your diary in this voice.">选好以后，它跟你聊天、帮你谈价、给你写日记，都是这个口吻。</p>
+          <div class="row gap hero-acts"><button class="btn small" id="btnRename" data-zh="改名字" data-en="Rename">改名字</button><button class="btn small ghost" id="btnReplayIntro" data-zh="重看开场介绍" data-en="Replay the intro">重看开场介绍</button></div>
+        </div>
+      </div>
+      <div class="persona-pick" id="personaPick" role="radiogroup" data-zh-aria="性格" data-en-aria="Personality" aria-label="性格"></div>
+      <div id="personaScore"></div>
+      <details class="card spec-card" id="specCard">
+        <summary><span data-zh="它的说话习惯" data-en="How it talks">它的说话习惯</span><span class="muted small" data-zh="口头禅、表情、句子长短" data-en="Catchphrases, emoji, length">口头禅、表情、句子长短</span></summary>
+        <div id="spec"></div>
+      </details>
+      <div class="cta-row"><button class="btn pri big" id="btnGoTalk" data-zh="去跟它聊天" data-en="Chat with it">去跟它聊天</button></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-diary" hidden>
+    <div class="wrap narrow">
+      <div class="diary-top">
+        <h1 data-zh="豚豚日记" data-en="Tuntun Diary">豚豚日记</h1>
+        <p class="sub" data-zh="每次跑腿结束，豚豚都会用自己的口吻把经过写下来。" data-en="After every errand, your Tuntun writes down what happened, in its own voice.">每次跑腿结束，豚豚都会用自己的口吻把经过写下来。</p>
+        <div class="chips" id="diaryPick" role="tablist" data-zh-aria="选择日记" data-en-aria="Choose a diary" aria-label="选择日记"></div>
+      </div>
+      <div id="diaryCard" class="diary-card"></div>
+      <div class="truth" id="truthLine" aria-live="polite"></div>
+      <div class="cta-row"><button class="btn pri big" id="btnShare" data-zh="分享成图片" data-en="Share as image">分享成图片</button></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav class="foot-links" data-zh-aria="页脚链接" data-en-aria="Footer links" aria-label="页脚链接">
+    <a href="/guide" data-zh="一页说明" data-en="One-page guide">一页说明</a>
+    <a href="/lab" data-zh="测评数据" data-en="Eval data">测评数据</a>
+    <a href="/judge" id="btnJudge" data-zh="验收清单" data-en="Acceptance checklist">验收清单</a>
+  </nav>
+  <p data-zh="豚豚形象为本题原创示意形象，仅用于本题，不得另作商用。全部人物、地点为虚构，只用虚拟积分，不接任何真实支付。" data-en="The Tuntun character is an original sketch made for this project only and may not be used commercially elsewhere. All people and places are fictional; virtual points only, no real payments.">豚豚形象为本题原创示意形象，仅用于本题，不得另作商用。全部人物、地点为虚构，只用虚拟积分，不接任何真实支付。</p>
+</footer>
+
+<nav class="tabbar" aria-label="底部导航">
+  <button data-tab="chat"><span class="tb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span data-zh="聊天" data-en="Chat">聊天</span></button>
+  <button data-tab="diary"><span class="tb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM6 3v18M9 8h6M9 12h6"/></svg></span><span data-zh="日记" data-en="Diary">日记</span></button>
+  <button data-tab="me"><span class="tb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M7 7 5 3.5 9 5.5M17 7l2-3.5-4 2"/></svg></span><span data-zh="我的豚豚" data-en="My Tuntun">我的豚豚</span></button>
+</nav>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

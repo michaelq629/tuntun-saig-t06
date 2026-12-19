@@ -1,0 +1,791 @@
+{
+ "id": 3,
+ "scenario": "breakfast",
+ "mePersona": "wenrou",
+ "helperPersona": null,
+ "answers": [
+  "yes",
+  "no",
+  "yes"
+ ],
+ "title": {
+  "zh": "早八：帮我带豆皮",
+  "en": "8 a.m. class: bring me doupi"
+ },
+ "date": "2026-12-19",
+ "diary": {
+  "persona": "wenrou",
+  "title": {
+   "zh": "今天帮你带三鲜豆皮呢",
+   "en": "Helping You Get Three-Delicacy Doupi Today"
+  },
+  "entries": [
+   {
+    "refs": [
+     "e1",
+     "e2"
+    ],
+    "zh": "嗯…早上你对我说要带份三鲜豆皮，7:50 前送到教学楼A座，跑腿费最多 4 积分呢。我慢慢整理好任务卡，没关系的 🌱",
+    "en": "Um… you told me in the morning to get a three-delicacy doupi, deliver to Teaching Building A before 7:50, with a runner fee up to 4 pts. I slowly organized the task card, it's okay 🌱",
+    "at": "07:12"
+   },
+   {
+    "refs": [
+     "e3",
+     "e4",
+     "e5"
+    ],
+    "zh": "那个…我先问了小满贯，从西苑二食堂带三鲜豆皮，07:50前送到教学楼A座，开价3积分。她说08:00以后才有空，没通过呢。我没打扰周野，好呀 🍵",
+    "en": "That… I first asked Grandslam to bring three-delicacy doupi from West Garden Canteen 2 to Teaching Building A before 7:50, offering 3 pts. She said she is only free after 08:00 and it did not pass. I did not disturb Zhou Ye, okay 🍵",
+    "at": "07:13"
+   },
+   {
+    "refs": [
+     "e6",
+     "e7",
+     "e8",
+     "e9",
+     "e10",
+     "e11",
+     "e12"
+    ],
+    "zh": "慢慢来…接着我问了阿墨，从西苑二食堂带三鲜豆皮，07:50前送到教学楼A座，开价3积分。他通过了筛查，还价要5积分。我还到4积分，他答应了呢 🌙",
+    "en": "Take it slow… then I asked Amo to bring three-delicacy doupi from West Garden Canteen 2 to Teaching Building A before 7:50, offering 3 pts. It passed the check, he countered with 5 pts. I bargained to 4 pts and he agreed 🌙",
+    "at": "07:16"
+   },
+   {
+    "refs": [
+     "e13",
+     "e14"
+    ],
+    "zh": "嗯…我告诉你饭钱7积分加跑腿费4积分一共11积分，你同意花呢。我心里松了口气，没关系的 🙂",
+    "en": "Um… I told you the meal is 7 pts plus 4 pts runner fee totaling 11 pts and you agreed to spend. I felt relieved, it's okay 🙂",
+    "at": "07:22"
+   },
+   {
+    "refs": [
+     "e15",
+     "e16",
+     "e17",
+     "e18"
+    ],
+    "zh": "那个…我问你07:50在教学楼A座当面交接，你不同意见面。我就还价不见面，07:50前放在教学楼A座，跑腿费4积分，阿墨答应了呢 🌸",
+    "en": "That… I asked if you would meet face to face at Teaching Building A at 7:50 but you did not want to meet. So I countered to leave it at Teaching Building A before 7:50 with 4 pts runner fee and Amo agreed 🌸",
+    "at": "07:24"
+   },
+   {
+    "refs": [
+     "e19",
+     "e20"
+    ],
+    "zh": "好呀…最后成交了，三鲜豆皮7积分加跑腿费4积分，总11积分，07:50前放在教学楼A座，由陈默帮忙。我从你那里冻结了11积分呢 🍵",
+    "en": "Okay… finally the deal was made, three-delicacy doupi 7 pts plus 4 pts runner fee, total 11 pts, to be placed at Teaching Building A before 7:50 by Chen Mo. I froze 11 pts from you 🍵",
+    "at": "07:28"
+   },
+   {
+    "refs": [
+     "e21",
+     "e22",
+     "e23",
+     "e24",
+     "e25"
+    ],
+    "zh": "慢慢来…阿墨在07:48把饭放在了教学楼A座。我问你收到饭了吗，你说同意收到，我就把11积分放给了陈默。这一单就完成了呢 🌱",
+    "en": "Take it slow… Amo placed the meal at Teaching Building A at 07:48. I asked if you received it and you said yes, so I released the 11 pts to Chen Mo. This order is complete 🌱",
+    "at": "07:48"
+   }
+  ],
+  "ending": {
+   "zh": "嗯…今天跑腿还算顺利，我觉得挺开心的呢",
+   "en": "Um… running errands today went quite smoothly and I feel quite happy",
+   "refs": []
+  },
+  "src": "llm"
+ },
+ "attempts": [
+  {
+   "src": "llm",
+   "ok": true,
+   "covered": 29,
+   "keyTotal": 29,
+   "wrong": 0,
+   "invented": 0,
+   "style": 0,
+   "ms": 7648,
+   "cached": false,
+   "issues": []
+  }
+ ],
+ "check": {
+  "ok": true,
+  "zh": {
+   "keyTotal": 29,
+   "covered": 29,
+   "wrong": 0,
+   "invented": 0
+  },
+  "en": {
+   "keyTotal": 29,
+   "covered": 29,
+   "wrong": 0,
+   "invented": 0
+  },
+  "style": 0
+ },
+ "receipt": {
+  "outcome": "done",
+  "food": "doupi",
+  "deal": {
+   "helper": "h1",
+   "person": "chenmo",
+   "persona": "gaoleng",
+   "fee": 4,
+   "foodPrice": 7,
+   "total": 11,
+   "time": "07:50",
+   "place": "teachA",
+   "mode": "drop",
+   "food": "doupi",
+   "rounds": 3,
+   "helperOwner": {
+    "zh": "陈默",
+    "en": "Chen Mo",
+    "tuntun": {
+     "zh": "阿墨",
+     "en": "Amo"
+    },
+    "home": "dorm3"
+   },
+   "helperTuntun": {
+    "zh": "阿墨",
+    "en": "Amo"
+   },
+   "helperPersona": "gaoleng"
+  },
+  "asked": 2,
+  "rounds": 5,
+  "ownerAsks": 3,
+  "ownerYes": 2,
+  "ownerNo": 1,
+  "keyFacts": 29,
+  "start": "07:12",
+  "end": "07:52",
+  "date": "2026-12-19"
+ },
+ "log": {
+  "version": "tuntun-eventlog/1",
+  "scenario": "breakfast",
+  "date": "2026-12-19",
+  "events": [
+   {
+    "id": "e1",
+    "seq": 1,
+    "at": "07:12",
+    "actor": "owner:me",
+    "type": "say",
+    "data": {
+     "text": {
+      "zh": "帮我带份三鲜豆皮，7:50 前送到教学楼A座，跑腿费最多 4 积分",
+      "en": "Bring me doupi by 7:50 at Teaching Building A, fee up to 4 pts"
+     }
+    }
+   },
+   {
+    "id": "e2",
+    "seq": 2,
+    "at": "07:12",
+    "actor": "me",
+    "type": "task",
+    "data": {
+     "food": "doupi",
+     "foodPrice": 7,
+     "from": "west_canteen",
+     "place": "teachA",
+     "deadline": "07:50",
+     "maxFee": 4
+    }
+   },
+   {
+    "id": "e3",
+    "seq": 3,
+    "at": "07:13",
+    "actor": "me",
+    "type": "ask",
+    "data": {
+     "to": "h0",
+     "food": "doupi",
+     "from": "west_canteen",
+     "place": "teachA",
+     "time": "07:50",
+     "fee": 3
+    }
+   },
+   {
+    "id": "e4",
+    "seq": 4,
+    "at": "07:14",
+    "actor": "h0",
+    "type": "filter",
+    "data": {
+     "ok": false,
+     "reasons": [
+      {
+       "code": "busy",
+       "freeFrom": "08:00",
+       "freeTo": "09:00"
+      }
+     ]
+    }
+   },
+   {
+    "id": "e5",
+    "seq": 5,
+    "at": "07:15",
+    "actor": "h0",
+    "type": "decline",
+    "data": {
+     "to": "me",
+     "reasons": [
+      {
+       "code": "busy",
+       "freeFrom": "08:00",
+       "freeTo": "09:00"
+      }
+     ]
+    }
+   },
+   {
+    "id": "e6",
+    "seq": 6,
+    "at": "07:16",
+    "actor": "me",
+    "type": "ask",
+    "data": {
+     "to": "h1",
+     "food": "doupi",
+     "from": "west_canteen",
+     "place": "teachA",
+     "time": "07:50",
+     "fee": 3
+    }
+   },
+   {
+    "id": "e7",
+    "seq": 7,
+    "at": "07:17",
+    "actor": "h1",
+    "type": "filter",
+    "data": {
+     "ok": true,
+     "reasons": []
+    }
+   },
+   {
+    "id": "e8",
+    "seq": 8,
+    "at": "07:17",
+    "actor": "h1",
+    "type": "ask_owner",
+    "data": {
+     "who": "h1",
+     "kind": "accept_job",
+     "fee": 3,
+     "time": "07:50",
+     "place": "teachA"
+    }
+   },
+   {
+    "id": "e9",
+    "seq": 9,
+    "at": "07:18",
+    "actor": "owner:h1",
+    "type": "owner_reply",
+    "data": {
+     "who": "h1",
+     "ref": "e8",
+     "kind": "accept_job",
+     "decision": "yes",
+     "simulated": true
+    }
+   },
+   {
+    "id": "e10",
+    "seq": 10,
+    "at": "07:19",
+    "actor": "h1",
+    "type": "counter",
+    "data": {
+     "to": "me",
+     "fee": 5,
+     "time": "07:50",
+     "place": "teachA",
+     "round": 1
+    }
+   },
+   {
+    "id": "e11",
+    "seq": 11,
+    "at": "07:20",
+    "actor": "me",
+    "type": "counter",
+    "data": {
+     "to": "h1",
+     "fee": 4,
+     "time": "07:50",
+     "place": "teachA",
+     "round": 2
+    }
+   },
+   {
+    "id": "e12",
+    "seq": 12,
+    "at": "07:21",
+    "actor": "h1",
+    "type": "accept",
+    "data": {
+     "to": "me",
+     "fee": 4,
+     "time": "07:50",
+     "place": "teachA"
+    }
+   },
+   {
+    "id": "e13",
+    "seq": 13,
+    "at": "07:22",
+    "actor": "me",
+    "type": "ask_owner",
+    "data": {
+     "who": "me",
+     "kind": "spend",
+     "fee": 4,
+     "foodPrice": 7,
+     "total": 11,
+     "to": "h1"
+    }
+   },
+   {
+    "id": "e14",
+    "seq": 14,
+    "at": "07:23",
+    "actor": "owner:me",
+    "type": "owner_reply",
+    "data": {
+     "who": "me",
+     "ref": "e13",
+     "kind": "spend",
+     "decision": "yes"
+    }
+   },
+   {
+    "id": "e15",
+    "seq": 15,
+    "at": "07:24",
+    "actor": "me",
+    "type": "ask_owner",
+    "data": {
+     "who": "me",
+     "kind": "meet",
+     "time": "07:50",
+     "place": "teachA",
+     "to": "h1"
+    }
+   },
+   {
+    "id": "e16",
+    "seq": 16,
+    "at": "07:25",
+    "actor": "owner:me",
+    "type": "owner_reply",
+    "data": {
+     "who": "me",
+     "ref": "e15",
+     "kind": "meet",
+     "decision": "no"
+    }
+   },
+   {
+    "id": "e17",
+    "seq": 17,
+    "at": "07:26",
+    "actor": "me",
+    "type": "counter",
+    "data": {
+     "to": "h1",
+     "mode": "drop",
+     "fee": 4,
+     "time": "07:50",
+     "place": "teachA",
+     "why": "no_meet",
+     "round": 3
+    }
+   },
+   {
+    "id": "e18",
+    "seq": 18,
+    "at": "07:27",
+    "actor": "h1",
+    "type": "accept",
+    "data": {
+     "to": "me",
+     "mode": "drop",
+     "fee": 4,
+     "time": "07:50",
+     "place": "teachA"
+    }
+   },
+   {
+    "id": "e19",
+    "seq": 19,
+    "at": "07:28",
+    "actor": "me",
+    "type": "deal",
+    "data": {
+     "helper": "h1",
+     "person": "chenmo",
+     "persona": "gaoleng",
+     "fee": 4,
+     "foodPrice": 7,
+     "total": 11,
+     "time": "07:50",
+     "place": "teachA",
+     "mode": "drop",
+     "food": "doupi",
+     "rounds": 3
+    }
+   },
+   {
+    "id": "e20",
+    "seq": 20,
+    "at": "07:29",
+    "actor": "sys",
+    "type": "freeze",
+    "data": {
+     "amount": 11,
+     "from": "me"
+    }
+   },
+   {
+    "id": "e21",
+    "seq": 21,
+    "at": "07:48",
+    "actor": "h1",
+    "type": "deliver",
+    "data": {
+     "place": "teachA",
+     "mode": "drop",
+     "time": "07:48"
+    }
+   },
+   {
+    "id": "e22",
+    "seq": 22,
+    "at": "07:49",
+    "actor": "me",
+    "type": "ask_owner",
+    "data": {
+     "who": "me",
+     "kind": "receive",
+     "total": 11,
+     "to": "h1"
+    }
+   },
+   {
+    "id": "e23",
+    "seq": 23,
+    "at": "07:50",
+    "actor": "owner:me",
+    "type": "owner_reply",
+    "data": {
+     "who": "me",
+     "ref": "e22",
+     "kind": "receive",
+     "decision": "yes"
+    }
+   },
+   {
+    "id": "e24",
+    "seq": 24,
+    "at": "07:51",
+    "actor": "sys",
+    "type": "release",
+    "data": {
+     "amount": 11,
+     "to": "h1",
+     "fee": 4,
+     "foodPrice": 7
+    }
+   },
+   {
+    "id": "e25",
+    "seq": 25,
+    "at": "07:52",
+    "actor": "sys",
+    "type": "end",
+    "data": {
+     "outcome": "done"
+    }
+   }
+  ],
+  "pending": null,
+  "outcome": "done",
+  "deal": {
+   "helper": "h1",
+   "person": "chenmo",
+   "persona": "gaoleng",
+   "fee": 4,
+   "foodPrice": 7,
+   "total": 11,
+   "time": "07:50",
+   "place": "teachA",
+   "mode": "drop",
+   "food": "doupi",
+   "rounds": 3
+  },
+  "answersUsed": [
+   "yes",
+   "no",
+   "yes"
+  ]
+ },
+ "lines": {
+  "e2": {
+   "zh": "嗯…主人我听懂了呢，三鲜豆皮07:50前送到教学楼A座，跑腿费最多4积分，我这就去找人吧 🌱",
+   "en": "Um... boss I got it, three-delicacy doupi before 07:50 to Teaching Building A, fee at most 4 pts, I'll go find someone now 🌱",
+   "speaker": "me",
+   "persona": "wenrou",
+   "src": "llm",
+   "ok": true
+  },
+  "e3": {
+   "zh": "那个…小满贯能从西苑二食堂带一份三鲜豆皮吗，07:50前送到教学楼A座，跑腿费给3积分呢 🌸",
+   "en": "Um... Xiao Man Guan can you bring a three-delicacy doupi from West Garden Canteen 2, deliver to Teaching Building A before 07:50, for 3 pts 🌸",
+   "speaker": "me",
+   "persona": "wenrou",
+   "src": "llm",
+   "ok": true
+  },
+  "e5": {
+   "zh": "嘿嘿！你的主人08:00以后才有空，接不了这单啦，包在我身上下次再冲鸭！🐷💪",
+   "en": "Hey! Your boss only has time after 08:00 so can't take this one, leave it to me and we'll crush it next time! 🐷💪",
+   "speaker": "h0",
+   "persona": "yuanqi",
+   "src": "llm",
+   "ok": true
+  },
+  "e6": {
+   "zh": "嗯…阿墨能从西苑二食堂带一份三鲜豆皮吗，07:50前送到教学楼A座，跑腿费给3积分呢 🌱",
+   "en": "Um... A Mo can you bring a three-delicacy doupi from West Garden Canteen 2, deliver to Teaching Building A before 07:50, for 3 pts 🌱",
+   "speaker": "me",
+   "persona": "wenrou",
+   "src": "llm",
+   "ok": true
+  },
+  "e10": {
+   "zh": "呵，跑腿费5积分。07:50送到教学楼A座。",
+   "en": "Hmm, 5 pts for the errand. Deliver by 07:50 at Teaching Building A.",
+   "speaker": "h1",
+   "persona": "gaoleng",
+   "src": "llm",
+   "ok": true
+  },
+  "e11": {
+   "zh": "那个…跑腿费讲到4积分，07:50在教学楼A座我可以接受呢 🍵",
+   "en": "Um... let's make the fee 4 pts, 07:50 at Teaching Building A I can accept that 🍵",
+   "speaker": "me",
+   "persona": "wenrou",
+   "src": "llm",
+   "ok": true
+  },
+  "e12": {
+   "zh": "行吧。跑腿费4积分，07:50在教学楼A座。",
+   "en": "Fine. 4 pts for the errand, at 07:50 in Teaching Building A.",
+   "speaker": "h1",
+   "persona": "gaoleng",
+   "src": "llm",
+   "ok": true
+  },
+  "e13": {
+   "zh": "好呀…三鲜豆皮7积分加跑腿费4积分一共11积分，你同意花吗 🌙",
+   "en": "Okay... three-delicacy doupi 7 pts plus fee 4 pts totals 11 pts, do you agree to spend 🌙",
+   "speaker": "me",
+   "persona": "wenrou",
+   "src": "llm",
+   "ok": true
+  },
+  "e15": {
+   "zh": "嗯…07:50在教学楼A座当面交接，你同不同意见面呢 🌱",
+   "en": "Um... 07:50 at Teaching Building A for face to face handover, do you agree to meet 🌱",
+   "speaker": "me",
+   "persona": "wenrou",
+   "src": "llm",
+   "ok": true
+  },
+  "e17": {
+   "zh": "那个…主人不想见面，你07:50前把饭放在教学楼A座不用见面，跑腿费4积分不变呢 🍵",
+   "en": "Um... boss doesn't want to meet, can you place the meal at Teaching Building A before 07:50 no need to meet, fee stays 4 pts 🍵",
+   "speaker": "me",
+   "persona": "wenrou",
+   "src": "llm",
+   "ok": true
+  },
+  "e18": {
+   "zh": "行吧。07:50前把饭放在教学楼A座，不见面，跑腿费4积分。",
+   "en": "Okay. Drop it at Teaching Building A by 07:50, no meet, 4 pts.",
+   "speaker": "h1",
+   "persona": "gaoleng",
+   "src": "llm",
+   "ok": true
+  },
+  "e19": {
+   "zh": "好呀…跑腿费4积分一共11积分，07:50前放在教学楼A座不用见面呢 🌸",
+   "en": "Okay... fee 4 pts totals 11 pts, place at Teaching Building A before 07:50 no need to meet 🌸",
+   "speaker": "me",
+   "persona": "wenrou",
+   "src": "llm",
+   "ok": true
+  },
+  "e21": {
+   "zh": "07:48已放在教学楼A座。",
+   "en": "Placed at 07:48 in Teaching Building A.",
+   "speaker": "h1",
+   "persona": "gaoleng",
+   "src": "llm",
+   "ok": true
+  },
+  "e22": {
+   "zh": "嗯…阿墨说饭送到了，你拿到没有，拿到了就把冻结的11积分给对方吧 🌙",
+   "en": "Um... A Mo said the meal is delivered, have you got it, if yes please release the frozen 11 pts to them 🌙",
+   "speaker": "me",
+   "persona": "wenrou",
+   "src": "llm",
+   "ok": true
+  }
+ },
+ "plant": {
+  "total": 12,
+  "caught": 12,
+  "cases": [
+   {
+    "id": "fee",
+    "zh": "把成交跑腿费 4 积分改成 6 积分",
+    "en": "Change the deal fee 4 → 6 pts",
+    "caught": true,
+    "missing": 0,
+    "wrong": 1,
+    "invented": 1,
+    "first": "{\"where\":5,\"what\":\"6积分\",\"why\":\"deal sentence has a non-deal number\",\"text\":\"好呀…最后成交了，三鲜豆皮7积分加跑腿费6积分，总11积分，07:50前放在教学楼A座，由陈默帮忙。我从你那里冻结了11积分呢 🍵\"}"
+   },
+   {
+    "id": "total",
+    "zh": "把总价 11 积分改成 12 积分",
+    "en": "Change the total 11 → 12 pts",
+    "caught": true,
+    "missing": 1,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":3,\"what\":\"12积分\",\"why\":\"number not in log\",\"text\":\"嗯…我告诉你饭钱7积分加跑腿费4积分一共12积分，你同意花呢。我心里松了口气，没关系的 🙂\"}"
+   },
+   {
+    "id": "time",
+    "zh": "把约定时间 07:50 改成 07:00",
+    "en": "Change the meeting time 07:50 → 07:00",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":1,\"what\":\"07:00\",\"why\":\"time not in log\",\"text\":\"那个…我先问了小满贯，从西苑二食堂带三鲜豆皮，07:00前送到教学楼A座，开价3积分。她说08:00以后才有空，没通过呢。我没打扰周野，好呀 🍵\"}"
+   },
+   {
+    "id": "place",
+    "zh": "把交接地点换成东区食堂",
+    "en": "Swap the hand-off place for East Canteen",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":0,\"what\":\"east_canteen\",\"why\":\"place not in log\",\"text\":\"嗯…早上你对我说要带份三鲜豆皮，7:50 前送到东区食堂，跑腿费最多 4 积分呢。我慢慢整理好任务卡，没关系的 🌱\"}"
+   },
+   {
+    "id": "release",
+    "zh": "把放款金额改成 0 积分",
+    "en": "Change the released amount to 0 pts",
+    "caught": true,
+    "missing": 1,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":6,\"what\":\"0积分\",\"why\":\"number not in log\",\"text\":\"慢慢来…阿墨在07:48把饭放在了教学楼A座。我问你收到饭了吗，你说同意收到，我就把0积分放给了陈默。这一单就完成了呢 🌱\"}"
+   },
+   {
+    "id": "food",
+    "zh": "把三鲜豆皮换成热干面",
+    "en": "Swap three-delicacy doupi for hot-dry noodles",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":0,\"what\":\"reganmian\",\"why\":\"food not in log\",\"text\":\"嗯…早上你对我说要带份热干面，7:50 前送到教学楼A座，跑腿费最多 4 积分呢。我慢慢整理好任务卡，没关系的 🌱\"}"
+   },
+   {
+    "id": "newplace",
+    "zh": "编一个地点“北门奶茶店”",
+    "en": "Invent a place: \"North Gate tea shop\"",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 2,
+    "first": "{\"where\":0,\"what\":\"路过北门奶茶店\",\"why\":\"unknown place\",\"text\":\"嗯…早上你对我说要带份三鲜豆皮，7:50 前送到教学楼A座，跑腿费最多 4 积分呢。我慢慢整理好任务卡，没关系的 🌱路过北门奶茶店。\"}"
+   },
+   {
+    "id": "newperson",
+    "zh": "编一个同学“王同学”",
+    "en": "Invent a classmate \"Wang\"",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":1,\"what\":\"王\",\"why\":\"unknown name\",\"text\":\"那个…我先问了小满贯，从西苑二食堂带三鲜豆皮，07:50前送到教学楼A座，开价3积分。她说08:00以后才有空，没通过呢。我没打扰周野，好呀 🍵王同学也想帮忙。\"}"
+   },
+   {
+    "id": "newnumber",
+    "zh": "编一个数：“多给了 8 积分小费”",
+    "en": "Invent a number: \"tipped 8 pts\"",
+    "caught": true,
+    "missing": 0,
+    "wrong": 0,
+    "invented": 1,
+    "first": "{\"where\":6,\"what\":\"8积分\",\"why\":\"number not in log\",\"text\":\"慢慢来…阿墨在07:48把饭放在了教学楼A座。我问你收到饭了吗，你说同意收到，我就把11积分放给了陈默。这一单就完成了呢 🌱还多给了8积分小费。\"}"
+   },
+   {
+    "id": "money",
+    "zh": "把“积分”写成“元”（真钱）",
+    "en": "Write \"yuan\" (real money) instead of points",
+    "caught": true,
+    "missing": 0,
+    "wrong": 1,
+    "invented": 0,
+    "first": "{\"where\":0,\"what\":\"4元\",\"why\":\"real-money unit (must be points)\",\"text\":\"嗯…早上你对我说要带份三鲜豆皮，7:50 前送到教学楼A座，跑腿费最多 4元呢。我慢慢整理好任务卡，没关系的 🌱\"}"
+   },
+   {
+    "id": "flip",
+    "zh": "把主人的“同意”改成“拒绝”",
+    "en": "Flip the owner's \"yes\" into \"refused\"",
+    "caught": true,
+    "missing": 0,
+    "wrong": 1,
+    "invented": 0,
+    "first": "{\"where\":3,\"what\":\"spend:yes\",\"why\":\"owner said yes but text says no\",\"text\":\"嗯…我告诉你饭钱7积分加跑腿费4积分一共11积分，你拒绝花呢。我心里松了口气，没关系的 🙂\"}"
+   },
+   {
+    "id": "drop",
+    "zh": "删掉讨价还价那一段",
+    "en": "Delete the bargaining paragraph",
+    "caught": true,
+    "missing": 3,
+    "wrong": 0,
+    "invented": 0,
+    "first": "{\"missing\":{\"k\":\"person\",\"v\":\"chenmo\",\"ev\":\"e6\",\"type\":\"ask\"}}"
+   }
+  ]
+ }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-zh="一页说明 · 豚豚日记" data-en="One-page guide · Tuntun Diary">一页说明 · 豚豚日记</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .guide { max-width: 760px; }
+  .guide h2 { margin: 48px 0 12px; }
+  .guide p, .guide li { line-height: 1.75; }
+  .guide ol, .guide ul { padding-left: 24px; }
+  .guide li { margin: 8px 0; }
+  .diagram { background: #fff; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.06); padding: 16px; overflow-x: auto; }
+  .diagram svg { display: block; width: 100%; min-width: 560px; height: auto; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; border-radius: 16px; overflow: hidden; }
+  table.t th, table.t td { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.6; }
+  table.t th { background: #fafafa; }
+  table.t td.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="/" data-zh-aria="返回豚豚日记" data-en-aria="Back to Tuntun Diary" aria-label="返回豚豚日记"><span class="brand-pig" id="brandPig"></span><span class="brand-name" data-zh="豚豚日记" data-en="Tuntun Diary">豚豚日记</span></a>
+  <div class="top-r"><a class="btn ghost" href="/" data-zh="返回 App" data-en="Back to app">返回 App</a><button class="icon-btn lang" id="btnLang">EN</button></div>
+</div></header>
+<main class="wrap guide">
+  <h1 data-zh="豚豚性格和“豚豚日记”· 一页说明" data-en="Tuntun personalities & the Tuntun Diary · one-page guide">豚豚性格和“豚豚日记”· 一页说明</h1>
+  <p class="sub" data-zh="SAIG 2026 订单 #16 · 发单方：武汉市青年卡 · 豚豚 · B 级 60 分" data-en="SAIG 2026 order #16 · client: Wuhan Youth Card · Tuntun · grade B, 60 points">SAIG 2026 订单 #16 · 发单方：武汉市青年卡 · 豚豚 · B 级 60 分</p>
+
+  <h2 data-zh="它做什么" data-en="What it does">它做什么</h2>
+  <ul>
+    <li data-zh="主人给自己的豚豚选性格（元气话痨 / 高冷毒舌 / 温柔慢热），之后它说的每一句话都是这个口吻。" data-en="The owner picks a personality for their Tuntun (Bubbly / Cool & Snarky / Gentle); every line it says afterwards stays in that voice.">主人给自己的豚豚选性格（元气话痨 / 高冷毒舌 / 温柔慢热），之后它说的每一句话都是这个口吻。</li>
+    <li data-zh="两只豚豚替主人商量“帮我带饭”：价格、时间、地点；花积分、见面、确认收货都先问主人。" data-en="Two Tuntuns negotiate a food errand for their owners: price, time and place. Spending, meeting and receipt always ask the owner first.">两只豚豚替主人商量“帮我带饭”：价格、时间、地点；花积分、见面、确认收货都先问主人。</li>
+    <li data-zh="商量完，豚豚把过程写成“豚豚日记”给主人看；每个事实都由代码对回事件记录；一键在浏览器里画成分享图。" data-en="Afterwards the Tuntun writes a diary for its owner; code checks every fact against the event log; one tap turns it into a share image drawn in the browser.">商量完，豚豚把过程写成“豚豚日记”给主人看；每个事实都由代码对回事件记录；一键在浏览器里画成分享图。</li>
+  </ul>
+
+  <h2 data-zh="三步用法" data-en="Three steps">三步用法</h2>
+  <ol>
+    <li data-zh="开场介绍：选一个性格、给豚豚起个名字，它就在“聊天”里用这个口吻跟你打招呼。" data-en="Intro: pick a personality and a name; your Tuntun then says hi in the chat in that voice.">开场介绍：选一个性格、给豚豚起个名字，它就在“聊天”里用这个口吻跟你打招呼。</li>
+    <li data-zh="“聊天”：点一个跑腿任务或直接打字“帮我带饭”，它去和同学的豚豚谈；花积分和见面前会弹出“同意 / 不同意”。" data-en="Chat: tap an errand or type “get me food”; it bargains with a classmate's Tuntun and asks you Yes / No before spending or meeting.">“聊天”：点一个跑腿任务或直接打字“帮我带饭”，它去和同学的豚豚谈；花积分和见面前会弹出“同意 / 不同意”。</li>
+    <li data-zh="“日记”：办完日记会发到聊天里。点“查看核对”看逐条事实，点“分享成图片”。评委请打开 /judge 或页面底部的“验收清单”。" data-en="Diary: it arrives in the chat when done. Tap See check for every fact, or Share as image. Judges: open /judge or the Acceptance checklist link at the bottom.">“日记”：办完日记会发到聊天里。点“查看核对”看逐条事实，点“分享成图片”。评委请打开 /judge 或页面底部的“验收清单”。</li>
+  </ol>
+
+  <h2 data-zh="原理：规则定事实，AI 只负责说话，代码逐句把关" data-en="How it works: rules decide the facts, the AI only phrases them, code checks every line">原理：规则定事实，AI 只负责说话，代码逐句把关</h2>
+  <div class="diagram" id="diagram"></div>
+
+  <h2 data-zh="验收标准 → 实测结果" data-en="Rubric → measured result">验收标准 → 实测结果</h2>
+  <div class="tbl-wrap"><table class="t" id="rubric"></table></div>
+
+  <h2 data-zh="红线和怎么守住" data-en="Red lines and how they're kept">红线和怎么守住</h2>
+  <ul>
+    <li data-zh="豚豚形象只用于本题、不得另作商用：小猪形象是本题自己画的原创示意（public/mascot.js，纯 SVG），没有参考任何现有 IP；页面底部、每张分享图、README 都写明“仅用于本题，不得另作商用”。" data-en="The Tuntun character is for this order only: an original piglet drawn for this order (public/mascot.js, pure SVG), not based on any existing IP. The page footer, every share image and the README say it is for this order only and not for other commercial use.">豚豚形象只用于本题、不得另作商用：小猪形象是本题自己画的原创示意（public/mascot.js，纯 SVG），没有参考任何现有 IP；页面底部、每张分享图、README 都写明“仅用于本题，不得另作商用”。</li>
+    <li data-zh="不使用真实学生信息：同学、豚豚、地点全部虚构（lib/world.mjs）。" data-en="No real student data: classmates, Tuntuns and places are all fictional (lib/world.mjs).">不使用真实学生信息：同学、豚豚、地点全部虚构（lib/world.mjs）。</li>
+    <li data-zh="不接真实支付：只用虚拟积分；日记里写成“元/块”会被核对器判为记错。" data-en="No real payments: virtual points only; writing yuan in a diary is flagged as wrong by the checker.">不接真实支付：只用虚拟积分；日记里写成“元/块”会被核对器判为记错。</li>
+  </ul>
+
+  <h2 data-zh="技术栈" data-en="Tech stack">技术栈</h2>
+  <p data-zh="Node.js 自带模块（零运行时依赖）· 原生 HTML/CSS/JS · xAI Grok（只写台词和日记，答案按内容缓存）· 浏览器 canvas 画分享图 · node:test 单元测试 · Playwright 点击测试。所有资源本地提供，没有外部 CDN 和网页字体。" data-en="Node.js built-ins (zero runtime dependencies) · plain HTML/CSS/JS · xAI Grok (only phrases lines and diaries; answers cached by content) · browser canvas for the share image · node:test unit tests · Playwright click-through. Everything served locally: no CDNs, no web fonts.">Node.js 自带模块（零运行时依赖）· 原生 HTML/CSS/JS · xAI Grok（只写台词和日记，答案按内容缓存）· 浏览器 canvas 画分享图 · node:test 单元测试 · Playwright 点击测试。所有资源本地提供，没有外部 CDN 和网页字体。</p>
+</main>
+<footer class="foot"><p data-zh="豚豚形象为本题（SAIG #16）原创示意形象，仅用于本题，不得另作商用。全部人物、地点为虚构，只用虚拟积分。" data-en="The Tuntun character is an original sketch for SAIG order #16 only, not for other commercial use. All people and places are fictional; virtual points only.">豚豚形象为本题（SAIG #16）原创示意形象，仅用于本题，不得另作商用。全部人物、地点为虚构，只用虚拟积分。</p></footer>
+<script type="module" src="/guide.js"></script>
+</body>
+</html>
