@@ -26,11 +26,12 @@ const T = {
     took: (s: number) => `用时 ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`,
     writtenAt: "写于 Mark印 时光胶囊",
     yourCard: "你的卡片",
-    privateOn: "🔒 仅自己可见",
-    publicOn: "🌐 已公开",
+    privateOn: "仅自己可见",
+    publicOn: "已公开",
     makePublic: "公开这封信",
     makePublicHint: "打开后，任何拿到链接或碰到这张卡的人都能看到全文。随时可以关掉。",
-    confirmPublic: "公开后，任何拿到链接或碰到卡片的人都能看到全文。确定公开吗？",
+    confirmPublic: "公开后，任何拿到链接或碰到卡片的人都能看到全文。随时可以改回仅自己可见。",
+    pubT: "公开这封信？", pubOk: "公开", nowPublic: "已公开，拿到链接的人都能读全文", nowPrivate: "已改为仅自己可见",
     nfc: "写入 NFC 卡",
     nfcSimple: "复制这个链接，用任意 NFC App 写入卡片。",
     nfcHint: "把 NFC 卡贴近手机背面，再点「写入 NFC 卡」。",
@@ -44,7 +45,8 @@ const T = {
     p2: "只有你能读。别人打开只会看到封存的封面。",
     p3: "换了手机或 30 分钟后，打开链接，输入你的开启密码。",
     del: "删除这封信",
-    confirmDel: "删除后无法恢复，卡片链接也会失效。确定删除？",
+    confirmDel: "删除后无法恢复，卡片链接也会失效。",
+    delT: "删除这封信？", delOk: "删除", gotIt: "好",
     aiArt: "AI 插画",
     art: "Mark印 插画",
     footer: "Mark印 与 数命SPU社区 · 吉尼斯时光胶囊挑战",
@@ -75,11 +77,12 @@ const T = {
     took: (s: number) => `written in ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`,
     writtenAt: "Written at the Mark印 time capsule",
     yourCard: "Your card",
-    privateOn: "🔒 Only me",
-    publicOn: "🌐 Public",
+    privateOn: "Only me",
+    publicOn: "Public",
     makePublic: "Make this letter public",
     makePublicHint: "Anyone with the link or the card can then read it. You can turn it off any time.",
-    confirmPublic: "Anyone with the link or the card will be able to read the full letter. Make it public?",
+    confirmPublic: "Anyone with the link or the card will be able to read the full letter. You can switch it back to private any time.",
+    pubT: "Make this letter public?", pubOk: "Make public", nowPublic: "Public. Anyone with the link can read it", nowPrivate: "Now only you can see it",
     nfc: "Write to NFC card",
     nfcSimple: "Copy this link to write it to a card with any NFC app.",
     nfcHint: "Hold the NFC card to the back of the phone, then tap “Write to NFC card”.",
@@ -93,7 +96,8 @@ const T = {
     p2: "Only you can read it. Others see a sealed cover.",
     p3: "On another phone, or after 30 minutes, open the link and enter your PIN.",
     del: "Delete this letter",
-    confirmDel: "This can't be undone and the card link will stop working. Delete?",
+    confirmDel: "This can't be undone and the card link will stop working.",
+    delT: "Delete this letter?", delOk: "Delete", gotIt: "OK",
     aiArt: "AI illustration",
     art: "Mark印 illustration",
     footer: "Mark印 with 数命SPU Community · Guinness time-capsule challenge",
@@ -148,7 +152,7 @@ export function page(lang: L, title: string, body: string): string {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f2eadc"><title>${esc(title)}</title>
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/mark.css?v=1219"></head><body>${body}</body></html>`;
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/mark.css?v=1219c"><script src="/ui.js?v=1219c"></script></head><body>${body}</body></html>`;
 }
 
 
@@ -176,35 +180,38 @@ export function renderCard(card: Card, o: { owner: boolean; url: string; lang: L
     <span class="switch"><input type="checkbox" id="pub" ${card.public ? "checked" : ""} aria-label="${t.makePublic}"><span></span></span></label>
   <div class="row" style="justify-content:flex-end"><button class="btn ghost small" id="del" style="color:var(--cinnabar-dk)">${t.del}</button></div>
 </section>
-<div class="toast" id="toast"></div>
 <script>
 (() => {
-  const T = ${JSON.stringify({ privateOn: t.privateOn, publicOn: t.publicOn, confirmPublic: t.confirmPublic, nfcReady: t.nfcReady, nfcDone: t.nfcDone, nfcNo: t.nfcNo, nfcFail: t.nfcFail, copied: t.copied, copyManual: t.copyManual, confirmDel: t.confirmDel, failed: t.failed })};
+  const T = ${JSON.stringify({ privateOn: t.privateOn, publicOn: t.publicOn, confirmPublic: t.confirmPublic, nfcReady: t.nfcReady, nfcDone: t.nfcDone, nfcNo: t.nfcNo, nfcFail: t.nfcFail, copied: t.copied, copyManual: t.copyManual, confirmDel: t.confirmDel, failed: t.failed, pubT: t.pubT, pubOk: t.pubOk, nowPublic: t.nowPublic, nowPrivate: t.nowPrivate, delT: t.delT, delOk: t.delOk, gotIt: t.gotIt, nfcHint: t.nfcHint })};
   const box = document.getElementById("owner"), id = box.dataset.id, url = box.dataset.url;
-  const toast = (m) => { const e = document.getElementById("toast"); e.textContent = m; e.classList.add("on"); setTimeout(() => e.classList.remove("on"), 1800); };
+  const toast = (m, bad) => UI.toast(m, bad); // shared toast/dialog: /ui.js
   const pub = document.getElementById("pub"), vis = document.getElementById("vis");
   pub.addEventListener("change", async () => {
-    if (pub.checked && !confirm(T.confirmPublic)) { pub.checked = false; return; }
+    if (pub.checked && !(await UI.dialog({ title: T.pubT, body: T.confirmPublic, ok: T.pubOk, okId: "pubOk" }))) { pub.checked = false; return; }
     pub.disabled = true;
     const r = await fetch("/c/" + id + "/visibility", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ public: pub.checked }) }).catch(() => ({ ok: false }));
     pub.disabled = false;
-    if (!r.ok) { pub.checked = !pub.checked; toast(T.failed); return; }
+    if (!r.ok) { pub.checked = !pub.checked; toast(T.failed, true); return; }
     const j = await r.json().catch(() => ({ public: pub.checked })); vis.textContent = j.public ? T.publicOn : T.privateOn; vis.classList.toggle("pub", j.public);
+    toast(j.public ? T.nowPublic : T.nowPrivate);
   });
-  document.getElementById("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(url); toast(T.copied); } catch { prompt(T.copyManual, url); } });
+  document.getElementById("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(url); toast(T.copied); } catch { UI.dialog({ title: T.copyManual, body: url, ok: T.gotIt, cancel: null, okId: "copyOk" }); } });
   // Web NFC exists only on Android Chrome over HTTPS: show the write button there, the copy-link line everywhere else
   if ("NDEFReader" in window) { document.getElementById("nfc").hidden = false; document.getElementById("nfcmsg").hidden = false; document.getElementById("nfcHow").hidden = true; }
   document.getElementById("nfc").addEventListener("click", async () => {
-    const msg = document.getElementById("nfcmsg");
-    if (!("NDEFReader" in window)) { msg.textContent = T.nfcNo; return; }
-    try { msg.textContent = T.nfcReady; await new NDEFReader().write({ records: [{ recordType: "url", data: url }] }); msg.textContent = T.nfcDone; fetch("/c/" + id + "/nfc", { method: "POST" }).catch(() => {}); } catch (e) { msg.textContent = T.nfcFail; console.warn(e); }
+    const msg = document.getElementById("nfcmsg"), btn = document.getElementById("nfc");
+    if (!("NDEFReader" in window)) { toast(T.nfcNo, true); return; }
+    // while waiting for the card the hint under the button says what to do; the result is a toast
+    UI.busy(btn, true); msg.textContent = T.nfcReady;
+    try { await new NDEFReader().write({ records: [{ recordType: "url", data: url }] }); toast(T.nfcDone); fetch("/c/" + id + "/nfc", { method: "POST" }).catch(() => {}); } catch (e) { toast(T.nfcFail, true); console.warn(e); }
+    UI.busy(btn, false); msg.textContent = T.nfcHint;
   });
   let deleting = false;
   document.getElementById("del").addEventListener("click", async () => {
-    if (deleting || !confirm(T.confirmDel)) return;
-    deleting = true;
+    if (deleting || !(await UI.dialog({ title: T.delT, body: T.confirmDel, ok: T.delOk, danger: true, okId: "delOk" }))) return;
+    deleting = true; const btn = document.getElementById("del"); UI.busy(btn, true);
     const r = await fetch("/c/" + id + "/delete", { method: "POST" }).catch(() => ({ ok: false }));
-    if (r.ok) location.replace("/?deleted=1&lang=${lang}"); else { deleting = false; toast(T.failed); }
+    if (r.ok) location.replace("/?deleted=1&lang=${lang}"); else { deleting = false; UI.busy(btn, false); toast(T.failed, true); }
   });
 })();
 </script>`
@@ -225,7 +232,7 @@ ${owner}
 </div>
 ${footer(lang)}
 </main>
-<script src="/tour.js?v=1219"></script>
+<script src="/tour.js?v=1219c"></script>
 <script>
 (() => {
   let s = null;

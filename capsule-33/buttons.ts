@@ -14,28 +14,28 @@ const other = (l: L): L => (l === "zh" ? "en" : "zh");
 // What each control must visibly produce, per language (hardcoded on purpose: the page's own dictionary is what's under test).
 const X = {
   zh: {
-    h1: "不知道给十年后的自己写什么？", switchTo: "EN", early: "差不多了，直接写信", turnErr: "网络有点慢，没收到回复。", retry: "重试",
+    h1: "写一封给", switchTo: "EN", early: "差不多了，直接写信", turnErr: "网络有点慢，没收到回复。", retry: "重试",
     q2: "现在让你在意", inputPh: "用你自己的话写…", edit: "✎ 修改", done: "✓ 改好了", aiTag: "AI 插画 · 来自你的故事", artTag: "Mark印 插画",
     meter: "原话占", draftErr: "网络有点慢，信还没写好。", expired: "草稿已过期，请重新开始", saveFail: "保存失败，请检查网络后重试",
-    yourCard: "你的卡片", privateOn: "🔒 仅自己可见", publicOn: "🌐 已公开", confirmPublic: "公开后，任何拿到链接", nfcDone: "已写入 NFC 卡 ✓",
+    yourCard: "你的卡片", privateOn: "仅自己可见", publicOn: "已公开", confirmPublic: "公开后，任何拿到链接", nfcDone: "已写入 NFC 卡 ✓",
     nfcNo: "此浏览器不支持网页写入 NFC", nfcFail: "写入失败", copied: "已复制", sealed: "这封信已封存", wrongPin: "密码不对，再试一次。",
     lockedOut: "错误次数太多", confirmDel: "删除后无法恢复", deleted: "这封信已删除", gone: "这张卡片不存在，或已被主人删除。", noPage: "找不到这个页面。",
     writeOwn: "写一封自己的信 →", aiArt: "AI 插画", art: "Mark印 插画", sendAria: "发送",
-    nfcSimple: "复制这个链接，用任意 NFC App 写入卡片。", skip: "跳过", nudge: "能说一个具体的画面吗", thin: ["还好", "不知道"], netDrop: "连接断了，信还在", draftGone: "这份草稿已失效", restart: "重新开始", ready: "你的卡片做好了", returning: "已经写过？",
+    nfcSimple: "复制这个链接，用任意 NFC App 写入卡片。", skip: "跳过", nudge: "能说一个具体的画面吗", thin: ["还好", "不知道"], netDrop: "信还在，没有丢", replaceT: "换一版？", draftGone: "这份草稿已失效", restart: "重新开始", ready: "你的卡片做好了", returning: "已经写过？",
     chGet: "你会得到：一封用你原话写成的信", writeIt: "写我的信", picNoneHint: "不生成任何 AI 图", toneHintPlain: "像日记", lenHintShort: "约 100–150 字",
     tour0: "欢迎！", tour1: "第 1 步", tourStep6: "6 / 6", tourBtn: "演示教程", adminLogin: "主办方登录", adminTitle: "活动后台", adminWrong: "PIN 不对。",
     numsTitle: "这些数字是什么意思？", sopH1: "活动执行 SOP", sopLink: "活动执行 SOP",
     answers: ["今天在武汉光谷的黑客松现场，楼下的热干面已经凉了。", "最放不下的是我妈，她一直说想去新疆看雪。", "想问十年后的我：你带她去新疆了吗？还会熬夜写代码吗？", "别再说等忙完这阵了。"],
   },
   en: {
-    h1: "Not sure what to write to yourself in ten years?", switchTo: "中文", early: "That's enough, write my letter", turnErr: "The network is slow, no reply yet.", retry: "Retry",
+    h1: "Write a letter", switchTo: "中文", early: "That's enough, write my letter", turnErr: "The network is slow, no reply yet.", retry: "Retry",
     q2: "What matters to you right now", inputPh: "In your own words…", edit: "✎ Edit", done: "✓ Done", aiTag: "AI illustration · from your story", artTag: "Mark印 illustration",
     meter: "your words", draftErr: "The network is slow, the letter isn't ready yet.", expired: "Draft expired, please start again", saveFail: "Couldn't save. Check the network and try again.",
-    yourCard: "Your card", privateOn: "🔒 Only me", publicOn: "🌐 Public", confirmPublic: "Anyone with the link or the card", nfcDone: "Written to the NFC card ✓",
+    yourCard: "Your card", privateOn: "Only me", publicOn: "Public", confirmPublic: "Anyone with the link or the card", nfcDone: "Written to the NFC card ✓",
     nfcNo: "This browser can't write NFC", nfcFail: "Couldn't write.", copied: "Copied", sealed: "This letter is sealed", wrongPin: "Wrong PIN, try again.",
     lockedOut: "Too many tries", confirmDel: "This can't be undone", deleted: "The letter was deleted", gone: "This card doesn't exist, or its owner deleted it.", noPage: "This page doesn't exist.",
     writeOwn: "Write your own letter →", aiArt: "AI illustration", art: "Mark印 illustration", sendAria: "Send",
-    nfcSimple: "Copy this link to write it to a card with any NFC app.", skip: "Skip", nudge: "Can you give me one concrete moment", thin: ["fine", "idk"], netDrop: "Connection dropped. Your letter is still here.", draftGone: "This draft is no longer valid", restart: "Start over", ready: "Your card is ready", returning: "Already wrote one?",
+    nfcSimple: "Copy this link to write it to a card with any NFC app.", skip: "Skip", nudge: "Can you give me one concrete moment", thin: ["fine", "idk"], netDrop: "Your letter is still here.", replaceT: "Write another version?", draftGone: "This draft is no longer valid", restart: "Start over", ready: "Your card is ready", returning: "Already wrote one?",
     chGet: "You'll get a letter in your own words", writeIt: "Write my letter", picNoneHint: "No AI picture is made", toneHintPlain: "Like a diary", lenHintShort: "About 70–120 words",
     tour0: "Welcome!", tour1: "Step 1", tourStep6: "6 / 6", tourBtn: "Show me how", adminLogin: "Organiser sign-in", adminTitle: "Organiser dashboard", adminWrong: "Wrong PIN.",
     numsTitle: "What do these numbers mean?", sopH1: "Event SOP", sopLink: "Event SOP",
@@ -81,14 +81,13 @@ async function hidden(p: Page, sel: string, timeout = T) {
 async function toast(p: Page, text: string) {
   return waitText(p, "#toast.on", text);
 }
-function nextDialog(p: Page, accept: boolean): Promise<string> {
-  return new Promise((ok) =>
-    p.once("dialog", async (d) => {
-      const m = d.message();
-      accept ? await d.accept() : await d.dismiss();
-      ok(m);
-    }),
-  );
+/** The in-page confirm dialog (/ui.js): wait for it, read it, press the main button or Cancel. */
+async function nextDialog(p: Page, accept: boolean): Promise<string> {
+  await p.locator("#dlgBack").waitFor({ state: "visible", timeout: T });
+  const m = (await p.textContent("#dlg")) ?? "";
+  await p.click(accept ? "#dlgActs button.red" : "#dlgNo");
+  await p.locator("#dlgBack").waitFor({ state: "hidden", timeout: T });
+  return m;
 }
 
 /** Rule 8: every visible string (text, placeholders, aria-labels) must be in the page's language. User content is skipped. */
@@ -400,7 +399,9 @@ for (const lang of ["zh", "en"] as L[]) {
       await new Promise((ok) => setTimeout(ok, 900));
       await r.continue();
     });
+    const d = nextDialog(p, true); // hand edits would be lost: confirm first
     await p.click("#redo");
+    assert((await d).includes(x.replaceT), "no replace-edits dialog");
     await visible(p, "#drafting");
     await visible(p, "#draftView", 10_000);
     await p.unroute("**/api/draft");
@@ -440,22 +441,24 @@ for (const lang of ["zh", "en"] as L[]) {
     assert(await p.isEnabled("#save"), "still disabled with PIN + tick");
     return "disabled → disabled → disabled → enabled";
   });
-  await step("seal button when the draft is gone → banner with a start-over button", async () => {
+  await step("seal button when the draft is gone → dialog with a start-over button", async () => {
     await p.route("**/api/save", (r) => r.fulfill({ status: 410, contentType: "application/json", body: '{"error":"draft_expired"}' }));
     await p.click("#save");
-    await visible(p, "#draftGone");
-    await waitText(p, "#draftGone", x.draftGone);
+    await visible(p, "#dlgBack");
+    await waitText(p, "#dlg", x.draftGone);
     await waitText(p, "#restart", x.restart);
+    await p.keyboard.press("Escape");
+    await hidden(p, "#dlgBack");
     await p.unroute("**/api/save");
     return `${x.draftGone} + [${x.restart}]`;
   });
-  await step("seal button while the connection is down → keep-the-letter retry banner", async () => {
+  await step("seal button while the connection is down → keep-the-letter retry dialog", async () => {
     await p.route("**/api/save", (r) => r.abort());
     await p.waitForFunction(() => !(document.querySelector("#save") as HTMLButtonElement).disabled);
     const letter = await p.textContent("#dLetter");
     await p.click("#save");
-    await visible(p, "#saveRetry");
-    await waitText(p, "#saveRetry", x.netDrop);
+    await visible(p, "#dlgBack");
+    await waitText(p, "#dlg", x.netDrop);
     assert((await p.textContent("#dLetter")) === letter, "letter changed");
     await p.unroute("**/api/save");
     return x.netDrop;
@@ -531,7 +534,7 @@ for (const lang of ["zh", "en"] as L[]) {
   });
   await step("write-to-NFC button (Web NFC phone)", async () => {
     await p.click("#nfc");
-    await waitText(p, "#nfcmsg", x.nfcDone);
+    await toast(p, x.nfcDone);
     const rec = await p.evaluate("window.__nfc.records[0]");
     assert((rec as any).recordType === "url" && (rec as any).data === cardUrl.split("?")[0], `wrote ${JSON.stringify(rec)}`);
     return `${x.nfcDone} url record = card link`;
@@ -539,7 +542,7 @@ for (const lang of ["zh", "en"] as L[]) {
   await step("write-to-NFC button when the tag write fails", async () => {
     await p.evaluate("window.__nfcFail = true");
     await p.click("#nfc");
-    return waitText(p, "#nfcmsg", x.nfcFail);
+    return toast(p, x.nfcFail);
   });
   await step("owner on a phone without Web NFC (iPhone/desktop): no write button, one line + copy", async () => {
     const { page: w } = await newPhone(lang, { clipboard: true });
@@ -734,7 +737,7 @@ for (const lang of ["zh", "en"] as L[]) {
     await r.fill("#pin", "2468");
     await r.check("#agree");
     await r.click("#save");
-    await visible(r, "#draftGone");
+    await visible(r, "#dlgBack");
     await r.click("#restart");
     await waitText(r, "h1", x.h1);
     await r.waitForTimeout(300);

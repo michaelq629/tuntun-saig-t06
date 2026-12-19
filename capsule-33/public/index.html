@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Mark印 · 时光胶囊</title>
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/mark.css?v=1219">
+<link rel="stylesheet" href="/mark.css?v=1219c">
 <style>
   header.bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; margin: 0 -16px; background: #f2eadcee; backdrop-filter: blur(8px); }
   .bar .right { display: flex; gap: 8px; align-items: center; }
@@ -93,6 +93,62 @@
   .stampfx { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: #f2eadccc; backdrop-filter: blur(3px); }
   .stampfx .seal { animation: slam .7s cubic-bezier(.2, .9, .3, 1.3) both; }
   @keyframes slam { from { transform: scale(2.4) rotate(-14deg); opacity: 0 } to { transform: scale(1) rotate(-6deg); opacity: 1 } }
+
+
+  /* shared tokens carried into the letter flow */
+  .timer { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 500; }
+  .msg { animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  .chips button, .skip, .lang, #s-draft .btn, #writeIt, #sendBtn { transition: transform .14s cubic-bezier(.22, 1, .36, 1), background .14s, box-shadow .14s; }
+  .chips button:active, .lang:active { transform: scale(.97); }
+  .chips button:focus-visible, .skip:focus-visible, .lang:focus-visible, .btn:focus-visible, .field:focus-visible, details summary:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 2px; }
+  @media (hover: hover) { .chips button:hover { box-shadow: inset 0 0 0 1px var(--ink-2); color: var(--ink); } .btn.red:hover { background: var(--cinnabar-dk); } }
+  /* ---- landing (intro only) ---- */
+  .land { --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; --ease: cubic-bezier(.22, 1, .36, 1); padding-top: 32px; }
+  .land .hero { display: flex; flex-direction: column; gap: 48px; }
+  .land .eyebrow { font: 12px/1.5 var(--mono); letter-spacing: .02em; color: var(--muted); margin: 0 0 16px; }
+  .land h1 { font-family: var(--serif); font-weight: 700; font-size: 36px; line-height: 1.2; letter-spacing: 0; margin: 0 0 16px; text-wrap: balance; }
+  .land .lead { font-size: 17px; line-height: 1.7; color: var(--ink-2); margin: 0 0 32px; max-width: 26em; }
+  .land .go { display: grid; gap: 8px; max-width: 400px; }
+  .land .lbl { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .land .go .btn { margin-top: 8px; transition: transform .14s var(--ease), background .14s; }
+  @media (hover: hover) { .land .go .btn:hover { background: var(--cinnabar-dk); } }
+  .land .btn:focus-visible, .land a:focus-visible, .land .field:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 2px; }
+  .land .meta { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 4px 0 0; text-align: center; }
+  /* the finished object: a letter sheet with the sealed card laid on top */
+  .hero-art { position: relative; padding: 0 0 72px; max-width: 460px; width: 100%; margin: 0 auto; }
+  .sheet { position: relative; background: var(--paper-2); border-radius: 6px; padding: 28px 24px calc(59% - 40px) 32px; transform: rotate(-2deg); box-shadow: 0 1px 0 #fff inset, 0 12px 32px -18px #5b4a3388, 0 1px 3px #5b4a3322;
+    background-image: linear-gradient(90deg, transparent 13px, #b8322a2e 13px 14px, transparent 14px, transparent 17px, #b8322a1f 17px 18px, transparent 18px);
+    font-family: var(--kai); font-size: 16px; line-height: 1.9; color: #26211b; animation: sheet .7s var(--ease) .1s both; }
+  .sheet p { margin: 0 0 8px; }
+  .sheet .sheet-to { font-weight: 600; }
+  .sheet .seal { position: absolute; right: 20px; top: 20px; transform: rotate(-8deg); opacity: .85; }
+  .hero-art .face { position: absolute; left: 8%; right: -2%; bottom: 0; transform: rotate(3deg); transition: transform .4s var(--ease); animation: card .7s var(--ease) both; }
+  @media (hover: hover) { .hero-art:hover .face { transform: rotate(1deg) translateY(12px); } }
+  @keyframes card { from { opacity: 0; transform: rotate(3deg) translateY(16px); } }
+  @keyframes sheet { from { opacity: 0; transform: rotate(-2deg) translateY(-8px); } }
+  .land .rise { animation: rise .5s var(--ease) both; }
+  .land .rise:nth-child(2) { animation-delay: .05s; } .land .rise:nth-child(3) { animation-delay: .1s; } .land .rise:nth-child(4) { animation-delay: .15s; }
+  /* sections: plain rows, mono numerals */
+  .land .band { margin-top: 80px; }
+  .land h2 { font-family: var(--serif); font-weight: 700; font-size: 24px; line-height: 1.3; margin: 0 0 24px; }
+  .land .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .land .rows li { display: grid; grid-template-columns: 40px 1fr; gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .land .rows .n { font: 12px/1.9 var(--mono); color: var(--cinnabar); grid-row: span 2; }
+  .land .rows b { font-weight: 600; }
+  .land .rows span:not(.n) { color: var(--ink-2); font-size: 15px; line-height: 1.7; }
+  .land .landfoot { margin-top: 80px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .land .landfoot .hint { margin: 0 0 8px; }
+  .land .sitefoot { justify-content: flex-start; margin: 0; align-items: center; }
+  .land .sitefoot .mark { font: 12px/1.5 var(--mono); color: var(--muted); margin-right: auto; }
+  @media (min-width: 960px) {
+    .land { padding-top: 64px; }
+    .land .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; min-height: 600px; }
+    .land h1 { font-size: 52px; line-height: 1.15; }
+    .land .band { margin-top: 128px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 0 64px; align-items: start; }
+    .land .band > h2 { font-size: 32px; margin: 0; position: sticky; top: 96px; }
+    .land .landfoot { margin-top: 128px; }
+    .sheet { font-size: 17px; padding: 32px 32px calc(59% - 40px) 40px; }
+  }
 </style>
 </head>
 <body>
@@ -102,28 +158,52 @@
     <div class="right"><span class="timer" id="timer" hidden>0:00</span><button class="lang" id="lang" data-aria="switchLang">EN</button></div>
   </header>
 
-  <!-- 1. intro -->
-  <section id="s-intro" class="stack cols">
-    <div class="col-a">
-    <div class="face" style="margin-top:8px">
-      <div class="top"><div><div class="kicker">Time Capsule · 时光胶囊</div><div class="mk">Mark印</div></div><img src="/favicon.svg" width="44" height="44" alt=""></div>
-      <div class="title" id="introTitle"></div>
-      <div class="foot"><div><span data-t="sealed"></span> <b id="today"></b><br><span data-t="opens"></span> <b id="openday"></b></div><div>⌁ NFC</div></div>
+  <!-- 1. intro (landing) -->
+  <section id="s-intro" class="land">
+    <div class="hero">
+      <div class="hero-text">
+        <p class="eyebrow rise" data-t="eyebrow"></p>
+        <h1 class="rise" data-t="h1"></h1>
+        <p class="lead rise" data-t="lead"></p>
+        <div class="go rise">
+          <label class="lbl" for="name" data-t="nameLbl"></label>
+          <input class="field" id="name" maxlength="24" autocomplete="nickname" data-ph="namePh">
+          <button class="btn red block" id="start" data-t="start"></button>
+          <p class="meta" data-t="meta"></p>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sheet"><p class="sheet-to" data-t="exTo"></p><p data-t="ex1"></p><p data-t="ex2"></p><img class="seal" src="/favicon.svg" width="48" height="48" alt=""></div>
+        <div class="face">
+          <div class="top"><div><div class="kicker">Time Capsule · 时光胶囊</div><div class="mk">Mark印</div></div><img src="/favicon.svg" width="44" height="44" alt=""></div>
+          <div class="title" id="introTitle"></div>
+          <div class="foot"><div><span data-t="sealed"></span> <b id="today"></b><br><span data-t="opens"></span> <b id="openday"></b></div><div>NFC</div></div>
+        </div>
+      </div>
     </div>
-    </div>
-    <div class="col-b stack">
-    <h1 data-t="h1"></h1>
-    <p class="lead" data-t="lead"></p>
-    <ul class="feats">
-      <li><i>⏱</i><span data-t="f1"></span></li>
-      <li><i>🖼</i><span data-t="f2"></span></li>
-      <li><i>🔒</i><span data-t="f3"></span></li>
-    </ul>
-    <input class="field" id="name" maxlength="24" autocomplete="nickname" data-ph="namePh">
-    <button class="btn red block" id="start" data-t="start"></button>
-    <p class="hint" id="returning" style="text-align:center;margin:0" data-t="returning"></p>
-    <p class="sitefoot"><a href="/admin" id="organiserLink" data-t="organiser"></a><a href="/sop" id="sopLink" data-t="sop"></a></p>
-    </div>
+
+    <section class="band">
+      <h2 data-t="howH"></h2>
+      <ol class="rows">
+        <li><span class="n">01</span><b data-t="s1"></b><span data-t="s1d"></span></li>
+        <li><span class="n">02</span><b data-t="s2"></b><span data-t="s2d"></span></li>
+        <li><span class="n">03</span><b data-t="s3"></b><span data-t="s3d"></span></li>
+      </ol>
+    </section>
+
+    <section class="band promise">
+      <h2 data-t="privH"></h2>
+      <ol class="rows">
+        <li><span class="n">01</span><b data-t="p1"></b><span data-t="p1d"></span></li>
+        <li><span class="n">02</span><b data-t="p2"></b><span data-t="p2d"></span></li>
+        <li><span class="n">03</span><b data-t="p3"></b><span data-t="p3d"></span></li>
+      </ol>
+    </section>
+
+    <footer class="landfoot">
+      <p class="hint" id="returning" data-t="returning"></p>
+      <p class="sitefoot"><span class="mark">Mark印 · 时光胶囊</span><a href="/admin" id="organiserLink" data-t="organiser"></a><a href="/sop" id="sopLink" data-t="sop"></a></p>
+    </footer>
   </section>
 
   <!-- 2. chat -->
@@ -198,17 +278,20 @@
         <input class="field pin" id="pin" placeholder="••••" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="new-password">
         <label class="check"><input type="checkbox" id="agree"><span data-t="agree"></span></label>
         <button class="btn red block" id="save" disabled data-t="save"></button>
-        <div id="draftGone" hidden role="alert" class="stack" style="background:#b8322a14;border-radius:12px;padding:12px"><span data-t="draftGone"></span><button class="btn small" id="restart" data-t="restart"></button></div>
-        <div id="saveRetry" hidden role="alert" class="stack" style="background:#b8322a14;border-radius:12px;padding:12px"><span data-t="netDrop"></span><button class="btn small" id="saveRetryBtn" data-t="retrySave"></button></div>
         <p class="hint" style="margin:0" data-t="noSave"></p>
       </section>
       </div>
     </div>
   </section>
 </main>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="dlg-back" id="dlgBack" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP"><h2 id="dlgT"></h2><p id="dlgP"></p><div class="acts" id="dlgActs"></div></div></div>
+<script src="/ui.js?v=1219c"></script>
 
 <script>
+// pages always open at the top (Back/refresh included)
+if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+addEventListener("pageshow", () => { if (!$("s-intro").hidden) window.scrollTo(0, 0); });
 const YEAR = new Date().getFullYear(), OPEN = YEAR + 10;
 const fmt = (d) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
 const today = new Date(), openDay = new Date(today); openDay.setFullYear(OPEN);
@@ -217,10 +300,21 @@ const I18N = {
   zh: {
     kicker: "时光胶囊", sealed: "封存", opens: "开启",
     introTitle: `写给 ${OPEN} 年的我`,
-    h1: "不知道给十年后的自己写什么？",
-    lead: "回答 4 个小问题，Mark印 用你自己的话，帮你写好这封信。",
+    eyebrow: `Mark印 时光胶囊 · ${YEAR} 封存，${OPEN} 开启`,
+    h1: `写一封给 ${OPEN} 年<br>自己的信`,
+    lead: "回答 4 个小问题，Mark印 用你自己的话写好这封信，封进一张卡片。",
+    nameLbl: "怎么称呼你", meta: "约 3 分钟 · 4 个问题 · 只有你能看",
+    exTo: `致${OPEN}年的我：`, ex1: "你带她去新疆了吗？", ex2: "此刻我在武汉光谷的黑客松现场，写了一晚上代码，楼下的热干面已经凉了。",
+    howH: "三步，写好一封信",
+    s1: "回答 4 个小问题", s1d: "像聊天一样，不想答的可以跳过。",
+    s2: "读你的信", s2d: "全用你自己的话写成。语气、长短、配图都可以换。",
+    s3: "设密码，盖印封存", s3d: "存进卡片链接或 NFC 卡，十年后凭密码打开。",
+    privH: "这封信，<br>只有你能看。",
+    p1: "凭密码打开", p1d: "4 到 8 位数字，别人只看得到封面。",
+    p2: "你确认后才保存", p2d: "默认不公开，公开与否由你决定。",
+    p3: "主办方看不到内容", p3d: "后台只有人数和用时，没有信、名字和密码。",
     f1: "<b>约 3 分钟</b>，像聊天一样", f2: "<b>配一幅画</b>：AI 画一张，或用 Mark印 插画，由你选", f3: "<b>只有你能看</b>，你确认后才会保存",
-    namePh: "怎么称呼你？（可不填）", start: "开始写信",
+    namePh: "名字或昵称，可不填", start: "开始写信",
     inputPh: "用你自己的话写…", early: "差不多了，直接写信",
     chips: [["今天我在", "此刻我正在", "刚刚发生了一件小事："], ["我在意的是", "放不下的人是", "这阵子一直在烦恼"], ["想问你：", "希望你还保留着", "你后来……了吗？"], ["别忘了", "记得", "我想对你说："]],
     drafting: "正在写你的信…", draftingHint: "通常 20–45 秒",
@@ -246,7 +340,7 @@ const I18N = {
     ],
     tourStart: "开始演示",
     skip: "跳过", useButtons: "进度已保存，请用页面上的按钮继续。", draftGone: "这份草稿已失效（可能已在另一个页面封存，或超过了 2 小时）。", restart: "重新开始",
-    netDrop: "连接断了，信还在，没有丢。网络恢复后点下面重试。", retrySave: "重试封存",
+    netDrop: "信还在，没有丢。网络恢复后点「重试封存」。", retrySave: "重试封存",
     aiTagLoading: "AI 正在作画…", aiTag: "AI 插画 · 来自你的故事", artTag: "Mark印 插画",
     useAi: "使用 AI 插画（不勾选则用 Mark印 插画）",
     legendU: "红线", legend: "是你的原话", meter: (p) => `原话占 ${p}%`,
@@ -259,14 +353,27 @@ const I18N = {
     send: "发送", switchLang: "切换到英文", docTitle: "Mark印 · 时光胶囊",
     saveErr: { pin_invalid: "密码需为 4–8 位数字", confirm_required: "请先勾选确认", draft_expired: "草稿已过期，请重新开始", letter_empty: "信是空的，先写几句吧" },
     saveFail: "保存失败，请检查网络后重试",
+    replaceT: "换一版？", replaceP: "你手动改过的内容会被新的一版替换，不能撤回。", replaceOk: "换一版",
+    draftGoneT: "草稿已失效", netDropT: "连接断了",
   },
   en: {
     kicker: "Time capsule", sealed: "Sealed", opens: "Opens",
     introTitle: `To me in ${OPEN}`,
-    h1: "Not sure what to write to yourself in ten years?",
-    lead: "Answer 4 small questions. Mark印 turns your own words into the letter.",
+    eyebrow: `Mark印 Time Capsule · sealed ${YEAR}, opens ${OPEN}`,
+    h1: `Write a letter<br>to yourself in ${OPEN}`,
+    lead: "Answer 4 small questions. Mark印 writes the letter in your own words and seals it in a card.",
+    nameLbl: "What should we call you", meta: "About 3 minutes · 4 questions · only you can read it",
+    exTo: `Dear me in ${OPEN},`, ex1: "This letter is about a promise to Lily, and not waiting to keep it.", ex2: "Tonight I'm in a co-working space in Wuhan, fixing a bug at 2am while my third coffee goes cold.",
+    howH: "Three steps to your letter",
+    s1: "Answer 4 small questions", s1d: "Like a chat. Skip any you'd rather not answer.",
+    s2: "Read your letter", s2d: "Written in your own words. Change the tone, length or picture.",
+    s3: "Set a PIN and seal it", s3d: "Keep it as a card link or NFC card. Open it with your PIN in ten years.",
+    privH: "Only you can<br>read this letter.",
+    p1: "Opens with your PIN", p1d: "4 to 8 digits. Everyone else sees only the cover.",
+    p2: "Saved only when you confirm", p2d: "Private by default. You decide if it goes public.",
+    p3: "Organisers can't read it", p3d: "The dashboard shows counts and timings only. No letters, names or PINs.",
     f1: "<b>About 3 minutes</b>, like a chat", f2: "<b>One picture</b>: AI-drawn or the Mark印 illustration, your choice", f3: "<b>Only you can read it</b>, saved only when you confirm",
-    namePh: "What should we call you? (optional)", start: "Start my letter",
+    namePh: "Name or nickname, optional", start: "Start my letter",
     inputPh: "In your own words…", early: "That's enough, write my letter",
     chips: [["Today I'm in", "Right now I'm", "A small thing just happened:"], ["What matters most is", "The person I think about is", "Lately I keep worrying about"], ["I want to ask you:", "I hope you still have", "Did you ever…?"], ["Don't forget", "Remember", "I want to tell you:"]],
     drafting: "Writing your letter…", draftingHint: "Usually 20–45 seconds",
@@ -292,7 +399,7 @@ const I18N = {
     ],
     tourStart: "Start the demo",
     skip: "Skip", useButtons: "Your progress is saved. Use the buttons on the page to continue.", draftGone: "This draft is no longer valid (sealed in another tab, or older than 2 hours).", restart: "Start over",
-    netDrop: "Connection dropped. Your letter is still here. Tap below to retry once the network is back.", retrySave: "Retry sealing",
+    netDrop: "Your letter is still here. Tap “Retry sealing” once the network is back.", retrySave: "Retry sealing",
     aiTagLoading: "AI is painting…", aiTag: "AI illustration · from your story", artTag: "Mark印 illustration",
     useAi: "Use the AI illustration (unticked: Mark印 illustration)",
     legendU: "Underlined", legend: "= your exact words", meter: (p) => `${p}% your words`,
@@ -305,6 +412,8 @@ const I18N = {
     send: "Send", switchLang: "Switch to Chinese", docTitle: "Mark印 · Time capsule",
     saveErr: { pin_invalid: "PIN must be 4–8 digits", confirm_required: "Please tick the confirmation first", draft_expired: "Draft expired, please start again", letter_empty: "The letter is empty, write a few lines first" },
     saveFail: "Couldn't save. Check the network and try again.",
+    replaceT: "Write another version?", replaceP: "Your hand edits will be replaced by the new version. This can't be undone.", replaceOk: "Write another",
+    draftGoneT: "Draft expired", netDropT: "Connection dropped",
   },
 };
 let lang = "zh";
@@ -336,7 +445,9 @@ document.querySelectorAll(".openday").forEach((e) => (e.textContent = fmt(openDa
 $("lang").onclick = () => { lang = lang === "zh" ? "en" : "zh"; applyLang(); };
 let draft = null, editing = false, aiOk = false; // declared before the first applyLang()
 
-const toast = (m) => { const e = $("toast"); e.textContent = m; e.classList.add("on"); setTimeout(() => e.classList.remove("on"), 2000); };
+
+// toast / dialog / busy button come from /ui.js (one component for every page)
+const toast = (m, bad) => UI.toast(m, bad);
 if (params.get("deleted")) setTimeout(() => toast(t("deleted")), 300);
 
 // ---- timer: the whole thing should fit in 3 minutes ----
@@ -441,7 +552,7 @@ $("start").onclick = async () => {
   await ask();
 };
 async function ask(skip = false) {
-  busy = true; $("sendBtn").disabled = true;
+  busy = true; UI.busy($("sendBtn"), true);
   const typing = bubble("ai", ""); typing.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
   try {
     const r = await api("/api/turn", { lang, name, history, skip, sample: sampleMode });
@@ -458,7 +569,7 @@ async function ask(skip = false) {
     const e = bubble("err", t("turnErr") + " ");
     const b = document.createElement("button"); b.className = "btn small ghost"; b.textContent = t("retry");
     b.onclick = () => { e.remove(); ask(skip); }; e.appendChild(b);
-  } finally { busy = false; $("sendBtn").disabled = false; }
+  } finally { busy = false; UI.busy($("sendBtn"), false); $("sendBtn").disabled = false; }
 }
 $("sendForm").onsubmit = async (e) => {
   e.preventDefault();
@@ -500,7 +611,13 @@ function showChoices() {
   show("s-choices"); choiceHints(); saveSession();
 }
 $("writeIt").onclick = () => toDraft();
-$("regen").onclick = () => { if (editing) $("editBtn").click(); toDraft(); };
+// another version throws away hand edits: ask first (only when there are edits to lose)
+async function okToReplace() {
+  const dirty = editing && draft && ($("eTitle").value.trim() !== draft.title || $("eLetter").value.trim() !== draft.letter);
+  if (!dirty && !(draft && draft.edited)) return true;
+  return UI.dialog({ title: t("replaceT"), body: t("replaceP"), ok: t("replaceOk") });
+}
+$("regen").onclick = async () => { if (!(await okToReplace())) return; if (editing) { editing = false; $("editor").hidden = true; $("paper").hidden = false; $("editBtn").textContent = t("edit"); } toDraft(); };
 $("draftRetry").onclick = () => toDraft();
 
 // ---- draft ----
@@ -562,13 +679,16 @@ $("editBtn").onclick = async () => {
     $("eTitle").value = draft.title; $("eLetter").value = draft.letter;
     $("editor").hidden = false; $("paper").hidden = true; $("editBtn").textContent = t("done");
   } else {
-    draft.title = $("eTitle").value.trim() || draft.title;
-    draft.letter = $("eLetter").value.trim() || draft.letter;
+    const nt = $("eTitle").value.trim() || draft.title, nl = $("eLetter").value.trim() || draft.letter;
+    if (nt !== draft.title || nl !== draft.letter) draft.edited = true;
+    draft.title = nt; draft.letter = nl;
+    UI.busy($("editBtn"), true);
     try { Object.assign(draft, await api("/api/highlight", { draftId: draft.draftId, draftKey: draft.draftKey, letter: draft.letter })); } catch { draft.segments = [{ text: draft.letter, own: false }]; }
+    UI.busy($("editBtn"), false); $("editBtn").disabled = false;
     paint(); $("editor").hidden = true; $("paper").hidden = false; $("editBtn").textContent = t("edit"); saveSession();
   }
 };
-$("redo").onclick = () => { if (editing) $("editBtn").click(); toDraft(); };
+$("redo").onclick = $("regen").onclick;
 
 // ---- confirm & save: nothing is stored before this ----
 function canSave() { $("save").disabled = !($("agree").checked && /^\d{4,8}$/.test($("pin").value)); }
@@ -577,7 +697,7 @@ async function doSave() {
   if (saving) return; // double-tap
   saving = true;
   if (editing) $("editBtn").click();
-  $("save").disabled = true; $("saveRetry").hidden = true; $("draftGone").hidden = true;
+  UI.busy($("save"), true);
   try {
     stopped = Date.now();
     const r = await api("/api/save", {
@@ -591,15 +711,16 @@ async function doSave() {
     setTimeout(() => location.replace(`${r.url}?new=1&lang=${lang}`), sampleMode ? 300 : 900); // replace: Back must not return to a sealed draft
   } catch (e) {
     stopped = 0; saving = false;
-    if (e.code === "draft_expired") $("draftGone").hidden = false;
-    else if (e.code) toast(t("saveErr")[e.code] || t("saveFail"));
-    else $("saveRetry").hidden = false; // the tunnel/server dropped: the draft is kept (memory + encrypted on disk), retry later
+    UI.busy($("save"), false);
     canSave();
+    if (e.code === "draft_expired") {
+      if (await UI.dialog({ title: t("draftGoneT"), body: t("draftGone"), ok: t("restart"), okId: "restart", cancel: null })) restart();
+    } else if (e.code) toast(t("saveErr")[e.code] || t("saveFail"), true);
+    else if (await UI.dialog({ title: t("netDropT"), body: t("netDrop"), ok: t("retrySave"), okId: "saveRetryBtn" })) doSave(); // the tunnel/server dropped: the draft is kept (memory + encrypted on disk), retry later
   }
 }
 $("save").onclick = doSave;
-$("restart").onclick = () => { try { sessionStorage.removeItem("capsule33"); } catch {} location.replace("/?lang=" + lang); };
-$("saveRetryBtn").onclick = doSave;
+function restart() { try { sessionStorage.removeItem("capsule33"); } catch {} location.replace("/?lang=" + lang); }
 applyLang();
 const restored = (function restore() {
   let st = null;
@@ -631,7 +752,7 @@ const restored = (function restore() {
   return true;
 })();
 </script>
-<script src="/tour.js?v=1219"></script>
+<script src="/tour.js?v=1219c"></script>
 <script>
 // ---- guided tour (rule 12): sample answers, no typing; the last step is on the card page ----
 const idle = () => !busy && !document.querySelector(".typing");

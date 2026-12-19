@@ -106,8 +106,20 @@ a { color: var(--cinnabar); }
 .switch input:checked + span::after { transform: translateX(20px); }
 .steps { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
 .steps li::marker { color: var(--cinnabar); font-weight: 700; }
-.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: #f6efe2; padding: 10px 16px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 9; }
-.toast.on { opacity: 1; }
+/* one toast + one dialog for the whole app (HIG / Polaris pattern): toast = success or info, ~3 s; dialog = confirm before changing data */
+.toast { position: fixed; left: 50%; top: calc(16px + env(safe-area-inset-top)); transform: translate(-50%, -12px); max-width: min(440px, calc(100vw - 32px)); width: max-content; background: var(--ink); color: #f6efe2; padding: 10px 16px; border-radius: 12px; font-size: 14px; line-height: 1.5; box-shadow: 0 8px 24px -8px #1d1a1666; opacity: 0; transition: opacity .2s, transform .2s cubic-bezier(.22, 1, .36, 1); pointer-events: none; z-index: 40; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.toast.bad { background: var(--cinnabar-dk); }
+.dlg-back { position: fixed; inset: 0; z-index: 50; background: #1d1a1666; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.dlg { background: var(--paper-2); color: var(--ink); border-radius: 16px; width: 100%; max-width: 400px; padding: 24px; box-shadow: 0 16px 48px -12px #1d1a1688; }
+.dlg h2 { font-size: 18px; font-weight: 700; line-height: 1.4; margin: 0 0 8px; }
+.dlg p { margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.dlg .acts { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 560px) { .dlg-back { align-items: flex-end; padding: 0; } .dlg { max-width: none; border-radius: 18px 18px 0 0; padding: 24px 16px calc(16px + env(safe-area-inset-bottom)); } .dlg .acts { flex-direction: column-reverse; } .dlg .acts .btn { width: 100%; } }
+.spin { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: uispin .8s linear infinite; vertical-align: -3px; }
+.btn .spin + span { margin-left: 8px; }
+@keyframes uispin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } .spin { animation-duration: 2s; } }
 .lang { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 0; background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); font-size: 13px; font-weight: 600; cursor: pointer; color: var(--ink); text-decoration: none; }
 footer.small a { color: var(--ink-2); }
 
@@ -149,3 +161,4 @@ table.grid tr:nth-child(odd) td { background: #fffaf2; }
 .tour-n { font: 700 12px/1 var(--sans); letter-spacing: .1em; color: var(--cinnabar); }
 footer.small { margin-top: 28px; text-align: center; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.btn[aria-busy="true"] { opacity: .75; }

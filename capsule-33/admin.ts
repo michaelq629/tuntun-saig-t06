@@ -100,7 +100,7 @@ const T = {
       vis: (d: number) => `所选日期内封存的信现在的状态${d ? `，另有 ${d} 封已被主人删除` : ""}。`,
       cost: "开始写信次数乘对话费用，加上写信次数乘写信费用，再加上 AI 配图张数乘单张价格。单价见 /sop。",
     },
-    days: "按天", hours: "按小时", day: "日期", hour: "时段", started: "开始", sealedC: "封存", avgC: "平均用时", aiC: "AI 配图", nfcC: "写卡", costC: "成本（美元）",
+    days: "按天", hours: "按小时", day: "日期", hour: "时段", started: "开始", sealedC: "封存", avgC: "平均用时", aiC: "AI 配图", nfcC: "写卡", costC: "成本（元）",
     drill: "点日期看当天每小时", none: "这段时间还没有数据。", tutorialNote: (n: number) => `教程演示 ${n} 次（默认不计入上面的数字）。`,
   },
   en: {
@@ -116,14 +116,14 @@ const T = {
       vis: (d: number) => `Current state of the letters sealed in the chosen dates${d ? `; ${d} more were deleted by their owners` : ""}.`,
       cost: "Letters started times the chat cost, plus letters drafted times the letter cost, plus AI pictures times the price per picture. Prices are on /sop.",
     },
-    days: "By day", hours: "By hour", day: "Date", hour: "Hour", started: "Started", sealedC: "Sealed", avgC: "Avg time", aiC: "AI picture", nfcC: "Cards", costC: "Cost (USD)",
+    days: "By day", hours: "By hour", day: "Date", hour: "Hour", started: "Started", sealedC: "Sealed", avgC: "Avg time", aiC: "AI picture", nfcC: "Cards", costC: "Cost (¥)",
     drill: "Click a date to see its hours", none: "No data for these dates yet.", tutorialNote: (n: number) => `${n} tutorial runs (left out of the numbers above unless included).`,
   },
 };
 
 const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "—");
 const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
-const usd = (n: number) => `$${n.toFixed(2)}`;
+const usd = (n: number) => `¥${(n * COST.usdCny).toFixed(2)}`; // costs are kept in USD (API price lists); shown in ¥
 
 export function renderLogin(lang: L, err?: "wrong" | "locked", demoPin?: string): string {
   const t = T[lang];
@@ -175,7 +175,7 @@ export function renderAdmin(lang: L, events: Ev[], f: Filter): string {
 ${langBar(lang, "/admin")}
 <div class="row" style="justify-content:space-between"><h1 style="font-family:var(--serif);font-size:24px;margin:0">${t.title}</h1>
 <div class="row"><a class="btn ghost small" id="adminTour" href="/?lang=${lang}&tour=1">${lang === "zh" ? "演示教程" : "Show me how"}</a><form method="post" action="/admin/logout"><input type="hidden" name="lang" value="${lang}"><button class="btn ghost small" id="adminLogout">${t.logout}</button></form></div></div>
-<p class="hint" style="margin:0" id="privacyNote">🔒 ${t.privacy} ${t.tz}</p>
+<p class="hint" style="margin:0" id="privacyNote">${t.privacy} ${t.tz}</p>
 <form method="get" action="/admin" class="row panel" id="filters"><input type="hidden" name="lang" value="${lang}">
 <label class="hint">${t.from} <input class="field" type="date" name="from" id="fFrom" value="${f.from}" style="width:auto;min-height:40px"></label>
 <label class="hint">${t.to} <input class="field" type="date" name="to" id="fTo" value="${f.to}" style="width:auto;min-height:40px"></label>
@@ -227,8 +227,8 @@ export async function exportXlsx(lang: L, events: Ev[], f: Filter): Promise<Buff
   sum.addRow({ k: t.h.nfc, v: tt.nfc, how: t.how.nfc });
   sum.addRow({ k: lang === "zh" ? "公开" : "Public", v: s.vis.public, how: t.how.vis(s.vis.deleted) });
   sum.addRow({ k: lang === "zh" ? "仅自己可见" : "Private", v: s.vis.private, how: "" });
-  const costRow = sum.addRow({ k: t.h.cost, v: Math.round(tt.cost * 100) / 100, how: t.how.cost });
-  costRow.getCell("v").numFmt = '"$"#,##0.00';
+  const costRow = sum.addRow({ k: t.h.cost, v: Math.round(tt.cost * COST.usdCny * 100) / 100, how: t.how.cost });
+  costRow.getCell("v").numFmt = '"¥"#,##0.00';
   sum.addRow({ k: lang === "zh" ? "隐私" : "Privacy", v: "", how: t.privacy });
   sum.getColumn("v").alignment = { horizontal: "right" };
   sum.getColumn("how").alignment = { wrapText: true, vertical: "top" };
@@ -247,10 +247,10 @@ export async function exportXlsx(lang: L, events: Ev[], f: Filter): Promise<Buff
   ];
   for (const [k, b] of [...s.hours.entries()].sort()) {
     const h = Number(k.slice(11));
-    const r = ph.addRow({ d: k.slice(0, 10), h: `${String(h).padStart(2, "0")}:00–${String(h + 1).padStart(2, "0")}:00`, s: b.started, z: b.sealed, a: b.secs.length ? Math.round(avg(b.secs)) / 86400 : null, ai: b.sealed ? b.ai / b.sealed : null, n: b.nfc, c: Math.round(b.cost * 100) / 100 });
+    const r = ph.addRow({ d: k.slice(0, 10), h: `${String(h).padStart(2, "0")}:00–${String(h + 1).padStart(2, "0")}:00`, s: b.started, z: b.sealed, a: b.secs.length ? Math.round(avg(b.secs)) / 86400 : null, ai: b.sealed ? b.ai / b.sealed : null, n: b.nfc, c: Math.round(b.cost * COST.usdCny * 100) / 100 });
     r.getCell("a").numFmt = "[m]:ss";
     r.getCell("ai").numFmt = "0%";
-    r.getCell("c").numFmt = '"$"#,##0.00';
+    r.getCell("c").numFmt = '"¥"#,##0.00';
   }
   for (const k of ["s", "z", "a", "ai", "n", "c"]) ph.getColumn(k).alignment = { horizontal: "right" };
   headStyle(ph, 2);

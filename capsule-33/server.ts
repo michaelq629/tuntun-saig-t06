@@ -7,6 +7,7 @@ import { readdirSync, rmSync, statSync } from "node:fs";
 import { numbers, renderSop } from "./sop.ts";
 import { Events, exportXlsx, renderAdmin, renderLogin, today, type Filter } from "./admin.ts";
 import { ILLUSTRATION, sealSvg } from "./art.ts";
+import { serveDl } from "./dl.ts";
 import { renderCard, renderGone, renderSealed } from "./card.ts";
 import { image } from "./llm.ts";
 import { SAMPLE, cleanChoices, detectLang, draftLetter, fmtDate, highlight, imagePromptFor, nextTurn, openingQuestion, sampleLetter, scriptedQuestion, templateLetter, userTextOf, YEARS, type Choices, type Lang, type Turn } from "./letter.ts";
@@ -112,9 +113,11 @@ export function start(opts: { port: number; dataDir: string; offline?: boolean; 
     const p = url.pathname;
     const m = req.method ?? "GET";
 
+    if ((m === "GET" || m === "HEAD") && p.startsWith("/dl/") && serveDl(req, res, join(here, "dl"), decodeURIComponent(p.slice(4)))) return;
     if (m === "GET" && (p === "/" || p === "/index.html")) return file(res, "index.html", "text/html; charset=utf-8");
     if (m === "GET" && p === "/mark.css") return file(res, "mark.css", "text/css; charset=utf-8");
     if (m === "GET" && p === "/tour.js") return file(res, "tour.js", "text/javascript; charset=utf-8");
+    if (m === "GET" && p === "/ui.js") return file(res, "ui.js", "text/javascript; charset=utf-8");
     if (m === "GET" && p === "/favicon.svg") return raw(res, 200, "image/svg+xml", sealSvg(64, "i").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '));
     if (m === "GET" && p === "/art.svg") return raw(res, 200, "image/svg+xml", ILLUSTRATION.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '));
     // ---- organiser dashboard: counts and timings only (admin.ts never reads a card) ----

@@ -1,2 +1,5 @@
 data/
 node_modules
+
+# 演示视频文件只放在服务器上，不进仓库
+dl/
