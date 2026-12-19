@@ -74,6 +74,14 @@ npm run sync                 # 三屏同步实测：手机下单 → 后厨开�
 | 店主改菜名、介绍 | 保存前检查，违规直接拒绝并指出是哪个词 |
 | 菜单和界面文字 | 单元测试逐条扫描 |
 
+## AI 使用与引用
+
+- **AI 辅助开发声明：本项目全部代码由 AI 编程助手编写。** 选手负责产品方向、需求取舍（按角色分首页、只给店主导览、推荐由店主挑）、规则设计的验收和测试标准；AI 编程助手负责实现、重构和编写测试。
+- **模型：** xAI `grok-4.20-0309-non-reasoning`（点单小二的工具调用、店主菜单的英文翻译）；xAI 语音合成（服务员朗读，按句缓存）；whisper.cpp 开源 Whisper（本机听写，音频不出服务器）。
+- **开源库：** qrcode（MIT，生成桌码）、exceljs（MIT，导出表格）、opencc-js（MIT，繁简转换）、tsx（MIT）。
+- **测试数据：** 菜单和价格为示例（`seed/menu.json`），测试订单由测试脚本随机生成，不含真实顾客数据。
+- **参考文献：** 无外部论文或数据集；流程、规则理由和实测方法见 [docs/DETAILS.md](docs/DETAILS.md)。
+
 ## 已知不足
 
 - 数据存在 JSON 文件里，适合单店；多门店要换数据库。
@@ -92,4 +100,5 @@ npm run sync                 # 三屏同步实测：手机下单 → 后厨开�
 - A real kitchen display: start, tick each dish, serve or call the number, rush, undo, an all-day “to make” bar and one-tap sold-out. The customer's phone, the kitchen and the back office stay in sync live; /flow?view=3 shows all three side by side.
 - Product choices: a home page split by role, no tutorial for customers, a tour for the owner only, and owner-picked recommendations.
 - Red line: no superlatives or health claims. Code drops whole offending sentences and refuses bad owner edits.
+- AI use: all code was written by AI coding assistants; the player owned product direction, trade-offs and acceptance. Runtime models: xAI Grok (ordering agent, translation), xAI TTS, local whisper.cpp.
 - Run it with `npm install && npm start`, then `npm test`. Details: [docs/DETAILS.md](docs/DETAILS.md).
