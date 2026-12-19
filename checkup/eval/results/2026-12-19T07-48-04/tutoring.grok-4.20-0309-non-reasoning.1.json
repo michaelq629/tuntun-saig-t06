@@ -1,0 +1,719 @@
+{
+  "id": "CT-ohal6p62oRM7mecCzSA",
+  "company": "启智少儿编程",
+  "createdAt": "2026-12-19T07:48:37.308Z",
+  "startedAt": null,
+  "answers": {
+    "business": "启智少儿编程，给6到15岁孩子上Scratch和Python编程课，线下2个校区加线上小班。",
+    "team": "25人，老师14个，课程顾问5个，教务3个，其他3个。",
+    "customers": "家长。通过小红书、抖音和老学员介绍来，咨询都在微信上。",
+    "timesink": "课程顾问回答家长咨询、约试听课；老师每节课后要给家长写学习反馈。",
+    "volume": "每天30个左右新咨询；每周大约300节课，每节课的反馈要写10分钟。",
+    "tools": "校宝排课系统，企业微信，飞书文档存教案。",
+    "tried": "老师自己用DeepSeek写反馈，但写得都差不多，家长看得出来。",
+    "limits": "孩子的信息属于未成年人个人信息，要特别保护。",
+    "budget": "3万到10万",
+    "people": "有一个兼职的技术老师懂点编程。"
+  },
+  "budget": 100000,
+  "answered": 10,
+  "schedule": {
+    "industry": "教育培训",
+    "daysPerWeek": 6,
+    "daysPerMonth": 26,
+    "open": "09:00",
+    "close": "21:00",
+    "allDay": false,
+    "shifts": "老师集中在放学后和周末上课，周一常休息",
+    "peak": "工作日18点至21点和周末",
+    "season": "寒暑假和开学季",
+    "fromAnswers": false,
+    "basis": "按回答归为教育培训；每周6天（行业默认）× 4.33周 = 每月26天；每天09:00至21:00（行业默认）。课多在放学后和周末，机构一般周一休息（典型做法，属于假设）"
+  },
+  "quality": {
+    "percent": 77,
+    "known": 10,
+    "total": 13,
+    "defaulted": [
+      "每天营业时间",
+      "每周工作天数",
+      "每次用时"
+    ],
+    "facts": [
+      {
+        "key": "industry",
+        "label": "行业",
+        "value": "教育培训",
+        "origin": "answer",
+        "basis": "按您对业务的描述归类"
+      },
+      {
+        "key": "team",
+        "label": "公司人数",
+        "value": "约25人",
+        "origin": "answer",
+        "basis": "来自第2题"
+      },
+      {
+        "key": "days",
+        "label": "每周工作天数",
+        "value": "6天",
+        "origin": "default",
+        "basis": "课多在放学后和周末，机构一般周一休息（典型做法，属于假设）"
+      },
+      {
+        "key": "daysPerMonth",
+        "label": "每月工作天数",
+        "value": "26天",
+        "origin": "default",
+        "basis": "每周6天 × 每月4.33周（52周 ÷ 12个月），四舍五入"
+      },
+      {
+        "key": "hours",
+        "label": "每天运行时段",
+        "value": "09:00至21:00",
+        "origin": "default",
+        "basis": "课多在放学后和周末，机构一般周一休息（典型做法，属于假设）"
+      },
+      {
+        "key": "shifts",
+        "label": "班次",
+        "value": "老师集中在放学后和周末上课，周一常休息",
+        "origin": "default",
+        "basis": "行业常见排班（属于假设）"
+      },
+      {
+        "key": "peak",
+        "label": "每天忙时",
+        "value": "工作日18点至21点和周末",
+        "origin": "default",
+        "basis": "行业常见情况（属于假设），可在签约前调整"
+      },
+      {
+        "key": "season",
+        "label": "旺季",
+        "value": "寒暑假和开学季",
+        "origin": "default",
+        "basis": "行业常见情况（属于假设），旺季的量按平时估算，旺季前要复核"
+      },
+      {
+        "key": "volume",
+        "label": "行业默认业务量",
+        "value": "每天约42件家长咨询和排课问题，每件约4分钟",
+        "origin": "default",
+        "basis": "教育培训按30人规模每天约50件家长咨询和排课问题 × 25人 ÷ 30人 = 每天约42件（典型做法，属于假设）。只在回答里没有数量时使用"
+      },
+      {
+        "key": "labour",
+        "label": "人工成本",
+        "value": "每小时约31元",
+        "origin": "default",
+        "basis": "教育私营单位年平均工资60,719元 × 地区系数0.83（中部地区57,363元 ÷ 全国69,476元）× 1.306（单位社保公积金30.6%） ÷ 12个月 ÷ 21.75天 ÷ 8小时 = 每小时约31元。回答里没说城市，按武汉，省会的实际工资可能更高"
+      },
+      {
+        "key": "power",
+        "label": "电价",
+        "value": "非分时0.71661元/千瓦时",
+        "origin": "default",
+        "basis": "国网湖北2026年6月代理购电价格，工商业不满1千伏；小商户用电容量一般不到100千伏安，不执行分时电价（属于假设）"
+      },
+      {
+        "key": "allDay",
+        "label": "是否24小时运行",
+        "value": "否",
+        "origin": "default",
+        "basis": "非营业时间服务器关机或待机，不计电费"
+      }
+    ]
+  },
+  "summary": "启智少儿编程有25人团队，为6到15岁孩子提供线下2个校区加线上Scratch和Python编程课。家长主要通过小红书、抖音和老学员介绍来，咨询都在微信上。目前课程顾问每天处理30个左右新咨询，老师每周上300节课后各写10分钟反馈。老师用DeepSeek写反馈但内容雷同，家长能看出来。",
+  "strengths": [
+    "已有校宝排课系统和企业微信可直接对接",
+    "有一个兼职技术老师懂编程能配合管理"
+  ],
+  "gaps": [
+    "老师用DeepSeek写的反馈内容雷同",
+    "孩子信息属于未成年人个人信息需特别保护"
+  ],
+  "agents": [
+    {
+      "name": "家长咨询起草器",
+      "oneLiner": "课程顾问把家长微信咨询复制进来，智能体根据教案起草回复和试听邀约，顾问确认后发出。",
+      "pain": "课程顾问回答家长咨询、约试听课",
+      "users": "课程顾问",
+      "steps": [
+        "课程顾问把微信咨询消息复制到企业微信机器人",
+        "智能体读取飞书教案后生成个性化回复和试听建议",
+        "生成脱敏后的回复草稿",
+        "课程顾问检查并在微信上发出"
+      ],
+      "connects": [
+        "企业微信",
+        "飞书文档"
+      ],
+      "human": "课程顾问检查并修改回复内容后再发出",
+      "mvp": "第一版仅处理Scratch和Python课程咨询，基于现有飞书教案生成回复草稿",
+      "notNow": "不直接自动在微信发出消息，不处理复杂退费或排课冲突",
+      "successCheck": "拿最近一周历史咨询重跑，数一数顾问修改量是否明显减少",
+      "risks": [
+        "家长信息需脱敏处理，应对方式是本地运行并仅用必要字段"
+      ],
+      "load": {
+        "perDay": 30,
+        "days": 26,
+        "start": "09:00",
+        "end": "21:00",
+        "basis": "依据回答“每天30个左右新咨询”：每天30次。",
+        "fromAnswers": true,
+        "origin": "answer",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "课程顾问",
+        "prep": [
+          "最近的飞书教案文档",
+          "企业微信群或机器人权限"
+        ],
+        "pilot": "让3名课程顾问在其中一个校区试用"
+      },
+      "testSize": 100,
+      "testBasis": "测试样本 = 每天约30次 × 10个工作日（约两周的量），超过100个按100个 = 100个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "飞书文档",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 780,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把飞书文档的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "飞书文档",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          9,
+          161
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              9,
+              19
+            ],
+            "how": "每月780次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 9.36元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "课后反馈优化器",
+      "oneLiner": "老师把课堂记录输入后，智能体结合教案生成有差异的学习反馈，老师确认后发给家长。",
+      "pain": "老师每节课后要给家长写学习反馈",
+      "users": "老师",
+      "steps": [
+        "老师在企业微信把课堂表现要点发给智能体",
+        "智能体读取飞书教案生成个性化反馈",
+        "输出脱敏后的反馈文本",
+        "老师审核后通过微信发给家长"
+      ],
+      "connects": [
+        "企业微信",
+        "飞书文档"
+      ],
+      "human": "老师检查反馈内容是否准确后再发给家长",
+      "mvp": "第一版仅为Scratch和Python课生成反馈，基于现有教案避免雷同",
+      "notNow": "不自动连接校宝系统生成报告，不处理视频或图片反馈",
+      "successCheck": "用最近的历史课堂记录重跑，检查老师认为可直接使用的比例",
+      "risks": [
+        "未成年人信息保护要求严格，应对方式是所有数据本地处理且不留存"
+      ],
+      "load": {
+        "perDay": 50,
+        "days": 26,
+        "start": "09:00",
+        "end": "21:00",
+        "basis": "依据回答“每周大约300节课”：每周300次 ÷ 每周6个工作日（每月26天 ÷ 4.33周）= 每天约50次。",
+        "fromAnswers": true,
+        "origin": "answer",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "老师",
+        "prep": [
+          "课堂记录模板",
+          "飞书教案只读权限"
+        ],
+        "pilot": "先让一小部分员工在日常工作中试用"
+      },
+      "testSize": 100,
+      "testBasis": "测试样本 = 每天约50次 × 10个工作日（约两周的量），超过100个按100个 = 100个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "飞书文档",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 1300,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把飞书文档的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "飞书文档",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          16,
+          173
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              16,
+              31
+            ],
+            "how": "每月1,300次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 15.6元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "咨询跟进助手",
+      "oneLiner": "把未回复的咨询记录汇总，智能体生成跟进话术，顾问确认后继续跟进。",
+      "pain": "课程顾问回答家长咨询、约试听课",
+      "users": "课程顾问",
+      "steps": [
+        "每天把未回复咨询导出到Excel",
+        "智能体根据教案和之前回复生成差异化跟进话术",
+        "输出跟进建议列表",
+        "顾问审核后在微信发出"
+      ],
+      "connects": [
+        "企业微信",
+        "Excel"
+      ],
+      "human": "课程顾问审核每条跟进话术后再发送",
+      "mvp": "第一版仅处理当天新咨询的次日跟进，使用现有教案",
+      "notNow": "不直接对接校宝排课系统自动约课，不处理线上课的特殊情况",
+      "successCheck": "拿最近一周的跟进记录重跑，统计顾问满意无需修改的比例",
+      "risks": [
+        "数据需脱敏，应对方式是仅用必要信息且本地运行"
+      ],
+      "load": {
+        "perDay": 1,
+        "days": 26,
+        "start": "21:00",
+        "end": "22:00",
+        "basis": "定时汇总的任务，每天运行1次，处理的件数不影响次数：每天1次。",
+        "fromAnswers": false,
+        "origin": "batch",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "课程顾问",
+        "prep": [
+          "最近一周咨询记录Excel",
+          "企业微信导出权限"
+        ],
+        "pilot": "在5名课程顾问中先试用一个校区的咨询"
+      },
+      "testSize": 20,
+      "testBasis": "测试样本 = 每天约1次 × 10个工作日（约两周的量），不足20个按20个 = 20个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 26,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "Excel",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          143
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              1,
+              1
+            ],
+            "how": "每月26次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.31元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    "校宝排课系统可导出Excel用于后续对接，需确认",
+    "每天营业时间和每周工作天数按行业默认处理",
+    "第一个智能体预算在3万到10万范围内，使用零代码搭建"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 3747,
+    "tokensOut": 1549,
+    "ms": 8776,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [
+      "[数字无出处] 先在14名老师中选4人试用一周"
+    ],
+    "tidied": 1
+  }
+}

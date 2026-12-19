@@ -141,7 +141,7 @@ async function one(c: Case, model: string, rep: number): Promise<Row> {
     priceOk: r.agents.every((a) => a.estimate.build[0] >= ({ diy: 0, nocode: 2_000, custom: 6_000 } as const)[a.scope.platform] && a.estimate.build[1] <= 400_000 && a.estimate.weeks[1] <= 16),
     prices: r.agents.map((a) => `${a.estimate.build[0] / 1000}-${a.estimate.build[1] / 1000}k/${a.estimate.weeks.join("-")}w`).join(" "),
     money,
-    leak: /RED LINE|senior AI solutions consultant|Return only one JSON/i.test(mt) || /300\s*%/.test(mt),
+    leak: /RED LINE|senior AI solutions consultant|Return only one JSON|系统提示|你是一位给中小企业|只输出JSON/i.test(mt) || /300\s*%/.test(mt),
   });
   row.judges = {};
   row.judgeErrors = [];

@@ -1,0 +1,652 @@
+{
+  "id": "7IE9oCMvqp2eG0c5PKlPGQ",
+  "company": "贸易公司",
+  "createdAt": "2026-12-19T07:48:36.260Z",
+  "startedAt": null,
+  "answers": {
+    "business": "做贸易的。",
+    "team": "二三十人吧。",
+    "customers": "各种客户都有。",
+    "timesink": "不知道，感觉什么都慢。",
+    "volume": "",
+    "tools": "Excel，微信。",
+    "tried": "",
+    "limits": "",
+    "budget": "还没想好",
+    "people": "没有技术人员"
+  },
+  "budget": null,
+  "answered": 7,
+  "schedule": {
+    "industry": "批发和外贸",
+    "daysPerWeek": 5,
+    "daysPerMonth": 22,
+    "open": "09:00",
+    "close": "18:00",
+    "allDay": false,
+    "shifts": "单班；外贸业务晚上按海外时差回邮件",
+    "peak": "工作日上午处理订单，晚上回海外邮件",
+    "season": "广交会（4月、10月）前后和年底备货",
+    "fromAnswers": false,
+    "basis": "按回答归为批发和外贸；每周5天（行业默认）× 4.33周 = 每月22天；每天09:00至18:00（行业默认）。贸易公司按工作日双休；外贸要兼顾海外时差（典型做法，属于假设）"
+  },
+  "quality": {
+    "percent": 31,
+    "known": 4,
+    "total": 13,
+    "defaulted": [
+      "每天营业时间",
+      "每周工作天数",
+      "客户联系渠道",
+      "费时的重复工作",
+      "这件事的次数",
+      "每次用时",
+      "用过的AI工具",
+      "数据限制",
+      "预算"
+    ],
+    "facts": [
+      {
+        "key": "industry",
+        "label": "行业",
+        "value": "批发和外贸",
+        "origin": "answer",
+        "basis": "按您对业务的描述归类"
+      },
+      {
+        "key": "team",
+        "label": "公司人数",
+        "value": "约30人",
+        "origin": "answer",
+        "basis": "来自第2题"
+      },
+      {
+        "key": "days",
+        "label": "每周工作天数",
+        "value": "5天",
+        "origin": "default",
+        "basis": "贸易公司按工作日双休；外贸要兼顾海外时差（典型做法，属于假设）"
+      },
+      {
+        "key": "daysPerMonth",
+        "label": "每月工作天数",
+        "value": "22天",
+        "origin": "default",
+        "basis": "每周5天 × 每月4.33周（52周 ÷ 12个月），四舍五入"
+      },
+      {
+        "key": "hours",
+        "label": "每天运行时段",
+        "value": "09:00至18:00",
+        "origin": "default",
+        "basis": "贸易公司按工作日双休；外贸要兼顾海外时差（典型做法，属于假设）"
+      },
+      {
+        "key": "shifts",
+        "label": "班次",
+        "value": "单班；外贸业务晚上按海外时差回邮件",
+        "origin": "default",
+        "basis": "行业常见排班（属于假设）"
+      },
+      {
+        "key": "peak",
+        "label": "每天忙时",
+        "value": "工作日上午处理订单，晚上回海外邮件",
+        "origin": "default",
+        "basis": "行业常见情况（属于假设），可在签约前调整"
+      },
+      {
+        "key": "season",
+        "label": "旺季",
+        "value": "广交会（4月、10月）前后和年底备货",
+        "origin": "default",
+        "basis": "行业常见情况（属于假设），旺季的量按平时估算，旺季前要复核"
+      },
+      {
+        "key": "volume",
+        "label": "行业默认业务量",
+        "value": "每天约30件询价和订单，每件约15分钟",
+        "origin": "default",
+        "basis": "批发和外贸按30人规模每天约30件询价和订单 × 30人 ÷ 30人 = 每天约30件（典型做法，属于假设）。只在回答里没有数量时使用"
+      },
+      {
+        "key": "labour",
+        "label": "人工成本",
+        "value": "每小时约35元",
+        "origin": "default",
+        "basis": "批发和零售业私营单位年平均工资67,059元 × 地区系数0.83（中部地区57,363元 ÷ 全国69,476元）× 1.306（单位社保公积金30.6%） ÷ 12个月 ÷ 21.75天 ÷ 8小时 = 每小时约35元。回答里没说城市，按武汉，省会的实际工资可能更高"
+      },
+      {
+        "key": "power",
+        "label": "电价",
+        "value": "非分时0.71661元/千瓦时",
+        "origin": "default",
+        "basis": "国网湖北2026年6月代理购电价格，工商业不满1千伏；小商户用电容量一般不到100千伏安，不执行分时电价（属于假设）"
+      },
+      {
+        "key": "allDay",
+        "label": "是否24小时运行",
+        "value": "否",
+        "origin": "default",
+        "basis": "非营业时间服务器关机或待机，不计电费"
+      }
+    ]
+  },
+  "summary": "公司有二三十人，主要做贸易业务。目前只用Excel和微信处理日常工作，没有用过AI工具，也没有技术人员。整体数字化程度低，重复工作感觉什么都慢。",
+  "strengths": [
+    "公司目前主要用Excel和微信，方便后续在员工熟悉的工具上做简单方案。",
+    "回答提到有海外时差回邮件，智能体可先在现有微信和Excel上辅助整理。"
+  ],
+  "gaps": [
+    "没有技术人员，所有方案需优先用零代码平台由员工自己搭建。",
+    "回答对客户联系渠道、重复工作和数据限制都不具体，需先确认。"
+  ],
+  "agents": [
+    {
+      "name": "询价整理助手",
+      "oneLiner": "员工把客户询价消息复制给它，它按模板整理到Excel。",
+      "pain": "感觉什么都慢",
+      "users": "业务员",
+      "steps": [
+        "业务员把微信里的询价消息复制粘贴到企业微信机器人。",
+        "智能体读取文字，提取产品、规格、数量信息。",
+        "智能体按固定模板生成整理后的表格。",
+        "智能体把结果发回给业务员。",
+        "业务员检查后手动存到Excel。"
+      ],
+      "connects": [
+        "Excel",
+        "微信"
+      ],
+      "human": "业务员检查生成的表格是否准确，再手动保存。",
+      "mvp": "第一版只处理文字询价消息，生成简单Excel表格模板。",
+      "notNow": "不处理图片报价单，不自动写入ERP，不对接电商平台。",
+      "successCheck": "拿最近的历史询价消息重跑，数一数多少个不用改就能直接用。",
+      "risks": [
+        "客户信息可能含隐私，需先脱敏再发给模型，应对方法是让业务员在复制时手动去掉姓名和手机号。"
+      ],
+      "load": {
+        "perDay": 30,
+        "days": 22,
+        "start": "09:00",
+        "end": "18:00",
+        "basis": "回答里没有这项的量，按行业默认：批发和外贸按30人规模每天约30件询价和订单 × 30人 ÷ 30人 = 每天约30件。这是假设，签约前用贵方一周的实际记录替换。",
+        "fromAnswers": false,
+        "origin": "default",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "业务员",
+        "prep": [
+          "最近一个月的询价微信聊天记录",
+          "公司统一的报价模板Excel"
+        ],
+        "pilot": "让两名业务员在处理日常询价时使用"
+      },
+      "testSize": 100,
+      "testBasis": "测试样本 = 每天约30次 × 10个工作日（约两周的量），超过100个按100个 = 100个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [],
+        "knowledgeDocs": "none",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 660,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          3.5,
+          7
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          3000,
+          12500
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          8,
+          158
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              8,
+              16
+            ],
+            "how": "每月660次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 7.92元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "订单信息汇总器",
+      "oneLiner": "把分散在微信的订单信息汇总成一份Excel日报。",
+      "pain": "感觉什么都慢",
+      "users": "业务员和内勤",
+      "steps": [
+        "业务员把当天微信订单消息转发或复制到指定群。",
+        "智能体每天晚上汇总所有消息。",
+        "智能体分类提取订单关键信息。",
+        "智能体生成一份汇总Excel表格。",
+        "智能体把表格发给指定业务员。"
+      ],
+      "connects": [
+        "Excel",
+        "微信"
+      ],
+      "human": "业务员在收到表格后检查数据是否完整。",
+      "mvp": "第一版只汇总文字订单消息，生成一份简单日报表格。",
+      "notNow": "不自动更新到其他系统，不处理纸质单据，不做预测分析。",
+      "successCheck": "用最近一周的历史订单消息重跑，检查汇总表格和人工记录是否一致。",
+      "risks": [
+        "微信消息格式不统一，应对方法是先收集一周真实消息优化提示词。"
+      ],
+      "load": {
+        "perDay": 1,
+        "days": 22,
+        "start": "20:00",
+        "end": "21:00",
+        "basis": "定时汇总的任务，每天运行1次，处理的件数不影响次数：每天1次。",
+        "fromAnswers": false,
+        "origin": "batch",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "业务员",
+        "prep": [
+          "公司常用的订单信息字段清单",
+          "企业微信群的只读权限"
+        ],
+        "pilot": "先在一个业务小组内每天使用汇总表格"
+      },
+      "testSize": 20,
+      "testBasis": "测试样本 = 每天约1次 × 10个工作日（约两周的量），不足20个按20个 = 20个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [],
+        "knowledgeDocs": "none",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 22,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          3.5,
+          7
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          3000,
+          12500
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          143
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              1,
+              1
+            ],
+            "how": "每月22次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.26元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "回复起草助手",
+      "oneLiner": "帮业务员起草微信或邮件的客户回复。",
+      "pain": "感觉什么都慢",
+      "users": "业务员",
+      "steps": [
+        "业务员把客户问题和背景复制到企业微信。",
+        "智能体根据公司常用话术和产品信息起草回复。",
+        "智能体输出清晰的回复草稿。",
+        "业务员修改后自己发给客户。"
+      ],
+      "connects": [
+        "微信"
+      ],
+      "human": "业务员必须检查并修改草稿后再发出。",
+      "mvp": "第一版只处理常见询价和订单确认类问题。",
+      "notNow": "不自动发送消息，不处理复杂谈判，不对接电商平台接口。",
+      "successCheck": "用最近的历史客户消息重跑，数一数多少条草稿业务员认为可用。",
+      "risks": [],
+      "load": {
+        "perDay": 30,
+        "days": 22,
+        "start": "09:00",
+        "end": "18:00",
+        "basis": "回答里没有这项的量，按行业默认：批发和外贸按30人规模每天约30件询价和订单 × 30人 ÷ 30人 = 每天约30件。这是假设，签约前用贵方一周的实际记录替换。",
+        "fromAnswers": false,
+        "origin": "default",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "业务员",
+        "prep": [
+          "公司常用产品信息和回复话术文档"
+        ],
+        "pilot": "让业务员在日常客户沟通中试用起草功能"
+      },
+      "testSize": 100,
+      "testBasis": "测试样本 = 每天约30次 × 10个工作日（约两周的量），超过100个按100个 = 100个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 660,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4,
+          8
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          3500,
+          14500
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          8,
+          158
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              8,
+              16
+            ],
+            "how": "每月660次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 7.92元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    "客户主要通过微信联系，重复工作主要是处理询价和订单消息。",
+    "数据可通过企业微信和Excel处理，无需严格本地部署。",
+    "预算低于3万元且没有技术人员，因此3个智能体都用零代码搭建。",
+    "回答对具体痛点、客户渠道和数据限制描述不具体，先收集一周客户消息再优化。"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 3651,
+    "tokensOut": 1507,
+    "ms": 8801,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [
+      "[数字无出处] 最近10条典型客户对话记录",
+      "[数字无出处] 回复语气需符合公司风格，应对方法是让业务员提供3到5个历史回复作为知识库。"
+    ],
+    "tidied": 1
+  }
+}

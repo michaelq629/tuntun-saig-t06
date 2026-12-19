@@ -91,7 +91,7 @@ test("a model report with ROI talk, dashes and made-up numbers comes out clean, 
     scope: { platform: "custom" as const, complexity: "medium" as const, integrations: [{ system: "Excel", access: "export" as const }], knowledgeDocs: "small" as const, channels: ["wecom" as const], humanReview: true, runsPerMonth: 130, onPrem: false },
   });
   const r = buildReport(
-    { company: "测试公司", summary: "当然！公司有120人。是武汉最好的零件厂。", strengths: ["有Excel"], gaps: ["没有IT"], agents: [agent(1), agent(2), agent(3)], assumptions: [], schedule: { industry: "机加工", daysPerMonth: 22, open: "08:00", close: "17:30", peak: "月底交货前", fromAnswers: false, basis: "工厂常见作息" } },
+    { company: "测试公司", summary: "当然！公司有120人。是武汉最好的零件厂。", strengths: ["有Excel"], gaps: ["没有IT"], agents: [agent(1), agent(2), agent(3)], assumptions: [] },
     { business: "测试公司", team: "120人", volume: "每周30个询价，每个2小时" },
     { text: "", model: "test", tokensIn: 0, tokensOut: 0, ms: 0, finish: "stop", connectTries: 1, attempts: ["test"] },
     null,
@@ -108,7 +108,7 @@ test("a model report with ROI talk, dashes and made-up numbers comes out clean, 
   assert.equal(a.scope.runsPerMonth, 132);
   assert.match(a.load.basis, /依据回答“每周30个询价”：每周30次 ÷ 每周5个工作日/);
   const html = renderReport(r);
-  assert.ok(html.includes("实施SOP") && html.includes("包括什么") && html.includes("营业作息"));
+  assert.ok(html.includes("实施SOP") && html.includes("包括什么") && html.includes("行业参数"));
   assert.ok(!/TODO|0至300元/.test(html));
   assert.ok(html.includes("测试公司") && html.includes("本报告由AI生成"));
   assert.ok(!/提升25%|300%|最好|——|当然/.test(html));
@@ -162,10 +162,11 @@ test("no-code builds are cheaper and have no server cost", async () => {
   assert.deepEqual(nc.monthlyLines[1]!.cost, [0, 142]); // TRAE轻量版免费版到团队版起价
 });
 
-test("thin answers get one nudge, real answers and skips do not", async () => {
-  const { thin } = await import("./questions.ts");
-  for (const a of ["不知道", "做贸易的。", "trade", "n/a", "Not sure", "Excel"]) assert.ok(thin(a), a);
-  for (const a of ["", "楚光精密零件，给车厂做机加工零件", "Excel and WeChat for everything", "每天50个左右"]) assert.ok(!thin(a), a);
+test("vague answers get a follow-up, specific answers and skips do not", async () => {
+  const { checkAnswer } = await import("./interview.ts");
+  for (const a of ["不知道", "做贸易的。", "随便", "asdfgh"]) assert.equal(checkAnswer("business", a).ok, false, a);
+  for (const a of ["楚光精密零件，给车厂做机加工零件", "明理律师事务所，做企业合同和劳动纠纷"]) assert.ok(checkAnswer("business", a).ok, a);
+  assert.equal(checkAnswer("business", "").ok, false);
 });
 
 test("an agent for fake reviews or fake invoices is rejected", async () => {
@@ -247,7 +248,7 @@ test("a second on-prem agent reuses the server: no second install, 0 days", asyn
   assert.deepEqual([first.days[0] - second.days[0], first.days[1] - second.days[1]], [2, 4]); // Dify 1至2天 + 本地模型 1至2天
 });
 
-test("load arithmetic is done by code: per week and per month convert to per day; no quote is labelled an assumption", () => {
+test("load arithmetic is done by code: per week and per month convert to per day; no quote falls back to the industry default", () => {
   const agent = (load: object) => ({
     name: "助手", oneLiner: "起草回复。", pain: "", users: "客服", steps: ["读消息", "起草回复"], connects: [], human: "客服确认", mvp: "只做常见问题", notNow: "不自动发送", successCheck: "重跑历史消息", risks: [],
     load, sop: { owner: "客服主管", prep: [], pilot: "" },
@@ -256,7 +257,6 @@ test("load arithmetic is done by code: per week and per month convert to per day
   const r = buildReport(
     {
       company: "测试",
-      schedule: { industry: "物流", daysPerMonth: 26, open: "08:00", close: "20:00", peak: "", fromAnswers: true, basis: "" },
       agents: [
         agent({ amount: 150, unit: "week", quote: "每周大约150封缺料邮件", days: 26 }),
         agent({ amount: 25, unit: "month", quote: "每月大约25个客户投诉", days: 26 }),
@@ -267,18 +267,19 @@ test("load arithmetic is done by code: per week and per month convert to per day
       gaps: [],
       assumptions: [],
     },
-    { volume: "每周大约150封缺料邮件，每月大约25个客户投诉" },
+    { business: "顺达物流，武汉的仓储配送公司", team: "60人，每周6天，早上8点到晚上8点", volume: "每周大约150封缺料邮件，每月大约25个客户投诉" },
     { text: "", model: "t", tokensIn: 0, tokensOut: 0, ms: 0, finish: "", connectTries: 1, attempts: [] },
     null,
   );
   const [w, m, d] = r.agents;
-  // 26天 ÷ 4.33 = 6个工作日/周；150 ÷ 6 = 25
+  assert.equal(r.schedule.daysPerMonth, 26);
   assert.equal(w!.load.perDay, 25);
   assert.equal(w!.scope.runsPerMonth, 650);
-  // 每月25次 ÷ 26天 ≈ 每天1次，每月合计按回答的月量25次
   assert.equal(m!.load.perDay, 1);
   assert.equal(m!.scope.runsPerMonth, 25);
-  assert.match(d!.load.basis, /回答里没有这项的量，按每天40次假设，请确认/);
+  assert.match(d!.load.basis, /回答里没有这项的量，按行业默认：物流和运输按30人规模每天约300件/);
+  assert.equal(d!.load.perDay, 600);
   assert.equal(d!.load.fromAnswers, false);
-  assert.equal(r.answered, 1);
+  assert.equal(d!.load.origin, "default");
+  assert.equal(r.answered, 3);
 });

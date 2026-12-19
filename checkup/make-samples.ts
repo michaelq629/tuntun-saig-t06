@@ -1,5 +1,5 @@
 // Runs the sample companies through the full check-up and saves JSON, HTML and PDF reports.
-// Usage: node --import tsx checkup/make-samples.ts [slug ...]
+// Usage: node --import tsx make-samples.ts [slug ...]
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

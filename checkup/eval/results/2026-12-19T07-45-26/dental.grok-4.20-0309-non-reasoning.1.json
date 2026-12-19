@@ -1,0 +1,725 @@
+{
+  "id": "rMMp_VOLegrEGIAbkUIRYw",
+  "company": "康齿口腔",
+  "createdAt": "2026-12-19T07:45:52.601Z",
+  "startedAt": null,
+  "answers": {
+    "business": "康齿口腔，武汉的口腔诊所连锁，4家门店，做种植、正畸和洗牙补牙。",
+    "team": "60人左右，医生18个，护士20个，前台和客服10个，其余是管理和财务。",
+    "customers": "附近居民和上班族。大部分通过美团、大众点评和微信预约，也有打电话的。",
+    "timesink": "前台接预约、改约、回答价格问题，还有术后回访电话。",
+    "volume": "四家店每天加起来大约150个咨询，回访每天40个左右，一个电话5分钟。",
+    "tools": "用的是一个口腔诊所管理软件（叫牙医管家），预约和病历都在里面，不知道有没有接口。客服用企业微信。",
+    "tried": "还没有。",
+    "limits": "患者病历和身份信息必须保密，不能给外部AI看。",
+    "budget": "10万到30万",
+    "people": "有一个IT。"
+  },
+  "budget": 300000,
+  "answered": 10,
+  "schedule": {
+    "industry": "诊所和药店",
+    "daysPerWeek": 7,
+    "daysPerMonth": 30,
+    "open": "08:30",
+    "close": "20:00",
+    "allDay": false,
+    "shifts": "医护和前台早晚两班",
+    "peak": "周一上午和周末",
+    "season": "冬春流感季和寒暑假",
+    "fromAnswers": false,
+    "basis": "按回答归为诊所和药店；每周7天（行业默认）× 4.33周 = 每月30天；每天08:30至20:00（行业默认）。门诊和药店天天开门，周一和周末人多（典型做法，属于假设）"
+  },
+  "quality": {
+    "percent": 85,
+    "known": 11,
+    "total": 13,
+    "defaulted": [
+      "每天营业时间",
+      "每周工作天数"
+    ],
+    "facts": [
+      {
+        "key": "industry",
+        "label": "行业",
+        "value": "诊所和药店",
+        "origin": "answer",
+        "basis": "按您对业务的描述归类"
+      },
+      {
+        "key": "team",
+        "label": "公司人数",
+        "value": "约60人",
+        "origin": "answer",
+        "basis": "来自第2题"
+      },
+      {
+        "key": "days",
+        "label": "每周工作天数",
+        "value": "7天",
+        "origin": "default",
+        "basis": "门诊和药店天天开门，周一和周末人多（典型做法，属于假设）"
+      },
+      {
+        "key": "daysPerMonth",
+        "label": "每月工作天数",
+        "value": "30天",
+        "origin": "default",
+        "basis": "每周7天 × 每月4.33周（52周 ÷ 12个月），四舍五入"
+      },
+      {
+        "key": "hours",
+        "label": "每天运行时段",
+        "value": "08:30至20:00",
+        "origin": "default",
+        "basis": "门诊和药店天天开门，周一和周末人多（典型做法，属于假设）"
+      },
+      {
+        "key": "shifts",
+        "label": "班次",
+        "value": "医护和前台早晚两班",
+        "origin": "default",
+        "basis": "行业常见排班（属于假设）"
+      },
+      {
+        "key": "peak",
+        "label": "每天忙时",
+        "value": "周一上午和周末",
+        "origin": "default",
+        "basis": "行业常见情况（属于假设），可在签约前调整"
+      },
+      {
+        "key": "season",
+        "label": "旺季",
+        "value": "冬春流感季和寒暑假",
+        "origin": "default",
+        "basis": "行业常见情况（属于假设），旺季的量按平时估算，旺季前要复核"
+      },
+      {
+        "key": "volume",
+        "label": "行业默认业务量",
+        "value": "每天约200件预约、咨询和回访，每件约3分钟",
+        "origin": "default",
+        "basis": "诊所和药店按30人规模每天约100件预约、咨询和回访 × 60人 ÷ 30人 = 每天约200件（典型做法，属于假设）。只在回答里没有数量时使用"
+      },
+      {
+        "key": "labour",
+        "label": "人工成本",
+        "value": "每小时约39元",
+        "origin": "default",
+        "basis": "卫生和社会工作私营单位年平均工资75,287元 × 地区系数0.83（中部地区57,363元 ÷ 全国69,476元）× 1.306（单位社保公积金30.6%） ÷ 12个月 ÷ 21.75天 ÷ 8小时 = 每小时约39元。城市按回答里的武汉，省会的实际工资可能更高"
+      },
+      {
+        "key": "power",
+        "label": "电价",
+        "value": "非分时0.71661元/千瓦时",
+        "origin": "default",
+        "basis": "国网湖北2026年6月代理购电价格，工商业不满1千伏；小商户用电容量一般不到100千伏安，不执行分时电价（属于假设）"
+      },
+      {
+        "key": "allDay",
+        "label": "是否24小时运行",
+        "value": "否",
+        "origin": "default",
+        "basis": "非营业时间服务器关机或待机，不计电费"
+      }
+    ]
+  },
+  "summary": "康齿口腔是武汉一家有4家门店的口腔诊所连锁，主要做种植、正畸和洗牙补牙。目前60人左右，医生18人，护士20人，前台和客服10人。还没有用过任何AI工具，所有预约和病历都放在牙医管家软件里，客服用企业微信。",
+  "strengths": [
+    "有现成的牙医管家软件存放预约和病历，前台和客服已有企业微信渠道",
+    "有一个IT人员可以配合日常管理"
+  ],
+  "gaps": [
+    "患者病历和身份信息必须保密，不能给外部AI看",
+    "牙医管家不知道是否有接口"
+  ],
+  "agents": [
+    {
+      "name": "预约咨询助手",
+      "oneLiner": "帮前台快速回答价格和预约问题并起草回复",
+      "pain": "前台接预约、改约、回答价格问题",
+      "users": "前台和客服",
+      "steps": [
+        "员工把美团、大众点评或企业微信收到的咨询复制进来",
+        "智能体读取牙医管家导出的最新价目表和预约空档",
+        "智能体给出准确价格和可预约时段并起草回复话术",
+        "员工检查话术后发给客户",
+        "智能体把确认的预约记入Excel待导入牙医管家"
+      ],
+      "connects": [
+        "牙医管家",
+        "企业微信"
+      ],
+      "human": "员工检查并确认回复话术",
+      "mvp": "第一版只处理常见的价格和时段咨询，用Excel导出价目和空档",
+      "notNow": "不直接自动在美团或大众点评发消息，不处理病历相关问题",
+      "successCheck": "拿最近一周的历史咨询记录重跑，数一数多少条起草的话术不用改就能用",
+      "risks": [
+        "患者身份信息可能被误输入，应对方式是要求先脱敏后再发给智能体"
+      ],
+      "load": {
+        "perDay": 150,
+        "days": 30,
+        "start": "08:30",
+        "end": "20:00",
+        "basis": "依据回答“四家店每天加起来大约150个咨询”：每天150次。",
+        "fromAnswers": true,
+        "origin": "answer",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "IT",
+        "prep": [
+          "牙医管家最新价目表Excel",
+          "牙医管家只读账号或导出权限"
+        ],
+        "pilot": "先让两家门店的前台使用"
+      },
+      "testSize": 100,
+      "testBasis": "测试样本 = 每天约150次 × 10个工作日（约两周的量），超过100个按100个 = 100个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "牙医管家",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 4500,
+        "onPrem": true,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在贵方服务器上安装零代码平台（Dify社区版）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "selfHost"
+            }
+          },
+          {
+            "item": "在同一台服务器上装开源大模型（用Ollama运行通义千问开源版）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "onPrem"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把牙医管家的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "牙医管家",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          6.5,
+          13
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          6000,
+          23500
+        ],
+        "weeks": [
+          2,
+          3
+        ],
+        "monthly": [
+          111,
+          210
+        ],
+        "monthlyLines": [
+          {
+            "shared": "power",
+            "item": "本地服务器电费（模型装在贵方服务器上，不付调用费）",
+            "cost": [
+              111,
+              210
+            ],
+            "how": "运行时段08:30至20:00，每天11.5小时 × 每月30天 = 345小时。该行业一般不执行分时电价，按非分时0.71661元/千瓦时。低值只算显卡450瓦，高值按整机850瓦。非运行时段关机或待机未计入。服务器和显卡要贵方另行采购，不含在报价里。",
+            "source": {
+              "label": "国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）",
+              "url": "https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712"
+            }
+          }
+        ],
+        "workload": {
+          "hours": 375,
+          "cost": 14600,
+          "how": "每天约150次 × 每次5分钟（来自回答）× 每月30天 ÷ 60 = 每月约375小时；× 诊所和药店人工成本每小时约39元 = 每月约14,600元。这是现在投入在这件事上的人工，不是智能体能省下的量，能替代多少要试运行后实测。"
+        }
+      }
+    },
+    {
+      "name": "术后回访助手",
+      "oneLiner": "帮客服整理回访记录并生成提醒",
+      "pain": "术后回访电话",
+      "users": "客服",
+      "steps": [
+        "客服把当天完成的回访结果录入简单表格",
+        "智能体按模板分类记录不适情况并生成医生待办",
+        "智能体把需要复诊的患者列成清单",
+        "客服检查清单后导入牙医管家"
+      ],
+      "connects": [
+        "牙医管家"
+      ],
+      "human": "客服检查生成的复诊清单",
+      "mvp": "第一版只处理常见术后问题分类和复诊提醒，用表格记录",
+      "notNow": "不做自动拨打电话，不生成医疗诊断建议",
+      "successCheck": "拿最近一段时间的回访记录重跑，检查分类和提醒是否和人工一致",
+      "risks": [
+        "回访内容涉及隐私，应对方式是所有数据只在公司服务器本地运行"
+      ],
+      "load": {
+        "perDay": 40,
+        "days": 30,
+        "start": "08:30",
+        "end": "20:00",
+        "basis": "依据回答“回访每天40个左右”：每天40次。",
+        "fromAnswers": true,
+        "origin": "answer",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "IT",
+        "prep": [
+          "最近一个月的回访表格样例",
+          "牙医管家导入权限"
+        ],
+        "pilot": "先让客服团队在两家门店试用"
+      },
+      "testSize": 100,
+      "testBasis": "测试样本 = 每天约40次 × 10个工作日（约两周的量），超过100个按100个 = 100个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "牙医管家",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 1200,
+        "onPrem": true,
+        "reuse": true
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "复用前面已装好的平台和本地模型",
+            "days": [
+              0,
+              0
+            ],
+            "info": {
+              "kind": "reuse"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把牙医管家的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "牙医管家",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          111,
+          210
+        ],
+        "monthlyLines": [
+          {
+            "shared": "power",
+            "item": "本地服务器电费（模型装在贵方服务器上，不付调用费）",
+            "cost": [
+              111,
+              210
+            ],
+            "how": "运行时段08:30至20:00，每天11.5小时 × 每月30天 = 345小时。该行业一般不执行分时电价，按非分时0.71661元/千瓦时。低值只算显卡450瓦，高值按整机850瓦。非运行时段关机或待机未计入。服务器和显卡要贵方另行采购，不含在报价里。",
+            "source": {
+              "label": "国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）",
+              "url": "https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "咨询知识整理助手",
+      "oneLiner": "把历史咨询问题整理成知识库供前台快速查",
+      "pain": "回答价格问题",
+      "users": "前台和客服",
+      "steps": [
+        "员工把一周内收到的咨询问题和答案复制给智能体",
+        "智能体按常见问题分类并生成标准话术",
+        "智能体把新知识存入本地知识库",
+        "前台下次遇到类似问题时直接搜索知识库",
+        "IT定期检查知识准确性"
+      ],
+      "connects": [
+        "牙医管家"
+      ],
+      "human": "IT检查知识准确性",
+      "mvp": "第一版只收集一周咨询问题生成知识库，供企业微信内搜索",
+      "notNow": "不扩展到病历分析，不处理实时预约",
+      "successCheck": "拿最近一周的历史咨询重跑，检查生成的知识条目是否和人工整理一致",
+      "risks": [
+        "知识可能过时，应对方式是每月让IT审核一次"
+      ],
+      "load": {
+        "perDay": 0.1,
+        "days": 30,
+        "start": "21:00",
+        "end": "22:00",
+        "basis": "定时汇总的任务，每周运行1次，处理的件数不影响次数：每周1次 ÷ 每周7个工作日（每月30天 ÷ 4.33周）= 每天约0.1次。",
+        "fromAnswers": false,
+        "origin": "batch",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "IT",
+        "prep": [
+          "最近一周的咨询聊天记录",
+          "本地部署的知识库权限"
+        ],
+        "pilot": "前台和客服在4家门店使用"
+      },
+      "testSize": 20,
+      "testBasis": "测试样本 = 每天约0.1次 × 10个工作日（约两周的量），不足20个按20个 = 20个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "牙医管家",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 4,
+        "onPrem": true,
+        "reuse": true
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "复用前面已装好的平台和本地模型",
+            "days": [
+              0,
+              0
+            ],
+            "info": {
+              "kind": "reuse"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把牙医管家的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "牙医管家",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          10,
+          18
+        ],
+        "monthlyLines": [
+          {
+            "shared": "power",
+            "item": "本地服务器电费（模型装在贵方服务器上，不付调用费）",
+            "cost": [
+              10,
+              18
+            ],
+            "how": "运行时段21:00至22:00，每天1小时 × 每月30天 = 30小时。该行业一般不执行分时电价，按非分时0.71661元/千瓦时。低值只算显卡450瓦，高值按整机850瓦。非运行时段关机或待机未计入。服务器和显卡要贵方另行采购，不含在报价里。",
+            "source": {
+              "label": "国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）",
+              "url": "https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    "牙医管家可导出Excel格式的价目表和预约记录",
+    "第一个AI项目预算在10万到30万之间，第1个智能体费用控制在此范围内",
+    "每天营业时间、每周工作天数按行业默认处理"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 3707,
+    "tokensOut": 1526,
+    "ms": 8674,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [],
+    "tidied": 0
+  }
+}

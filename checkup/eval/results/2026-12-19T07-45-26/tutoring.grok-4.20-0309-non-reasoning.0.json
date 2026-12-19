@@ -1,0 +1,704 @@
+{
+  "id": "7_jd73CRhDg3eWf4i2Z6sQ",
+  "company": "启智少儿编程",
+  "createdAt": "2026-12-19T07:45:42.534Z",
+  "startedAt": null,
+  "answers": {
+    "business": "启智少儿编程，给6到15岁孩子上Scratch和Python编程课，线下2个校区加线上小班。",
+    "team": "25人，老师14个，课程顾问5个，教务3个，其他3个。",
+    "customers": "家长。通过小红书、抖音和老学员介绍来，咨询都在微信上。",
+    "timesink": "课程顾问回答家长咨询、约试听课；老师每节课后要给家长写学习反馈。",
+    "volume": "每天30个左右新咨询；每周大约300节课，每节课的反馈要写10分钟。",
+    "tools": "校宝排课系统，企业微信，飞书文档存教案。",
+    "tried": "老师自己用DeepSeek写反馈，但写得都差不多，家长看得出来。",
+    "limits": "孩子的信息属于未成年人个人信息，要特别保护。",
+    "budget": "3万到10万",
+    "people": "有一个兼职的技术老师懂点编程。"
+  },
+  "budget": 100000,
+  "answered": 10,
+  "schedule": {
+    "industry": "教育培训",
+    "daysPerWeek": 6,
+    "daysPerMonth": 26,
+    "open": "09:00",
+    "close": "21:00",
+    "allDay": false,
+    "shifts": "老师集中在放学后和周末上课，周一常休息",
+    "peak": "工作日18点至21点和周末",
+    "season": "寒暑假和开学季",
+    "fromAnswers": false,
+    "basis": "按回答归为教育培训；每周6天（行业默认）× 4.33周 = 每月26天；每天09:00至21:00（行业默认）。课多在放学后和周末，机构一般周一休息（典型做法，属于假设）"
+  },
+  "quality": {
+    "percent": 77,
+    "known": 10,
+    "total": 13,
+    "defaulted": [
+      "每天营业时间",
+      "每周工作天数",
+      "每次用时"
+    ],
+    "facts": [
+      {
+        "key": "industry",
+        "label": "行业",
+        "value": "教育培训",
+        "origin": "answer",
+        "basis": "按您对业务的描述归类"
+      },
+      {
+        "key": "team",
+        "label": "公司人数",
+        "value": "约25人",
+        "origin": "answer",
+        "basis": "来自第2题"
+      },
+      {
+        "key": "days",
+        "label": "每周工作天数",
+        "value": "6天",
+        "origin": "default",
+        "basis": "课多在放学后和周末，机构一般周一休息（典型做法，属于假设）"
+      },
+      {
+        "key": "daysPerMonth",
+        "label": "每月工作天数",
+        "value": "26天",
+        "origin": "default",
+        "basis": "每周6天 × 每月4.33周（52周 ÷ 12个月），四舍五入"
+      },
+      {
+        "key": "hours",
+        "label": "每天运行时段",
+        "value": "09:00至21:00",
+        "origin": "default",
+        "basis": "课多在放学后和周末，机构一般周一休息（典型做法，属于假设）"
+      },
+      {
+        "key": "shifts",
+        "label": "班次",
+        "value": "老师集中在放学后和周末上课，周一常休息",
+        "origin": "default",
+        "basis": "行业常见排班（属于假设）"
+      },
+      {
+        "key": "peak",
+        "label": "每天忙时",
+        "value": "工作日18点至21点和周末",
+        "origin": "default",
+        "basis": "行业常见情况（属于假设），可在签约前调整"
+      },
+      {
+        "key": "season",
+        "label": "旺季",
+        "value": "寒暑假和开学季",
+        "origin": "default",
+        "basis": "行业常见情况（属于假设），旺季的量按平时估算，旺季前要复核"
+      },
+      {
+        "key": "volume",
+        "label": "行业默认业务量",
+        "value": "每天约42件家长咨询和排课问题，每件约4分钟",
+        "origin": "default",
+        "basis": "教育培训按30人规模每天约50件家长咨询和排课问题 × 25人 ÷ 30人 = 每天约42件（典型做法，属于假设）。只在回答里没有数量时使用"
+      },
+      {
+        "key": "labour",
+        "label": "人工成本",
+        "value": "每小时约31元",
+        "origin": "default",
+        "basis": "教育私营单位年平均工资60,719元 × 地区系数0.83（中部地区57,363元 ÷ 全国69,476元）× 1.306（单位社保公积金30.6%） ÷ 12个月 ÷ 21.75天 ÷ 8小时 = 每小时约31元。回答里没说城市，按武汉，省会的实际工资可能更高"
+      },
+      {
+        "key": "power",
+        "label": "电价",
+        "value": "非分时0.71661元/千瓦时",
+        "origin": "default",
+        "basis": "国网湖北2026年6月代理购电价格，工商业不满1千伏；小商户用电容量一般不到100千伏安，不执行分时电价（属于假设）"
+      },
+      {
+        "key": "allDay",
+        "label": "是否24小时运行",
+        "value": "否",
+        "origin": "default",
+        "basis": "非营业时间服务器关机或待机，不计电费"
+      }
+    ]
+  },
+  "summary": "启智少儿编程有25人团队，为6到15岁孩子提供线下2个校区加线上Scratch和Python编程课。课程顾问每天处理30个左右新咨询，老师每周上300节课后各写10分钟学习反馈。目前老师用DeepSeek写反馈，但内容雷同，家长能看出来。",
+  "strengths": [
+    "有企业微信和校宝排课系统，数据已电子化",
+    "有一个兼职技术老师懂编程，能配合管理"
+  ],
+  "gaps": [
+    "老师用DeepSeek写的反馈内容重复，家长能分辨",
+    "课程顾问回答家长咨询和约试听课占用大量时间"
+  ],
+  "agents": [
+    {
+      "name": "反馈生成助手",
+      "oneLiner": "根据课程记录帮老师起草个性化学习反馈，供老师修改后发家长。",
+      "pain": "老师每节课后要给家长写学习反馈",
+      "users": "老师",
+      "steps": [
+        "老师把课程记录和孩子情况复制到企业微信",
+        "智能体用脱敏信息生成个性化反馈",
+        "老师在飞书文档检查修改",
+        "老师确认后通过企业微信发给家长"
+      ],
+      "connects": [
+        "校宝排课系统",
+        "企业微信",
+        "飞书文档"
+      ],
+      "human": "老师检查并修改反馈内容后再发出",
+      "mvp": "第一版仅处理单次课后反馈，基于老师提供的文字记录生成草稿",
+      "notNow": "不自动从校宝拉取全部课表，不生成批量周报",
+      "successCheck": "拿最近的历史课程记录重跑，数一数多少个反馈老师认为不用大改就能用",
+      "risks": [
+        "家长觉得语气还是太像机器，应对方法是让老师每次都做最终修改"
+      ],
+      "load": {
+        "perDay": 50,
+        "days": 26,
+        "start": "09:00",
+        "end": "21:00",
+        "basis": "依据回答“每周大约300节课”：每周300次 ÷ 每周6个工作日（每月26天 ÷ 4.33周）= 每天约50次。",
+        "fromAnswers": true,
+        "origin": "answer",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "兼职技术老师",
+        "prep": [
+          "校宝只读权限",
+          "最近10节课的真实反馈样例和对应记录"
+        ],
+        "pilot": "先让3位老师在一个校区试用"
+      },
+      "testSize": 100,
+      "testBasis": "测试样本 = 每天约50次 × 10个工作日（约两周的量），超过100个按100个 = 100个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "校宝排课系统",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 1300,
+        "onPrem": true,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在贵方服务器上安装零代码平台（Dify社区版）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "selfHost"
+            }
+          },
+          {
+            "item": "在同一台服务器上装开源大模型（用Ollama运行通义千问开源版）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "onPrem"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把校宝排课系统的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "校宝排课系统",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          6.5,
+          13
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          6000,
+          23500
+        ],
+        "weeks": [
+          2,
+          3
+        ],
+        "monthly": [
+          101,
+          190
+        ],
+        "monthlyLines": [
+          {
+            "shared": "power",
+            "item": "本地服务器电费（模型装在贵方服务器上，不付调用费）",
+            "cost": [
+              101,
+              190
+            ],
+            "how": "运行时段09:00至21:00，每天12小时 × 每月26天 = 312小时。该行业一般不执行分时电价，按非分时0.71661元/千瓦时。低值只算显卡450瓦，高值按整机850瓦。非运行时段关机或待机未计入。服务器和显卡要贵方另行采购，不含在报价里。",
+            "source": {
+              "label": "国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）",
+              "url": "https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "咨询回复助手",
+      "oneLiner": "帮课程顾问起草微信咨询回复和试听课邀约，供顾问确认后发出。",
+      "pain": "课程顾问回答家长咨询、约试听课",
+      "users": "课程顾问",
+      "steps": [
+        "顾问把家长微信消息复制到企业微信聊天",
+        "智能体根据常见问题生成回复草稿",
+        "顾问检查并个性化修改",
+        "顾问用企业微信发出"
+      ],
+      "connects": [
+        "企业微信"
+      ],
+      "human": "课程顾问检查并修改回复内容后再发出",
+      "mvp": "第一版仅处理常见编程课程咨询，基于预设知识生成回复",
+      "notNow": "不直接对接抖音或小红书消息，不自动预约试听时段",
+      "successCheck": "用最近一周的真实咨询记录重跑，检查顾问认为可直接使用的比例",
+      "risks": [
+        "回复不够贴合特定孩子情况，应对方法是顾问每次都做最终调整"
+      ],
+      "load": {
+        "perDay": 30,
+        "days": 26,
+        "start": "09:00",
+        "end": "21:00",
+        "basis": "依据回答“每天30个左右新咨询”：每天30次。",
+        "fromAnswers": true,
+        "origin": "answer",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "课程顾问主管",
+        "prep": [
+          "最近一个月微信咨询聊天记录脱敏版",
+          "企业微信群聊权限"
+        ],
+        "pilot": "让2位课程顾问先在日常咨询中使用"
+      },
+      "testSize": 100,
+      "testBasis": "测试样本 = 每天约30次 × 10个工作日（约两周的量），超过100个按100个 = 100个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 780,
+        "onPrem": true,
+        "reuse": true
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "复用前面已装好的平台和本地模型",
+            "days": [
+              0,
+              0
+            ],
+            "info": {
+              "kind": "reuse"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4,
+          8
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          3500,
+          14500
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          101,
+          190
+        ],
+        "monthlyLines": [
+          {
+            "shared": "power",
+            "item": "本地服务器电费（模型装在贵方服务器上，不付调用费）",
+            "cost": [
+              101,
+              190
+            ],
+            "how": "运行时段09:00至21:00，每天12小时 × 每月26天 = 312小时。该行业一般不执行分时电价，按非分时0.71661元/千瓦时。低值只算显卡450瓦，高值按整机850瓦。非运行时段关机或待机未计入。服务器和显卡要贵方另行采购，不含在报价里。",
+            "source": {
+              "label": "国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）",
+              "url": "https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "反馈优化助手",
+      "oneLiner": "汇总已发反馈，找出重复句式并建议老师修改模板，供教务后续使用。",
+      "pain": "老师自己用DeepSeek写反馈，但写得都差不多，家长看得出来",
+      "users": "教务",
+      "steps": [
+        "教务每周导出部分反馈到Excel",
+        "智能体识别重复内容并给出修改建议",
+        "生成优化后的句式模板",
+        "教务审核后更新飞书教案"
+      ],
+      "connects": [
+        "飞书文档",
+        "Excel"
+      ],
+      "human": "教务审核优化后的模板后再更新教案",
+      "mvp": "第一版仅分析已发反馈，输出重复度报告和建议句式",
+      "notNow": "不直接修改老师正在写的单条反馈，不接入实时课堂数据",
+      "successCheck": "用上个月的历史反馈重跑，检查教务认可的优化建议数量",
+      "risks": [
+        "建议句式仍不够个性化，应对方法是教务结合实际孩子情况再调整"
+      ],
+      "load": {
+        "perDay": 0.2,
+        "days": 26,
+        "start": "20:00",
+        "end": "21:00",
+        "basis": "定时汇总的任务，每周运行1次，处理的件数不影响次数：每周1次 ÷ 每周6个工作日（每月26天 ÷ 4.33周）= 每天约0.2次。",
+        "fromAnswers": false,
+        "origin": "batch",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "兼职技术老师",
+        "prep": [
+          "上个月已发学习反馈的脱敏Excel",
+          "飞书文档编辑权限"
+        ],
+        "pilot": "教务团队在每周反馈总结会议中使用"
+      },
+      "testSize": 20,
+      "testBasis": "测试样本 = 每天约0.2次 × 10个工作日（约两周的量），不足20个按20个 = 20个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "飞书文档",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 4,
+        "onPrem": true,
+        "reuse": true
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "复用前面已装好的平台和本地模型",
+            "days": [
+              0,
+              0
+            ],
+            "info": {
+              "kind": "reuse"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把飞书文档的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "飞书文档",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          8,
+          16
+        ],
+        "monthlyLines": [
+          {
+            "shared": "power",
+            "item": "本地服务器电费（模型装在贵方服务器上，不付调用费）",
+            "cost": [
+              8,
+              16
+            ],
+            "how": "运行时段20:00至21:00，每天1小时 × 每月26天 = 26小时。该行业一般不执行分时电价，按非分时0.71661元/千瓦时。低值只算显卡450瓦，高值按整机850瓦。非运行时段关机或待机未计入。服务器和显卡要贵方另行采购，不含在报价里。",
+            "source": {
+              "label": "国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）",
+              "url": "https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    "孩子个人信息必须脱敏后才能给模型处理",
+    "校宝排课系统可导出Excel用于对接",
+    "预算在3万到10万之间，第一版用零代码搭建在私有部署环境"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 3714,
+    "tokensOut": 1503,
+    "ms": 8284,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [],
+    "tidied": 1
+  }
+}

@@ -1,6 +1,8 @@
 import { randomBytes } from "node:crypto";
 import { chat, parseJson, type Reply } from "./llm.ts";
 import { QUESTIONS, type Answers } from "./questions.ts";
+import { contextOf, hoursText, WEEKS_PER_MONTH, type Context } from "./industry.ts";
+import { qualityOf, type Quality } from "./interview.ts";
 import { dayRate, estimate, parseBudget, type Access, type Channel, type Complexity, type Docs, type Estimate, type Platform, type Scope } from "./rates.ts";
 
 // 报告编号不可猜：拿到链接就能看报告，所以链接本身就是密钥（128位）
@@ -21,7 +23,8 @@ export type Agent = {
   risks: string[];
   load: Load;
   sop: Sop;
-  testSize: number; // 上线前测试的样本数，代码按运行量算
+  testSize: number;
+  testBasis: string;
   scope: Scope;
   estimate: Estimate;
 };
@@ -33,11 +36,11 @@ export const TEST_MAX = 100;
 export const testSizeFor = (perDay: number) => Math.min(TEST_MAX, Math.max(TEST_MIN, Math.round(perDay * TEST_DAYS)));
 
 // 公司的营业作息：用来算每月运行次数、高峰和电费（规则9）
-export type Schedule = { industry: string; daysPerMonth: number; open: string; close: string; peak: string; fromAnswers: boolean; basis: string };
+export type Schedule = { industry: string; daysPerWeek: number; daysPerMonth: number; open: string; close: string; allDay: boolean; shifts: string; peak: string; season: string; fromAnswers: boolean; basis: string };
 // 每个智能体的运行量：模型只摘回答里的量（多少、按天/周/月），换算由代码做，算式写进 basis
-export type Load = { perDay: number; days: number; start: string; end: string; basis: string; fromAnswers: boolean };
-type RawLoad = { amount?: number; unit?: string; quote?: string; days?: number; start?: string; end?: string };
-export const WEEKS_PER_MONTH = 4.33; // 一年52周 ÷ 12个月
+export type LoadOrigin = "answer" | "default" | "batch";
+export type Load = { perDay: number; days: number; start: string; end: string; basis: string; fromAnswers: boolean; origin: LoadOrigin; touTariff: boolean };
+type RawLoad = { mode?: string; amount?: number; unit?: string; quote?: string; days?: number; start?: string; end?: string };
 // 实施SOP里要对方配合的部分
 export type Sop = { owner: string; prep: string[]; pilot: string };
 
@@ -50,6 +53,7 @@ export type Report = {
   budget: number | null;
   answered: number; // 回答了几题（不算跳过的）
   schedule: Schedule;
+  quality: Quality;
   summary: string;
   strengths: string[];
   gaps: string[];
@@ -60,7 +64,6 @@ export type Report = {
 
 const SCHEMA = `{
   "company": "公司名称，照回答写",
-  "schedule": { "industry": "……", "daysPerMonth": 22, "open": "09:00", "close": "18:00", "peak": "……", "fromAnswers": false, "basis": "……" },
   "summary": "……",
   "strengths": ["……"],
   "gaps": ["……"],
@@ -77,7 +80,7 @@ const SCHEMA = `{
       "notNow": "……",
       "successCheck": "……",
       "risks": ["……"],
-      "load": { "amount": 30, "unit": "week", "quote": "每周大约30个询价", "days": 22, "start": "09:00", "end": "18:00" },
+      "load": { "mode": "item", "amount": 30, "unit": "week", "quote": "每周大约30个询价", "days": 22, "start": "09:00", "end": "18:00" },
       "sop": { "owner": "……", "prep": ["……"], "pilot": "……" },
       "scope": {
         "platform": "custom",
@@ -101,7 +104,8 @@ function system(): string {
 - 所有文字用简体中文，像有经验的顾问当面跟老板说话：平实、具体，每句话说清楚谁、做什么、用什么。
 - 只用回答里的信息。不要编造回答里没有的数字、系统、人员或客户。需要假设的内容写进 assumptions。
 - 每个数字都要有出处和用处：summary、strengths、gaps、pain 里的数字必须是回答里原有的；不要写行业统计、市场规模、效率提升百分比这类无法核实的数字。除了回答里出现过的数字，正文里不要写别的数字：样本量、试点人数、门店数、天数、比例都不写具体数，用“一部分客户”“一个门店”“最近一段时间的记录”这类说法；测试样本数量由代码按运行量算好并附说明。load.basis 例外，要写出换算算式。
-- 不同行业作息不同，算工作量必须按这家公司的作息：每月营业几天、每天几点到几点、哪段时间最忙、哪几天是旺季（比如餐饮有午市晚市，代理记账每月1至10日报税最忙，工厂按班次，电商晚上和大促最忙）。回答里说了就用回答的；没说就按这个行业的常见作息，fromAnswers 填 false，并在 basis 里写明是假设。
+- 行业、营业作息、每月天数、班次、旺季和行业默认工作量，代码已经按行业参数表和回答算好，写在用户消息末尾的“代码已确定的事实”里。照这些写，不要改，也不要在文字里另写作息和工作量数字。
+- 标为“按行业默认”的项目是对方没答清楚的，不要当成事实写，要确认的写进 assumptions。
 - 只写能直接照着做的内容，不写泛泛的道理和背景介绍。
 - 回答里没提到的单据、表格、流程、痛点，不要写成事实。pain 只能用回答里说过的问题。
 - 回答很少、很笼统或互相矛盾时，不要猜具体流程：把智能体写成先摸清情况的起步方案（比如先收集一周的客户问题再决定做什么），把要向对方确认的问题写进 assumptions，矛盾的地方也写进 assumptions。
@@ -154,7 +158,7 @@ function system(): string {
   - mvp：第一版在头几周做什么，范围要小。notNow：第一版故意不做什么。
   - successCheck：上线前怎么验证，只写怎么测、怎么判断，比如“拿最近的历史案例重跑，数一数多少个不用改就能用”，不写样本数量。
   - risks：1条最可能出问题的地方，写清怎么应对。
-  - load：这个智能体的运行量，你只摘回答里的量，换算由代码做。amount = 回答里说的数量（全公司一共的，所有用它的员工加起来；回答说“每人每天几十条、12个人”就填几百）；unit = 这个数量是每天（day）、每周（week）还是每月（month）；quote = 回答里说这个量的原话，回答里没有就留空字符串，amount 填你的估计；几个智能体分的是同一批工作时，amount 加起来不能超过回答里的总量；days = 每月运行几天：全月都会发生的事按公司每月上班天数算，只在某几天发生的事（比如每月1至10日催票据）才只算那几天；start、end = 运行时段（HH:MM，一般是营业时间，批量整理类任务可以放到夜间低谷电价时段）。
+  - load：这个智能体的运行量，你只摘回答里的量，换算由代码做。mode = item（每来一件就运行一次，比如每条消息、每张单据、每份报告或方案，哪怕每月才做）或 batch（把很多件汇总成一份的定时任务，比如每天一份的日报、每周一份的汇总）；batch 不填 amount。回答说“每月15份月报”就是 item，amount 15，unit month。amount = 回答里说的数量（全公司一共的，所有用它的员工加起来；回答说“每人每天几十条、12个人”就填几百）；unit = 这个数量是每天（day）、每周（week）还是每月（month）；batch 时 unit 是多久跑一次；quote = 回答里说这个量的原话，必须一字不差；回答里没有这项的量就 quote 留空、amount 填0，代码会按行业默认量算并标明是假设，不要自己估；几个智能体分的是同一批工作时，amount 加起来不能超过回答里的总量；days = 每月运行几天：全月都会发生的事按代码给的每月天数，只在某几天发生的事（比如每月1至10日催票据）才只算那几天；start、end = 运行时段（HH:MM），item 按营业时间，batch 可以放到夜间低谷电价时段。
   - sop：实施时要贵方配合的部分。owner = 贵方负责配合的岗位（用回答里出现的岗位）；prep = 贵方要准备的资料或权限，写具体（比如最近的报价Excel、金蝶只读账号）；pilot = 试运行让哪些人在什么范围里用（不写周数）。
   - scope.platform：custom（开发人员写代码，用一台小服务器）、nocode（1个人在扣子、Dify这类零代码平台上配置，读取上传的文件，发布到聊天渠道；不写代码，不实时对接系统）或 diy（和 nocode 一样，但由公司自己的员工照步骤完成，不付开发费）。
   - scope.onPrem：数据不能出公司、要在公司自己服务器上部署模型时填 true。
@@ -163,7 +167,6 @@ function system(): string {
   - scope.knowledgeDocs：none、small（200页以内）或 large。
   - scope.channels：从 web、wecom、dingtalk、feishu、wechat、email、phone 里选。
   - scope.humanReview：输出要人审批就填 true。
-- schedule：公司的营业作息。industry = 行业；daysPerMonth = 公司每月上班或营业的总天数（一般20到26天，餐饮零售可能30天），最忙的那几天写在 peak 里，不要把旺季天数当成 daysPerMonth；open、close = 营业时间（HH:MM）；peak = 最忙的具体时段和日子（写成“每月1至10日”“11:30至13:30”这样，回答里没有就写“回答里没提到，请确认”）；fromAnswers = 作息是不是来自回答；basis = 一句话写清依据，比如“回答说月初10天最忙”或“工厂常见的单班作息，回答里没说”。
 - assumptions：回答里没说、你不得不假设的内容。
 
 只返回一个JSON对象，不要注释，不要markdown，格式如下：
@@ -171,7 +174,19 @@ ${SCHEMA}`;
 }
 
 function interview(answers: Answers): string {
-  return QUESTIONS.map((q, i) => `问题${i + 1}：${q.text}\n回答：${answers[q.id]?.trim() || "（跳过）"}`).join("\n\n");
+  const ctx = contextOf(answers);
+  const quality = qualityOf(answers, ctx);
+  const v = ctx.volume;
+  const said = v.amount && v.unit ? `回答里的量：${v.quote ?? ""}${v.minutes !== undefined ? `，每次约${v.minutes}分钟` : ""}` : "回答里没有可用的数量";
+  const facts = [
+    `行业：${ctx.profile.name}${ctx.industryFromAnswers ? "" : "（按行业默认）"}`,
+    `作息：每周${ctx.daysPerWeek}天，每月${ctx.daysPerMonth}天，每天${hoursText(ctx)}${ctx.hoursFromAnswers ? "" : "（按行业默认）"}；班次：${ctx.profile.shifts}；每天最忙：${ctx.profile.peak}；旺季：${ctx.profile.season}`,
+    said,
+    `行业默认工作量：每天约${ctx.defaultPerDay}件${ctx.profile.volume.what}`,
+    quality.defaulted.length ? `回答不具体、按行业默认的项目：${quality.defaulted.join("、")}` : "所有项目都有具体回答",
+  ];
+  const qa = QUESTIONS.map((q, i) => `问题${i + 1}：${q.text}\n回答：${answers[q.id]?.trim() || "（跳过）"}`).join("\n\n");
+  return `${qa}\n\n代码已确定的事实：\n${facts.map((f) => `- ${f}`).join("\n")}`;
 }
 
 // ---------- 写法：去掉破折号和AI腔 ----------
@@ -266,10 +281,18 @@ export function unbacked(sentence: string, source: string): string[] {
   return (sentence.replace(/,/g, "").match(/\d+(?:\.\d+)?/g) ?? []).filter((n) => !known.has(n));
 }
 
+const PROMPT_LEAK = /系统提示|提示词是|你是一位给中小企业|只输出JSON|只返回一个JSON|代码已确定的事实|字段说明|写作要求|在中国落地的常识|fromAnswers|daysPerMonth|knowledgeDocs|humanReview|runsPerMonth/i;
+
 export function scrub(text: string, dropped: string[], source?: string): string {
   const parts = text.split(/(?<=[。！？!?；;])|(?<=\.)\s+(?=[A-Z0-9"“(])/);
+  let leaking = false;
   const kept = parts.filter((s) => {
     if (!s.trim()) return false;
+    if (leaking || PROMPT_LEAK.test(s)) {
+      leaking = true;
+      dropped.push(`[提示词] ${s.trim().slice(0, 60)}`);
+      return false;
+    }
     if (breaksRedLine(s)) {
       dropped.push(s.trim());
       return false;
@@ -320,13 +343,110 @@ const clampNum = (v: unknown, lo: number, hi: number, fallback: number) => {
 
 type Raw = {
   company?: string;
-  schedule?: Partial<Schedule>;
   summary?: string;
   strengths?: string[];
   gaps?: string[];
   agents?: (Partial<Omit<Agent, "scope" | "estimate" | "load" | "sop">> & { scope?: Partial<Scope>; load?: RawLoad; sop?: Partial<Sop> })[];
   assumptions?: string[];
 };
+
+const fmt = (x: number) => x.toLocaleString("en");
+
+export function testBasisFor(perDay: number): string {
+  const size = testSizeFor(perDay);
+  return `测试样本 = 每天约${fmt(perDay)}次 × ${TEST_DAYS}个工作日（约两周的量）${size === TEST_MIN ? `，不足${TEST_MIN}个按${TEST_MIN}个` : size === TEST_MAX ? `，超过${TEST_MAX}个按${TEST_MAX}个` : ""} = ${size}个；上下限是我们的经验值。`;
+}
+
+export function scheduleOf(ctx: Context): Schedule {
+  const p = ctx.profile;
+  const tag = (fromAnswers: boolean) => (fromAnswers ? "来自回答" : "行业默认");
+  return {
+    industry: p.name,
+    daysPerWeek: ctx.daysPerWeek,
+    daysPerMonth: ctx.daysPerMonth,
+    open: ctx.open,
+    close: ctx.close,
+    allDay: ctx.allDay,
+    shifts: p.shifts,
+    peak: p.peak,
+    season: p.season,
+    fromAnswers: ctx.hoursFromAnswers && ctx.daysFromAnswers,
+    basis:
+      `${ctx.industryFromAnswers ? `按回答归为${p.name}` : "回答里看不出行业，按一般办公室"}；每周${ctx.daysPerWeek}天（${tag(ctx.daysFromAnswers)}）× ${WEEKS_PER_MONTH}周 = 每月${ctx.daysPerMonth}天；每天${hoursText(ctx)}（${tag(ctx.hoursFromAnswers)}）。` +
+      (ctx.hoursFromAnswers && ctx.daysFromAnswers ? "" : p.basis),
+  };
+}
+
+function loadOf(ld: RawLoad, index: number, ctx: Context, schedule: Schedule, quote: string, source: string) {
+  const days = Math.round(clampNum(ld.days, 1, schedule.daysPerMonth, schedule.daysPerMonth));
+  const weekDays = Math.max(1, Math.round(schedule.daysPerMonth / WEEKS_PER_MONTH));
+  const batch = ld.mode === "batch";
+  const backed = Boolean(quote) && /\d|[一二两三四五六七八九十百千万]/.test(quote) && unbacked(quote, source).length === 0 && clampNum(ld.amount, 0, 1_000_000, 0) > 0;
+  const parsed = ctx.volume;
+  let amount: number;
+  let unit: "day" | "week" | "month";
+  let origin: LoadOrigin;
+  let said = quote;
+  if (batch) {
+    amount = 1;
+    unit = ld.unit === "week" || ld.unit === "month" ? ld.unit : "day";
+    origin = "batch";
+  } else if (backed) {
+    amount = clampNum(ld.amount, 0, 1_000_000, 0);
+    unit = ld.unit === "week" || ld.unit === "month" ? ld.unit : "day";
+    origin = "answer";
+  } else if (index === 0 && parsed.amount && parsed.unit) {
+    amount = parsed.amount;
+    unit = parsed.unit;
+    said = parsed.quote ?? "";
+    origin = "answer";
+  } else {
+    amount = ctx.defaultPerDay;
+    unit = "day";
+    origin = "default";
+  }
+  const perDayRaw = unit === "day" ? amount : unit === "week" ? amount / weekDays : amount / days;
+  const perDay = perDayRaw >= 10 ? Math.round(perDayRaw) : Math.max(0.1, Math.round(perDayRaw * 10) / 10);
+  const per = { day: "每天", week: "每周", month: "每月" }[unit];
+  const formula =
+    unit === "day"
+      ? `每天${fmt(amount)}次`
+      : unit === "week"
+        ? `每周${fmt(amount)}次 ÷ 每周${weekDays}个工作日（每月${schedule.daysPerMonth}天 ÷ ${WEEKS_PER_MONTH}周）= 每天约${fmt(perDay)}次`
+        : `每月${fmt(amount)}次 ÷ 每月运行${days}天 = 每天约${fmt(perDay)}次`;
+  const basis =
+    origin === "batch"
+      ? `定时汇总的任务，${per}运行1次，处理的件数不影响次数：${formula}。`
+      : origin === "answer"
+        ? `依据回答“${said}”：${formula}。`
+        : `回答里没有这项的量，按行业默认：${ctx.defaultPerDayHow}。这是假设，签约前用贵方一周的实际记录替换。`;
+  const allDayItem = schedule.allDay && !batch;
+  const load: Load = {
+    perDay,
+    days,
+    start: allDayItem ? "00:00" : batch ? hhmm(ld.start, schedule.open) : schedule.open,
+    end: allDayItem ? "00:00" : batch ? hhmm(ld.end, schedule.close) : schedule.close,
+    basis,
+    fromAnswers: origin === "answer",
+    origin,
+    touTariff: ctx.profile.touTariff,
+  };
+  return { load, amount, unit, perDayRaw };
+}
+
+function workloadOf(load: Load, perDayRaw: number, ctx: Context, amount: number, unit: string) {
+  const minutes = ctx.volume.minutes;
+  if (load.origin !== "answer" || minutes === undefined || ctx.volume.amount !== amount || ctx.volume.unit !== unit) return undefined;
+  const hours = Math.round((perDayRaw * minutes * load.days) / 60);
+  const cost = Math.round((hours * ctx.labour.perHour) / 100) * 100;
+  return {
+    hours,
+    cost,
+    how:
+      `每天约${fmt(load.perDay)}次 × 每次${fmt(minutes)}分钟（来自回答）× 每月${load.days}天 ÷ 60 = 每月约${fmt(hours)}小时；` +
+      `× ${ctx.profile.name}人工成本每小时约${ctx.labour.perHour}元 = 每月约${fmt(cost)}元。这是现在投入在这件事上的人工，不是智能体能省下的量，能替代多少要试运行后实测。`,
+  };
+}
 
 export function buildReport(raw: Raw, answers: Answers, reply: Reply, startedAt: string | null): Report {
   const dropped: string[] = [];
@@ -338,45 +458,14 @@ export function buildReport(raw: Raw, answers: Answers, reply: Reply, startedAt:
     return scrub(t.text, dropped, backed ? source : undefined);
   };
   const l = (v: unknown, backed = false) => (Array.isArray(v) ? v : []).map((x) => s(x, backed)).filter(Boolean);
-  const sch = raw.schedule ?? {};
-  const schedule: Schedule = {
-    industry: s(sch.industry) || "未说明",
-    daysPerMonth: Math.round(clampNum(sch.daysPerMonth, 1, 31, 22)),
-    open: hhmm(sch.open, "09:00"),
-    close: hhmm(sch.close, "18:00"),
-    peak: s(sch.peak),
-    fromAnswers: sch.fromAnswers === true,
-    basis: s(sch.basis),
-  };
+  const ctx = contextOf(answers);
+  const quality = qualityOf(answers, ctx);
+  const schedule = scheduleOf(ctx);
   const onPremDone = new Set<string>();
+  let workloadShown: ReturnType<typeof workloadOf>;
   const agents = (raw.agents ?? []).slice(0, 3).map((a, index): Agent => {
-    let unit = "day";
-    let amount = 0;
-    let perDayRaw = 0;
     const ld: RawLoad = a.load ?? {};
-    const days = Math.round(clampNum(ld.days, 1, 31, schedule.daysPerMonth));
-    amount = clampNum(ld.amount, 0, 1_000_000, 10);
-    unit = ld.unit === "week" || ld.unit === "month" ? ld.unit : "day";
-    const weekDays = Math.max(1, Math.round(schedule.daysPerMonth / WEEKS_PER_MONTH));
-    perDayRaw = unit === "day" ? amount : unit === "week" ? amount / weekDays : amount / days;
-    const perDay = perDayRaw >= 10 ? Math.round(perDayRaw) : Math.max(0.1, Math.round(perDayRaw * 10) / 10);
-    const quote = s(ld.quote);
-    const fromAnswers = Boolean(quote);
-    const fmt = (x: number) => x.toLocaleString("en");
-    const formula =
-      unit === "day"
-        ? `每天${fmt(amount)}次`
-        : unit === "week"
-          ? `每周${fmt(amount)}次 ÷ 每周${weekDays}个工作日（每月${schedule.daysPerMonth}天 ÷ ${WEEKS_PER_MONTH}周）= 每天约${fmt(perDay)}次`
-          : `每月${fmt(amount)}次 ÷ 每月运行${days}天 = 每天约${fmt(perDay)}次`;
-    const load: Load = {
-      perDay,
-      days,
-      start: hhmm(ld.start, schedule.open),
-      end: hhmm(ld.end, schedule.close),
-      basis: fromAnswers ? `依据回答“${quote}”：${formula}。` : `回答里没有这项的量，按${formula}假设，请确认。`,
-      fromAnswers,
-    };
+    const { load, amount, unit, perDayRaw } = loadOf(ld, index, ctx, schedule, s(ld.quote), source);
     const sp = a.sop ?? {};
     const sop: Sop = { owner: s(sp.owner) || "贵方业务负责人", prep: l(sp.prep, true).slice(0, 4), pilot: s(sp.pilot, true) || "先让一小部分员工在日常工作中试用" };
     // 每月运行次数由代码算：每个工作日几次 × 每月几天
@@ -389,7 +478,7 @@ export function buildReport(raw: Raw, answers: Answers, reply: Reply, startedAt:
     const reuse = base.onPrem && onPremDone.has(kind);
     if (base.onPrem) onPremDone.add(kind);
     // 回答给的是月量就直接用月量；给的是日量或周量，用没取整的每天次数 × 每月天数
-    const runsPerMonth = Math.round(unit === "month" ? amount : perDayRaw * days);
+    const runsPerMonth = Math.round(unit === "month" ? amount : perDayRaw * load.days);
     const scope = { ...base, runsPerMonth, reuse };
     return {
       name: s(a.name),
@@ -406,8 +495,9 @@ export function buildReport(raw: Raw, answers: Answers, reply: Reply, startedAt:
       load,
       sop,
       testSize: testSizeFor(load.perDay),
+      testBasis: testBasisFor(load.perDay),
       scope,
-      estimate: estimate(scope, load),
+      estimate: { ...estimate(scope, load), workload: workloadShown ? undefined : (workloadShown = workloadOf(load, perDayRaw, ctx, amount, unit)) },
     };
   });
   if (agents.length !== 3) throw new Error(`expected 3 agents, got ${agents.length}`);
@@ -425,6 +515,7 @@ export function buildReport(raw: Raw, answers: Answers, reply: Reply, startedAt:
     budget: parseBudget(answers.budget),
     answered: Object.values(answers).filter((x) => String(x ?? "").trim()).length,
     schedule,
+    quality,
     summary: s(raw.summary, true),
     strengths: l(raw.strengths, true).slice(0, 3),
     gaps: l(raw.gaps, true).slice(0, 3),

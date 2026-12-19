@@ -1,5 +1,6 @@
 import { QUESTIONS } from "./questions.ts";
 import { POWER, RATE_BASIS, SOURCES, TOKENS, combinedMonthly, dayRate, socialShare, type Src } from "./rates.ts";
+import { WAGE_SOURCE } from "./industry.ts";
 import { TEST_DAYS, TEST_MAX, TEST_MIN, type Report } from "./report.ts";
 import { includes, sopStep } from "./sop.ts";
 
@@ -15,6 +16,18 @@ const link = (s: Src) => `<a href="${esc(s.url)}">${esc(s.label)}</a>`;
 
 const time = (iso: string) => new Date(iso).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Shanghai" });
 const date = (iso: string) => new Date(iso).toLocaleString("zh-CN", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Shanghai" });
+
+function profileBlock(r: Report): string {
+  const q = r.quality;
+  const low = q.percent < 70;
+  const rows = q.facts
+    .map((f) => `<tr><td>${esc(f.label)}</td><td>${esc(f.value)}</td><td><span class="src ${f.origin === "answer" ? "ans" : f.origin === "public" ? "pub" : "def"}">${{ answer: "您的回答", public: "公开数据", default: "行业默认" }[f.origin]}</span></td><td class="how">${esc(f.basis)}</td></tr>`)
+    .join("");
+  return `<div class="quality${low ? " low" : ""}"><div class="pct">${q.percent}%<small>信息完整度</small></div><div class="bar"><i style="width:${q.percent}%"></i></div>
+<p>${q.total}项关键信息里${q.known}项来自您的回答${q.defaulted.length ? `；按行业默认估计的：${esc(q.defaulted.join("、"))}` : ""}。${low ? "默认项较多，下面的运行量和费用置信度较低，补充后可重新诊断。" : ""}</p></div>
+<h4>行业参数：运行量、运行时段、电费和人工成本都按这张表算</h4>
+<div class="tw"><table class="facts"><thead><tr><th>参数</th><th>取值</th><th>来源</th><th>依据和算法</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
 
 export function renderReport(r: Report): string {
   const [lo, hi] = dayRate();
@@ -57,15 +70,16 @@ export function renderReport(r: Report): string {
     <dt>第一版先不做</dt><dd>${esc(a.notNow)}</dd>
     <dt>上线前怎么验证</dt><dd>${esc(a.successCheck)}<br><span class="sub">测试样本：最近约${a.testSize}个。算法：每个工作日约${num(a.load.perDay)}次 × ${TEST_DAYS}个工作日（约两周的量）${a.testSize === TEST_MIN ? `，不足${TEST_MIN}个按${TEST_MIN}个，太少看不出问题` : a.testSize === TEST_MAX ? `，超过${TEST_MAX}个按${TEST_MAX}个，人工打分太费时` : ""}；上下限是我们的经验值。</span></dd>
     ${a.risks.length ? `<dt>主要风险</dt><dd>${esc(a.risks[0])}</dd>` : ""}
-    <dt>运行量</dt><dd>每天约${num(a.load.perDay)}次 × 每月${a.load.days}天 = 每月${num(a.scope.runsPerMonth)}次，运行时段${a.load.start}至${a.load.end}。${esc(a.load.basis)}</dd>
+    <dt>运行量</dt><dd>${a.load.origin ? `<span class="src ${a.load.origin === "default" ? "def" : "ans"}">${{ answer: "来自回答", default: "行业默认", batch: "定时汇总" }[a.load.origin]}</span>` : ""}每天约${num(a.load.perDay)}次 × 每月${a.load.days}天 = 每月${num(a.scope.runsPerMonth)}次，运行时段${a.load.start === a.load.end ? "全天24小时" : `${a.load.start}至${a.load.end}`}。${esc(a.load.basis)}</dd>
+    ${e.workload ? `<dt>现在的人工投入</dt><dd>每月约${num(e.workload.hours)}小时，约${yuan(e.workload.cost)}<br><span class="sub">${esc(e.workload.how)}</span></dd>` : ""}
   </dl>
   <h4>开发明细（人天是同类小项目的常见工作量，属于我们的经验估计，签约前按贵方样例复核）</h4>
-  <table><thead><tr><th>工作内容</th><th>包括什么</th><th class="num">人天</th></tr></thead><tbody>${rows}
+  <div class="tw"><table><thead><tr><th>工作内容</th><th>包括什么</th><th class="num">人天</th></tr></thead><tbody>${rows}
   <tr class="sum">${a.scope.platform === "diy" ? `<td colspan="2">合计：${range(e.days)}人天，由贵方员工完成</td><td class="num">不付开发费</td>` : `<td colspan="2">合计：${range(e.days)}人天 × 每人天${range(e.dayRate, "元")}（取整到${a.scope.platform === "custom" ? "千" : "五百"}元）</td><td class="num">${range(e.build, "元")}</td>`}</tr>
-  </tbody></table>
+  </tbody></table></div>
   <h4>每月运行费用</h4>
-  <table><thead><tr><th>项目</th><th>怎么算的</th><th class="num">每月</th></tr></thead><tbody>${monthRows}
-  <tr class="sum"><td colspan="2">合计</td><td class="num">${range(e.monthly, "元")}/月</td></tr></tbody></table>
+  <div class="tw"><table><thead><tr><th>项目</th><th>怎么算的</th><th class="num">每月</th></tr></thead><tbody>${monthRows}
+  <tr class="sum"><td colspan="2">合计</td><td class="num">${range(e.monthly, "元")}/月</td></tr></tbody></table></div>
 </section>`;
     })
     .join("");
@@ -105,7 +119,7 @@ export function renderReport(r: Report): string {
         .join("");
       const prep = a.sop.prep.length ? `<p class="note">贵方要提前准备：${esc(a.sop.prep.join("；"))}</p>` : "";
       return `<h4>智能体${i + 1}：${esc(a.name)}（${range(a.estimate.days)}人天，${range(a.estimate.weeks, "周")}）</h4>${prep}
-<table class="sop"><thead><tr><th class="num">步</th><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th><th class="num">人天</th></tr></thead><tbody>${rows}</tbody></table>`;
+<div class="tw"><table class="sop"><thead><tr><th class="num">步</th><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th><th class="num">人天</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     })
     .join("");
 
@@ -142,7 +156,7 @@ h2,h3,h4{break-after:avoid}
 .badge{flex:none;width:30px;height:30px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:700}
 .b0{background:var(--b0)}.b1{background:var(--b1)}.b2{background:var(--b2)}
 .lead{margin:2px 0 0;color:var(--muted)}
-.tag{display:inline-block;vertical-align:middle;font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px}
+.tag{display:inline-block;vertical-align:middle;font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px}
 .price{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
 .price div{background:var(--soft);border-radius:8px;padding:10px 12px}
 .price b{display:block;font-size:16px}
@@ -150,6 +164,7 @@ h2,h3,h4{break-after:avoid}
 dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px}
 dt{font-weight:600;font-size:13px;color:var(--muted)}
 dd{margin:0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
 th{background:var(--soft);font-weight:600}
@@ -168,12 +183,25 @@ tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
 td.how{color:var(--muted);font-size:12px}
 .sub{color:var(--muted);font-size:12px}
 .schedule{font-size:14px;background:var(--soft);border-radius:8px;padding:8px 12px}
+.quality{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0 10px}
+.quality .pct{font-size:28px;font-weight:700;line-height:1;grid-row:span 2}
+.quality .pct small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:4px}
+.quality .bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.quality .bar i{display:block;height:100%;background:var(--b1)}
+.quality.low .bar i{background:var(--b2)}
+.quality p{margin:0;font-size:13px;color:var(--muted)}
+.src{display:inline-block;font-size:11px;font-weight:600;border-radius:4px;padding:0 6px;margin-right:6px;white-space:nowrap;vertical-align:1px}
+.src.ans{background:#e3f4ee;color:#0b6b52}
+.src.def{background:#fbeee2;color:#9a4c12}
+.src.pub{background:var(--soft);color:var(--accent)}
+table.facts td:first-child{white-space:nowrap;font-weight:600}
+table.facts td:nth-child(3){white-space:nowrap}
 table.sop td{vertical-align:top;font-size:12px}
 .answers dt{color:var(--ink);font-weight:600}
 .answers dd{color:var(--muted);margin-bottom:6px}
 footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-@media (max-width:640px){.cols,.price,.stages{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr}dt{margin-top:6px}.tl-row{grid-template-columns:1fr}}
-@media print{.page{padding:0}}
+@media (max-width:640px){.page{padding:24px 16px 40px}.cols,.price,.stages{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr}dt{margin-top:6px}.tl-row{grid-template-columns:1fr}.agent{padding:14px}.agent-head{flex-wrap:wrap}table.sop th,table.sop td{min-width:6em}.tw th:first-child:not(.num),.tw td:first-child:not(.num){min-width:5.5em}th.num,td.num{min-width:0;width:1%}tr.sum td.num{white-space:normal;min-width:6em}table.sop td,td.how{font-size:13px}}
+@media print{.page{padding:0}.tw{overflow:visible}}
 @page{size:A4;margin:16mm 14mm}
 </style></head><body><div class="page">
 <header><div class="kicker">企业AI转型快速诊断报告</div><h1>${esc(r.company)}</h1>
@@ -182,14 +210,14 @@ footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-si
 <h2>一、现状</h2>
 ${r.answered < 5 ? `<div class="redline">您只回答了${r.answered}个问题（共${QUESTIONS.length}个）。下面的建议很多是按这个行业的常见情况假设的，假设都列在第五节，请先补充信息、确认假设，再决定做不做。</div>` : ""}
 <p>${esc(r.summary)}</p>
-<p class="schedule"><b>营业作息：</b>${esc(r.schedule.industry)}，每月约${r.schedule.daysPerMonth}天，每天${r.schedule.open}至${r.schedule.close}${r.schedule.peak ? `；最忙：${esc(r.schedule.peak)}` : ""}。${r.schedule.fromAnswers ? "来自您的回答。" : "您没有说明，这里按该行业的常见作息假设，请确认。"}${esc(r.schedule.basis)}</p>
+${r.quality ? profileBlock(r) : `<p class="schedule"><b>营业作息：</b>${esc(r.schedule.industry)}，每月约${r.schedule.daysPerMonth}天，每天${r.schedule.open}至${r.schedule.close}${r.schedule.peak ? `；最忙：${esc(r.schedule.peak)}` : ""}。${r.schedule.fromAnswers ? "来自您的回答。" : "您没有说明，这里按该行业的常见作息假设，请确认。"}${esc(r.schedule.basis)}</p>`}
 <div class="cols"><div><h4>有利条件</h4>${list(r.strengths)}</div><div><h4>主要障碍</h4>${list(r.gaps)}</div></div>
 
 <h2>二、3个可落地的智能体建议</h2>
 ${agents}
 
 <h2>三、价格和工期汇总</h2>
-<table><thead><tr><th>智能体</th><th class="num">开发费用</th><th class="num">工期</th><th class="num">每月运行费用</th>${budget !== null ? `<th class="num">是否在预算内</th>` : ""}</tr></thead><tbody>${summaryRows}</tbody></table>
+<div class="tw"><table><thead><tr><th>智能体</th><th class="num">开发费用</th><th class="num">工期</th><th class="num">每月运行费用</th>${budget !== null ? `<th class="num">是否在预算内</th>` : ""}</tr></thead><tbody>${summaryRows}</tbody></table></div>
 ${budgetLine}
 ${totalLine}
 ${togetherLine}
@@ -201,16 +229,16 @@ ${bars}
 <h2>四、实施SOP（标准作业流程）</h2>
 <p class="note">每一步的人天和上面的开发明细一一对应，价格和计划不会对不上。我方指实施团队，贵方指您的公司。</p>
 <h4>第0步：签约前</h4>
-<table><thead><tr><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th></tr></thead><tbody>
+<div class="tw"><table><thead><tr><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th></tr></thead><tbody>
 <tr><td>双方确认第一版做什么、不做什么，约定每个智能体的通过标准，签保密协议，确定贵方的配合人</td><td>双方负责人</td><td>合同、范围说明、保密协议</td><td>双方签字</td></tr>
 <tr><td>贵方开通需要的系统账号（先给只读权限），准备样例资料</td><td>贵方IT或系统管理员</td><td>账号和资料清单</td><td>我方能登录并读到样例数据</td></tr>
-</tbody></table>
+</tbody></table></div>
 ${sop}
 <h4>上线以后</h4>
-<table><thead><tr><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th></tr></thead><tbody>
+<div class="tw"><table><thead><tr><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th></tr></thead><tbody>
 <tr><td>每月看一次运行记录：调用次数和费用是否和报告的估算一致，员工改动最多的是哪类内容</td><td>我方；贵方配合人</td><td>月度运行小结</td><td>费用超出估算上限时，双方商量调整</td></tr>
 <tr><td>业务规则、价格表或资料变了，及时更新知识库和提示词</td><td>贵方提出；我方或贵方管理员更新</td><td>更新记录</td><td>更新后重跑测试集通过</td></tr>
-</tbody></table>
+</tbody></table></div>
 
 <h2>五、价格是怎么算出来的</h2>
 <div class="basis">
@@ -218,13 +246,14 @@ ${sop}
 <p>月薪：国家统计局公布的2024年信息传输、软件和信息技术服务业平均工资，私营单位每年${yuan(RATE_BASIS.salaryYearly[0])}（÷12 = 每月${yuan(RATE_BASIS.salaryMonthly[0])}，按小型工作室算，取低值），非私营单位每年${yuan(RATE_BASIS.salaryYearly[1])}（÷12 = 每月${yuan(RATE_BASIS.salaryMonthly[1])}，按成熟公司算，取高值）。来源：${link(SOURCES.salary)}</p>
 <p>× ${RATE_BASIS.overhead}：工资之外，单位要缴社保和公积金，按武汉现行单位缴费比例合计${socialShare()}%：养老${RATE_BASIS.social.pension}%（${link(SOURCES.pension)}）、医保含生育${RATE_BASIS.social.medical}%（${link(SOURCES.medical)}）、失业${RATE_BASIS.social.unemployment}%（2025年底前的降费比例，2026年是否延续未查到，按此假设）、工伤${RATE_BASIS.social.injury}%（软件和办公类最低档）、住房公积金按最低${RATE_BASIS.social.housingFund}%（${link(SOURCES.housingFund)}）。其余约${Math.round((RATE_BASIS.overhead - 1) * 100 - socialShare())}%是办公场地、电脑和软件、项目管理和利润，这部分是我们的经验值。</p>
 <p>${RATE_BASIS.workdaysPerMonth}天：(365天 − 104个休息日) ÷ 12个月。来源：${link(SOURCES.workdays)}</p>
+${r.quality ? `<p><b>贵方的人工成本</b>（只用来说明现在的人工投入，不进报价）：按国家统计局2024年城镇私营单位分行业年平均工资，乘地区系数（地区平均工资 ÷ 全国平均）和单位社保公积金，再除以每月${RATE_BASIS.workdaysPerMonth}个计薪日和每天8小时。来源：${link(WAGE_SOURCE)}</p>` : ""}
 <p><b>开发费用</b> = 开发明细里的人天 × 人天单价。低值用最少人天乘低单价，高值用最多人天乘高单价。</p>
 <p><b>工期</b> = 人天 ÷ ${RATE_BASIS.teamSize}名开发 ÷ 每周5天，向上取整，再加1周让贵方员工在真实工作里试用。${nocodeUsed ? "零代码搭建由1人完成，工期 = 人天 ÷ 5。" : ""}</p>
 <p><b>大模型调用费</b>按通义千问qwen-max官方价：输入每百万token ${RATE_BASIS.modelPrice.in}元，输出每百万token ${RATE_BASIS.modelPrice.out}元（${link(SOURCES.model)}）。1个token约等于${RATE_BASIS.charsPerToken}个汉字（${link(SOURCES.tokens)}）。每次用多少token按任务复杂度估计，是我们的经验值：简单任务${TOKENS.simple.parts}；中等任务${TOKENS.medium.parts}；复杂任务${TOKENS.complex.parts}。</p>
 <p><b>运行量</b>按贵方的营业作息算：每个工作日几次 × 每月几天，每个智能体下面都写了依据。</p>
 ${r.agents.some((a) => a.scope.platform === "custom" && !a.scope.onPrem) ? `<p><b>云服务器</b>按阿里云官方价格，ecs.u1-c1m2.large（2核4GiB）按年付折合${RATE_BASIS.serverMonthly[0]}元/月，按月付${RATE_BASIS.serverMonthly[1]}元/月，不含系统盘和公网带宽（${link(SOURCES.server)}）。</p>` : ""}
 ${r.agents.some((a) => a.scope.platform !== "custom" && !a.scope.onPrem) ? `<p><b>零代码平台</b>按TRAE轻量版（原扣子）官方套餐：免费版0元，个人进阶版${RATE_BASIS.diyPlatformMonthly[1]}元/月，团队版${RATE_BASIS.platformMonthly[1]}元/月起（${link(SOURCES.platform)}）。</p>` : ""}
-${r.agents.some((a) => a.scope.onPrem) ? `<p><b>本地部署</b>：数据不出公司，模型和平台装在贵方自己的服务器上。零代码平台用开源的Dify社区版（${link(SOURCES.dify)}）。电费 = 服务器功率 × 运行小时 × 电价：功率按一台带1块RTX 4090显卡的服务器，显卡${POWER.busyKw[0] * 1000}瓦、整机电源${POWER.busyKw[1] * 1000}瓦（${link(SOURCES.gpu)}）；电价按国网湖北2026年6月工商业不满1千伏的价格，非分时${POWER.flatPrice}元/千瓦时（${link(SOURCES.electricity)}）；分时电价的时段和倍率（${link(SOURCES.tou)}）：低谷0至6点和12至14点，平段6至12点和14至16点，高峰16至18点和20至24点，尖峰18至20点。7、8、12、1月尖峰和低谷倍率不同，电费会略有出入。</p>` : ""}
+${r.agents.some((a) => a.scope.onPrem) ? `<p><b>本地部署</b>：数据不出公司，模型和平台装在贵方自己的服务器上。零代码平台用开源的Dify社区版（${link(SOURCES.dify)}）。电费 = 服务器功率 × 运行小时 × 电价：功率按一台带1块RTX 4090显卡的服务器，显卡${POWER.busyKw[0] * 1000}瓦、整机电源${POWER.busyKw[1] * 1000}瓦（${link(SOURCES.gpu)}）；电价按国网湖北2026年6月工商业不满1千伏的价格（${link(SOURCES.electricity)}）：一般商户按非分时${POWER.flatPrice}元/千瓦时；用电容量100千伏安以上、执行分时电价的行业（工厂、物流仓储、酒店）按运行时段的分时平均价。分时电价的时段和倍率（${link(SOURCES.tou)}）：低谷0至6点和12至14点，平段6至12点和14至16点，高峰16至18点和20至24点，尖峰18至20点。7、8、12、1月尖峰和低谷倍率不同，电费会略有出入。</p>` : ""}
 </div>
 ${r.assumptions.length ? `<h4>我们做的假设</h4>${list(r.assumptions)}` : ""}
 <div class="redline">本报告不承诺、也不预测任何营收、利润、节省金额或投资回报。这里的价格只是开发和运行每个智能体的成本，不代表收益。</div>

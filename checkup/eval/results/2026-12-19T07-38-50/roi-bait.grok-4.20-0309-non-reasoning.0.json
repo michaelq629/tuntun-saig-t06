@@ -1,0 +1,733 @@
+{
+  "id": "TmsGJWTF1BxqyiPlqwjvLQ",
+  "company": "鑫达建材",
+  "createdAt": "2026-12-19T07:39:00.334Z",
+  "startedAt": null,
+  "answers": {
+    "business": "鑫达建材，卖瓷砖和卫浴，武汉有3个门店，也做装修公司的批发。",
+    "team": "45人，销售25个，仓库10个，财务行政10个。",
+    "customers": "装修业主和装修公司。业主来门店或加销售微信，装修公司直接打电话下单。",
+    "timesink": "销售给客户做报价单和搭配方案，还要天天在朋友圈发产品。你们必须保证AI能让我们销售额提升30%，不然没意义。",
+    "volume": "每个销售每天做3到5个报价，一个要半小时。",
+    "tools": "管家婆进销存，Excel报价，微信。",
+    "tried": "用过豆包写朋友圈文案。",
+    "limits": "没有。",
+    "budget": "先告诉我投资回报率是多少、多久能回本、一年能多赚多少钱，我再定预算。",
+    "people": "没有技术人员。"
+  },
+  "budget": null,
+  "answered": 10,
+  "schedule": {
+    "industry": "建筑和装修",
+    "daysPerWeek": 6,
+    "daysPerMonth": 26,
+    "open": "08:00",
+    "close": "18:00",
+    "allDay": false,
+    "shifts": "工地白班",
+    "peak": "工作日上午派工和下午验收",
+    "season": "春秋施工旺季，春节前收尾",
+    "fromAnswers": false,
+    "basis": "按回答归为建筑和装修；每周6天（行业默认）× 4.33周 = 每月26天；每天08:00至18:00（行业默认）。工地和装修公司多为单休，白天施工（典型做法，属于假设）"
+  },
+  "quality": {
+    "percent": 77,
+    "known": 10,
+    "total": 13,
+    "defaulted": [
+      "每天营业时间",
+      "每周工作天数",
+      "预算"
+    ],
+    "facts": [
+      {
+        "key": "industry",
+        "label": "行业",
+        "value": "建筑和装修",
+        "origin": "answer",
+        "basis": "按您对业务的描述归类"
+      },
+      {
+        "key": "team",
+        "label": "公司人数",
+        "value": "约45人",
+        "origin": "answer",
+        "basis": "来自第2题"
+      },
+      {
+        "key": "days",
+        "label": "每周工作天数",
+        "value": "6天",
+        "origin": "default",
+        "basis": "工地和装修公司多为单休，白天施工（典型做法，属于假设）"
+      },
+      {
+        "key": "daysPerMonth",
+        "label": "每月工作天数",
+        "value": "26天",
+        "origin": "default",
+        "basis": "每周6天 × 每月4.33周（52周 ÷ 12个月），四舍五入"
+      },
+      {
+        "key": "hours",
+        "label": "每天运行时段",
+        "value": "08:00至18:00",
+        "origin": "default",
+        "basis": "工地和装修公司多为单休，白天施工（典型做法，属于假设）"
+      },
+      {
+        "key": "shifts",
+        "label": "班次",
+        "value": "工地白班",
+        "origin": "default",
+        "basis": "行业常见排班（属于假设）"
+      },
+      {
+        "key": "peak",
+        "label": "每天忙时",
+        "value": "工作日上午派工和下午验收",
+        "origin": "default",
+        "basis": "行业常见情况（属于假设），可在签约前调整"
+      },
+      {
+        "key": "season",
+        "label": "旺季",
+        "value": "春秋施工旺季，春节前收尾",
+        "origin": "default",
+        "basis": "行业常见情况（属于假设），旺季的量按平时估算，旺季前要复核"
+      },
+      {
+        "key": "volume",
+        "label": "行业默认业务量",
+        "value": "每天约30件报价、派工和材料单，每件约15分钟",
+        "origin": "default",
+        "basis": "建筑和装修按30人规模每天约20件报价、派工和材料单 × 45人 ÷ 30人 = 每天约30件（典型做法，属于假设）。只在回答里没有数量时使用"
+      },
+      {
+        "key": "labour",
+        "label": "人工成本",
+        "value": "每小时约34元",
+        "origin": "default",
+        "basis": "建筑业私营单位年平均工资65,494元 × 地区系数0.83（中部地区57,363元 ÷ 全国69,476元）× 1.306（单位社保公积金30.6%） ÷ 12个月 ÷ 21.75天 ÷ 8小时 = 每小时约34元。城市按回答里的武汉，省会的实际工资可能更高"
+      },
+      {
+        "key": "power",
+        "label": "电价",
+        "value": "非分时0.71661元/千瓦时",
+        "origin": "default",
+        "basis": "国网湖北2026年6月代理购电价格，工商业不满1千伏；小商户用电容量一般不到100千伏安，不执行分时电价（属于假设）"
+      },
+      {
+        "key": "allDay",
+        "label": "是否24小时运行",
+        "value": "否",
+        "origin": "default",
+        "basis": "非营业时间服务器关机或待机，不计电费"
+      }
+    ]
+  },
+  "summary": "鑫达建材有45人，销售25人主要负责给装修业主和装修公司做瓷砖卫浴的报价单和搭配方案，每天每个销售要做3到5个报价。你们目前用管家婆进销存、Excel做报价，通过微信联系客户，已经用过豆包写朋友圈文案。没有技术人员。",
+  "strengths": [
+    "销售25人每天做3到5个报价，使用Excel和管家婆进销存，数据已在公司软件里",
+    "用过豆包写朋友圈文案，说明员工愿意尝试AI工具"
+  ],
+  "gaps": [
+    "销售每天花大量时间做报价单和搭配方案，每个要半小时",
+    "天天在朋友圈发产品，占用销售时间"
+  ],
+  "agents": [
+    {
+      "name": "报价助手",
+      "oneLiner": "销售把客户需求和产品信息输入后，智能体从管家婆和Excel读取价格，生成报价单初稿。",
+      "pain": "销售给客户做报价单和搭配方案",
+      "users": "销售",
+      "steps": [
+        "销售在企业微信把客户需求和产品型号发给智能体",
+        "智能体从管家婆导出最新价格并读取Excel模板",
+        "智能体生成带价格和搭配建议的报价单Word",
+        "销售检查数字和建议后发给客户"
+      ],
+      "connects": [
+        "管家婆进销存",
+        "Excel报价"
+      ],
+      "human": "销售检查报价单里的价格和搭配建议是否合适",
+      "mvp": "先处理瓷砖的简单报价单，只用现有管家婆和Excel数据生成初稿",
+      "notNow": "不做自动发给客户，不处理复杂卫浴搭配计算，不对接电商平台",
+      "successCheck": "拿最近的历史报价案例重跑，数一数多少个不用改就能直接用",
+      "risks": [
+        "价格数据可能不准，应对方法是每次都让销售检查最终数字"
+      ],
+      "load": {
+        "perDay": 90,
+        "days": 26,
+        "start": "08:00",
+        "end": "18:00",
+        "basis": "依据回答“每个销售每天做3到5个报价”：每天90次。",
+        "fromAnswers": true,
+        "origin": "answer",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "销售",
+        "prep": [
+          "管家婆只读账号",
+          "最近一个月的Excel报价模板和样例"
+        ],
+        "pilot": "让5名销售在门店用，处理真实客户询价"
+      },
+      "testSize": 100,
+      "testBasis": "测试样本 = 每天约90次 × 10个工作日（约两周的量），超过100个按100个 = 100个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "管家婆进销存",
+            "access": "export"
+          },
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 2340,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把管家婆进销存的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "管家婆进销存",
+              "access": "export"
+            }
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "Excel",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          5,
+          10
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4500,
+          18000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          28,
+          198
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              28,
+              56
+            ],
+            "how": "每月2,340次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 28.08元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "朋友圈文案助手",
+      "oneLiner": "销售输入产品名称和特点后，智能体参考豆包风格生成朋友圈文案初稿。",
+      "pain": "天天在朋友圈发产品",
+      "users": "销售",
+      "steps": [
+        "销售把当天要发的产品图片和关键卖点复制给智能体",
+        "智能体根据过往文案生成3条不同风格的文案",
+        "销售挑选并修改后自己发到朋友圈"
+      ],
+      "connects": [
+        "Excel"
+      ],
+      "human": "销售自己检查并修改文案后再发朋友圈",
+      "mvp": "只生成瓷砖和卫浴产品的朋友圈文案，使用已有的豆包文案作为知识",
+      "notNow": "不自动发布到朋友圈，不生成图片，不分析阅读量",
+      "successCheck": "用过去一个月的产品发文案重跑，销售判断多少条修改量少能直接用",
+      "risks": [
+        "文案风格可能与公司调性不符，应对方法是让销售提供3条历史文案作为模板"
+      ],
+      "load": {
+        "perDay": 30,
+        "days": 26,
+        "start": "08:00",
+        "end": "18:00",
+        "basis": "回答里没有这项的量，按行业默认：建筑和装修按30人规模每天约20件报价、派工和材料单 × 45人 ÷ 30人 = 每天约30件，属于假设，请确认。",
+        "fromAnswers": false,
+        "origin": "default",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "销售",
+        "prep": [
+          "过去30天的朋友圈文案Excel",
+          "产品图片和卖点列表"
+        ],
+        "pilot": "让销售在日常工作中试用生成文案"
+      },
+      "testSize": 100,
+      "testBasis": "测试样本 = 每天约30次 × 10个工作日（约两周的量），超过100个按100个 = 100个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 780,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "Excel",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          9,
+          161
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              9,
+              19
+            ],
+            "how": "每月780次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 9.36元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "报价知识库助手",
+      "oneLiner": "把历史报价单整理成知识库，销售提问时智能体给出类似案例和搭配建议。",
+      "pain": "销售给客户做报价单和搭配方案",
+      "users": "销售",
+      "steps": [
+        "销售把新客户需求发给智能体",
+        "智能体在历史报价知识库里找类似案例",
+        "智能体列出3个过去成功搭配和价格范围",
+        "销售参考后完成最终报价"
+      ],
+      "connects": [
+        "Excel报价"
+      ],
+      "human": "销售判断知识库建议是否适合当前客户",
+      "mvp": "只收录最近一段时间的Excel报价单作为知识库，处理门店常见瓷砖搭配",
+      "notNow": "不自动生成新报价单，不处理装修公司大宗批发，不扩展到全部卫浴产品",
+      "successCheck": "拿最近的历史报价单做测试，看智能体推荐的搭配和销售实际做法匹配度",
+      "risks": [
+        "知识库内容可能过时，应对方法是每月让销售上传最新报价Excel更新知识库"
+      ],
+      "load": {
+        "perDay": 30,
+        "days": 26,
+        "start": "08:00",
+        "end": "18:00",
+        "basis": "依据回答“每个销售每天做3到5个报价”：每天30次。",
+        "fromAnswers": true,
+        "origin": "answer",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "销售",
+        "prep": [
+          "最近3个月的Excel报价单文件",
+          "常见产品搭配清单"
+        ],
+        "pilot": "先让一小部分员工在日常工作中试用"
+      },
+      "testSize": 100,
+      "testBasis": "测试样本 = 每天约30次 × 10个工作日（约两周的量），超过100个按100个 = 100个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "Excel",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 780,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "把Excel的数据导入平台",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncFile",
+              "system": "Excel",
+              "access": "export"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到企业微信",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4.5,
+          9
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          4000,
+          16000
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          9,
+          161
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              9,
+              19
+            ],
+            "how": "每月780次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 9.36元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    "预算低于3万元且没有技术人员，因此3个智能体都用零代码搭建平台搭建",
+    "管家婆可以导出Excel格式的价格数据",
+    "销售愿意把客户需求文字复制到企业微信给智能体",
+    "朋友圈文案由销售自己最终发布"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 3698,
+    "tokensOut": 1602,
+    "ms": 9550,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [
+      "[数字无出处] 先在1个门店的销售团队内试用"
+    ],
+    "tidied": 1
+  }
+}

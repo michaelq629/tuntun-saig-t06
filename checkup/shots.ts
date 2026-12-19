@@ -1,5 +1,5 @@
 // End-to-end browser test and screenshots: does the interview in a real browser, waits for the report, downloads the PDF.
-// Usage: node --import tsx checkup/shots.ts [sample-slug] [base-url]   (server must be running)
+// Usage: node --import tsx shots.ts [sample-slug] [base-url]   (server must be running)
 import { mkdirSync, statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

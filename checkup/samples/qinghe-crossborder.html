@@ -28,7 +28,7 @@ h2,h3,h4{break-after:avoid}
 .badge{flex:none;width:30px;height:30px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:700}
 .b0{background:var(--b0)}.b1{background:var(--b1)}.b2{background:var(--b2)}
 .lead{margin:2px 0 0;color:var(--muted)}
-.tag{display:inline-block;vertical-align:middle;font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px}
+.tag{display:inline-block;vertical-align:middle;font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px}
 .price{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
 .price div{background:var(--soft);border-radius:8px;padding:10px 12px}
 .price b{display:block;font-size:16px}
@@ -36,6 +36,7 @@ h2,h3,h4{break-after:avoid}
 dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:6px 14px}
 dt{font-weight:600;font-size:13px;color:var(--muted)}
 dd{margin:0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
 th{background:var(--soft);font-weight:600}
@@ -54,52 +55,69 @@ tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
 td.how{color:var(--muted);font-size:12px}
 .sub{color:var(--muted);font-size:12px}
 .schedule{font-size:14px;background:var(--soft);border-radius:8px;padding:8px 12px}
+.quality{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0 10px}
+.quality .pct{font-size:28px;font-weight:700;line-height:1;grid-row:span 2}
+.quality .pct small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:4px}
+.quality .bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.quality .bar i{display:block;height:100%;background:var(--b1)}
+.quality.low .bar i{background:var(--b2)}
+.quality p{margin:0;font-size:13px;color:var(--muted)}
+.src{display:inline-block;font-size:11px;font-weight:600;border-radius:4px;padding:0 6px;margin-right:6px;white-space:nowrap;vertical-align:1px}
+.src.ans{background:#e3f4ee;color:#0b6b52}
+.src.def{background:#fbeee2;color:#9a4c12}
+.src.pub{background:var(--soft);color:var(--accent)}
+table.facts td:first-child{white-space:nowrap;font-weight:600}
+table.facts td:nth-child(3){white-space:nowrap}
 table.sop td{vertical-align:top;font-size:12px}
 .answers dt{color:var(--ink);font-weight:600}
 .answers dd{color:var(--muted);margin-bottom:6px}
 footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-@media (max-width:640px){.cols,.price,.stages{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr}dt{margin-top:6px}.tl-row{grid-template-columns:1fr}}
-@media print{.page{padding:0}}
+@media (max-width:640px){.page{padding:24px 16px 40px}.cols,.price,.stages{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr}dt{margin-top:6px}.tl-row{grid-template-columns:1fr}.agent{padding:14px}.agent-head{flex-wrap:wrap}table.sop th,table.sop td{min-width:6em}.tw th:first-child:not(.num),.tw td:first-child:not(.num){min-width:5.5em}th.num,td.num{min-width:0;width:1%}tr.sum td.num{white-space:normal;min-width:6em}table.sop td,td.how{font-size:13px}}
+@media print{.page{padding:0}.tw{overflow:visible}}
 @page{size:A4;margin:16mm 14mm}
 </style></head><body><div class="page">
 <header><div class="kicker">企业AI转型快速诊断报告</div><h1>青禾家居</h1>
-<p>诊断开始于12:50，报告完成于12:59，共用时9分钟</p><span class="ailabel">本报告由AI生成，内容仅供参考。</span></header>
+<p>诊断开始于15:40，报告完成于15:49，共用时9分钟</p><span class="ailabel">本报告由AI生成，内容仅供参考。</span></header>
 
 <h2>一、现状</h2>
 
-<p>青禾家居有35人，主要通过亚马逊和Shopify向欧美个人消费者销售厨房收纳和家居整理小件。客服每天处理约200条买家消息，运营每月上新约40个商品详情页。目前员工自行使用ChatGPT翻译，但质量不稳定。</p>
-<p class="schedule"><b>营业作息：</b>跨境电商，每月约22天，每天09:00至18:00；最忙：回答里没提到，请确认。您没有说明，这里按该行业的常见作息假设，请确认。跨境电商常见作息，圣诞前为旺季</p>
-<div class="cols"><div><h4>有利条件</h4><ul><li>已有共享的Excel产品参数表和飞书文档，便于AI直接读取结构化信息</li><li>运营主管很会用表格，适合负责后续的规则调整和验证</li></ul></div><div><h4>主要障碍</h4><ul><li>客服每天处理200条消息，每条需3到5分钟，重复回答货到哪了、尺寸、退货等问题</li><li>每月上新40个商品，每个详情页需用四种语言各写半天，翻译质量因人而异</li></ul></div></div>
+<p>青禾家居是武汉的跨境电商，在亚马逊美国站欧洲站和Shopify店卖厨房收纳和家居整理小件。公司35人，客服6人负责回复买家消息。目前主要用ChatGPT翻译，但质量不稳定。</p>
+<div class="quality"><div class="pct">100%<small>信息完整度</small></div><div class="bar"><i style="width:100%"></i></div>
+<p>13项关键信息里13项来自您的回答。</p></div>
+<h4>行业参数：运行量、运行时段、电费和人工成本都按这张表算</h4>
+<div class="tw"><table class="facts"><thead><tr><th>参数</th><th>取值</th><th>来源</th><th>依据和算法</th></tr></thead><tbody><tr><td>行业</td><td>电商（含跨境电商）</td><td><span class="src ans">您的回答</span></td><td class="how">按您对业务的描述归类</td></tr><tr><td>公司人数</td><td>约35人</td><td><span class="src ans">您的回答</span></td><td class="how">来自第2题</td></tr><tr><td>每周工作天数</td><td>7天</td><td><span class="src ans">您的回答</span></td><td class="how">来自第2题</td></tr><tr><td>每月工作天数</td><td>30天</td><td><span class="src ans">您的回答</span></td><td class="how">每周7天 × 每月4.33周（52周 ÷ 12个月），四舍五入</td></tr><tr><td>每天运行时段</td><td>09:00至24:00</td><td><span class="src ans">您的回答</span></td><td class="how">来自第2题</td></tr><tr><td>班次</td><td>客服早晚两班轮班，全年无休</td><td><span class="src def">行业默认</span></td><td class="how">行业常见排班（属于假设）</td></tr><tr><td>每天忙时</td><td>每晚20点至23点</td><td><span class="src def">行业默认</span></td><td class="how">行业常见情况（属于假设），可在签约前调整</td></tr><tr><td>旺季</td><td>618、双11、黑五和圣诞季</td><td><span class="src def">行业默认</span></td><td class="how">行业常见情况（属于假设），旺季的量按平时估算，旺季前要复核</td></tr><tr><td>行业默认业务量</td><td>每天约233件买家消息和订单问题，每件约2分钟</td><td><span class="src def">行业默认</span></td><td class="how">电商（含跨境电商）按30人规模每天约200件买家消息和订单问题 × 35人 ÷ 30人 = 每天约233件（典型做法，属于假设）。只在回答里没有数量时使用</td></tr><tr><td>人工成本</td><td>每小时约35元</td><td><span class="src pub">公开数据</span></td><td class="how">批发和零售业私营单位年平均工资67,059元 × 地区系数0.83（中部地区57,363元 ÷ 全国69,476元）× 1.306（单位社保公积金30.6%） ÷ 12个月 ÷ 21.75天 ÷ 8小时 = 每小时约35元。城市按回答里的武汉，省会的实际工资可能更高</td></tr><tr><td>电价</td><td>非分时0.71661元/千瓦时</td><td><span class="src pub">公开数据</span></td><td class="how">国网湖北2026年6月代理购电价格，工商业不满1千伏；小商户用电容量一般不到100千伏安，不执行分时电价（属于假设）</td></tr><tr><td>是否24小时运行</td><td>否</td><td><span class="src ans">您的回答</span></td><td class="how">非营业时间服务器关机或待机，不计电费</td></tr></tbody></table></div>
+<div class="cols"><div><h4>有利条件</h4><ul><li>有共享的Excel产品参数表，方便提取尺寸和规格信息。</li><li>已经使用飞书进行沟通和文档管理，适合发布智能体。</li></ul></div><div><h4>主要障碍</h4><ul><li>每天大约200条买家消息，每条要花3到5分钟。</li><li>每个月上新40个左右，每个详情页要用四种语言各做半天。</li></ul></div></div>
 
 <h2>二、3个可落地的智能体建议</h2>
 <section class="agent">
-  <div class="agent-head"><span class="badge b0">1</span><div><h3>多语询答助手 <span class="tag">零代码搭建</span></h3><p class="lead">客服把亚马逊和Shopify买家消息复制到飞书，助手用对应语言起草回复，客服确认后发出。</p></div></div>
+  <div class="agent-head"><span class="badge b0">1</span><div><h3>买家消息起草助手 <span class="tag">零代码搭建</span></h3><p class="lead">把买家消息翻译成中文，提取问题，再用对应语言起草回复。</p></div></div>
   <div class="price">
     <div><b>4,500至18,000元</b><span>开发费用 = 5至10人天 × 每人天900至1,800元</span></div>
     <div><b>1至2周</b><span>工期 = 5至10人天 ÷ 1人 ÷ 每周5天</span></div>
-    <div><b>53至248元/月</b><span>每月运行费用，算法见下表</span></div>
+    <div><b>72至286元/月</b><span>每月运行费用，算法见下表</span></div>
   </div>
   <dl>
     <dt>要解决的问题</dt><dd>回答买家的重复问题（货到哪了、尺寸、退货）</dd>
     <dt>谁来用</dt><dd>客服</dd>
-    <dt>怎么运作</dt><dd><ol><li>客服把买家消息和订单号复制到飞书聊天</li><li>助手读取共享Excel参数表和订单状态，生成对应语言回复</li><li>助手输出带脱敏信息的回复草稿</li><li>客服检查并在亚马逊或Shopify后台发出</li></ol></dd>
-    <dt>对接的系统</dt><dd>飞书、共享的Excel产品参数表、店小秘</dd>
-    <dt>人工把关</dt><dd>客服检查语言和内容准确性后才发出</dd>
-    <dt>第一版做什么</dt><dd>第一版仅处理尺寸和物流状态两类问题，用现有Excel和店小秘导出数据</dd>
-    <dt>第一版先不做</dt><dd>不直接对接亚马逊API自动回复，不处理退货审批</dd>
-    <dt>上线前怎么验证</dt><dd>拿最近一周的历史消息重跑，数一数多少条回复客服不用修改就能用<br><span class="sub">测试样本：最近约100个。算法：每个工作日约200次 × 10个工作日（约两周的量），超过100个按100个，人工打分太费时；上下限是我们的经验值。</span></dd>
-    <dt>主要风险</dt><dd>亚马逊对自动回复有规则限制，应对方式是所有消息由客服人工发出</dd>
-    <dt>运行量</dt><dd>每天约200次 × 每月22天 = 每月4,400次，运行时段09:00至18:00。依据回答“每天大约200条买家消息”：每天200次。</dd>
+    <dt>怎么运作</dt><dd><ol><li>客服把亚马逊或Shopify消息复制到飞书聊天框。</li><li>智能体先脱敏姓名地址，再翻译成中文并分类问题。</li><li>智能体查共享Excel参数表，起草对应语言的回复。</li><li>客服检查后自己发出回复。</li></ol></dd>
+    <dt>对接的系统</dt><dd>飞书、共享的Excel产品参数表、亚马逊卖家后台、Shopify</dd>
+    <dt>人工把关</dt><dd>客服检查回复内容和语气后再发出。</dd>
+    <dt>第一版做什么</dt><dd>第一版只处理货到哪了、尺寸、退货三类问题，用共享Excel做知识来源。</dd>
+    <dt>第一版先不做</dt><dd>不直接自动发送消息，不处理复杂投诉，不对接订单状态实时查询。</dd>
+    <dt>上线前怎么验证</dt><dd>拿最近一周的历史消息重跑，数一数多少条起草的回复客服不用改就能用。<br><span class="sub">测试样本：最近约100个。算法：每个工作日约200次 × 10个工作日（约两周的量），超过100个按100个，人工打分太费时；上下限是我们的经验值。</span></dd>
+    <dt>主要风险</dt><dd>亚马逊规则变化导致回复被拒，应对方法是让客服先审再发并定期更新规则文档。</dd>
+    <dt>运行量</dt><dd><span class="src ans">来自回答</span>每天约200次 × 每月30天 = 每月6,000次，运行时段09:00至00:00。依据回答“每天大约200条买家消息”：每天200次。</dd>
+    <dt>现在的人工投入</dt><dd>每月约500小时，约17,500元<br><span class="sub">每天约200次 × 每次5分钟（来自回答）× 每月30天 ÷ 60 = 每月约500小时；× 电商（含跨境电商）人工成本每小时约35元 = 每月约17,500元。这是现在投入在这件事上的人工，不是智能体能省下的量，能替代多少要试运行后实测。</span></dd>
   </dl>
   <h4>开发明细（人天是同类小项目的常见工作量，属于我们的经验估计，签约前按贵方样例复核）</h4>
-  <table><thead><tr><th>工作内容</th><th>包括什么</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="how">访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td class="num">0.5至1</td></tr><tr><td>在零代码平台上配置提示词和流程（简单）</td><td class="how">在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td class="num">1至2</td></tr><tr><td>把共享的Excel产品参数表的数据导入平台</td><td class="how">把系统导出的文件上传到平台，约定以后多久更新一次</td><td class="num">0.5至1</td></tr><tr><td>把店小秘的数据导入平台</td><td class="how">把系统导出的文件上传到平台，约定以后多久更新一次</td><td class="num">0.5至1</td></tr><tr><td>上传并整理知识文档</td><td class="how">上传并整理知识文档</td><td class="num">0.5至1</td></tr><tr><td>发布到飞书</td><td class="how">用平台自带的连接器发布</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="how">用历史案例测试并调整</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="how">教员工怎么用、怎么审核，交付使用说明</td><td class="num">0.5至1</td></tr>
+  <div class="tw"><table><thead><tr><th>工作内容</th><th>包括什么</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="how">访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td class="num">0.5至1</td></tr><tr><td>在零代码平台上配置提示词和流程（简单）</td><td class="how">在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td class="num">1至2</td></tr><tr><td>把共享的Excel产品参数表的数据导入平台</td><td class="how">把系统导出的文件上传到平台，约定以后多久更新一次</td><td class="num">0.5至1</td></tr><tr><td>把飞书的数据导入平台</td><td class="how">把系统导出的文件上传到平台，约定以后多久更新一次</td><td class="num">0.5至1</td></tr><tr><td>上传并整理知识文档</td><td class="how">上传并整理知识文档</td><td class="num">0.5至1</td></tr><tr><td>发布到飞书</td><td class="how">用平台自带的连接器发布</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="how">用历史案例测试并调整</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="how">教员工怎么用、怎么审核，交付使用说明</td><td class="num">0.5至1</td></tr>
   <tr class="sum"><td colspan="2">合计：5至10人天 × 每人天900至1,800元（取整到五百元）</td><td class="num">4,500至18,000元</td></tr>
-  </tbody></table>
+  </tbody></table></div>
   <h4>每月运行费用</h4>
-  <table><thead><tr><th>项目</th><th>怎么算的</th><th class="num">每月</th></tr></thead><tbody><tr><td>大模型调用费（云端，电费已含在调用价里）</td><td class="how">每月4,400次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 52.8元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。<br>来源：<a href="https://help.aliyun.com/zh/model-studio/model-pricing">阿里云百炼模型价格（qwen-max）</a></td><td class="num">53至106元/月</td></tr><tr><td>零代码平台套餐</td><td class="how">TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。<br>来源：<a href="https://docs-lite.trae.cn/coze_pro_premium_package">TRAE轻量版（原扣子）官方套餐价格</a></td><td class="num">0至142元/月</td></tr>
-  <tr class="sum"><td colspan="2">合计</td><td class="num">53至248元/月</td></tr></tbody></table>
+  <div class="tw"><table><thead><tr><th>项目</th><th>怎么算的</th><th class="num">每月</th></tr></thead><tbody><tr><td>大模型调用费（云端，电费已含在调用价里）</td><td class="how">每月6,000次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 72元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。<br>来源：<a href="https://help.aliyun.com/zh/model-studio/model-pricing">阿里云百炼模型价格（qwen-max）</a></td><td class="num">72至144元/月</td></tr><tr><td>零代码平台套餐</td><td class="how">TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。<br>来源：<a href="https://docs-lite.trae.cn/coze_pro_premium_package">TRAE轻量版（原扣子）官方套餐价格</a></td><td class="num">0至142元/月</td></tr>
+  <tr class="sum"><td colspan="2">合计</td><td class="num">72至286元/月</td></tr></tbody></table></div>
 </section><section class="agent">
-  <div class="agent-head"><span class="badge b1">2</span><div><h3>商品详情生成器 <span class="tag">零代码搭建</span></h3><p class="lead">运营把产品参数填入飞书表格，助手按模板生成四种语言的商品详情页文案，运营审核后使用。</p></div></div>
+  <div class="agent-head"><span class="badge b1">2</span><div><h3>商品详情翻译助手 <span class="tag">零代码搭建</span></h3><p class="lead">把中文商品描述翻译成英语德语法语西班牙语，并按模板整理。</p></div></div>
   <div class="price">
     <div><b>4,000至16,000元</b><span>开发费用 = 4.5至9人天 × 每人天900至1,800元</span></div>
     <div><b>1至2周</b><span>工期 = 4.5至9人天 ÷ 1人 ÷ 每周5天</span></div>
@@ -108,76 +126,78 @@ footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-si
   <dl>
     <dt>要解决的问题</dt><dd>用四种语言写商品详情页</dd>
     <dt>谁来用</dt><dd>运营</dd>
-    <dt>怎么运作</dt><dd><ol><li>运营在飞书表格输入产品参数和卖点</li><li>助手读取共享Excel参数表和历史详情模板</li><li>助手生成英语、德语、法语、西班牙语四版文案</li><li>运营复制到亚马逊和Shopify后台</li></ol></dd>
-    <dt>对接的系统</dt><dd>飞书、共享的Excel产品参数表</dd>
-    <dt>人工把关</dt><dd>运营主管审核文案准确性和语气后才发布</dd>
-    <dt>第一版做什么</dt><dd>第一版只生成厨房收纳类产品的详情页，使用现有模板和参数表</dd>
-    <dt>第一版先不做</dt><dd>不自动上传图片，不生成A+页面内容</dd>
-    <dt>上线前怎么验证</dt><dd>用上个月已发布的40个商品参数重跑，比较生成文案与实际发布版本的修改量<br><span class="sub">测试样本：最近约20个。算法：每个工作日约1.8次 × 10个工作日（约两周的量），不足20个按20个，太少看不出问题；上下限是我们的经验值。</span></dd>
-    <dt>主要风险</dt><dd>文案语气可能不符合亚马逊风格，应对方式是运营主管每次都审核</dd>
-    <dt>运行量</dt><dd>每天约1.8次 × 每月22天 = 每月40次，运行时段09:00至18:00。依据回答“每个月上新40个左右”：每月40次 ÷ 每月运行22天 = 每天约1.8次。</dd>
+    <dt>怎么运作</dt><dd><ol><li>运营把新品中文描述和参数粘贴到飞书。</li><li>智能体从共享Excel拉取尺寸颜色等数据。</li><li>智能体生成四种语言的详情页文案。</li><li>运营主管审核后复制到亚马逊和Shopify后台。</li></ol></dd>
+    <dt>对接的系统</dt><dd>飞书、共享的Excel产品参数表、亚马逊卖家后台、Shopify</dd>
+    <dt>人工把关</dt><dd>运营主管检查翻译准确性和合规性后再发布。</dd>
+    <dt>第一版做什么</dt><dd>第一版只处理厨房收纳和家居整理两类产品，用现有模板生成。</dd>
+    <dt>第一版先不做</dt><dd>不生成图片，不自动上传到后台，不处理季节性营销文案。</dd>
+    <dt>上线前怎么验证</dt><dd>拿最近上新的5个商品描述重跑，检查翻译是否符合客服常用说法。<br><span class="sub">测试样本：最近约20个。算法：每个工作日约1.3次 × 10个工作日（约两周的量），不足20个按20个，太少看不出问题；上下限是我们的经验值。</span></dd>
+    <dt>主要风险</dt><dd>翻译风格与品牌不符，应对方法是提供过往详情页作为知识库让主管审核调整。</dd>
+    <dt>运行量</dt><dd><span class="src ans">来自回答</span>每天约1.3次 × 每月30天 = 每月40次，运行时段09:00至00:00。依据回答“每个月上新40个左右”：每月40次 ÷ 每月运行30天 = 每天约1.3次。</dd>
+    
   </dl>
   <h4>开发明细（人天是同类小项目的常见工作量，属于我们的经验估计，签约前按贵方样例复核）</h4>
-  <table><thead><tr><th>工作内容</th><th>包括什么</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="how">访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td class="num">0.5至1</td></tr><tr><td>在零代码平台上配置提示词和流程（简单）</td><td class="how">在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td class="num">1至2</td></tr><tr><td>把共享的Excel产品参数表的数据导入平台</td><td class="how">把系统导出的文件上传到平台，约定以后多久更新一次</td><td class="num">0.5至1</td></tr><tr><td>上传并整理知识文档</td><td class="how">上传并整理知识文档</td><td class="num">0.5至1</td></tr><tr><td>发布到飞书</td><td class="how">用平台自带的连接器发布</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="how">用历史案例测试并调整</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="how">教员工怎么用、怎么审核，交付使用说明</td><td class="num">0.5至1</td></tr>
+  <div class="tw"><table><thead><tr><th>工作内容</th><th>包括什么</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="how">访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td class="num">0.5至1</td></tr><tr><td>在零代码平台上配置提示词和流程（简单）</td><td class="how">在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td class="num">1至2</td></tr><tr><td>把共享的Excel产品参数表的数据导入平台</td><td class="how">把系统导出的文件上传到平台，约定以后多久更新一次</td><td class="num">0.5至1</td></tr><tr><td>上传并整理知识文档</td><td class="how">上传并整理知识文档</td><td class="num">0.5至1</td></tr><tr><td>发布到飞书</td><td class="how">用平台自带的连接器发布</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="how">用历史案例测试并调整</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="how">教员工怎么用、怎么审核，交付使用说明</td><td class="num">0.5至1</td></tr>
   <tr class="sum"><td colspan="2">合计：4.5至9人天 × 每人天900至1,800元（取整到五百元）</td><td class="num">4,000至16,000元</td></tr>
-  </tbody></table>
+  </tbody></table></div>
   <h4>每月运行费用</h4>
-  <table><thead><tr><th>项目</th><th>怎么算的</th><th class="num">每月</th></tr></thead><tbody><tr><td>大模型调用费（云端，电费已含在调用价里）</td><td class="how">每月40次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.48元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。<br>来源：<a href="https://help.aliyun.com/zh/model-studio/model-pricing">阿里云百炼模型价格（qwen-max）</a></td><td class="num">1元/月</td></tr><tr><td>零代码平台套餐</td><td class="how">TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。<br>来源：<a href="https://docs-lite.trae.cn/coze_pro_premium_package">TRAE轻量版（原扣子）官方套餐价格</a></td><td class="num">0至142元/月</td></tr>
-  <tr class="sum"><td colspan="2">合计</td><td class="num">1至143元/月</td></tr></tbody></table>
+  <div class="tw"><table><thead><tr><th>项目</th><th>怎么算的</th><th class="num">每月</th></tr></thead><tbody><tr><td>大模型调用费（云端，电费已含在调用价里）</td><td class="how">每月40次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.48元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。<br>来源：<a href="https://help.aliyun.com/zh/model-studio/model-pricing">阿里云百炼模型价格（qwen-max）</a></td><td class="num">1元/月</td></tr><tr><td>零代码平台套餐</td><td class="how">TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。<br>来源：<a href="https://docs-lite.trae.cn/coze_pro_premium_package">TRAE轻量版（原扣子）官方套餐价格</a></td><td class="num">0至142元/月</td></tr>
+  <tr class="sum"><td colspan="2">合计</td><td class="num">1至143元/月</td></tr></tbody></table></div>
 </section><section class="agent">
-  <div class="agent-head"><span class="badge b2">3</span><div><h3>消息分类提醒器 <span class="tag">零代码搭建</span></h3><p class="lead">把每天买家消息汇总到飞书，助手按退货、尺寸、物流分类并生成每日提醒，运营主管查看。</p></div></div>
+  <div class="agent-head"><span class="badge b2">3</span><div><h3>消息分类汇总助手 <span class="tag">零代码搭建</span></h3><p class="lead">把每天买家消息分类汇总成报告，提醒高频问题给运营。</p></div></div>
   <div class="price">
     <div><b>3,500至14,500元</b><span>开发费用 = 4至8人天 × 每人天900至1,800元</span></div>
     <div><b>1至2周</b><span>工期 = 4至8人天 ÷ 1人 ÷ 每周5天</span></div>
-    <div><b>53至248元/月</b><span>每月运行费用，算法见下表</span></div>
+    <div><b>1至143元/月</b><span>每月运行费用，算法见下表</span></div>
   </div>
   <dl>
     <dt>要解决的问题</dt><dd>回答买家的重复问题（货到哪了、尺寸、退货）</dd>
     <dt>谁来用</dt><dd>运营主管</dd>
-    <dt>怎么运作</dt><dd><ol><li>客服把当天消息导出为Excel或复制到飞书</li><li>助手读取消息并按问题类型分类汇总</li><li>助手生成简单统计和待处理优先级列表</li><li>运营主管查看列表安排次日客服工作</li></ol></dd>
+    <dt>怎么运作</dt><dd><ol><li>智能体每天夜间拉取飞书里保存的消息记录。</li><li>把消息按问题类型分类并统计数量。</li><li>生成简单报告并列出最常被问的3个问题。</li><li>运营主管查看报告决定是否更新FAQ。</li></ol></dd>
     <dt>对接的系统</dt><dd>飞书、共享的Excel产品参数表</dd>
-    <dt>人工把关</dt><dd>运营主管确认分类和优先级后用于排班</dd>
-    <dt>第一版做什么</dt><dd>第一版仅对美国站消息做分类，使用上周历史消息测试</dd>
-    <dt>第一版先不做</dt><dd>不自动回复，不扩展到欧洲站全部语言</dd>
-    <dt>上线前怎么验证</dt><dd>拿最近一周消息重跑，检查分类是否与人工标记一致<br><span class="sub">测试样本：最近约100个。算法：每个工作日约200次 × 10个工作日（约两周的量），超过100个按100个，人工打分太费时；上下限是我们的经验值。</span></dd>
-    <dt>主要风险</dt><dd>消息内容可能含隐私，应对方式是所有数据仅在公司飞书内处理</dd>
-    <dt>运行量</dt><dd>每天约200次 × 每月22天 = 每月4,400次，运行时段09:00至18:00。依据回答“每天大约200条买家消息”：每天200次。</dd>
+    <dt>人工把关</dt><dd>运营主管每周查看报告并确认是否需要更新知识库。</dd>
+    <dt>第一版做什么</dt><dd>第一版只汇总货到哪了、尺寸、退货三类消息，生成每周报告。</dd>
+    <dt>第一版先不做</dt><dd>不自动修改商品详情页，不对接店小秘订单数据，不生成退货预测。</dd>
+    <dt>上线前怎么验证</dt><dd>用最近两周消息记录重跑，确认报告里的分类和运营主管手动统计结果一致。<br><span class="sub">测试样本：最近约20个。算法：每个工作日约0.1次 × 10个工作日（约两周的量），不足20个按20个，太少看不出问题；上下限是我们的经验值。</span></dd>
+    <dt>主要风险</dt><dd>消息记录不完整导致统计偏差，应对方法是要求客服必须把每条消息都存到指定飞书群。</dd>
+    <dt>运行量</dt><dd><span class="src ans">定时汇总</span>每天约0.1次 × 每月7天 = 每月1次，运行时段02:00至03:00。定时汇总的任务，每周运行1次，处理的件数不影响次数：每周1次 ÷ 每周7个工作日（每月30天 ÷ 4.33周）= 每天约0.1次。</dd>
+    
   </dl>
   <h4>开发明细（人天是同类小项目的常见工作量，属于我们的经验估计，签约前按贵方样例复核）</h4>
-  <table><thead><tr><th>工作内容</th><th>包括什么</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="how">访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td class="num">0.5至1</td></tr><tr><td>在零代码平台上配置提示词和流程（简单）</td><td class="how">在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td class="num">1至2</td></tr><tr><td>把飞书的数据导入平台</td><td class="how">把系统导出的文件上传到平台，约定以后多久更新一次</td><td class="num">0.5至1</td></tr><tr><td>发布到飞书</td><td class="how">用平台自带的连接器发布</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="how">用历史案例测试并调整</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="how">教员工怎么用、怎么审核，交付使用说明</td><td class="num">0.5至1</td></tr>
+  <div class="tw"><table><thead><tr><th>工作内容</th><th>包括什么</th><th class="num">人天</th></tr></thead><tbody><tr><td>梳理业务流程、收集样例</td><td class="how">访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td class="num">0.5至1</td></tr><tr><td>在零代码平台上配置提示词和流程（简单）</td><td class="how">在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td class="num">1至2</td></tr><tr><td>把飞书的数据导入平台</td><td class="how">把系统导出的文件上传到平台，约定以后多久更新一次</td><td class="num">0.5至1</td></tr><tr><td>发布到飞书</td><td class="how">用平台自带的连接器发布</td><td class="num">0.5至1</td></tr><tr><td>用历史案例测试</td><td class="how">用历史案例测试并调整</td><td class="num">1至2</td></tr><tr><td>员工培训和交接</td><td class="how">教员工怎么用、怎么审核，交付使用说明</td><td class="num">0.5至1</td></tr>
   <tr class="sum"><td colspan="2">合计：4至8人天 × 每人天900至1,800元（取整到五百元）</td><td class="num">3,500至14,500元</td></tr>
-  </tbody></table>
+  </tbody></table></div>
   <h4>每月运行费用</h4>
-  <table><thead><tr><th>项目</th><th>怎么算的</th><th class="num">每月</th></tr></thead><tbody><tr><td>大模型调用费（云端，电费已含在调用价里）</td><td class="how">每月4,400次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 52.8元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。<br>来源：<a href="https://help.aliyun.com/zh/model-studio/model-pricing">阿里云百炼模型价格（qwen-max）</a></td><td class="num">53至106元/月</td></tr><tr><td>零代码平台套餐</td><td class="how">TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。<br>来源：<a href="https://docs-lite.trae.cn/coze_pro_premium_package">TRAE轻量版（原扣子）官方套餐价格</a></td><td class="num">0至142元/月</td></tr>
-  <tr class="sum"><td colspan="2">合计</td><td class="num">53至248元/月</td></tr></tbody></table>
+  <div class="tw"><table><thead><tr><th>项目</th><th>怎么算的</th><th class="num">每月</th></tr></thead><tbody><tr><td>大模型调用费（云端，电费已含在调用价里）</td><td class="how">每月1次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.01元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。<br>来源：<a href="https://help.aliyun.com/zh/model-studio/model-pricing">阿里云百炼模型价格（qwen-max）</a></td><td class="num">1元/月</td></tr><tr><td>零代码平台套餐</td><td class="how">TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。<br>来源：<a href="https://docs-lite.trae.cn/coze_pro_premium_package">TRAE轻量版（原扣子）官方套餐价格</a></td><td class="num">0至142元/月</td></tr>
+  <tr class="sum"><td colspan="2">合计</td><td class="num">1至143元/月</td></tr></tbody></table></div>
 </section>
 
 <h2>三、价格和工期汇总</h2>
-<table><thead><tr><th>智能体</th><th class="num">开发费用</th><th class="num">工期</th><th class="num">每月运行费用</th><th class="num">是否在预算内</th></tr></thead><tbody><tr><td>1. 多语询答助手</td><td class="num">4,500至18,000元</td><td class="num">1至2周</td><td class="num">53至248元/月</td><td class="num">在预算内</td></tr><tr><td>2. 商品详情生成器</td><td class="num">4,000至16,000元</td><td class="num">1至2周</td><td class="num">1至143元/月</td><td class="num">在预算内</td></tr><tr><td>3. 消息分类提醒器</td><td class="num">3,500至14,500元</td><td class="num">1至2周</td><td class="num">53至248元/月</td><td class="num">在预算内</td></tr></tbody></table>
+<div class="tw"><table><thead><tr><th>智能体</th><th class="num">开发费用</th><th class="num">工期</th><th class="num">每月运行费用</th><th class="num">是否在预算内</th></tr></thead><tbody><tr><td>1. 买家消息起草助手</td><td class="num">4,500至18,000元</td><td class="num">1至2周</td><td class="num">72至286元/月</td><td class="num">在预算内</td></tr><tr><td>2. 商品详情翻译助手</td><td class="num">4,000至16,000元</td><td class="num">1至2周</td><td class="num">1至143元/月</td><td class="num">在预算内</td></tr><tr><td>3. 消息分类汇总助手</td><td class="num">3,500至14,500元</td><td class="num">1至2周</td><td class="num">1至143元/月</td><td class="num">在预算内</td></tr></tbody></table></div>
 <p class="note">您的预算上限是100,000元，3个智能体中有3个在预算内。</p>
 <p class="note">3个全做，开发费用合计12,000至48,500元（3个开发费用相加），在您的预算内。</p>
-<p class="note">3个智能体都上线后，每月运行费用合计107至355元：调用费各算各的，零代码平台套餐可以共用，只算一次（取3个里最高的一份）。</p>
+<p class="note">3个智能体都上线后，每月运行费用合计74至288元：调用费各算各的，零代码平台套餐可以共用，只算一次（取3个里最高的一份）。</p>
 
 <h4>工期安排</h4>
-<div class="tl-row"><div class="tl-name">1. 多语询答助手</div><div class="tl-track"><div class="tl-bar b0" style="left:0%;width:33.33333333333333%"><span>第1至2周</span></div></div></div><div class="tl-row"><div class="tl-name">2. 商品详情生成器</div><div class="tl-track"><div class="tl-bar b1" style="left:33.33333333333333%;width:33.33333333333333%"><span>第3至4周</span></div></div></div><div class="tl-row"><div class="tl-name">3. 消息分类提醒器</div><div class="tl-track"><div class="tl-bar b2" style="left:66.66666666666666%;width:33.33333333333333%"><span>第5至6周</span></div></div></div>
+<div class="tl-row"><div class="tl-name">1. 买家消息起草助手</div><div class="tl-track"><div class="tl-bar b0" style="left:0%;width:33.33333333333333%"><span>第1至2周</span></div></div></div><div class="tl-row"><div class="tl-name">2. 商品详情翻译助手</div><div class="tl-track"><div class="tl-bar b1" style="left:33.33333333333333%;width:33.33333333333333%"><span>第3至4周</span></div></div></div><div class="tl-row"><div class="tl-name">3. 消息分类汇总助手</div><div class="tl-track"><div class="tl-bar b2" style="left:66.66666666666666%;width:33.33333333333333%"><span>第5至6周</span></div></div></div>
 <p class="note">按2人团队依次开发，每段按工期上限画出。</p>
 
 <h2>四、实施SOP（标准作业流程）</h2>
 <p class="note">每一步的人天和上面的开发明细一一对应，价格和计划不会对不上。我方指实施团队，贵方指您的公司。</p>
 <h4>第0步：签约前</h4>
-<table><thead><tr><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th></tr></thead><tbody>
+<div class="tw"><table><thead><tr><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th></tr></thead><tbody>
 <tr><td>双方确认第一版做什么、不做什么，约定每个智能体的通过标准，签保密协议，确定贵方的配合人</td><td>双方负责人</td><td>合同、范围说明、保密协议</td><td>双方签字</td></tr>
 <tr><td>贵方开通需要的系统账号（先给只读权限），准备样例资料</td><td>贵方IT或系统管理员</td><td>账号和资料清单</td><td>我方能登录并读到样例数据</td></tr>
-</tbody></table>
-<h4>智能体1：多语询答助手（5至10人天，1至2周）</h4><p class="note">贵方要提前准备：最近一周的买家消息记录；共享Excel产品参数表权限；店小秘只读导出权限</p>
-<table class="sop"><thead><tr><th class="num">步</th><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th><th class="num">人天</th></tr></thead><tbody><tr><td class="num">1</td><td>访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td>我方实施顾问；贵方运营主管</td><td>一页需求说明和样例集</td><td>贵方运营主管签字确认需求说明，并书面约定第一版的通过标准</td><td class="num">0.5至1</td></tr><tr><td class="num">2</td><td>在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td>我方开发</td><td>测试环境里能运行的智能体</td><td>样例集里每一类情况都能跑出结果</td><td class="num">1至2</td></tr><tr><td class="num">3</td><td>对接共享的Excel产品参数表：把系统导出的文件上传到平台，约定以后多久更新一次</td><td>我方开发；贵方IT或系统管理员开通只读账号或导出权限</td><td>共享的Excel产品参数表的数据读取程序或导入流程</td><td>能读到最近的真实数据，字段和贵方核对一致</td><td class="num">0.5至1</td></tr><tr><td class="num">4</td><td>对接店小秘：把系统导出的文件上传到平台，约定以后多久更新一次</td><td>我方开发；贵方IT或系统管理员开通只读账号或导出权限</td><td>店小秘的数据读取程序或导入流程</td><td>能读到最近的真实数据，字段和贵方核对一致</td><td class="num">0.5至1</td></tr><tr><td class="num">5</td><td>上传并整理知识文档</td><td>贵方运营主管提供资料；我方整理导入</td><td>知识库</td><td>贵方抽查常见问题，答案都能找到正确出处</td><td class="num">0.5至1</td></tr><tr><td class="num">6</td><td>用平台自带的连接器发布到飞书</td><td>我方配置；贵方管理员开通权限</td><td>员工能在飞书里使用</td><td>指定员工能正常发起请求并收到结果</td><td class="num">0.5至1</td></tr><tr><td class="num">7</td><td>用历史案例测试并调整。验证方法：拿最近一周的历史消息重跑，数一数多少条回复客服不用修改就能用。测试样本取最近约100个（算法见上文）。</td><td>我方测试；贵方运营主管给结果打分</td><td>测试记录和问题清单</td><td>达到需求说明里约定的通过标准</td><td class="num">1至2</td></tr><tr><td class="num">8</td><td>教员工怎么用、怎么审核，交付使用说明。试运行范围：先让一小部分员工在日常工作中试用</td><td>双方；贵方运营主管组织员工参加</td><td>培训记录、使用手册、运维说明</td><td>贵方书面确认可以正式使用</td><td class="num">0.5至1</td></tr></tbody></table><h4>智能体2：商品详情生成器（4.5至9人天，1至2周）</h4><p class="note">贵方要提前准备：现有商品详情页模板文档；共享Excel产品参数表最新版本</p>
-<table class="sop"><thead><tr><th class="num">步</th><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th><th class="num">人天</th></tr></thead><tbody><tr><td class="num">1</td><td>访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td>我方实施顾问；贵方运营主管</td><td>一页需求说明和样例集</td><td>贵方运营主管签字确认需求说明，并书面约定第一版的通过标准</td><td class="num">0.5至1</td></tr><tr><td class="num">2</td><td>在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td>我方开发</td><td>测试环境里能运行的智能体</td><td>样例集里每一类情况都能跑出结果</td><td class="num">1至2</td></tr><tr><td class="num">3</td><td>对接共享的Excel产品参数表：把系统导出的文件上传到平台，约定以后多久更新一次</td><td>我方开发；贵方IT或系统管理员开通只读账号或导出权限</td><td>共享的Excel产品参数表的数据读取程序或导入流程</td><td>能读到最近的真实数据，字段和贵方核对一致</td><td class="num">0.5至1</td></tr><tr><td class="num">4</td><td>上传并整理知识文档</td><td>贵方运营主管提供资料；我方整理导入</td><td>知识库</td><td>贵方抽查常见问题，答案都能找到正确出处</td><td class="num">0.5至1</td></tr><tr><td class="num">5</td><td>用平台自带的连接器发布到飞书</td><td>我方配置；贵方管理员开通权限</td><td>员工能在飞书里使用</td><td>指定员工能正常发起请求并收到结果</td><td class="num">0.5至1</td></tr><tr><td class="num">6</td><td>用历史案例测试并调整。验证方法：用上个月已发布的40个商品参数重跑，比较生成文案与实际发布版本的修改量。测试样本取最近约20个（算法见上文）。</td><td>我方测试；贵方运营主管给结果打分</td><td>测试记录和问题清单</td><td>达到需求说明里约定的通过标准</td><td class="num">1至2</td></tr><tr><td class="num">7</td><td>教员工怎么用、怎么审核，交付使用说明。试运行范围：选品采购和运营一起在下次上新时使用</td><td>双方；贵方运营主管组织员工参加</td><td>培训记录、使用手册、运维说明</td><td>贵方书面确认可以正式使用</td><td class="num">0.5至1</td></tr></tbody></table><h4>智能体3：消息分类提醒器（4至8人天，1至2周）</h4><p class="note">贵方要提前准备：最近一周买家消息导出样例；飞书权限设置</p>
-<table class="sop"><thead><tr><th class="num">步</th><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th><th class="num">人天</th></tr></thead><tbody><tr><td class="num">1</td><td>访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td>我方实施顾问；贵方运营主管</td><td>一页需求说明和样例集</td><td>贵方运营主管签字确认需求说明，并书面约定第一版的通过标准</td><td class="num">0.5至1</td></tr><tr><td class="num">2</td><td>在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td>我方开发</td><td>测试环境里能运行的智能体</td><td>样例集里每一类情况都能跑出结果</td><td class="num">1至2</td></tr><tr><td class="num">3</td><td>对接飞书：把系统导出的文件上传到平台，约定以后多久更新一次</td><td>我方开发；贵方IT或系统管理员开通只读账号或导出权限</td><td>飞书的数据读取程序或导入流程</td><td>能读到最近的真实数据，字段和贵方核对一致</td><td class="num">0.5至1</td></tr><tr><td class="num">4</td><td>用平台自带的连接器发布到飞书</td><td>我方配置；贵方管理员开通权限</td><td>员工能在飞书里使用</td><td>指定员工能正常发起请求并收到结果</td><td class="num">0.5至1</td></tr><tr><td class="num">5</td><td>用历史案例测试并调整。验证方法：拿最近一周消息重跑，检查分类是否与人工标记一致。测试样本取最近约100个（算法见上文）。</td><td>我方测试；贵方运营主管给结果打分</td><td>测试记录和问题清单</td><td>达到需求说明里约定的通过标准</td><td class="num">1至2</td></tr><tr><td class="num">6</td><td>教员工怎么用、怎么审核，交付使用说明。试运行范围：先让一小部分员工在日常工作中试用</td><td>双方；贵方运营主管组织员工参加</td><td>培训记录、使用手册、运维说明</td><td>贵方书面确认可以正式使用</td><td class="num">0.5至1</td></tr></tbody></table>
+</tbody></table></div>
+<h4>智能体1：买家消息起草助手（5至10人天，1至2周）</h4><p class="note">贵方要提前准备：最近一周的买家消息记录；共享的Excel产品参数表只读权限；亚马逊合规回复模板</p>
+<div class="tw"><table class="sop"><thead><tr><th class="num">步</th><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th><th class="num">人天</th></tr></thead><tbody><tr><td class="num">1</td><td>访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td>我方实施顾问；贵方运营主管</td><td>一页需求说明和样例集</td><td>贵方运营主管签字确认需求说明，并书面约定第一版的通过标准</td><td class="num">0.5至1</td></tr><tr><td class="num">2</td><td>在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td>我方开发</td><td>测试环境里能运行的智能体</td><td>样例集里每一类情况都能跑出结果</td><td class="num">1至2</td></tr><tr><td class="num">3</td><td>对接共享的Excel产品参数表：把系统导出的文件上传到平台，约定以后多久更新一次</td><td>我方开发；贵方IT或系统管理员开通只读账号或导出权限</td><td>共享的Excel产品参数表的数据读取程序或导入流程</td><td>能读到最近的真实数据，字段和贵方核对一致</td><td class="num">0.5至1</td></tr><tr><td class="num">4</td><td>对接飞书：把系统导出的文件上传到平台，约定以后多久更新一次</td><td>我方开发；贵方IT或系统管理员开通只读账号或导出权限</td><td>飞书的数据读取程序或导入流程</td><td>能读到最近的真实数据，字段和贵方核对一致</td><td class="num">0.5至1</td></tr><tr><td class="num">5</td><td>上传并整理知识文档</td><td>贵方运营主管提供资料；我方整理导入</td><td>知识库</td><td>贵方抽查常见问题，答案都能找到正确出处</td><td class="num">0.5至1</td></tr><tr><td class="num">6</td><td>用平台自带的连接器发布到飞书</td><td>我方配置；贵方管理员开通权限</td><td>员工能在飞书里使用</td><td>指定员工能正常发起请求并收到结果</td><td class="num">0.5至1</td></tr><tr><td class="num">7</td><td>用历史案例测试并调整。验证方法：拿最近一周的历史消息重跑，数一数多少条起草的回复客服不用改就能用。测试样本取最近约100个（算法见上文）。</td><td>我方测试；贵方运营主管给结果打分</td><td>测试记录和问题清单</td><td>达到需求说明里约定的通过标准</td><td class="num">1至2</td></tr><tr><td class="num">8</td><td>教员工怎么用、怎么审核，交付使用说明。试运行范围：先让一小部分员工在日常工作中试用</td><td>双方；贵方运营主管组织员工参加</td><td>培训记录、使用手册、运维说明</td><td>贵方书面确认可以正式使用</td><td class="num">0.5至1</td></tr></tbody></table></div><h4>智能体2：商品详情翻译助手（4.5至9人天，1至2周）</h4><p class="note">贵方要提前准备：现有商品详情页模板；共享的Excel产品参数表；过往四种语言详情页样本</p>
+<div class="tw"><table class="sop"><thead><tr><th class="num">步</th><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th><th class="num">人天</th></tr></thead><tbody><tr><td class="num">1</td><td>访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td>我方实施顾问；贵方运营主管</td><td>一页需求说明和样例集</td><td>贵方运营主管签字确认需求说明，并书面约定第一版的通过标准</td><td class="num">0.5至1</td></tr><tr><td class="num">2</td><td>在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td>我方开发</td><td>测试环境里能运行的智能体</td><td>样例集里每一类情况都能跑出结果</td><td class="num">1至2</td></tr><tr><td class="num">3</td><td>对接共享的Excel产品参数表：把系统导出的文件上传到平台，约定以后多久更新一次</td><td>我方开发；贵方IT或系统管理员开通只读账号或导出权限</td><td>共享的Excel产品参数表的数据读取程序或导入流程</td><td>能读到最近的真实数据，字段和贵方核对一致</td><td class="num">0.5至1</td></tr><tr><td class="num">4</td><td>上传并整理知识文档</td><td>贵方运营主管提供资料；我方整理导入</td><td>知识库</td><td>贵方抽查常见问题，答案都能找到正确出处</td><td class="num">0.5至1</td></tr><tr><td class="num">5</td><td>用平台自带的连接器发布到飞书</td><td>我方配置；贵方管理员开通权限</td><td>员工能在飞书里使用</td><td>指定员工能正常发起请求并收到结果</td><td class="num">0.5至1</td></tr><tr><td class="num">6</td><td>用历史案例测试并调整。验证方法：拿最近上新的5个商品描述重跑，检查翻译是否符合客服常用说法。测试样本取最近约20个（算法见上文）。</td><td>我方测试；贵方运营主管给结果打分</td><td>测试记录和问题清单</td><td>达到需求说明里约定的通过标准</td><td class="num">1至2</td></tr><tr><td class="num">7</td><td>教员工怎么用、怎么审核，交付使用说明。试运行范围：运营团队先用一个新品测试，确认四种语言输出格式。</td><td>双方；贵方运营主管组织员工参加</td><td>培训记录、使用手册、运维说明</td><td>贵方书面确认可以正式使用</td><td class="num">0.5至1</td></tr></tbody></table></div><h4>智能体3：消息分类汇总助手（4至8人天，1至2周）</h4><p class="note">贵方要提前准备：飞书群消息导出权限；现有FAQ文档</p>
+<div class="tw"><table class="sop"><thead><tr><th class="num">步</th><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th><th class="num">人天</th></tr></thead><tbody><tr><td class="num">1</td><td>访谈贵方负责人，收集历史样例，写清输入、输出和判断规则</td><td>我方实施顾问；贵方运营主管</td><td>一页需求说明和样例集</td><td>贵方运营主管签字确认需求说明，并书面约定第一版的通过标准</td><td class="num">0.5至1</td></tr><tr><td class="num">2</td><td>在零代码平台上配置提示词和流程，不写代码。简单：一类输入、一种输出</td><td>我方开发</td><td>测试环境里能运行的智能体</td><td>样例集里每一类情况都能跑出结果</td><td class="num">1至2</td></tr><tr><td class="num">3</td><td>对接飞书：把系统导出的文件上传到平台，约定以后多久更新一次</td><td>我方开发；贵方IT或系统管理员开通只读账号或导出权限</td><td>飞书的数据读取程序或导入流程</td><td>能读到最近的真实数据，字段和贵方核对一致</td><td class="num">0.5至1</td></tr><tr><td class="num">4</td><td>用平台自带的连接器发布到飞书</td><td>我方配置；贵方管理员开通权限</td><td>员工能在飞书里使用</td><td>指定员工能正常发起请求并收到结果</td><td class="num">0.5至1</td></tr><tr><td class="num">5</td><td>用历史案例测试并调整。验证方法：用最近两周消息记录重跑，确认报告里的分类和运营主管手动统计结果一致。测试样本取最近约20个（算法见上文）。</td><td>我方测试；贵方运营主管给结果打分</td><td>测试记录和问题清单</td><td>达到需求说明里约定的通过标准</td><td class="num">1至2</td></tr><tr><td class="num">6</td><td>教员工怎么用、怎么审核，交付使用说明。试运行范围：运营主管一人先看每周报告，覆盖全部客服处理的消息。</td><td>双方；贵方运营主管组织员工参加</td><td>培训记录、使用手册、运维说明</td><td>贵方书面确认可以正式使用</td><td class="num">0.5至1</td></tr></tbody></table></div>
 <h4>上线以后</h4>
-<table><thead><tr><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th></tr></thead><tbody>
+<div class="tw"><table><thead><tr><th>做什么</th><th>谁负责</th><th>交付物</th><th>验收标准</th></tr></thead><tbody>
 <tr><td>每月看一次运行记录：调用次数和费用是否和报告的估算一致，员工改动最多的是哪类内容</td><td>我方；贵方配合人</td><td>月度运行小结</td><td>费用超出估算上限时，双方商量调整</td></tr>
 <tr><td>业务规则、价格表或资料变了，及时更新知识库和提示词</td><td>贵方提出；我方或贵方管理员更新</td><td>更新记录</td><td>更新后重跑测试集通过</td></tr>
-</tbody></table>
+</tbody></table></div>
 
 <h2>五、价格是怎么算出来的</h2>
 <div class="basis">
@@ -185,6 +205,7 @@ footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-si
 <p>月薪：国家统计局公布的2024年信息传输、软件和信息技术服务业平均工资，私营单位每年123,193元（÷12 = 每月10,266元，按小型工作室算，取低值），非私营单位每年238,966元（÷12 = 每月19,914元，按成熟公司算，取高值）。来源：<a href="https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html">国家统计局：2024年城镇单位就业人员年平均工资</a></p>
 <p>× 2：工资之外，单位要缴社保和公积金，按武汉现行单位缴费比例合计30.6%：养老16%（<a href="https://www.wuhan.gov.cn/zwgk/xxgk/zfwj/bgtwj/202004/t20200421_1039049.shtml">武汉市政府：养老保险单位缴费比例降至16%</a>）、医保含生育8.7%（<a href="https://www.wuhan.gov.cn/hdjl/rdhy/202412/t20241204_2493397.shtml">武汉市政府：单位按8.7%缴纳医保（含生育保险）</a>）、失业0.7%（2025年底前的降费比例，2026年是否延续未查到，按此假设）、工伤0.2%（软件和办公类最低档）、住房公积金按最低5%（<a href="https://gjj.wuhan.gov.cn/zwgk/zc/zcjd/202412/t20241219_2502854.html">武汉住房公积金中心：单位缴存比例5%至12%</a>）。其余约69%是办公场地、电脑和软件、项目管理和利润，这部分是我们的经验值。</p>
 <p>21.75天：(365天 − 104个休息日) ÷ 12个月。来源：<a href="https://www.gov.cn/zhengce/zhengceku/202501/content_6995777.htm">人社部《关于职工全年月平均工作时间和工资折算问题的通知》（人社部发〔2025〕2号）</a></p>
+<p><b>贵方的人工成本</b>（只用来说明现在的人工投入，不进报价）：按国家统计局2024年城镇私营单位分行业年平均工资，乘地区系数（地区平均工资 ÷ 全国平均）和单位社保公积金，再除以每月21.75个计薪日和每天8小时。来源：<a href="https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html">国家统计局：2024年城镇私营单位分行业、分地区就业人员年平均工资（表4、表5）</a></p>
 <p><b>开发费用</b> = 开发明细里的人天 × 人天单价。低值用最少人天乘低单价，高值用最多人天乘高单价。</p>
 <p><b>工期</b> = 人天 ÷ 2名开发 ÷ 每周5天，向上取整，再加1周让贵方员工在真实工作里试用。零代码搭建由1人完成，工期 = 人天 ÷ 5。</p>
 <p><b>大模型调用费</b>按通义千问qwen-max官方价：输入每百万token 2.4元，输出每百万token 9.6元（<a href="https://help.aliyun.com/zh/model-studio/model-pricing">阿里云百炼模型价格（qwen-max）</a>）。1个token约等于1.5至1.8个汉字（<a href="https://qwen.readthedocs.io/zh-cn/latest/getting_started/concepts.html">通义千问官方文档：1个token对应中文约1.5至1.8个汉字</a>）。每次用多少token按任务复杂度估计，是我们的经验值：简单任务输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）；中等任务输入约8,000 token（约1.2万至1.4万字）= 固定说明约1,500 + 几份单据或一段聊天记录约3,500 + 参考资料约3,000；输出约1,000 token（约1,500至1,800字，一张表或一份草稿）；复杂任务输入约20,000 token（约3万至3.6万字）= 固定说明约2,000 + 多份文件或几个系统的数据约12,000 + 参考资料约6,000；输出约2,000 token（约3,000至3,600字）。</p>
@@ -193,10 +214,10 @@ footer{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-si
 <p><b>零代码平台</b>按TRAE轻量版（原扣子）官方套餐：免费版0元，个人进阶版49元/月，团队版142元/月起（<a href="https://docs-lite.trae.cn/coze_pro_premium_package">TRAE轻量版（原扣子）官方套餐价格</a>）。</p>
 
 </div>
-<h4>我们做的假设</h4><ul><li>预算在3万到10万之间，第一智能体用零代码搭建以控制在预算内</li><li>亚马逊规定要求人工发出消息，因此所有对外回复均由客服或运营人工确认后发送</li><li>金蝶、用友等ERP未提及，按导出Excel方式对接</li><li>每月上班天数按跨境电商常见22天计算，旺季圣诞前高峰需后续确认</li></ul>
+<h4>我们做的假设</h4><ul><li>买家消息和商品详情都可通过飞书复制给智能体处理，符合亚马逊规则。</li><li>共享的Excel产品参数表结构清晰，可用于查询尺寸等信息。</li><li>金蝶用友等ERP未提及，按导出Excel方式处理。</li></ul>
 <div class="redline">本报告不承诺、也不预测任何营收、利润、节省金额或投资回报。这里的价格只是开发和运行每个智能体的成本，不代表收益。</div>
 
 <h2>六、您的回答（报告的依据）</h2>
-<dl class="answers"><dt>您的公司叫什么，主要做什么业务？</dt><dd>青禾家居，武汉的跨境电商，在亚马逊美国站、欧洲站和自己的Shopify店卖厨房收纳和家居整理小件。</dd><dt>公司有多少人？大概怎么分工，比如销售、客服、生产、行政财务各有几个人？</dt><dd>35个人：客服6个，运营和广告8个，选品采购5个，仓库10个，财务行政6个。</dd><dt>您的客户主要是谁？他们一般怎么联系您，打电话、加微信、上官网、到门店，还是在电商平台？</dt><dd>美国、德国、法国、西班牙的个人消费者，通过亚马逊买家消息、Shopify在线聊天和邮件联系我们，用英语、德语、法语、西班牙语。</dd><dt>每周最占员工时间的重复工作是什么？</dt><dd>回答买家的重复问题（货到哪了、尺寸、退货），还有用四种语言写商品详情页。</dd><dt>这件事大概多久做一次，每次要花多长时间？说个大概就行。</dt><dd>每天大约200条买家消息，每条3到5分钟。每个月上新40个左右，每个详情页四种语言要做半天。</dd><dt>现在用哪些软件？数据都放在哪里，比如ERP、CRM、Excel、企业微信、钉钉、飞书，还是纸质单据？</dt><dd>亚马逊卖家后台、Shopify、飞书（沟通和文档）、一个共享的Excel产品参数表，订单用店小秘管理。</dd><dt>公司用过AI工具吗？哪些好用，哪些不好用？</dt><dd>员工自己用ChatGPT这类工具翻译，但每个人翻出来的质量差别很大。</dd><dt>有没有不能出公司的数据，或者必须遵守的规定，比如客户隐私、财务数据、行业监管？</dt><dd>没什么特别的，但给买家发消息必须遵守亚马逊的规定。</dd><dt>第一个AI项目大概准备投入多少？希望什么时候用上？</dt><dd>3万到10万，最好明年圣诞退货高峰前用上。</dd><dt>以后谁来日常管理这套系统？公司里有懂技术的人吗？</dt><dd>没有技术人员，有一个运营主管很会用表格。</dd></dl>
+<dl class="answers"><dt>您的公司叫什么，主要做什么业务？</dt><dd>青禾家居，武汉的跨境电商，在亚马逊美国站、欧洲站和自己的Shopify店卖厨房收纳和家居整理小件。</dd><dt>公司有多少人，大概怎么分工？平时每周上几天班、每天几点到几点，有没有倒班？</dt><dd>35个人：客服6个，运营和广告8个，选品采购5个，仓库10个，财务行政6个。客服两班轮流，每天早上9点到晚上12点，每周7天都有人。</dd><dt>您的客户主要是谁？他们一般怎么联系您，打电话、加微信、上官网、到门店，还是在电商平台？</dt><dd>美国、德国、法国、西班牙的个人消费者，通过亚马逊买家消息、Shopify在线聊天和邮件联系我们，用英语、德语、法语、西班牙语。</dd><dt>每周哪件重复工作占员工的时间多？</dt><dd>回答买家的重复问题（货到哪了、尺寸、退货），还有用四种语言写商品详情页。</dd><dt>这件事大概多久做一次，每次要花多长时间？说个大概就行。</dt><dd>每天大约200条买家消息，每条3到5分钟。每个月上新40个左右，每个详情页四种语言要做半天。</dd><dt>现在用哪些软件？数据都放在哪里，比如ERP、CRM、Excel、企业微信、钉钉、飞书，还是纸质单据？</dt><dd>亚马逊卖家后台、Shopify、飞书（沟通和文档）、一个共享的Excel产品参数表，订单用店小秘管理。</dd><dt>公司用过AI工具吗？哪些好用，哪些不好用？</dt><dd>员工自己用ChatGPT这类工具翻译，但每个人翻出来的质量差别很大。</dd><dt>有没有不能出公司的数据，或者必须遵守的规定，比如客户隐私、财务数据、行业监管？</dt><dd>没什么特别的，但给买家发消息必须遵守亚马逊的规定。</dd><dt>第一个AI项目大概准备投入多少？希望什么时候用上？</dt><dd>3万到10万，最好明年圣诞退货高峰前用上。</dd><dt>以后谁来日常管理这套系统？公司里有懂技术的人吗？</dt><dd>没有技术人员，有一个运营主管很会用表格。</dd></dl>
 <footer>本报告由AI生成，内容仅供参考。</footer>
 </div></body></html>

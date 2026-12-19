@@ -24,26 +24,31 @@ main{width:100%;max-width:760px;margin:0 auto;padding:16px 16px 0}
 .intro p{margin:6px 0;color:var(--muted)}
 .intro ul{margin:14px 0 18px;padding-left:20px}
 .intro li{margin:4px 0}
-.primary{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer}
+.primary{min-height:44px;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer}
 .primary:disabled{opacity:.5;cursor:default}
 .ghost{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
 .samples{margin-top:18px;font-size:14px;color:var(--muted)}
-.samples a{color:var(--accent);margin-right:12px}
+.foot{margin:24px 0 0;font-size:14px}
+.foot a{color:var(--muted)}
+.samples a{color:var(--accent);margin-right:12px;white-space:nowrap;display:inline-block}
 .chat{display:flex;flex-direction:column;gap:10px;padding:8px 0 16px}
 .msg{max-width:86%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
 .bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
 .me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
 .me.skip{background:var(--soft);color:var(--muted);font-style:italic}
 .step{display:block;font-size:12px;color:var(--accent);font-weight:700;margin-bottom:2px}
-.quote{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
-.composer{flex:none;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));display:none}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.follow{border-left:3px solid #c2621a}
+.follow .step{color:#9a4c12}
+.typing{color:var(--muted);letter-spacing:.2em}
+.quote{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+.composer{flex:none;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(4px + env(safe-area-inset-bottom));display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chips button{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
 .chips button:hover{border-color:var(--accent);color:var(--accent)}
 .row{display:flex;gap:8px;align-items:flex-end}
 textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;min-height:46px;max-height:160px;background:#fff;color:var(--ink)}
 textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
-.skipbtn{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;padding:10px 4px}
+.skipbtn{min-height:44px;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;padding:0 4px}
 .writing{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:8px 0 20px;display:none}
 .writing h2{font-size:18px;margin:0 0 4px}
 .writing p{margin:0 0 12px;color:var(--muted);font-size:14px}
@@ -97,6 +102,7 @@ const t = {
   note: "报告只估算开发和运行成本，不承诺任何收益数字。报告内容由AI生成，仅供参考。",
   start: "开始诊断",
   samples: "样例报告：",
+  admin: "顾问后台",
   send: "发送",
   skip: "跳过这题",
   skipped: "（跳过）",
@@ -104,6 +110,8 @@ const t = {
   step: (i, n) => `第${i}题，共${n}题`,
   you: "您刚才说：",
   acks: ["好的，记下了。", "明白了。", "收到。", "了解。"],
+  followTag: "追问",
+  unknownTag: "记为未知",
   done: "10个问题都答完了，谢谢您。我现在开始写诊断报告。",
   writing: "正在写诊断报告",
   writingP: (s) => `一般需要10到30秒，已经过了${s}秒。`,
@@ -119,24 +127,16 @@ const t = {
 };
 
 const $ = (id) => document.getElementById(id);
-let QS = [], SAMPLES = [], i = 0, answers = {}, nudged = {}, startedAt = null, tick = null, busy = false;
-
-// same rule as thin() in questions.ts: an answer too thin to build on gets one nudge (the same question, not an extra one)
-function thin(answer) {
-  const a = answer.trim();
-  if (!a) return false;
-  if (/^(不知道|不清楚|没有|无|都有|不确定|随便|n\/?a|none|no idea|not sure|dunno|idk|nothing)[。.!！]*$/i.test(a)) return true;
-  const cjk = (a.match(/[\u4e00-\u9fff]/g) || []).length;
-  return cjk ? cjk < 5 : a.split(/\s+/).filter(Boolean).length < 3;
-}
+let QS = [], SAMPLES = [], i = 0, answers = {}, follow = {}, startedAt = null, tick = null, busy = false;
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 function paint() {
   $("brand").innerHTML = t.brand;
   $("intro").innerHTML = `<h1>${t.title}</h1><p>${t.lead}</p><ul>${t.points.map((p) => `<li>${p}</li>`).join("")}</ul>
-    <button class="primary" id="start">${t.start}</button><p style="margin-top:14px;font-size:13px">${t.note}</p>
-    <div class="samples">${t.samples} ${SAMPLES.map((s) => `<a href="/samples/${s.slug}.pdf" target="_blank" rel="noopener">${esc(s.name)}</a>`).join("")}</div>`;
+    <button class="primary" id="start">${t.start}</button><p style="margin-top:14px;font-size:14px">${t.note}</p>
+    <div class="samples">${t.samples} ${SAMPLES.map((s) => `<a href="/samples/${s.slug}.pdf" target="_blank" rel="noopener">${esc(s.name)}</a>`).join("")}</div>
+    <p class="foot"><a href="/admin">${t.admin}</a></p>`;
   $("start").onclick = start;
   $("send").textContent = t.send;
   $("skip").textContent = t.skip;
@@ -157,7 +157,7 @@ function toBottom() {
 function toTop(el) {
   stick = false;
   ownScroll = true;
-  scroller().scrollTop = el.offsetTop - 8;
+  scroller().scrollTop += el.getBoundingClientRect().top - scroller().getBoundingClientRect().top - 8;
   requestAnimationFrame(() => (ownScroll = false));
 }
 
@@ -170,9 +170,7 @@ function bubble(cls, html) {
   return d;
 }
 
-function chips() {
-  const q = QS[i];
-  const list = q.chips || [];
+function chips(list = QS[i].chips || []) {
   $("chips").innerHTML = list.map((c) => `<button type="button">${esc(c)}</button>`).join("");
   [...$("chips").children].forEach((b, k) => (b.onclick = () => {
     const box = $("input");
@@ -218,22 +216,37 @@ function answer(skip) {
   $("input").focus();
   stick = true;
   bubble(v ? "me" : "me skip", esc(v || t.skipped));
-  if (nudged[q.id] !== undefined) {
-    // answer to the nudge: keep both parts
-    answers[q.id] = [nudged[q.id], v].filter(Boolean).join("；");
-  } else if (thin(v) && q.nudge) {
-    nudged[q.id] = v;
-    answers[q.id] = v;
-    setTimeout(() => {
-      bubble("bot", esc(q.nudge));
-      $("input").value = "";
-      grow();
-      $("input").focus();
-    }, 250);
-    return;
-  } else {
-    answers[q.id] = v;
+  const f = follow[q.id] || (follow[q.id] = { parts: [], asked: 0 });
+  if (v) f.parts.push(v);
+  answers[q.id] = f.parts.join("；");
+  if (v) checkThen(q, f);
+  else next();
+}
+
+async function checkThen(q, f) {
+  busy = true;
+  const dots = bubble("bot typing", "···");
+  let res = { ok: true };
+  try {
+    const r = await fetch("/api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ questionId: q.id, answer: answers[q.id], answers, followUps: f.asked }) });
+    if (r.ok) res = await r.json();
+  } catch {
+    res = { ok: true };
   }
+  dots.remove();
+  busy = false;
+  if (res.ok) return next();
+  if (res.giveUp) {
+    bubble("bot follow", `<span class="step">${t.unknownTag}</span>${esc(res.ask)}`);
+    return setTimeout(next, 400);
+  }
+  f.asked++;
+  bubble("bot follow", `<span class="step">${t.followTag}</span>${esc(res.ask)}`);
+  chips(res.chips || []);
+  $("input").focus();
+}
+
+function next() {
   i++;
   if (i < QS.length) {
     setTimeout(() => {

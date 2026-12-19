@@ -1,0 +1,765 @@
+{
+  "id": "4_4vem_KVN4MHwGj5Y7USQ",
+  "company": "汉通物流",
+  "createdAt": "2026-12-19T07:48:12.290Z",
+  "startedAt": null,
+  "answers": {
+    "business": "汉通物流，做湖北省内的零担和整车运输，也给电商仓做配送。",
+    "team": "300多人，司机200个，调度15个，客服20个，其余是仓库和管理。",
+    "customers": "主要是制造企业和电商商家，大概500家，客户打电话或者在微信上问货到哪了。",
+    "timesink": "客服查件，一天到晚接电话问“我的货到哪了”；调度每天排车也很费劲。",
+    "volume": "每天大约500个查件电话和微信，一个3分钟。调度每天排150辆车，要3个人干一上午。",
+    "tools": "自己找外包做的TMS运输管理系统，有接口文档；车上有GPS，平台有开放接口；客服用钉钉。",
+    "tried": "试过一个智能客服机器人，答非所问，后来停了。",
+    "limits": "没什么特别的。",
+    "budget": "10万到30万，越快越好。",
+    "people": "有3个人的开发团队，维护TMS。"
+  },
+  "budget": 300000,
+  "answered": 10,
+  "schedule": {
+    "industry": "物流和运输",
+    "daysPerWeek": 7,
+    "daysPerMonth": 30,
+    "open": "08:00",
+    "close": "20:00",
+    "allDay": false,
+    "shifts": "调度和客服早晚两班，司机按趟出车",
+    "peak": "每天上午8点至10点派车，下午查件",
+    "season": "双11、年货节和春节前",
+    "fromAnswers": false,
+    "basis": "按回答归为物流和运输；每周7天（行业默认）× 4.33周 = 每月30天；每天08:00至20:00（行业默认）。运输配送公司天天发车，调度和客服按早晚两班覆盖白天和傍晚；办公室用电容量一般不到100千伏安（典型做法，属于假设）"
+  },
+  "quality": {
+    "percent": 85,
+    "known": 11,
+    "total": 13,
+    "defaulted": [
+      "每天营业时间",
+      "每周工作天数"
+    ],
+    "facts": [
+      {
+        "key": "industry",
+        "label": "行业",
+        "value": "物流和运输",
+        "origin": "answer",
+        "basis": "按您对业务的描述归类"
+      },
+      {
+        "key": "team",
+        "label": "公司人数",
+        "value": "约300人",
+        "origin": "answer",
+        "basis": "来自第2题"
+      },
+      {
+        "key": "days",
+        "label": "每周工作天数",
+        "value": "7天",
+        "origin": "default",
+        "basis": "运输配送公司天天发车，调度和客服按早晚两班覆盖白天和傍晚；办公室用电容量一般不到100千伏安（典型做法，属于假设）"
+      },
+      {
+        "key": "daysPerMonth",
+        "label": "每月工作天数",
+        "value": "30天",
+        "origin": "default",
+        "basis": "每周7天 × 每月4.33周（52周 ÷ 12个月），四舍五入"
+      },
+      {
+        "key": "hours",
+        "label": "每天运行时段",
+        "value": "08:00至20:00",
+        "origin": "default",
+        "basis": "运输配送公司天天发车，调度和客服按早晚两班覆盖白天和傍晚；办公室用电容量一般不到100千伏安（典型做法，属于假设）"
+      },
+      {
+        "key": "shifts",
+        "label": "班次",
+        "value": "调度和客服早晚两班，司机按趟出车",
+        "origin": "default",
+        "basis": "行业常见排班（属于假设）"
+      },
+      {
+        "key": "peak",
+        "label": "每天忙时",
+        "value": "每天上午8点至10点派车，下午查件",
+        "origin": "default",
+        "basis": "行业常见情况（属于假设），可在签约前调整"
+      },
+      {
+        "key": "season",
+        "label": "旺季",
+        "value": "双11、年货节和春节前",
+        "origin": "default",
+        "basis": "行业常见情况（属于假设），旺季的量按平时估算，旺季前要复核"
+      },
+      {
+        "key": "volume",
+        "label": "行业默认业务量",
+        "value": "每天约3000件查件、派车和异常件，每件约2分钟",
+        "origin": "default",
+        "basis": "物流和运输按30人规模每天约300件查件、派车和异常件 × 300人 ÷ 30人 = 每天约3000件（典型做法，属于假设）。只在回答里没有数量时使用"
+      },
+      {
+        "key": "labour",
+        "label": "人工成本",
+        "value": "每小时约35元",
+        "origin": "default",
+        "basis": "交通运输、仓储和邮政业私营单位年平均工资67,973元 × 地区系数0.83（中部地区57,363元 ÷ 全国69,476元）× 1.306（单位社保公积金30.6%） ÷ 12个月 ÷ 21.75天 ÷ 8小时 = 每小时约35元。回答里没说城市，按武汉，省会的实际工资可能更高"
+      },
+      {
+        "key": "power",
+        "label": "电价",
+        "value": "非分时0.71661元/千瓦时",
+        "origin": "default",
+        "basis": "国网湖北2026年6月代理购电价格，工商业不满1千伏；小商户用电容量一般不到100千伏安，不执行分时电价（属于假设）"
+      },
+      {
+        "key": "allDay",
+        "label": "是否24小时运行",
+        "value": "否",
+        "origin": "default",
+        "basis": "非营业时间服务器关机或待机，不计电费"
+      }
+    ]
+  },
+  "summary": "汉通物流有300多人，主要做湖北省内零担和整车运输以及电商仓配送。客服每天要处理大约500个查件电话和微信，调度每天排150辆车。客户主要通过电话和微信询问货物位置，公司用自建TMS系统和GPS平台，客服用钉钉。",
+  "strengths": [
+    "TMS运输管理系统有接口文档",
+    "车载GPS平台有开放接口"
+  ],
+  "gaps": [
+    "客服查件一天到晚接电话问我的货到哪了",
+    "调度每天排车要3个人干一上午"
+  ],
+  "agents": [
+    {
+      "name": "查件助手",
+      "oneLiner": "帮客服快速回复客户货物位置查询。",
+      "pain": "客服查件，一天到晚接电话问我的货到哪了",
+      "users": "20名客服",
+      "steps": [
+        "客户打电话或微信发来货单号",
+        "客服把单号复制到钉钉聊天框",
+        "智能体从TMS和GPS拉取位置信息",
+        "智能体生成简短回复文字",
+        "客服确认后发给客户"
+      ],
+      "connects": [
+        "TMS运输管理系统",
+        "GPS平台"
+      ],
+      "human": "客服在发送前检查回复内容是否准确",
+      "mvp": "第一版仅处理标准在途查询，覆盖最常见的单号类型",
+      "notNow": "不处理异常件和索赔，也不主动推送",
+      "successCheck": "拿最近一周的历史查件记录重跑，数一数多少个回复不用改就能用",
+      "risks": [
+        "TMS接口返回数据延迟时，智能体需明确告知客户正在查询中，由客服人工跟进"
+      ],
+      "load": {
+        "perDay": 500,
+        "days": 30,
+        "start": "08:00",
+        "end": "20:00",
+        "basis": "依据回答“每天大约500个查件电话和微信”：每天500次。",
+        "fromAnswers": true,
+        "origin": "answer",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "开发团队",
+        "prep": [
+          "TMS只读接口账号",
+          "最近一周的查件对话记录"
+        ],
+        "pilot": "先让一小部分员工在日常工作中试用"
+      },
+      "testSize": 100,
+      "testBasis": "测试样本 = 每天约500次 × 10个工作日（约两周的量），超过100个按100个 = 100个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "TMS运输管理系统",
+            "access": "api"
+          },
+          {
+            "system": "GPS平台",
+            "access": "api"
+          }
+        ],
+        "knowledgeDocs": "none",
+        "channels": [
+          "dingtalk"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 15000,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "智能体逻辑和提示词（中等）",
+            "days": [
+              5,
+              8
+            ],
+            "info": {
+              "kind": "core",
+              "complexity": "medium"
+            }
+          },
+          {
+            "item": "对接TMS运输管理系统（有接口）",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "integration",
+              "system": "TMS运输管理系统",
+              "access": "api"
+            }
+          },
+          {
+            "item": "对接GPS平台（有接口）",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "integration",
+              "system": "GPS平台",
+              "access": "api"
+            }
+          },
+          {
+            "item": "接入钉钉",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "channel",
+              "channel": "dingtalk"
+            }
+          },
+          {
+            "item": "人工审核环节",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "review"
+            }
+          },
+          {
+            "item": "测试集和效果评估",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "tests"
+            }
+          },
+          {
+            "item": "试运行、员工培训和交接",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "pilot"
+            }
+          }
+        ],
+        "days": [
+          17,
+          27
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          15000,
+          49000
+        ],
+        "weeks": [
+          3,
+          4
+        ],
+        "monthly": [
+          518,
+          1032
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              432,
+              864
+            ],
+            "how": "每月15,000次 ×（输入8,000 token × 2.4元/百万 + 输出1,000 token × 9.6元/百万）= 432元。每次的token：输入约8,000 token（约1.2万至1.4万字）= 固定说明约1,500 + 几份单据或一段聊天记录约3,500 + 参考资料约3,000；输出约1,000 token（约1,500至1,800字，一张表或一份草稿）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "server",
+            "item": "运行智能体的云服务器",
+            "cost": [
+              86,
+              168
+            ],
+            "how": "阿里云ecs.u1-c1m2.large（2核4GiB）：按年付折合86元/月（低值），按月付168元/月（高值，官方价168.48元），不含系统盘和公网带宽。",
+            "source": {
+              "label": "阿里云云服务器ECS官方价格（ecs.u1-c1m2.large，2核4GiB）",
+              "url": "https://www.aliyun.com/price/ecs/ecs-pricing/zh"
+            }
+          }
+        ],
+        "workload": {
+          "hours": 750,
+          "cost": 26300,
+          "how": "每天约500次 × 每次3分钟（来自回答）× 每月30天 ÷ 60 = 每月约750小时；× 物流和运输人工成本每小时约35元 = 每月约26,300元。这是现在投入在这件事上的人工，不是智能体能省下的量，能替代多少要试运行后实测。"
+        }
+      }
+    },
+    {
+      "name": "排车助手",
+      "oneLiner": "帮调度整理订单和车辆信息，生成排车建议。",
+      "pain": "调度每天排车也很费劲",
+      "users": "15名调度",
+      "steps": [
+        "调度把当天待派订单导出为Excel",
+        "智能体读取Excel并结合GPS车辆状态",
+        "智能体按规则列出推荐排车方案",
+        "调度调整后确认最终排车表",
+        "智能体生成派车单发给司机"
+      ],
+      "connects": [
+        "TMS运输管理系统",
+        "GPS平台"
+      ],
+      "human": "调度检查并调整智能体生成的排车建议",
+      "mvp": "第一版仅处理湖北省内零担和整车订单的排车建议",
+      "notNow": "不处理实时改单和跨省线路",
+      "successCheck": "用最近3天的历史订单和排车记录重跑，检查建议与实际排车匹配度",
+      "risks": [
+        "车辆GPS数据不实时会影响建议准确性，需调度人工核对关键车辆状态"
+      ],
+      "load": {
+        "perDay": 150,
+        "days": 30,
+        "start": "08:00",
+        "end": "20:00",
+        "basis": "依据回答“调度每天排150辆车”：每天150次。",
+        "fromAnswers": true,
+        "origin": "answer",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "开发团队",
+        "prep": [
+          "TMS订单导出模板",
+          "GPS车辆状态接口权限"
+        ],
+        "pilot": "先在总部调度组内试用，每天处理部分订单"
+      },
+      "testSize": 100,
+      "testBasis": "测试样本 = 每天约150次 × 10个工作日（约两周的量），超过100个按100个 = 100个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "TMS运输管理系统",
+            "access": "api"
+          },
+          {
+            "system": "GPS平台",
+            "access": "api"
+          }
+        ],
+        "knowledgeDocs": "none",
+        "channels": [
+          "web"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 4500,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "智能体逻辑和提示词（中等）",
+            "days": [
+              5,
+              8
+            ],
+            "info": {
+              "kind": "core",
+              "complexity": "medium"
+            }
+          },
+          {
+            "item": "对接TMS运输管理系统（有接口）",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "integration",
+              "system": "TMS运输管理系统",
+              "access": "api"
+            }
+          },
+          {
+            "item": "对接GPS平台（有接口）",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "integration",
+              "system": "GPS平台",
+              "access": "api"
+            }
+          },
+          {
+            "item": "接入网页",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "channel",
+              "channel": "web"
+            }
+          },
+          {
+            "item": "人工审核环节",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "review"
+            }
+          },
+          {
+            "item": "测试集和效果评估",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "tests"
+            }
+          },
+          {
+            "item": "试运行、员工培训和交接",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "pilot"
+            }
+          }
+        ],
+        "days": [
+          16,
+          26
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          14000,
+          47000
+        ],
+        "weeks": [
+          3,
+          4
+        ],
+        "monthly": [
+          216,
+          427
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              130,
+              259
+            ],
+            "how": "每月4,500次 ×（输入8,000 token × 2.4元/百万 + 输出1,000 token × 9.6元/百万）= 129.6元。每次的token：输入约8,000 token（约1.2万至1.4万字）= 固定说明约1,500 + 几份单据或一段聊天记录约3,500 + 参考资料约3,000；输出约1,000 token（约1,500至1,800字，一张表或一份草稿）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "server",
+            "item": "运行智能体的云服务器",
+            "cost": [
+              86,
+              168
+            ],
+            "how": "阿里云ecs.u1-c1m2.large（2核4GiB）：按年付折合86元/月（低值），按月付168元/月（高值，官方价168.48元），不含系统盘和公网带宽。",
+            "source": {
+              "label": "阿里云云服务器ECS官方价格（ecs.u1-c1m2.large，2核4GiB）",
+              "url": "https://www.aliyun.com/price/ecs/ecs-pricing/zh"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "客服问答助手",
+      "oneLiner": "整理历史查件对话，帮客服快速起草常见问题回复。",
+      "pain": "试过一个智能客服机器人，答非所问，后来停了",
+      "users": "20名客服",
+      "steps": [
+        "客服把客户微信或电话问题复制到系统",
+        "智能体根据TMS数据和历史对话生成回复草稿",
+        "智能体标出需要人工确认的部分",
+        "客服修改并确认最终回复",
+        "客服把回复发给客户"
+      ],
+      "connects": [
+        "TMS运输管理系统"
+      ],
+      "human": "客服必须检查并修改智能体生成的回复草稿",
+      "mvp": "第一版仅基于现有TMS数据回答在途和时效问题",
+      "notNow": "不直接对接微信自动回复，也不处理复杂异常投诉",
+      "successCheck": "拿最近一周的客服对话记录重跑，统计多少条草稿经简单修改即可使用",
+      "risks": [
+        "客户问题表述模糊时，智能体可能生成不完整回复，需客服补充信息"
+      ],
+      "load": {
+        "perDay": 500,
+        "days": 30,
+        "start": "08:00",
+        "end": "20:00",
+        "basis": "依据回答“每天大约500个查件电话和微信”：每天500次。",
+        "fromAnswers": true,
+        "origin": "answer",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "开发团队",
+        "prep": [
+          "最近一个月的客服对话记录",
+          "TMS查询接口权限"
+        ],
+        "pilot": "让10名客服在钉钉内试用，处理日常查询"
+      },
+      "testSize": 100,
+      "testBasis": "测试样本 = 每天约500次 × 10个工作日（约两周的量），超过100个按100个 = 100个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "custom",
+        "complexity": "simple",
+        "integrations": [
+          {
+            "system": "TMS运输管理系统",
+            "access": "api"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "dingtalk"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 15000,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "智能体逻辑和提示词（简单）",
+            "days": [
+              3,
+              5
+            ],
+            "info": {
+              "kind": "core",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "对接TMS运输管理系统（有接口）",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "integration",
+              "system": "TMS运输管理系统",
+              "access": "api"
+            }
+          },
+          {
+            "item": "搭建知识库（200页以内）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "docs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "接入钉钉",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "channel",
+              "channel": "dingtalk"
+            }
+          },
+          {
+            "item": "人工审核环节",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "review"
+            }
+          },
+          {
+            "item": "测试集和效果评估",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "tests"
+            }
+          },
+          {
+            "item": "试运行、员工培训和交接",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "pilot"
+            }
+          }
+        ],
+        "days": [
+          14,
+          23
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          13000,
+          41000
+        ],
+        "weeks": [
+          3,
+          4
+        ],
+        "monthly": [
+          266,
+          528
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              180,
+              360
+            ],
+            "how": "每月15,000次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 180元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "server",
+            "item": "运行智能体的云服务器",
+            "cost": [
+              86,
+              168
+            ],
+            "how": "阿里云ecs.u1-c1m2.large（2核4GiB）：按年付折合86元/月（低值），按月付168元/月（高值，官方价168.48元），不含系统盘和公网带宽。",
+            "source": {
+              "label": "阿里云云服务器ECS官方价格（ecs.u1-c1m2.large，2核4GiB）",
+              "url": "https://www.aliyun.com/price/ecs/ecs-pricing/zh"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    "TMS接口可提供货物位置和车辆状态数据",
+    "钉钉可用于内部客服查询工具接入",
+    "每天营业时间和每周工作天数按行业默认处理"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 3767,
+    "tokensOut": 1524,
+    "ms": 7647,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [
+      "[数字无出处] 先让5名客服在钉钉上用，处理部分客户查询"
+    ],
+    "tidied": 0
+  }
+}

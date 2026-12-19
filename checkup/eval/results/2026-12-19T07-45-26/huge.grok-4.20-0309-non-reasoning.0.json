@@ -1,0 +1,762 @@
+{
+  "id": "0VvsvkV_8zDd9Ig8Ju1gCw",
+  "company": "长江汽车零部件集团",
+  "createdAt": "2026-12-19T07:45:43.924Z",
+  "startedAt": null,
+  "answers": {
+    "business": "长江汽车零部件集团，5000人，在武汉、襄阳、十堰有6个工厂，做底盘和车身零件。",
+    "team": "5000人，其中研发400人，IT部门60人，其余是生产、质量、采购、销售和职能部门。",
+    "customers": "国内外的整车厂，通过供应商门户和EDI下单，日常沟通用邮件。",
+    "timesink": "采购部审合同条款，法务和采购来回改；还有各工厂每天写生产日报给集团。",
+    "volume": "每月大约200份采购合同，每份审1到2天；6个工厂每天各写一份日报，每份1小时。",
+    "tools": "SAP、自研的供应商门户、OA系统（泛微）、企业微信，数据都在集团数据中心。",
+    "tried": "集团已经在一个部门试点了一个知识库问答，还没推广。",
+    "limits": "所有数据必须留在集团数据中心，不能上任何公有云。",
+    "budget": "30万以上，但单个项目要走立项审批。",
+    "people": "IT部门60人，有自己的开发团队。"
+  },
+  "budget": 300000,
+  "answered": 10,
+  "schedule": {
+    "industry": "制造业（工厂）",
+    "daysPerWeek": 6,
+    "daysPerMonth": 26,
+    "open": "08:00",
+    "close": "17:30",
+    "allDay": false,
+    "shifts": "办公室单班；车间常见两班倒（8点至20点、20点至次日8点）",
+    "peak": "月底集中交货前几天",
+    "season": "年底和春节前备货",
+    "fromAnswers": false,
+    "basis": "按回答归为制造业（工厂）；每周6天（行业默认）× 4.33周 = 每月26天；每天08:00至17:30（行业默认）。中小工厂多为单休，办公室按白班；车间有用电设备，用电容量一般在100千伏安以上，执行分时电价（典型做法，属于假设）"
+  },
+  "quality": {
+    "percent": 77,
+    "known": 10,
+    "total": 13,
+    "defaulted": [
+      "每天营业时间",
+      "每周工作天数",
+      "每次用时"
+    ],
+    "facts": [
+      {
+        "key": "industry",
+        "label": "行业",
+        "value": "制造业（工厂）",
+        "origin": "answer",
+        "basis": "按您对业务的描述归类"
+      },
+      {
+        "key": "team",
+        "label": "公司人数",
+        "value": "约5000人",
+        "origin": "answer",
+        "basis": "来自第2题"
+      },
+      {
+        "key": "days",
+        "label": "每周工作天数",
+        "value": "6天",
+        "origin": "default",
+        "basis": "中小工厂多为单休，办公室按白班；车间有用电设备，用电容量一般在100千伏安以上，执行分时电价（典型做法，属于假设）"
+      },
+      {
+        "key": "daysPerMonth",
+        "label": "每月工作天数",
+        "value": "26天",
+        "origin": "default",
+        "basis": "每周6天 × 每月4.33周（52周 ÷ 12个月），四舍五入"
+      },
+      {
+        "key": "hours",
+        "label": "每天运行时段",
+        "value": "08:00至17:30",
+        "origin": "default",
+        "basis": "中小工厂多为单休，办公室按白班；车间有用电设备，用电容量一般在100千伏安以上，执行分时电价（典型做法，属于假设）"
+      },
+      {
+        "key": "shifts",
+        "label": "班次",
+        "value": "办公室单班；车间常见两班倒（8点至20点、20点至次日8点）",
+        "origin": "default",
+        "basis": "行业常见排班（属于假设）"
+      },
+      {
+        "key": "peak",
+        "label": "每天忙时",
+        "value": "月底集中交货前几天",
+        "origin": "default",
+        "basis": "行业常见情况（属于假设），可在签约前调整"
+      },
+      {
+        "key": "season",
+        "label": "旺季",
+        "value": "年底和春节前备货",
+        "origin": "default",
+        "basis": "行业常见情况（属于假设），旺季的量按平时估算，旺季前要复核"
+      },
+      {
+        "key": "volume",
+        "label": "行业默认业务量",
+        "value": "每天约300件询价、订单和生产单据，每件约30分钟",
+        "origin": "default",
+        "basis": "制造业（工厂）按30人规模每天约15件询价、订单和生产单据 × 5000人 ÷ 30人 = 每天约300件（典型做法，属于假设）。只在回答里没有数量时使用"
+      },
+      {
+        "key": "labour",
+        "label": "人工成本",
+        "value": "每小时约37元",
+        "origin": "default",
+        "basis": "制造业私营单位年平均工资71,467元 × 地区系数0.83（中部地区57,363元 ÷ 全国69,476元）× 1.306（单位社保公积金30.6%） ÷ 12个月 ÷ 21.75天 ÷ 8小时 = 每小时约37元。城市按回答里的武汉，省会的实际工资可能更高"
+      },
+      {
+        "key": "power",
+        "label": "电价",
+        "value": "分时电价（低谷0.515至尖峰1.027元/千瓦时）",
+        "origin": "default",
+        "basis": "国网湖北2026年6月代理购电价格；该行业用电容量一般在100千伏安以上，执行分时电价（属于假设）"
+      },
+      {
+        "key": "allDay",
+        "label": "是否24小时运行",
+        "value": "否",
+        "origin": "default",
+        "basis": "非营业时间服务器关机或待机，不计电费"
+      }
+    ]
+  },
+  "summary": "长江汽车零部件集团有5000人，在武汉、襄阳、十堰有6个工厂，主要做底盘和车身零件。客户是国内外整车厂，通过供应商门户和EDI下单，日常用邮件沟通。公司已在SAP、自研供应商门户、泛微OA、企业微信上运行，所有数据必须留在集团数据中心。集团在一个部门试点过知识库问答，还未推广。",
+  "strengths": [
+    "IT部门有60人且有自己的开发团队，能配合定制开发。",
+    "已在SAP、自研供应商门户、泛微OA、企业微信上运行，数据都在集团数据中心。"
+  ],
+  "gaps": [
+    "采购部每月审200份合同，法务和采购来回改，耗时长。",
+    "6个工厂每天各写一份生产日报，每份花1小时。"
+  ],
+  "agents": [
+    {
+      "name": "合同审阅助手",
+      "oneLiner": "帮采购和法务快速比对合同条款并起草修改建议。",
+      "pain": "采购部审合同条款，法务和采购来回改。",
+      "users": "采购员和法务人员",
+      "steps": [
+        "采购员把合同条款和历史模板复制到企业微信。",
+        "智能体比对条款差异并列出风险点。",
+        "智能体起草修改建议和修订版本。",
+        "法务人员检查后发给供应商。"
+      ],
+      "connects": [
+        "SAP",
+        "泛微OA"
+      ],
+      "human": "法务人员在发送前检查修改建议。",
+      "mvp": "第一版仅处理标准采购合同条款比对和建议起草，只用现有模板。",
+      "notNow": "不处理非标准合同，不自动生成正式合同文件，不对接外部供应商系统。",
+      "successCheck": "拿最近的历史合同案例重跑，数一数多少个修改建议不用改就能用。",
+      "risks": [
+        "条款理解可能有偏差，应对方法是每次都由法务人员最终审批。"
+      ],
+      "load": {
+        "perDay": 7.7,
+        "days": 26,
+        "start": "08:00",
+        "end": "17:30",
+        "basis": "依据回答“每月大约200份采购合同”：每月200次 ÷ 每月运行26天 = 每天约7.7次。",
+        "fromAnswers": true,
+        "origin": "answer",
+        "touTariff": true
+      },
+      "sop": {
+        "owner": "IT部门",
+        "prep": [
+          "最近6个月的采购合同样本和历史模板",
+          "SAP和泛微OA只读权限"
+        ],
+        "pilot": "采购部和法务部先在武汉工厂试用"
+      },
+      "testSize": 77,
+      "testBasis": "测试样本 = 每天约7.7次 × 10个工作日（约两周的量） = 77个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "SAP",
+            "access": "export"
+          },
+          {
+            "system": "泛微OA",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 200,
+        "onPrem": true,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "智能体逻辑和提示词（中等）",
+            "days": [
+              5,
+              8
+            ],
+            "info": {
+              "kind": "core",
+              "complexity": "medium"
+            }
+          },
+          {
+            "item": "对接SAP（导出Excel或CSV）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "integration",
+              "system": "SAP",
+              "access": "export"
+            }
+          },
+          {
+            "item": "对接泛微OA（导出Excel或CSV）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "integration",
+              "system": "泛微OA",
+              "access": "export"
+            }
+          },
+          {
+            "item": "搭建知识库（200页以内）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "docs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "接入企业微信",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "channel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "人工审核环节",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "review"
+            }
+          },
+          {
+            "item": "在贵方服务器上部署开源大模型",
+            "days": [
+              5,
+              8
+            ],
+            "info": {
+              "kind": "onPrem"
+            }
+          },
+          {
+            "item": "测试集和效果评估",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "tests"
+            }
+          },
+          {
+            "item": "试运行、员工培训和交接",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "pilot"
+            }
+          }
+        ],
+        "days": [
+          21,
+          35
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          19000,
+          63000
+        ],
+        "weeks": [
+          4,
+          5
+        ],
+        "monthly": [
+          78,
+          148
+        ],
+        "monthlyLines": [
+          {
+            "shared": "power",
+            "item": "本地服务器电费（模型装在贵方服务器上，不付调用费）",
+            "cost": [
+              78,
+              148
+            ],
+            "how": "运行时段08:00至17:30，每天9.5小时 × 每月26天 = 247小时。该行业执行分时电价：平段6小时×0.71661元、低谷2小时×0.515041元、高峰1.5小时×0.90655元，平均0.704元/千瓦时。低值只算显卡450瓦，高值按整机850瓦。非运行时段关机或待机未计入。服务器和显卡要贵方另行采购，不含在报价里。",
+            "source": {
+              "label": "国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）",
+              "url": "https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "生产日报汇总器",
+      "oneLiner": "从各工厂收集生产数据并自动生成集团日报。",
+      "pain": "各工厂每天写生产日报给集团。",
+      "users": "工厂文员和集团生产管理人员",
+      "steps": [
+        "工厂文员把当天生产数据填入固定Excel模板。",
+        "智能体读取模板并汇总6个工厂数据。",
+        "智能体生成标准格式的集团生产日报。",
+        "生产管理人员审核后存入OA。"
+      ],
+      "connects": [
+        "SAP",
+        "泛微OA"
+      ],
+      "human": "集团生产管理人员在存档前检查日报准确性。",
+      "mvp": "第一版仅汇总6个工厂的固定格式生产数据，只生成一种日报模板。",
+      "notNow": "不处理非标准数据，不自动推送给整车厂客户，不生成图表分析。",
+      "successCheck": "用最近一周的历史日报数据重跑，检查汇总结果和人工版是否一致。",
+      "risks": [
+        "数据格式不统一，应对方法是先统一模板再上线。"
+      ],
+      "load": {
+        "perDay": 1,
+        "days": 26,
+        "start": "18:00",
+        "end": "20:00",
+        "basis": "定时汇总的任务，每天运行1次，处理的件数不影响次数：每天1次。",
+        "fromAnswers": false,
+        "origin": "batch",
+        "touTariff": true
+      },
+      "sop": {
+        "owner": "IT部门",
+        "prep": [
+          "6个工厂当前使用的生产日报模板",
+          "SAP只读账号"
+        ],
+        "pilot": "先在襄阳和十堰两个工厂试用"
+      },
+      "testSize": 20,
+      "testBasis": "测试样本 = 每天约1次 × 10个工作日（约两周的量），不足20个按20个 = 20个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "SAP",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "none",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 26,
+        "onPrem": true,
+        "reuse": true
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "智能体逻辑和提示词（中等）",
+            "days": [
+              5,
+              8
+            ],
+            "info": {
+              "kind": "core",
+              "complexity": "medium"
+            }
+          },
+          {
+            "item": "对接SAP（导出Excel或CSV）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "integration",
+              "system": "SAP",
+              "access": "export"
+            }
+          },
+          {
+            "item": "接入企业微信",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "channel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "人工审核环节",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "review"
+            }
+          },
+          {
+            "item": "复用前面已部署的本地大模型",
+            "days": [
+              0,
+              0
+            ],
+            "info": {
+              "kind": "reuse"
+            }
+          },
+          {
+            "item": "测试集和效果评估",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "tests"
+            }
+          },
+          {
+            "item": "试运行、员工培训和交接",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "pilot"
+            }
+          }
+        ],
+        "days": [
+          14,
+          23
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          13000,
+          41000
+        ],
+        "weeks": [
+          3,
+          4
+        ],
+        "monthly": [
+          24,
+          45
+        ],
+        "monthlyLines": [
+          {
+            "shared": "power",
+            "item": "本地服务器电费（模型装在贵方服务器上，不付调用费）",
+            "cost": [
+              24,
+              45
+            ],
+            "how": "运行时段18:00至20:00，每天2小时 × 每月26天 = 52小时。该行业执行分时电价：尖峰2小时×1.026716元，平均1.027元/千瓦时。低值只算显卡450瓦，高值按整机850瓦。非运行时段关机或待机未计入。服务器和显卡要贵方另行采购，不含在报价里。",
+            "source": {
+              "label": "国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）",
+              "url": "https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "供应商邮件起草器",
+      "oneLiner": "根据SAP数据起草回复整车厂的日常邮件。",
+      "pain": "日常沟通用邮件。",
+      "users": "销售和采购人员",
+      "steps": [
+        "员工把整车厂邮件内容复制到企业微信。",
+        "智能体从SAP拉取相关订单和零件信息。",
+        "智能体起草专业回复邮件。",
+        "员工检查后从邮箱发出。"
+      ],
+      "connects": [
+        "SAP",
+        "自研的供应商门户"
+      ],
+      "human": "销售或采购人员在发出前检查邮件内容。",
+      "mvp": "第一版仅处理常规订单状态和零件交付查询，只用SAP里的现有数据。",
+      "notNow": "不处理合同谈判邮件，不自动发送邮件，不对接EDI系统。",
+      "successCheck": "拿最近的历史邮件案例重跑，数一数多少个起草内容不用改就能用。",
+      "risks": [
+        "数据脱敏不彻底，应对方法是所有客户信息先本地脱敏再给模型。"
+      ],
+      "load": {
+        "perDay": 300,
+        "days": 26,
+        "start": "08:00",
+        "end": "17:30",
+        "basis": "回答里没有这项的量，按行业默认：制造业（工厂）按30人规模每天约15件询价、订单和生产单据 × 5000人 ÷ 30人 = 每天约300件。这是假设，签约前用贵方一周的实际记录替换。",
+        "fromAnswers": false,
+        "origin": "default",
+        "touTariff": true
+      },
+      "sop": {
+        "owner": "IT部门",
+        "prep": [
+          "SAP只读权限和自研供应商门户导出权限",
+          "最近一个月的典型邮件样本"
+        ],
+        "pilot": "销售部和采购部在总部先试用"
+      },
+      "testSize": 100,
+      "testBasis": "测试样本 = 每天约300次 × 10个工作日（约两周的量），超过100个按100个 = 100个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "custom",
+        "complexity": "medium",
+        "integrations": [
+          {
+            "system": "SAP",
+            "access": "api"
+          },
+          {
+            "system": "自研的供应商门户",
+            "access": "export"
+          }
+        ],
+        "knowledgeDocs": "small",
+        "channels": [
+          "wecom"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 7800,
+        "onPrem": true,
+        "reuse": true
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "智能体逻辑和提示词（中等）",
+            "days": [
+              5,
+              8
+            ],
+            "info": {
+              "kind": "core",
+              "complexity": "medium"
+            }
+          },
+          {
+            "item": "对接SAP（有接口）",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "integration",
+              "system": "SAP",
+              "access": "api"
+            }
+          },
+          {
+            "item": "对接自研的供应商门户（导出Excel或CSV）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "integration",
+              "system": "自研的供应商门户",
+              "access": "export"
+            }
+          },
+          {
+            "item": "搭建知识库（200页以内）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "docs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "接入企业微信",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "channel",
+              "channel": "wecom"
+            }
+          },
+          {
+            "item": "人工审核环节",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "review"
+            }
+          },
+          {
+            "item": "复用前面已部署的本地大模型",
+            "days": [
+              0,
+              0
+            ],
+            "info": {
+              "kind": "reuse"
+            }
+          },
+          {
+            "item": "测试集和效果评估",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "tests"
+            }
+          },
+          {
+            "item": "试运行、员工培训和交接",
+            "days": [
+              2,
+              3
+            ],
+            "info": {
+              "kind": "pilot"
+            }
+          }
+        ],
+        "days": [
+          17,
+          28
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          15000,
+          50000
+        ],
+        "weeks": [
+          3,
+          4
+        ],
+        "monthly": [
+          78,
+          148
+        ],
+        "monthlyLines": [
+          {
+            "shared": "power",
+            "item": "本地服务器电费（模型装在贵方服务器上，不付调用费）",
+            "cost": [
+              78,
+              148
+            ],
+            "how": "运行时段08:00至17:30，每天9.5小时 × 每月26天 = 247小时。该行业执行分时电价：平段6小时×0.71661元、低谷2小时×0.515041元、高峰1.5小时×0.90655元，平均0.704元/千瓦时。低值只算显卡450瓦，高值按整机850瓦。非运行时段关机或待机未计入。服务器和显卡要贵方另行采购，不含在报价里。",
+            "source": {
+              "label": "国网湖北2026年6月代理购电价格表（工商业单一制不满1千伏）",
+              "url": "https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    "所有数据必须留在集团数据中心，因此模型需部署在公司服务器上。",
+    "SAP和泛微OA可通过导出或接口读取，需IT部门确认具体方式。",
+    "合同模板和生产日报模板已有固定格式，试点时会统一。"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 3749,
+    "tokensOut": 1596,
+    "ms": 8244,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [],
+    "tidied": 0
+  }
+}

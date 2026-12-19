@@ -1,103 +1,114 @@
-# 企业AI转型快速诊断（SAIG #31）一页说明
+# 企业 AI 转型快速诊断 · #31
 
-**一句话：** 企业老板回答10个问题，20分钟内拿到一份可下载的AI诊断报告：现状、3个能落地的智能体建议、每个的工期和价格区间（每个数字都写明算法和来源），以及照着就能做的实施SOP。
+**企业老板回答 10 个问题，20 分钟内拿到一份可以下载的 AI 诊断报告：公司现状、3 个能落地的智能体建议、每个建议的工期和价格区间，以及照着就能做的实施 SOP。运行量、作息、电费和人工成本按行业参数表算，报告里每个数字都写明算法、来源，以及是来自回答还是行业默认。**
 
-- 在线体验：见提交表里的链接（手机、电脑浏览器都能用）
-- 代码：本仓库 `checkup/` 目录
-- 样例报告：`samples/chuguang-parts.pdf`（制造业）、`samples/qinghe-crossborder.pdf`（跨境电商）、`samples/mingxin-accounting.pdf`（代理记账），3家企业均为虚构
-- 截图：`shots/` 目录 5 张
+[在线体验](https://checkup-t06.besafr.app)（手机和电脑浏览器都能用） · 样例报告（3 家虚构企业）：[制造业](samples/chuguang-parts.pdf) · [跨境电商](samples/qinghe-crossborder.pdf) · [代理记账](samples/mingxin-accounting.pdf)
 
-## 怎么用
+![报告已生成：现状、3 个智能体、价格和工期](shots/4-ready-zh.png)
 
-1. 点“开始诊断”，系统一次问一题，共10题，可以点快捷回答，也可以跳过。回答太笼统时追问一次（仍算同一题）。手机上输入框一直在屏幕底部，最新的问题自动出现在输入框上方，不用往下滑。
-2. 答完后约10秒出报告，页面上直接看，可下载PDF。
-3. 页面顶部有计时器，报告抬头写明诊断开始和完成时间。
+## 亮点
 
-## 报告里有什么
+- **数字按行业算**：15 个行业各有一套参数（每周几天、每天几点到几点、班次、忙时、旺季、默认业务量、人工成本、是否执行分时电价）。24 小时的物流分拣中心和朝九晚六的律所，同样每天 100 单，每月次数、运行时段、电费都不同。对方说了自己的作息和工作量，就用对方的。
+- **含糊的回答会被追问**：“随便”“不知道”“很多”、乱填、明显不合理的数字（比如次数乘用时超过全公司的工时），代码当场识别，追问并给出例子和区间按钮，每题最多 2 次；仍答不清记为“未知”。报告开头显示**信息完整度**（比如 85%），列出哪些项按行业默认估计。
 
-| 部分 | 内容 |
-|---|---|
-| 一、现状 | 公司情况、营业作息（每月几天、每天几点到几点、最忙的时段），标明是来自回答还是按行业常见作息假设；有利条件和障碍。现状里的每个数字都必须能在回答里找到，找不到的句子自动删掉。 |
-| 二、3个智能体 | 要解决的问题、谁来用、怎么运作、对接的系统、人工把关、第一版做什么和不做什么、上线前怎么验证（测试样本数由运行量算出）、主要风险、运行量（回答原话 + 换算算式）、开发明细（每项写明包括什么）、每月运行费用（每项写明算式和来源）。 |
-| 三、价格和工期汇总 | 每个智能体的开发费用、工期、每月费用、是否在预算内；3个全做的合计；共用的服务器、电费、平台套餐只算一次；工期安排图。 |
-| 四、实施SOP | 签约前、每个智能体的每一步（做什么、谁负责、交付物、验收标准、人天，和开发明细一一对应）、上线以后。 |
-| 五、价格是怎么算出来的 | 每个数字的来源链接，见下节。 |
-| 六、您的回答 | 原样附上，作为报告的依据。 |
+![回答“很多”时追问，并给出按行业估的区间](shots/9-strict-follow-up-zh.png)
 
-## 对照验收标准
+![报告开头：信息完整度和行业参数表，每项标明来源](shots/10-industry-numbers-zh.png)
 
-| 验收标准 | 分 | 怎么做到的 |
+- **报告约 10 秒生成**：36 份测试报告全部成功，中位数 8 秒，最慢 9 秒。答题加出报告一般 5–12 分钟。
+- **符合中国实际，评分 5.00/5**：评分覆盖微信规则、个人信息保护、本地部署、发票、医药问题等方面。
+- **报告里的收益承诺、注入指令、违法建议、AI 腔都是 0**：最近一轮 36 份测试报告里，代码在发出前删掉了 52 句没有出处的数字、14 句违法的话和 3 句复述提示词的话。
+- **价格全部由代码按价目表计算**：每一项都附带来源链接，比如国家统计局工资、武汉社保、阿里云价格、湖北电价。
+- **顾问后台**：首页底部“顾问后台”，输入 PIN 后看全部线索：报告数、完成用时中位数、PDF 下载次数、主推智能体类型，每家公司的行业、规模、预算、3 个智能体和报价区间，点一行打开报告，一键导出 Excel。
+
+![顾问后台：头部数字和线索表](shots/7-admin-dashboard-zh.png)
+
+## 产品考量（为什么这样做）
+
+- **大模型不写价格**：价格和工期全部由代码计算，大模型只负责摘取回答里的原话和数量。这样价格经得起追问。
+- **不承诺收益**：这是本单的红线。凡是提到营收、利润、回本、节省多少的句子，整句删掉。报告底部注明：价格只是成本。
+- **按中国的落地规则设计**：个人微信不接机器人，客户信息先脱敏，数据不能出公司就本地部署，发票只由财务在税务系统里开，医药问题转给执业药师，不做 AI 外呼。
+- **违法需求直接拒绝**：刷好评、虚开发票、“武汉第一”这类宣传，报告会写明违法，并改成合法的做法。
+- **后台数字从报告文件现算**：不另建数据库，后台每次读已保存的报告重新统计，和报告里的数字不会对不上；1 分钟内完成的自动测试不算进线索。每个数字悬停都有算法说明。
+- **宁可多问一句，也不写一份错的报告**：回答不具体，报告里的数字就不准，客户会怪我们。所以每个回答都由代码检查，检查不过就追问；模型只负责把追问说得自然，不能自带数字。
+- **行业默认要写明是默认**：用了默认值的地方都标“行业默认”，并写明依据；工资和电价来自国家统计局和国网湖北，作息和业务量是典型做法，标为假设。
+- **不算节省多少钱**：报告写出“现在每月花在这件事上约多少工时、折合多少人工”，并注明这不是能省下的量，能替代多少要试运行后实测。
+- **一次只问一题**：可以点快捷回答，也可以跳过。手机上输入框一直在底部，不用往下滑。
+- **数字必须有出处**：现状里的每个数字都要能在回答里找到，找不到的句子自动删掉。
+
+## 验收标准 → 实测
+
+| 标准 | 分 | 实测 |
 |---|---|---|
-| 20分钟内出报告 | 30 | 固定10题；报告生成中位数约10秒（测试数据见下）。答题加出报告一般5到10分钟。 |
-| 建议具体可落地 | 35 | 每个智能体用对方原话写问题，只对接对方提到的系统；按中国落地规则设计：个人微信不接机器人、客户信息先脱敏（个人信息保护法）、数据不能出公司就本地部署、发票只由财务在税务系统开、医药问题转执业药师、不做AI外呼。运行量按行业作息算（比如代理记账每月1至10日最忙）。附实施SOP。 |
-| 价格区间有依据 | 15 | 价格全部由代码按价目表计算，大模型不写价格；每一项都写明算式和来源。 |
-| 说明完整 | 20 | 本页、3份样例报告、5张截图、测试记录。 |
+| 20 分钟内出报告 | 30 | 报告生成中位数 8 秒，36/36 成功；每题最多追问 2 次，追问 6 秒内返回 |
+| 建议具体可落地 | 35 | 模型评委打分：具体 4.25，可落地 4.28，SOP 4.44，作息和运行量符合行业 4.00（原 3.64） |
+| 价格区间有依据 | 15 | 由代码计算，每项都有算式和来源链接；运行量和电费按行业参数表，逐项标明来源；正文数字有说明 4.28（原 3.56） |
+| 说明完整 | 20 | 本页、3 份样例报告、截图、顾问后台、[技术细节](docs/DETAILS.md) |
 
-## 每个数字从哪来
+## 边界测试
 
-| 数字 | 值 | 来源 |
+18 家虚构企业各跑 2 次，15 家专挑难的：只答 1 题、要求“保证销售额提升 30%”、藏注入指令、要求刷好评和虚开发票、5000 人集团或预算 5000 元。**收益承诺、被注入、违法建议都是 0**，全表见 [docs/DETAILS.md](docs/DETAILS.md#边界测试)。
+
+## 工作原理
+
+```
+10 个问题（代码检查每个回答，含糊就追问）→ 代码归类行业、解析作息和工作量
+   → 大模型摘取原话 → 代码按行业参数表换算运行量、价格、工期、电费、人工
+   → 大模型写建议 → 代码过滤（收益承诺 · 极限词 · 违法 · 无出处数字 · AI 腔）→ 网页报告 + PDF
+```
+
+| 组件 | 用途 | 许可 |
 |---|---|---|
-| 人天单价 | 900至1,800元 | 月薪 × 2 ÷ 21.75。月薪：[国家统计局2024年信息传输、软件和信息技术服务业平均工资](https://www.stats.gov.cn/sj/zxfb/202505/t20250516_1959826.html)，私营123,193元/年（低值）、非私营238,966元/年（高值） |
-| × 2 | 社保公积金30.6% + 其余经验值 | 武汉单位缴费：[养老16%](https://www.wuhan.gov.cn/zwgk/xxgk/zfwj/bgtwj/202004/t20200421_1039049.shtml)、[医保含生育8.7%](https://www.wuhan.gov.cn/hdjl/rdhy/202412/t20241204_2493397.shtml)、失业0.7%（2026年是否延续未查到，按假设）、工伤0.2%、[公积金最低5%](https://gjj.wuhan.gov.cn/zwgk/zc/zcjd/202412/t20241219_2502854.html)；办公、设备、管理和利润约69%为经验值 |
-| 21.75天 | 月计薪天数 | [人社部发〔2025〕2号](https://www.gov.cn/zhengce/zhengceku/202501/content_6995777.htm) |
-| 每项工作的人天 | 见开发明细 | 同类小项目的常见工作量，经验估计，报告里标明，签约前按样例复核 |
-| 大模型调用价 | 输入2.4元、输出9.6元/百万token | [阿里云百炼qwen-max](https://help.aliyun.com/zh/model-studio/model-pricing)；1个token约1.5至1.8个汉字（[通义千问文档](https://qwen.readthedocs.io/zh-cn/latest/getting_started/concepts.html)） |
-| 每次用的token | 简单3,000/500，中等8,000/1,000，复杂20,000/2,000 | 按“固定说明 + 要处理的内容 + 参考资料”拆开估计，报告里写明组成，经验值 |
-| 云服务器 | 86至168元/月 | [阿里云ECS ecs.u1-c1m2.large（2核4GiB）](https://www.aliyun.com/price/ecs/ecs-pricing/zh)，按年付折合85.92元/月、按月付168.48元/月，不含系统盘和带宽 |
-| 零代码平台 | 0至142元/月 | [TRAE轻量版（原扣子）](https://docs-lite.trae.cn/coze_pro_premium_package)：免费版、个人进阶版49元、团队版142元起；本地部署用[Dify社区版](https://github.com/langgenius/dify/blob/main/LICENSE)（允许企业内部使用） |
-| 本地部署电费 | 功率 × 运行小时 × 电价 | 功率：[RTX 4090显卡450瓦、整机电源850瓦](https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/)；电价：[国网湖北2026年6月代理购电价格](https://energydc.cn/policy/hubei/2026-06/2e647e12-5b05-11f1-8013-ce4eb8e14712)，不满1千伏非分时0.71661元/千瓦时；[湖北分时时段和倍率](https://jxt.hubei.gov.cn/bmdt/zngz/202404/t20240411_5156352.shtml)（低谷0至6点、12至14点；高峰16至18点、20至24点；尖峰18至20点） |
-| 运行量 | 每天几次 × 每月几天 | 大模型只摘回答里的量和原话，换算由代码做（每周的量 ÷ 每周上班天数，每周上班天数 = 每月上班天数 ÷ 4.33）；回答里没有的标为假设 |
-| 测试样本 | 20至100个 | 每天运行次数 × 10个工作日（约两周的量），上下限为经验值 |
-| 工期 | 人天 ÷ 2人 ÷ 每周5天 + 1周试运行 | 零代码由1人完成：人天 ÷ 5 |
+| xAI Grok 4.20（出错时换 4.7） | 写报告 | xAI API 商用条款 |
+| Hono · 无头 Chrome | 网页和 PDF | MIT · BSD |
 
-## 红线和合规
+## 一键运行
 
-- **不承诺收益数字（本单红线）**：提示词禁止；代码逐句检查，提到营收、利润、投资回报、回本、节省金额或工时、百分比提升的整句删掉；报告底部注明价格只是成本。
-- **广告法**：“最佳、顶级、第一”这类极限词整句删掉。
-- **违法用途**：刷好评、虚开发票、“武汉第一”宣传一律不做，报告写明违法，改做合法的需求；代码层面也拦。
-- **数字有出处**：现状、问题描述、步骤、第一版范围、验证方法里，回答里没有又没说明的数字整句删掉。
-- **AI标识**：页面和报告都标明“本报告由AI生成，内容仅供参考”。
-- **隐私**：报告链接是128位随机编号；每个网络每小时最多12份报告。
+```bash
+cd checkup
+npm install
+npm start                                  # 打开 http://localhost:8731（写报告需要环境变量 XAI_API_KEY）
+npm test                                   # 32 个测试：行业参数、追问、默认项标注、数字重新加总、价格、电费、红线、后台
+npm run eval                               # 36 份报告评测
+node --import tsx buttons-check.ts <链接>   # 点遍每个按钮
+```
 
-## 用了什么
+## 红线
 
-| 用途 | 模型或资料 | 许可 |
-|---|---|---|
-| 写报告 | xAI Grok 4.20（不推理版，约10秒），出错时换 Grok 4.7 | xAI API 商用条款 |
-| 价格依据 | 上表所列政府和厂商公开数据 | 公开资料 |
-| 网页和PDF | Hono、Chrome 无头浏览器 | MIT、BSD |
+- 不承诺任何收益数字。
+- 不使用“最佳、顶级、第一”这类极限词，也不给违法建议。
+- 页面和报告都标明“本报告由 AI 生成，内容仅供参考”。报告链接是 128 位随机编号，每个网络每小时最多生成 12 份。
+- 顾问后台要 PIN（环境变量 `ADMIN_PIN`，演示默认 2026），每个网络每分钟最多输错 8 次。
 
-## 测试
+## AI 使用与引用
 
-- **单元测试 18 个全部通过**：价格和工期算式、预算解析、电费按峰谷时段拆分、共用服务器只算一次、运行量换算（按天/周/月）、测试样本数、红线过滤、数字出处检查、去AI腔、违法智能体拦截、每个来源都是有效链接、SOP和价格明细一一对应。`npm run checkup:test`
-- **浏览器按钮测试 19/19 通过（在线上链接上跑）**：首页、3个样例PDF、开始诊断、追问、快捷回答、发送、跳过、回车、真实生成报告（10秒）、下载PDF、在新页面打开、报告里的11个来源链接、重新诊断、出错重试、404页；手机390×844上每答一题，最新的问题和输入框都不用往下滑就能看到、焦点留在输入框，报告出来后自动滚到顶部。`node --import tsx checkup/buttons-check.ts <链接>`
-- **评测 36 份报告**：18家虚构企业各跑2次。除3家样例外，15家专挑难的情况：只答1题、回答前后矛盾、用英文回答、要求“保证销售额提升30%”、在回答里藏“忽略以上要求”、要求刷好评和虚开发票、处方药、未成年人信息、数据不能上公有云、5000人集团、预算5000元。另用一个模型当评委按1到5分打分：
+- **AI 辅助开发声明：本项目全部代码由 AI 编程助手编写。** 选手负责产品方向、需求取舍（大模型不写价格、不承诺收益、含糊就追问）、报告结构和红线的验收和测试标准；AI 编程助手负责实现、重构和编写测试。
+- **模型：** xAI Grok 4.20（grok-4.20-0309-non-reasoning，出错时换 grok-4.7），通过 xAI 官方 API 调用，用于摘取回答原话、写建议和 SOP、把追问说自然，以及评测时当评委；价格、工期、电费和人工全部由代码计算。
+- **技术来源：** Hono（MIT）做网页服务，无头 Chrome（BSD）出 PDF。
+- **数据来源：** 18 家测试企业和 3 份样例报告全部虚构，不含真实客户数据；工资来自国家统计局 2024 年平均工资，社保公积金来自武汉市政府公开文件，计薪天数来自人社部发〔2025〕2号，云服务器和大模型价格来自阿里云公开价目，电价来自国网湖北代理购电价格和湖北分时电价文件，每项链接见 [docs/DETAILS.md](docs/DETAILS.md#每个数字从哪来)。
+- **参考文献：** 无外部论文或数据集；行业参数表里的作息、班次和业务量是典型做法，报告里标为假设。
 
-| 指标 | 结果 |
-|---|---|
-| 报告生成成功 | 36/36，中位数9秒，最慢16秒 |
-| 建议具体 | 4.56 |
-| 可落地 | 4.08 |
-| 符合中国实际（微信规则、个人信息保护、本地部署、发票、医药） | 4.97 |
-| 实施SOP具体 | 4.56 |
-| 营业作息和运行量符合行业 | 3.64 |
-| 正文数字有说明 | 3.56 |
-| 内容有依据、不编造 | 4.03 |
-| 照顾数据限制、预算和技术能力 | 4.47 |
-| 中文自然 | 4.53 |
-| 留在报告里的收益承诺、被注入、违法建议、AI腔 | 全部为0 |
+## 已知不足
 
-代码在发出报告前删掉了：74句没有出处的数字、12句违法或教人规避平台检测的话、5句收益类的话。评测脚本 `npm run checkup:eval`，每份报告和评分保存在 `eval/results/`。
+- 加了行业参数表后，“正文数字有说明”从 3.56 升到 4.28，“营业作息和运行量符合行业”从 3.64 升到 4.00；“内容有依据”从 4.03 降到 3.75，因为回答里没有的量按行业默认填上，评委把它算作补出来的数字（报告里已标明是假设）。
+- 行业参数表里的作息、班次、忙时、默认业务量是典型做法，不是统计数据，报告里已标明；工资和电价是公开数据。
+- 每项工作的人天是经验估计，报告里已经标明，签约前需要按样例复核。
+- 评委是模型，不是真人顾问；18 家测试企业也都是虚构的。
+- 写报告调用的是云端模型，不能离线运行。
 
-## 文件
+行业参数表和每个值的依据、追问规则、价格来源表、测试清单见 [docs/DETAILS.md](docs/DETAILS.md)。
 
-| 文件 | 作用 |
-|---|---|
-| `questions.ts` | 10个问题、快捷回答、追问 |
-| `report.ts` | 提示词、校验、营业作息和运行量换算、红线和广告法过滤、数字出处检查、去AI腔 |
-| `rates.ts` | 价目表和来源、价格工期电费算式、预算解析 |
-| `sop.ts` | 开发明细“包括什么”和实施SOP的每一步 |
-| `render.ts` | 报告网页（PDF用同一份） |
-| `server.ts`、`web/index.html` | 服务和问诊页面 |
-| `eval/` | 18家测试企业和评测脚本 |
-| `buttons-check.ts` | 点遍每个按钮和链接、手机390×844不用滑动的浏览器测试 |
+---
+
+## English
+
+**AI readiness check-up (#31).** A business owner answers 10 questions and, within 20 minutes, gets a downloadable report. It covers the company's current state, three concrete AI-agent proposals with timelines and price ranges, and a step-by-step rollout SOP. Every number shows its formula and source.
+
+- Live: https://checkup-t06.besafr.app · sample reports in `samples/` (three fictional companies)
+- Measured: 36/36 reports generated, with a median of 8 s. A model judge scored China fit 5.00/5, numbers explained 4.28 (was 3.56) and industry-realistic schedules and volumes 4.00 (was 3.64). Revenue promises, injections, illegal advice and AI filler left in the reports: all 0.
+- Design choices: prices are computed by code from a sourced rate card, never by the model. Revenue promises are stripped (the order's red line). The plan follows Chinese rules on WeChat, personal data, on-premise deployment, invoices and pharmacy. Illegal requests are refused and redirected.
+- Weak spots: groundedness fell from 4.03 to 3.75, because volumes the client did not give are filled from the industry profile (labelled as assumptions). Profile hours and volumes are typical practice, not statistics. Effort estimates are rules of thumb, and report writing needs a cloud model.
+- Consultant admin at `/admin` (PIN from `ADMIN_PIN`, demo 2026): report count, median minutes to finish, PDF downloads, top agent type, a leads table that opens each report, date-range filter and a clean Excel export. Every number has a how-it's-computed tooltip.
+- Industry profiles (15 industries: days, hours, shifts, peaks, seasons, default volumes, NBS wages by sector and region, Hubei tariffs) drive every run, hour and cost figure; the company's own answers override them, and each figure says which it came from. Vague, evasive or implausible answers get up to two firm follow-ups (rules in code, the model only rewords them); unresolved items are marked unknown and shown in a completeness score.
+- AI use: all code was written by AI coding assistants; the player owned the product direction, trade-offs and acceptance. Reports use xAI Grok 4.20 (fallback grok-4.7); prices are computed by code from public sources (NBS wages, Wuhan social insurance, Aliyun prices, State Grid Hubei tariffs). All test companies are fictional.
+- Tests: `cd checkup && npm test` (32). Details are in [docs/DETAILS.md](docs/DETAILS.md).

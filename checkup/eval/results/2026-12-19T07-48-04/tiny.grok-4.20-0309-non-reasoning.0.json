@@ -1,0 +1,638 @@
+{
+  "id": "1NKQFiChdOOS6yoK4Rrwcg",
+  "company": "一个3人的平面设计工作室",
+  "createdAt": "2026-12-19T07:48:19.702Z",
+  "startedAt": null,
+  "answers": {
+    "business": "一个3人的平面设计工作室，给餐饮店做菜单、海报和门头设计。",
+    "team": "3个人，我和两个设计师。",
+    "customers": "餐饮店老板，都是微信联系，靠熟人介绍。",
+    "timesink": "跟客户来回沟通改稿，还有写报价和合同。",
+    "volume": "每个月大概15个单子，每单沟通加改稿要来回十几次。",
+    "tools": "微信、Photoshop、WPS。",
+    "tried": "用过即梦和豆包做图找灵感。",
+    "limits": "没有。",
+    "budget": "5000块以内。",
+    "people": "没有技术人员，我自己会一点电脑。"
+  },
+  "budget": 5000,
+  "answered": 10,
+  "schedule": {
+    "industry": "广告、设计和咨询服务",
+    "daysPerWeek": 5,
+    "daysPerMonth": 22,
+    "open": "09:00",
+    "close": "18:00",
+    "allDay": false,
+    "shifts": "单班，交付前常加班",
+    "peak": "项目交付前和月底",
+    "season": "年底客户预算集中",
+    "fromAnswers": false,
+    "basis": "按回答归为广告、设计和咨询服务；每周5天（行业默认）× 4.33周 = 每月22天；每天09:00至18:00（行业默认）。服务类公司按工作日双休，按项目节奏忙闲（典型做法，属于假设）"
+  },
+  "quality": {
+    "percent": 77,
+    "known": 10,
+    "total": 13,
+    "defaulted": [
+      "每天营业时间",
+      "每周工作天数",
+      "每次用时"
+    ],
+    "facts": [
+      {
+        "key": "industry",
+        "label": "行业",
+        "value": "广告、设计和咨询服务",
+        "origin": "answer",
+        "basis": "按您对业务的描述归类"
+      },
+      {
+        "key": "team",
+        "label": "公司人数",
+        "value": "约3人",
+        "origin": "answer",
+        "basis": "来自第2题"
+      },
+      {
+        "key": "days",
+        "label": "每周工作天数",
+        "value": "5天",
+        "origin": "default",
+        "basis": "服务类公司按工作日双休，按项目节奏忙闲（典型做法，属于假设）"
+      },
+      {
+        "key": "daysPerMonth",
+        "label": "每月工作天数",
+        "value": "22天",
+        "origin": "default",
+        "basis": "每周5天 × 每月4.33周（52周 ÷ 12个月），四舍五入"
+      },
+      {
+        "key": "hours",
+        "label": "每天运行时段",
+        "value": "09:00至18:00",
+        "origin": "default",
+        "basis": "服务类公司按工作日双休，按项目节奏忙闲（典型做法，属于假设）"
+      },
+      {
+        "key": "shifts",
+        "label": "班次",
+        "value": "单班，交付前常加班",
+        "origin": "default",
+        "basis": "行业常见排班（属于假设）"
+      },
+      {
+        "key": "peak",
+        "label": "每天忙时",
+        "value": "项目交付前和月底",
+        "origin": "default",
+        "basis": "行业常见情况（属于假设），可在签约前调整"
+      },
+      {
+        "key": "season",
+        "label": "旺季",
+        "value": "年底客户预算集中",
+        "origin": "default",
+        "basis": "行业常见情况（属于假设），旺季的量按平时估算，旺季前要复核"
+      },
+      {
+        "key": "volume",
+        "label": "行业默认业务量",
+        "value": "每天约3件客户需求、改稿和报告，每件约30分钟",
+        "origin": "default",
+        "basis": "广告、设计和咨询服务按30人规模每天约15件客户需求、改稿和报告 × 3人 ÷ 30人 = 每天约3件（典型做法，属于假设）。只在回答里没有数量时使用"
+      },
+      {
+        "key": "labour",
+        "label": "人工成本",
+        "value": "每小时约36元",
+        "origin": "default",
+        "basis": "租赁和商务服务业私营单位年平均工资69,214元 × 地区系数0.83（中部地区57,363元 ÷ 全国69,476元）× 1.306（单位社保公积金30.6%） ÷ 12个月 ÷ 21.75天 ÷ 8小时 = 每小时约36元。回答里没说城市，按武汉，省会的实际工资可能更高"
+      },
+      {
+        "key": "power",
+        "label": "电价",
+        "value": "非分时0.71661元/千瓦时",
+        "origin": "default",
+        "basis": "国网湖北2026年6月代理购电价格，工商业不满1千伏；小商户用电容量一般不到100千伏安，不执行分时电价（属于假设）"
+      },
+      {
+        "key": "allDay",
+        "label": "是否24小时运行",
+        "value": "否",
+        "origin": "default",
+        "basis": "非营业时间服务器关机或待机，不计电费"
+      }
+    ]
+  },
+  "summary": "公司有3个人，您和两个设计师，主要给餐饮店做菜单、海报和门头设计。客户通过微信联系，靠熟人介绍。目前每月大概15个单子，每单跟客户来回沟通改稿十几次，同时要写报价和合同。已经用过即梦和豆包做图找灵感。",
+  "strengths": [
+    "用过即梦和豆包做图找灵感，说明团队愿意尝试AI工具",
+    "客户主要通过微信联系，沟通记录都在微信里方便提取"
+  ],
+  "gaps": [
+    "跟客户来回沟通改稿占大量时间，每单要十几次",
+    "每月写15个单子的报价和合同重复工作多"
+  ],
+  "agents": [
+    {
+      "name": "微信沟通助手",
+      "oneLiner": "把客户在微信里提的修改意见整理成清晰列表，供设计师快速处理。",
+      "pain": "跟客户来回沟通改稿",
+      "users": "您和两个设计师",
+      "steps": [
+        "员工把客户微信聊天记录复制进来",
+        "智能体按菜单、海报、门头分类提取修改意见",
+        "生成带编号的修改清单和建议回复",
+        "员工检查后复制回复发给客户"
+      ],
+      "connects": [
+        "微信"
+      ],
+      "human": "您或设计师检查修改清单和回复内容后再发给客户",
+      "mvp": "先处理一个餐饮店客户的微信聊天记录，生成修改清单和回复草稿",
+      "notNow": "不直接自动在微信里发消息，不对接Photoshop自动改图",
+      "successCheck": "拿最近3个历史项目的微信记录重跑，看生成的修改清单是否完整且不用大改",
+      "risks": [
+        "客户微信消息表述模糊导致分类不准，应对方法是让员工补充说明后再跑"
+      ],
+      "load": {
+        "perDay": 0.7,
+        "days": 22,
+        "start": "09:00",
+        "end": "18:00",
+        "basis": "依据回答“每个月大概15个单子”：每月15次 ÷ 每月运行22天 = 每天约0.7次。",
+        "fromAnswers": true,
+        "origin": "answer",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "您",
+        "prep": [
+          "最近一个月的客户微信聊天记录示例"
+        ],
+        "pilot": "您和两个设计师在处理新项目时使用"
+      },
+      "testSize": 20,
+      "testBasis": "测试样本 = 每天约0.7次 × 10个工作日（约两周的量），不足20个按20个 = 20个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "diy",
+        "complexity": "simple",
+        "integrations": [],
+        "knowledgeDocs": "none",
+        "channels": [
+          "web"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 15,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "发布到网页",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "web"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          3.5,
+          7
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          0,
+          0
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          50
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              1,
+              1
+            ],
+            "how": "每月15次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.18元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              49
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，不够用再升级个人进阶版49元/月。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "报价合同起草器",
+      "oneLiner": "根据客户需求和历史记录，起草报价单和简单合同模板。",
+      "pain": "写报价和合同",
+      "users": "您",
+      "steps": [
+        "您输入客户名称、设计类型和主要要求",
+        "智能体从之前单据里提取类似价格生成报价表",
+        "生成合同草稿并标出需您确认的部分",
+        "您修改后保存为WPS文件"
+      ],
+      "connects": [
+        "WPS"
+      ],
+      "human": "您检查所有价格和条款后再发给客户",
+      "mvp": "每月处理3个新项目的报价和合同起草",
+      "notNow": "不自动发送合同给客户，不接入任何支付系统",
+      "successCheck": "用最近的历史项目重新生成报价和合同，对比原文件看需修改处是否少",
+      "risks": [
+        "价格信息不全导致报价偏差，应对方法是您每次提供最新价格表作为输入"
+      ],
+      "load": {
+        "perDay": 0.7,
+        "days": 22,
+        "start": "09:00",
+        "end": "18:00",
+        "basis": "依据回答“每个月大概15个单子”：每月15次 ÷ 每月运行22天 = 每天约0.7次。",
+        "fromAnswers": true,
+        "origin": "answer",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "您",
+        "prep": [
+          "最近几个项目的报价和合同WPS文件"
+        ],
+        "pilot": "您在每月新单子时先用它起草"
+      },
+      "testSize": 20,
+      "testBasis": "测试样本 = 每天约0.7次 × 10个工作日（约两周的量），不足20个按20个 = 20个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [],
+        "knowledgeDocs": "small",
+        "channels": [
+          "web"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 15,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "上传并整理知识文档",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncDocs",
+              "docs": "small"
+            }
+          },
+          {
+            "item": "发布到网页",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "web"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          4,
+          8
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          3500,
+          14500
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          143
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              1,
+              1
+            ],
+            "how": "每月15次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.18元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "客户意见整理器",
+      "oneLiner": "把每月多个客户的改稿意见汇总成一份报告，方便您安排下阶段工作。",
+      "pain": "跟客户来回沟通改稿",
+      "users": "您",
+      "steps": [
+        "您把本周所有客户微信沟通记录汇总复制",
+        "智能体按项目分类统计修改次数和常见类型",
+        "生成简单表格报告并标出优先处理项目",
+        "您根据报告安排设计师工作"
+      ],
+      "connects": [
+        "微信"
+      ],
+      "human": "您审核报告准确性后再用于安排工作",
+      "mvp": "每周汇总一个客户的沟通记录生成报告",
+      "notNow": "不扩展到自动安排设计师任务，不生成设计图",
+      "successCheck": "拿最近一段时间的记录重跑，检查报告里项目分类和次数是否与实际一致",
+      "risks": [
+        "不同客户表述风格差异大，应对方法是先让您标注几个典型例子作为知识"
+      ],
+      "load": {
+        "perDay": 0.2,
+        "days": 5,
+        "start": "17:00",
+        "end": "18:00",
+        "basis": "定时汇总的任务，每周运行1次，处理的件数不影响次数：每周1次 ÷ 每周5个工作日（每月22天 ÷ 4.33周）= 每天约0.2次。",
+        "fromAnswers": false,
+        "origin": "batch",
+        "touTariff": false
+      },
+      "sop": {
+        "owner": "您",
+        "prep": [
+          "最近一周的客户微信沟通记录"
+        ],
+        "pilot": "您每周五用它汇总本周项目"
+      },
+      "testSize": 20,
+      "testBasis": "测试样本 = 每天约0.2次 × 10个工作日（约两周的量），不足20个按20个 = 20个；上下限是我们的经验值。",
+      "scope": {
+        "platform": "nocode",
+        "complexity": "simple",
+        "integrations": [],
+        "knowledgeDocs": "none",
+        "channels": [
+          "web"
+        ],
+        "humanReview": true,
+        "runsPerMonth": 1,
+        "onPrem": false,
+        "reuse": false
+      },
+      "estimate": {
+        "lines": [
+          {
+            "item": "梳理业务流程、收集样例",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "discovery"
+            }
+          },
+          {
+            "item": "在零代码平台上配置提示词和流程（简单）",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncCore",
+              "complexity": "simple"
+            }
+          },
+          {
+            "item": "发布到网页",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncChannel",
+              "channel": "web"
+            }
+          },
+          {
+            "item": "用历史案例测试",
+            "days": [
+              1,
+              2
+            ],
+            "info": {
+              "kind": "ncTests"
+            }
+          },
+          {
+            "item": "员工培训和交接",
+            "days": [
+              0.5,
+              1
+            ],
+            "info": {
+              "kind": "ncTraining"
+            }
+          }
+        ],
+        "days": [
+          3.5,
+          7
+        ],
+        "dayRate": [
+          900,
+          1800
+        ],
+        "build": [
+          3000,
+          12500
+        ],
+        "weeks": [
+          1,
+          2
+        ],
+        "monthly": [
+          1,
+          143
+        ],
+        "monthlyLines": [
+          {
+            "item": "大模型调用费（云端，电费已含在调用价里）",
+            "cost": [
+              1,
+              1
+            ],
+            "how": "每月1次 ×（输入3,000 token × 2.4元/百万 + 输出500 token × 9.6元/百万）= 0.01元。每次的token：输入约3,000 token（约4,500至5,400字）= 固定说明约1,000 + 一条消息或一张单据约1,000 + 查到的参考资料约1,000；输出约500 token（约750至900字，一段回复）。上限按2倍，给重试、较长的输入和业务量增长留余量，这个倍数是我们的估计。",
+            "source": {
+              "label": "阿里云百炼模型价格（qwen-max）",
+              "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+            }
+          },
+          {
+            "shared": "platform",
+            "item": "零代码平台套餐",
+            "cost": [
+              0,
+              142
+            ],
+            "how": "TRAE轻量版（原扣子）免费版0元起步，几位员工一起用时升级团队版，142元/月起。",
+            "source": {
+              "label": "TRAE轻量版（原扣子）官方套餐价格",
+              "url": "https://docs-lite.trae.cn/coze_pro_premium_package"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    "预算5000块以内，所以第一个智能体用零代码搭建，由您自己参照步骤操作",
+    "微信沟通记录由员工手动复制到工具里处理，不使用任何自动抓取",
+    "报价和合同模板基于您提供的历史WPS文件，不自动连接外部系统"
+  ],
+  "meta": {
+    "model": "grok-4.20-0309-non-reasoning",
+    "tokensIn": 3680,
+    "tokensOut": 1423,
+    "ms": 7469,
+    "attempts": [
+      "grok-4.20-0309-non-reasoning"
+    ],
+    "dropped": [],
+    "tidied": 1
+  }
+}

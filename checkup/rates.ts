@@ -105,6 +105,7 @@ export type Estimate = {
   weeks: Range;
   monthly: Range;
   monthlyLines: MonthlyLine[];
+  workload?: { hours: number; cost: number; how: string };
 };
 
 const CORE: Record<Complexity, Range> = { simple: [3, 5], medium: [5, 8], complex: [8, 12] };
@@ -184,7 +185,7 @@ export function touHours(start: string, end: string): { label: string; hours: nu
   return [...merged.values()];
 }
 
-export type Load = { perDay: number; days: number; start: string; end: string };
+export type Load = { perDay: number; days: number; start: string; end: string; touTariff?: boolean };
 
 export function estimate(scope: Scope, load: Load): Estimate {
   const nocode = scope.platform !== "custom";
@@ -208,17 +209,21 @@ export function estimate(scope: Scope, load: Load): Estimate {
     const hoursPerDay = periods.reduce((s, x) => s + x.hours, 0);
     const hours = hoursPerDay * load.days;
     const touAvg = hoursPerDay ? periods.reduce((s, x) => s + x.hours * x.price, 0) / hoursPerDay : POWER.flatPrice;
-    const lo = POWER.busyKw[0] * hours * POWER.flatPrice;
-    const hi = POWER.busyKw[1] * hours * Math.max(touAvg, POWER.flatPrice);
+    const price = load.touTariff ? touAvg : POWER.flatPrice;
+    const lo = POWER.busyKw[0] * hours * price;
+    const hi = POWER.busyKw[1] * hours * price;
+    const span = load.start === load.end ? "全天24小时" : `运行时段${load.start}至${load.end}`;
     monthlyLines.push({
       shared: "power",
       item: "本地服务器电费（模型装在贵方服务器上，不付调用费）",
       cost: [Math.max(1, Math.round(lo)), Math.max(1, Math.round(hi))],
       how:
-        `运行时段${load.start}至${load.end}，每天${n(Math.round(hoursPerDay * 10) / 10)}小时 × 每月${load.days}天 = ${n(Math.round(hours))}小时。` +
-        `低值：只算显卡${POWER.busyKw[0] * 1000}瓦 × ${n(Math.round(hours))}小时 × 非分时电价${POWER.flatPrice}元/千瓦时。` +
-        `高值：整机${POWER.busyKw[1] * 1000}瓦，按分时电价算（${periods.map((x) => `${x.label}${n(Math.round(x.hours * 10) / 10)}小时×${x.price}元`).join("、")}，平均${touAvg.toFixed(3)}元）。` +
-        `非运行时段关机或待机未计入。分时电价只对用电容量100千伏安以上的用户执行，批量整理类任务放在低谷时段（0至6点、12至14点）电费最低。服务器和显卡要贵方另行采购，不含在报价里。`,
+        `${span}，每天${n(Math.round(hoursPerDay * 10) / 10)}小时 × 每月${load.days}天 = ${n(Math.round(hours))}小时。` +
+        (load.touTariff
+          ? `该行业执行分时电价：${periods.map((x) => `${x.label}${n(Math.round(x.hours * 10) / 10)}小时×${x.price}元`).join("、")}，平均${touAvg.toFixed(3)}元/千瓦时。`
+          : `该行业一般不执行分时电价，按非分时${POWER.flatPrice}元/千瓦时。`) +
+        `低值只算显卡${POWER.busyKw[0] * 1000}瓦，高值按整机${POWER.busyKw[1] * 1000}瓦。` +
+        `非运行时段关机或待机未计入。服务器和显卡要贵方另行采购，不含在报价里。`,
       source: SOURCES.electricity,
     });
   } else {

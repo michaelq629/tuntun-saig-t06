@@ -1,5 +1,5 @@
 // 规则7：点遍每个按钮和链接，证明每一个都按它说的工作。
-// Usage: node --import tsx checkup/buttons-check.ts [base-url]   （服务要先开着；会真的生成1份报告）
+// Usage: node --import tsx buttons-check.ts [base-url]   （服务要先开着；会真的生成1份报告）
 import { execFile } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { chromium, type Browser } from "playwright-core";
@@ -59,13 +59,15 @@ async function fullRun(browser: Browser) {
   });
 
   const answers = SAMPLES[0]!.answers;
-  await step("回答太笼统时追问一次，补充后进入下一题", async () => {
+  await step("回答太笼统时追问，补充具体后进入下一题", async () => {
     await page.fill("#input", "做贸易的");
     await page.click("#send");
-    await page.waitForSelector(`.msg.bot:has-text("能再说具体一点吗")`, { timeout: 5000 });
+    await page.waitForSelector(`.msg.bot.follow`, { timeout: 15_000 });
+    const asked = (await page.locator(".msg.bot.follow").last().textContent())!.trim();
     await page.fill("#input", answers.business!);
     await page.keyboard.press("Enter");
-    await page.waitForSelector(`.msg.bot:has-text("${q(2)}")`, { timeout: 5000 });
+    await page.waitForSelector(`.msg.bot:has-text("${q(2)}")`, { timeout: 15_000 });
+    return `追问：“${asked.slice(0, 40)}”`;
   });
 
   await step("快捷回答按钮填进输入框，发送按钮发出去", async () => {
@@ -75,8 +77,14 @@ async function fullRun(browser: Browser) {
     must((await page.inputValue("#input")) === label, `box has "${await page.inputValue("#input")}"`);
     await page.click("#send");
     await page.waitForSelector(`.msg.me:has-text("${label}")`, { timeout: 5000 });
-    await page.waitForSelector(`.msg.bot:has-text("${q(3)}")`, { timeout: 5000 });
-    return `“${label}”`;
+    await page.waitForSelector(`.msg.bot.follow >> nth=1`, { timeout: 15_000 });
+    const hoursChip = page.locator("#chips button").first();
+    const hours = (await hoursChip.textContent())!.trim();
+    await hoursChip.click();
+    must((await page.inputValue("#input")) === hours, `box has "${await page.inputValue("#input")}"`);
+    await page.click("#send");
+    await page.waitForSelector(`.msg.bot:has-text("${q(3)}")`, { timeout: 15_000 });
+    return `“${label}”，追问作息后点“${hours}”`;
   });
 
   await step("跳过这题：记为（跳过）并进入下一题", async () => {
@@ -87,11 +95,11 @@ async function fullRun(browser: Browser) {
 
   await step("第4到10题用回车发送", async () => {
     for (let n = 4; n <= 10; n++) {
-      await page.waitForSelector(`.msg.bot:has-text("${q(n)}")`, { timeout: 5000 });
+      await page.waitForSelector(`.msg.bot:has-text("${q(n)}")`, { timeout: 15_000 });
       await page.fill("#input", answers[QUESTIONS[n - 1]!.id] || "没有");
       await page.keyboard.press("Enter");
     }
-    await page.waitForSelector(`#writing h2:has-text("正在写诊断报告")`, { timeout: 5000 });
+    await page.waitForSelector(`#writing h2:has-text("正在写诊断报告")`, { timeout: 15_000 });
   });
 
   const t0 = Date.now();
@@ -167,6 +175,7 @@ async function mobileRun(browser: Browser) {
   const fake = "AAAAAAAAAAAAAAAAAAAAAA";
   await page.route("**/api/report", (r) => r.fulfill({ json: { id: fake } }));
   await page.route(`**/api/report/${fake}`, (r) => r.fulfill({ json: { state: "done" } }));
+  await page.route("**/api/check", (r) => r.fulfill({ json: { ok: true } }));
   await page.goto(base);
   await page.click("#start");
   const answers = SAMPLES[0]!.answers;
@@ -211,6 +220,7 @@ async function errorPath(browser: Browser) {
     posts++;
     return route.fulfill({ status: 500, json: { error: "测试用的错误" } });
   });
+  await page.route("**/api/check", (r) => r.fulfill({ json: { ok: true } }));
   await page.goto(base);
   await page.click("#start");
   for (let n = 1; n <= 10; n++) {
@@ -244,8 +254,52 @@ async function notFound(browser: Browser) {
   await page.close();
 }
 
+async function adminRun(browser: Browser) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+  const page = await ctx.newPage();
+  await step("首页底部“顾问后台”链接打开后台", async () => {
+    await page.goto(base);
+    await page.click(`.foot a:has-text("顾问后台")`);
+    await page.waitForSelector("#pin", { timeout: 10_000 });
+  });
+  await step("后台：错的PIN被拒绝，对的PIN进入", async () => {
+    await page.fill("#pin", "0000");
+    await page.click(`button:has-text("进入后台")`);
+    await page.waitForFunction(() => document.querySelector("#err")?.textContent?.includes("PIN不对"));
+    await page.fill("#pin", process.env.ADMIN_PIN ?? "2026");
+    await page.click(`button:has-text("进入后台")`);
+    await page.waitForSelector(".tiles", { timeout: 10_000 });
+    must((await page.locator(".tile .tip").count()) >= 4, "every tile has a tooltip");
+  });
+  await step("后台：今天/近7天/全部 三个时间范围都能切换", async () => {
+    for (const range of ["today", "week", "all"]) {
+      await page.click(`[data-range=${range}]`);
+      await page.waitForSelector(`[data-range=${range}][aria-pressed=true]`, { timeout: 10_000 });
+    }
+    return `${await page.locator("tbody tr").count()} 行`;
+  });
+  await step("后台：点一行打开那份报告", async () => {
+    const [popup] = await Promise.all([ctx.waitForEvent("page"), page.click("tbody tr:first-child td.agents")]);
+    await popup.waitForLoadState();
+    must((await popup.title()).includes("诊断报告"), "report opened");
+    await popup.close();
+  });
+  await step("后台：导出Excel下载出.xlsx", async () => {
+    const [download] = await Promise.all([page.waitForEvent("download"), page.click("#export")]);
+    must(download.suggestedFilename().endsWith(".xlsx"), "xlsx name");
+    return download.suggestedFilename();
+  });
+  await step("后台：EN切换后全部文字变英文，再切回中文", async () => {
+    await page.click("#lang");
+    must((await page.textContent("#export")) === "Export Excel", "EN export label");
+    await page.click("#lang");
+    must((await page.textContent("#export")) === "导出Excel", "ZH export label");
+  });
+  await ctx.close();
+}
+
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", args: ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
-await Promise.all([fullRun(browser), mobileRun(browser), errorPath(browser), notFound(browser)]);
+await Promise.all([fullRun(browser), mobileRun(browser), errorPath(browser), notFound(browser), adminRun(browser)]);
 await browser.close();
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length}/${results.length} checks passed${failed.length ? `; FAILED: ${failed.map((f) => f.check).join("; ")}` : ""}`);
